@@ -10,6 +10,7 @@
  * Waymarked Trails (eigene Schnittstelle, ~0,1–0,3 s) – Overpass bleibt als
  * Rückfall, falls die nicht antwortet.
  */
+import { regionOf } from '../core/region.js';
 import { run } from './overpass.js';
 import { encodeShare } from '../data/store.js';
 import { distance, simplify } from '../core/geo.js';
@@ -114,7 +115,7 @@ export async function findTours(center, kind, { radius = 20000, signal } = {}) {
 }
 
 /**
- * Routen nach Namen in ganz Deutschland – „Karstwanderweg“, „Malerweg“ …
+ * Routen nach Namen, weltweit – „Karstwanderweg“, „Malerweg“ …
  * Dauert ein paar Sekunden (Overpass durchsucht alle Routen).
  */
 export async function searchTours(name, kind, { center = null, signal } = {}) {
@@ -125,9 +126,10 @@ export async function searchTours(name, kind, { center = null, signal } = {}) {
     list = fromWmt(kind, results);
   } catch (err) {
     if (err.name === 'AbortError') throw err;
-    // Sonst Overpass über ganz Deutschland – das dauert
+    // Sonst Overpass über das ganze Land (ohne Punkt: Deutschland) – das dauert
+    const land = (regionOf(center)?.country ?? 'de').toUpperCase();
     const re = name.trim().replace(/[.*+?^${}()|[\]\\"]/g, '\\$&');
-    const q = `[out:json][timeout:60];area["ISO3166-1"="DE"][admin_level=2]->.de;relation(area.de)["type"="route"]["route"~"^(${KINDS[kind].routes})$"]["name"~"${re}",i];out tags center 60;`;
+    const q = `[out:json][timeout:60];area["ISO3166-1"="${land}"][admin_level=2]->.de;relation(area.de)["type"="route"]["route"~"^(${KINDS[kind].routes})$"]["name"~"${re}",i];out tags center 60;`;
     list = toList(await run(q, signal), center);
   }
   // Treffer am Wortanfang zuerst

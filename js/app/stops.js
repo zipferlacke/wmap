@@ -10,6 +10,9 @@ import { $, afterLayout, fitTo, map } from './core.js';
 import { locale, t } from '../core/i18n.js';
 import { feature } from '../services/usage.js';
 
+/** Wer die Abfahrten geliefert hat – Transitous wünscht den Verweis auf seine Quellen */
+const SOURCES = { efa: 'NVBW EFA-BW', trias: 'NVBW EFA-BW', hafas: 'RMV', rmv: 'RMV', motis: '<a href="https://transitous.org/sources/" target="_blank" rel="noopener">Transitous</a>' };
+
 // Haltestelle → Linien; eine davon komplett auf der Karte
 export const transitLine = mountTransitLine(map);
 let stop = null;                 // angetippte Haltestelle: Linien, Abfahrten, Ansicht
@@ -48,10 +51,11 @@ export async function showStop(f, tags, title, signal) {
     }).catch((err) => { if (err.name !== 'AbortError' && stop === mine) { stop.error = err.message; stop.all = []; paintStop(); } });
   };
   feature('departures');
-  departures(point, { name, ifopt: stop.ifopt, signal, feature: 'departures' }).then(({ list, stopId }) => {
+  departures(point, { name, ifopt: stop.ifopt, signal, feature: 'departures' }).then(({ list, stopId, src }) => {
     if (stop !== mine) return;
     stop.deps = list;
     stop.stopId = stopId;
+    stop.src = src;
     stop.firstDep = list[0] ? +list[0].time : null;
     paintStop();
     osmLines(list.length > 0);
@@ -212,7 +216,7 @@ function departuresHtml(s, deps, filtered) {
   }).join('');
   return `${earlierBtn}<ul class="dep-list">${rows}</ul>
     ${deps.length > 12 + earlier && !s.depMore ? `<button type="button" class="button transit-more" data-transit="deps"><span class="msr">expand_more</span> ${t('stops.departures.more')}</button>` : ''}
-    <p class="muted dep-source">${t('stops.departures.source.title')}${deps.some((x) => x.delay !== null) ? ` · ${t('stops.departures.source.realtime')}` : ''}${filtered ? ` · ${t('stops.departures.source.platform_only')}` : ''}</p>`;
+    <p class="muted dep-source">${t('stops.departures.source.title', { source: SOURCES[s.src] ?? SOURCES.efa })}${deps.some((x) => x.delay !== null) ? ` · ${t('stops.departures.source.realtime')}` : ''}${filtered ? ` · ${t('stops.departures.source.platform_only')}` : ''}</p>`;
 }
 
 $('[data-view="place"] .place-transit').addEventListener('click', async (e) => {

@@ -2985,7 +2985,7 @@
         "failed": "Tidligere afgange kan ikke hentes lige nu – prøv igen om lidt"
       },
       "source": {
-        "title": "Køreplan: NVBW EFA-BW",
+        "title": "Køreplan: {source}",
         "realtime": "med realtid",
         "platform_only": "kun dette spor"
       }
@@ -4602,6 +4602,11 @@
     },
     "rendering": {
       "what": "Kortgengivelse"
+    },
+    "motis": {
+      "what": "Kollektiv trafik uden for Tyskland",
+      "name": "Transitous",
+      "note": "drevet af frivillige med åbne køreplaner; kilder: transitous.org/sources"
     }
   },
   "map_page": {
@@ -4740,9 +4745,10 @@
     },
     "changes": {
       "3.1.2": [
-        "Linjer uden „bus“ foran: „154“, „Göttingen 154“ eller „Darmstadt H“ finder linjen og viser ruten på kortet",
+        "„Göttingen Bus 154“ eller „Darmstadt Bus H“ finder nu linjen pålideligt: fra køreplanen, med rute, alle stop og tider for næste tur",
         "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
-        "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der"
+        "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
+        "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",

@@ -14,7 +14,7 @@ import { ask, toast } from '../ui/dialogs.js';
 import { distance, esc, fmtDistance } from '../core/geo.js';
 import { fmtAbout, roadDistances, ROAD_FIRST } from '../services/routing.js';
 import { runCategory } from './category.js';
-import { guessedLineItem, lineItem } from './lines.js';
+import { lineItem } from './lines.js';
 import { directItems } from './search-direct.js';
 import { $, $$, debounce, map, q, state } from './core.js';
 import { isPoi } from './drive-target.js';
@@ -164,25 +164,19 @@ export async function placeSuggestions(text, onPick, { withCategory = true, extr
   // „Bus 11“: die Linie zuerst – die Suche nach Orten läuft trotzdem („Linie 3“ kann auch eine Straße sein)
   const line = withCategory && lineItem(query, searchCenter);
   if (line) extra = [...extra, line];
-  // „Göttingen 154“ ohne „Bus“: ob davor ein Ort steht, wird neben der Suche nachgesehen
-  const guess = withCategory && !line ? guessedLineItem(query, searchCenter, { signal: searchCtl.signal }).catch(() => null) : null;
   let results = [];
   try {
     results = await geocode.search(query, { center: searchCenter(), zoom: map.getZoom(), signal: searchCtl.signal });
   } catch (err) {
     if (err.name === 'AbortError') return null;
-    const guessed = await guess;
     if (seq !== searchSeq) return null;
-    if (guessed) extra = [...extra, guessed];
     if (!err.unreachable) { toast(err.message); return extra; }
     // Statt einer Meldung bei jedem Tastendruck: Treffer aus der Karte, darunter ein Hinweis
     const local = mapPlaces(query);
     return [...extra, ...local.map((f) => ({ icon: 'map', title: f.properties.name, subtitle: t('search.local.subtitle'), type: t('search.local.type'), point: f.geometry.coordinates, run: () => onPick(f) })),
       { icon: 'cloud_off', title: t('search.local.unreachable'), subtitle: local.length ? t('search.local.only_names') : err.message, type: '', run: () => {} }];
   }
-  const guessed = await guess;
   if (seq !== searchSeq) return null;
-  if (guessed) extra = [...extra, guessed];
 
   const places = results.map((f) => {
     const d = geocode.describe(f);

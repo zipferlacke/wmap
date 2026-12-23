@@ -17,6 +17,7 @@ const CREDITS = [
   { what: t('credits.geology_world.what'), name: 'Macrostrat', url: 'https://macrostrat.org', note: t('credits.geology_world.note') },
   { what: t('credits.images.what'), name: 'Wikipedia, Wikimedia Commons', url: 'https://www.wikipedia.org' },
   { what: t('credits.transit.what'), name: t('credits.transit.name'), url: 'https://www.nvbw.de/open-data', note: t('credits.transit.note') },
+  { what: t('credits.motis.what'), name: t('credits.motis.name'), url: 'https://transitous.org/sources/', note: t('credits.motis.note') },
   { what: t('credits.aerial.what'), name: t('credits.aerial.name'), url: 'https://www.adv-online.de', note: t('credits.aerial.note') },
   { what: t('credits.traffic.what'), name: t('credits.traffic.name'), url: 'https://verkehr.autobahn.de' },
   { what: t('credits.fuel.what'), name: 'Tankerkönig', url: 'https://creativecommons.tankerkoenig.de', note: t('credits.fuel.note') },

@@ -10,11 +10,12 @@
  *                   noch kommt, kräftig, der Weg bis hierher blass
  *
  *   Linie suchen    „Bus 11“, „Göttingen Linie 9“, „Darmstadt Bus L“, „S3“ – die
- *                   Linie dieses Namens am nächsten (parseLineQuery, findLines)
+ *                   Linie dieses Namens am nächsten (parseLineQuery, findLines: Fahrplan, sonst OSM)
  *
  * Farbe aus dem Tag „colour“, sonst rot (Bus) bzw. nach Verkehrsart.
  */
 import { run } from './overpass.js';
+import * as timetable from './timetable/index.js';
 import { esc, cumulative, nearestOnLine, clockFormat } from '../core/geo.js';
 import { theme } from '../core/theme.js';
 import { locale, t, words } from '../core/i18n.js';
@@ -104,35 +105,38 @@ export function parseLineQuery(text) {
   return null;
 }
 
-/* Ohne „Bus“ oder „Linie“: Nummer („154“, „N7“, „X14“ – „A7“ und „B27“ sind Straßen), hinter oder vor einem Ort auch ein
-   Buchstabe („Darmstadt H“) oder zwei große („AH“) */
-const GUESS_NUMBER = /^(\d{1,4}[a-z]?|(?![ab]\d)[a-z]{1,2}\d{1,3})$/i;
-const isGuess = (w) => GUESS_NUMBER.test(w) || /^([a-z]|[A-Z]{2})$/i.test(w) && (w.length === 1 || w === w.toUpperCase());
-
-/**
- * Könnte der Text eine Linie meinen, obwohl kein „Bus“ dabeisteht? „154“, „Göttingen 154“, „154 in Göttingen“,
- * „Darmstadt H“ → wie parseLineQuery oder null. Mit place muss der Aufrufer prüfen, ob es ein Ort ist – „Hauptstraße 11“
- * sieht genauso aus.
- */
-export function guessLineQuery(text) {
-  const words = String(text ?? '').trim().split(/\s+/).filter(Boolean);
-  const make = (ref, rest) => ({ ref: ref.toUpperCase(), kinds: null, label: `${t('lines.labels.line')} ${ref.toUpperCase()}`,
-    place: rest.filter((w) => !PLACE_WORDS.has(w.toLowerCase())).join(' ') });
-  if (words.length === 1) return GUESS_NUMBER.test(words[0]) ? make(words[0], []) : null;
-  const q = isGuess(words.at(-1) ?? '') ? make(words.at(-1), words.slice(0, -1)) : isGuess(words[0] ?? '') ? make(words[0], words.slice(1)) : null;
-  return q && q.place.length >= 3 ? q : null;
-}
-
 const LINE_KM = 30;
 const kmTo = (center, e) => (e.center
   ? Math.hypot((e.center.lon - center[0]) * Math.cos(center[1] * Math.PI / 180), e.center.lat - center[1]) * 111.32 : Infinity);
 
+/* Verkehrsarten von OSM → Produktklassen des Fahrplans (services/timetable) und zurück */
+const CLASSES = { bus: [5, 6, 7, 10, 17], trolleybus: [5], share_taxi: [10], tram: [4], light_rail: [3, 1], subway: [2], train: [0, 1, 13, 14, 15, 16, 18], ferry: [9] };
+const routeOf = (cls) => (cls === 2 ? 'subway' : cls === 4 ? 'tram' : cls === 3 ? 'light_rail' : cls === 9 ? 'ferry' : [0, 1, 13, 14, 15, 16, 18].includes(cls) ? 'train' : cls === 10 ? 'share_taxi' : 'bus');
+
 /**
- * Linien dieses Namens um den Punkt → Relationen wie bei linesAt, je mit `stop` { name, point }: ihr erster Halt (nur
+ * Linie suchen: zuerst im Fahrplan (services/timetable findLines – schnell, kennt auch Linien, die gerade
+ * nicht fahren), sonst in OpenStreetMap. Einträge wie bei linesAt; die aus dem Fahrplan tragen `line` für lineCourse.
+ */
+export async function findLines(query, center, { signal, feature = null } = {}) {
+  let failed = null;
+  try {
+    const list = await timetable.findLines({ ref: query.ref, classes: query.kinds ? [...new Set(query.kinds.flatMap((k) => CLASSES[k] ?? []))] : null }, center, { signal, feature });
+    if (list.length) return list.map((x) => ({ id: x.id, route: routeOf(x.cls), ref: x.ref, from: x.from, to: x.to, operator: x.operator, line: x }));
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    failed = err;
+  }
+  const list = await osmLines(query, center, { signal, feature }).catch((err) => { throw err.name === 'AbortError' ? err : failed ?? err; });
+  if (!list.length && failed) throw failed;
+  return list;
+}
+
+/**
+ * Linien dieses Namens um den Punkt aus OpenStreetMap → Relationen wie bei linesAt, je mit `stop` { name, point }: ihr erster Halt (nur
  * die Mitglieder und Halte, ohne Wege). Dieselbe Nummer gibt es überall: es bleibt der Verkehrsverbund der nächsten
  * (und was ohnehin ganz nah fährt).
  */
-export async function findLines({ ref, kinds }, center, { signal, feature = null } = {}) {
+export async function osmLines({ ref, kinds }, center, { signal, feature = null } = {}) {
   const dy = LINE_KM / 111.32, dx = dy / Math.cos(center[1] * Math.PI / 180);
   const bbox = [center[1] - dy, center[0] - dx, center[1] + dy, center[0] + dx].map((v) => v.toFixed(4)).join(',');
   // „S3“ steht in OSM auch als „S 3“

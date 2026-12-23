@@ -3117,7 +3117,7 @@
         "failed": "Wcześniejsze odjazdy są teraz niedostępne – spróbuj za chwilę jeszcze raz"
       },
       "source": {
-        "title": "Rozkład: NVBW EFA-BW",
+        "title": "Rozkład: {source}",
         "realtime": "z danymi na żywo",
         "platform_only": "tylko to stanowisko"
       }
@@ -4761,6 +4761,11 @@
     },
     "rendering": {
       "what": "Wyświetlanie mapy"
+    },
+    "motis": {
+      "what": "Transport publiczny poza Niemcami",
+      "name": "Transitous",
+      "note": "prowadzone przez wolontariuszy, z otwartych rozkładów; źródła: transitous.org/sources"
     }
   },
   "map_page": {
@@ -4899,9 +4904,10 @@
     },
     "changes": {
       "3.1.2": [
-        "Wyszukiwanie linii bez słowa „autobus”: „154”, „Göttingen 154” lub „Darmstadt H” podpowiada linię i pokazuje jej trasę na mapie",
+        "„Göttingen Bus 154” lub „Darmstadt Bus H” teraz niezawodnie znajduje linię: z rozkładu, z trasą, wszystkimi przystankami i godzinami najbliższego kursu",
         "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
-        "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja"
+        "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
+        "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

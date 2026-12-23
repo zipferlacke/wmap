@@ -3000,7 +3000,7 @@
         "failed": "Earlier departures currently unavailable – please try again shortly"
       },
       "source": {
-        "title": "Timetable: NVBW EFA-BW",
+        "title": "Timetable: {source}",
         "realtime": "with real time",
         "platform_only": "this platform only"
       }
@@ -4647,6 +4647,11 @@
     },
     "rendering": {
       "what": "Map rendering"
+    },
+    "motis": {
+      "what": "Public transport outside Germany",
+      "name": "Transitous",
+      "note": "run by volunteers from open timetables; all sources: transitous.org/sources"
     }
   },
   "map_page": {
@@ -4785,9 +4790,10 @@
     },
     "changes": {
       "3.1.2": [
-        "Find lines without typing “bus”: “154”, “Göttingen 154” or “Darmstadt H” suggests the line and shows its route on the map",
+        "“Göttingen Bus 154” or “Darmstadt Bus H” now reliably finds the line: from the timetable, with its route, all stops and the times of the next trip",
         "Addresses appear instantly when you press on a house – straight from the map, without waiting",
-        "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so"
+        "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
+        "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",

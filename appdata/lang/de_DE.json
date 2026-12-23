@@ -3014,7 +3014,7 @@
         "failed": "Frühere Abfahrten gerade nicht abrufbar – bitte gleich noch einmal versuchen"
       },
       "source": {
-        "title": "Fahrplan: NVBW EFA-BW",
+        "title": "Fahrplan: {source}",
         "realtime": "mit Echtzeit",
         "platform_only": "nur dieser Steig"
       }
@@ -4577,6 +4577,11 @@
     },
     "rendering": {
       "what": "Kartendarstellung"
+    },
+    "motis": {
+      "what": "Bus & Bahn außerhalb Deutschlands",
+      "name": "Transitous",
+      "note": "ehrenamtlich, aus offenen Fahrplänen; alle Quellen: transitous.org/sources"
     }
   },
   "map_page": {

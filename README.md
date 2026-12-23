@@ -193,7 +193,7 @@ zur zuvor besuchten Seite zu gehen.
     wo ist: alle Halte mit Zeit, gefahrene blass, dieser Halt fett. Kennt der
     Fahrplan den Verlauf nicht, kommt die Linie aus OSM (Overpass).
   - OSM (Overpass) läuft nur nebenher im Hintergrund-Modus für die echten
-    Linienfarben; ohne Fahrplan (Ausland) liefert es die Linien wie früher.
+    Linienfarben; ohne Fahrplan liefert es die Linien.
   - **Merken** (wie bei jedem Ort) legt die Haltestelle als Lesezeichen ab –
     in der Routenplanung mit Bus & Bahn steht sie dann ganz oben.
   - Ein eigenes Liniennetz wird nie gezeichnet.
@@ -206,13 +206,20 @@ zur zuvor besuchten Seite zu gehen.
   einer Fehlermeldung Namen aus dem geladenen Kartenausschnitt (`mapPlaces` in `js/app/search.js` –
   Orte, POIs, Straßen, Gewässer) und darunter einen Hinweis. Enter in Start oder Ziel nimmt den ersten
   davon. Kostet beim normalen Suchen nichts.
-- **Linie suchen:** „Bus 11“, „Linie9“, „Göttingen Linie 11“, „Darmstadt Bus L“, „S3“ – in der
-  Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). „Bus“ oder „Linie“ kann
-  fehlen: „154“, „Göttingen 154“, „154 in Göttingen“, „Darmstadt H“ – dann nur, wenn der Rest eine Stadt, ein
-  Dorf oder ein Stadtteil ist („Hauptstraße 11“ bleibt eine Adresse, „A7“ und „B27“ sind Straßen). Antippen sucht sie
-  in OSM im Umkreis von 30 km um den genannten Ort, sonst um den Standort bzw. die Kartenmitte,
-  und behält den Verkehrsverbund der nächsten (`services/transit.js` `findLines`). Die erste
-  Richtung liegt gleich auf der Karte, die andere ist wählbar.
+- **Linie suchen:** „Bus 11“, „Linie9“, „Göttingen Bus 154“, „Göttingen Linie 154“, „Darmstadt Bus H“, „S3“ – in der
+  Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). Antippen sucht sie beim genannten Ort,
+  sonst um den Standort bzw. die Kartenmitte (`services/transit.js` `findLines`), und zeigt die erste Richtung gleich
+  auf der Karte, die andere ist wählbar.
+  - **Zuerst der Fahrplan** (`services/timetable` `findLines`): Die EFA nennt alle Linien „154“ in Deutschland
+    (`XML_SERVINGLINES_REQUEST`); welche hier fährt, sagen Ort und Halte (`XML_COORD_REQUEST`, `XML_LINESTOP_REQUEST`).
+    Verlauf, Halte und Zeiten kommen von ihrer nächsten Fahrt (`XML_DM_REQUEST` mit `line=`) – auch wenn die erst morgen
+    früh fährt. Außerhalb Deutschlands Transitous: Abfahrten im Umkreis zu einer Tageszeit, zu der die Linie fährt.
+  - **Sonst OpenStreetMap** (Overpass): im Umkreis von 30 km, nur der Verkehrsverbund der nächsten.
+- **Bus & Bahn außerhalb Deutschlands:** Abfahrten, Verlauf und Verbindungen über
+  [Transitous](https://transitous.org) (`services/timetable/motis.js`; MOTIS, ohne Schlüssel) – fast ganz Europa, die USA und
+  viele andere Länder, Echtzeit, wo sie offen ist. In Deutschland fragt WMap es erst, wenn EFA, RMV und TRIAS ausfallen: Der
+  Dienst ist ehrenamtlich und nur für freie, nicht kommerzielle Projekte ([Regeln](https://transitous.org/api/)). Wer WMap
+  für viele Leute betreibt, meldet sich vorher dort.
 - **Bus & Bahn** (Art in der Routenplanung): Verbindungen nach Fahrplan über
   die EFA der NVBW (ganz Deutschland, ohne Schlüssel, Echtzeit wo es sie
   gibt). Keine Navigation; Zwischenziele zählen hier nicht.

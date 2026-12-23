@@ -26,6 +26,8 @@ export const API = {
   // RMV (HAFAS) und TRIAS der EFA-BW: brauchen einen Schlüssel, darum nur über den WMap-Server (bEnd/proxy.php)
   rmv: ['wmap:rmv'],
   trias: ['wmap:trias'],
+  // Transitous (MOTIS): Fahrpläne weltweit, ehrenamtlich betrieben – Nutzungsregeln: https://transitous.org/api/
+  motis: ['https://api.transitous.org'],
   // OSM-API: einzelne Objekte nach Klick – Tags und Umriss in ~0,1 s
   osm: 'https://api.openstreetmap.org/api/0.6',
   // Wikipedia/Wikidata/Commons: Bilder und Kurzbeschreibung zu Orten

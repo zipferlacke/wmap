@@ -4,7 +4,9 @@
 3. Antippen (Overpass und Photon nachgestellt): beim Ort gesucht, nur der Verbund der nächsten Linie, erste Richtung auf der Karte,
    die andere Richtung wählbar; Zurück und Schließen räumen die Linie weg.
 4. Nichts gefunden: eine klare Meldung.
-5. Ohne „Bus“ oder „Linie“ („154“, „Göttingen 154“, „Darmstadt H“): Vorschlag nur, wenn der Rest ein Ort ist."""
+5. Aus dem Fahrplan (EFA nachgestellt nach echten Antworten vom 24.12.2026): „Göttingen Bus 154“ und „Darmstadt Bus H“ – unter
+   allen Linien dieses Namens die richtige, beide Richtungen, zwei Fahrplanjahre zusammen, nachts die Fahrt vom Morgen.
+6. Kommt aus dem Fahrplan kein Verlauf, springt OpenStreetMap ein. Außerhalb Deutschlands: Transitous."""
 import sys
 import time
 from common import Browser
@@ -13,8 +15,61 @@ FAKE = """
 const real = window.fetch;
 const rel = (id, ref, net, lon, lat, from, to) => ({ type: 'relation', id, center: { lon, lat }, tags: { type: 'route', route: 'bus', ref, network: net, from, to, name: 'Bus ' + ref } });
 window._asked = [];
+window._urls = [];
+window._efa = true; window._efaCourse = true;
+const J = (x) => new Response(JSON.stringify(x));
+/* Ausschnitte echter Antworten der EFA (Felder und Kennungen) */
+const L = (id, number, cls, description, dest, op) => ({ id, name: number === '???' ? undefined : 'Bus ' + number, number, disassembledName: number, description, product: { class: cls }, destination: { name: dest }, operator: { name: op } });
+const LINES = {
+  154: [L('ovf:22154: :H:j26', '154', 5, 'Bamberg - Hallstadt', 'Hallstadt', 'OVF'), L('bvg:N1:R:H:j26', 'R154', 5, 'Göttingen - Kassel', 'Kassel', 'X'),
+    ...['j26', 'j27'].flatMap((y) => [L('rbb:49A00:L:H:' + y, '154', 6, 'Göttingen - Kerstlingerode - Beienrode', 'Beienrode Kirche', 'RBB'), L('rbb:49A00:L:R:' + y, '154', 6, 'Beienrode - Kerstlingerode - Göttingen', 'Göttingen Bahnhof/ZOB', 'RBB')]),
+    L('ast:154: :H:j26', '???', 10, 'Göttingen AST', '', '')],
+  H: [L('hvv:H1: :H:j26', 'H', 5, 'Hamburg - Harburg', 'Harburg', 'HVV'),
+    ...['j26', 'j27'].flatMap((y) => [L('rmv:02030: :H:' + y, 'H', 5, undefined, 'Darmstadt-Kranichstein Kesselhutweg', 'HEAG'), L('rmv:02030: :R:' + y, 'H', 5, undefined, 'Darmstadt Anne-Frank-Straße', 'HEAG')])],
+};
+const S = (id, name, town, lat, lon) => ({ id, name, parent: { name: town }, coord: [lat, lon] });
+const GOE = [S('de:03152:33962', 'Göttingen Jüdenstraße', 'Göttingen', 51.5332, 9.937), S('de:03152:33853', 'Göttingen Bahnhof/ZOB', 'Göttingen', 51.5352, 9.926)];
+const DA = [S('de:06411:4734', 'Darmstadt Luisenplatz', 'Darmstadt', 49.8728, 8.6512)];
+const SEQ = {
+  'rbb:49A00:L:H': [GOE[1], S('de:03159:1', 'Kerstlingerode Kirche', 'Gleichen', 51.46, 10.08), S('de:03159:2', 'Beienrode Kirche', 'Gleichen', 51.45, 10.1)],
+  'rmv:02030: :H': [S('de:06411:9', 'Darmstadt Anne-Frank-Straße', 'Darmstadt', 49.84, 8.64), DA[0], S('de:06411:8', 'Darmstadt-Kranichstein Kesselhutweg', 'Darmstadt-Kranichstein', 49.9, 8.68)],
+  'ovf:22154: :H': [S('de:09461:1', 'Bamberg ZOB', 'Bamberg', 49.89, 10.88), S('de:09461:2', 'Hallstadt', 'Hallstadt', 49.92, 10.87)],
+};
+SEQ['rbb:49A00:L:R'] = [...SEQ['rbb:49A00:L:H']].reverse(); SEQ['rmv:02030: :R'] = [...SEQ['rmv:02030: :H']].reverse();
+const seqOf = (id) => SEQ[id.split(':').slice(0, -1).join(':')] ?? [];
+const MORGEN = new Date(Date.now() + 8 * 3600e3);
+function efa(u) {
+  const q = u.searchParams;
+  if (u.pathname.includes('SERVINGLINES')) return { lines: LINES[q.get('lineName')] ?? [] };
+  if (u.pathname.includes('XML_COORD')) return { locations: q.get('coord').startsWith('8.') ? DA : GOE };
+  if (u.pathname.includes('LINESTOP')) return { locationSequence: seqOf(q.get('line')).map(({ coord, ...x }) => x) };
+  if (u.pathname.includes('XML_DM')) {
+    const id = q.getAll('line').at(-1);
+    if (!id || !window._efaCourse) return { stopEvents: [] };
+    const s = seqOf(id);
+    return { stopEvents: [{ location: { id: s[0].id + ':1:A', name: s[0].name, coord: s[0].coord }, departureTimePlanned: MORGEN.toISOString(),
+      transportation: { id, number: q.get('name_dm') && id.includes('rmv') ? 'H' : '154', product: { class: 5 }, destination: { name: s.at(-1).name }, properties: { tripCode: 77 } } }] };
+  }
+  if (u.pathname.includes('STOPSEQ')) {
+    const s = seqOf(q.get('line'));
+    return { leg: { stopSequence: s.map((x, i) => ({ id: x.id, name: x.name, coord: x.coord, departureTimePlanned: new Date(+MORGEN + i * 6e5).toISOString() })), coords: s.map((x) => x.coord) } };
+  }
+  return {};
+}
+/* Transitous (MOTIS): London, Linie 24 */
+const P = (stopId, name, lat, lon, time) => ({ stopId, name, lat, lon, departure: time, scheduledDeparture: time, arrival: time });
+const T0 = new Date(Date.now() + 6e5).toISOString(), T1 = new Date(Date.now() + 18e5).toISOString();
+function motis(u) {
+  if (u.pathname.endsWith('/stoptimes')) return { stopTimes: ['24', '29'].map((n) => ({ place: P('gb_1', 'Trafalgar Square', 51.508, -0.128, T0), mode: 'BUS', realTime: true, headsign: 'Pimlico', tripFrom: { name: 'Hampstead Heath' }, tripTo: { name: 'Pimlico' }, agencyName: 'TfL', routeShortName: n, displayName: n, tripId: 't' + n })) };
+  if (u.pathname.endsWith('/trip')) return { legs: [{ mode: 'BUS', from: P('gb_0', 'Hampstead Heath', 51.55, -0.16, T0), to: P('gb_2', 'Pimlico', 51.49, -0.14, T1), intermediateStops: [P('gb_1', 'Trafalgar Square', 51.508, -0.128, T0)], legGeometry: { points: '', precision: 6, length: 0 } }] };
+  return {};
+}
 window.fetch = async (u, o) => {
   const url = String(u);
+  window._urls.push(url);
+  if (/XML_[A-Z]+_REQUEST/.test(url)) return window._efa ? J(efa(new URL(url))) : new Response('', { status: 503 });
+  if (url.includes('transitous')) return J(motis(new URL(url)));
+  if (url.includes('photon') && /q=(G%C3%B6ttingen|London)/.test(url)) { const gb = url.includes('London'); return J({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: gb ? [-0.1276, 51.5072] : [9.9356, 51.5328] }, properties: { name: gb ? 'London' : 'Göttingen', type: 'city', osm_value: 'city', osm_type: 'R', osm_id: gb ? 5 : 4 } }] }); }
   if (url.includes('photon') && /q=Haupt/.test(url)) return new Response(JSON.stringify({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [8.6, 49.8] }, properties: { name: 'Hauptstraße', type: 'street', osm_key: 'highway', osm_value: 'residential', osm_type: 'W', osm_id: 2 } }] }));
   if (url.includes('photon')) return new Response(JSON.stringify({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [8.65, 49.87] }, properties: { name: 'Darmstadt', type: 'city', osm_value: 'city', osm_type: 'R', osm_id: 1 } }] }));
   if (o?.body instanceof URLSearchParams) {
@@ -50,14 +105,6 @@ with Browser(412, 915) as b:
     got = b.js("""return import('./js/services/transit.js').then((t) => Object.fromEntries(arguments[0].map((x) => { const r = t.parseLineQuery(x); return [x, r && [r.ref, r.label, r.place]]; })))""", list(cases))
     for k, v in cases.items():
         ok(f'lesen: {k}', got[k] == v, got[k])
-    guesses = {
-        '154': ['154', ''], 'Göttingen 154': ['154', 'Göttingen'], '154 in Göttingen': ['154', 'Göttingen'], '154 bei Göttingen': ['154', 'Göttingen'],
-        'Darmstadt H': ['H', 'Darmstadt'], 'H Darmstadt': ['H', 'Darmstadt'], 'N7': ['N7', ''], 'A7': None, 'B27': None, '37130': None,
-        'Darmstadt': None, 'Frankfurt am': None, 'Bad Homburg': None, 'Hauptstraße 11': ['11', 'Hauptstraße'],
-    }
-    got = b.js("""return import('./js/services/transit.js').then((t) => Object.fromEntries(arguments[0].map((x) => { const r = t.guessLineQuery(x); return [x, r && [r.ref, r.place]]; })))""", list(guesses))
-    for k, v in guesses.items():
-        ok(f'ohne „Bus“: {k}', got[k] == v, got[k])
     b.js("const t = document.createElement('script'); t.textContent = arguments[0]; document.head.append(t);", FAKE)
     # Module nur aus der Seite holen – import() aus der Sandbox von Selenium startet die App ein zweites Mal
     b.js("""const t = document.createElement('script'); t.type = 'module';
@@ -72,10 +119,9 @@ with Browser(412, 915) as b:
     ok('Vorschlag oben', f == 'Bus 11 / Linie', f)
     f = first('Hauptstraße 11')
     ok('sonst kein Linien-Vorschlag', 'Linie' not in f, f)
-    f = first('Darmstadt H')
-    ok('Ort und Buchstabe', f == 'Linie H / Linie', f)
-    f = first('154')
-    ok('nur die Nummer', f == 'Linie 154 / Linie', f)
+    for q in ('154', 'Göttingen 154'):
+        f = first(q)
+        ok(f'ohne „Bus“ keine Linie: {q}', 'Linie' not in (f or ''), f)
     type_('Bus 11')
     pick = lambda: (time.sleep(.5), b.js("document.querySelector('#search-form').requestSubmit();"))
     pick()
@@ -108,5 +154,30 @@ with Browser(412, 915) as b:
         t = b.js("return document.querySelector('[data-view=lines] .lines-list').textContent")
         if 'Keine Linie' in t: break
     ok('nichts gefunden', 'Keine Linie 99' in t, t[:50])
+    def line(q):
+        b.js("document.querySelector('[data-view=lines] .close-sheet').click()")
+        type_(q)
+        pick()
+        for _ in range(40):
+            time.sleep(.3)
+            if b.js("return document.querySelector('[data-view=lines] [aria-pressed=true]') || /Keine Linie|nicht/.test(document.querySelector('[data-view=lines] .lines-list').textContent)"): break
+        return b.js("return { ids: [...document.querySelectorAll('[data-view=lines] [data-line]')].map((x) => x.dataset.line), text: document.querySelector('[data-view=lines]').textContent, active: document.querySelector('[data-view=lines] [aria-pressed=true]')?.dataset.line }")
+    r = line('Göttingen Bus 154')
+    ok('Fahrplan: nur Göttingen, beide Richtungen, Jahre zusammen', sorted(r['ids']) == ['efa|rbb:49A00:L:H', 'efa|rbb:49A00:L:R'], r['ids'])
+    ok('Fahrplan: Verlauf und Halte', 'Kerstlingerode Kirche' in r['text'] and str(shown()).startswith('line:efa|rbb'), shown())
+    ok('Fahrplan: beide Jahre gefragt', b.js("const u = _urls.filter((x) => x.includes('XML_DM')).at(-1); return new URL(u).searchParams.getAll('line').length") == 2)
     b.shot('line_search')
+    b.js("[...document.querySelectorAll('[data-view=lines] [data-line]')].find((x) => x.getAttribute('aria-pressed') !== 'true').click()")
+    time.sleep(1.5)
+    ok('Fahrplan: andere Richtung', b.js("return document.querySelector('[data-view=lines] [aria-pressed=true]')?.dataset.line") not in (None, r['active']))
+    r = line('Göttingen Linie 154')
+    ok('Fahrplan: „Göttingen Linie 154“', len(r['ids']) == 2, r['ids'])
+    r = line('Darmstadt Bus H')
+    ok('Fahrplan: Darmstadt H (Ziel nur aus dem Namen)', sorted(r['ids']) == ['efa|rmv:02030: :H', 'efa|rmv:02030: :R'] and 'Luisenplatz' in r['text'], r['ids'])
+    b.js("_efaCourse = false")
+    r = line('Göttingen Bus 154')
+    ok('kein Verlauf im Fahrplan: OpenStreetMap', r['active'] in ('1', '2'), r['active'])
+    b.js("_efa = false")
+    r = line('London Bus 24')
+    ok('London: Transitous', len(r['ids']) == 1 and r['ids'][0].startswith('motis|') and 'Hampstead Heath' in r['text'], r['ids'])
     sys.exit(b.report() or bool(bad))
