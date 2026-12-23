@@ -206,6 +206,10 @@ zur zuvor besuchten Seite zu gehen.
   einer Fehlermeldung Namen aus dem geladenen Kartenausschnitt (`mapPlaces` in `js/app/search.js` –
   Orte, POIs, Straßen, Gewässer) und darunter einen Hinweis. Enter in Start oder Ziel nimmt den ersten
   davon. Kostet beim normalen Suchen nichts.
+- **Reicht das Tageslicht?** (`js/core/daylight.js`, `js/core/sun.js`, gerechnet auf dem Gerät): Zu Fuß und mit dem Rad steht
+  unter der Route, wenn man erst nach Sonnenuntergang ankommt, der Weg länger ist als der Tag oder es schon dunkel ist. In der
+  Navigation kommt der Hinweis einmal, 45 Minuten vor Sonnenuntergang. Der Tourenplaner zeigt bei Eintagestouren, bis wann man
+  heute losgehen muss.
 - **Sperrungen & Baustellen** abseits der Autobahn (`bEnd/roads.php`, `js/services/roads.js`): offene Daten der
   Straßenverwaltungen, kostenlos und ohne Schlüssel – Baden-Württemberg, Schleswig-Holstein, Niedersachsen
   (Bundesstraßen), Mecklenburg-Vorpommern, Hamburg, Berlin, Brandenburg, Sachsen, Sachsen-Anhalt, München, Köln, die Niederlande,

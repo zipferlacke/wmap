@@ -4766,7 +4766,8 @@
         "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
         "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)",
         "Ladestandere: filter „fra 50 kW“; effekt og ledige ladepunkter også langs ruten og i bilen; fra tankstationer direkte til ladestandere",
-        "Vejspærringer og vejarbejde uden for motorvejen: som kortlag og langs ruten med „Kør udenom“ – store dele af Tyskland, Nederlandene, Belgien, Luxembourg, Frankrig, Finland og Litauen"
+        "Vejspærringer og vejarbejde uden for motorvejen: som kortlag og langs ruten med „Kør udenom“ – store dele af Tyskland, Nederlandene, Belgien, Luxembourg, Frankrig, Finland og Litauen",
+        "Til fods og på cykel: besked, hvis du først er fremme efter solnedgang; turplanlæggeren viser, hvornår du senest skal af sted"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",
@@ -5201,5 +5202,12 @@
     "source": "Kilde: {source}",
     "failed": "Spærringer kan ikke hentes lige nu ({error})",
     "zoom_in": "Zoom ind for at se spærringer"
+  },
+  "daylight": {
+    "late": "Solnedgang {set}, ankomst først ca. {arrive} – tag lys med",
+    "long": "Længere end dagslyset i dag – solnedgang {set}",
+    "night": "Det er mørkt, solopgang {rise}",
+    "start_by": "Start senest {latest} i dag, så er det lyst hele vejen (solnedgang {set})",
+    "nav": "Solnedgang {set}, stadig {left} til målet"
   }
 }

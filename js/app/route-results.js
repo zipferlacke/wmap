@@ -3,6 +3,7 @@
  */
 import { PROFILES } from '../core/config.js';
 import { showRoutes, showPois, showHover, showTraffic } from '../map/map.js';
+import { daylight, daylightHtml } from '../core/daylight.js';
 import { avoidRing } from '../services/traffic.js';
 import { routeCategories } from '../core/categories.js';
 import { getRoutes, maneuverIcon } from '../services/routing.js';
@@ -290,11 +291,16 @@ function renderRouteSheet() {
   const view = $('[data-view="route"]');
   const r = current();
   view.classList.toggle('transit', !!r.transit);
-  if (r.transit) { renderTransitSheet(view, r); return; }
+  if (r.transit) { $('.route-light', view).hidden = true; renderTransitSheet(view, r); return; }
   const climbing = state.profile !== 'car' && r.ascent ? ` · ${t('route.ascent', { m: r.ascent })}` : '';
   $('.sum-time', view).textContent = fmtDuration(r.time);
   $('.sum-dist', view).textContent = `${fmtDistance(r.length)}${climbing}`;
   $('.sum-tags', view).innerHTML = routeTags(r).map((tag) => `<span class="badge">${esc(tag)}</span>`).join('');
+
+  // Zu Fuß und mit dem Rad: kommt man noch im Hellen an?
+  const light = $('.route-light', view), dark = state.profile === 'car' ? null : daylight(r.coords, r.time);
+  light.hidden = !dark;
+  light.innerHTML = daylightHtml(dark);
 
   const fastest = Math.min(...state.routes.map((x) => x.time));
   $('.route-options', view).innerHTML = state.routes.length < 2 ? '' : state.routes.map((x) => `

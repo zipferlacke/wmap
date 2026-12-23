@@ -4842,7 +4842,8 @@
         "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
         "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",
         "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service",
-        "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie"
+        "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie",
+        "À pied et à vélo : un avertissement si vous arrivez après le coucher du soleil ; le planificateur indique l’heure limite de départ"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
@@ -5277,5 +5278,12 @@
     "source": "Source : {source}",
     "failed": "Fermetures indisponibles pour le moment ({error})",
     "zoom_in": "Zoomez pour voir les fermetures"
+  },
+  "daylight": {
+    "late": "Coucher du soleil {set}, arrivée vers {arrive} – prévoyez une lampe",
+    "long": "Plus long que le jour – coucher du soleil {set}",
+    "night": "Il fait nuit, lever du soleil {rise}",
+    "start_by": "Partez avant {latest} aujourd’hui pour rester de jour (coucher du soleil {set})",
+    "nav": "Coucher du soleil {set}, encore {left} jusqu’à l’arrivée"
   }
 }

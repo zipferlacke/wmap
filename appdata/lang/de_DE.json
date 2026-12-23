@@ -5146,5 +5146,12 @@
     "source": "Quelle: {source}",
     "failed": "Sperrungen gerade nicht abrufbar ({error})",
     "zoom_in": "Sperrungen erscheinen, wenn du näher heranzoomst"
+  },
+  "daylight": {
+    "late": "Sonnenuntergang {set}, Ankunft erst gegen {arrive} – Licht mitnehmen",
+    "long": "Länger, als es heute hell ist – Sonnenuntergang {set}",
+    "night": "Es ist dunkel, Sonnenaufgang {rise}",
+    "start_by": "Heute bis {latest} losgehen, dann bleibt es hell (Sonnenuntergang {set})",
+    "nav": "Sonnenuntergang {set}, noch {left} bis zum Ziel"
   }
 }

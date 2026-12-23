@@ -30,7 +30,8 @@ import { share, pageUrl, myName } from '../ui/share.js';
 import { shortLink, resolveShort, collabLink, collabUrl, collabGet, collabPut, collabState, COLLAB_OPEN } from '../data/short-link.js';
 import { mergeTours, resolve as resolveMerge } from '../data/tour-merge.js';
 import * as geocode from '../services/geocode.js';
-import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtDistance, fmtDuration, esc } from '../core/geo.js';
+import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtClock, fmtDistance, fmtDuration, esc } from '../core/geo.js';
+import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
 import { setupStages } from '../ui/tour-stages.js';
 import { tourLine, originalRoute, searchTours } from '../services/known-tours.js';
 import { locale, t } from '../core/i18n.js';
@@ -820,6 +821,13 @@ function paintStats() {
   $('.st-time').textContent = route ? fmtDuration(route.time) : '–';
   $('.st-up').textContent = route ? t('tour.unit.m', { v: route.ascent }) : '–';
   $('.st-down').textContent = route ? t('tour.unit.m', { v: route.descent }) : '–';
+  // Bis wann muss man heute los? Mehrtägige Touren (Etappen) ohne
+  const box = $('.tour-light');
+  const one = route && !tour.stages?.length;
+  const by = one ? lastStart(route.coords, route.time) : null;
+  const dark = one && !by ? daylight(route.coords, route.time) : null;
+  box.hidden = !by && !dark;
+  box.innerHTML = by ? `<span class="msr">wb_twilight</span> <span>${esc(t('daylight.start_by', { latest: fmtClock(by.latest), set: fmtClock(by.set) }))}</span>` : daylightHtml(dark);
 }
 
 /* Wegtypen und Beläge als Balken – wie viel Asphalt, Schotter, Pfad … */

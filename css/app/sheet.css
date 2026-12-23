@@ -218,7 +218,7 @@
     font-size: var(--fs-100);
 }
 
-.route-park {
+.route-park, .route-light, .tour-light {
     display: flex;
     align-items: center;
     gap: .35rem;
@@ -228,6 +228,7 @@
     .msr { font-size: 1.15rem; color: #1e6fd9; }
     &[hidden] { display: none; }
 }
+.route-light, .tour-light { .msr { color: #e8590c; } }
 
 .route-status {
     color: var(--muted);

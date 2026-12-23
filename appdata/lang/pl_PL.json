@@ -4924,7 +4924,8 @@
         "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
         "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
         "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek",
-        "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Omiń” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa"
+        "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Objedź” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa",
+        "Pieszo i na rowerze: informacja, gdy dotrzesz po zachodzie słońca; planer tras pokazuje, do kiedy najpóźniej wyruszyć"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
@@ -5371,5 +5372,12 @@
     "source": "Źródło: {source}",
     "failed": "Zamknięcia chwilowo niedostępne ({error})",
     "zoom_in": "Przybliż mapę, aby zobaczyć zamknięcia"
+  },
+  "daylight": {
+    "late": "Zachód słońca {set}, dotarcie dopiero ok. {arrive} – weź światło",
+    "long": "Dłużej niż dzisiejszy dzień – zachód słońca {set}",
+    "night": "Jest ciemno, wschód słońca {rise}",
+    "start_by": "Wyrusz dziś do {latest}, żeby zdążyć przed zmrokiem (zachód słońca {set})",
+    "nav": "Zachód słońca {set}, do celu jeszcze {left}"
   }
 }
