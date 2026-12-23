@@ -3,6 +3,7 @@
  */
 import { carLink, sendToCar } from '../data/car-link.js';
 import { showHighlight } from '../map/map.js';
+import { lookupRegion, regionOf } from '../core/region.js';
 import { tileAddress } from '../map/tile-address.js';
 import * as geocode from '../services/geocode.js';
 import { byId } from '../core/categories.js';
@@ -104,6 +105,9 @@ export function closeOver() {
   overState = null;
 }
 
+// „Feiertage eintragen“ unter den Öffnungszeiten
+$('[data-view="place"] .place-facts').addEventListener('click', (e) => { if (e.target.closest('[data-edit-hours]')) editCurrentPlace('hours'); });
+
 /**
  * Ort zeigen: Marker, Sheet mit Details, Hervorhebung der echten Form.
  * @param opts.over  über die aktuelle Ansicht legen (Liste, Planung, Navigation)
@@ -160,7 +164,7 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
   // Ohne Namen (Parkplatz, Bank, Toilette …) steht groß, was es ist – nicht „Ort“; die Art klein darunter bleibt
   const unnamed = !f.properties.name && !f.properties._point && !f.properties.street;
   const show = (tags) => {
-    const info = describePoi(tags, { name: unnamed ? '' : d.title, fallbackType: d.type });
+    const info = describePoi(tags, { name: unnamed ? '' : d.title, fallbackType: d.type, point: p });
     facts.innerHTML = info.facts.length || info.status || info.website ? poiCard(info) : '';
     const title = unnamed && (tags.name || tags.brand || info.type);
     if (title) {
@@ -209,6 +213,11 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
     show(tags);
     facts.classList.remove('loading');
     if (isStop(tags)) showStop(f, tags, d.title, signal);
+    // Feiertage und Ortszeit richten sich nach Land und Bundesland – einmal je Gegend nachgeschlagen, dann neu gezeigt
+    if (tags.opening_hours) {
+      const before = JSON.stringify(regionOf(p));
+      lookupRegion(p).then((r) => { if (still() && JSON.stringify(r) !== before) show(tags); });
+    }
     await enrich(tags, p, media, signal);
   } catch { /* Details sind Zugabe */ } finally {
     facts.classList.remove('loading');
@@ -216,13 +225,13 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
 }
 
 /** Ort aus OSM bearbeiten */
-function editCurrentPlace() {
+function editCurrentPlace(open = null) {
   const f = state.place;
   if (!f?.properties.osm_type || !f.properties.osm_id) return;
   editPlace({
     osm: { type: { N: 'node', W: 'way', R: 'relation' }[f.properties.osm_type] ?? f.properties.osm_type, id: Number(f.properties.osm_id) },
     tags: f.properties._tags ?? {}, point: f.geometry.coordinates, title: geocode.describe(f).title,
-  }, { toast }).then(() => { if (state.place === f && f.properties._tags) showPlace(f, { push: false, fly: false, over: !!overState }); });
+  }, { toast, open }).then(() => { if (state.place === f && f.properties._tags) showPlace(f, { push: false, fly: false, over: !!overState }); });
 }
 
 /**

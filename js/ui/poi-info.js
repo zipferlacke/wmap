@@ -10,7 +10,9 @@
 import { CATEGORIES, searchFilters } from '../core/categories.js';
 import { esc } from '../core/geo.js';
 import { iconForTags } from '../map/poi-icons.js';
-import { t } from '../core/i18n.js';
+import { locale, t } from '../core/i18n.js';
+import { daysFrom, stateAt } from '../core/opening-hours.js';
+import { localNow, regionOf } from '../core/region.js';
 
 /* ── Welche Kategorie passt zu den Tags? ──────────────────────────────────── */
 
@@ -196,29 +198,39 @@ export function parseWeek(oh) {
   return week.every((x) => x === null) ? null : week;
 }
 
-export function openState(oh, now = new Date()) {
+/**
+ * Gerade offen? → stateAt (core/opening-hours.js) oder null (nicht lesbar). `point`: Feiertage und Uhrzeit von dort;
+ * `tags`: ob es ein Laden ist – an einem Feiertag ohne Angabe gilt der in Ländern mit Feiertagsruhe als geschlossen.
+ */
+export function openState(oh, now = null, { point = null, tags = {} } = {}) {
   if (!oh) return null;
-  if (oh.trim() === '24/7') return { open: true, always: true };
-  const s = season(oh);
-  const week = parseWeek(s.oh);
-  if (!week) return null;
-  if (s.months && !s.months.set.has(now.getMonth())) return { open: false, offSeason: s.months.text };
-  const today = (now.getDay() + 6) % 7;
-  const mins = now.getHours() * 60 + now.getMinutes();
-  const yesterday = (week[(today + 6) % 7] ?? []).find(([a, b]) => mins + 1440 >= a && mins + 1440 < b);
-  if (yesterday) return { open: true, until: fmtMin(yesterday[1] - 1440) };
-  const now_ = (week[today] ?? []).find(([a, b]) => mins >= a && mins < b);
-  if (now_) return { open: true, until: fmtMin(now_[1]) };
-  const next = (week[today] ?? []).find(([a]) => a > mins);
-  return { open: false, next: next ? fmtMin(next[0]) : null };
+  return stateAt(oh, now ?? localNow(point), { region: regionOf(point), point, tags });
 }
+
+const dayName = (d) => d.toLocaleDateString(locale, { weekday: 'long' });
 
 function statusText(state) {
   if (!state) return null;
   if (state.always) return t('poi.hours.status.always');
-  if (state.open) return t('poi.hours.status.open', { until: state.until });
-  if (state.offSeason) return t('poi.hours.status.off_season', { when: state.offSeason });
-  return state.next ? t('poi.hours.status.next', { next: state.next }) : t('poi.hours.status.today_closed');
+  const time = (m) => fmtMin(m);
+  if (state.open) {
+    const text = state.openEnd ? t('poi.hours.status.open_end') : t('poi.hours.status.open', { until: time(state.until) });
+    return state.guess ? `${text} · ${t('poi.hours.status.may_differ')}` : text;
+  }
+  if (state.guess === 'closed') return t('poi.hours.status.holiday_closed');
+  if (state.next === null) return t('poi.hours.status.closed');
+  if (!state.nextIn) return t('poi.hours.status.next', { next: time(state.next) });
+  if (state.nextIn === 1) return t('poi.hours.status.tomorrow', { next: time(state.next) });
+  if (state.nextIn < 7) return t('poi.hours.status.on_day', { day: dayName(state.nextDay), next: time(state.next) });
+  return t('poi.hours.status.on_date', { date: state.nextDay.toLocaleDateString(locale, { day: 'numeric', month: 'long' }) });
+}
+
+/** Zweite Zeile unter „Jetzt geöffnet“ bzw. „Geschlossen“: Feiertag, fehlende Angabe, Heiligabend */
+function statusNote(state) {
+  if (!state) return null;
+  if (state.holiday) return state.guess ? t('poi.hours.note.not_listed', { name: state.holiday.name }) : state.holiday.name;
+  if (state.eve) return state.early ? t('poi.hours.note.early', { name: t(`holidays.${state.eve}`) }) : t(`holidays.${state.eve}`);
+  return null;
 }
 
 /**
@@ -244,7 +256,7 @@ export function buildHours(week, keep = '') {
 
 export { DAYS_DE };
 
-/** Wochentabelle Mo–So, heute hervorgehoben. null, wenn das Format zu exotisch ist. */
+/** Wochentabelle Mo–So ohne Datum – für die Frage „Stimmen diese Zeiten?“ (osm/survey-ui.js). null, wenn das Format zu exotisch ist. */
 export function hoursTable(oh, now = new Date()) {
   if (!oh) return null;
   const s = season(oh);
@@ -264,6 +276,27 @@ export function hoursTable(oh, now = new Date()) {
   ].filter(Boolean);
   const note = notes.length ? `<caption>${notes.map(esc).join('<br>')}</caption>` : '';
   return `<table class="poi-hours">${note}<tbody>${rows}</tbody></table>`;
+}
+
+const spanText = ([a, b]) => (a === 0 && b === 1440 ? t('poi.hours.all_day') : `${fmtMin(a)}–${b === 1440 ? '24:00' : fmtMin(b)}`);
+
+/** Die nächsten sieben Tage ab heute mit Datum, Feiertage beim Namen. null, wenn die Angabe nicht lesbar ist. */
+export function hoursDays(oh, { point = null, tags = {}, now = null } = {}) {
+  const list = oh ? daysFrom(oh, now ?? localNow(point), { region: regionOf(point), point, tags }) : null;
+  if (!list) return null;
+  const rows = list.map((d, i) => {
+    const label = i === 0 ? t('poi.hours.today') : d.date.toLocaleDateString(locale, { weekday: 'short', day: '2-digit', month: '2-digit' }).replace(/^(\p{L}+)\.?,?/u, '$1');
+    const text = d.guess === 'closed' ? t('poi.hours.probably_closed') : d.spans.length ? d.spans.map(spanText).join(', ') : t('poi.hours.closed');
+    const name = d.holiday?.name ?? (d.eve ? t(`holidays.${d.eve}`) : '');
+    return `<tr class="${[i === 0 && 'today', !d.spans.length && 'closed', d.guess && 'guess'].filter(Boolean).join(' ')}"><th>${esc(label)}</th><td>${text}${
+      d.guess === 'maybe' ? ` <small>${t('poi.hours.may_differ')}</small>` : ''}</td><td class="day-name">${esc(name)}</td></tr>`;
+  }).join('');
+  const check = tags['check_date:opening_hours'] ?? tags['opening_hours:check_date'] ?? tags.check_date;
+  const date = /^\d{4}-\d\d/.test(check ?? '') ? new Date(`${check.slice(0, 7)}-01T12:00`).toLocaleDateString(locale, { month: 'long', year: 'numeric' }) : null;
+  const missing = list.some((d) => d.guess);
+  return `<table class="poi-hours days"><tbody>${rows}</tbody></table>
+    ${missing ? `<button type="button" class="chip" data-edit-hours><span class="msr">edit_calendar</span>${t('poi.hours.add_holidays')}</button>` : ''}
+    <p class="hours-source">${[date ? t('poi.hours.checked', { date }) : t('poi.hours.unchecked'), 'OpenStreetMap'].join(' · ')}</p>`;
 }
 
 /** Links, die es zu einem Ort gibt – Website, Speisekarte, Programm, soziale Netze. */
@@ -421,7 +454,8 @@ export function accessOf(tags = {}) {
  * Alle Angaben zu einem Ort.
  * → { category, look: { icon, color } (wie auf der Karte), name, type, traits, equipment: [{ icon, text }], description, status, access: { kind, text }, facts: [{ label, icon, value, unknown }], website }
  */
-export function describePoi(tags = {}, { name, fallbackType } = {}) {
+export function describePoi(tags = {}, { name, fallbackType, point = null } = {}) {
+  const state = openState(tags.opening_hours, null, { point, tags });
   const category = categoryFor(tags);
   const schema = SCHEMA[category?.id] ?? DEFAULT;
   const facts = [];
@@ -440,8 +474,11 @@ export function describePoi(tags = {}, { name, fallbackType } = {}) {
     traits: traitsOf(tags),
     equipment: equipmentOf(tags),
     description: tags['description:de'] ?? tags.description ?? null,
-    status: statusText(openState(tags.opening_hours)),
-    open: openState(tags.opening_hours)?.open ?? null,
+    status: statusText(state),
+    statusNote: statusNote(state),
+    open: state?.open ?? null,
+    guess: state?.guess ?? null,
+    days: () => hoursDays(tags.opening_hours, { point, tags }),
     access: accessOf(tags),
     facts,
     website: web && /^https?:\/\//.test(web) ? web : null,
@@ -454,7 +491,7 @@ const subline = (info) => [info.type !== info.name ? info.type : null, ...(info.
 /** Karte fürs Popup und fürs Sheet. `compact` zeigt nur das Wichtigste. */
 export function poiCard(info, { compact = false } = {}) {
   const c = info.category;
-  const table = compact ? null : hoursTable(info.hours);
+  const table = compact ? null : info.days?.();
   // Telefon steht oben bei den Links (antippen ruft an)
   // Nichts doppelt: Zugang steht schon als Badge, eine Art gleich der unter dem Namen („Parkplatz“) fällt weg
   const dup = (f) => (info.access?.text && f.label === t('poi.facts.access')) || (!f.unknown && info.type && f.value.toLowerCase() === info.type.toLowerCase());
@@ -472,7 +509,7 @@ export function poiCard(info, { compact = false } = {}) {
         <span class="poi-ico msr" style="--c:${info.look?.color ?? c?.color ?? '#e8590c'}">${info.look?.icon ?? c?.icon ?? 'location_on'}</span>
         <div><strong>${esc(info.name)}</strong>${subline(info) ? `<small>${esc(subline(info))}</small>` : ''}</div>
       </header>
-      ${info.status ? `<p class="poi-status ${info.open ? 'open' : 'closed'}">${esc(info.status)}</p>` : ''}
+      ${info.status ? `<p class="poi-status ${info.guess ? 'guess' : info.open ? 'open' : 'closed'}">${esc(info.status)}${info.statusNote ? `<small>${esc(info.statusNote)}</small>` : ''}</p>` : ''}
       ${info.access?.text ? `<p class="poi-access ${info.access.kind}"><span class="msr">${info.access.kind === 'private' ? 'lock' : 'storefront'}</span>${esc(info.access.text)}</p>` : ''}
       ${!compact && info.links.length ? `<div class="poi-links">${info.links.map((l) => `
         <a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="msr">${l.icon}</span>${esc(l.label)}</a>`).join('')}</div>` : ''}

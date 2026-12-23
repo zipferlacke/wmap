@@ -4718,7 +4718,8 @@
     "changes": {
       "3.1.2": [
         "Hitta linjer utan att skriva ”buss”: ”154”, ”Göttingen 154” eller ”Darmstadt H” föreslår linjen och visar sträckningen på kartan",
-        "Adresser visas direkt när du trycker på ett hus – rakt från kartan, utan väntetid"
+        "Adresser visas direkt när du trycker på ett hus – rakt från kartan, utan väntetid",
+        "Öppettider med datum för de kommande sju dagarna, även på helgdagar, i större delen av Europa, USA och Kanada. Saknas tiderna för en helgdag står det där"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",
@@ -4945,9 +4946,14 @@
       "status": {
         "always": "Öppet dygnet runt",
         "open": "Öppet nu · till {until}",
-        "off_season": "Stängt · öppet {when}",
         "next": "Stängt · öppnar {next}",
-        "today_closed": "Stängt idag"
+        "open_end": "Öppet nu",
+        "may_differ": "helgdag, tiderna kan avvika",
+        "holiday_closed": "Helgdag · troligen stängt",
+        "closed": "Stängt",
+        "tomorrow": "Stängt · öppnar i morgon kl. {next}",
+        "on_day": "Stängt · öppnar {day} kl. {next}",
+        "on_date": "Stängt · öppnar igen den {date}"
       },
       "closed": "stängt",
       "all_day": "hela dagen",
@@ -4955,7 +4961,17 @@
       "holiday": "Helgdag",
       "holidays": "Helgdagar: {hours}",
       "always": "dygnet runt",
-      "school_holidays": "Skollov"
+      "school_holidays": "Skollov",
+      "note": {
+        "not_listed": "{name} – tiderna är inte angivna",
+        "early": "{name} – stänger ofta tidigare"
+      },
+      "today": "I dag",
+      "probably_closed": "troligen stängt",
+      "may_differ": "kan avvika",
+      "add_holidays": "Lägg till helgdagar",
+      "checked": "Senast kontrollerat: {date}",
+      "unchecked": "Senast kontrollerat: okänt"
     },
     "links": {
       "website": "Webbplats",
@@ -5102,5 +5118,31 @@
       "delete_failed": "Raderingen misslyckades – inget har raderats. Försök igen senare."
     },
     "bad_request": "Hittade ingenting... Felaktig begäran"
+  },
+  "holidays": {
+    "new_year": "Nyårsdagen",
+    "epiphany": "Trettondedag jul",
+    "orthodox_christmas": "Ortodox jul",
+    "st_joseph": "Sankt Josefs dag",
+    "maundy_thursday": "Skärtorsdagen",
+    "good_friday": "Långfredagen",
+    "holy_saturday": "Påskafton",
+    "easter": "Påskdagen",
+    "easter_monday": "Annandag påsk",
+    "labour_day": "Första maj",
+    "victory_day": "Segerdagen",
+    "ascension": "Kristi himmelsfärdsdag",
+    "pentecost": "Pingstdagen",
+    "whit_monday": "Annandag pingst",
+    "corpus_christi": "Kristi lekamens fest",
+    "midsummer": "Midsommardagen",
+    "assumption": "Marie himmelsfärd",
+    "all_saints": "Alla helgons dag",
+    "armistice": "Vapenstilleståndsdagen",
+    "immaculate_conception": "Jungfru Marie obefläckade avlelse",
+    "christmas_eve": "Julafton",
+    "christmas": "Juldagen",
+    "second_christmas": "Annandag jul",
+    "new_years_eve": "Nyårsafton"
   }
 }

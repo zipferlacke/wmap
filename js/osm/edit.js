@@ -279,8 +279,9 @@ async function send({ edits = [], creates = [], note = null }, comment, toast, k
  * Ort aus OSM bearbeiten.
  * @param osm   { type: 'node'|'way'|'relation', id }
  * @param tags  aktuelle Tags
+ * @param open  'hours': mit aufgeklappten Öffnungszeiten beginnen
  */
-export async function editPlace({ osm, tags, point, title }, { toast }) {
+export async function editPlace({ osm, tags, point, title }, { toast, open = null }) {
   const mode = account.loggedIn() ? 'edit' : await withoutAccount(t('osm.edit.what_change'));
   if (mode !== 'edit' && mode !== 'note') return;
   // Bild von Commons: als Link zeigen – geändert gilt nur, was davon abweicht
@@ -324,7 +325,12 @@ export async function editPlace({ osm, tags, point, title }, { toast }) {
       <p class="muted">${t('osm.edit.edit.hint')}</p>`,
     buttons: [{ value: 'cancel', label: t('common.cancel') }, { value: 'ok', label: mode === 'note' ? t('osm.edit.send_note') : t('common.save'), primary: true }],
     read: valuesOf,
-    setup(dlg) { mountHours(dlg); syncRaw(dlg); },
+    setup(dlg) {
+      mountHours(dlg);
+      syncRaw(dlg);
+      const block = open === 'hours' && dlg.querySelector('.oh-block');
+      if (block) { block.open = true; setTimeout(() => block.scrollIntoView({ block: 'start' }), 350); }
+    },
   });
   if (!vals || typeof vals !== 'object') return;
   const { gone, [RAW]: raw, ...form } = vals;

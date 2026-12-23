@@ -318,14 +318,22 @@ Umschaltung (`services/overpass.js`).
   auch an Flächen (`numberHits` in `js/app/category.js`; Ebenen `hl-nr`,
   `poi-nr`, Bild `hit-<Kategorie>-<Nummer>` in `js/map/map.js`). Treffer,
   die die Liste nicht mehr zeigt, behalten den Tropfen ohne Nummer.
-- **Ortskarte:** Name, Art, Öffnungszeiten (Wochentabelle, auch mit Saison
-  wie „Feb-Oct:“ – außerhalb „Geschlossen · geöffnet Februar bis Oktober“),
+- **Ortskarte:** Name, Art, Öffnungszeiten (die nächsten sieben Tage, siehe unten),
   Ausstattung als Chips (Außenplätze, Toiletten für Gäste/öffentlich,
   Wickeltisch, WLAN, Klimaanlage, Hunde erlaubt), Adresse, Bild und Kurztext aus
   Wikipedia/Commons, an Bahnhöfen die Abfahrten, an Tankstellen die Preise
   (mit eigenem Tankerkönig-Schlüssel). Knöpfe: **Route**, Teilen,
   Erreichbar, Merken, Bearbeiten (OSM) bzw. am freien Punkt „Hier
   eintragen“ („Als Start“ gibt es in der Routenplanung).
+- **Öffnungszeiten** (`js/core/opening-hours.js`): die nächsten sieben Tage ab heute mit Datum, Feiertage beim
+  Namen. Ausgewertet werden Feiertagsregeln (`PH`), feste Tage („Dec 24 08:00-13:00“), Betriebsferien, Saison,
+  Wochen, „erster Donnerstag“, Sonnenstand und Zeiten über Mitternacht, immer in der Uhrzeit am Ort. Sagt OSM
+  nichts zum Feiertag, behauptet WMap nicht „geöffnet“: Läden, Ämter und Praxen gelten in Ländern mit
+  Feiertagsruhe (DE, AT, CH, LI, LU, NO, PL) als „vermutlich geschlossen“, sonst heißt es „Zeiten können
+  abweichen“; „Feiertage eintragen“ öffnet den Bearbeiten-Dialog. Schulferien kennt WMap nicht.
+  **Feiertage** (`js/core/holidays.js`): Regeln statt Datumslisten, rund 7 KB gepackt, für 45 Länder in Europa,
+  die USA und Kanada, mit Bundesländern, Kantonen und Regionen; Feste nach dem Mond (Türkei, Bosnien …)
+  fehlen. Land und Bundesland fragt `js/core/region.js` einmal je Gegend bei Photon und merkt sie sich.
 - **Merken:** ein Tipp legt ein **Lesezeichen** in der Liste „Allgemein“ an
   (Ort, Adresse, Haltestelle); die Meldung bietet „Ändern“: eigener Name
   („Oma“, „Verein“ …), eine andere oder neue **Liste** („Hannover Urlaub“),

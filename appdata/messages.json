@@ -14,7 +14,8 @@
             "appVersion": "2.3.1",
             "changes": [
                 "Linien ohne „Bus“ davor suchen: „154“, „Göttingen 154“ oder „Darmstadt H“ schlägt die Linie vor und zeigt ihren Verlauf auf der Karte",
-                "Lange auf ein Haus gedrückt: Die Adresse steht sofort da, direkt aus der Karte und ohne Wartezeit"
+                "Lange auf ein Haus gedrückt: Die Adresse steht sofort da, direkt aus der Karte und ohne Wartezeit",
+                "Öffnungszeiten mit Datum für die nächsten sieben Tage, auch an Feiertagen, in fast ganz Europa, den USA und Kanada. Fehlt die Angabe zum Feiertag, steht das dabei"
             ]
         },
         {

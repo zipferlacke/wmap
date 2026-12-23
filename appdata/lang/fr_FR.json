@@ -4817,7 +4817,8 @@
     "changes": {
       "3.1.2": [
         "Trouver une ligne sans écrire « bus » : « 154 », « Göttingen 154 » ou « Darmstadt H » propose la ligne et affiche son tracé sur la carte",
-        "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente"
+        "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
+        "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
@@ -5044,9 +5045,14 @@
       "status": {
         "always": "Ouvert 24 h/24",
         "open": "Ouvert maintenant · jusqu’à {until}",
-        "off_season": "Fermé · ouvert {when}",
         "next": "Fermé · ouvre à {next}",
-        "today_closed": "Fermé aujourd’hui"
+        "open_end": "Ouvert actuellement",
+        "may_differ": "jour férié, horaires susceptibles de varier",
+        "holiday_closed": "Jour férié · probablement fermé",
+        "closed": "Fermé",
+        "tomorrow": "Fermé · ouvre demain à {next}",
+        "on_day": "Fermé · ouvre {day} à {next}",
+        "on_date": "Fermé · rouvre le {date}"
       },
       "closed": "fermé",
       "all_day": "toute la journée",
@@ -5054,7 +5060,17 @@
       "holiday": "Jour férié",
       "holidays": "Jours fériés : {hours}",
       "always": "24 h/24",
-      "school_holidays": "Vacances scolaires"
+      "school_holidays": "Vacances scolaires",
+      "note": {
+        "not_listed": "{name} – horaires non renseignés",
+        "early": "{name} – ferme souvent plus tôt"
+      },
+      "today": "Aujourd’hui",
+      "probably_closed": "probablement fermé",
+      "may_differ": "peut varier",
+      "add_holidays": "Ajouter les jours fériés",
+      "checked": "Dernière vérification : {date}",
+      "unchecked": "Dernière vérification : inconnue"
     },
     "links": {
       "website": "Site web",
@@ -5201,5 +5217,31 @@
       "delete_failed": "La suppression a échoué – rien n'a été supprimé. Réessaie plus tard."
     },
     "bad_request": "Rien trouvé... requête incorrecte"
+  },
+  "holidays": {
+    "new_year": "Jour de l’an",
+    "epiphany": "Épiphanie",
+    "orthodox_christmas": "Noël orthodoxe",
+    "st_joseph": "Saint-Joseph",
+    "maundy_thursday": "Jeudi saint",
+    "good_friday": "Vendredi saint",
+    "holy_saturday": "Samedi saint",
+    "easter": "Dimanche de Pâques",
+    "easter_monday": "Lundi de Pâques",
+    "labour_day": "Fête du Travail",
+    "victory_day": "Victoire de 1945",
+    "ascension": "Ascension",
+    "pentecost": "Pentecôte",
+    "whit_monday": "Lundi de Pentecôte",
+    "corpus_christi": "Fête-Dieu",
+    "midsummer": "Saint-Jean",
+    "assumption": "Assomption",
+    "all_saints": "Toussaint",
+    "armistice": "Armistice de 1918",
+    "immaculate_conception": "Immaculée Conception",
+    "christmas_eve": "Veille de Noël",
+    "christmas": "Noël",
+    "second_christmas": "Lendemain de Noël",
+    "new_years_eve": "Saint-Sylvestre"
   }
 }

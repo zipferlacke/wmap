@@ -4900,7 +4900,8 @@
     "changes": {
       "3.1.2": [
         "Wyszukiwanie linii bez słowa „autobus”: „154”, „Göttingen 154” lub „Darmstadt H” podpowiada linię i pokazuje jej trasę na mapie",
-        "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania"
+        "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
+        "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
@@ -5139,9 +5140,14 @@
       "status": {
         "always": "Otwarte całą dobę",
         "open": "Teraz otwarte · do {until}",
-        "off_season": "Zamknięte · otwarte {when}",
         "next": "Zamknięte · otwiera się o {next}",
-        "today_closed": "Dziś zamknięte"
+        "open_end": "Teraz otwarte",
+        "may_differ": "święto, godziny mogą się różnić",
+        "holiday_closed": "Święto · prawdopodobnie zamknięte",
+        "closed": "Zamknięte",
+        "tomorrow": "Zamknięte · otwarcie jutro o {next}",
+        "on_day": "Zamknięte · otwarcie: {day}, {next}",
+        "on_date": "Zamknięte · ponowne otwarcie {date}"
       },
       "closed": "zamknięte",
       "all_day": "całodobowo",
@@ -5149,7 +5155,17 @@
       "holiday": "Święto",
       "holidays": "Święta: {hours}",
       "always": "całą dobę",
-      "school_holidays": "Ferie i wakacje szkolne"
+      "school_holidays": "Ferie i wakacje szkolne",
+      "note": {
+        "not_listed": "{name} – brak podanych godzin",
+        "early": "{name} – często zamknięte wcześniej"
+      },
+      "today": "Dzisiaj",
+      "probably_closed": "prawdopodobnie zamknięte",
+      "may_differ": "może się różnić",
+      "add_holidays": "Dodaj święta",
+      "checked": "Ostatnio sprawdzone: {date}",
+      "unchecked": "Ostatnio sprawdzone: brak danych"
     },
     "links": {
       "website": "Strona internetowa",
@@ -5296,5 +5312,31 @@
       "delete_failed": "Usuwanie się nie udało – nic nie zostało usunięte. Spróbuj później."
     },
     "bad_request": "nic nie znaleziono... Nieprawidłowe żądanie"
+  },
+  "holidays": {
+    "new_year": "Nowy Rok",
+    "epiphany": "Trzech Króli",
+    "orthodox_christmas": "Prawosławne Boże Narodzenie",
+    "st_joseph": "Dzień św. Józefa",
+    "maundy_thursday": "Wielki Czwartek",
+    "good_friday": "Wielki Piątek",
+    "holy_saturday": "Wielka Sobota",
+    "easter": "Wielkanoc",
+    "easter_monday": "Poniedziałek Wielkanocny",
+    "labour_day": "Święto Pracy",
+    "victory_day": "Dzień Zwycięstwa",
+    "ascension": "Wniebowstąpienie",
+    "pentecost": "Zielone Świątki",
+    "whit_monday": "Drugi dzień Zielonych Świątek",
+    "corpus_christi": "Boże Ciało",
+    "midsummer": "Dzień św. Jana",
+    "assumption": "Wniebowzięcie NMP",
+    "all_saints": "Wszystkich Świętych",
+    "armistice": "Dzień Zawieszenia Broni",
+    "immaculate_conception": "Niepokalane Poczęcie NMP",
+    "christmas_eve": "Wigilia",
+    "christmas": "Boże Narodzenie",
+    "second_christmas": "Drugi dzień Świąt",
+    "new_years_eve": "Sylwester"
   }
 }

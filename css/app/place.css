@@ -27,6 +27,8 @@
         font-weight: 600;
         &.open { color: var(--clr-success-700); }
         &.closed { color: var(--clr-danger-600); }
+        &.guess { color: light-dark(#9a5a00, #ffc078); }
+        small { display: block; color: var(--muted); font-size: var(--fs-100); font-weight: 400; }
     }
     /* Zugang eingeschränkt (Kundenparkplatz …) oder privat: deutlich, gleich unter dem Namen */
     .poi-access {
@@ -325,7 +327,18 @@ textarea.share-link {
         th { border-radius: .4rem 0 0 .4rem; padding-left: .4rem; }
         td { border-radius: 0 .4rem .4rem 0; }
     }
+    /* Die nächsten sieben Tage: Datum, Zeiten, rechts der Name des Feiertags */
+    &.days {
+        th { width: 5.2rem; white-space: nowrap; }
+        td:nth-child(2) { border-radius: 0; }
+        .day-name { text-align: right; color: light-dark(#b3541e, #ffb37a); font-size: var(--fs-100); font-weight: 500; padding-right: .4rem; white-space: nowrap; vertical-align: top; }
+        tr.guess td:nth-child(2) { color: light-dark(#9a5a00, #ffc078); }
+        tr:not(.today) th { padding-left: .4rem; }
+        td small { display: block; color: var(--muted); font-size: var(--fs-100); font-weight: 400; }
+    }
 }
+
+.hours-source { margin-top: .35rem; color: var(--muted); font-size: var(--fs-100); }
 
 .poi-links {
     display: flex;

@@ -146,7 +146,7 @@ async function details(f) {
   if (!f.properties._tags && type && id) {
     try { tags = await osm.tags(type, id); f.properties._tags = tags; } catch { /* dann ohne */ }
   }
-  const info = describePoi(tags, { name: d.title, fallbackType: d.type });
+  const info = describePoi(tags, { name: d.title, fallbackType: d.type, point: f.geometry.coordinates });
   let address = d.subtitle;
   if (!address) {
     try { const r = await geocode.reverse(f.geometry.coordinates); if (r) address = [geocode.describe(r).title, geocode.describe(r).subtitle].filter(Boolean).join(', '); } catch { /* ohne Adresse */ }
@@ -199,7 +199,7 @@ async function catRows(cat, points) {
     .sort((a, b) => a.m - b.m)
     .slice(0, 30)
     .map(({ p, m }, i) => {
-      const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name });
+      const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name, point: p.geometry.coordinates });
       const f = featureFromPoint(p);
       // Nummer am Namen und am Punkt auf der Karte – „Parkplatz, (3)“ in der Liste ist die 3 auf der Karte;
       // mit Komma und in Klammern, damit sie nicht wie ein Teil des Namens aussieht

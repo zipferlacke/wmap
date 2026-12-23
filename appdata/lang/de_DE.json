@@ -4914,9 +4914,14 @@
       "status": {
         "always": "Rund um die Uhr geöffnet",
         "open": "Jetzt geöffnet · bis {until}",
-        "off_season": "Geschlossen · geöffnet {when}",
         "next": "Geschlossen · öffnet um {next}",
-        "today_closed": "Heute geschlossen"
+        "open_end": "Jetzt geöffnet",
+        "may_differ": "Feiertag, Zeiten können abweichen",
+        "holiday_closed": "Feiertag · vermutlich geschlossen",
+        "closed": "Geschlossen",
+        "tomorrow": "Geschlossen · öffnet morgen um {next}",
+        "on_day": "Geschlossen · öffnet {day} um {next}",
+        "on_date": "Geschlossen · öffnet wieder am {date}"
       },
       "closed": "geschlossen",
       "all_day": "ganztägig",
@@ -4924,7 +4929,17 @@
       "holiday": "Feiertag",
       "holidays": "Feiertage: {hours}",
       "always": "rund um die Uhr",
-      "school_holidays": "Schulferien"
+      "school_holidays": "Schulferien",
+      "note": {
+        "not_listed": "{name} – Zeiten dafür sind nicht eingetragen",
+        "early": "{name} – schließt oft früher"
+      },
+      "today": "Heute",
+      "probably_closed": "vermutlich geschlossen",
+      "may_differ": "kann abweichen",
+      "add_holidays": "Feiertage eintragen",
+      "checked": "Zuletzt geprüft: {date}",
+      "unchecked": "Zuletzt geprüft: unbekannt"
     },
     "links": {
       "website": "Website",
@@ -5071,5 +5086,31 @@
       "delete_failed": "Löschen ging nicht – es wurde nichts gelöscht. Bitte später noch einmal."
     },
     "bad_request": "nix gefunden... Anfrage falsch"
+  },
+  "holidays": {
+    "new_year": "Neujahr",
+    "epiphany": "Heilige Drei Könige",
+    "orthodox_christmas": "Orthodoxes Weihnachten",
+    "st_joseph": "Josefstag",
+    "maundy_thursday": "Gründonnerstag",
+    "good_friday": "Karfreitag",
+    "holy_saturday": "Karsamstag",
+    "easter": "Ostersonntag",
+    "easter_monday": "Ostermontag",
+    "labour_day": "Tag der Arbeit",
+    "victory_day": "Tag der Befreiung",
+    "ascension": "Christi Himmelfahrt",
+    "pentecost": "Pfingstsonntag",
+    "whit_monday": "Pfingstmontag",
+    "corpus_christi": "Fronleichnam",
+    "midsummer": "Mittsommer",
+    "assumption": "Mariä Himmelfahrt",
+    "all_saints": "Allerheiligen",
+    "armistice": "Waffenstillstandstag",
+    "immaculate_conception": "Mariä Empfängnis",
+    "christmas_eve": "Heiligabend",
+    "christmas": "1. Weihnachtstag",
+    "second_christmas": "2. Weihnachtstag",
+    "new_years_eve": "Silvester"
   }
 }

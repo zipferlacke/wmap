@@ -4688,7 +4688,8 @@
     "changes": {
       "3.1.2": [
         "Finn linjer uten å skrive «buss»: «154», «Göttingen 154» eller «Darmstadt H» foreslår linjen og viser ruten på kartet",
-        "Adresser vises med en gang når du trykker på et hus – rett fra kartet, uten ventetid"
+        "Adresser vises med en gang når du trykker på et hus – rett fra kartet, uten ventetid",
+        "Åpningstider med dato for de neste sju dagene, også på helligdager, i det meste av Europa, USA og Canada. Mangler tidene for en helligdag, står det der"
       ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",
@@ -4915,9 +4916,14 @@
       "status": {
         "always": "Åpent hele døgnet",
         "open": "Åpent nå · til {until}",
-        "off_season": "Stengt · åpent {when}",
         "next": "Stengt · åpner {next}",
-        "today_closed": "Stengt i dag"
+        "open_end": "Åpent nå",
+        "may_differ": "helligdag, tidene kan avvike",
+        "holiday_closed": "Helligdag · sannsynligvis stengt",
+        "closed": "Stengt",
+        "tomorrow": "Stengt · åpner i morgen kl. {next}",
+        "on_day": "Stengt · åpner {day} kl. {next}",
+        "on_date": "Stengt · åpner igjen {date}"
       },
       "closed": "stengt",
       "all_day": "hele dagen",
@@ -4925,7 +4931,17 @@
       "holiday": "helligdag",
       "holidays": "Helligdager: {hours}",
       "always": "hele døgnet",
-      "school_holidays": "skoleferie"
+      "school_holidays": "skoleferie",
+      "note": {
+        "not_listed": "{name} – tidene er ikke oppgitt",
+        "early": "{name} – stenger ofte tidligere"
+      },
+      "today": "I dag",
+      "probably_closed": "sannsynligvis stengt",
+      "may_differ": "kan avvike",
+      "add_holidays": "Legg til helligdager",
+      "checked": "Sist sjekket: {date}",
+      "unchecked": "Sist sjekket: ukjent"
     },
     "links": {
       "website": "Nettsted",
@@ -5072,5 +5088,31 @@
       "delete_failed": "Sletting mislyktes – ingenting ble slettet. Prøv igjen senere."
     },
     "bad_request": "fant ingenting... feil forespørsel"
+  },
+  "holidays": {
+    "new_year": "Nyttårsdag",
+    "epiphany": "Helligtrekongersdag",
+    "orthodox_christmas": "Ortodoks jul",
+    "st_joseph": "Sankt Josefs dag",
+    "maundy_thursday": "Skjærtorsdag",
+    "good_friday": "Langfredag",
+    "holy_saturday": "Påskeaften",
+    "easter": "Første påskedag",
+    "easter_monday": "Andre påskedag",
+    "labour_day": "Arbeidernes dag",
+    "victory_day": "Frigjøringsdag",
+    "ascension": "Kristi himmelfartsdag",
+    "pentecost": "Første pinsedag",
+    "whit_monday": "Andre pinsedag",
+    "corpus_christi": "Kristi legemsfest",
+    "midsummer": "Sankthansdagen",
+    "assumption": "Marias himmelfart",
+    "all_saints": "Allehelgensdag",
+    "armistice": "Våpenhviledagen",
+    "immaculate_conception": "Marias uplettede unnfangelse",
+    "christmas_eve": "Julaften",
+    "christmas": "Første juledag",
+    "second_christmas": "Andre juledag",
+    "new_years_eve": "Nyttårsaften"
   }
 }

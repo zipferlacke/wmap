@@ -4786,7 +4786,8 @@
     "changes": {
       "3.1.2": [
         "Find lines without typing “bus”: “154”, “Göttingen 154” or “Darmstadt H” suggests the line and shows its route on the map",
-        "Addresses appear instantly when you press on a house – straight from the map, without waiting"
+        "Addresses appear instantly when you press on a house – straight from the map, without waiting",
+        "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",
@@ -5013,9 +5014,14 @@
       "status": {
         "always": "Open 24 hours",
         "open": "Open now · until {until}",
-        "off_season": "Closed · open {when}",
         "next": "Closed · opens at {next}",
-        "today_closed": "Closed today"
+        "open_end": "Open now",
+        "may_differ": "public holiday, hours may differ",
+        "holiday_closed": "Public holiday · probably closed",
+        "closed": "Closed",
+        "tomorrow": "Closed · opens tomorrow at {next}",
+        "on_day": "Closed · opens {day} at {next}",
+        "on_date": "Closed · opens again on {date}"
       },
       "closed": "closed",
       "all_day": "all day",
@@ -5023,7 +5029,17 @@
       "holiday": "Public holiday",
       "holidays": "Public holidays: {hours}",
       "always": "24 hours",
-      "school_holidays": "School holidays"
+      "school_holidays": "School holidays",
+      "note": {
+        "not_listed": "{name} – no hours listed for it",
+        "early": "{name} – often closes earlier"
+      },
+      "today": "Today",
+      "probably_closed": "probably closed",
+      "may_differ": "may differ",
+      "add_holidays": "Add holiday hours",
+      "checked": "Last checked: {date}",
+      "unchecked": "Last checked: unknown"
     },
     "links": {
       "website": "Website",
@@ -5170,5 +5186,31 @@
       "delete_failed": "Deleting didn't work – nothing was deleted. Please try again later."
     },
     "bad_request": "Nothing found... bad request"
+  },
+  "holidays": {
+    "new_year": "New Year’s Day",
+    "epiphany": "Epiphany",
+    "orthodox_christmas": "Orthodox Christmas",
+    "st_joseph": "Saint Joseph’s Day",
+    "maundy_thursday": "Maundy Thursday",
+    "good_friday": "Good Friday",
+    "holy_saturday": "Holy Saturday",
+    "easter": "Easter Sunday",
+    "easter_monday": "Easter Monday",
+    "labour_day": "Labour Day",
+    "victory_day": "Victory Day",
+    "ascension": "Ascension Day",
+    "pentecost": "Pentecost",
+    "whit_monday": "Whit Monday",
+    "corpus_christi": "Corpus Christi",
+    "midsummer": "Midsummer Day",
+    "assumption": "Assumption Day",
+    "all_saints": "All Saints’ Day",
+    "armistice": "Armistice Day",
+    "immaculate_conception": "Immaculate Conception",
+    "christmas_eve": "Christmas Eve",
+    "christmas": "Christmas Day",
+    "second_christmas": "Second Day of Christmas",
+    "new_years_eve": "New Year’s Eve"
   }
 }

@@ -230,7 +230,7 @@ export function filterHits(points, shapes = []) {
   const out = points.filter((p) => {
     const tags = parseTags(p.properties.tags);
     const isPriv = accessOf(tags).kind === 'private';
-    const st = openState(tags.opening_hours);
+    const st = openState(tags.opening_hours, null, { point: p.geometry.coordinates, tags });
     if (st) hours = true;
     const isClosed = st?.open === false;
     if (isPriv) priv += 1;
@@ -264,7 +264,7 @@ function filterChips(f, extra = '') {
  */
 export function renderResultList(ul, points, cat, meta, { filter = null, redo = null, extra = '', onExtra = null } = {}) {
   ul.innerHTML = (filter && redo ? filterChips(filter, extra) : '') + points.map((p, i) => {
-    const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name });
+    const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name, point: p.geometry.coordinates });
     const c = cat?.byName ? info.category ?? cat : cat ?? info.category;
     // Der Zugang steht schon als Hinweis da – nicht noch einmal als Angabe
     const known = info.facts.filter((f) => !f.unknown && !f.value.includes('\n') && !(info.access.text && f.label === t('poi.facts.access'))).slice(0, 2).map((f) => f.value);
