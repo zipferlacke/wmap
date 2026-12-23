@@ -3061,7 +3061,7 @@
       "diesel": "Diesel",
       "live": "Prix en direct",
       "closed": "Fermé actuellement",
-      "source": "Source : MTS-K via Tankerkönig"
+      "source": "Source : {source}"
     },
     "charging": {
       "title": "Points de charge",
@@ -4695,6 +4695,9 @@
       "what": "Fermetures et travaux",
       "name": "Gestionnaires des routes",
       "note": "la source figure sur chaque message"
+    },
+    "fuel_eu": {
+      "what": "Prix des carburants en France et en Autriche"
     }
   },
   "map_page": {
@@ -4844,7 +4847,8 @@
         "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service",
         "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie",
         "À pied et à vélo : un avertissement si vous arrivez après le coucher du soleil ; le planificateur indique l’heure limite de départ",
-        "Android Auto : vos premiers favoris sont directement dans la recherche et mènent à l’itinéraire en un geste, même si la carte a été rechargée entre-temps"
+        "Android Auto : vos premiers favoris sont directement dans la recherche et mènent à l’itinéraire en un geste, même si la carte a été rechargée entre-temps",
+        "Prix des carburants en station désormais aussi en France et en Autriche"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",

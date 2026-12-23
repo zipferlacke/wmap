@@ -9,7 +9,7 @@ import * as geocode from '../services/geocode.js';
 import { byId } from '../core/categories.js';
 import { describePoi, poiCard, categoryFor } from '../ui/poi-info.js';
 import * as osm from '../osm/objects.js';
-import { placeMedia, fuelPrices, fuelKey } from '../services/media.js';
+import { placeMedia, fuelPrices } from '../services/media.js';
 import { whenText } from '../services/roads.js';
 import { chargerAt } from '../services/charging.js';
 import { chargerHtml } from './charging.js';
@@ -347,16 +347,16 @@ async function enrich(tags, point, box, signal) {
     // Kaputte Bildlinks still entfernen
     box.querySelector('.place-img')?.addEventListener('error', (e) => e.target.remove());
   })];
-  if (categoryFor(tags)?.id === 'fuel' && fuelKey()) {
+  if (categoryFor(tags)?.id === 'fuel') {
     jobs.push(fuelPrices(point, { signal }).then((pr) => {
       if (signal.aborted || !pr) return;
       const eur = (v) => (typeof v === 'number' && v > 0 ? `${v.toLocaleString(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).replace(/(\d)$/, '<sup>$1</sup>')} ${t('place.fuel.euro')}` : '–');
       box.insertAdjacentHTML('beforeend', `
-        <div class="fuel-prices${pr.open ? '' : ' closed'}">
+        <div class="fuel-prices${pr.open === false ? ' closed' : ''}">
           <div><small>${t('place.fuel.e5')}</small><strong>${eur(pr.e5)}</strong></div>
           <div><small>${t('place.fuel.e10')}</small><strong>${eur(pr.e10)}</strong></div>
           <div><small>${t('place.fuel.diesel')}</small><strong>${eur(pr.diesel)}</strong></div>
-          <p>${pr.open ? t('place.fuel.live') : t('place.fuel.closed')} · ${t('place.fuel.source')}</p>
+          <p>${pr.open === false ? t('place.fuel.closed') : t('place.fuel.live')} · ${t('place.fuel.source', { source: esc(pr.source) })}</p>
         </div>`);
     }).catch(() => {}));
   }

@@ -3172,7 +3172,7 @@
       "diesel": "Diesel",
       "live": "Ceny na żywo",
       "closed": "Teraz zamknięte",
-      "source": "Źródło: MTS-K przez Tankerkönig"
+      "source": "Źródło: {source}"
     },
     "charging": {
       "title": "Punkty ładowania",
@@ -4777,6 +4777,9 @@
       "what": "Zamknięcia i roboty drogowe",
       "name": "Zarządcy dróg",
       "note": "źródło podano przy każdym zgłoszeniu"
+    },
+    "fuel_eu": {
+      "what": "Ceny paliw we Francji i Austrii"
     }
   },
   "map_page": {
@@ -4926,7 +4929,8 @@
         "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek",
         "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Objedź” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa",
         "Pieszo i na rowerze: informacja, gdy dotrzesz po zachodzie słońca; planer tras pokazuje, do kiedy najpóźniej wyruszyć",
-        "Android Auto: pierwsze zakładki są teraz od razu w wyszukiwaniu i jednym dotknięciem prowadzą do trasy, także gdy mapa w aucie wczytała się ponownie"
+        "Android Auto: pierwsze zakładki są teraz od razu w wyszukiwaniu i jednym dotknięciem prowadzą do trasy, także gdy mapa w aucie wczytała się ponownie",
+        "Ceny paliw na stacji teraz także we Francji i Austrii"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

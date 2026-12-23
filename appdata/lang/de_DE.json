@@ -3069,7 +3069,7 @@
       "diesel": "Diesel",
       "live": "Preise live",
       "closed": "Gerade geschlossen",
-      "source": "Quelle: MTS-K über Tankerkönig"
+      "source": "Quelle: {source}"
     },
     "charging": {
       "title": "Ladepunkte",
@@ -4597,6 +4597,9 @@
       "what": "Sperrungen und Baustellen",
       "name": "Straßenverwaltungen der Länder",
       "note": "die Quelle steht an jeder Meldung"
+    },
+    "fuel_eu": {
+      "what": "Spritpreise in Frankreich und Österreich"
     }
   },
   "map_page": {

@@ -3043,7 +3043,7 @@
       "diesel": "Diesel",
       "live": "Priser live",
       "closed": "Stengt akkurat nå",
-      "source": "Kilde: MTS-K via Tankerkönig"
+      "source": "Kilde: {source}"
     },
     "charging": {
       "title": "Ladepunkter",
@@ -4566,6 +4566,9 @@
       "what": "Stengninger og veiarbeid",
       "name": "Veimyndigheter",
       "note": "kilden står ved hver melding"
+    },
+    "fuel_eu": {
+      "what": "Drivstoffpriser i Frankrike og Østerrike"
     }
   },
   "map_page": {
@@ -4715,7 +4718,8 @@
         "Ladestasjoner: filter «fra 50 kW»; effekt og ledige ladepunkter også langs ruten og i bilen; fra bensinstasjoner rett til ladestasjoner",
         "Veistengninger og veiarbeid utenfor motorveien: som kartlag og langs ruten med «Kjør utenom» – store deler av Tyskland, Nederland, Belgia, Luxembourg, Frankrike, Finland og Litauen",
         "Til fots og på sykkel: beskjed hvis du først er fremme etter solnedgang; turplanleggeren viser når du senest må starte",
-        "Android Auto: de første bokmerkene står nå rett i søket og fører til ruten med ett trykk, også om kartet i bilen er lastet på nytt"
+        "Android Auto: de første bokmerkene står nå rett i søket og fører til ruten med ett trykk, også om kartet i bilen er lastet på nytt",
+        "Drivstoffpriser på bensinstasjonen nå også i Frankrike og Østerrike"
       ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",
