@@ -2988,7 +2988,8 @@
       "train": "Zug"
     },
     "place_words": [
-      "in"
+      "in",
+      "bei"
     ]
   },
   "stops": {

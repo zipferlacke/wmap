@@ -1,12 +1,13 @@
 /**
  * Linie aus der Suche: „Bus 11“, „Göttingen Linie 9“, „Darmstadt Bus L“. Der Vorschlag kommt sofort und ohne Anfrage.
+ * Ohne „Bus“ oder „Linie“ („154“, „Göttingen 154“, „Darmstadt H“) nur, wenn davor oder dahinter wirklich ein Ort steht.
  * Das Antippen sucht die Linien dieses Namens in OpenStreetMap (services/transit.js findLines, eine Abfrage mit den
  * Halten, ohne Wege) und zeigt die erste Richtung auf der Karte: Verlauf und Halte mit Zeiten der nächsten Fahrt ab dem
  * ersten Halt (services/timetable departures, tripCourse – einer der drei Fahrplan-Anbieter), sonst der Verlauf aus
  * OpenStreetMap.
  */
 import * as geocode from '../services/geocode.js';
-import { colorOf, findLines, lineStopsHtml, parseLineQuery, transitHtml } from '../services/transit.js';
+import { colorOf, findLines, guessLineQuery, lineStopsHtml, parseLineQuery, transitHtml } from '../services/transit.js';
 import { departures, tripCourse } from '../services/timetable/index.js';
 import { toast } from '../ui/dialogs.js';
 import { $, afterLayout, fitTo } from './core.js';
@@ -80,8 +81,8 @@ async function showLines(query, center) {
   openSheet('lines');
   paint();
   try {
-    let at = center();
-    if (query.place) {
+    let at = query.at ?? center();
+    if (query.place && !query.at) {
       const [f] = await geocode.search(query.place, { center: at, limit: 1 });
       if (!f) { s.list = []; toast(t('search.toast.not_found', { text: query.place })); paint(); return; }
       at = f.geometry.coordinates;
@@ -113,13 +114,39 @@ $('[data-view="lines"] .lines-list').addEventListener('click', (e) => {
   showDirection(id);
 });
 
+const item = (query, center) => ({
+  icon: 'directions_bus', color: '#e03131', title: query.label, type: t('lines.item.type'),
+  subtitle: query.place ? t('lines.item.in_place', { place: query.place }) : t('lines.item.around_here'),
+  run: () => showLines(query, center),
+});
+
 /** Vorschlag für die Suche – oder null, wenn der Text keine Linie meint */
 export function lineItem(text, center) {
   const query = parseLineQuery(text);
+  return query && item(query, center);
+}
+
+/* Orte, die schon nachgeschlagen sind: „Göttingen 1“, „… 15“, „… 154“ fragt nur einmal */
+const towns = new Map();
+const fold = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/** Ist das eine Stadt, ein Dorf oder ein Stadtteil? → { name, at } oder null (Straße, Laden, nichts gefunden) */
+async function town(text, center, signal) {
+  const key = fold(text);
+  if (!towns.has(key)) {
+    const [f] = await geocode.search(text, { center: center(), limit: 1, signal });
+    const p = f?.properties ?? {};
+    const is = (p.osm_key === 'place' || ['city', 'district', 'locality'].includes(p.type)) && p.osm_key !== 'highway' && fold(p.name).startsWith(key);
+    towns.set(key, is ? { name: p.name, at: f.geometry.coordinates } : null);
+  }
+  return towns.get(key);
+}
+
+/** Vorschlag ohne „Bus“ oder „Linie“ im Text („154“, „Göttingen 154“, „Darmstadt H“) – oder null */
+export async function guessedLineItem(text, center, { signal } = {}) {
+  const query = guessLineQuery(text);
   if (!query) return null;
-  return {
-    icon: 'directions_bus', color: '#e03131', title: query.label, type: t('lines.item.type'),
-    subtitle: query.place ? t('lines.item.in_place', { place: query.place }) : t('lines.item.around_here'),
-    run: () => showLines(query, center),
-  };
+  if (!query.place) return item(query, center);
+  const at = await town(query.place, center, signal);
+  return at && item({ ...query, place: at.name, at: at.at }, center);
 }

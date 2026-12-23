@@ -4686,6 +4686,9 @@
       "deny": "Ikke send"
     },
     "changes": {
+      "3.1.2": [
+        "Finn linjer uten å skrive «buss»: «154», «Göttingen 154» eller «Darmstadt H» foreslår linjen og viser ruten på kartet"
+      ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",
         "Kun Tyskland: ladestasjoner med ledige plasser – effekt per kontakt og «x av y ledige»",

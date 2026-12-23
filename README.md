@@ -207,7 +207,9 @@ zur zuvor besuchten Seite zu gehen.
   Orte, POIs, Straßen, Gewässer) und darunter einen Hinweis. Enter in Start oder Ziel nimmt den ersten
   davon. Kostet beim normalen Suchen nichts.
 - **Linie suchen:** „Bus 11“, „Linie9“, „Göttingen Linie 11“, „Darmstadt Bus L“, „S3“ – in der
-  Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). Antippen sucht sie
+  Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). „Bus“ oder „Linie“ kann
+  fehlen: „154“, „Göttingen 154“, „154 in Göttingen“, „Darmstadt H“ – dann nur, wenn der Rest eine Stadt, ein
+  Dorf oder ein Stadtteil ist („Hauptstraße 11“ bleibt eine Adresse, „A7“ und „B27“ sind Straßen). Antippen sucht sie
   in OSM im Umkreis von 30 km um den genannten Ort, sonst um den Standort bzw. die Kartenmitte,
   und behält den Verkehrsverbund der nächsten (`services/transit.js` `findLines`). Die erste
   Richtung liegt gleich auf der Karte, die andere ist wählbar.

@@ -3,7 +3,8 @@
 2. In der Suche steht die Linie als erster Vorschlag.
 3. Antippen (Overpass und Photon nachgestellt): beim Ort gesucht, nur der Verbund der nächsten Linie, erste Richtung auf der Karte,
    die andere Richtung wählbar; Zurück und Schließen räumen die Linie weg.
-4. Nichts gefunden: eine klare Meldung."""
+4. Nichts gefunden: eine klare Meldung.
+5. Ohne „Bus“ oder „Linie“ („154“, „Göttingen 154“, „Darmstadt H“): Vorschlag nur, wenn der Rest ein Ort ist."""
 import sys
 import time
 from common import Browser
@@ -14,6 +15,7 @@ const rel = (id, ref, net, lon, lat, from, to) => ({ type: 'relation', id, cente
 window._asked = [];
 window.fetch = async (u, o) => {
   const url = String(u);
+  if (url.includes('photon') && /q=Haupt/.test(url)) return new Response(JSON.stringify({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [8.6, 49.8] }, properties: { name: 'Hauptstraße', type: 'street', osm_key: 'highway', osm_value: 'residential', osm_type: 'W', osm_id: 2 } }] }));
   if (url.includes('photon')) return new Response(JSON.stringify({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [8.65, 49.87] }, properties: { name: 'Darmstadt', type: 'city', osm_value: 'city', osm_type: 'R', osm_id: 1 } }] }));
   if (o?.body instanceof URLSearchParams) {
     const q = o.body.get('data');
@@ -48,6 +50,14 @@ with Browser(412, 915) as b:
     got = b.js("""return import('./js/services/transit.js').then((t) => Object.fromEntries(arguments[0].map((x) => { const r = t.parseLineQuery(x); return [x, r && [r.ref, r.label, r.place]]; })))""", list(cases))
     for k, v in cases.items():
         ok(f'lesen: {k}', got[k] == v, got[k])
+    guesses = {
+        '154': ['154', ''], 'Göttingen 154': ['154', 'Göttingen'], '154 in Göttingen': ['154', 'Göttingen'], '154 bei Göttingen': ['154', 'Göttingen'],
+        'Darmstadt H': ['H', 'Darmstadt'], 'H Darmstadt': ['H', 'Darmstadt'], 'N7': ['N7', ''], 'A7': None, 'B27': None, '37130': None,
+        'Darmstadt': None, 'Frankfurt am': None, 'Bad Homburg': None, 'Hauptstraße 11': ['11', 'Hauptstraße'],
+    }
+    got = b.js("""return import('./js/services/transit.js').then((t) => Object.fromEntries(arguments[0].map((x) => { const r = t.guessLineQuery(x); return [x, r && [r.ref, r.place]]; })))""", list(guesses))
+    for k, v in guesses.items():
+        ok(f'ohne „Bus“: {k}', got[k] == v, got[k])
     b.js("const t = document.createElement('script'); t.textContent = arguments[0]; document.head.append(t);", FAKE)
     # Module nur aus der Seite holen – import() aus der Sandbox von Selenium startet die App ein zweites Mal
     b.js("""const t = document.createElement('script'); t.type = 'module';
@@ -62,6 +72,10 @@ with Browser(412, 915) as b:
     ok('Vorschlag oben', f == 'Bus 11 / Linie', f)
     f = first('Hauptstraße 11')
     ok('sonst kein Linien-Vorschlag', 'Linie' not in f, f)
+    f = first('Darmstadt H')
+    ok('Ort und Buchstabe', f == 'Linie H / Linie', f)
+    f = first('154')
+    ok('nur die Nummer', f == 'Linie 154 / Linie', f)
     type_('Bus 11')
     pick = lambda: (time.sleep(.5), b.js("document.querySelector('#search-form').requestSubmit();"))
     pick()

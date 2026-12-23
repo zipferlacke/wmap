@@ -4784,6 +4784,9 @@
       "deny": "Don’t send"
     },
     "changes": {
+      "3.1.2": [
+        "Find lines without typing “bus”: “154”, “Göttingen 154” or “Darmstadt H” suggests the line and shows its route on the map"
+      ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",
         "Germany only: charging stations with availability – power per connector and “x of y free”",

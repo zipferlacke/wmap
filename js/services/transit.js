@@ -104,6 +104,25 @@ export function parseLineQuery(text) {
   return null;
 }
 
+/* Ohne „Bus“ oder „Linie“: Nummer („154“, „N7“, „X14“ – „A7“ und „B27“ sind Straßen), hinter oder vor einem Ort auch ein
+   Buchstabe („Darmstadt H“) oder zwei große („AH“) */
+const GUESS_NUMBER = /^(\d{1,4}[a-z]?|(?![ab]\d)[a-z]{1,2}\d{1,3})$/i;
+const isGuess = (w) => GUESS_NUMBER.test(w) || /^([a-z]|[A-Z]{2})$/i.test(w) && (w.length === 1 || w === w.toUpperCase());
+
+/**
+ * Könnte der Text eine Linie meinen, obwohl kein „Bus“ dabeisteht? „154“, „Göttingen 154“, „154 in Göttingen“,
+ * „Darmstadt H“ → wie parseLineQuery oder null. Mit place muss der Aufrufer prüfen, ob es ein Ort ist – „Hauptstraße 11“
+ * sieht genauso aus.
+ */
+export function guessLineQuery(text) {
+  const words = String(text ?? '').trim().split(/\s+/).filter(Boolean);
+  const make = (ref, rest) => ({ ref: ref.toUpperCase(), kinds: null, label: `${t('lines.labels.line')} ${ref.toUpperCase()}`,
+    place: rest.filter((w) => !PLACE_WORDS.has(w.toLowerCase())).join(' ') });
+  if (words.length === 1) return GUESS_NUMBER.test(words[0]) ? make(words[0], []) : null;
+  const q = isGuess(words.at(-1) ?? '') ? make(words.at(-1), words.slice(0, -1)) : isGuess(words[0] ?? '') ? make(words[0], words.slice(1)) : null;
+  return q && q.place.length >= 3 ? q : null;
+}
+
 const LINE_KM = 30;
 const kmTo = (center, e) => (e.center
   ? Math.hypot((e.center.lon - center[0]) * Math.cos(center[1] * Math.PI / 180), e.center.lat - center[1]) * 111.32 : Infinity);

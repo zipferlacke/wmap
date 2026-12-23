@@ -9,6 +9,14 @@
     "messages": [],
     "changelog": [
         {
+            "version": "3.1.2",
+            "date": "2026-12-24",
+            "appVersion": "2.3.1",
+            "changes": [
+                "Linien ohne „Bus“ davor suchen: „154“, „Göttingen 154“ oder „Darmstadt H“ schlägt die Linie vor und zeigt ihren Verlauf auf der Karte"
+            ]
+        },
+        {
             "version": "3.1.1",
             "date": "2026-11-12",
             "appVersion": "2.3.1",
