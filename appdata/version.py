@@ -84,7 +84,8 @@ def app_files():
                     continue
                 # Verweise in wuefl-libs gehen über den Symlink – Pfad über libs/ behalten
                 target = Path(os.path.normpath(f.parent / ref))
-                if target.is_file() and ROOT in target.parents:
+                # os.path.isfile: Path.is_file() bricht vor Python 3.14 bei zu langen Namen ab („File name too long“)
+                if os.path.isfile(target) and ROOT in target.parents:
                     todo.append(target)
     files = sorted(str(p.relative_to(ROOT)) for p in seen)
     # sw.js selbst nicht: Es trägt BUILD, die Prüfsumme über diese Liste
