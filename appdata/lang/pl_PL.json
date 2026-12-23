@@ -4899,7 +4899,8 @@
     },
     "changes": {
       "3.1.2": [
-        "Wyszukiwanie linii bez słowa „autobus”: „154”, „Göttingen 154” lub „Darmstadt H” podpowiada linię i pokazuje jej trasę na mapie"
+        "Wyszukiwanie linii bez słowa „autobus”: „154”, „Göttingen 154” lub „Darmstadt H” podpowiada linię i pokazuje jej trasę na mapie",
+        "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

@@ -13,7 +13,8 @@
             "date": "2026-12-24",
             "appVersion": "2.3.1",
             "changes": [
-                "Linien ohne „Bus“ davor suchen: „154“, „Göttingen 154“ oder „Darmstadt H“ schlägt die Linie vor und zeigt ihren Verlauf auf der Karte"
+                "Linien ohne „Bus“ davor suchen: „154“, „Göttingen 154“ oder „Darmstadt H“ schlägt die Linie vor und zeigt ihren Verlauf auf der Karte",
+                "Lange auf ein Haus gedrückt: Die Adresse steht sofort da, direkt aus der Karte und ohne Wartezeit"
             ]
         },
         {

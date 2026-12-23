@@ -3,6 +3,7 @@
  */
 import { carLink, sendToCar } from '../data/car-link.js';
 import { showHighlight } from '../map/map.js';
+import { tileAddress } from '../map/tile-address.js';
 import * as geocode from '../services/geocode.js';
 import { byId } from '../core/categories.js';
 import { describePoi, poiCard, categoryFor } from '../ui/poi-info.js';
@@ -284,27 +285,43 @@ export function showPoint(point, { fly = false, name = '', zoom = null } = {}) {
   $('[data-view="place"] .place-sub').textContent = t('place.address_searching');
   showLayerInfo(point, $('[data-view="place"] .place-layers'));
   const sub = (text) => { if (state.place === f) $('[data-view="place"] .place-sub').textContent = text; };
-  geocode.reverse(point).then((r) => {
+  const title = (address) => {
+    f.properties.name = address;
+    $('[data-view="place"] .place-title').textContent = address;
+    paintPlaceActions();
+  };
+  // Sofort aus der Kachel der Karte (map/tile-address.js); Postleitzahl und Ort kommen vom Suchdienst nach
+  let local = null, answered = false;
+  const kept = () => (local && !local.sure ? t('map.near_place', { place: `${local.street} ${local.housenumber}` }) : '');
+  const fromTile = name ? Promise.resolve() : tileAddress(map, point).catch(() => null).then((a) => {
+    local = a;
+    if (!a || answered || state.place !== f) return;
+    if (a.sure) { title(`${a.street} ${a.housenumber}`); sub('\u00a0'); } else sub(kept());
+  });
+  geocode.reverse(point).then(async (r) => {
+    // Auf ein Haus gedrückt (Adresse mit Hausnummer höchstens 40 m entfernt)? Ohne zählt die Adresse der Karte – dann
+    // kurz auf sie warten
+    const house = !name && r?.properties.street && r.properties.housenumber && distance(point, r.geometry.coordinates) <= HOUSE_M;
+    if (house) answered = true; else await fromTile;
     if (state.place !== f) return;
-    if (!r) { sub(''); return; }
+    if (!r) { sub(kept()); return; }
     // Adresse als Vorschlag, falls hier ein Ort eingetragen wird
     f.properties._address = r.properties;
     const d = geocode.describe(r);
-    // Auf ein Haus gedrückt (Adresse mit Hausnummer höchstens 40 m entfernt): Die Adresse ist der Titel, der Ort
+    // Haus: Die Adresse ist der Titel, der Ort
     // darunter – auch als Name beim Teilen, Merken und als Wegpunkt. Sonst „Punkt auf der Karte“, „bei …“
     const p = r.properties;
-    const house = !name && p.street && p.housenumber && distance(point, r.geometry.coordinates) <= HOUSE_M;
     if (house) {
       // Nur die Adresse – ein Geschäft im Haus (Name des Treffers) ist nicht das, worauf gedrückt wurde
       const address = geocode.describe({ properties: { ...p, name: undefined } });
-      f.properties.name = address.title;
-      $('[data-view="place"] .place-title').textContent = address.title;
+      title(address.title);
       sub(address.subtitle);
-      paintPlaceActions();
       return;
     }
+    // Der Suchdienst kennt hier kein Haus, die Karte schon: ihre Adresse bleibt, dazu Postleitzahl und Ort
+    if (local?.sure) { sub([p.postcode, p.city ?? p.town ?? p.village].filter(Boolean).join(' ')); return; }
     sub(t('map.near_place', { place: [d.title, d.subtitle].filter(Boolean).join(', ') }));
-  }).catch(() => sub(''));
+  }).catch(async () => { await fromTile; sub(kept()); });
 }
 
 /**

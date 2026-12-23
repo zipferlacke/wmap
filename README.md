@@ -301,6 +301,10 @@ Umschaltung (`services/overpass.js`).
   `geo:`; Google-Kurzlinks (maps.app.goo.gl) löst nur Google auf – dazu ein
   Hinweis. Auch in den Feldern der Routenplanung: eine Koordinate wird
   Wegpunkt. Adressen mit Hausnummer („Weg 1, 2“) bleiben Suche.
+- **Adresse sofort:** Lange auf ein Haus gedrückt, steht Straße und Hausnummer in Millisekunden im Titel
+  (`js/map/tile-address.js`): die nächste Hausnummer aus der Kachel der Karte (Zoom 14, liegt schon im Browser; höchstens 40 m) und die ihr
+  nächste Straße. Liegen zwei Straßen fast gleich nah (Ecke), steht sie nur als „bei …“ darunter. Photon ergänzt
+  Postleitzahl und Ort und berichtigt; ohne Netz bleibt die Adresse aus der Karte.
 - **Koordinaten jedes Orts** stehen im Sheet direkt unter den Knöpfen: Breite/Länge
   und MGRS (das Gitter von NATO, Bundeswehr, Feuerwehr, THW, auf 1 m) – ein
   Tipp kopiert (`paintCoords` in `js/app/place.js`).

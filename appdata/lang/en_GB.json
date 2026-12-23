@@ -4785,7 +4785,8 @@
     },
     "changes": {
       "3.1.2": [
-        "Find lines without typing “bus”: “154”, “Göttingen 154” or “Darmstadt H” suggests the line and shows its route on the map"
+        "Find lines without typing “bus”: “154”, “Göttingen 154” or “Darmstadt H” suggests the line and shows its route on the map",
+        "Addresses appear instantly when you press on a house – straight from the map, without waiting"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",

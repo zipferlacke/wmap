@@ -4816,7 +4816,8 @@
     },
     "changes": {
       "3.1.2": [
-        "Trouver une ligne sans écrire « bus » : « 154 », « Göttingen 154 » ou « Darmstadt H » propose la ligne et affiche son tracé sur la carte"
+        "Trouver une ligne sans écrire « bus » : « 154 », « Göttingen 154 » ou « Darmstadt H » propose la ligne et affiche son tracé sur la carte",
+        "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
