@@ -14,6 +14,8 @@ import { clearPlace, featureFromPoint, showPlace } from './place.js';
 import { clearReach } from './reach.js';
 import { leaveRouteMode } from './route-plan.js';
 import { openSheet, remember } from './views.js';
+import { inGermany } from '../core/region.js';
+import { byId } from '../core/categories.js';
 import { t } from '../core/i18n.js';
 import { chargeFilter, freeChip, runChargers, saveFilter } from './charging.js';
 
@@ -71,10 +73,11 @@ export async function runCategory(cat, placeText = null, { bounds = null, label 
   const redo = () => { if (current_()) runCategory(cat, null, { ...area, push: false }); };
   const charging = cat.id === 'charging';
   // Ladesäulen mit „Nur freie“: aus der Ladesäulen-Datenbank (Belegung), sonst – und wenn sie nicht antwortet – aus der Karte
-  if (charging && chargeFilter.free) {
+  if (charging && (chargeFilter.free || !inGermany(ref))) {
     const onPick = (f) => showPlace(f, { over: true, fly: false });
     if (await runChargers({ cat, ref, view, signal, current: current_, onPick, redo })) return;
-    toast(t('category.charging.failed'));
+    if (!current_()) return;
+    if (inGermany(ref)) toast(t('category.charging.failed'));
   }
   const show = (allShapes, all, final) => {
     all.forEach((p) => { p.properties.dist = distance(ref, p.geometry.coordinates); });
@@ -91,7 +94,9 @@ export async function runCategory(cat, placeText = null, { bounds = null, label 
         : `${t('category.none', { category: cat.label, area: area.label })}${hiddenText}`;
     renderResultList($('.cat-list', view), points.slice(0, 80), cat, (p) => t('category.distance', { distance: fmtDistance(p.properties.dist) }),
       { filter: f, redo: () => { if (state.category?.category === cat) show(allShapes, all, final); },
-        ...(charging ? { extra: freeChip(), onExtra: () => { chargeFilter.free = !chargeFilter.free; saveFilter(); redo(); } } : {}) });
+        ...(charging ? { extra: inGermany(ref) ? freeChip() : '', onExtra: () => { chargeFilter.free = !chargeFilter.free; saveFilter(); redo(); } }
+          // Neben den Tankstellen gleich die Ladesäulen anbieten
+          : cat.id === 'fuel' ? { extra: `<button type="button" class="chip" data-free><span class="msr">ev_station</span> ${esc(byId('charging').label)}</button>`, onExtra: () => runCategory(byId('charging'), null, { ...area }) } : {}) });
   };
 
   // Sofort: die Punkte aus den Kartenkacheln des Suchbereichs – unabhängig
@@ -267,13 +272,13 @@ export function renderResultList(ul, points, cat, meta, { filter = null, redo = 
     const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name, point: p.geometry.coordinates });
     const c = cat?.byName ? info.category ?? cat : cat ?? info.category;
     // Der Zugang steht schon als Hinweis da – nicht noch einmal als Angabe
-    const known = info.facts.filter((f) => !f.unknown && !f.value.includes('\n') && !(info.access.text && f.label === t('poi.facts.access'))).slice(0, 2).map((f) => f.value);
+    const known = info.facts.filter((f) => !f.unknown && !f.value.includes('\n') && !(info.access.text && f.label === t('poi.facts.access'))).slice(0, p.properties.brief ? 0 : 2).map((f) => f.value);
     // Ausgegraut (privat, geschlossen – filterHits): auch in der Liste grau
     const grey = p.properties.color === GREY;
     return `<li${grey ? ' class="hit-muted"' : ''}><button type="button" data-i="${i}">
       <span class="dot msr" style="--c:${grey ? GREY : c?.color ?? '#e8590c'}">${c?.icon ?? 'location_on'}</span>
       <span class="sg-text"><strong>${esc(info.name)}${p.properties.nr ? `, (${p.properties.nr})` : ''}</strong>
-      <small>${esc([meta(p), info.status, info.access.text, ...known].filter(Boolean).join(' · '))}</small></span>
+      <small>${esc([meta(p), p.properties.brief, info.status, info.access.text, ...known].filter(Boolean).join(' · '))}</small></span>
     </button></li>`;
   }).join('');
   ul.onclick = (e) => {

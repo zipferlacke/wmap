@@ -2935,7 +2935,8 @@
       "searching": "Suche freie Ladepunkte …",
       "found_free": "{n} Standorte mit freiem Ladepunkt",
       "none_free": "Kein freier Ladepunkt bis {km} km",
-      "failed": "Belegung nicht erreichbar – Ladesäulen aus der Karte"
+      "failed": "Belegung nicht erreichbar – Ladesäulen aus der Karte",
+      "fast": "ab {kw} kW"
     }
   },
   "lines": {
@@ -3086,7 +3087,8 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Sonstige"
-      }
+      },
+      "source_ocm": "Quelle: Open Charge Map"
     }
   },
   "reach": {
@@ -4089,7 +4091,12 @@
         "elektrotankstelle",
         "wallbox",
         "strom tanken",
-        "elektroauto laden"
+        "elektroauto laden",
+        "etankstelle",
+        "stromtankstelle",
+        "schnelllader",
+        "schnellladesaeule",
+        "eauto laden"
       ]
     },
     "bakery": {
@@ -4582,6 +4589,9 @@
       "what": "Bus & Bahn außerhalb Deutschlands",
       "name": "Transitous",
       "note": "ehrenamtlich, aus offenen Fahrplänen; alle Quellen: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Ladesäulen außerhalb Deutschlands"
     }
   },
   "map_page": {

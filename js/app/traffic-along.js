@@ -9,6 +9,7 @@ import { byId } from '../core/categories.js';
 import { reportsIn, reportsShared } from '../nav/reports.js';
 import { nearestOnLine, simplifyTo, bbox, fmtDistance, fmtClock, esc } from '../core/geo.js';
 import { filterHits, numberHits, renderResultList, tilePointsAlong } from './category.js';
+import { briefChargers } from './charging.js';
 import { $, $$, afterLayout, current, map, state, viewPadding } from './core.js';
 import { showTrafficItem } from './place.js';
 import { computeRoutes } from './route-results.js';
@@ -131,7 +132,10 @@ export async function runAlong(cat) {
     // Der Korridor der vereinfachten Linie ist etwas großzügig – nachschärfen
     const near = points.filter((p) => p.properties.offset <= radius * 1.3);
     const ids = new Set(near.map((p) => p.properties.id));
-    render([...near, ...fromTiles.filter((p) => p.properties.id && !ids.has(p.properties.id))], true);
+    const all = [...near, ...fromTiles.filter((p) => p.properties.id && !ids.has(p.properties.id))];
+    render(all, true);
+    // Ladesäulen: Belegung und Leistung der ersten dazu
+    if (cat.id === 'charging' && await briefChargers(filterHits(all).points, { signal }) && still()) render(all, true);
   } catch (err) {
     if (err.name === 'AbortError') return;
     await instant;

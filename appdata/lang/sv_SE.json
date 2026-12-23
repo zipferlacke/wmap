@@ -2901,7 +2901,8 @@
       "found_free": "{n} platser med ledig laddpunkt",
       "none_free": "Ingen ledig laddpunkt inom {km} km",
       "found": "{n} platser {area}",
-      "failed": "Beläggning ej tillgänglig – laddare från kartan"
+      "failed": "Beläggning ej tillgänglig – laddare från kartan",
+      "fast": "från {kw} kW"
     }
   },
   "lines": {
@@ -3061,7 +3062,8 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Övriga"
-      }
+      },
+      "source_ocm": "Källa: Open Charge Map"
     }
   },
   "reach": {
@@ -4067,7 +4069,8 @@
         "elbilsladdning",
         "ladda elbil",
         "ladda bilen",
-        "wallbox"
+        "wallbox",
+        "snabbladdare"
       ]
     },
     "bakery": {
@@ -4584,6 +4587,9 @@
       "what": "Kollektivtrafik utanför Tyskland",
       "name": "Transitous",
       "note": "drivs av frivilliga med öppna tidtabeller; källor: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Laddstationer utanför Tyskland"
     }
   },
   "map_page": {
@@ -4725,7 +4731,8 @@
         "”Göttingen Bus 154” eller ”Darmstadt Bus H” hittar nu linjen pålitligt: ur tidtabellen, med sträckning, alla hållplatser och tider för nästa tur",
         "Adresser visas direkt när du trycker på ett hus – rakt från kartan, utan väntetid",
         "Öppettider med datum för de kommande sju dagarna, även på helgdagar, i större delen av Europa, USA och Kanada. Saknas tiderna för en helgdag står det där",
-        "Avgångar, turer och resor med kollektivtrafik finns nu även i större delen av Europa, USA och många andra länder (via Transitous)"
+        "Avgångar, turer och resor med kollektivtrafik finns nu även i större delen av Europa, USA och många andra länder (via Transitous)",
+        "Laddstationer: filter ”från 50 kW”; effekt och lediga laddpunkter även längs rutten och i bilen; från bensinstationer direkt till laddstationer"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",

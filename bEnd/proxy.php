@@ -55,6 +55,13 @@ const PROXY = [
         'key' => ['name' => 'efa_bw', 'xml' => 'RequestorRef'],
         'timeout' => 15, 'cache' => 20,
     ],
+    // Open Charge Map: Ladesäulen außerhalb Deutschlands (Stecker, Leistung), Schlüssel kostenlos: openchargemap.org
+    'ocm' => [
+        'paths' => ['v3/poi'],
+        'servers' => ['https://api.openchargemap.io'],
+        'key' => ['name' => 'openchargemap', 'param' => 'key'],
+        'timeout' => 12, 'cache' => 3600,
+    ],
     // Beispiel mit Schlüssel (noch nicht freigeschaltet):
     // 'tankerkoenig' => ['paths' => ['json/list.php'], 'servers' => ['https://creativecommons.tankerkoenig.de'],
     //                    'key' => ['name' => 'tankerkoenig', 'param' => 'apikey']],

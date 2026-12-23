@@ -206,6 +206,11 @@ zur zuvor besuchten Seite zu gehen.
   einer Fehlermeldung Namen aus dem geladenen Kartenausschnitt (`mapPlaces` in `js/app/search.js` –
   Orte, POIs, Straßen, Gewässer) und darunter einen Hinweis. Enter in Start oder Ziel nimmt den ersten
   davon. Kostet beim normalen Suchen nichts.
+- **Ladesäulen** (Kategorie, neben den Tankstellen – dort führt ein Chip direkt hin): In Deutschland mit Belegung aus der
+  Ladesäulen-Datenbank der MobiData BW (offen, ohne Schlüssel; `js/services/charging.js`), Filter „Nur freie“, „ab 50 kW“
+  und Stecker. „Entlang der Route“ und im Auto stehen Leistung und freie Ladepunkte an den ersten zwölf. Außerhalb
+  Deutschlands kommen Leistung und Stecker von Open Charge Map, wenn in `bEnd/keys.php` ein (kostenloser) Schlüssel steht
+  (`'openchargemap' => '…'`), sonst aus OpenStreetMap; die Belegung meldet dort niemand in einer gemeinsamen Quelle.
 - **Linie suchen:** „Bus 11“, „Linie9“, „Göttingen Bus 154“, „Göttingen Linie 154“, „Darmstadt Bus H“, „S3“ – in der
   Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). Antippen sucht sie beim genannten Ort,
   sonst um den Standort bzw. die Kartenmitte (`services/transit.js` `findLines`), und zeigt die erste Richtung gleich

@@ -2902,7 +2902,8 @@
       "found_free": "{n} steder med ledig ladepunkt",
       "none_free": "Ingen ledig ladepunkt innen {km} km",
       "found": "{n} steder {area}",
-      "failed": "Belegg ikke tilgjengelig – ladere fra kartet"
+      "failed": "Belegg ikke tilgjengelig – ladere fra kartet",
+      "fast": "fra {kw} kW"
     }
   },
   "lines": {
@@ -3060,7 +3061,8 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Andre"
-      }
+      },
+      "source_ocm": "Kilde: Open Charge Map"
     }
   },
   "reach": {
@@ -4064,7 +4066,9 @@
         "hurtiglader",
         "elbil lading",
         "lading",
-        "strøm"
+        "strøm",
+        "lynlader",
+        "ladestasjoner"
       ]
     },
     "bakery": {
@@ -4554,6 +4558,9 @@
       "what": "Kollektivtransport utenfor Tyskland",
       "name": "Transitous",
       "note": "drevet av frivillige med åpne rutetider; kilder: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Ladestasjoner utenfor Tyskland"
     }
   },
   "map_page": {
@@ -4695,7 +4702,8 @@
         "«Göttingen Bus 154» eller «Darmstadt Bus H» finner nå linjen pålitelig: fra rutetabellen, med trasé, alle stopp og tidene for neste tur",
         "Adresser vises med en gang når du trykker på et hus – rett fra kartet, uten ventetid",
         "Åpningstider med dato for de neste sju dagene, også på helligdager, i det meste av Europa, USA og Canada. Mangler tidene for en helligdag, står det der",
-        "Avganger, turer og forbindelser med kollektivtransport finnes nå også i det meste av Europa, USA og mange andre land (via Transitous)"
+        "Avganger, turer og forbindelser med kollektivtransport finnes nå også i det meste av Europa, USA og mange andre land (via Transitous)",
+        "Ladestasjoner: filter «fra 50 kW»; effekt og ledige ladepunkter også langs ruten og i bilen; fra bensinstasjoner rett til ladestasjoner"
       ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",

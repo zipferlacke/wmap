@@ -3031,7 +3031,8 @@
       "found_free": "{n} lokalizacji z wolnym punktem ładowania",
       "none_free": "Brak wolnego punktu ładowania w promieniu {km} km",
       "found": "{n} lokalizacji {area}",
-      "failed": "Zajętość niedostępna – ładowarki z mapy"
+      "failed": "Zajętość niedostępna – ładowarki z mapy",
+      "fast": "od {kw} kW"
     }
   },
   "lines": {
@@ -3189,7 +3190,8 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Inne"
-      }
+      },
+      "source_ocm": "Źródło: Open Charge Map"
     }
   },
   "reach": {
@@ -4222,7 +4224,8 @@
         "ładowarka samochodowa",
         "wallbox",
         "naładować auto",
-        "ładowanie samochodu elektrycznego"
+        "ładowanie samochodu elektrycznego",
+        "szybka ładowarka"
       ]
     },
     "bakery": {
@@ -4766,6 +4769,9 @@
       "what": "Transport publiczny poza Niemcami",
       "name": "Transitous",
       "note": "prowadzone przez wolontariuszy, z otwartych rozkładów; źródła: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Ładowarki poza Niemcami"
     }
   },
   "map_page": {
@@ -4907,7 +4913,8 @@
         "„Göttingen Bus 154” lub „Darmstadt Bus H” teraz niezawodnie znajduje linię: z rozkładu, z trasą, wszystkimi przystankami i godzinami najbliższego kursu",
         "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
         "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
-        "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)"
+        "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
+        "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

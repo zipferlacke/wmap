@@ -2899,7 +2899,8 @@
       "searching": "Søger efter ledige ladepunkter …",
       "found_free": "{n} steder med ledigt ladepunkt",
       "none_free": "Intet ledigt ladepunkt inden for {km} km",
-      "failed": "Belægning ikke tilgængelig – ladere fra kortet"
+      "failed": "Belægning ikke tilgængelig – ladere fra kortet",
+      "fast": "fra {kw} kW"
     }
   },
   "lines": {
@@ -3057,7 +3058,8 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Andre"
-      }
+      },
+      "source_ocm": "Kilde: Open Charge Map"
     }
   },
   "reach": {
@@ -4066,7 +4068,9 @@
         "elbil opladning",
         "oplade elbil",
         "wallbox",
-        "lade elbil"
+        "lade elbil",
+        "lynlader",
+        "hurtiglader"
       ]
     },
     "bakery": {
@@ -4607,6 +4611,9 @@
       "what": "Kollektiv trafik uden for Tyskland",
       "name": "Transitous",
       "note": "drevet af frivillige med åbne køreplaner; kilder: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Ladestandere uden for Tyskland"
     }
   },
   "map_page": {
@@ -4748,7 +4755,8 @@
         "„Göttingen Bus 154“ eller „Darmstadt Bus H“ finder nu linjen pålideligt: fra køreplanen, med rute, alle stop og tider for næste tur",
         "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
         "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
-        "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)"
+        "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)",
+        "Ladestandere: filter „fra 50 kW“; effekt og ledige ladepunkter også langs ruten og i bilen; fra tankstationer direkte til ladestandere"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",

@@ -23,6 +23,7 @@ import { byId, matchCategory } from '../core/categories.js';
 import * as geocode from '../services/geocode.js';
 import * as overpass from '../services/overpass.js';
 import * as osm from '../osm/objects.js';
+import { briefChargers } from '../app/charging.js';
 import { describePoi, categoryFor } from '../ui/poi-info.js';
 import { places, PLACE_KINDS } from '../data/saved.js';
 import { recent, tours } from '../data/store.js';
@@ -205,7 +206,7 @@ async function catRows(cat, points) {
       // mit Komma und in Klammern, damit sie nicht wie ein Teil des Namens aussieht
       return {
         key: keep(f), nr: i + 1, title: `${info.name}, (${i + 1})`, icon: cat.icon, color: cat.color, point: p.geometry.coordinates, dist: m,
-        sub: [fmtDistance(m), info.status].filter(Boolean).join(' · '), rest: info.status ?? '',
+        sub: [fmtDistance(m), p.properties.brief, info.status].filter(Boolean).join(' · '), rest: [p.properties.brief, info.status].filter(Boolean).join(' · '),
       };
     });
   // Die nächsten drei mit der Strecke auf der Straße, die übrigen mit „≈“ und Luftlinie
@@ -268,6 +269,11 @@ async function category(id) {
     if (signal.aborted) return;
     const ids = new Set(points.map((p) => p.properties.id));
     const all = [...points, ...tiles.filter((p) => p.properties.id && !ids.has(p.properties.id))];
+    if (cat.id === 'charging') {
+      // Belegung und Leistung der nächsten zwölf – so weit reicht die Liste im Auto
+      const ref = here();
+      await briefChargers([...all].sort((a, b) => distance(ref, a.geometry.coordinates) - distance(ref, b.geometry.coordinates)), { signal });
+    }
     const rows = await catRows(cat, all);
     if (signal.aborted) return;
     showHl({ shapes });

@@ -2908,7 +2908,8 @@
       "searching": "Looking for free charging points …",
       "found_free": "{n} locations with a free charging point",
       "none_free": "No free charging point within {km} km",
-      "failed": "Occupancy unavailable – chargers from the map"
+      "failed": "Occupancy unavailable – chargers from the map",
+      "fast": "{kw} kW and up"
     }
   },
   "lines": {
@@ -3072,7 +3073,8 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Other"
-      }
+      },
+      "source_ocm": "Source: Open Charge Map"
     }
   },
   "reach": {
@@ -4084,7 +4086,11 @@
         "charge point",
         "electric car charging",
         "wallbox",
-        "ev charging"
+        "ev charging",
+        "ev station",
+        "rapid charger",
+        "fast charger",
+        "supercharger"
       ]
     },
     "bakery": {
@@ -4652,6 +4658,9 @@
       "what": "Public transport outside Germany",
       "name": "Transitous",
       "note": "run by volunteers from open timetables; all sources: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Charging stations outside Germany"
     }
   },
   "map_page": {
@@ -4793,7 +4802,8 @@
         "“Göttingen Bus 154” or “Darmstadt Bus H” now reliably finds the line: from the timetable, with its route, all stops and the times of the next trip",
         "Addresses appear instantly when you press on a house – straight from the map, without waiting",
         "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
-        "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)"
+        "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)",
+        "Charging stations: “50 kW and up” filter; power and free charge points now also along the route and in the car; one tap from petrol stations to charging stations"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",

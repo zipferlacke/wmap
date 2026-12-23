@@ -2919,7 +2919,8 @@
       "searching": "Recherche de points de charge libres …",
       "found_free": "{n} sites avec un point de charge libre",
       "none_free": "Aucun point de charge libre à moins de {km} km",
-      "failed": "Occupation indisponible – bornes de la carte"
+      "failed": "Occupation indisponible – bornes de la carte",
+      "fast": "dès {kw} kW"
     }
   },
   "lines": {
@@ -3078,7 +3079,8 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Autres"
-      }
+      },
+      "source_ocm": "Source : Open Charge Map"
     }
   },
   "reach": {
@@ -4101,7 +4103,9 @@
         "point de charge",
         "wallbox",
         "recharger voiture électrique",
-        "recharge électrique"
+        "recharge électrique",
+        "borne rapide",
+        "superchargeur"
       ]
     },
     "bakery": {
@@ -4683,6 +4687,9 @@
       "what": "Transports en commun hors d’Allemagne",
       "name": "Transitous",
       "note": "géré par des bénévoles à partir d’horaires ouverts ; sources : transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Bornes de recharge hors d’Allemagne"
     }
   },
   "map_page": {
@@ -4824,7 +4831,8 @@
         "« Göttingen Bus 154 » ou « Darmstadt Bus H » trouve désormais la ligne à coup sûr : à partir des horaires, avec le tracé, tous les arrêts et les heures du prochain trajet",
         "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
         "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
-        "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)"
+        "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",
+        "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
