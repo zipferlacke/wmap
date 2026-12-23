@@ -3167,7 +3167,7 @@
     }
   },
   "traffic": {
-    "title": "Trafikläge motorväg",
+    "title": "Trafikläget",
     "blocked": "Helt avstängd",
     "source": "Källa: Autobahn GmbH des Bundes",
     "closures": {
@@ -4590,6 +4590,11 @@
     },
     "ocm": {
       "what": "Laddstationer utanför Tyskland"
+    },
+    "roads": {
+      "what": "Avstängningar och vägarbeten",
+      "name": "Väghållare",
+      "note": "källan anges vid varje meddelande"
     }
   },
   "map_page": {
@@ -4680,7 +4685,11 @@
       "none": "Inga ännu – under ”Hantera” finns geologi, flygbilder och mer."
     },
     "manage": "Hantera",
-    "button": "Lager: satellit, vandringsleder, plugin"
+    "button": "Lager: satellit, vandringsleder, plugin",
+    "roads": {
+      "title": "Avstängningar & vägarbeten",
+      "hint": "Delar av Tyskland, Nederländerna, Belgien, Frankrike …"
+    }
   },
   "news": {
     "message_title": "Nyhet",
@@ -4732,7 +4741,8 @@
         "Adresser visas direkt när du trycker på ett hus – rakt från kartan, utan väntetid",
         "Öppettider med datum för de kommande sju dagarna, även på helgdagar, i större delen av Europa, USA och Kanada. Saknas tiderna för en helgdag står det där",
         "Avgångar, turer och resor med kollektivtrafik finns nu även i större delen av Europa, USA och många andra länder (via Transitous)",
-        "Laddstationer: filter ”från 50 kW”; effekt och lediga laddpunkter även längs rutten och i bilen; från bensinstationer direkt till laddstationer"
+        "Laddstationer: filter ”från 50 kW”; effekt och lediga laddpunkter även längs rutten och i bilen; från bensinstationer direkt till laddstationer",
+        "Avstängda vägar och vägarbeten utanför motorvägen: som kartlager och längs rutten med ”Kör runt” – stora delar av Tyskland, Nederländerna, Belgien, Luxemburg, Frankrike, Finland och Litauen"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",
@@ -5157,5 +5167,15 @@
     "christmas": "Juldagen",
     "second_christmas": "Annandag jul",
     "new_years_eve": "Nyårsafton"
+  },
+  "roads": {
+    "when": {
+      "until": "till {to}",
+      "from": "från {from}",
+      "span": "{from} till {to}"
+    },
+    "source": "Källa: {source}",
+    "failed": "Avstängningar kan inte hämtas just nu ({error})",
+    "zoom_in": "Zooma in för att se avstängningar"
   }
 }

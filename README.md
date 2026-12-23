@@ -206,6 +206,17 @@ zur zuvor besuchten Seite zu gehen.
   einer Fehlermeldung Namen aus dem geladenen Kartenausschnitt (`mapPlaces` in `js/app/search.js` –
   Orte, POIs, Straßen, Gewässer) und darunter einen Hinweis. Enter in Start oder Ziel nimmt den ersten
   davon. Kostet beim normalen Suchen nichts.
+- **Sperrungen & Baustellen** abseits der Autobahn (`bEnd/roads.php`, `js/services/roads.js`): offene Daten der
+  Straßenverwaltungen, kostenlos und ohne Schlüssel – Baden-Württemberg, Schleswig-Holstein, Niedersachsen
+  (Bundesstraßen), Mecklenburg-Vorpommern, Hamburg, Berlin, Brandenburg, Sachsen, Sachsen-Anhalt, München, Köln, die Niederlande,
+  Flandern, Luxemburg, Frankreich (mautfreie Nationalstraßen), Finnland und Litauen.
+  - **Auf der Karte:** Ebenen-Menü → „Sperrungen & Baustellen“, ab Zoom 10; Geplantes (14 Tage) blass. Antippen zeigt
+    Grund, Zeitraum, Umleitung und Quelle.
+  - **Auf der Route** (Auto): steht unter „Verkehrslage“, zusammen mit der Autobahn. „Vollsperrung“ heißt es nur, wenn ein
+    Stück der Route auf der gesperrten Strecke liegt, die Richtung stimmt und sie zur Ankunftszeit gilt (Nachtsperrungen);
+    **Umfahren** rechnet die Route darum herum. Unsichere Meldungen (`soft`) werden nur gezeigt.
+  - **Server:** holt eine Quelle erst, wenn jemand in ihre Gegend schaut, und hebt sie 10–60 Minuten auf (`bEnd/data/roads/`).
+    `roads.php?status` zeigt Stand und Fehler je Quelle. Kein Cronjob. Neue Quelle: ein Eintrag in `ROADS`.
 - **Ladesäulen** (Kategorie, neben den Tankstellen – dort führt ein Chip direkt hin): In Deutschland mit Belegung aus der
   Ladesäulen-Datenbank der MobiData BW (offen, ohne Schlüssel; `js/services/charging.js`), Filter „Nur freie“, „ab 50 kW“
   und Stecker. „Entlang der Route“ und im Auto stehen Leistung und freie Ladepunkte an den ersten zwölf. Außerhalb

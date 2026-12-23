@@ -3166,7 +3166,7 @@
     }
   },
   "traffic": {
-    "title": "Trafikkstatus motorvei",
+    "title": "Trafikk",
     "blocked": "Full stenging",
     "source": "Kilde: Autobahn GmbH des Bundes",
     "closures": {
@@ -4561,6 +4561,11 @@
     },
     "ocm": {
       "what": "Ladestasjoner utenfor Tyskland"
+    },
+    "roads": {
+      "what": "Stengninger og veiarbeid",
+      "name": "Veimyndigheter",
+      "note": "kilden står ved hver melding"
     }
   },
   "map_page": {
@@ -4651,7 +4656,11 @@
       "none": "Ingen ennå – under «Administrer» finner du geologi, flybilder og mer."
     },
     "manage": "Administrer",
-    "button": "Lag: satellitt, turstier, plugins"
+    "button": "Lag: satellitt, turstier, plugins",
+    "roads": {
+      "title": "Stengninger & veiarbeid",
+      "hint": "Deler av Tyskland, Nederland, Belgia, Frankrike …"
+    }
   },
   "news": {
     "message_title": "Nyhet",
@@ -4703,7 +4712,8 @@
         "Adresser vises med en gang når du trykker på et hus – rett fra kartet, uten ventetid",
         "Åpningstider med dato for de neste sju dagene, også på helligdager, i det meste av Europa, USA og Canada. Mangler tidene for en helligdag, står det der",
         "Avganger, turer og forbindelser med kollektivtransport finnes nå også i det meste av Europa, USA og mange andre land (via Transitous)",
-        "Ladestasjoner: filter «fra 50 kW»; effekt og ledige ladepunkter også langs ruten og i bilen; fra bensinstasjoner rett til ladestasjoner"
+        "Ladestasjoner: filter «fra 50 kW»; effekt og ledige ladepunkter også langs ruten og i bilen; fra bensinstasjoner rett til ladestasjoner",
+        "Veistengninger og veiarbeid utenfor motorveien: som kartlag og langs ruten med «Kjør utenom» – store deler av Tyskland, Nederland, Belgia, Luxembourg, Frankrike, Finland og Litauen"
       ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",
@@ -5128,5 +5138,15 @@
     "christmas": "Første juledag",
     "second_christmas": "Andre juledag",
     "new_years_eve": "Nyttårsaften"
+  },
+  "roads": {
+    "when": {
+      "until": "til {to}",
+      "from": "fra {from}",
+      "span": "{from} til {to}"
+    },
+    "source": "Kilde: {source}",
+    "failed": "Stengninger er ikke tilgjengelige nå ({error})",
+    "zoom_in": "Zoom inn for å se stengninger"
   }
 }

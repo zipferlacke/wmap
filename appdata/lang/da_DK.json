@@ -3163,7 +3163,7 @@
     }
   },
   "traffic": {
-    "title": "Trafikforhold motorvej",
+    "title": "Trafik",
     "blocked": "Fuld spærring",
     "source": "Kilde: Autobahn GmbH des Bundes",
     "closures": {
@@ -4614,6 +4614,11 @@
     },
     "ocm": {
       "what": "Ladestandere uden for Tyskland"
+    },
+    "roads": {
+      "what": "Spærringer og vejarbejde",
+      "name": "Vejmyndigheder",
+      "note": "kilden står ved hver melding"
     }
   },
   "map_page": {
@@ -4704,7 +4709,11 @@
       "none": "Ingen endnu – under „Administrer“ finder du geologi, luftfotos og mere."
     },
     "manage": "Administrer",
-    "button": "Lag: satellit, vandrestier, plugins"
+    "button": "Lag: satellit, vandrestier, plugins",
+    "roads": {
+      "title": "Spærringer & vejarbejde",
+      "hint": "Dele af Tyskland, Nederlandene, Belgien, Frankrig …"
+    }
   },
   "news": {
     "message_title": "Nyhed",
@@ -4756,7 +4765,8 @@
         "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
         "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
         "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)",
-        "Ladestandere: filter „fra 50 kW“; effekt og ledige ladepunkter også langs ruten og i bilen; fra tankstationer direkte til ladestandere"
+        "Ladestandere: filter „fra 50 kW“; effekt og ledige ladepunkter også langs ruten og i bilen; fra tankstationer direkte til ladestandere",
+        "Vejspærringer og vejarbejde uden for motorvejen: som kortlag og langs ruten med „Kør udenom“ – store dele af Tyskland, Nederlandene, Belgien, Luxembourg, Frankrig, Finland og Litauen"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",
@@ -5181,5 +5191,15 @@
     "christmas": "Juledag",
     "second_christmas": "2. juledag",
     "new_years_eve": "Nytårsaften"
+  },
+  "roads": {
+    "when": {
+      "until": "til {to}",
+      "from": "fra {from}",
+      "span": "{from} til {to}"
+    },
+    "source": "Kilde: {source}",
+    "failed": "Spærringer kan ikke hentes lige nu ({error})",
+    "zoom_in": "Zoom ind for at se spærringer"
   }
 }

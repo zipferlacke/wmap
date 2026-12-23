@@ -3297,7 +3297,7 @@
     }
   },
   "traffic": {
-    "title": "Sytuacja na autostradach",
+    "title": "Sytuacja na drodze",
     "blocked": "Całkowite zamknięcie",
     "source": "Źródło: Autobahn GmbH des Bundes",
     "closures": {
@@ -4772,6 +4772,11 @@
     },
     "ocm": {
       "what": "Ładowarki poza Niemcami"
+    },
+    "roads": {
+      "what": "Zamknięcia i roboty drogowe",
+      "name": "Zarządcy dróg",
+      "note": "źródło podano przy każdym zgłoszeniu"
     }
   },
   "map_page": {
@@ -4862,7 +4867,11 @@
       "none": "Jeszcze brak – w „Zarządzaj” znajdziesz geologię, zdjęcia lotnicze i więcej."
     },
     "manage": "Zarządzaj",
-    "button": "Warstwy: satelita, szlaki piesze, wtyczki"
+    "button": "Warstwy: satelita, szlaki piesze, wtyczki",
+    "roads": {
+      "title": "Zamknięcia i roboty drogowe",
+      "hint": "Części Niemiec, Holandia, Belgia, Francja …"
+    }
   },
   "news": {
     "message_title": "Nowość",
@@ -4914,7 +4923,8 @@
         "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
         "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
         "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
-        "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek"
+        "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek",
+        "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Omiń” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
@@ -5351,5 +5361,15 @@
     "christmas": "Boże Narodzenie",
     "second_christmas": "Drugi dzień Świąt",
     "new_years_eve": "Sylwester"
+  },
+  "roads": {
+    "when": {
+      "until": "do {to}",
+      "from": "od {from}",
+      "span": "{from} do {to}"
+    },
+    "source": "Źródło: {source}",
+    "failed": "Zamknięcia chwilowo niedostępne ({error})",
+    "zoom_in": "Przybliż mapę, aby zobaczyć zamknięcia"
   }
 }

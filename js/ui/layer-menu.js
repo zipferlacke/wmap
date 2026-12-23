@@ -6,7 +6,7 @@
  *                obenauf, Häuser mit Luftbild auf dem Dach)
  *   Schwerpunkt  Wandern & Rad: große Straßen treten zurück, Wanderwege und
  *                Relief treten hervor
- *   Ebenen       Relief, Wander-, Rad- und MTB-Wege (Waymarked Trails)
+ *   Ebenen       Relief, Sperrungen & Baustellen (app/roads-layer.js), Wander-, Rad- und MTB-Wege (Waymarked Trails)
  *   Eigene       eigene Ebenen und Plugins (IndexedDB, map/layers.js) an/aus –
  *                alles Weitere (holen, eigene Quelle, Deckkraft) unter
  *                „Verwalten“ auf der Plugins-Seite
@@ -21,7 +21,7 @@ import { esc } from '../core/geo.js';
 import { t } from '../core/i18n.js';
 
 const KEY = 'wmap.layers';
-const DEFAULT = { base: 'map', focus: false, relief: true, hiking: false, cycling: false, mtb: false };
+const DEFAULT = { base: 'map', focus: false, relief: true, hiking: false, cycling: false, mtb: false, roads: false };
 
 const EOX = t('layers_menu.attribution.satellite');
 
@@ -139,7 +139,10 @@ export function mountLayerMenu(map, { toast = () => {} } = {}) {
     for (const l of shown) showLayer(map, l, { before: appLayer() });
   }
 
-  function applyAll() { applyBase(); applyTrails(); applyFocus(); }
+  // Sperrungen und Baustellen zeichnet app/roads-layer.js
+  const applyRoads = () => dispatchEvent(new CustomEvent('wmap:roads', { detail: state.roads }));
+
+  function applyAll() { applyBase(); applyTrails(); applyFocus(); applyRoads(); }
 
   /* ── Knopf und Menü ───────────────────────────────────────────────────── */
 
@@ -187,6 +190,7 @@ export function mountLayerMenu(map, { toast = () => {} } = {}) {
       ${check('focus', state.focus, 'hiking', t('layers_menu.focus.title'), t('layers_menu.focus.hint'))}
       <h4>${t('layers_menu.title')}</h4>
       ${check('relief', state.relief || state.focus, 'terrain', t('layers_menu.relief.title'), t('layers_menu.relief.hint'))}
+      ${check('roads', state.roads, 'block', t('layers_menu.roads.title'), t('layers_menu.roads.hint'))}
       ${Object.entries(TRAILS).map(([k, trail]) => check(k, state[k] || (state.focus && k === 'hiking'), trail.icon, trail.label, t('layers_menu.trails.hint'))).join('')}
       <h4>${t('layers_menu.own.title')}</h4>
       ${own.length ? own.map((l) => check(`own:${l.id}`, l.onMain && l.visible, l.raster ? 'grid_on' : 'scatter_plot', esc(l.name),

@@ -3192,7 +3192,7 @@
     }
   },
   "traffic": {
-    "title": "Verkehrslage Autobahn",
+    "title": "Verkehrslage",
     "blocked": "Vollsperrung",
     "source": "Quelle: Autobahn GmbH des Bundes",
     "closures": {
@@ -4592,6 +4592,11 @@
     },
     "ocm": {
       "what": "Ladesäulen außerhalb Deutschlands"
+    },
+    "roads": {
+      "what": "Sperrungen und Baustellen",
+      "name": "Straßenverwaltungen der Länder",
+      "note": "die Quelle steht an jeder Meldung"
     }
   },
   "map_page": {
@@ -4682,7 +4687,11 @@
       "none": "Noch keine – unter „Verwalten“ gibt es Geologie, Luftbilder und mehr."
     },
     "manage": "Verwalten",
-    "button": "Ebenen: Satellit, Wanderwege, Plugins"
+    "button": "Ebenen: Satellit, Wanderwege, Plugins",
+    "roads": {
+      "title": "Sperrungen & Baustellen",
+      "hint": "Teile Deutschlands, Niederlande, Belgien, Frankreich …"
+    }
   },
   "news": {
     "message_title": "Neuigkeit",
@@ -5127,5 +5136,15 @@
     "christmas": "1. Weihnachtstag",
     "second_christmas": "2. Weihnachtstag",
     "new_years_eve": "Silvester"
+  },
+  "roads": {
+    "when": {
+      "until": "bis {to}",
+      "from": "ab {from}",
+      "span": "{from} bis {to}"
+    },
+    "source": "Quelle: {source}",
+    "failed": "Sperrungen gerade nicht abrufbar ({error})",
+    "zoom_in": "Sperrungen erscheinen, wenn du näher heranzoomst"
   }
 }

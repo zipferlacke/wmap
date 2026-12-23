@@ -60,7 +60,7 @@ export async function computeRoutes() {
     const routes = PROFILES[state.profile].transit
       ? await journeys(points[0], points.at(-1), { ...transitWhen(), classes: transitClasses(), change: prefs.change, fastest: prefs.fastest, signal, feature: 'transit_route' })
       : await getRoutes(drive, state.profile, {
-        highways: prefs.highways, avoid: state.avoid.map((p) => avoidRing(p)), signal,
+        highways: prefs.highways, avoid: state.avoid.map((p) => avoidRing(p, p.m)), signal,
       });
     if (signal.aborted) return;
     state.points = points;

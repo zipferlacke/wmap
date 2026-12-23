@@ -10,6 +10,7 @@ import { byId } from '../core/categories.js';
 import { describePoi, poiCard, categoryFor } from '../ui/poi-info.js';
 import * as osm from '../osm/objects.js';
 import { placeMedia, fuelPrices, fuelKey } from '../services/media.js';
+import { whenText } from '../services/roads.js';
 import { chargerAt } from '../services/charging.js';
 import { chargerHtml } from './charging.js';
 import { isStop } from '../services/transit.js';
@@ -405,21 +406,23 @@ $('.nearby').addEventListener('click', (e) => {
 
 
 /** Meldung der Autobahn GmbH im Sheet: Art, Abschnitt, Beschreibung. */
-export function showTrafficItem(item) {
+export function showTrafficItem(item, at = null) {
   overState ??= { hl: lastHl };
   const [icon, color] = TRAFFIC_ICON[item.kind];
   const view = $('[data-view="place"]');
   state.place = null;
-  const entry = () => showTrafficItem(item);
+  const entry = () => showTrafficItem(item, at);
   if (stack.at(-1)?.view === 'place') replaceTop('place', entry); else remember('place', entry);
   $('.place-title', view).innerHTML = `<span class="msr" style="color:${color}">${icon}</span> ${esc(TRAFFIC_LABEL[item.kind])}${item.blocked ? ` · ${t('traffic.blocked')}` : ''}`;
   $('.place-sub', view).textContent = `${item.road} ${item.title}`.trim();
   $('.actions', view).replaceChildren();
   $('.place-media', view).replaceChildren();
   $('.nearby-wrap', view).hidden = true;
-  $('.place-facts', view).innerHTML = `<p class="traffic-text">${item.lines.slice(0, 14).map(esc).join('<br>')}</p>
-    <small class="muted">${t('traffic.source')}</small>`;
+  const when = item.periods ? whenText(item) : '';
+  $('.place-facts', view).innerHTML = `${when ? `<p class="traffic-when"><span class="msr">event</span> ${esc(when)}</p>` : ''}
+    <p class="traffic-text">${item.lines.slice(0, 14).map(esc).join('<br>')}</p>
+    <small class="muted">${!item.periods ? t('traffic.source') : item.source ? t('roads.source', { source: `<a href="${esc(item.source.url)}" target="_blank" rel="noopener">${esc(item.source.name)}</a>` }) : ''}</small>`;
   openSheet('place');
   placeMarker?.remove();
-  placeMarker = new maplibregl.Marker({ element: markerEl('place', icon), anchor: 'bottom' }).setLngLat(item.point).addTo(map);
+  placeMarker = new maplibregl.Marker({ element: markerEl('place', icon), anchor: 'bottom' }).setLngLat(at ?? item.point).addTo(map);
 }

@@ -3184,7 +3184,7 @@
     }
   },
   "traffic": {
-    "title": "Trafic sur l'autoroute",
+    "title": "Info trafic",
     "blocked": "Fermeture complète",
     "source": "Source : Autobahn GmbH des Bundes",
     "closures": {
@@ -4690,6 +4690,11 @@
     },
     "ocm": {
       "what": "Bornes de recharge hors d’Allemagne"
+    },
+    "roads": {
+      "what": "Fermetures et travaux",
+      "name": "Gestionnaires des routes",
+      "note": "la source figure sur chaque message"
     }
   },
   "map_page": {
@@ -4780,7 +4785,11 @@
       "none": "Aucune pour l’instant – sous « Gérer », il y a la géologie, les photos aériennes et plus encore."
     },
     "manage": "Gérer",
-    "button": "Couches : satellite, sentiers, plugins"
+    "button": "Couches : satellite, sentiers, plugins",
+    "roads": {
+      "title": "Routes barrées & travaux",
+      "hint": "Parties de l’Allemagne, Pays-Bas, Belgique, France …"
+    }
   },
   "news": {
     "message_title": "Nouveauté",
@@ -4832,7 +4841,8 @@
         "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
         "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
         "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",
-        "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service"
+        "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service",
+        "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
@@ -5257,5 +5267,15 @@
     "christmas": "Noël",
     "second_christmas": "Lendemain de Noël",
     "new_years_eve": "Saint-Sylvestre"
+  },
+  "roads": {
+    "when": {
+      "until": "jusqu’au {to}",
+      "from": "à partir du {from}",
+      "span": "du {from} au {to}"
+    },
+    "source": "Source : {source}",
+    "failed": "Fermetures indisponibles pour le moment ({error})",
+    "zoom_in": "Zoomez pour voir les fermetures"
   }
 }

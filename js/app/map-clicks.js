@@ -17,6 +17,7 @@ import { share, streetUrl } from '../ui/share.js';
 import { nearestOnLine, esc } from '../core/geo.js';
 import { current, map, sheet, state } from './core.js';
 import { nav } from './nav.js';
+import { roadItem, ROAD_LAYERS } from './roads-layer.js';
 import { featureFromPoint, overContext, showPlace, showPoint, showTrafficItem } from './place.js';
 import { reach } from './reach.js';
 import { isSet, setWaypoint } from './route-plan.js';
@@ -62,7 +63,7 @@ map.on('contextmenu', (e) => { if (!street.active) showPoint(e.lngLat.toArray())
   map.on('movestart', cancel);
 }
 
-const CLICKABLE = [MY_PLACES_LAYER, 'traffic-icon', 'poi-nr', 'poi-dot', 'hl-nr', 'hl-dot', 'route-alt', 'hl-fill', ...BASE_POI_LAYERS];
+const CLICKABLE = [MY_PLACES_LAYER, 'traffic-icon', 'roads-icon', 'roads-line', 'poi-nr', 'poi-dot', 'hl-nr', 'hl-dot', 'route-alt', 'hl-fill', ...BASE_POI_LAYERS];
 
 /* Ebenen-Menü: Satellit, Wandern & Rad, Wanderwege, eigene Ebenen und Plugins */
 const layerMenu = mountLayerMenu(map, { toast });
@@ -124,6 +125,7 @@ map.on('click', (e) => {
     showPlace({ type: 'Feature', geometry: { type: 'Point', coordinates: point }, properties: { name: p.name, _poi: !!p.poi } }, { over: overContext(), fly: false });
     return;
   }
+  if (ROAD_LAYERS.includes(id)) { const item = roadItem(hit.properties.i); if (item) showTrafficItem(item, hit.layer.type === 'line' ? [e.lngLat.lng, e.lngLat.lat] : null); return; }
   if (id === 'traffic-icon') { const item = trafficItems[hit.properties.i]; if (item) showTrafficItem(item); return; }
   if (id === 'poi-dot' || id === 'poi-nr' || ((id === 'hl-dot' || id === 'hl-nr') && (state.category || reach.cat))) {
     showPlace(featureFromPoint(hit), { over: true, fly: false });

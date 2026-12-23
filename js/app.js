@@ -31,6 +31,7 @@ import './app/views.js';
 import './app/category.js';
 import './app/route-results.js';
 import './app/traffic-along.js';
+import './app/roads-layer.js';
 import './app/stops.js';
 import './app/report.js';
 import { locale, t } from './core/i18n.js';

@@ -21,6 +21,7 @@ const CREDITS = [
   { what: t('credits.aerial.what'), name: t('credits.aerial.name'), url: 'https://www.adv-online.de', note: t('credits.aerial.note') },
   { what: t('credits.traffic.what'), name: t('credits.traffic.name'), url: 'https://verkehr.autobahn.de' },
   { what: t('credits.ocm.what'), name: 'Open Charge Map', url: 'https://openchargemap.org' },
+  { what: t('credits.roads.what'), name: t('credits.roads.name'), url: 'https://mobidata-bw.de', note: t('credits.roads.note') },
   { what: t('credits.fuel.what'), name: 'Tankerkönig', url: 'https://creativecommons.tankerkoenig.de', note: t('credits.fuel.note') },
   { what: t('credits.rendering.what'), name: 'MapLibre GL JS', url: 'https://maplibre.org' },
 ];
