@@ -4743,7 +4743,8 @@
         "Avgångar, turer och resor med kollektivtrafik finns nu även i större delen av Europa, USA och många andra länder (via Transitous)",
         "Laddstationer: filter ”från 50 kW”; effekt och lediga laddpunkter även längs rutten och i bilen; från bensinstationer direkt till laddstationer",
         "Avstängda vägar och vägarbeten utanför motorvägen: som kartlager och längs rutten med ”Kör förbi” – stora delar av Tyskland, Nederländerna, Belgien, Luxemburg, Frankrike, Finland och Litauen",
-        "Till fots och på cykel: besked om du kommer fram efter solnedgången; turplaneraren visar när du senast måste starta"
+        "Till fots och på cykel: besked om du kommer fram efter solnedgången; turplaneraren visar när du senast måste starta",
+        "Android Auto: de första bokmärkena finns nu direkt i sökningen och leder till rutten med ett tryck, även om kartan i bilen har laddats om"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",

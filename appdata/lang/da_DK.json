@@ -4767,7 +4767,8 @@
         "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)",
         "Ladestandere: filter „fra 50 kW“; effekt og ledige ladepunkter også langs ruten og i bilen; fra tankstationer direkte til ladestandere",
         "Vejspærringer og vejarbejde uden for motorvejen: som kortlag og langs ruten med „Kør udenom“ – store dele af Tyskland, Nederlandene, Belgien, Luxembourg, Frankrig, Finland og Litauen",
-        "Til fods og på cykel: besked, hvis du først er fremme efter solnedgang; turplanlæggeren viser, hvornår du senest skal af sted"
+        "Til fods og på cykel: besked, hvis du først er fremme efter solnedgang; turplanlæggeren viser, hvornår du senest skal af sted",
+        "Android Auto: de første bogmærker står nu direkte i søgningen og fører til ruten med ét tryk, også hvis kortet i bilen er genindlæst undervejs"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",

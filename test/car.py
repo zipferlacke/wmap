@@ -220,9 +220,9 @@ with Browser(width=800, height=480) as b:
         'Route berechnet': bool(route) and len(route['routes']) >= 1,
         'Entfernung in der Suche ist die Strecke auf der Straße (wie die Route)': bool(road[0]) and bool(road[1]) and abs(road[0] - road[1]) / road[1] < 0.05,
         'Routenvorschau füllt die freie Fläche neben der Liste': bool(fill) and fill['inside'] and max(fill['w'], fill['h']) >= 0.6,
-        'Lesezeichen als Kacheln: Zuhause zuerst, Tipp führt zur Route; nicht doppelt in der leeren Suche':
+        'Lesezeichen: Zuhause zuerst, als Kacheln und direkt in der leeren Suche':
             [(x['title'], x['place'], x['kind']) for x in (marks or {}).get('items', [])] == [('Zuhause', 'home', 'target'), ('Kiessee', 'fav', 'target')]
-            and all(len(x['png']) > 100 and x.get('key') for x in marks['items']) and 'Zuhause' not in [x['title'] for x in (empty or {}).get('items', [])],
+            and all(len(x['png']) > 100 and x.get('key') for x in marks['items']) and [x['title'] for x in (empty or {}).get('items', [])][:2] == ['Zuhause', 'Kiessee'] and all(x['kind'] == 'target' for x in empty['items']),
         'Navigation mit Anweisungen als Daten': ok_start and bool(guide) and 'dist' in guide[-1] and ended,
         'Frage als Hinweis mit ✕ und „Bestätigen“, Antwort kommt an': bool(ask) and answered == 'yes'
             and [(o['label'], o.get('close', False)) for o in ask['options']] == [('Schließen', True), ('Bestätigen', False)],
