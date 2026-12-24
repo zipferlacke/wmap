@@ -13,15 +13,19 @@
  *
  * Kopfzeile wie überall (ui/map-page.js): ← Übersicht bzw. Liste, ✕ zur Karte.
  */
-import { createMap } from '../map/map.js';
+import { createMap, showHover } from '../map/map.js';
 import { api } from '../services/api.js';
 import { konto, ensureLogin } from '../services/konto.js';
-import { KINDS, toursInBox, findTours, toursAt, searchTours, tourLine, tourLink } from '../services/known-tours.js';
-import { encodeShare, local, coordsOf } from '../data/store.js';
+import { KINDS, toursInBox, findTours, toursAt, searchTours, tourLine, tourLink, originalRoute } from '../services/known-tours.js';
+import { effort, unpavedShare, access, walked } from '../services/tour-preview.js';
+import { ElevationProfile } from '../ui/elevation.js';
+import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
+import { tracks } from '../data/tracks.js';
+import { encodeShare, local, coordsOf, shapeOf, tours } from '../data/store.js';
 import { ask, toast } from '../ui/dialogs.js';
 import { mapPage } from '../ui/map-page.js';
 import { trapBack } from '../core/back.js';
-import { bbox as bboxOf, simplifyTo, fmtDistance, esc } from '../core/geo.js';
+import { bbox as bboxOf, cumulative, pointAt, simplifyTo, fmtClock, fmtDistance, fmtDuration, esc } from '../core/geo.js';
 import { locale, t } from '../core/i18n.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -336,25 +340,43 @@ async function showKnown(route) {
     const inf = info ?? {};
     const website = inf.url || tags.website;
     const round = route.round || inf.round;
+    const meters = inf.length ?? route.length ?? len;
     content.innerHTML = `
       <div class="ent-facts">
         <span><span class="msr">${KINDS[kind].icon}</span>${esc(inf.network ?? route.network)}</span>
         ${route.ref ? `<span><span class="msr">signpost</span>${esc(route.ref)}</span>` : ''}
-        <span><span class="msr">straighten</span>${fmtDistance(inf.length ?? route.length ?? len)}</span>
         ${round ? `<span><span class="msr">all_inclusive</span>${t('entdecken.ways.round')}</span>` : ''}
       </div>
+      <div class="ent-tiles">
+        <div><strong>${fmtDistance(meters)}</strong><small>${t('tour.stats.length')}</small></div>
+        <div><strong data-p="time">…</strong><small>${t('tour.stats.time')}</small></div>
+        <div><strong data-p="up">…</strong><small>${t('tour.stats.up')}</small></div>
+        <div><strong data-p="unpaved">…</strong><small>${t('entdecken.preview.unpaved')}</small></div>
+      </div>
+      <div class="weg-actions">
+        <button type="button" class="button primary" data-known="start"><span class="msr">navigation</span> ${t('entdecken.preview.start')}</button>
+        <button type="button" class="button" data-known="save"><span class="msr">bookmark_add</span> ${t('entdecken.preview.save')}</button>
+        <button type="button" class="button" data-open-known><span class="msr">edit_road</span> ${t('entdecken.open_planner')}</button>
+      </div>
+      <dl class="ent-rows">
+        <div data-row="light" hidden><dt></dt><dd></dd></div>
+        <div data-row="access"><dt>${t('entdecken.preview.access')}</dt><dd>…</dd></div>
+        <div data-row="walked"><dt>${kind === 'hike' ? t('entdecken.preview.walked') : t('entdecken.preview.ridden')}</dt><dd>…</dd></div>
+      </dl>
+      <div class="ent-elevation elevation" hidden></div>
       ${inf.from && inf.to && inf.from !== inf.to && !round ? `<p class="ent-itinerary"><span class="msr">trip_origin</span> ${esc(inf.via.join(' → '))}</p>` : ''}
       ${tags.symbol || inf.symbol ? `<p class="ent-mark">${inf.symbol ? `<img class="wmt-symbol" src="${esc(inf.symbol)}" alt="">` : ''}<span>${t('entdecken.known.mark', { mark: esc(tags.symbol ?? route.symbolText ?? '') })}</span></p>` : ''}
       ${inf.description || route.description ? `<p>${esc(inf.description || route.description)}</p>` : ''}
       ${website ? `<p><a href="${esc(website)}" target="_blank" rel="noopener">${esc(website.replace(/^https?:\/\//, ''))}</a></p>` : ''}
       <div class="weg-actions">
-        <button type="button" class="button primary" data-open-known><span class="msr">edit_road</span> ${t('entdecken.open_planner')}</button>
         <a class="button" href="https://www.openstreetmap.org/relation/${route.id}" target="_blank" rel="noopener"><span class="msr">open_in_new</span> ${t('entdecken.known.osm')}</a>
       </div>
       ${stages.length ? `<h3 class="ent-h">${t('entdecken.known.stages')}</h3>
         <table class="wege-table"><tbody>${stages.map((r) => `<tr data-route="${r.id}" tabindex="0"><td class="w-icon"><span class="msr">flag</span></td>
           <td class="w-name"><strong>${esc(r.name)}</strong><small>${esc(r.ref ?? '')}</small></td><td class="w-num">${r.length ? fmtDistance(r.length) : ''}</td></tr>`).join('')}</tbody></table>` : ''}
       <p class="muted">${t('entdecken.known.planner_hint')}</p>`;
+    paintPreview(route, sections, line, !!round, meters);
+    content.querySelectorAll('[data-known]').forEach((b) => b.addEventListener('click', () => takeKnown(route, b)));
     $('[data-open-known]', content).addEventListener('click', async (e) => {
       const b = e.currentTarget;
       b.disabled = true;
@@ -368,6 +390,82 @@ async function showKnown(route) {
   } catch (err) {
     content.innerHTML = `<p class="muted">${t('entdecken.known.load_failed', { error: esc(err.message) })}</p>`;
   }
+}
+
+let previewCtl = null;
+/** Dauer, Anstieg, Beläge, Höhen, Tageslicht, Hinkommen, schon gegangen – jedes für sich, sobald es da ist */
+function paintPreview(route, sections, line, round, meters) {
+  previewCtl?.abort();
+  previewCtl = new AbortController();
+  const { signal } = previewCtl;
+  // Zusammenhängend genug? Sonst zählt das längste Stück für Höhen und Beläge
+  const coords = line?.length > 1 ? line : sections.reduce((a, b) => (b.length > a.length ? b : a));
+  const profile = KINDS[kind].profile;
+  const still = () => !signal.aborted && page.detail && $('.ent-tiles', content);
+  const set = (key, text) => { const el = still() && $(`[data-p="${key}"]`, content); if (el) el.textContent = text; };
+  const row = (key, html) => { const el = still() && $(`[data-row="${key}"]`, content); if (el) { el.hidden = !html; if (html) $('dd', el).innerHTML = html; } };
+
+  effort(coords, kind, { signal }).then((e) => {
+    // Lücken im Verlauf: Zeit auf die ganze Länge hochgerechnet
+    const time = e.time * Math.max(1, meters / (cumulative(coords).at(-1) || meters));
+    set('time', fmtDuration(time));
+    set('up', e.ascent === null ? '–' : t('tour.unit.m', { v: e.ascent }));
+    if (!still()) return;
+    const by = lastStart(coords, time), dark = by ? null : daylight(coords, time);
+    if (by || dark) {
+      const el = $('[data-row="light"]', content);
+      el.hidden = false;
+      el.classList.toggle('whole', !by);
+      $('dt', el).innerHTML = by ? esc(t('entdecken.preview.light', { set: fmtClock(by.set) })) : daylightHtml(dark);
+      $('dd', el).textContent = by ? t('entdecken.preview.start_by', { latest: fmtClock(by.latest) }) : '';
+    }
+    if (e.heights?.elevation?.length > 2) {
+      const cum = cumulative(coords), total = cum.at(-1), own = e.heights.elevation.at(-1)[0] * 1000 || total;
+      new ElevationProfile($('.ent-elevation', content), { onHover: (km) => showHover(map, km === null ? null : pointAt(coords, cum, km * 1000 * (total / own))) })
+        .show({ ...e.heights, length: own });
+    }
+  }).catch(() => { set('time', '–'); set('up', '–'); });
+
+  unpavedShare(coords, profile, { signal }).then((v) => set('unpaved', v === null ? '–' : `${Math.round(v * 100)} %`)).catch(() => set('unpaved', '–'));
+
+  access(map, coords, round, { signal }).then(({ parking, stop }) => {
+    const parts = [
+      parking && `<span class="msr">local_parking</span> ${esc(fmtDistance(Math.max(10, parking.dist)))}`,
+      stop && `<span class="msr">directions_bus</span> ${esc([stop.lines.length ? stop.lines.join(', ') : stop.name, fmtDistance(Math.max(10, stop.dist))].filter(Boolean).join(' · '))}`,
+    ].filter(Boolean);
+    row('access', parts.length ? parts.map((x) => `<span class="ent-way">${x}</span>`).join('') : esc(t('entdecken.preview.access_none')));
+  }).catch(() => row('access', ''));
+
+  tracks.all().then((all) => {
+    const w = walked(all, coords, kind);
+    row('walked', esc(w.times ? t('entdecken.preview.times', { n: w.times, date: new Date(w.last).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }) })
+      : w.share >= 0.1 ? t('entdecken.preview.part', { v: Math.round(w.share * 100) }) : t('entdecken.preview.never')));
+  }).catch(() => row('walked', ''));
+}
+
+/** „Merken“ bzw. „Starten“: der Weg mit seinem Verlauf als geplante Tour – je bekanntem Weg nur eine */
+async function takeKnown(route, button) {
+  const start = button.dataset.known === 'start';
+  let tour = tours.all().find((x) => x.known === route.id && x.shape);
+  if (tour && !start) { toast(t('entdecken.preview.saved_already')); return; }
+  if (!tour) {
+    const html = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = `<span class="msr spin">progress_activity</span> ${t('entdecken.known.opening')}`;
+    try {
+      const { line } = await originalRoute(route.id, kind);
+      const coords = line.length > 1500 ? simplifyTo(line, 1500) : line;
+      const length = cumulative(line).at(-1);
+      const e = await effort(line, kind).catch(() => null);
+      tour = tours.save({
+        id: `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, known: route.id, name: route.name,
+        description: [route.network, route.ref].filter(Boolean).join(' · '), profile: KINDS[kind].profile, points: simplifyTo(line, 20), shape: shapeOf(coords), fixed: true,
+        stats: { length, time: e?.time ?? 0, ascent: e?.ascent ?? 0, descent: e?.descent ?? 0 },
+      });
+    } catch (err) { toast(t('entdecken.known.load_failed', { error: err.message })); return; } finally { button.disabled = false; button.innerHTML = html; }
+  }
+  if (start) location.href = `./index.html?tour=${encodeURIComponent(tour.id)}&start`;
+  else toast(t('entdecken.preview.saved'), { action: { label: t('common.view'), run: () => { location.href = `./wege.html?tour=${encodeURIComponent(tour.id)}`; } } });
 }
 
 function haversine([x1, y1], [x2, y2]) {

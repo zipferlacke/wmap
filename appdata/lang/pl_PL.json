@@ -2068,6 +2068,22 @@
         "text": "Trasa zniknie dla wszystkich.",
         "done": "Usunięto"
       }
+    },
+    "preview": {
+      "unpaved": "nieutwardzone",
+      "access": "Dojazd",
+      "access_none": "brak parkingu i przystanku w promieniu 600 m",
+      "walked": "Już przebyte",
+      "ridden": "Już przejechane",
+      "times": "{n}×, ostatnio {date}",
+      "part": "znasz {v}% trasy",
+      "never": "jeszcze nie",
+      "light": "Dziś jasno do {set}",
+      "start_by": "wyrusz do {latest}",
+      "start": "Start",
+      "save": "Zapisz",
+      "saved": "Zapisano w „Zaplanowane”",
+      "saved_already": "Już jest w „Zaplanowane”"
     }
   },
   "tour": {
@@ -2094,7 +2110,8 @@
       "reverse": "Odwróć",
       "roundtrip": "Powrót na start",
       "clear": "Usuń wszystkie punkty",
-      "discover": "Odkrywaj trasy"
+      "discover": "Odkrywaj trasy",
+      "rounds": "Zaproponuj pętlę"
     },
     "stats": {
       "length": "Dystans",
@@ -2265,7 +2282,33 @@
       "login_reason": "Aby opublikować",
       "done": "Opublikowano – widoczne w „Odkrywaj”"
     },
-    "delete_confirm": "Na pewno usunąć „{name}”?"
+    "delete_confirm": "Na pewno usunąć „{name}”?",
+    "rounds": {
+      "title": "Zaproponuj pętlę",
+      "from_point": "Start i meta w pierwszym punkcie.",
+      "from_here": "Start i meta w Twojej lokalizacji.",
+      "from_center": "Start i meta na środku mapy – albo najpierw dotknij punktu startu.",
+      "length": "Długość",
+      "here": "Moja lokalizacja",
+      "unpaved": "{v}% nieutwardzone",
+      "busy": "Szukam pętli …",
+      "find": "Szukaj pętli",
+      "take": "Użyj",
+      "more": "Zaproponuj inne",
+      "none": "Brak pasującej pętli. Spróbuj innej długości lub innego startu.",
+      "failed": "Nie udało się obliczyć pętli. Spróbuj ponownie za chwilę.",
+      "no_location": "Lokalizacja niedostępna",
+      "dir": {
+        "n": "Na północ",
+        "ne": "Na północny wschód",
+        "e": "Na wschód",
+        "se": "Na południowy wschód",
+        "s": "Na południe",
+        "sw": "Na południowy zachód",
+        "w": "Na zachód",
+        "nw": "Na północny zachód"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -4973,7 +5016,9 @@
         "Ceny paliw na stacji teraz także we Francji i Austrii",
         "Moje trasy: filtr znów pokazuje „Wszystkie rodzaje”, a ślady bez rodzaju („GPX”) można filtrować",
         "Przycinanie nagranych tras: usuń początek i koniec, podziel, połącz dwie trasy i usuń skoki GPS; oryginał można przywrócić",
-        "Linię trasy można pokolorować według tempa, nachylenia, tętna lub wysokości, z prawdziwymi wartościami w legendzie"
+        "Linię trasy można pokolorować według tempa, nachylenia, tętna lub wysokości, z prawdziwymi wartościami w legendzie",
+        "Odkrywaj pokazuje czas, podejście, profil wysokości, udział dróg nieutwardzonych, parking i przystanek przy starcie oraz czy trasa była już przebyta – z „Start” i „Zapisz”",
+        "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

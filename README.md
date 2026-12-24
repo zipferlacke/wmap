@@ -1229,6 +1229,11 @@ Die ersten zwei:
   an anderen Punkten „Zum Start machen“ (im Rundweg „Hier starten und
   enden“: die Runde dreht sich, der Punkt wird Start und Ziel) und „Zum Ziel
   machen“.
+- **Runde vorschlagen** (`js/pages/tour-rounds.js`, `js/services/roundtrips.js`): drei Rundtouren ab dem ersten Punkt, der
+  Kartenmitte oder dem Standort – zu Fuß 5/10/15/25 km, mit dem Rad 20–100, mit dem Auto 50–200. Je Richtung ein Kreis mit
+  drei Punkten, einmal nach dem Ergebnis angepasst (Ziel ± 12 %); was zu über einem Drittel auf demselben Weg zurückführt,
+  fällt weg. Nacheinander, höchstens sechs Anfragen – der Routing-Server ist ein Gemeinschaftsdienst. Wählen in der Liste oder
+  auf der Karte, „Übernehmen“ nimmt genau diesen Verlauf (rückgängig möglich), „Andere vorschlagen“ dreht die Richtungen.
 - **Touren entdecken** (bei den Werkzeugen) → Entdecken.
 - **Etappen – in Tagestouren teilen** (ab 5 km): „Etappen“ an, dann setzt ein
   Tipp auf die Linie ein Tagesende (Fähnchen mit Nummer, antippen entfernt
@@ -1324,6 +1329,12 @@ Die ersten zwei:
   Bruchstücke abseits weggelassen und Lücken über echte Wege geroutet statt
   als gerade Linie gezogen; „Im Planer öffnen“ übernimmt den
   Originalverlauf. Gesamtwege mit bis zu 60 Etappen werden zusammengesetzt.
+
+- **Vor dem Losgehen** (`js/services/tour-preview.js`): Strecke, Dauer, Anstieg, unbefestigter Anteil (bis 80 km), Höhenprofil,
+  wie lange es heute hell ist und bis wann man los muss, nächster Parkplatz und nächste Haltestelle mit Linien (600 m um den
+  Start, bei Rundwegen bis 30 km irgendwo am Weg; aus den Kartenkacheln) und wie oft man den Weg schon gegangen oder gefahren
+  ist (eigene Aufzeichnungen, die ihn zu 85 % überdecken, Richtung egal). Jeder Teil lädt für sich, Ausfälle bleiben ein Strich.
+  **Starten** navigiert, **Merken** legt den Weg mit seinem Verlauf einmal unter „Geplant“ ab.
 
 **Von anderen:** Touren, die WMap-Nutzer veröffentlicht haben, im
 Kartenausschnitt – mit Sternen. Detail mit Kommentaren, Bewerten (Konto),

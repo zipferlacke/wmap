@@ -1957,6 +1957,22 @@
         "text": "Die Tour verschwindet für alle.",
         "done": "Gelöscht"
       }
+    },
+    "preview": {
+      "unpaved": "unbefestigt",
+      "access": "Hinkommen",
+      "access_none": "kein Parkplatz oder Halt in 600 m",
+      "walked": "Schon gegangen",
+      "ridden": "Schon gefahren",
+      "times": "{n}×, zuletzt {date}",
+      "part": "{v} % davon kennst du",
+      "never": "noch nicht",
+      "light": "Heute hell bis {set}",
+      "start_by": "bis {latest} los",
+      "start": "Starten",
+      "save": "Merken",
+      "saved": "Unter „Geplant“ gemerkt",
+      "saved_already": "Steht schon unter „Geplant“"
     }
   },
   "tour": {
@@ -1983,7 +1999,8 @@
       "reverse": "Umdrehen",
       "roundtrip": "Zurück zum Start",
       "clear": "Alle Punkte löschen",
-      "discover": "Touren entdecken"
+      "discover": "Touren entdecken",
+      "rounds": "Runde vorschlagen"
     },
     "stats": {
       "length": "Strecke",
@@ -2154,7 +2171,33 @@
       "login_reason": "Zum Veröffentlichen",
       "done": "Veröffentlicht – unter „Entdecken“ zu sehen"
     },
-    "delete_confirm": "„{name}“ wirklich löschen?"
+    "delete_confirm": "„{name}“ wirklich löschen?",
+    "rounds": {
+      "title": "Runde vorschlagen",
+      "from_point": "Start und Ziel ist dein erster Punkt.",
+      "from_here": "Start und Ziel ist dein Standort.",
+      "from_center": "Start und Ziel ist die Kartenmitte – oder tippe erst einen Startpunkt in die Karte.",
+      "length": "Länge",
+      "here": "Mein Standort",
+      "unpaved": "{v} % unbefestigt",
+      "busy": "Suche Runden …",
+      "find": "Runden suchen",
+      "take": "Übernehmen",
+      "more": "Andere vorschlagen",
+      "none": "Hier lässt sich keine passende Runde finden. Probiere eine andere Länge oder einen anderen Start.",
+      "failed": "Runden konnten nicht berechnet werden. Bitte gleich noch einmal versuchen.",
+      "no_location": "Standort nicht verfügbar",
+      "dir": {
+        "n": "Nach Norden",
+        "ne": "Nach Nordosten",
+        "e": "Nach Osten",
+        "se": "Nach Südosten",
+        "s": "Nach Süden",
+        "sw": "Nach Südwesten",
+        "w": "Nach Westen",
+        "nw": "Nach Nordwesten"
+      }
+    }
   },
   "osm": {
     "login": {

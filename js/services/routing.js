@@ -443,6 +443,9 @@ const SURFACE = {
   compacted: t('services.routing.surface.compacted'), dirt: t('services.routing.surface.dirt'), gravel: t('services.routing.surface.gravel'), path: t('services.routing.surface.path'), impassable: t('services.routing.surface.impassable'),
 };
 
+/** Unbefestigte Beläge, mit den Namen aus wayInfo */
+export const UNPAVED = new Set(['compacted', 'dirt', 'gravel', 'path', 'impassable'].map((k) => SURFACE[k]));
+
 function wayType(e) {
   if (e.use === 'cycleway') return t('services.routing.way.cycleway');
   if (e.use === 'footway' || e.use === 'sidewalk' || e.use === 'pedestrian') return t('services.routing.way.footway');

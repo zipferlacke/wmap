@@ -1957,6 +1957,22 @@
         "text": "Turen försvinner för alla.",
         "done": "Borttagen"
       }
+    },
+    "preview": {
+      "unpaved": "obelagt",
+      "access": "Ta sig dit",
+      "access_none": "ingen parkering eller hållplats inom 600 m",
+      "walked": "Gått förut",
+      "ridden": "Cyklat förut",
+      "times": "{n}×, senast {date}",
+      "part": "du känner till {v} % av den",
+      "never": "inte än",
+      "light": "Ljust till {set} i dag",
+      "start_by": "starta senast {latest}",
+      "start": "Starta",
+      "save": "Spara",
+      "saved": "Sparad under ”Planerade”",
+      "saved_already": "Finns redan under ”Planerade”"
     }
   },
   "tour": {
@@ -1983,7 +1999,8 @@
       "reverse": "Vänd om",
       "roundtrip": "Tillbaka till start",
       "clear": "Ta bort alla punkter",
-      "discover": "Upptäck turer"
+      "discover": "Upptäck turer",
+      "rounds": "Föreslå en rundtur"
     },
     "stats": {
       "length": "Sträcka",
@@ -2154,7 +2171,33 @@
       "login_reason": "För att publicera",
       "done": "Publicerad – syns under ”Upptäck”"
     },
-    "delete_confirm": "Vill du verkligen ta bort ”{name}”?"
+    "delete_confirm": "Vill du verkligen ta bort ”{name}”?",
+    "rounds": {
+      "title": "Föreslå en rundtur",
+      "from_point": "Start och mål är din första punkt.",
+      "from_here": "Start och mål är din position.",
+      "from_center": "Start och mål är kartans mitt – eller tryck först på en startpunkt.",
+      "length": "Längd",
+      "here": "Min position",
+      "unpaved": "{v} % obelagt",
+      "busy": "Söker rundturer …",
+      "find": "Sök rundturer",
+      "take": "Använd",
+      "more": "Föreslå andra",
+      "none": "Ingen passande rundtur här. Prova en annan längd eller startpunkt.",
+      "failed": "Rundturerna kunde inte beräknas. Försök igen om en stund.",
+      "no_location": "Positionen är inte tillgänglig",
+      "dir": {
+        "n": "Norrut",
+        "ne": "Mot nordost",
+        "e": "Österut",
+        "se": "Mot sydost",
+        "s": "Söderut",
+        "sw": "Mot sydväst",
+        "w": "Västerut",
+        "nw": "Mot nordväst"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -4791,7 +4834,9 @@
         "Bränslepriser på macken nu även i Frankrike och Österrike",
         "Mina turer: filtret visar åter ”Alla typer”, och spår utan typ (”GPX”) går att filtrera",
         "Beskär inspelade turer: ta bort början och slut, dela, foga ihop två turer och ta bort GPS-hopp; originalet går att återställa",
-        "En turs linje kan färgas efter fart, lutning, puls eller höjd, med riktiga värden i förklaringen"
+        "En turs linje kan färgas efter fart, lutning, puls eller höjd, med riktiga värden i förklaringen",
+        "Upptäck visar tid, stigning, höjdprofil, andel obelagt, parkering och hållplats vid starten och om du har gått leden förut – med ”Starta” och ”Spara”",
+        "Turplaneraren: ”Föreslå en rundtur” hittar tre rundturer med önskad längd, till fots, med cykel eller bil"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",

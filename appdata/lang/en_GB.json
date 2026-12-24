@@ -1957,6 +1957,22 @@
         "text": "The tour will disappear for everyone.",
         "done": "Deleted"
       }
+    },
+    "preview": {
+      "unpaved": "unpaved",
+      "access": "Getting there",
+      "access_none": "no parking or stop within 600 m",
+      "walked": "Walked before",
+      "ridden": "Ridden before",
+      "times": "{n}×, last on {date}",
+      "part": "you know {v}% of it",
+      "never": "not yet",
+      "light": "Light until {set} today",
+      "start_by": "start by {latest}",
+      "start": "Start",
+      "save": "Save",
+      "saved": "Saved under “Planned”",
+      "saved_already": "Already under “Planned”"
     }
   },
   "tour": {
@@ -1983,7 +1999,8 @@
       "reverse": "Reverse",
       "roundtrip": "Back to start",
       "clear": "Delete all points",
-      "discover": "Discover tours"
+      "discover": "Discover tours",
+      "rounds": "Suggest a loop"
     },
     "stats": {
       "length": "Distance",
@@ -2154,7 +2171,33 @@
       "login_reason": "To publish",
       "done": "Published – visible under “Discover”"
     },
-    "delete_confirm": "Really delete “{name}”?"
+    "delete_confirm": "Really delete “{name}”?",
+    "rounds": {
+      "title": "Suggest a loop",
+      "from_point": "Starts and ends at your first point.",
+      "from_here": "Starts and ends at your location.",
+      "from_center": "Starts and ends at the centre of the map – or tap a starting point first.",
+      "length": "Length",
+      "here": "My location",
+      "unpaved": "{v}% unpaved",
+      "busy": "Looking for loops …",
+      "find": "Find loops",
+      "take": "Use this",
+      "more": "Suggest others",
+      "none": "No suitable loop found here. Try another length or starting point.",
+      "failed": "Loops could not be calculated. Please try again shortly.",
+      "no_location": "Location not available",
+      "dir": {
+        "n": "North",
+        "ne": "Northeast",
+        "e": "East",
+        "se": "Southeast",
+        "s": "South",
+        "sw": "Southwest",
+        "w": "West",
+        "nw": "Northwest"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -4862,7 +4905,9 @@
         "Fuel prices at petrol stations now also in France and Austria",
         "My tours: the filter shows “All types” again, and tracks without a type (“GPX”) can be filtered",
         "Trim recorded tours: cut off the start and end, split, join two tracks and remove GPS jumps; the original can be restored",
-        "Colour a tour’s line by speed, gradient, heart rate or elevation, with real values in the legend"
+        "Colour a tour’s line by speed, gradient, heart rate or elevation, with real values in the legend",
+        "Discover now shows duration, ascent, elevation profile, unpaved share, parking and stop near the start and whether you have walked the route before – with “Start” and “Save”",
+        "Tour planner: “Suggest a loop” finds three round trips of the length you want, on foot, by bike or car"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",

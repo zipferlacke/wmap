@@ -1957,6 +1957,22 @@
         "text": "Le parcours disparaît pour tout le monde.",
         "done": "Supprimé"
       }
+    },
+    "preview": {
+      "unpaved": "non revêtu",
+      "access": "Accès",
+      "access_none": "ni parking ni arrêt à 600 m",
+      "walked": "Déjà parcouru",
+      "ridden": "Déjà parcouru",
+      "times": "{n}×, la dernière fois le {date}",
+      "part": "vous en connaissez {v} %",
+      "never": "pas encore",
+      "light": "Jour jusqu’à {set} aujourd’hui",
+      "start_by": "partir avant {latest}",
+      "start": "Démarrer",
+      "save": "Enregistrer",
+      "saved": "Enregistré dans « Prévues »",
+      "saved_already": "Déjà dans « Prévues »"
     }
   },
   "tour": {
@@ -1983,7 +1999,8 @@
       "reverse": "Inverser",
       "roundtrip": "Retour au départ",
       "clear": "Supprimer tous les points",
-      "discover": "Découvrir des parcours"
+      "discover": "Découvrir des parcours",
+      "rounds": "Proposer une boucle"
     },
     "stats": {
       "length": "Distance",
@@ -2154,7 +2171,33 @@
       "login_reason": "Pour publier",
       "done": "Publié – visible sous « Découvrir »"
     },
-    "delete_confirm": "Vraiment supprimer « {name} » ?"
+    "delete_confirm": "Vraiment supprimer « {name} » ?",
+    "rounds": {
+      "title": "Proposer une boucle",
+      "from_point": "Départ et arrivée à votre premier point.",
+      "from_here": "Départ et arrivée à votre position.",
+      "from_center": "Départ et arrivée au centre de la carte – ou touchez d’abord un point de départ.",
+      "length": "Longueur",
+      "here": "Ma position",
+      "unpaved": "{v} % non revêtu",
+      "busy": "Recherche de boucles …",
+      "find": "Chercher des boucles",
+      "take": "Utiliser",
+      "more": "Autres propositions",
+      "none": "Aucune boucle adaptée ici. Essayez une autre longueur ou un autre départ.",
+      "failed": "Impossible de calculer les boucles. Réessayez dans un instant.",
+      "no_location": "Position indisponible",
+      "dir": {
+        "n": "Vers le nord",
+        "ne": "Vers le nord-est",
+        "e": "Vers l’est",
+        "se": "Vers le sud-est",
+        "s": "Vers le sud",
+        "sw": "Vers le sud-ouest",
+        "w": "Vers l’ouest",
+        "nw": "Vers le nord-ouest"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -4891,7 +4934,9 @@
         "Prix des carburants en station désormais aussi en France et en Autriche",
         "Mes tours : le filtre affiche de nouveau « Tous les types », et les traces sans type (« GPX ») peuvent être filtrées",
         "Découper les sorties enregistrées : couper le début et la fin, diviser, relier deux traces et supprimer les sauts GPS ; l’original peut être rétabli",
-        "Le tracé d’une sortie peut être coloré selon la vitesse, la pente, le pouls ou l’altitude, avec de vraies valeurs en légende"
+        "Le tracé d’une sortie peut être coloré selon la vitesse, la pente, le pouls ou l’altitude, avec de vraies valeurs en légende",
+        "Découvrir affiche avant le départ la durée, le dénivelé, le profil, la part non revêtue, le parking et l’arrêt proches et si vous avez déjà parcouru l’itinéraire – avec « Démarrer » et « Enregistrer »",
+        "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",

@@ -1957,6 +1957,22 @@
         "text": "Turen forsvinder for alle.",
         "done": "Slettet"
       }
+    },
+    "preview": {
+      "unpaved": "ubefæstet",
+      "access": "Sådan kommer du dertil",
+      "access_none": "ingen parkering eller stop inden for 600 m",
+      "walked": "Gået før",
+      "ridden": "Kørt før",
+      "times": "{n}×, senest {date}",
+      "part": "du kender {v} % af den",
+      "never": "endnu ikke",
+      "light": "Lyst til {set} i dag",
+      "start_by": "start senest {latest}",
+      "start": "Start",
+      "save": "Gem",
+      "saved": "Gemt under „Planlagt“",
+      "saved_already": "Står allerede under „Planlagt“"
     }
   },
   "tour": {
@@ -1983,7 +1999,8 @@
       "reverse": "Vend om",
       "roundtrip": "Tilbage til start",
       "clear": "Slet alle punkter",
-      "discover": "Udforsk ture"
+      "discover": "Udforsk ture",
+      "rounds": "Foreslå en rundtur"
     },
     "stats": {
       "length": "Distance",
@@ -2154,7 +2171,33 @@
       "login_reason": "For at udgive",
       "done": "Udgivet – kan ses under „Udforsk“"
     },
-    "delete_confirm": "Slet „{name}“ for altid?"
+    "delete_confirm": "Slet „{name}“ for altid?",
+    "rounds": {
+      "title": "Foreslå en rundtur",
+      "from_point": "Start og mål er dit første punkt.",
+      "from_here": "Start og mål er din placering.",
+      "from_center": "Start og mål er midten af kortet – eller tryk først på et startpunkt.",
+      "length": "Længde",
+      "here": "Min placering",
+      "unpaved": "{v} % ubefæstet",
+      "busy": "Søger rundture …",
+      "find": "Find rundture",
+      "take": "Brug",
+      "more": "Foreslå andre",
+      "none": "Ingen passende rundtur her. Prøv en anden længde eller et andet startpunkt.",
+      "failed": "Rundturene kunne ikke beregnes. Prøv igen om lidt.",
+      "no_location": "Placering ikke tilgængelig",
+      "dir": {
+        "n": "Mod nord",
+        "ne": "Mod nordøst",
+        "e": "Mod øst",
+        "se": "Mod sydøst",
+        "s": "Mod syd",
+        "sw": "Mod sydvest",
+        "w": "Mod vest",
+        "nw": "Mod nordvest"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -4815,7 +4858,9 @@
         "Brændstofpriser på tankstationen nu også i Frankrig og Østrig",
         "Mine ture: filteret viser igen „Alle typer“, og spor uden type („GPX“) kan filtreres",
         "Beskær optagede ture: skær start og slut fra, del, forbind to ture og fjern GPS-spring; originalen kan gendannes",
-        "En turs linje kan farves efter fart, stigning, puls eller højde, med rigtige værdier i forklaringen"
+        "En turs linje kan farves efter fart, stigning, puls eller højde, med rigtige værdier i forklaringen",
+        "Opdag viser varighed, stigning, højdeprofil, ubefæstet andel, parkering og stop ved starten, og om du har gået ruten før – med „Start“ og „Gem“",
+        "Turplanlægger: „Foreslå en rundtur“ finder tre rundture i den ønskede længde, til fods, på cykel eller i bil"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",
