@@ -6,7 +6,9 @@
 4. Nichts gefunden: eine klare Meldung.
 5. Aus dem Fahrplan (EFA nachgestellt nach echten Antworten vom 24.12.2026): „Göttingen Bus 154“ und „Darmstadt Bus H“ – unter
    allen Linien dieses Namens die richtige, beide Richtungen, zwei Fahrplanjahre zusammen, nachts die Fahrt vom Morgen.
-6. Kommt aus dem Fahrplan kein Verlauf, springt OpenStreetMap ein. Außerhalb Deutschlands: Transitous."""
+6. Kommt aus dem Fahrplan kein Verlauf, springt OpenStreetMap ein. Außerhalb Deutschlands: Transitous.
+7. Varianten: je Richtung die Ziele als Auswahl, auch solche, die heute nicht fahren (Beispielfahrt mit Hinweis); „über …“ an der Fahrt.
+   Linien außerhalb der Nähe über den weiten Umkreis; viele Relationen aus OpenStreetMap ergeben zwei Richtungen mit Varianten."""
 import sys
 import time
 from common import Browser
@@ -41,13 +43,21 @@ const MORGEN = new Date(Date.now() + 8 * 3600e3);
 function efa(u) {
   const q = u.searchParams;
   if (u.pathname.includes('SERVINGLINES')) return { lines: LINES[q.get('lineName')] ?? [] };
-  if (u.pathname.includes('XML_COORD')) return { locations: q.get('coord').startsWith('8.') ? DA : GOE };
+  if (u.pathname.includes('XML_COORD')) return { locations: q.get('coord').startsWith('8.') ? DA : window._far && q.get('radius_1') === '8000' ? [S('de:03152:1', 'Friedland Bahnhof', 'Friedland', 51.42, 9.92)] : GOE };
   if (u.pathname.includes('LINESTOP')) return { locationSequence: seqOf(q.get('line')).map(({ coord, ...x }) => x) };
   if (u.pathname.includes('XML_DM')) {
     const id = q.getAll('line').at(-1);
     if (!id || !window._efaCourse) return { stopEvents: [] };
     const s = seqOf(id);
+    // Gewöhnlicher Dienstag: eine Fahrt endet früher und fährt über Diemarden
+    const day = q.get('itdDate'), P3 = (x, town) => ({ id: x.id + '::1', name: x.name, parent: { id: x.id, name: x.name, parent: { name: town ?? x.parent.name } } });
+    if (q.get('limit') === '40' && id.startsWith('rbb:49A00:L:H')) return { stopEvents: [[s[2], 78, []], [s[1], 79, [S('x', 'Diemarden Kleebreite', 'Diemarden', 51.5, 10)]]].map(([end, tripCode, extra]) => ({
+      location: { ...P3(s[0]), coord: s[0].coord }, departureTimePlanned: `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6)}T09:00:00Z`,
+      onwardLocations: [...extra, ...s.slice(1, s.indexOf(end) + 1)].map((x) => P3(x, x.id === s[1].id ? 'Kerstlingerode' : x.id === s[2].id ? 'Beienrode (Gleichen)' : null)),
+      transportation: { id, number: '154', product: { class: 6 }, destination: { name: end.name }, properties: { tripCode } } })) };
+    if (day) return { stopEvents: [] };
     return { stopEvents: [{ location: { id: s[0].id + ':1:A', name: s[0].name, coord: s[0].coord }, departureTimePlanned: MORGEN.toISOString(),
+      ...(id.startsWith('rbb:49A00:L:H') ? { onwardLocations: s.slice(1).map((x) => P3(x, x.id === s[1].id ? 'Kerstlingerode' : 'Beienrode (Gleichen)')) } : {}),
       transportation: { id, number: q.get('name_dm') && id.includes('rmv') ? 'H' : '154', product: { class: 5 }, destination: { name: s.at(-1).name }, properties: { tripCode: 77 } } }] };
   }
   if (u.pathname.includes('STOPSEQ')) {
@@ -82,6 +92,12 @@ window.fetch = async (u, o) => {
         { type: 'way', role: '', ref: 1, geometry: [{ lon: 9.9, lat: 51.5 }, { lon: 9.95, lat: 51.55 }] }] }] }));
     }
     if (q.includes('"^L$"')) return new Response(JSON.stringify({ elements: [rel(3, 'L', 'RMV', 8.66, 49.88, 'Arheilgen', 'Eberstadt')] }));
+    if (q.includes('"^77$"')) {
+      const node = (id, lon, name) => ({ type: 'node', id, lon, lat: 51.5, tags: { name } });
+      const way = (id, a, b, tags = {}) => ({ ...rel(id, '77', 'VSN', 9.93, 51.53), tags: { type: 'route', route: 'bus', ref: '77', network: 'VSN', ...tags }, members: [a, b].map((ref) => ({ type: 'node', role: 'stop', ref })) });
+      return new Response(JSON.stringify({ elements: [node(901, 9.9, 'Adorf'), node(902, 10, 'Mitte'), node(903, 10.1, 'Zell'),
+        way(71, 901, 902), way(72, 903, 901), way(73, 901, 903, { from: 'Adorf', to: 'Zell' }), way(74, 902, 901), way(75, 901, 903, { from: 'Adorf', to: 'Zell' })] }));
+    }
     if (q.includes('"^99$"')) return new Response(JSON.stringify({ elements: [] }));
     return new Response(JSON.stringify({ elements: [
       rel(1, '11', 'VSN', 9.93, 51.53, 'Nikolausberg', 'Bahnhof'), rel(2, '11', 'VSN', 9.931, 51.531, 'Bahnhof', 'Nikolausberg'),
@@ -184,6 +200,27 @@ with Browser(412, 915, page=True) as b:
     ok('Fahrplan: „Göttingen Linie 154“', len(r['ids']) == 2, r['ids'])
     r = line('Darmstadt Bus H')
     ok('Fahrplan: Darmstadt H (Ziel nur aus dem Namen)', sorted(r['ids']) == ['efa|rmv:02030: :H', 'efa|rmv:02030: :R'] and 'Luisenplatz' in r['text'], r['ids'])
+    ways = lambda: b.js("return [...document.querySelectorAll('[data-variant]')].map((x) => x.textContent + (x.getAttribute('aria-pressed') === 'true' ? '*' : ''))")
+    pickway = lambda n: (b.js("[...document.querySelectorAll('[data-variant]')].find((x) => x.textContent === arguments[0]).click()", n), time.sleep(1.2))
+    b.js("_far = true")
+    r = line('Göttingen Bus 154'); d = deps(); time.sleep(.6)
+    ok('Halte weiter weg: trotzdem aus dem Fahrplan', sorted(r['ids']) == ['efa|rbb:49A00:L:H', 'efa|rbb:49A00:L:R'], r['ids'])
+    ok('Varianten: alle Ziele, auch die von anderen Tagen', ways() == ['Alle*', 'Beienrode', 'Kerstlingerode'], ways())
+    pickway('Kerstlingerode'); d = deps()
+    ok('Variante: ihre Fahrt eines Werktags mit Hinweis', d['to'] == ['Kerstlingerode Kirche'] and b.js("return !!document.querySelector('.line-example') && /über Diemarden/.test(document.querySelector('[data-dep]').textContent)"), d)
+    ok('Variante auf der Karte', shown() == 'line:efa|rbb:49A00:L:H|Kerstlingerode', shown())
+    pickway('Beienrode'); d = deps()
+    ok('Andere Variante: nächste Abfahrt', set(d['to']) == {'Beienrode Kirche'} and not b.js("return !!document.querySelector('.line-example')"), d)
+    pickway('Alle')
+    ok('Alle: wieder die ganze Richtung', shown() == 'line:efa|rbb:49A00:L:H' and ways()[0] == 'Alle*', shown())
+    b.js("_far = false")
+    r = line('Göttingen Bus 77'); time.sleep(.5)
+    ok('OpenStreetMap: fünf Relationen, zwei Richtungen', r['ids'] == ['72', '73'], r['ids'])
+    ok('OpenStreetMap: Varianten bei einem Ziel nach dem Start', ways() == ['Alle*', 'ab Zell', 'ab Mitte'], ways())
+    pickway('ab Mitte')
+    ok('OpenStreetMap: Variante auf der Karte', shown() == 74 and 'ab Mitte*' in ways(), shown())
+    b.js("document.querySelector('[data-view=lines] [data-line=\"73\"]').click()"); time.sleep(1.2)
+    ok('OpenStreetMap: Gegenrichtung mit ihren Zielen', ways() == ['Alle*', 'Zell', 'Mitte'], ways())
     b.js("_efaCourse = false")
     r = line('Göttingen Bus 154')
     ok('kein Verlauf im Fahrplan: OpenStreetMap', r['active'] in ('1', '2'), r['active'])

@@ -3019,6 +3019,12 @@
     }
   },
   "lines": {
+    "all": "All",
+    "variants": "Destinations and routes",
+    "via": "via {places}",
+    "direct": "Direct",
+    "example": "Not running in the next few days. On other days it runs like this:",
+    "from": "from {place}",
     "departures_from": "Departures from",
     "no_departures": "No departures found at this stop in the next few days",
     "directions": "Directions",
@@ -4946,7 +4952,7 @@
     },
     "changes": {
       "3.2.0": [
-        "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top, and below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
+        "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
         "Addresses appear instantly when you press on a house – straight from the map, without waiting",
         "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
         "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)",

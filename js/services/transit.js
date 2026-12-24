@@ -136,8 +136,8 @@ export async function findLines(query, center, { signal, feature = null } = {}) 
 }
 
 /**
- * Linien dieses Namens um den Punkt aus OpenStreetMap → Relationen wie bei linesAt, je mit `stop` { name, point }: ihr erster Halt (nur
- * die Mitglieder und Halte, ohne Wege). Dieselbe Nummer gibt es überall: es bleibt der Verkehrsverbund der nächsten
+ * Linien dieses Namens um den Punkt aus OpenStreetMap → je Richtung eine: die längste Relation wie bei linesAt, mit `stop` { name, point }
+ * (ihr erster Halt) und `ways`, allen Relationen der Richtung (nur die Mitglieder und Halte, ohne Wege). Dieselbe Nummer gibt es überall: es bleibt der Verkehrsverbund der nächsten
  * (und was ohnehin ganz nah fährt).
  */
 export async function osmLines({ ref, kinds }, center, { signal, feature = null } = {}) {
@@ -151,14 +151,34 @@ export async function osmLines({ ref, kinds }, center, { signal, feature = null 
   if (!list.length) return [];
   const net = (e) => e.tags?.network ?? e.tags?.operator ?? '';
   const near = net(list[0]);
-  return list.filter((e) => net(e) === near || kmTo(center, e) <= 5).map((e) => ({ id: e.id, ...e.tags, stop: firstOf(e, nodes) }));
+  const nets = new Map();
+  for (const e of list) if (net(e) === near || kmTo(center, e) <= 5) nets.set(net(e), [...nets.get(net(e)) ?? [], e]);
+  return [...nets.values()].flatMap((rels) => directionsOf(rels.map((e) => {
+    const stop = endOf(e, nodes), end = endOf(e, nodes, true);
+    return { id: e.id, ...e.tags, from: e.tags?.from ?? stop?.name, to: e.tags?.to ?? end?.name, stop, end };
+  })));
 }
 
-/** Erster Halt einer Relation (Mitglied stop…/platform… als Punkt) → { name, point } oder null */
-function firstOf(rel, nodes) {
-  for (const m of rel.members ?? []) {
+/** Relationen einer Linie → höchstens zwei Richtungen; Maß ist die längste: Was ihr entgegen läuft, ist die Gegenrichtung */
+function directionsOf(rels) {
+  const span = (r) => (r.stop && r.end ? [(r.end.point[0] - r.stop.point[0]) * Math.cos(r.stop.point[1] * Math.PI / 180), r.end.point[1] - r.stop.point[1]] : null);
+  const size = (r) => Math.hypot(...span(r) ?? [0]);
+  const sorted = [...rels].sort((a, b) => size(b) - size(a)), [main] = sorted, axis = span(main);
+  const back = (r) => {
+    const own = span(r);
+    return own && axis ? own[0] * axis[0] + own[1] * axis[1] < 0 : r !== main && !!r.to && (r.to === main.from || r.from === main.to);
+  };
+  return [false, true].map((x) => {
+    const seen = new Set();
+    return sorted.filter((r) => back(r) === x).filter((r) => { const key = `${r.from}|${r.to}|${r.via}`; return !seen.has(key) && seen.add(key); });
+  }).filter((l) => l.length).map((ways) => ({ ...ways[0], ways }));
+}
+
+/** Erster oder letzter Halt einer Relation (Mitglied stop…/platform… als Punkt) → { name, point } oder null */
+function endOf(rel, nodes, last = false) {
+  for (const m of last ? [...rel.members ?? []].reverse() : rel.members ?? []) {
     const n = m.type === 'node' && /^(stop|platform)/.test(m.role) ? nodes.get(m.ref) : null;
-    if (n) return { name: n.tags?.name ?? rel.tags?.from ?? '', point: [n.lon, n.lat] };
+    if (n) return { name: n.tags?.name ?? rel.tags?.[last ? 'to' : 'from'] ?? '', point: [n.lon, n.lat] };
   }
   return null;
 }

@@ -230,12 +230,17 @@ zur zuvor besuchten Seite zu gehen.
   Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). Antippen sucht sie beim genannten Ort,
   sonst um den Standort bzw. die Kartenmitte (`services/transit.js` `findLines`); gleichnamige Städte gehen dabei kleinen Orten in
   der Nähe vor. Die Karte springt sofort zum Ort, dann zur Linie. Alles steht in der Seitenleiste (`js/app/panel.js`, wie Meine Touren):
-  - **Richtung** oben zum Umschalten, **Abfahrten** dieser Linie darunter: am nächsten Halt zum Standort (bis 3 km), sonst zum
+  - **Richtung** oben zum Umschalten, aus jeder Quelle höchstens zwei je Linie. Darunter die **Varianten** (`js/app/line-variants.js`): die Ziele
+    der Fahrten, bei nur einem Ziel die Wege („über …“). Eine gewählte Variante gilt für Liste und Karte. `lineSamples` holt dafür zwei gewöhnliche
+    Dienstage (in gut zwei und sieben Wochen), so stehen auch Schulfahrten in den Ferien da; fährt eine in den nächsten Tagen nicht, zeigt die Leiste
+    ihre Fahrten an einem solchen Tag. Den Weg jeder Abfahrt liefert die EFA mit (`includeCompleteStopSeq`).
+  - **Abfahrten** dieser Linie darunter: am nächsten Halt zum Standort (bis 3 km), sonst zum
     gesuchten Ort, jeder andere Halt ist wählbar. Antippen zeigt die Fahrt mit Zeiten auf der Karte, unten stehen alle Halte.
   - `lineDepartures`: Die EFA schaut etwa einen Tag voraus; sind das zu wenige Fahrten, kommen die vier folgenden Tage dazu.
     Kennt sie für die Linie keine, fragt WMap die übrigen Anbieter. Transitous fasst Varianten einer Richtung zusammen.
   - **Zuerst der Fahrplan** (`services/timetable` `findLines`): Die EFA nennt alle Linien „154“ in Deutschland
-    (`XML_SERVINGLINES_REQUEST`); welche hier fährt, sagen Ort und Halte (`XML_COORD_REQUEST`, `XML_LINESTOP_REQUEST`).
+    (`XML_SERVINGLINES_REQUEST`); welche hier fährt, sagen Ort und Halte (`XML_COORD_REQUEST`, `XML_LINESTOP_REQUEST`),
+    zuerst im Umkreis von 8 km, dann 30 km.
     Verlauf, Halte und Zeiten kommen von ihrer nächsten Fahrt (`XML_DM_REQUEST` mit `line=`) – auch wenn die erst morgen
     früh fährt. Außerhalb Deutschlands Transitous: Abfahrten im Umkreis zu einer Tageszeit, zu der die Linie fährt.
   - **Sonst OpenStreetMap** (Overpass): im Umkreis von 30 km, nur der Verkehrsverbund der nächsten.

@@ -3010,6 +3010,12 @@
     }
   },
   "lines": {
+    "all": "Alle",
+    "variants": "Destinationer og ruter",
+    "via": "via {places}",
+    "direct": "Direkte",
+    "example": "Kører ikke de næste dage. Sådan kører den på andre dage:",
+    "from": "fra {place}",
     "departures_from": "Afgange fra",
     "no_departures": "Ingen afgange fundet ved dette stop de næste dage",
     "directions": "Retninger",
@@ -4899,7 +4905,7 @@
     },
     "changes": {
       "3.2.0": [
-        "Søg efter bus- og toglinjer, for eksempel „Göttingen Bus 154“, „Darmstadt Bus L“ eller „Prag Tram 22“: Kortet springer derhen med det samme, øverst skifter du retning, og nedenunder står de næste afgange ved dit stop, også de følgende dage. Tryk på en afgang for at se hele turen",
+        "Søg efter bus- og toglinjer, for eksempel „Göttingen Bus 154“, „Darmstadt Bus L“ eller „Prag Tram 22“: Kortet springer derhen med det samme, øverst skifter du retning og vælger en destination eller rute, hvis linjen har flere; nedenunder står de næste afgange ved dit stop, også de følgende dage. Tryk på en afgang for at se hele turen",
         "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
         "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
         "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)",

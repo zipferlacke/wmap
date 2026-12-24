@@ -195,9 +195,9 @@ export function tripDetailHtml({ stops, next }) {
 }
 
 /** Eine Abfahrt als Zeile; ohne `color` ohne Liniennummer (alle von derselben Linie) */
-export function depRow(x, { index, pressed, color = null }) {
+export function depRow(x, { index, pressed, color = null, via = '' }) {
   const at = x.delay ? new Date(+x.time + x.delay * 60000) : x.time, mins = Math.round((at - Date.now()) / 60000);
-  const info = [mins >= 0 && mins < 60 ? t('stops.departures.in_minutes', { n: mins }) : '', x.platform ? t('stops.departures.platform', { platform: esc(x.platform) }) : ''];
+  const info = [mins >= 0 && mins < 60 ? t('stops.departures.in_minutes', { n: mins }) : '', x.platform ? t('stops.departures.platform', { platform: esc(x.platform) }) : '', via && esc(via)];
   return `<li><button type="button" class="dep-row${color ? '' : ' one-line'}${at < Date.now() ? ' dep-past' : ''}" data-dep="${index}" data-key="${esc(tripKey(x))}" aria-pressed="${pressed}">
       <time>${clock(x.time)}${x.delay ? `<b class="${x.delay > 0 ? 'late' : 'early'}">${x.delay > 0 ? '+' : ''}${x.delay}</b>` : ''}</time>
       ${color ? `<span class="transit-badge" style="--c:${esc(color)}">${esc(x.line)}</span>` : ''}

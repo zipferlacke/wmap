@@ -16,7 +16,8 @@
  *   journeys(from, to, o)     → Routen wie getRoutes mit `transit` (timetable/common.js buildRoute, pickJourneys)
  *   refineJourney(route)      echten Verlauf der gewählten Verbindung nachladen
  *   findLines(query, point)   Linien nach Nummer in der Gegend, je Richtung eine; lineCourse(item) → Verlauf;
- *                             lineDepartures(item, stop) → Abfahrten nur dieser Linie und Richtung
+ *                             lineDepartures(item, stop) → Abfahrten nur dieser Linie und Richtung; lineSamples(item, stop) →
+ *                             Beispielfahrten mit allen Zielen und Wegen
  */
 import * as efa from './efa.js';
 import * as rmv from './hafas.js';
@@ -125,13 +126,14 @@ export async function findLines(query, point, { signal, feature = null } = {}) {
   return [];
 }
 
-/** Fahrten der Linie in ihre Richtung bei den übrigen Anbietern, wenn ihr eigener dort keine kennt */
+/** Fahrten der Linie in ihre Richtung (Ziel: ihr Ende oder ein Halt nach diesem) bei den übrigen Anbietern, wenn ihr eigener dort keine kennt */
 async function elsewhere(item, stop, { signal, feature = null } = {}) {
   const plain = (s) => String(s ?? '').toLowerCase().replace(/[\s-]+/g, ''), to = plain(item.to);
+  const names = (item.stops ?? []).map((x) => plain(x.name)), ahead = new Set(names.slice(names.indexOf(plain(stop?.name)) + 1));
   for (const p of stop?.point ? order([stop.point]).filter((x) => x.id !== item.src) : []) {
     try {
       const { list } = await p.departures(stop.point, { name: stop.name, limit: 100, signal, feature });
-      const own = list.filter((d) => plain(d.line) === plain(item.ref) && to && d.to && (plain(d.to).includes(to) || to.includes(plain(d.to))));
+      const own = list.filter((d) => plain(d.line) === plain(item.ref) && to && d.to && (plain(d.to).includes(to) || to.includes(plain(d.to)) || ahead.has(plain(d.to))));
       if (own.length) return tag(p, own);
     } catch (err) { if (aborted(err, signal)) throw err; }
   }
@@ -150,11 +152,18 @@ export async function lineCourse(item, opts = {}) {
   }
 }
 
-/** Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id, name, point } → wie die Liste von departures */
+/** Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id, name, point } → wie die Liste von departures; mit o.fits nur passende
+ * und nur beim eigenen Anbieter */
 export async function lineDepartures(item, stop, opts = {}) {
   const p = byId(item.src);
   const list = tag(p, await p.lineDepartures(item, stop, opts));
-  return list.length ? list : elsewhere(item, stop, opts);
+  return list.length || opts.fits ? list : elsewhere(item, stop, opts);
+}
+
+/** Beispielfahrten einer Linie aus findLines mit all ihren Zielen und Wegen → wie lineDepartures */
+export async function lineSamples(item, stop, opts = {}) {
+  const p = byId(item.src);
+  return tag(p, await p.lineSamples(item, stop, opts));
 }
 
 /* ── Verbindungen ──────────────────────────────────────────────────────── */

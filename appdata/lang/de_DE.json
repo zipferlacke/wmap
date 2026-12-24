@@ -3046,6 +3046,12 @@
     }
   },
   "lines": {
+    "all": "Alle",
+    "variants": "Ziele und Wege",
+    "via": "über {places}",
+    "direct": "Direkt",
+    "example": "Fährt in den nächsten Tagen nicht. So fährt sie an anderen Tagen:",
+    "from": "ab {place}",
     "departures_from": "Abfahrten ab",
     "no_departures": "In den nächsten Tagen keine Abfahrten an diesem Halt gefunden",
     "directions": "Richtungen",

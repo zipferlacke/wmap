@@ -3030,6 +3030,12 @@
     }
   },
   "lines": {
+    "all": "Tous",
+    "variants": "Destinations et itinéraires",
+    "via": "via {places}",
+    "direct": "Direct",
+    "example": "Ne circule pas ces prochains jours. Les autres jours, elle circule ainsi :",
+    "from": "de {place}",
     "departures_from": "Départs de",
     "no_departures": "Aucun départ trouvé à cet arrêt dans les prochains jours",
     "directions": "Directions",
@@ -4975,7 +4981,7 @@
     },
     "changes": {
       "3.2.0": [
-        "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, et dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
+        "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
         "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
         "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
         "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",

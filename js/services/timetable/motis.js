@@ -139,16 +139,19 @@ export async function findLines({ ref, classes }, point, { signal, feature = nul
   const list = [...found.values()].sort((a, b) => b.n - a.n);
   return list.filter((x) => x.operator === list[0].operator).slice(0, 6).map(({ n, ways, ...x }) => {
     const { to, from, dep } = [...ways.values()].filter((w) => w.dep.course).sort((a, b) => b.n - a.n)[0];
-    return { ...x, from, to, dep };
+    return { ...x, from, to, dep, samples: [...ways.values()].map((w) => w.dep).filter((d) => d.course) };
   });
 }
 
 export const lineCourse = async (item, opts) => ({ ...await tripCourse(item.dep, opts), index: -1 });
 
-/** Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id }, nur in ihre Richtung */
-export async function lineDepartures(item, stop, { signal, feature = null } = {}) {
+/** Je Ziel der Richtung eine Fahrt, aus der Suche → wie lineDepartures */
+export const lineSamples = async (item) => item.samples ?? [];
+
+/** Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id }, nur in ihre Richtung (o.fits: nur passende) */
+export async function lineDepartures(item, stop, { fits = () => true, signal, feature = null } = {}) {
   const d = await motis('api/v6/stoptimes', { stopId: stop.id, n: 100, withAlerts: false }, signal, feature);
   return (d.stopTimes ?? []).filter((e) => plain(lineOf(e)) === plain(item.ref)
     && (item.dir !== null && e.directionId !== undefined ? e.directionId === item.dir : plain(e.tripTo?.name ?? e.headsign) === plain(item.to)))
-    .map(departure).filter((x) => x.course && !Number.isNaN(+x.time));
+    .map(departure).filter((x) => x.course && !Number.isNaN(+x.time) && fits(x));
 }

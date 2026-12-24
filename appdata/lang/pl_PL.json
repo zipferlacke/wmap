@@ -3142,6 +3142,12 @@
     }
   },
   "lines": {
+    "all": "Wszystkie",
+    "variants": "Cele i trasy",
+    "via": "przez {places}",
+    "direct": "Bezpośrednio",
+    "example": "Nie kursuje w najbliższych dniach. W inne dni kursuje tak:",
+    "from": "z {place}",
     "departures_from": "Odjazdy z",
     "no_departures": "Nie znaleziono odjazdów z tego przystanku w najbliższych dniach",
     "directions": "Kierunki",
@@ -5057,7 +5063,7 @@
     },
     "changes": {
       "3.2.0": [
-        "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek, a niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",
+        "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",
         "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
         "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
         "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
