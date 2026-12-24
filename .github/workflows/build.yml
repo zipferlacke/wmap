@@ -9,7 +9,7 @@
 # tauri.ci.json schaltet dafür den beforeBuildCommand aus tauri.conf.json ab.
 #
 # Start: von Hand unter „Actions“ (workflow_dispatch) oder durch einen Tag
-# wie `v1.0.0` (git-release: der Tag entsteht aus dem obersten Eintrag in
+# wie `app-v1.0.0` (`git-release --app`, ohne --app wird nichts gebaut; der Tag entsteht aus dem obersten Eintrag in
 # appdata/messages.json). Bei einem Tag wird daraus ein Release: Titel und
 # Text kommen aus der Tag-Beschreibung, alle gebauten Dateien hängen dran.
 
@@ -18,7 +18,7 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
+    tags: ['app-v*']
 
 jobs:
   desktop:
