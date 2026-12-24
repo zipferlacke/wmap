@@ -1731,10 +1731,6 @@
       "time": "Varighed",
       "down": "Fald"
     },
-    "legend": {
-      "slow": "langsom",
-      "fast": "hurtig"
-    },
     "look": {
       "title": "Type, farve og visning",
       "hidden": "skjult",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} tur har fået et navn ud fra type, område og tidspunkt på dagen",
       "other": "{n} ture har fået et navn ud fra type, område og tidspunkt på dagen"
+    },
+    "color": {
+      "label": "Linjens farve",
+      "grade": "Stigning",
+      "plain": "Ensfarvet",
+      "bpm": "{v} bpm",
+      "flat": "Fladt (under 3 %)",
+      "up": "Opad",
+      "steep": "Stejlt (fra 12 %)",
+      "down": "Nedad"
+    },
+    "edit": {
+      "button": "Beskær",
+      "button_title": "Beskær start og slut, del, forbind",
+      "title": "Beskær",
+      "from": "Start",
+      "to": "Slut",
+      "split": "Del ved håndtaget",
+      "join": "Forbind med tur",
+      "smooth": "Fjern GPS-spring",
+      "apply": "Anvend",
+      "instead": "i stedet for {v}",
+      "duration": "Varighed",
+      "mean": "Gns. i bevægelse",
+      "hint": "Træk håndtagene til, hvor turen skal starte og slutte.",
+      "cut_note": "Det grå fjernes",
+      "split_note": "Hvert stykke bliver sin egen tur",
+      "smoothed": "{n} spring fjernet",
+      "smooth_none": "Ingen GPS-spring fundet",
+      "joined": "Forbundet med {names}",
+      "join_title": "Forbind med hvilken tur?",
+      "join_text": "De bliver til én tur. Den anden står ikke længere for sig selv på listen.",
+      "join_none": "Ingen tur samme dag før eller efter",
+      "join_failed": "Turen kan ikke forbindes – den overlapper i tid eller er ikke tilgængelig",
+      "too_short": "For kort – der skal være mindst 200 m tilbage",
+      "no_times": "Det kræver tider i optagelsen",
+      "part_name": "{name} – del {n}",
+      "done": "Tur ændret",
+      "done_split": "Delt i {n} ture",
+      "undo": "Fortryd",
+      "restore": "Gendan original",
+      "restore_title": "Gendan originalen?",
+      "restore_text": "Turen ser ud som før beskæringen. Fradelte stykker forsvinder, forbundne ture står igen hver for sig.",
+      "restored": "Original gendannet"
     }
   },
   "entdecken": {
@@ -4773,7 +4813,9 @@
         "Til fods og på cykel: besked, hvis du først er fremme efter solnedgang; turplanlæggeren viser, hvornår du senest skal af sted",
         "Android Auto: de første bogmærker står nu direkte i søgningen og fører til ruten med ét tryk, også hvis kortet i bilen er genindlæst undervejs",
         "Brændstofpriser på tankstationen nu også i Frankrig og Østrig",
-        "Mine ture: filteret viser igen „Alle typer“, og spor uden type („GPX“) kan filtreres"
+        "Mine ture: filteret viser igen „Alle typer“, og spor uden type („GPX“) kan filtreres",
+        "Beskær optagede ture: skær start og slut fra, del, forbind to ture og fjern GPS-spring; originalen kan gendannes",
+        "En turs linje kan farves efter fart, stigning, puls eller højde, med rigtige værdier i forklaringen"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",

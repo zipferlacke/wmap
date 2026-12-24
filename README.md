@@ -1042,8 +1042,13 @@ Die ersten zwei:
     geteilte und geöffnete nur lesen – `header()` in `js/ui/map-page.js`),
     Datum und Uhrzeit, Zeit in Bewegung, Strecke, Ø und max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und
     Leistung (aus GPX oder Health Connect) – Zeit, Strecke und Tempo groß
-    in einer Zeile, der Rest kompakt in zwei Spalten; die Linie ist nach Tempo
-    gefärbt (langsam grün → schnell rot).
+    in einer Zeile, der Rest kompakt in zwei Spalten; die Linie ist gefärbt:
+    **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist), Puls, Höhe
+    oder einfarbig, gemerkt in `wmap.trackColor`; die Legende nennt Werte (`js/data/track-color.js`).
+    **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): zwei Griffe unter dem Verlauf; das Graue fällt weg,
+    oder „Am Griff teilen“ macht eigene Touren daraus (das längste Stück bleibt diese Tour). „Mit Weg verbinden“ hängt einen
+    vom selben Tag an, „Sprünge glätten“ entfernt GPS-Ausreißer. Vorschau bis „Übernehmen“. Der alte Verlauf bleibt auf
+    dem Gerät (`original`), „Original wiederherstellen“ holt ihn samt geteilter und verbundener Wege zurück.
     **Diagramm**: von Anfang an alles in einem – Höhe, Tempo, Puls, Schritt- bzw.
     Trittfrequenz, Leistung, nur, was gemessen wurde; jeder Chip schaltet
     seine Reihe dazu oder weg (eine bleibt, gemerkt in `wmap.chart`). Mehrere

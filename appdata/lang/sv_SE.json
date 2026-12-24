@@ -1731,10 +1731,6 @@
       "time": "Tid",
       "down": "Nedför"
     },
-    "legend": {
-      "slow": "långsamt",
-      "fast": "snabbt"
-    },
     "look": {
       "title": "Typ, färg och visning",
       "hidden": "dold",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} tur har fått ett namn av typ, trakt och tid på dagen",
       "other": "{n} turer har fått ett namn av typ, trakt och tid på dagen"
+    },
+    "color": {
+      "label": "Linjens färg",
+      "grade": "Lutning",
+      "plain": "Enfärgad",
+      "bpm": "{v} bpm",
+      "flat": "Plant (under 3 %)",
+      "up": "Uppför",
+      "steep": "Brant (från 12 %)",
+      "down": "Nedför"
+    },
+    "edit": {
+      "button": "Beskär",
+      "button_title": "Beskär början och slut, dela, foga ihop",
+      "title": "Beskär",
+      "from": "Början",
+      "to": "Slut",
+      "split": "Dela vid handtaget",
+      "join": "Foga ihop med tur",
+      "smooth": "Ta bort GPS-hopp",
+      "apply": "Använd",
+      "instead": "i stället för {v}",
+      "duration": "Tid",
+      "mean": "Snitt i rörelse",
+      "hint": "Dra handtagen dit turen ska börja och sluta.",
+      "cut_note": "Det grå tas bort",
+      "split_note": "Varje del blir en egen tur",
+      "smoothed": "{n} hopp borttagna",
+      "smooth_none": "Inga GPS-hopp hittades",
+      "joined": "Ihopfogad med {names}",
+      "join_title": "Foga ihop med vilken tur?",
+      "join_text": "Båda blir en tur. Den andra står inte längre för sig i listan.",
+      "join_none": "Ingen tur samma dag före eller efter",
+      "join_failed": "Turen går inte att foga ihop – den överlappar i tid eller är otillgänglig",
+      "too_short": "För kort – minst 200 m måste vara kvar",
+      "no_times": "Det kräver tider i inspelningen",
+      "part_name": "{name} – del {n}",
+      "done": "Turen ändrad",
+      "done_split": "Delad i {n} turer",
+      "undo": "Ångra",
+      "restore": "Återställ original",
+      "restore_title": "Återställa originalet?",
+      "restore_text": "Turen ser ut som före beskärningen. Avdelade bitar försvinner, ihopfogade turer står var för sig igen.",
+      "restored": "Originalet återställt"
     }
   },
   "entdecken": {
@@ -4749,7 +4789,9 @@
         "Till fots och på cykel: besked om du kommer fram efter solnedgången; turplaneraren visar när du senast måste starta",
         "Android Auto: de första bokmärkena finns nu direkt i sökningen och leder till rutten med ett tryck, även om kartan i bilen har laddats om",
         "Bränslepriser på macken nu även i Frankrike och Österrike",
-        "Mina turer: filtret visar åter ”Alla typer”, och spår utan typ (”GPX”) går att filtrera"
+        "Mina turer: filtret visar åter ”Alla typer”, och spår utan typ (”GPX”) går att filtrera",
+        "Beskär inspelade turer: ta bort början och slut, dela, foga ihop två turer och ta bort GPS-hopp; originalet går att återställa",
+        "En turs linje kan färgas efter fart, lutning, puls eller höjd, med riktiga värden i förklaringen"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",

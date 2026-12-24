@@ -1731,10 +1731,6 @@
       "time": "Durée",
       "down": "Descente"
     },
-    "legend": {
-      "slow": "lent",
-      "fast": "rapide"
-    },
     "look": {
       "title": "Type, couleur et affichage",
       "hidden": "masqué",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} parcours a reçu un nom d'après le type, la région et le moment de la journée",
       "other": "{n} parcours ont reçu un nom d'après le type, la région et le moment de la journée"
+    },
+    "color": {
+      "label": "Couleur du tracé",
+      "grade": "Pente",
+      "plain": "Uni",
+      "bpm": "{v} bpm",
+      "flat": "Plat (moins de 3 %)",
+      "up": "Montée",
+      "steep": "Raide (dès 12 %)",
+      "down": "Descente"
+    },
+    "edit": {
+      "button": "Découper",
+      "button_title": "Couper le début et la fin, diviser, relier",
+      "title": "Découper",
+      "from": "Début",
+      "to": "Fin",
+      "split": "Diviser au repère",
+      "join": "Relier à une trace",
+      "smooth": "Lisser les sauts",
+      "apply": "Appliquer",
+      "instead": "au lieu de {v}",
+      "duration": "Durée",
+      "mean": "Moy. en mouvement",
+      "hint": "Faites glisser les repères au début et à la fin voulus.",
+      "cut_note": "La partie grise est supprimée",
+      "split_note": "Chaque partie devient une sortie",
+      "smoothed": "{n} sauts supprimés",
+      "smooth_none": "Aucun saut GPS trouvé",
+      "joined": "Relié à {names}",
+      "join_title": "Relier à quelle trace ?",
+      "join_text": "Les deux ne forment plus qu’une trace. L’autre n’apparaît plus séparément.",
+      "join_none": "Aucune trace le même jour avant ou après",
+      "join_failed": "Impossible de relier cette trace : horaires superposés ou trace indisponible",
+      "too_short": "Trop court : il faut garder au moins 200 m",
+      "no_times": "Impossible sans horaires dans l’enregistrement",
+      "part_name": "{name} – partie {n}",
+      "done": "Trace modifiée",
+      "done_split": "Divisé en {n} sorties",
+      "undo": "Annuler",
+      "restore": "Rétablir l’original",
+      "restore_title": "Rétablir l’original ?",
+      "restore_text": "La trace redevient comme avant le découpage. Les parties séparées disparaissent, les traces reliées redeviennent distinctes.",
+      "restored": "Original rétabli"
     }
   },
   "entdecken": {
@@ -4849,7 +4889,9 @@
         "À pied et à vélo : un avertissement si vous arrivez après le coucher du soleil ; le planificateur indique l’heure limite de départ",
         "Android Auto : vos premiers favoris sont directement dans la recherche et mènent à l’itinéraire en un geste, même si la carte a été rechargée entre-temps",
         "Prix des carburants en station désormais aussi en France et en Autriche",
-        "Mes tours : le filtre affiche de nouveau « Tous les types », et les traces sans type (« GPX ») peuvent être filtrées"
+        "Mes tours : le filtre affiche de nouveau « Tous les types », et les traces sans type (« GPX ») peuvent être filtrées",
+        "Découper les sorties enregistrées : couper le début et la fin, diviser, relier deux traces et supprimer les sauts GPS ; l’original peut être rétabli",
+        "Le tracé d’une sortie peut être coloré selon la vitesse, la pente, le pouls ou l’altitude, avec de vraies valeurs en légende"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",

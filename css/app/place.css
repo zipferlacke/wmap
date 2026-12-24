@@ -23,12 +23,17 @@
         font-size: 1.35rem;
     }
     .poi-status {
-        font-size: var(--fs-200);
-        font-weight: 600;
-        &.open { color: var(--clr-success-700); }
-        &.closed { color: var(--clr-danger-600); }
-        &.guess { color: light-dark(#9a5a00, #ffc078); }
-        small { display: block; color: var(--muted); font-size: var(--fs-100); font-weight: 400; }
+        /* Farbiges Feld: grün geöffnet, rot geschlossen, gelb vermutet (Feiertag ohne Angabe) */
+        padding: .5rem .7rem;
+        border: 1px solid;
+        border-radius: .65rem;
+        font-size: var(--fs-300);
+        font-weight: 650;
+        line-height: 1.3;
+        &.open { color: light-dark(#1b7a3d, #8ce99a); background: light-dark(#e9f7ee, #12331f); border-color: light-dark(#bfe5cb, #1f5a35); }
+        &.closed { color: light-dark(#b42318, #ffa8a8); background: light-dark(#fdeeee, #3a1717); border-color: light-dark(#f5cccc, #6b2a2a); }
+        &.guess { color: light-dark(#9a5a00, #ffc078); background: light-dark(#fff4e0, #3a2a10); border-color: light-dark(#f3dcb0, #6b4d1c); }
+        small { display: block; margin-top: .1rem; color: light-dark(#4b555e, #ced4da); font-size: var(--fs-100); font-weight: 400; }
     }
     /* Zugang eingeschränkt (Kundenparkplatz …) oder privat: deutlich, gleich unter dem Namen */
     .poi-access {

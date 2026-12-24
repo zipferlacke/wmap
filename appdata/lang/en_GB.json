@@ -1731,10 +1731,6 @@
       "time": "Duration",
       "down": "Descent"
     },
-    "legend": {
-      "slow": "slow",
-      "fast": "fast"
-    },
     "look": {
       "title": "Type, colour and display",
       "hidden": "hidden",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} tour has been given a name based on type, area and time of day",
       "other": "{n} tours have been given a name based on type, area and time of day"
+    },
+    "color": {
+      "label": "Line colour",
+      "grade": "Gradient",
+      "plain": "Plain",
+      "bpm": "{v} bpm",
+      "flat": "Flat (under 3 %)",
+      "up": "Uphill",
+      "steep": "Steep (12 % and up)",
+      "down": "Downhill"
+    },
+    "edit": {
+      "button": "Trim",
+      "button_title": "Trim start and end, split, join",
+      "title": "Trim",
+      "from": "Start",
+      "to": "End",
+      "split": "Split at handle",
+      "join": "Join with track",
+      "smooth": "Remove GPS jumps",
+      "apply": "Apply",
+      "instead": "was {v}",
+      "duration": "Duration",
+      "mean": "Avg moving",
+      "hint": "Drag the handles to where the track should start and end.",
+      "cut_note": "The grey part is removed",
+      "split_note": "Each part becomes its own tour",
+      "smoothed": "{n} jumps removed",
+      "smooth_none": "No GPS jumps found",
+      "joined": "Joined with {names}",
+      "join_title": "Join with which track?",
+      "join_text": "Both become one track. The other one is no longer listed separately.",
+      "join_none": "No track before or after on the same day",
+      "join_failed": "This track cannot be joined – it overlaps in time or is unavailable",
+      "too_short": "Too short – at least 200 m must remain",
+      "no_times": "This needs times in the recording",
+      "part_name": "{name} – part {n}",
+      "done": "Track changed",
+      "done_split": "Split into {n} tours",
+      "undo": "Undo",
+      "restore": "Restore original",
+      "restore_title": "Restore the original?",
+      "restore_text": "The track looks as it did before trimming. Split parts disappear, joined tracks are separate again.",
+      "restored": "Original restored"
     }
   },
   "entdecken": {
@@ -4820,7 +4860,9 @@
         "Walking and cycling: a note if you would arrive after sunset; the tour planner shows when to start at the latest",
         "Android Auto: your first bookmarks are now right in the search and lead to the route with one tap, even if the map in the car reloaded in between",
         "Fuel prices at petrol stations now also in France and Austria",
-        "My tours: the filter shows “All types” again, and tracks without a type (“GPX”) can be filtered"
+        "My tours: the filter shows “All types” again, and tracks without a type (“GPX”) can be filtered",
+        "Trim recorded tours: cut off the start and end, split, join two tracks and remove GPS jumps; the original can be restored",
+        "Colour a tour’s line by speed, gradient, heart rate or elevation, with real values in the legend"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",

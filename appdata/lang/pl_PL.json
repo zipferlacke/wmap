@@ -1833,10 +1833,6 @@
       "time": "Czas",
       "down": "Zejście"
     },
-    "legend": {
-      "slow": "wolno",
-      "fast": "szybko"
-    },
     "look": {
       "title": "Rodzaj, kolor i wyświetlanie",
       "hidden": "ukryta",
@@ -1923,6 +1919,50 @@
       "few": "{n} trasy dostały nazwę z rodzaju, okolicy i pory dnia",
       "many": "{n} tras dostało nazwę z rodzaju, okolicy i pory dnia",
       "other": "{n} trasy dostały nazwę z rodzaju, okolicy i pory dnia"
+    },
+    "color": {
+      "label": "Kolor linii",
+      "grade": "Nachylenie",
+      "plain": "Jednolity",
+      "bpm": "{v} bpm",
+      "flat": "Płasko (poniżej 3 %)",
+      "up": "Pod górę",
+      "steep": "Stromo (od 12 %)",
+      "down": "W dół"
+    },
+    "edit": {
+      "button": "Przytnij",
+      "button_title": "Przytnij początek i koniec, podziel, połącz",
+      "title": "Przytnij",
+      "from": "Początek",
+      "to": "Koniec",
+      "split": "Podziel przy uchwycie",
+      "join": "Połącz z trasą",
+      "smooth": "Usuń skoki GPS",
+      "apply": "Zastosuj",
+      "instead": "zamiast {v}",
+      "duration": "Czas",
+      "mean": "Śr. w ruchu",
+      "hint": "Przeciągnij uchwyty tam, gdzie trasa ma się zaczynać i kończyć.",
+      "cut_note": "Szara część zostanie usunięta",
+      "split_note": "Każda część stanie się osobną trasą",
+      "smoothed": "usunięto skoki: {n}",
+      "smooth_none": "Nie znaleziono skoków GPS",
+      "joined": "Połączono z: {names}",
+      "join_title": "Z którą trasą połączyć?",
+      "join_text": "Z obu powstanie jedna trasa. Druga nie będzie już osobno na liście.",
+      "join_none": "Brak trasy tego samego dnia przed ani po",
+      "join_failed": "Nie można połączyć tej trasy – nakłada się w czasie lub jest niedostępna",
+      "too_short": "Za krótko – musi zostać co najmniej 200 m",
+      "no_times": "Wymaga czasów w nagraniu",
+      "part_name": "{name} – część {n}",
+      "done": "Trasa zmieniona",
+      "done_split": "Podzielono na trasy: {n}",
+      "undo": "Cofnij",
+      "restore": "Przywróć oryginał",
+      "restore_title": "Przywrócić oryginał?",
+      "restore_text": "Trasa wygląda jak przed przycięciem. Wydzielone części znikną, połączone trasy znów będą osobno.",
+      "restored": "Przywrócono oryginał"
     }
   },
   "entdecken": {
@@ -4931,7 +4971,9 @@
         "Pieszo i na rowerze: informacja, gdy dotrzesz po zachodzie słońca; planer tras pokazuje, do kiedy najpóźniej wyruszyć",
         "Android Auto: pierwsze zakładki są teraz od razu w wyszukiwaniu i jednym dotknięciem prowadzą do trasy, także gdy mapa w aucie wczytała się ponownie",
         "Ceny paliw na stacji teraz także we Francji i Austrii",
-        "Moje trasy: filtr znów pokazuje „Wszystkie rodzaje”, a ślady bez rodzaju („GPX”) można filtrować"
+        "Moje trasy: filtr znów pokazuje „Wszystkie rodzaje”, a ślady bez rodzaju („GPX”) można filtrować",
+        "Przycinanie nagranych tras: usuń początek i koniec, podziel, połącz dwie trasy i usuń skoki GPS; oryginał można przywrócić",
+        "Linię trasy można pokolorować według tempa, nachylenia, tętna lub wysokości, z prawdziwymi wartościami w legendzie"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

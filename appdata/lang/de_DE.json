@@ -1731,10 +1731,6 @@
       "time": "Dauer",
       "down": "Abstieg"
     },
-    "legend": {
-      "slow": "langsam",
-      "fast": "schnell"
-    },
     "look": {
       "title": "Art, Farbe und Anzeige",
       "hidden": "ausgeblendet",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} Tour hat einen Namen aus Art, Gegend und Tageszeit bekommen",
       "other": "{n} Touren haben einen Namen aus Art, Gegend und Tageszeit bekommen"
+    },
+    "color": {
+      "label": "Farbe der Linie",
+      "grade": "Steigung",
+      "plain": "Einfarbig",
+      "bpm": "{v} bpm",
+      "flat": "Flach (unter 3 %)",
+      "up": "Bergauf",
+      "steep": "Steil (ab 12 %)",
+      "down": "Bergab"
+    },
+    "edit": {
+      "button": "Zuschneiden",
+      "button_title": "Anfang und Ende abschneiden, teilen, verbinden",
+      "title": "Zuschneiden",
+      "from": "Anfang",
+      "to": "Ende",
+      "split": "Am Griff teilen",
+      "join": "Mit Weg verbinden",
+      "smooth": "Sprünge glätten",
+      "apply": "Übernehmen",
+      "instead": "statt {v}",
+      "duration": "Dauer",
+      "mean": "Ø in Bewegung",
+      "hint": "Zieh die Griffe an die Stelle, ab der bzw. bis zu der der Weg gelten soll.",
+      "cut_note": "Das Graue fällt weg",
+      "split_note": "Jedes Stück wird eine eigene Tour",
+      "smoothed": "{n} Sprünge entfernt",
+      "smooth_none": "Keine GPS-Sprünge gefunden",
+      "joined": "Verbunden mit {names}",
+      "join_title": "Mit welchem Weg verbinden?",
+      "join_text": "Aus beiden wird ein Weg. Der andere steht danach nicht mehr einzeln in der Liste.",
+      "join_none": "Kein Weg am selben Tag davor oder danach",
+      "join_failed": "Dieser Weg lässt sich nicht verbinden – er überschneidet sich zeitlich oder ist nicht erreichbar",
+      "too_short": "Zu kurz – es müssen mindestens 200 m bleiben",
+      "no_times": "Ohne Zeiten in der Aufzeichnung geht das nicht",
+      "part_name": "{name} – Teil {n}",
+      "done": "Weg geändert",
+      "done_split": "In {n} Touren geteilt",
+      "undo": "Rückgängig",
+      "restore": "Original wiederherstellen",
+      "restore_title": "Original wiederherstellen?",
+      "restore_text": "Der Weg sieht wieder aus wie vor dem Zuschneiden. Abgeteilte Stücke verschwinden, verbundene Wege stehen wieder einzeln da.",
+      "restored": "Original wiederhergestellt"
     }
   },
   "entdecken": {
