@@ -4843,7 +4843,7 @@
       "deny": "Ikke send"
     },
     "changes": {
-      "3.1.2": [
+      "3.2.0": [
         "«Göttingen Bus 154» eller «Darmstadt Bus H» finner nå linjen pålitelig: fra rutetabellen, med trasé, alle stopp og tidene for neste tur",
         "Adresser vises med en gang når du trykker på et hus – rett fra kartet, uten ventetid",
         "Åpningstider med dato for de neste sju dagene, også på helligdager, i det meste av Europa, USA og Canada. Mangler tidene for en helligdag, står det der",
@@ -4864,7 +4864,7 @@
         "Restauranter, butikker, hoteller og museer viser bilder fra eget nettsted; oversikten nevner alle datakilder med lisens",
         "Steder er mer oversiktlige på mobilen: Rute, Del og Lagre står der med en gang, resten finnes under «Mer» eller når du drar opp panelet. Mangler åpningstider eller menyen (som lenke), kan du legge dem til eller foreslå dem der",
         "Endre åpningstider i en egen dialog, også for enkelte helligdager, ferie og endringer på kort varsel – hvert år eller bare denne gangen. Stedet viser slike dager opptil to måneder frem",
-        "Menyer som PDF: WMap leser ut rettene med avsnitt og søk, originalen står ved siden av, og du ser hvor gammel menyen er. Store menyer åpnes også i appen; ved flere avdelinger kommer den riktige først",
+        "Menyer som PDF (eksperimentelt): WMap leser ut rettene med avsnitt og søk, originalen står ved siden av, og du ser hvor gammel menyen er. Store menyer åpnes også i appen; ved flere avdelinger kommer den riktige først. Er menyen bare et bilde, gjenkjenner WMap teksten på enheten din",
         "Rettelse: I diagrammet for en tur sto verdiboksen på feil sted etter rulling, og hele siden kunne skyves sidelengs"
       ],
       "3.1.1": [
@@ -5323,8 +5323,7 @@
     "open_file": "Åpne menyen i nettleseren",
     "date": "Fra {date}",
     "old": "kanskje utdatert",
-    "load": "Last inn menyen ({size})",
-    "dishes": "Retter",
+    "dishes": "Meny",
     "original": "Original",
     "from_pdf": "Lest automatisk fra PDF-en – originalen gjelder.",
     "partial": "Lest automatisk fra PDF-en, noe kunne ikke tolkes – hele menyen står i originalen.",
@@ -5332,8 +5331,8 @@
     "read": "Gjenkjenn retter",
     "read_hint": "Denne menyen er bare lagret som bilde. WMap kan lese rettene på enheten din: ca. 5 MB én gang, tar opptil ett minutt.",
     "reading": "Rettene gjenkjennes …",
+    "reading_hint": "Opptil ett minutt første gang. Du kan allerede se menyen under «Original».",
     "recognized": "Lest med tekstgjenkjenning: navn og ingredienser kan ha feil, og enkelte retter kan mangle – originalen gjelder.",
-    "read_failed": "Ingen retter kunne leses sikkert – her er originalen.",
     "zoom": "Trykk for å forstørre"
   },
   "photos": {

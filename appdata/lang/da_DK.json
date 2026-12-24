@@ -4896,7 +4896,7 @@
       "deny": "Send ikke"
     },
     "changes": {
-      "3.1.2": [
+      "3.2.0": [
         "„Göttingen Bus 154“ eller „Darmstadt Bus H“ finder nu linjen pålideligt: fra køreplanen, med rute, alle stop og tider for næste tur",
         "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
         "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
@@ -4917,7 +4917,7 @@
         "Restauranter, butikker, hoteller og museer viser billeder fra deres eget websted; oversigten nævner alle datakilder med licens",
         "Steder er mere overskuelige på telefonen: Rute, Del og Gem står der med det samme, resten findes under „Mere“, eller når du trækker panelet op. Mangler åbningstider eller menukortet (som link), kan du tilføje eller foreslå dem med det samme",
         "Ret åbningstider i en egen dialog, også for enkelte helligdage, ferie og ændringer med kort varsel – hvert år eller kun denne gang. Stedet viser sådanne dage op til to måneder frem",
-        "Menukort som PDF: WMap læser retterne med afsnit og søgning, originalen står ved siden af, og du ser, hvor gammelt kortet er. Store menukort åbner også i appen; ved flere afdelinger kommer det rigtige først",
+        "Menukort som PDF (eksperimentelt): WMap læser retterne med afsnit og søgning, originalen står ved siden af, og du ser, hvor gammelt kortet er. Store menukort åbner også i appen; ved flere afdelinger kommer det rigtige først. Er kortet kun et billede, genkender WMap teksten på din enhed",
         "Rettelse: I diagrammet for en tur stod værdiboksen det forkerte sted efter rulning, og hele siden kunne skubbes sidelæns"
       ],
       "3.1.1": [
@@ -5376,8 +5376,7 @@
     "open_file": "Åbn menukortet i browseren",
     "date": "Fra {date}",
     "old": "måske forældet",
-    "load": "Hent menukort ({size})",
-    "dishes": "Retter",
+    "dishes": "Menu",
     "original": "Original",
     "from_pdf": "Læst automatisk fra PDF’en – originalen gælder.",
     "partial": "Læst automatisk fra PDF’en, noget kunne ikke placeres – hele menukortet står i originalen.",
@@ -5385,8 +5384,8 @@
     "read": "Genkend retter",
     "read_hint": "Dette menukort er kun gemt som billede. WMap kan læse retterne på din enhed: ca. 5 MB én gang, tager op til et minut.",
     "reading": "Retterne genkendes …",
+    "reading_hint": "Op til et minut første gang. Du kan allerede se menukortet under „Original“.",
     "recognized": "Læst med tekstgenkendelse: navne og ingredienser kan indeholde fejl, og enkelte retter kan mangle – originalen gælder.",
-    "read_failed": "Ingen retter kunne læses sikkert – her er originalen.",
     "zoom": "Tryk for at forstørre"
   },
   "photos": {

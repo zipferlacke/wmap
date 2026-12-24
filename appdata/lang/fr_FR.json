@@ -4972,7 +4972,7 @@
       "deny": "Ne pas envoyer"
     },
     "changes": {
-      "3.1.2": [
+      "3.2.0": [
         "« Göttingen Bus 154 » ou « Darmstadt Bus H » trouve désormais la ligne à coup sûr : à partir des horaires, avec le tracé, tous les arrêts et les heures du prochain trajet",
         "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
         "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
@@ -4993,7 +4993,7 @@
         "Restaurants, commerces, hôtels et musées affichent les photos de leur site ; l’aperçu cite toutes les sources avec leur licence",
         "Les lieux sont plus clairs sur le téléphone : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve sous « Plus » ou en tirant le panneau vers le haut. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
         "Modifier les horaires dans une fenêtre dédiée, y compris pour certains jours fériés, les congés et les changements de dernière minute – chaque année ou cette fois seulement. Le lieu affiche ces jours jusqu’à deux mois à l’avance",
-        "Cartes en PDF : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier",
+        "Cartes en PDF (expérimental) : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier. Si la carte n’est qu’une image, WMap reconnaît le texte sur ton appareil",
         "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté"
       ],
       "3.1.1": [
@@ -5452,8 +5452,7 @@
     "open_file": "Ouvrir la carte dans le navigateur",
     "date": "Version du {date}",
     "old": "peut-être obsolète",
-    "load": "Charger la carte ({size})",
-    "dishes": "Plats",
+    "dishes": "Menu",
     "original": "Original",
     "from_pdf": "Lu automatiquement dans le PDF – l’original fait foi.",
     "partial": "Lu automatiquement dans le PDF, une partie n’a pas pu être attribuée – la carte complète est dans l’original.",
@@ -5461,8 +5460,8 @@
     "read": "Reconnaître les plats",
     "read_hint": "Cette carte n’est enregistrée que sous forme d’image. WMap peut y lire les plats sur ton appareil : environ 5 Mo une seule fois, jusqu’à une minute.",
     "reading": "Reconnaissance des plats …",
+    "reading_hint": "Jusqu’à une minute la première fois. La carte est déjà visible sous « Original ».",
     "recognized": "Lu par reconnaissance de texte : les noms et ingrédients peuvent contenir des erreurs, certains plats peuvent manquer – seul l’original fait foi.",
-    "read_failed": "Aucun plat n’a pu être lu de façon fiable – voici l’original.",
     "zoom": "Toucher pour agrandir"
   },
   "photos": {

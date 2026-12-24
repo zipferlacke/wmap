@@ -53,7 +53,7 @@ WMAP_URL=https://app.wuefl.de/wmap/ .venv/bin/python smoke.py   # gegen den Serv
 | `offline_data.py` | Seite „Offline“: Kachel der Übersicht; Gebiet mit Größe und Stand, alle Touren ohne Ordner, geplante Touren, vorgeladene Navigation mit Resttagen; mit Ordner nur Markiertes in der Liste, „Nicht mehr offline“ nimmt die Markierung; Gebiet (mit Rückfrage) und Navigationskarte entfernen; `offline.html?gebiet=ID` zoomt hin |
 | `place_add.py` | Ortsblatt: am Handy drei Knöpfe, Rest über „Mehr“ oder Aufziehen; fehlende Öffnungszeiten und Speisekarte vorschlagen bzw. hinzufügen (nichts geht an OSM) |
 | `menu_pdf.py` | PDF-Speisekarte gelesen: Spalten, Abschnitte, Größen, Suche, Original, Datum, passende Filiale; `--echt` prüft das Pizza-Haus Wöllmarshausen über das Netz |
-| `menu_ocr.py` | „Gerichte erkennen“: Karte nur als Bild, Raster und Zeilen, Dialoggröße, gemerktes Ergebnis; `--echt` am Pizza-Haus über das Netz, `--handy` in Handybreite |
+| `menu_ocr.py` | Texterkennung beim Öffnen: Karte nur als Bild, Raster und Zeilen, Dialoggröße, gemerktes Ergebnis; `--echt` am Pizza-Haus über das Netz, `--handy` in Handybreite |
 | `hours_special.py` | Zeiten-Dialog: einzelne Feiertage, eigene Tage und Zeiträume, jährlich oder einmalig, Anzeige im Ort |
 | `place_menu.py` | Speisekarte (Liste, Suche, PDF), Fotos mit Lizenz, Spritpreise je Land im Ortsblatt |
 | `menu.php`, `fuel.php` | `php test/menu.php`: Speisekarten finden und lesen, Sperren gegen Missbrauch; `php test/fuel.php`: Preislisten je Land |

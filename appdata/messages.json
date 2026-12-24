@@ -9,7 +9,7 @@
     "messages": [],
     "changelog": [
         {
-            "version": "3.1.2",
+            "version": "3.2.0",
             "date": "2026-12-24",
             "appVersion": "2.3.1",
             "changes": [
@@ -33,7 +33,7 @@
                 "Restaurants, Geschäfte, Hotels und Museen zeigen Bilder von ihrer eigenen Website; die Übersicht nennt alle Datenquellen mit Lizenz",
                 "Orte am Handy übersichtlicher: Route, Teilen und Merken stehen direkt da, alles Weitere unter „Mehr“ oder beim Aufziehen. Fehlen Öffnungszeiten oder die Speisekarte (als Link), kannst du sie gleich dort eintragen oder vorschlagen",
                 "Öffnungszeiten ändern in einem eigenen Dialog, auch für einzelne Feiertage, Urlaub und kurzfristige Änderungen – jedes Jahr oder nur dieses Mal. Der Ort zeigt solche Tage bis zwei Monate im Voraus",
-                "Speisekarten als PDF (experimentell): WMap liest die Gerichte mit Abschnitten und Suche heraus, das Original steht daneben; ist die Karte nur ein Bild, hilft „Gerichte erkennen“ (Texterkennung auf deinem Gerät). Dazu steht, von wann die Karte ist. Auch große Karten öffnen in der App, bei mehreren Filialen die passende zuerst",
+                "Speisekarten als PDF (experimentell): WMap liest die Gerichte mit Abschnitten und Suche heraus, das Original steht daneben; ist die Karte nur ein Bild, erkennt WMap den Text auf deinem Gerät. Dazu steht, von wann die Karte ist. Auch große Karten öffnen in der App, bei mehreren Filialen die passende zuerst",
                 "Fix: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben"
             ]
         },

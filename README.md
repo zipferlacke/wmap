@@ -363,12 +363,12 @@ Umschaltung (`services/overpass.js`).
   Gerichte, „Ganze Speisekarte“ zeigt alles in der App mit Suche und Abschnitten; PDFs (bis 40 MB) zeichnet PDF.js (`libs/pdfjs/`, erst bei
   Bedarf geladen). Steht im PDF richtiger Text, liest `js/app/menu-pdf.js` daraus Gerichte, Abschnitte und Preise (nach Spalten,
   Schriftgröße und Lage), das Original liegt daneben; ist die Aufteilung unsicher (eingescannt, Namen gezeichnet, Fließtext), kommt nur
-  das Original mit „Gerichte erkennen“: `js/app/menu-ocr.js` zeichnet die Seiten und liest sie auf dem Gerät mit Tesseract
-  (`libs/tesseract/`, rund 5 MB, erst auf Antippen), `js/app/menu-layout.js` ordnet Namen, Zutaten und Überschriften nach Lage und
+  das Original, vorher versucht es die Texterkennung: `js/app/menu-ocr.js` zeichnet die Seiten und liest sie auf dem Gerät mit Tesseract
+  (`libs/tesseract/`, rund 5 MB, erst beim Öffnen einer solchen Karte, bei Datensparen auf Antippen), `js/app/menu-layout.js` ordnet Namen, Zutaten und Überschriften nach Lage und
   Größe zu; Preise kommen genau aus dem PDF-Text, soweit vorhanden. Preise ohne sicheren Namen fallen weg. Alles aus einer PDF
   Gelesene trägt „Experimentell“, Gerichte von der Website nicht. Das Ergebnis merkt sich
   der Browser für die letzten sechs Karten. „Stand …“: Datum aus dem PDF, sonst was der Server der Website nennt. Mehrere Karten: die der Filiale (Ortsteil, Stadt)
-  zuerst, weitere ab 10 MB erst auf Antippen. Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
+  zuerst, die anderen in einer Auswahl oben (erst dann geladen). Der Dialog hat oben „Menü“ und „Original“ (PDF, Bild oder Website). Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
   öffentliche Adressen ab, je Absender begrenzt, und gibt Dateien nur mit eigener Unterschrift heraus. Karten, die nur mit
   JavaScript erscheinen oder ein eingebettetes Fremdsystem sind, kann er nicht lesen – dann ein Verweis auf die Website.
 - **Fotos** (`js/services/photos.js`, `js/ui/photos.js`): freie Fotos von Wikimedia Commons, bei Sehenswertem, Plätzen, Parks und
@@ -2533,7 +2533,7 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
 - Fremde Bibliotheken liegen fest versioniert in `libs/` und stehen in Git –
   kein CDN, damit Web, App und Offline-Cache dasselbe laden:
   MapLibre GL JS (`libs/maplibre-gl/`), PDF.js für Speisekarten (`libs/pdfjs/`, nur bei
-  Bedarf geladen), Tesseract.js für die Texterkennung darin (`libs/tesseract/`, nur auf Antippen), Apache ECharts für das Höhenprofil (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
+  Bedarf geladen), Tesseract.js für die Texterkennung darin (`libs/tesseract/`, nur bei Bedarf geladen), Apache ECharts für das Höhenprofil (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
   (`libs/earcut/`). Versionen in `libs/VERSIONEN.txt`; neue Version: Nummer
   in `tools/libs-holen.sh` ändern und das Skript laufen lassen.
 - Lokal: Docker-Container `php` (Port 8080), Live-Neuladen auf Port 3001 nur

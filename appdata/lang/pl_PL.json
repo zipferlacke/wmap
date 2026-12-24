@@ -5054,7 +5054,7 @@
       "deny": "Nie wysyłaj"
     },
     "changes": {
-      "3.1.2": [
+      "3.2.0": [
         "„Göttingen Bus 154” lub „Darmstadt Bus H” teraz niezawodnie znajduje linię: z rozkładu, z trasą, wszystkimi przystankami i godzinami najbliższego kursu",
         "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
         "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
@@ -5075,7 +5075,7 @@
         "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony; przegląd wymienia wszystkie źródła danych z licencjami",
         "Miejsca są czytelniejsze na telefonie: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta znajduje się pod „Więcej” lub po podciągnięciu panelu. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
         "Zmiana godzin otwarcia w osobnym oknie, także dla poszczególnych świąt, urlopu i nagłych zmian – co roku lub tylko tym razem. Miejsce pokazuje takie dni do dwóch miesięcy naprzód",
-        "Menu w PDF: WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze",
+        "Menu w PDF (eksperymentalnie): WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze. Jeśli menu jest tylko obrazem, WMap rozpoznaje tekst na twoim urządzeniu",
         "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki"
       ],
       "3.1.1": [
@@ -5546,8 +5546,7 @@
     "open_file": "Otwórz menu w przeglądarce",
     "date": "Stan na {date}",
     "old": "może być nieaktualne",
-    "load": "Wczytaj menu ({size})",
-    "dishes": "Dania",
+    "dishes": "Menu",
     "original": "Oryginał",
     "from_pdf": "Odczytane automatycznie z PDF – wiążący jest oryginał.",
     "partial": "Odczytane automatycznie z PDF, części nie udało się przypisać – pełne menu jest w oryginale.",
@@ -5555,8 +5554,8 @@
     "read": "Rozpoznaj dania",
     "read_hint": "To menu jest zapisane tylko jako obraz. WMap może odczytać dania na twoim urządzeniu: jednorazowo ok. 5 MB, trwa do minuty.",
     "reading": "Rozpoznawanie dań …",
+    "reading_hint": "Za pierwszym razem do minuty. Menu możesz już obejrzeć w zakładce „Oryginał”.",
     "recognized": "Odczytano przez rozpoznawanie tekstu: nazwy i składniki mogą zawierać błędy, niektórych dań może brakować – obowiązuje oryginał.",
-    "read_failed": "Nie udało się pewnie odczytać dań z tego menu – oto oryginał.",
     "zoom": "Dotknij, aby powiększyć"
   },
   "photos": {

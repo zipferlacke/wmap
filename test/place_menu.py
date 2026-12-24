@@ -88,7 +88,7 @@ def main(b, imgs=IMGS, site=SITE, pdf=PDF, shot=lambda n: None, at=(9.93, 51.53)
     call(SHOW, ['Wirtshaus', {'amenity': 'restaurant', 'website': 'https://wirt.example'}, list(at)])
     b.wait("return document.querySelector('.menu-card .button[data-menu]') && !document.querySelector('.menu-card .menu-list')", 10)
     b.js("document.querySelector('.menu-card .button[data-menu]').click()")
-    b.wait("return document.querySelectorAll('.menu-view canvas').length === 2", 20)
+    b.wait("const k = document.querySelector('.menu-view [data-kind=pages]'); if (k?.getAttribute('aria-pressed') === 'false') k.click(); return document.querySelectorAll('.menu-view canvas').length === 2", 20)
     b.js("return 1")
     ok('PDF: beide Seiten in der App', b.js("const c = [...document.querySelectorAll('.menu-view canvas')]; return c.length === 2 && c.every((x) => x.width > 300 && x.offsetWidth <= innerWidth)"), text('.menu-view'))
     import time

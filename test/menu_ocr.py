@@ -1,4 +1,4 @@
-"""Speisekarte, deren Text nur als Bild vorliegt (app/menu-ocr.js, app/menu-layout.js): „Gerichte erkennen“ liest eine gezeichnete Karte
+"""Speisekarte, deren Text nur als Bild vorliegt (app/menu-ocr.js, app/menu-layout.js): WMap liest beim Öffnen eine gezeichnete Karte
 mit Überschriften, Raster und Zeilen; der Dialog ist am Rechner groß, das Ergebnis bleibt gemerkt. Mit --echt das Pizza-Haus
 Wöllmarshausen über das Netz, mit --handy in Handybreite."""
 import json
@@ -22,11 +22,10 @@ WANT = {'Pizza': [['Margherita', 'Tomaten, Basilikum', '8,50 / 14,50 €'], ['Fu
 
 def read(b, most):
     b.js("document.querySelector('.menu-card [data-menu]').click()")
-    b.wait("return !!document.querySelector('.menu-view [data-read]') && document.querySelectorAll('.menu-view canvas').length > 0", 40)
-    time.sleep(1); b.shot('ocr_vorher')
+    ok('Erkennung beginnt von selbst, mit Fortschritt', b.wait("return !!document.querySelector('.menu-view .menu-read progress, .menu-view .menu-read li')", 40))
     began = time.time()
-    b.js("document.querySelector('.menu-view [data-read]').click()")
-    b.wait("return !!document.querySelector('.menu-view .menu-read')", most)
+    b.shot('ocr_vorher')
+    b.wait("return !!document.querySelector('.menu-view .menu-read li')", most)
     print('Erkennung', round(time.time() - began, 1), 's')
     time.sleep(.5); b.shot('ocr_gelesen')
     r = b.js("const d = document.querySelector('.menu-view').getBoundingClientRect(); return [...document.querySelectorAll('.menu-read li > span')].filter((x) => x.getBoundingClientRect().right > d.right).length")
@@ -54,5 +53,5 @@ with Browser(*SIZE, page=True) as b:
     w = b.js("const r = document.querySelector('dialog.menu-view').getBoundingClientRect(); return [r.width / innerWidth, document.querySelector('dialog.menu-view').scrollWidth <= innerWidth]")
     ok('Dialog groß genug', w[0] > (.65 if WIDE else .95) and w[1], w)
     b.js("document.querySelector('.menu-view').close(); setTimeout(() => document.querySelector('.menu-card [data-menu]').click(), 500)")
-    ok('Beim zweiten Mal gleich da', b.wait("return !!document.querySelector('.menu-view[open] .menu-read') && !document.querySelector('[data-read]')", 10))
+    ok('Beim zweiten Mal gleich da', b.wait("return !!document.querySelector('.menu-view[open] .menu-read li') && !document.querySelector('.menu-view progress')", 10))
 sys.exit(bool(bad))

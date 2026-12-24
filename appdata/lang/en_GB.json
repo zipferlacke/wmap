@@ -4943,7 +4943,7 @@
       "deny": "Don’t send"
     },
     "changes": {
-      "3.1.2": [
+      "3.2.0": [
         "“Göttingen Bus 154” or “Darmstadt Bus H” now reliably finds the line: from the timetable, with its route, all stops and the times of the next trip",
         "Addresses appear instantly when you press on a house – straight from the map, without waiting",
         "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
@@ -4964,7 +4964,7 @@
         "Restaurants, shops, hotels and museums show photos from their own website; the overview lists all data sources with licences",
         "Places are clearer on the phone: Route, Share and Save are right there, everything else is under “More” or when you pull the sheet up. If opening hours or the menu (as a link) are missing, you can add or suggest them right there",
         "Change opening hours in their own dialog, including single holidays, time off and short-notice changes – every year or just this time. The place shows such days up to two months ahead",
-        "Menus as PDF: WMap reads the dishes with sections and search, with the original alongside, and shows how old the menu is. Large menus open in the app too, and with several branches the right one comes first",
+        "Menus as PDF (experimental): WMap reads the dishes with sections and search, with the original alongside, and shows how old the menu is. Large menus open in the app too, and with several branches the right one comes first. If the menu is only an image, WMap recognises the text on your device",
         "Fix: In a tour’s chart the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways"
       ],
       "3.1.1": [
@@ -5423,8 +5423,7 @@
     "open_file": "Open menu in browser",
     "date": "As of {date}",
     "old": "possibly outdated",
-    "load": "Load menu ({size})",
-    "dishes": "Dishes",
+    "dishes": "Menu",
     "original": "Original",
     "from_pdf": "Read automatically from the PDF – the original is authoritative.",
     "partial": "Read automatically from the PDF, some of it could not be assigned – the original has the full menu.",
@@ -5432,8 +5431,8 @@
     "read": "Recognise dishes",
     "read_hint": "This menu is only stored as an image. WMap can read the dishes from it on your device: about 5 MB once, takes up to a minute.",
     "reading": "Recognising dishes …",
+    "reading_hint": "Up to a minute the first time. You can already view the menu under “Original”.",
     "recognized": "Read by text recognition: names and ingredients may contain errors and some dishes may be missing – the original is what counts.",
-    "read_failed": "No dishes could be read reliably from this menu – here is the original.",
     "zoom": "Tap to enlarge"
   },
   "photos": {
