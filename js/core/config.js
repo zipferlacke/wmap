@@ -30,9 +30,10 @@ export const API = {
   motis: ['https://api.transitous.org'],
   // Open Charge Map: Ladesäulen weltweit – braucht einen (kostenlosen) Schlüssel, darum nur über den WMap-Server
   ocm: ['wmap:ocm'],
-  // Spritpreise in Frankreich und Österreich: offen, ohne Schlüssel; über den WMap-Server, falls der Browser nicht darf
+  // Spritpreise in Frankreich, Österreich und Slowenien: offen, ohne Schlüssel; über den WMap-Server, falls der Browser nicht darf
   fuel_fr: ['https://data.economie.gouv.fr', 'wmap:fuel_fr'],
   fuel_at: ['https://api.e-control.at', 'wmap:fuel_at'],
+  fuel_si: ['wmap:fuel_si'],
   // OSM-API: einzelne Objekte nach Klick – Tags und Umriss in ~0,1 s
   osm: 'https://api.openstreetmap.org/api/0.6',
   // Wikipedia/Wikidata/Commons: Bilder und Kurzbeschreibung zu Orten

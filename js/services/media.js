@@ -10,7 +10,7 @@
  */
 import { askServer } from './servers.js';
 import { lookupRegion } from '../core/region.js';
-import { API, TANKERKOENIG_KEY } from '../core/config.js';
+import { API, PUBLIC_URL, TANKERKOENIG_KEY } from '../core/config.js';
 import { local } from '../data/store.js';
 import { distance } from '../core/geo.js';
 import { t } from '../core/i18n.js';
@@ -80,14 +80,17 @@ export async function placeMedia(tags = {}, { signal } = {}) {
 export const fuelKey = () => local.get('wmap.tankerkoenig', '') || TANKERKOENIG_KEY;
 
 /**
- * Preise der Tankstelle an diesem Punkt → { e5, e10, diesel, open, source } oder null (nichts gemeldet, kein Schlüssel).
+ * Preise der Tankstelle an diesem Punkt oder null (nichts gemeldet, kein Schlüssel):
+ *   { p95 | e5 | e10 | regular | premium | diesel, open, source, currency, at (Sekunden) }   p95: Super, Ethanolanteil nicht genannt
  *   Deutschland  Tankerkönig (Markttransparenzstelle), mit Schlüssel
  *   Frankreich   prix-carburants.gouv.fr, offen, alle Tankstellen; `open` null (nicht gemeldet)
  *   Österreich   E-Control Spritpreisrechner, offen, nennt nur die fünf billigsten je Sorte in der Gegend
+ *   Slowenien    goriva.si, offen, alle Tankstellen
+ *   Spanien, Italien, Mexiko, Island   gesammelt auf dem WMap-Server (bEnd/fuel.php), offen, alle Tankstellen
  */
 export async function fuelPrices(point, { signal } = {}) {
   const country = (await lookupRegion(point))?.country ?? 'de';
-  return { de: tankerkoenig, fr: france, at: austria }[country]?.(point, signal) ?? null;
+  return { de: tankerkoenig, fr: france, at: austria, si: slovenia, es: collected, it: collected, mx: collected, is: collected }[country]?.(point, signal) ?? null;
 }
 
 // Die OSM-Tankstelle und die gemeldete liegen selten exakt übereinander
@@ -126,4 +129,24 @@ async function austria([lon, lat], signal) {
   const price = (s, type) => s?.prices?.find((p) => p.fuelType === type)?.amount ?? null;
   const diesel = price(die, 'DIE'), e10 = price(sup, 'SUP');
   return diesel || e10 ? { e5: null, e10, diesel, open: (die ?? sup).open, source: 'E-Control Spritpreisrechner' } : null;
+}
+
+async function slovenia([lon, lat], signal) {
+  const d = await ask('fuel_si', `api/v1/search/?${new URLSearchParams({ position: `${lat.toFixed(5)},${lon.toFixed(5)}`, radius: '500', format: 'json' })}`, signal);
+  const [s] = (d.results ?? []).map((x) => ({ ...x, d: distance([lon, lat], [x.lng, x.lat]) })).filter((x) => x.d < FUEL_M).sort((a, b) => a.d - b.d);
+  const p95 = s?.prices?.['95'], diesel = s?.prices?.dizel;
+  return p95 || diesel ? { p95, diesel, open: null, source: 'goriva.si' } : null;
+}
+
+const web = typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && location.hostname !== 'tauri.localhost';
+const FUEL_URL = web ? new URL('bEnd/fuel.php', location.href.replace(/[^/]*$/, '')).href : `${PUBLIC_URL}bEnd/fuel.php`;
+async function collected([lon, lat], signal) {
+  for (let again = true; ; again = false) {
+    const d = await json(`${FUEL_URL}?${new URLSearchParams({ lat: lat.toFixed(5), lon: lon.toFixed(5) })}`, signal, 'fuel');
+    if (d.price) return { ...d.price, open: null, source: d.source[0] };
+    if (!d.pending || !again) return null;
+    // Der Server holt die Liste dieses Landes gerade zum ersten Mal
+    await new Promise((ok) => { setTimeout(ok, 12000); });
+    if (signal?.aborted) return null;
+  }
 }

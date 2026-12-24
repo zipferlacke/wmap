@@ -62,12 +62,13 @@ const PROXY = [
         'key' => ['name' => 'openchargemap', 'param' => 'key'],
         'timeout' => 12, 'cache' => 3600,
     ],
-    // Spritpreise: Frankreich (Wirtschaftsministerium) und Österreich (E-Control), beide offen
+    // Spritpreise: Frankreich (Wirtschaftsministerium), Österreich (E-Control) und Slowenien (goriva.si), alle offen; weitere Länder: fuel.php
     'fuel_fr' => [
         'paths' => ['api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records'],
         'servers' => ['https://data.economie.gouv.fr'], 'cache' => 600,
     ],
     'fuel_at' => ['paths' => ['sprit/1.0/search/gas-stations/by-address'], 'servers' => ['https://api.e-control.at'], 'cache' => 600],
+    'fuel_si' => ['paths' => ['api/v1/search/'], 'servers' => ['https://goriva.si'], 'cache' => 600],
     // Beispiel mit Schlüssel (noch nicht freigeschaltet):
     // 'tankerkoenig' => ['paths' => ['json/list.php'], 'servers' => ['https://creativecommons.tankerkoenig.de'],
     //                    'key' => ['name' => 'tankerkoenig', 'param' => 'apikey']],
