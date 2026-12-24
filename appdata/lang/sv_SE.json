@@ -3127,7 +3127,11 @@
       "diesel": "Diesel",
       "live": "Priser live",
       "closed": "Stängt just nu",
-      "source": "Källa: {source}"
+      "source": "Källa: {source}",
+      "p95": "Bensin 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "Per {time}"
     },
     "charging": {
       "title": "Laddpunkter",
@@ -4680,7 +4684,10 @@
       "note": "källan anges vid varje meddelande"
     },
     "fuel_eu": {
-      "what": "Bränslepriser i Frankrike och Österrike"
+      "what": "Bränslepriser utanför Tyskland"
+    },
+    "pdf": {
+      "what": "Menyer som PDF"
     }
   },
   "map_page": {
@@ -4836,7 +4843,10 @@
         "Beskär inspelade turer: ta bort början och slut, dela, foga ihop två turer och ta bort GPS-hopp; originalet går att återställa",
         "En turs linje kan färgas efter fart, lutning, puls eller höjd, med riktiga värden i förklaringen",
         "Upptäck visar tid, stigning, höjdprofil, andel obelagt, parkering och hållplats vid starten och om du har gått leden förut – med ”Starta” och ”Spara”",
-        "Turplaneraren: ”Föreslå en rundtur” hittar tre rundturer med önskad längd, till fots, med cykel eller bil"
+        "Turplaneraren: ”Föreslå en rundtur” hittar tre rundturer med önskad längd, till fots, med cykel eller bil",
+        "Bränslepriser nu även i Spanien, Italien, Slovenien, Island och Mexiko, utan registrering",
+        "Menyer direkt i appen: WMap läser dem från restaurangens webbplats, även PDF, med sökning",
+        "Fria foton av sevärdheter, torg och vandringsleder, med namn och licens"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",
@@ -5278,5 +5288,25 @@
     "night": "Det är mörkt, soluppgång {rise}",
     "start_by": "Starta senast {latest} i dag så är det ljust hela vägen (solnedgång {set})",
     "nav": "Solnedgång {set}, {left} kvar till målet"
+  },
+  "menu": {
+    "title": "Meny",
+    "all": "Hela menyn ({n})",
+    "show": "Visa menyn",
+    "on_site": "Meny på {host}",
+    "source": "Källa: {host}",
+    "note": "Läst automatiskt från webbplatsen – priser kan avvika.",
+    "search": "Sök i menyn",
+    "none": "Inget hittades",
+    "loading": "Menyn laddas …",
+    "page": "Meny sida {n}",
+    "open_file": "Öppna menyn i webbläsaren"
+  },
+  "photos": {
+    "nearby": "Foton från omgivningen",
+    "of_place": "Foton",
+    "along": "Foton längs leden",
+    "source": "Fria foton från Wikimedia Commons – tryck för namn och licens",
+    "from_site": "Bild: {host}"
   }
 }

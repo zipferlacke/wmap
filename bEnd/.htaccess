@@ -1,10 +1,10 @@
 # Token-Kopf (Authorization) an PHP weiterreichen – bei PHP-FPM/CGI nötig
 CGIPassAuth On
 
-# Von außen erreichbar: api.php, proxy.php (Weiterleitung), roads.php (Sperrungen) und stats.php (Übersicht, mit Schlüssel) – die Teile und die Datenbank nicht
+# Von außen erreichbar: api.php, proxy.php (Weiterleitung), roads.php (Sperrungen), fuel.php (Spritpreise), menu.php (Speisekarten) und stats.php (Übersicht, mit Schlüssel) – die Teile und die Datenbank nicht
 <FilesMatch "\.(php)$">
     Require all denied
 </FilesMatch>
-<FilesMatch "^(api|proxy|roads|stats)\.php$">
+<FilesMatch "^(api|fuel|menu|proxy|roads|stats)\.php$">
     Require all granted
 </FilesMatch>

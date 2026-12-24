@@ -23,7 +23,8 @@ const CREDITS = [
   { what: t('credits.ocm.what'), name: 'Open Charge Map', url: 'https://openchargemap.org' },
   { what: t('credits.roads.what'), name: t('credits.roads.name'), url: 'https://mobidata-bw.de', note: t('credits.roads.note') },
   { what: t('credits.fuel.what'), name: 'Tankerkönig', url: 'https://creativecommons.tankerkoenig.de', note: t('credits.fuel.note') },
-  { what: t('credits.fuel_eu.what'), name: 'prix-carburants.gouv.fr (Licence Ouverte), E-Control', url: 'https://www.prix-carburants.gouv.fr' },
+  { what: t('credits.fuel_eu.what'), name: 'prix-carburants.gouv.fr (Licence Ouverte), E-Control, MITECO (CC BY 4.0), MIMIT (IODL 2.0), goriva.si, CNE (Libre Uso MX), Gasvaktin (MIT)', url: 'https://www.prix-carburants.gouv.fr' },
+  { what: t('credits.pdf.what'), name: 'PDF.js (Mozilla)', url: 'https://mozilla.github.io/pdf.js/', note: 'Apache-2.0' },
   { what: t('credits.rendering.what'), name: 'MapLibre GL JS', url: 'https://maplibre.org' },
 ];
 

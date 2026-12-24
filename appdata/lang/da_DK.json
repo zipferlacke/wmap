@@ -3123,7 +3123,11 @@
       "diesel": "Diesel",
       "live": "Priser live",
       "closed": "Lukket lige nu",
-      "source": "Kilde: {source}"
+      "source": "Kilde: {source}",
+      "p95": "Blyfri 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "Pr. {time}"
     },
     "charging": {
       "title": "Ladepunkter",
@@ -4704,7 +4708,10 @@
       "note": "kilden står ved hver melding"
     },
     "fuel_eu": {
-      "what": "Brændstofpriser i Frankrig og Østrig"
+      "what": "Brændstofpriser uden for Tyskland"
+    },
+    "pdf": {
+      "what": "Menukort som PDF"
     }
   },
   "map_page": {
@@ -4860,7 +4867,10 @@
         "Beskær optagede ture: skær start og slut fra, del, forbind to ture og fjern GPS-spring; originalen kan gendannes",
         "En turs linje kan farves efter fart, stigning, puls eller højde, med rigtige værdier i forklaringen",
         "Opdag viser varighed, stigning, højdeprofil, ubefæstet andel, parkering og stop ved starten, og om du har gået ruten før – med „Start“ og „Gem“",
-        "Turplanlægger: „Foreslå en rundtur“ finder tre rundture i den ønskede længde, til fods, på cykel eller i bil"
+        "Turplanlægger: „Foreslå en rundtur“ finder tre rundture i den ønskede længde, til fods, på cykel eller i bil",
+        "Brændstofpriser nu også i Spanien, Italien, Slovenien, Island og Mexico, uden tilmelding",
+        "Menukort direkte i appen: WMap læser dem fra restaurantens websted, også som PDF, med søgning",
+        "Frie fotos af seværdigheder, pladser og vandreruter, med navn og licens"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",
@@ -5302,5 +5312,25 @@
     "night": "Det er mørkt, solopgang {rise}",
     "start_by": "Start senest {latest} i dag, så er det lyst hele vejen (solnedgang {set})",
     "nav": "Solnedgang {set}, stadig {left} til målet"
+  },
+  "menu": {
+    "title": "Menukort",
+    "all": "Hele menukortet ({n})",
+    "show": "Se menukortet",
+    "on_site": "Menukort på {host}",
+    "source": "Kilde: {host}",
+    "note": "Læst automatisk fra webstedet – priser kan afvige.",
+    "search": "Søg i menukortet",
+    "none": "Intet fundet",
+    "loading": "Menukortet indlæses …",
+    "page": "Menukort side {n}",
+    "open_file": "Åbn menukortet i browseren"
+  },
+  "photos": {
+    "nearby": "Fotos fra området",
+    "of_place": "Fotos",
+    "along": "Fotos fra ruten",
+    "source": "Frie fotos fra Wikimedia Commons – tryk for navn og licens",
+    "from_site": "Billede: {host}"
   }
 }

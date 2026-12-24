@@ -354,7 +354,7 @@ textarea.share-link {
 
 .fuel-prices {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--n, 3), 1fr);
     gap: .4rem;
     text-align: center;
 
@@ -390,4 +390,54 @@ textarea.share-link {
     background: var(--surface-2);
     font-size: var(--fs-200);
     label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+}
+
+/* Fotos und Speisekarte (ui/photos.js, app/menu.js) */
+.media-slot { display: contents; &:empty { display: none; } }
+.place-photo {
+    margin: 0;
+    figcaption { margin-top: .2rem; color: var(--muted); font-size: var(--fs-100); }
+}
+.photo-strip, .menu-card {
+    display: grid; gap: .45rem; min-width: 0;
+    h3 { display: flex; align-items: center; gap: .35rem; margin: 0; font-size: var(--fs-300); .msr { color: var(--route); font-size: 1.2rem; } }
+}
+.photo-row {
+    display: flex; gap: .4rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    button { flex: none; padding: 0; border: 0; border-radius: .7rem; overflow: hidden; background: var(--surface-2); cursor: pointer; scroll-snap-align: start; }
+    img { display: block; height: 7rem; min-width: 5rem; max-width: 12rem; object-fit: cover; }
+}
+.photo-source, .menu-source { margin: 0; color: var(--muted); font-size: var(--fs-100); a { color: var(--route); } }
+.menu-list {
+    display: grid; margin: 0; padding: 0; list-style: none;
+    li { display: flex; justify-content: space-between; gap: .8rem; padding: .4rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-200); &[hidden] { display: none; } }
+    strong { font-weight: 600; }
+    small { display: block; color: var(--muted); font-size: var(--fs-100); line-height: 1.35; }
+    span { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+.menu-card {
+    padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .9rem;
+    .button { justify-self: start; background: var(--surface-2); font-size: var(--fs-200); }
+    .menu-list li:last-child { border-bottom: 0; }
+    .menu-peek { padding: 0; border: 0; border-radius: .6rem; overflow: hidden; background: var(--surface-2); cursor: pointer; img { display: block; width: 100%; height: 8rem; object-fit: cover; object-position: top; } }
+}
+.userDialog.menu-view, .userDialog.photo-view { .confirm-actions { display: none; } }
+.menu-view {
+    section { display: grid; gap: .2rem; scroll-margin-top: .5rem; &[hidden] { display: none; } }
+    h3 { margin: .6rem 0 0; font-size: var(--fs-300); }
+    .menu-search { width: 100%; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); }
+    .menu-tabs {
+        display: flex; gap: .35rem; margin-top: .5rem; overflow-x: auto; scrollbar-width: none;
+        .chip { flex: none; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); cursor: pointer; }
+    }
+    .menu-pages { display: grid; gap: .6rem; canvas, img { display: block; width: 100%; height: auto; border-radius: .4rem; background: #fff; } }
+    .menu-source { margin-top: .5rem; }
+}
+.photo-view {
+    .photo-pages {
+        display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+        figure { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: center; }
+        img { display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: .7rem; background: var(--surface-2); }
+        figcaption { display: grid; gap: .1rem; padding-top: .4rem; font-size: var(--fs-200); strong { font-weight: 600; } span { color: var(--muted); font-size: var(--fs-100); } a { color: var(--route); } }
+    }
 }

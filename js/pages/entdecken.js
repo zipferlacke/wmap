@@ -21,6 +21,8 @@ import { effort, unpavedShare, access, walked } from '../services/tour-preview.j
 import { ElevationProfile } from '../ui/elevation.js';
 import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
 import { tracks } from '../data/tracks.js';
+import { photosAlong } from '../services/photos.js';
+import { photoStrip } from '../ui/photos.js';
 import { encodeShare, local, coordsOf, shapeOf, tours } from '../data/store.js';
 import { ask, toast } from '../ui/dialogs.js';
 import { mapPage } from '../ui/map-page.js';
@@ -363,6 +365,7 @@ async function showKnown(route) {
         <div data-row="access"><dt>${t('entdecken.preview.access')}</dt><dd>…</dd></div>
         <div data-row="walked"><dt>${kind === 'hike' ? t('entdecken.preview.walked') : t('entdecken.preview.ridden')}</dt><dd>…</dd></div>
       </dl>
+      <div class="ent-photos"></div>
       <div class="ent-elevation elevation" hidden></div>
       ${inf.from && inf.to && inf.from !== inf.to && !round ? `<p class="ent-itinerary"><span class="msr">trip_origin</span> ${esc(inf.via.join(' → '))}</p>` : ''}
       ${tags.symbol || inf.symbol ? `<p class="ent-mark">${inf.symbol ? `<img class="wmt-symbol" src="${esc(inf.symbol)}" alt="">` : ''}<span>${t('entdecken.known.mark', { mark: esc(tags.symbol ?? route.symbolText ?? '') })}</span></p>` : ''}
@@ -425,6 +428,8 @@ function paintPreview(route, sections, line, round, meters) {
         .show({ ...e.heights, length: own });
     }
   }).catch(() => { set('time', '–'); set('up', '–'); });
+
+  photosAlong(coords, { signal }).then((list) => { if (still() && list.length) $('.ent-photos', content).append(photoStrip(list, t('photos.along'))); }).catch(() => {});
 
   unpavedShare(coords, profile, { signal }).then((v) => set('unpaved', v === null ? '–' : `${Math.round(v * 100)} %`)).catch(() => set('unpaved', '–'));
 

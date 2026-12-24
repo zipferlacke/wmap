@@ -10,6 +10,10 @@ import { byId } from '../core/categories.js';
 import { describePoi, poiCard, categoryFor } from '../ui/poi-info.js';
 import * as osm from '../osm/objects.js';
 import { placeMedia, fuelPrices } from '../services/media.js';
+import { fetchMenu, isFood } from '../services/menu.js';
+import { photosOf } from '../services/photos.js';
+import { photoStrip } from '../ui/photos.js';
+import { menuCard } from './menu.js';
 import { whenText } from '../services/roads.js';
 import { chargerAt } from '../services/charging.js';
 import { chargerHtml } from './charging.js';
@@ -18,7 +22,7 @@ import { places } from '../data/saved.js';
 import { share, placeUrl } from '../ui/share.js';
 import { toast } from '../ui/dialogs.js';
 import { editPlace, addPlace } from '../osm/edit.js';
-import { bboxAround, distance, esc } from '../core/geo.js';
+import { bboxAround, clockFormat, distance, esc } from '../core/geo.js';
 import { fmtDms, fmtLatLon, fmtMgrs, fmtPlus, fmtUtm } from '../core/coords.js';
 import { local } from '../data/store.js';
 import { clearCategory, runCategory } from './category.js';
@@ -339,26 +343,37 @@ export function showPoint(point, { fly = false, name = '', zoom = null } = {}) {
  * bei Ladesäulen Stecker und Belegung. Alles optional; was es nicht gibt, bleibt weg.
  */
 async function enrich(tags, point, box, signal) {
-  const jobs = [placeMedia(tags, { signal }).then((m) => {
-    if (signal.aborted || (!m.image && !m.extract)) return;
-    box.insertAdjacentHTML('afterbegin', `
-      ${m.image ? `<img class="place-img" src="${esc(m.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
-      ${m.extract ? `<p class="place-extract">${esc(m.extract)}${m.link ? ` <a href="${esc(m.link)}" target="_blank" rel="noopener">${t('place.wikipedia')}</a>` : ''}</p>` : ''}`);
+  // Feste Plätze, damit nichts springt, wenn die Antworten in beliebiger Reihenfolge kommen
+  const slot = (cls) => { const el = Object.assign(document.createElement('div'), { className: `media-slot ${cls}` }); box.append(el); return el; };
+  const head = slot('slot-head'), strip = slot('slot-photos'), food = slot('slot-menu');
+  const photo = (src, credit = '') => {
+    if (head.querySelector('.place-img')) return;
+    head.insertAdjacentHTML('afterbegin', `<figure class="place-photo"><img class="place-img" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">${credit ? `<figcaption>${credit}</figcaption>` : ''}</figure>`);
     // Kaputte Bildlinks still entfernen
-    box.querySelector('.place-img')?.addEventListener('error', (e) => e.target.remove());
-  })];
-  if (categoryFor(tags)?.id === 'fuel') {
-    jobs.push(fuelPrices(point, { signal }).then((pr) => {
-      if (signal.aborted || !pr) return;
-      const eur = (v) => (typeof v === 'number' && v > 0 ? `${v.toLocaleString(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).replace(/(\d)$/, '<sup>$1</sup>')} ${t('place.fuel.euro')}` : '–');
-      box.insertAdjacentHTML('beforeend', `
-        <div class="fuel-prices${pr.open === false ? ' closed' : ''}">
-          <div><small>${t('place.fuel.e5')}</small><strong>${eur(pr.e5)}</strong></div>
-          <div><small>${t('place.fuel.e10')}</small><strong>${eur(pr.e10)}</strong></div>
-          <div><small>${t('place.fuel.diesel')}</small><strong>${eur(pr.diesel)}</strong></div>
-          <p>${pr.open === false ? t('place.fuel.closed') : t('place.fuel.live')} · ${t('place.fuel.source', { source: esc(pr.source) })}</p>
-        </div>`);
+    head.querySelector('.place-img').addEventListener('error', (e) => e.target.closest('figure').remove());
+  };
+  const media = placeMedia(tags, { signal }).then((m) => {
+    if (signal.aborted) return;
+    if (m.image) photo(m.image);
+    if (m.extract) head.insertAdjacentHTML('beforeend', `<p class="place-extract">${esc(m.extract)}${m.link ? ` <a href="${esc(m.link)}" target="_blank" rel="noopener">${t('place.wikipedia')}</a>` : ''}</p>`);
+  });
+  const jobs = [media];
+  const reach = photoReach(tags);
+  if (reach) {
+    jobs.push(photosOf(tags, point, { radius: reach, signal }).then(({ list, own }) => {
+      if (!signal.aborted && list.length) strip.append(photoStrip(list, own ? t('photos.of_place') : t('photos.nearby')));
     }).catch(() => {}));
+  }
+  jobs.push(fetchMenu(tags, { signal }).then(async (m) => {
+    if (signal.aborted || !m) return;
+    const card = menuCard(m, tags.name);
+    if (card) food.append(card);
+    // Das Bild der Website nur, wenn es kein freies gibt
+    await media.catch(() => {});
+    if (m.photo && !signal.aborted) photo(m.photo, t('photos.from_site', { host: esc(new URL(m.photo).hostname.replace(/^www\./, '')) }));
+  }).catch(() => {}));
+  if (categoryFor(tags)?.id === 'fuel') {
+    jobs.push(fuelPrices(point, { signal }).then((pr) => { if (!signal.aborted && pr) box.insertAdjacentHTML('beforeend', fuelHtml(pr)); }).catch(() => {}));
   }
   if (categoryFor(tags)?.id === 'charging') {
     jobs.push(chargerAt(point, { signal }).then((s) => {
@@ -368,6 +383,29 @@ async function enrich(tags, point, box, signal) {
   // Abfahrten an Bahnhöfen kommen mit allen anderen Haltestellen aus dem
   // Fahrplan (showStop, EFA) – eine eigene Zugliste wäre doppelt
   await Promise.all(jobs);
+}
+
+/** So weit um den Ort dürfen Fotos liegen (m); 0: hier keine suchen (Haltestellen, Parkplätze, Automaten, Häuser …) */
+function photoReach(tags) {
+  if (!tags.name || isStop(tags) || tags.highway || tags.boundary || tags.place || tags.shop) return 0;
+  if (isFood(tags)) return 35;
+  if (['viewpoint', 'attraction', 'theme_park', 'zoo'].includes(tags.tourism) || tags.natural || tags.waterway || tags.leisure === 'park' || tags.leisure === 'nature_reserve') return 250;
+  if (tags.historic || tags.tourism || tags.leisure || ['place_of_worship', 'theatre', 'townhall', 'fountain', 'marketplace', 'university', 'library', 'arts_centre', 'cinema'].includes(tags.amenity) || tags.man_made) return 90;
+  return 0;
+}
+
+function fuelHtml(pr) {
+  const cur = pr.currency ?? 'EUR';
+  // Euro mit drei Stellen wie an der Säule, andere Währungen, wie man sie dort schreibt
+  const price = (v) => (typeof v !== 'number' || !(v > 0) ? '–' : cur === 'EUR'
+    ? `${v.toLocaleString(locale, { minimumFractionDigits: 3, maximumFractionDigits: 3 }).replace(/(\d)$/, '<sup>$1</sup>')} ${t('place.fuel.euro')}`
+    : esc(v.toLocaleString(locale, { style: 'currency', currency: cur, minimumFractionDigits: cur === 'ISK' ? 1 : 2, maximumFractionDigits: cur === 'ISK' ? 1 : 2 })));
+  const kinds = ['p95', 'e5', 'e10', 'regular', 'premium', 'diesel'].filter((k) => k in pr && (pr[k] || (cur === 'EUR' && !('p95' in pr) && !pr.at)));
+  const at = pr.at ? new Date(pr.at * 1000) : null;
+  const when = at && t('place.fuel.at', { time: at.toLocaleString(locale, { day: 'numeric', month: 'numeric', ...clockFormat() }) });
+  return `<div class="fuel-prices${pr.open === false ? ' closed' : ''}" style="--n:${kinds.length}">
+    ${kinds.map((k) => `<div><small>${t(`place.fuel.${k}`)}</small><strong>${price(pr[k])}</strong></div>`).join('')}
+    <p>${pr.open === false ? t('place.fuel.closed') : when || t('place.fuel.live')} · ${t('place.fuel.source', { source: esc(pr.source) })}</p></div>`;
 }
 
 export function clearPlace() {

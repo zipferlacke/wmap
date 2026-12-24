@@ -3126,7 +3126,11 @@
       "diesel": "Diesel",
       "live": "Priser live",
       "closed": "Stengt akkurat nå",
-      "source": "Kilde: {source}"
+      "source": "Kilde: {source}",
+      "p95": "Blyfri 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "Per {time}"
     },
     "charging": {
       "title": "Ladepunkter",
@@ -4651,7 +4655,10 @@
       "note": "kilden står ved hver melding"
     },
     "fuel_eu": {
-      "what": "Drivstoffpriser i Frankrike og Østerrike"
+      "what": "Drivstoffpriser utenfor Tyskland"
+    },
+    "pdf": {
+      "what": "Menyer som PDF"
     }
   },
   "map_page": {
@@ -4807,7 +4814,10 @@
         "Beskjær registrerte turer: kutt start og slutt, del, slå sammen to turer og fjern GPS-hopp; originalen kan gjenopprettes",
         "Linjen til en tur kan fargelegges etter fart, stigning, puls eller høyde, med ekte verdier i forklaringen",
         "Oppdag viser varighet, stigning, høydeprofil, andel grus/sti, parkering og holdeplass ved starten, og om du har gått ruten før – med «Start» og «Lagre»",
-        "Turplanlegger: «Foreslå en rundtur» finner tre rundturer i ønsket lengde, til fots, på sykkel eller med bil"
+        "Turplanlegger: «Foreslå en rundtur» finner tre rundturer i ønsket lengde, til fots, på sykkel eller med bil",
+        "Drivstoffpriser nå også i Spania, Italia, Slovenia, Island og Mexico, uten registrering",
+        "Menyer rett i appen: WMap leser dem fra restaurantens nettsted, også som PDF, med søk",
+        "Frie bilder av severdigheter, plasser og turstier, med navn og lisens"
       ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",
@@ -5249,5 +5259,25 @@
     "night": "Det er mørkt, soloppgang {rise}",
     "start_by": "Start senest {latest} i dag, så er det lyst hele veien (solnedgang {set})",
     "nav": "Solnedgang {set}, fortsatt {left} til målet"
+  },
+  "menu": {
+    "title": "Meny",
+    "all": "Hele menyen ({n})",
+    "show": "Se menyen",
+    "on_site": "Meny på {host}",
+    "source": "Kilde: {host}",
+    "note": "Lest automatisk fra nettstedet – priser kan avvike.",
+    "search": "Søk i menyen",
+    "none": "Ingen treff",
+    "loading": "Menyen lastes …",
+    "page": "Meny side {n}",
+    "open_file": "Åpne menyen i nettleseren"
+  },
+  "photos": {
+    "nearby": "Bilder fra området",
+    "of_place": "Bilder",
+    "along": "Bilder fra ruten",
+    "source": "Frie bilder fra Wikimedia Commons – trykk for navn og lisens",
+    "from_site": "Bilde: {host}"
   }
 }

@@ -3144,7 +3144,11 @@
       "diesel": "Diesel",
       "live": "Prix en direct",
       "closed": "Fermé actuellement",
-      "source": "Source : {source}"
+      "source": "Source : {source}",
+      "p95": "Sans-plomb 95",
+      "regular": "Ordinaire",
+      "premium": "Premium",
+      "at": "État au {time}"
     },
     "charging": {
       "title": "Points de charge",
@@ -4780,7 +4784,10 @@
       "note": "la source figure sur chaque message"
     },
     "fuel_eu": {
-      "what": "Prix des carburants en France et en Autriche"
+      "what": "Prix des carburants hors d’Allemagne"
+    },
+    "pdf": {
+      "what": "Cartes au format PDF"
     }
   },
   "map_page": {
@@ -4936,7 +4943,10 @@
         "Découper les sorties enregistrées : couper le début et la fin, diviser, relier deux traces et supprimer les sauts GPS ; l’original peut être rétabli",
         "Le tracé d’une sortie peut être coloré selon la vitesse, la pente, le pouls ou l’altitude, avec de vraies valeurs en légende",
         "Découvrir affiche avant le départ la durée, le dénivelé, le profil, la part non revêtue, le parking et l’arrêt proches et si vous avez déjà parcouru l’itinéraire – avec « Démarrer » et « Enregistrer »",
-        "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture"
+        "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture",
+        "Prix des carburants désormais aussi en Espagne, Italie, Slovénie, Islande et au Mexique, sans inscription",
+        "Cartes des restaurants dans l’app : WMap les lit sur le site du restaurant, même en PDF, avec recherche",
+        "Photos libres des curiosités, places et sentiers, avec auteur et licence"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
@@ -5378,5 +5388,25 @@
     "night": "Il fait nuit, lever du soleil {rise}",
     "start_by": "Partez avant {latest} aujourd’hui pour rester de jour (coucher du soleil {set})",
     "nav": "Coucher du soleil {set}, encore {left} jusqu’à l’arrivée"
+  },
+  "menu": {
+    "title": "Carte",
+    "all": "Toute la carte ({n})",
+    "show": "Voir la carte",
+    "on_site": "Carte sur {host}",
+    "source": "Source : {host}",
+    "note": "Lu automatiquement sur le site – les prix peuvent différer.",
+    "search": "Chercher dans la carte",
+    "none": "Aucun résultat",
+    "loading": "Chargement de la carte …",
+    "page": "Page {n} de la carte",
+    "open_file": "Ouvrir la carte dans le navigateur"
+  },
+  "photos": {
+    "nearby": "Photos à proximité",
+    "of_place": "Photos",
+    "along": "Photos le long du parcours",
+    "source": "Photos libres de Wikimedia Commons – touchez pour l’auteur et la licence",
+    "from_site": "Image : {host}"
   }
 }

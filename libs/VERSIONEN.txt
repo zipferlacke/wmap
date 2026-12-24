@@ -1,3 +1,4 @@
 maplibre-gl 6.15.0 (ESM; maplibre-gl-worker.mjs → .js, ohne Source-Map-Verweis; geladen über js/core/maplibre.js; angepasst mit tools/maplibre-anpassen.py)
 echarts 5.6.0
 earcut 3.0.1
+pdfjs-dist 6.5.438 (legacy; .mjs → .js, ohne Source-Map-Verweis; nur geladen, wenn eine Speisekarte als PDF kommt)

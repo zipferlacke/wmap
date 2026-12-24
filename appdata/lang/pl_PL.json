@@ -3255,7 +3255,11 @@
       "diesel": "Diesel",
       "live": "Ceny na żywo",
       "closed": "Teraz zamknięte",
-      "source": "Źródło: {source}"
+      "source": "Źródło: {source}",
+      "p95": "Benzyna 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "Stan na {time}"
     },
     "charging": {
       "title": "Punkty ładowania",
@@ -4862,7 +4866,10 @@
       "note": "źródło podano przy każdym zgłoszeniu"
     },
     "fuel_eu": {
-      "what": "Ceny paliw we Francji i Austrii"
+      "what": "Ceny paliw poza Niemcami"
+    },
+    "pdf": {
+      "what": "Menu w formacie PDF"
     }
   },
   "map_page": {
@@ -5018,7 +5025,10 @@
         "Przycinanie nagranych tras: usuń początek i koniec, podziel, połącz dwie trasy i usuń skoki GPS; oryginał można przywrócić",
         "Linię trasy można pokolorować według tempa, nachylenia, tętna lub wysokości, z prawdziwymi wartościami w legendzie",
         "Odkrywaj pokazuje czas, podejście, profil wysokości, udział dróg nieutwardzonych, parking i przystanek przy starcie oraz czy trasa była już przebyta – z „Start” i „Zapisz”",
-        "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem"
+        "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem",
+        "Ceny paliw także w Hiszpanii, Włoszech, Słowenii, Islandii i Meksyku, bez rejestracji",
+        "Menu restauracji w aplikacji: WMap czyta je ze strony restauracji, także PDF, z wyszukiwaniem",
+        "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
@@ -5472,5 +5482,25 @@
     "night": "Jest ciemno, wschód słońca {rise}",
     "start_by": "Wyrusz dziś do {latest}, żeby zdążyć przed zmrokiem (zachód słońca {set})",
     "nav": "Zachód słońca {set}, do celu jeszcze {left}"
+  },
+  "menu": {
+    "title": "Menu",
+    "all": "Całe menu ({n})",
+    "show": "Zobacz menu",
+    "on_site": "Menu na {host}",
+    "source": "Źródło: {host}",
+    "note": "Odczytane automatycznie ze strony – ceny mogą się różnić.",
+    "search": "Szukaj w menu",
+    "none": "Nic nie znaleziono",
+    "loading": "Ładowanie menu …",
+    "page": "Strona {n} menu",
+    "open_file": "Otwórz menu w przeglądarce"
+  },
+  "photos": {
+    "nearby": "Zdjęcia z okolicy",
+    "of_place": "Zdjęcia",
+    "along": "Zdjęcia z trasy",
+    "source": "Wolne zdjęcia z Wikimedia Commons – dotknij, by zobaczyć autora i licencję",
+    "from_site": "Zdjęcie: {host}"
   }
 }

@@ -3152,7 +3152,11 @@
       "diesel": "Diesel",
       "live": "Preise live",
       "closed": "Gerade geschlossen",
-      "source": "Quelle: {source}"
+      "source": "Quelle: {source}",
+      "p95": "Super 95",
+      "regular": "Normal",
+      "premium": "Premium",
+      "at": "Stand {time}"
     },
     "charging": {
       "title": "Ladepunkte",
@@ -4682,7 +4686,10 @@
       "note": "die Quelle steht an jeder Meldung"
     },
     "fuel_eu": {
-      "what": "Spritpreise in Frankreich und Österreich"
+      "what": "Spritpreise außerhalb Deutschlands"
+    },
+    "pdf": {
+      "what": "Speisekarten als PDF"
     }
   },
   "map_page": {
@@ -5239,5 +5246,25 @@
     "night": "Es ist dunkel, Sonnenaufgang {rise}",
     "start_by": "Heute bis {latest} losgehen, dann bleibt es hell (Sonnenuntergang {set})",
     "nav": "Sonnenuntergang {set}, noch {left} bis zum Ziel"
+  },
+  "menu": {
+    "title": "Speisekarte",
+    "all": "Ganze Speisekarte ({n})",
+    "show": "Speisekarte ansehen",
+    "on_site": "Speisekarte auf {host}",
+    "source": "Quelle: {host}",
+    "note": "Automatisch von der Website gelesen – Preise können abweichen.",
+    "search": "In der Karte suchen",
+    "none": "Nichts gefunden",
+    "loading": "Speisekarte wird geladen …",
+    "page": "Seite {n} der Speisekarte",
+    "open_file": "Speisekarte im Browser öffnen"
+  },
+  "photos": {
+    "nearby": "Fotos aus der Umgebung",
+    "of_place": "Fotos",
+    "along": "Fotos vom Weg",
+    "source": "Freie Fotos von Wikimedia Commons – antippen für Name und Lizenz",
+    "from_site": "Bild: {host}"
   }
 }

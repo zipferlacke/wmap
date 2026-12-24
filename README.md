@@ -348,10 +348,23 @@ Umschaltung (`services/overpass.js`).
 - **Ortskarte:** Name, Art, Öffnungszeiten (die nächsten sieben Tage, siehe unten),
   Ausstattung als Chips (Außenplätze, Toiletten für Gäste/öffentlich,
   Wickeltisch, WLAN, Klimaanlage, Hunde erlaubt), Adresse, Bild und Kurztext aus
-  Wikipedia/Commons, an Bahnhöfen die Abfahrten, an Tankstellen die Preise
-  (mit eigenem Tankerkönig-Schlüssel). Knöpfe: **Route**, Teilen,
+  Wikipedia/Commons, an Bahnhöfen die Abfahrten, an Tankstellen die Preise, bei Lokalen die
+  Speisekarte, bei Sehenswertem Fotos (alles unten). Knöpfe: **Route**, Teilen,
   Erreichbar, Merken, Bearbeiten (OSM) bzw. am freien Punkt „Hier
   eintragen“ („Als Start“ gibt es in der Routenplanung).
+- **Speisekarte** (`js/app/menu.js`, `bEnd/menu.php`): Der WMap-Server sucht sie auf der Website des Lokals (`website:menu`,
+  sonst `website`, höchstens vier Seiten): schema.org-Daten, Zeilen mit Preis, sonst PDF oder Bild. Im Ortsblatt stehen drei
+  Gerichte, „Ganze Speisekarte“ zeigt alles in der App mit Suche und Abschnitten; PDFs zeichnet PDF.js (`libs/pdfjs/`, erst bei
+  Bedarf geladen). Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
+  öffentliche Adressen ab, je Absender begrenzt, und gibt Dateien nur mit eigener Unterschrift heraus. Karten, die nur mit
+  JavaScript erscheinen oder ein eingebettetes Fremdsystem sind, kann er nicht lesen – dann ein Verweis auf die Website.
+- **Fotos** (`js/services/photos.js`, `js/ui/photos.js`): freie Fotos von Wikimedia Commons, bei Sehenswertem, Plätzen, Parks und
+  Lokalen aus der Umgebung (35 bis 250 m) oder aus der Kategorie des Orts, in Entdecken entlang des Wegs. Groß immer mit Name,
+  Lizenz und Quelle – das verlangen die Lizenzen. Hat ein Lokal kein freies Bild, das Vorschaubild seiner Website (og:image).
+- **Spritpreise** (`js/services/media.js`, `bEnd/fuel.php`): ohne Schlüssel in Frankreich, Österreich (die fünf billigsten je
+  Sorte), Slowenien, Spanien, Italien (Stand 8 Uhr am Vortag), Island und Mexiko; Deutschland nur mit Tankerkönig-Schlüssel.
+  Spanien, Italien, Island und Mexiko veröffentlichen nur ganze Listen: Der Server holt sie höchstens alle 1 bis 6 Stunden
+  (`data/fuel/`, `fuel.php?status` zeigt Alter und Fehler) und beantwortet daraus jede Anfrage.
 - **Öffnungszeiten** (`js/core/opening-hours.js`): die nächsten sieben Tage ab heute mit Datum, Feiertage beim
   Namen. Ausgewertet werden Feiertagsregeln (`PH`), feste Tage („Dec 24 08:00-13:00“), Betriebsferien, Saison,
   Wochen, „erster Donnerstag“, Sonnenstand und Zeiten über Mitternacht, immer in der Uhrzeit am Ort. Sagt OSM
@@ -2500,8 +2513,8 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   fester Reihenfolge ein – die Reihenfolge ist die Kaskade, nicht umsortieren.
 - Fremde Bibliotheken liegen fest versioniert in `libs/` und stehen in Git –
   kein CDN, damit Web, App und Offline-Cache dasselbe laden:
-  MapLibre GL JS (`libs/maplibre-gl/`) und Apache ECharts für das Höhenprofil
-  (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
+  MapLibre GL JS (`libs/maplibre-gl/`), PDF.js für Speisekarten (`libs/pdfjs/`, nur bei
+  Bedarf geladen), Apache ECharts für das Höhenprofil (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
   (`libs/earcut/`). Versionen in `libs/VERSIONEN.txt`; neue Version: Nummer
   in `tools/libs-holen.sh` ändern und das Skript laufen lassen.
 - Lokal: Docker-Container `php` (Port 8080), Live-Neuladen auf Port 3001 nur
