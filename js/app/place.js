@@ -345,7 +345,7 @@ export function showPoint(point, { fly = false, name = '', zoom = null } = {}) {
 async function enrich(tags, point, box, signal) {
   // Feste Plätze, damit nichts springt, wenn die Antworten in beliebiger Reihenfolge kommen
   const slot = (cls) => { const el = Object.assign(document.createElement('div'), { className: `media-slot ${cls}` }); box.append(el); return el; };
-  const head = slot('slot-head'), strip = slot('slot-photos'), food = slot('slot-menu');
+  const head = slot('slot-head'), food = slot('slot-menu'), strip = slot('slot-photos');
   const photo = (src, credit = '') => {
     if (head.querySelector('.place-img')) return;
     head.insertAdjacentHTML('afterbegin', `<figure class="place-photo"><img class="place-img" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">${credit ? `<figcaption>${credit}</figcaption>` : ''}</figure>`);

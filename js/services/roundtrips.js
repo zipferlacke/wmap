@@ -1,6 +1,6 @@
 /**
  * Rundtouren ab einem Punkt (Tourenplaner → „Runde vorschlagen“).
- *   roundTrips(start, meters, profile, { turn, signal, onFound })  → bis zu drei Runden { coords, length, time, ascent, points, dir, twice }
+ *   roundTrips(start, meters, profile, { turn, signal, onFound })  → bis zu drei Runden { coords, length, ascent, descent, points, dir, twice }
  *
  * Je Vorschlag liegt ein Kreis in eine Richtung (120° auseinander); drei Punkte darauf und der Start geben die Route. Die Länge trifft
  * man so nicht genau: Einmal wird der Kreis nach dem Ergebnis angepasst. Runden, die zu mehr als einem Drittel auf demselben Weg
@@ -48,7 +48,7 @@ export async function roundTrips(start, meters, profile, { turn = 0, signal, onF
     if (!best || best.off > 0.6) continue;
     const back = twice(best.route.coords);
     if (back > 0.35) continue;
-    const x = { coords: best.route.coords, length: best.route.length, time: best.route.time, ascent: best.route.ascent, points: best.points, dir, twice: back };
+    const x = { coords: best.route.coords, length: best.route.length, ascent: best.route.ascent, descent: best.route.descent, points: best.points, dir, twice: back };
     out.push(x);
     onFound(x, out);
   }

@@ -18,11 +18,12 @@ const SRC = 'rounds';
  * @param o.box       Feld für Auswahl und Liste
  * @param o.button    Knopf in den Werkzeugen
  * @param o.getTour   → Tour (points, profile)
+ * @param o.timeFor   (Meter, hoch, runter) → Sekunden, wie in der Tour selbst
  * @param o.padding   → freier Kartenausschnitt
  * @param o.onTake    (Runde) übernehmen
  * @param o.onChange  Vorschläge auf der Karte erschienen oder weg
  */
-export function setupRounds({ map, box, button, getTour, padding, toast, onTake, onChange = () => {} }) {
+export function setupRounds({ map, box, button, getTour, timeFor, padding, toast, onTake, onChange = () => {} }) {
   let open = false, list = [], chosen = 0, turn = 0, busy = false, error = '', ctl = null, here = null, marker = null, used = null;
 
   const costing = () => PROFILES[getTour().profile]?.costing ?? 'pedestrian';
@@ -67,7 +68,7 @@ export function setupRounds({ map, box, button, getTour, padding, toast, onTake,
       <ul class="round-list">${list.map((r, i) => `<li><button type="button" class="button" data-round="${i}" aria-pressed="${i === chosen}" style="--c:${COLORS[i]}">
         <span class="round-dot"></span>
         <span><strong>${t(`tour.rounds.dir.${WINDS[Math.round(r.dir / 45) % 8]}`)} · ${fmtDistance(r.length)}</strong>
-        <small>${[fmtDuration(r.time), `↑ ${t('tour.unit.m', { v: r.ascent })}`, r.unpaved != null && t('tour.rounds.unpaved', { v: Math.round(r.unpaved * 100) })].filter(Boolean).join(' · ')}</small></span></button></li>`).join('')}</ul>
+        <small>${[fmtDuration(timeFor(r.length, r.ascent, r.descent)), `↑ ${t('tour.unit.m', { v: r.ascent })}`, r.unpaved != null && t('tour.rounds.unpaved', { v: Math.round(r.unpaved * 100) })].filter(Boolean).join(' · ')}</small></span></button></li>`).join('')}</ul>
       ${busy ? `<p class="muted"><span class="msr spin">progress_activity</span> ${t('tour.rounds.busy')}</p>` : ''}
       ${error ? `<p class="tour-status error">${error}</p>` : ''}
       <div class="round-actions">

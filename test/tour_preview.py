@@ -3,6 +3,7 @@
     ok('Starten führt in die Navigation', b.js("return !location.pathname.endsWith('entdecken.html')"), b.js('return location.href'))
 2. Tourenplaner: Runde vorschlagen – drei Richtungen, Länge passt, höchstens sechs Anfragen, auf der Karte wählbar, Übernehmen und Rückgängig.
 3. Rechnung: Hin und zurück auf demselben Weg wird erkannt und fällt weg."""
+import re
 import sys
 import time
 from common import Browser
@@ -131,9 +132,14 @@ with Browser(412, 915) as b:
     b.js("window._req.length = 0; document.querySelector('.tour-rounds [data-act=\"more\"]').click()")
     b.wait("return document.querySelectorAll('.tour-rounds [data-round]').length === 3 && !document.querySelector('.tour-rounds .spin')", 20)
     ok('„Andere vorschlagen“: andere Runden', b.js("return window._req.filter((x) => x[0] === 'route')[0][1].locations[1].lon") != first)
+    took = b.js("return [document.querySelector('.tour-rounds [data-round][aria-pressed=\"true\"] small').textContent.split(' · ')[0]]")
     b.js("document.querySelector('.tour-rounds [data-act=\"take\"]').click()")
     b.wait("return /km/.test(document.querySelector('.st-length').textContent)", 10)
     ok('Übernommen: Strecke steht, Vorschläge zu', b.js("return document.querySelector('.tour-rounds').hidden && document.querySelectorAll('.wp-marker').length > 3 && window.__wmap.map.getSource('rounds').serialize().data.features.length === 0"))
+    # Der nachgestellte Höhendienst nennt andere Höhen als die Route – darum auf eine Viertelstunde genau
+    mins = lambda s: sum(int(n) * f for n, f in zip(re.findall(r'\d+', s), (60, 1)))
+    now = b.js("return document.querySelector('.st-time').textContent")
+    ok('Dauer wie in der Liste', abs(mins(took[0]) - mins(now)) <= 15, [took, now])
     b.js("document.querySelector('#undo').click()")
     time.sleep(.6)
     ok('Rückgängig', b.js("return document.querySelector('.st-length').textContent === '–' && !document.querySelector('.wp-marker')"))

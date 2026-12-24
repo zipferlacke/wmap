@@ -747,7 +747,7 @@ map.on('mouseleave', 'route-main', () => { showHover(map, null); elevation.showA
 
 /* Runde vorschlagen: übernommen wird genau der gezeigte Verlauf, geändert wird er wie jede Tour mit festem Verlauf */
 rounds = setupRounds({
-  map, box: $('.tour-rounds', sheet), button: $('#rounds'), getTour: () => tour, padding: viewPadding, toast,
+  map, box: $('.tour-rounds', sheet), button: $('#rounds'), getTour: () => tour, timeFor, padding: viewPadding, toast,
   onChange: () => renderMarkers(),
   onTake(r) {
     const prev = tour.points.map((p) => p.slice());
