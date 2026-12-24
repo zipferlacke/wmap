@@ -159,7 +159,8 @@ const view = { sort: 'date', dir: -1, sport: '', tag: '', since: '', ...(local.g
 const saveView = () => local.set(VIEW_KEY, view);
 const tagsOf = (tk) => tk.tags ?? [];
 const allTags = () => [...new Set(all.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b, locale));
-const sportKey = (tk) => sportOf(tk) ?? '';
+// Ohne Art „-“: '' heißt im Filter „Alle Arten“
+const sportKey = (tk) => sportOf(tk) ?? '-';
 function sinceOk(tk) {
   if (!view.since) return true;
   if (view.since === 'year') return yearOf(tk) === new Date().getFullYear();
@@ -186,7 +187,7 @@ function viewHead() {
     <button type="button" class="chip head-dir" data-view-dir title="${view.dir < 0 ? t('wege.view.dir.down') : t('wege.view.dir.up')}">
       <span class="msr">${view.dir < 0 ? 'arrow_downward' : 'arrow_upward'}</span></button>
     <label class="head-pick${view.sport ? ' on' : ''}"><span class="msr">directions_run</span><select data-view="sport" aria-label="${t('wege.view.sport.label')}">
-      ${opt('', t('wege.view.sport.all'), view.sport)}${sports.map((k) => opt(k, sportName(k || null), view.sport)).join('')}</select></label>
+      ${opt('', t('wege.view.sport.all'), view.sport)}${sports.map((k) => opt(k, sportName(k === '-' ? null : k), view.sport)).join('')}</select></label>
     ${tags.length || view.tag ? `<label class="head-pick${view.tag ? ' on' : ''}"><span class="msr">sell</span><select data-view="tag" aria-label="${t('wege.view.tag.label')}">
       ${opt('', t('wege.view.tag.all'), view.tag)}${tags.map((k) => opt(k, k, view.tag)).join('')}</select></label>` : ''}
     <label class="head-pick${view.since ? ' on' : ''}"><span class="msr">date_range</span><select data-view="since" aria-label="${t('wege.view.since.label')}">

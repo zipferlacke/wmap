@@ -4930,7 +4930,8 @@
         "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Objedź” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa",
         "Pieszo i na rowerze: informacja, gdy dotrzesz po zachodzie słońca; planer tras pokazuje, do kiedy najpóźniej wyruszyć",
         "Android Auto: pierwsze zakładki są teraz od razu w wyszukiwaniu i jednym dotknięciem prowadzą do trasy, także gdy mapa w aucie wczytała się ponownie",
-        "Ceny paliw na stacji teraz także we Francji i Austrii"
+        "Ceny paliw na stacji teraz także we Francji i Austrii",
+        "Moje trasy: filtr znów pokazuje „Wszystkie rodzaje”, a ślady bez rodzaju („GPX”) można filtrować"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

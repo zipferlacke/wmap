@@ -45,6 +45,7 @@ with Browser(width=1300, height=900) as b:
     print('Karte:', feats)
     b.shot('touren-liste')
     checks = {
+        '1. Filter der Arten steht auf „Alle Arten“, „GPX“ hat einen eigenen Wert': b.js("const s = document.querySelector('[data-view=sport]'); return [s.options[s.selectedIndex].text, new Set([...s.options].map((o) => o.value)).size === s.options.length]") == ['Alle Arten', True],
         '1. Rudern: Symbol und Farbe der Art, Gesundheitsdaten-Symbol, keine Uhrzeit': rows['look1']['icon'] == 'rowing' and rows['look1']['color'] == 'rgb(12, 133, 153)' and 'monitor_heart' in rows['look1']['marks'] and ':' not in rows['look1']['sub'] and 'Rudern · Zepp' in rows['look1']['sub'],
         '1. Rad aus eigener Aufzeichnung: Rad-Symbol, grün, ohne Gesundheitsdaten-Symbol': rows['look2']['icon'] == 'directions_bike' and rows['look2']['color'] == 'rgb(47, 158, 68)' and 'monitor_heart' not in rows['look2']['marks'],
         '1. fremde Datei ohne Art: neutral, grau, „GPX“': rows['look3']['icon'] == 'timeline' and rows['look3']['color'] == 'rgb(134, 142, 150)' and rows['look3']['sub'].endswith('GPX'),

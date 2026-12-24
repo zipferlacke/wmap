@@ -4848,7 +4848,8 @@
         "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie",
         "À pied et à vélo : un avertissement si vous arrivez après le coucher du soleil ; le planificateur indique l’heure limite de départ",
         "Android Auto : vos premiers favoris sont directement dans la recherche et mènent à l’itinéraire en un geste, même si la carte a été rechargée entre-temps",
-        "Prix des carburants en station désormais aussi en France et en Autriche"
+        "Prix des carburants en station désormais aussi en France et en Autriche",
+        "Mes tours : le filtre affiche de nouveau « Tous les types », et les traces sans type (« GPX ») peuvent être filtrées"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",

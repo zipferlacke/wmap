@@ -4819,7 +4819,8 @@
         "Road closures and roadworks off the motorway: as a map layer and along your route with “Avoid” – for large parts of Germany, the Netherlands, Belgium, Luxembourg, France, Finland and Lithuania",
         "Walking and cycling: a note if you would arrive after sunset; the tour planner shows when to start at the latest",
         "Android Auto: your first bookmarks are now right in the search and lead to the route with one tap, even if the map in the car reloaded in between",
-        "Fuel prices at petrol stations now also in France and Austria"
+        "Fuel prices at petrol stations now also in France and Austria",
+        "My tours: the filter shows “All types” again, and tracks without a type (“GPX”) can be filtered"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",

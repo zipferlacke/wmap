@@ -4772,7 +4772,8 @@
         "Vejspærringer og vejarbejde uden for motorvejen: som kortlag og langs ruten med „Kør udenom“ – store dele af Tyskland, Nederlandene, Belgien, Luxembourg, Frankrig, Finland og Litauen",
         "Til fods og på cykel: besked, hvis du først er fremme efter solnedgang; turplanlæggeren viser, hvornår du senest skal af sted",
         "Android Auto: de første bogmærker står nu direkte i søgningen og fører til ruten med ét tryk, også hvis kortet i bilen er genindlæst undervejs",
-        "Brændstofpriser på tankstationen nu også i Frankrig og Østrig"
+        "Brændstofpriser på tankstationen nu også i Frankrig og Østrig",
+        "Mine ture: filteret viser igen „Alle typer“, og spor uden type („GPX“) kan filtreres"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",
