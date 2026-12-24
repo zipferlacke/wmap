@@ -4618,7 +4618,8 @@
       "note": "CC BY 4.0, utvidelse"
     },
     "images": {
-      "what": "Bilder og tekster"
+      "what": "Bilder og tekster",
+      "note": "navn og lisens står ved hvert bilde"
     },
     "transit": {
       "what": "Buss og tog, avganger",
@@ -4651,7 +4652,6 @@
     },
     "roads": {
       "what": "Stengninger og veiarbeid",
-      "name": "Veimyndigheter",
       "note": "kilden står ved hver melding"
     },
     "fuel_eu": {
@@ -4659,6 +4659,13 @@
     },
     "pdf": {
       "what": "Menyer som PDF"
+    },
+    "ocpdb": {
+      "what": "Ladestasjoner i Tyskland",
+      "note": "data fra Bundesnetzagentur og operatørene"
+    },
+    "charts": {
+      "what": "Diagrammer"
     }
   },
   "map_page": {
@@ -4817,7 +4824,8 @@
         "Turplanlegger: «Foreslå en rundtur» finner tre rundturer i ønsket lengde, til fots, på sykkel eller med bil",
         "Drivstoffpriser nå også i Spania, Italia, Slovenia, Island og Mexico, uten registrering",
         "Menyer rett i appen: WMap leser dem fra restaurantens nettsted, også som PDF, med søk",
-        "Frie bilder av severdigheter, plasser og turstier, med navn og lisens"
+        "Frie bilder av severdigheter, plasser og turstier, med navn og lisens",
+        "Restauranter, butikker, hoteller og museer viser bilder fra eget nettsted; oversikten nevner alle datakilder med lisens"
       ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",
@@ -5278,6 +5286,7 @@
     "of_place": "Bilder",
     "along": "Bilder fra ruten",
     "source": "Frie bilder fra Wikimedia Commons – trykk for navn og lisens",
-    "from_site": "Bilde: {host}"
+    "website": "Bilder fra nettstedet",
+    "website_source": "Bilder fra {host}"
   }
 }

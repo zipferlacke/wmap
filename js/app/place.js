@@ -10,9 +10,9 @@ import { byId } from '../core/categories.js';
 import { describePoi, poiCard, categoryFor } from '../ui/poi-info.js';
 import * as osm from '../osm/objects.js';
 import { placeMedia, fuelPrices } from '../services/media.js';
-import { fetchMenu, isFood } from '../services/menu.js';
+import { fetchMenu, hasPhotos, isFood } from '../services/menu.js';
 import { photosOf } from '../services/photos.js';
-import { photoStrip } from '../ui/photos.js';
+import { photoStrip, sitePhotos, siteSource } from '../ui/photos.js';
 import { menuCard } from './menu.js';
 import { whenText } from '../services/roads.js';
 import { chargerAt } from '../services/charging.js';
@@ -346,9 +346,8 @@ async function enrich(tags, point, box, signal) {
   // Feste Plätze, damit nichts springt, wenn die Antworten in beliebiger Reihenfolge kommen
   const slot = (cls) => { const el = Object.assign(document.createElement('div'), { className: `media-slot ${cls}` }); box.append(el); return el; };
   const head = slot('slot-head'), food = slot('slot-menu'), strip = slot('slot-photos');
-  const photo = (src, credit = '') => {
-    if (head.querySelector('.place-img')) return;
-    head.insertAdjacentHTML('afterbegin', `<figure class="place-photo"><img class="place-img" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">${credit ? `<figcaption>${credit}</figcaption>` : ''}</figure>`);
+  const photo = (src) => {
+    head.insertAdjacentHTML('afterbegin', `<figure class="place-photo"><img class="place-img" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>`);
     // Kaputte Bildlinks still entfernen
     head.querySelector('.place-img').addEventListener('error', (e) => e.target.closest('figure').remove());
   };
@@ -364,13 +363,13 @@ async function enrich(tags, point, box, signal) {
       if (!signal.aborted && list.length) strip.append(photoStrip(list, own ? t('photos.of_place') : t('photos.nearby')));
     }).catch(() => {}));
   }
-  jobs.push(fetchMenu(tags, { signal }).then(async (m) => {
+  jobs.push(fetchMenu(tags, { signal }).then((m) => {
     if (signal.aborted || !m) return;
     const card = menuCard(m, tags.name);
     if (card) food.append(card);
-    // Das Bild der Website nur, wenn es kein freies gibt
-    await media.catch(() => {});
-    if (m.photo && !signal.aborted) photo(m.photo, t('photos.from_site', { host: esc(new URL(m.photo).hostname.replace(/^www\./, '')) }));
+    let page = m.url ?? tags.website ?? tags['contact:website'] ?? tags.url;
+    if (page && !/^https?:/i.test(page)) page = `https://${page}`;
+    if (m.photos?.length && page && hasPhotos(tags)) strip.prepend(photoStrip(sitePhotos(m.photos, page), t('photos.website'), siteSource(page)));
   }).catch(() => {}));
   if (categoryFor(tags)?.id === 'fuel') {
     jobs.push(fuelPrices(point, { signal }).then((pr) => { if (!signal.aborted && pr) box.insertAdjacentHTML('beforeend', fuelHtml(pr)); }).catch(() => {}));

@@ -4829,7 +4829,8 @@
       "note": "CC BY 4.0, wtyczka"
     },
     "images": {
-      "what": "Zdjęcia i teksty"
+      "what": "Zdjęcia i teksty",
+      "note": "autor i licencja przy każdym zdjęciu"
     },
     "transit": {
       "what": "Autobusy i pociągi, odjazdy",
@@ -4862,7 +4863,6 @@
     },
     "roads": {
       "what": "Zamknięcia i roboty drogowe",
-      "name": "Zarządcy dróg",
       "note": "źródło podano przy każdym zgłoszeniu"
     },
     "fuel_eu": {
@@ -4870,6 +4870,13 @@
     },
     "pdf": {
       "what": "Menu w formacie PDF"
+    },
+    "ocpdb": {
+      "what": "Stacje ładowania w Niemczech",
+      "note": "dane Bundesnetzagentur i operatorów"
+    },
+    "charts": {
+      "what": "Wykresy"
     }
   },
   "map_page": {
@@ -5028,7 +5035,8 @@
         "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem",
         "Ceny paliw także w Hiszpanii, Włoszech, Słowenii, Islandii i Meksyku, bez rejestracji",
         "Menu restauracji w aplikacji: WMap czyta je ze strony restauracji, także PDF, z wyszukiwaniem",
-        "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją"
+        "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją",
+        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony; przegląd wymienia wszystkie źródła danych z licencjami"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
@@ -5501,6 +5509,7 @@
     "of_place": "Zdjęcia",
     "along": "Zdjęcia z trasy",
     "source": "Wolne zdjęcia z Wikimedia Commons – dotknij, by zobaczyć autora i licencję",
-    "from_site": "Zdjęcie: {host}"
+    "website": "Zdjęcia ze strony",
+    "website_source": "Zdjęcia z {host}"
   }
 }

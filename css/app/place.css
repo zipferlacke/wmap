@@ -394,10 +394,7 @@ textarea.share-link {
 
 /* Fotos und Speisekarte (ui/photos.js, app/menu.js) */
 .media-slot { display: contents; &:empty { display: none; } }
-.place-photo {
-    margin: 0;
-    figcaption { margin-top: .2rem; color: var(--muted); font-size: var(--fs-100); }
-}
+.place-photo { margin: 0; }
 .photo-strip, .menu-card {
     display: grid; gap: .45rem; min-width: 0;
     h3 { display: flex; align-items: center; gap: .35rem; margin: 0; font-size: var(--fs-300); .msr { color: var(--route); font-size: 1.2rem; } }

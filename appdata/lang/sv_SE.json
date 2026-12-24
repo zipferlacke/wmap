@@ -4647,7 +4647,8 @@
       "note": "CC BY 4.0, tillägg"
     },
     "images": {
-      "what": "Bilder och texter"
+      "what": "Bilder och texter",
+      "note": "namn och licens står vid varje foto"
     },
     "transit": {
       "what": "Buss & tåg, avgångar",
@@ -4680,7 +4681,6 @@
     },
     "roads": {
       "what": "Avstängningar och vägarbeten",
-      "name": "Väghållare",
       "note": "källan anges vid varje meddelande"
     },
     "fuel_eu": {
@@ -4688,6 +4688,13 @@
     },
     "pdf": {
       "what": "Menyer som PDF"
+    },
+    "ocpdb": {
+      "what": "Laddstationer i Tyskland",
+      "note": "data från Bundesnetzagentur och operatörerna"
+    },
+    "charts": {
+      "what": "Diagram"
     }
   },
   "map_page": {
@@ -4846,7 +4853,8 @@
         "Turplaneraren: ”Föreslå en rundtur” hittar tre rundturer med önskad längd, till fots, med cykel eller bil",
         "Bränslepriser nu även i Spanien, Italien, Slovenien, Island och Mexiko, utan registrering",
         "Menyer direkt i appen: WMap läser dem från restaurangens webbplats, även PDF, med sökning",
-        "Fria foton av sevärdheter, torg och vandringsleder, med namn och licens"
+        "Fria foton av sevärdheter, torg och vandringsleder, med namn och licens",
+        "Restauranger, butiker, hotell och museer visar bilder från sin egen webbplats; översikten nämner alla datakällor med licens"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",
@@ -5307,6 +5315,7 @@
     "of_place": "Foton",
     "along": "Foton längs leden",
     "source": "Fria foton från Wikimedia Commons – tryck för namn och licens",
-    "from_site": "Bild: {host}"
+    "website": "Bilder från webbplatsen",
+    "website_source": "Bilder från {host}"
   }
 }

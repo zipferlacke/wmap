@@ -4649,7 +4649,8 @@
       "note": "CC BY 4.0, Plugin"
     },
     "images": {
-      "what": "Bilder und Texte"
+      "what": "Bilder und Texte",
+      "note": "Name und Lizenz stehen an jedem Foto"
     },
     "transit": {
       "what": "Bus & Bahn, Abfahrten",
@@ -4682,7 +4683,6 @@
     },
     "roads": {
       "what": "Sperrungen und Baustellen",
-      "name": "Straßenverwaltungen der Länder",
       "note": "die Quelle steht an jeder Meldung"
     },
     "fuel_eu": {
@@ -4690,6 +4690,13 @@
     },
     "pdf": {
       "what": "Speisekarten als PDF"
+    },
+    "ocpdb": {
+      "what": "Ladesäulen in Deutschland",
+      "note": "Daten der Bundesnetzagentur und der Betreiber"
+    },
+    "charts": {
+      "what": "Diagramme"
     }
   },
   "map_page": {
@@ -5265,6 +5272,7 @@
     "of_place": "Fotos",
     "along": "Fotos vom Weg",
     "source": "Freie Fotos von Wikimedia Commons – antippen für Name und Lizenz",
-    "from_site": "Bild: {host}"
+    "website": "Bilder von der Website",
+    "website_source": "Bilder von {host}"
   }
 }

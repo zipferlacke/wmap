@@ -360,7 +360,10 @@ Umschaltung (`services/overpass.js`).
   JavaScript erscheinen oder ein eingebettetes Fremdsystem sind, kann er nicht lesen – dann ein Verweis auf die Website.
 - **Fotos** (`js/services/photos.js`, `js/ui/photos.js`): freie Fotos von Wikimedia Commons, bei Sehenswertem, Plätzen, Parks und
   Lokalen aus der Umgebung (35 bis 250 m) oder aus der Kategorie des Orts, in Entdecken entlang des Wegs. Groß immer mit Name,
-  Lizenz und Quelle – das verlangen die Lizenzen. Hat ein Lokal kein freies Bild, das Vorschaubild seiner Website (og:image).
+  Lizenz und Quelle – das verlangen die Lizenzen. Davor bei Lokalen, Geschäften,
+  Hotels, Museen und Freizeitorten „Bilder von der Website“ (bis zehn, auch aus der Galerie; ohne Logos): Der Server nennt nur die Adressen, geladen wird direkt von dort und
+  mit Herkunft, damit eine Website das Einbinden sperren kann. `noimageindex` wird beachtet.
+  Nicht bei Startseiten von Ketten (Werbung) und nicht bei Praxen, Schulen und Ämtern (dort meist Porträts).
 - **Spritpreise** (`js/services/media.js`, `bEnd/fuel.php`): ohne Schlüssel in Frankreich, Österreich (die fünf billigsten je
   Sorte), Slowenien, Spanien, Italien (Stand 8 Uhr am Vortag), Island und Mexiko; Deutschland nur mit Tankerkönig-Schlüssel.
   Spanien, Italien, Island und Mexiko veröffentlichen nur ganze Listen: Der Server holt sie höchstens alle 1 bis 6 Stunden

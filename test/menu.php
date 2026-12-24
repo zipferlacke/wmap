@@ -5,7 +5,9 @@ if (PHP_SAPI === "cli-server") {
     $L = '<title>Zum Löwen</title><meta property="og:image" content="/img/gastraum.jpg">';
     $nav = '<nav><a href="/">Start</a><a href="/speisekarte">Speisekarte</a><a href="/gutscheine">Gutscheine</a></nav>';
     $pages = [
-        "/" => "<html><head><meta charset=utf-8>$L</head><body>$nav<p>Willkommen seit 1905</p></body></html>",
+        "/" => "<html><head><meta charset=utf-8>$L</head><body>$nav<header><img src=/img/loewen-logo.png></header><p>Willkommen seit 1905</p><img src=/img/terrasse-300x200.jpg srcset='/img/terrasse-300x200.jpg 300w, /img/terrasse-1200x800.jpg 1200w'><img src=/img/terrasse.jpg><img src=/img/punkt.jpg width=20><img data-src=/img/kueche.jpg src=data:image/gif;base64,R0=><a href=/galerie>Impressionen</a></body></html>",
+        "/galerie" => "<html><body><img src=/img/saal.webp><img src=/img/kamin.jpg><footer><img src=/img/siegel-x.jpg></footer></body></html>",
+        "/ohne" => "<html><head><meta name=robots content='index, noimageindex'><meta property='og:image' content='/a.jpg'></head><body><img src=/b.jpg></body></html>",
         "/speisekarte" => "<html><head><meta charset=utf-8><title>Speisekarte</title></head><body>$nav<h1>Unsere Karte</h1><h2>Vorspeisen</h2>
             <div><h4>Kürbissuppe</h4><p>mit Kernöl und Croûtons</p><span>6,90 €</span></div><div><h4>Feldsalat</h4><p>Speck, Walnüsse</p><span>8,50 €</span></div>
             <h2>Hauptgerichte</h2><table><tr><td>Wiener Schnitzel mit Pommes</td><td>19,80 €</td></tr><tr><td>Käsespätzle</td><td>13,50 €</td></tr></table>
@@ -37,7 +39,11 @@ ok("Abschnitte", array_column($s, "title") === ["Vorspeisen", "Hauptgerichte", "
 ok("Name, Beschreibung und Preis aus eigenen Zeilen", ($s[0]["items"][0] ?? 0) === ["name" => "Kürbissuppe", "text" => "mit Kernöl und Croûtons", "price" => "6,90 €"] && ($s[0]["items"][1]["name"] ?? "") === "Feldsalat", $s[0] ?? 0);
 ok("Tabelle", ($s[1]["items"][0] ?? 0) === ["name" => "Wiener Schnitzel mit Pommes", "text" => "", "price" => "19,80 €"] && count($s[1]["items"]) === 2, $s[1] ?? 0);
 ok("Pünktchen, Literangabe und Uhrzeit", ($s[2]["items"][0]["name"] ?? "") === "Apfelschorle 0,4 l" && ($s[2]["items"][0]["price"] ?? "") === "3,80" && ($s[2]["items"][1]["price"] ?? "") === "€ 4,20" && count($s[2]["items"]) === 2, $s[2] ?? 0);
-ok("Vorschaubild der Website", ($r["photo"] ?? "") === "https://127.0.0.1:8097/img/gastraum.jpg", $r["photo"] ?? 0);
+$P = array_map(fn($u) => basename($u), $r["photos"]);
+ok("Bilder der Website: Vorschaubild, größte Fassung, Galerie; ohne Logo, Symbol und Doppelte", $P === ["gastraum.jpg", "terrasse-1200x800.jpg", "kueche.jpg", "saal.webp", "kamin.jpg"], $r["photos"]);
+$o = menu_find("$H/", null, true);
+ok("Nur Bilder: dieselben, ohne Speisekarte", $o["kind"] === "none" && $o["photos"] === $r["photos"], $o);
+ok("Website untersagt Bilder: keine", menu_find("$H/ohne", null)["photos"] === []);
 $r = menu_find("$H/pizza/", null);
 ok("PDF mit Umlaut und Leerzeichen, Facebook nicht", $r["kind"] === "files" && count($r["files"]) === 1 && $r["files"][0]["url"] === "$H/pizza/karte/Speisekarte%20M%C3%A4rz.pdf", $r);
 ok("PDF abrufbar, Unterschrift gilt nur dafür", str_starts_with(menu_get($r["files"][0]["url"])[0] ?? "", "%PDF") && str_ends_with($r["files"][0]["get"], menu_sign($r["files"][0]["url"])) && menu_sign("$H/") !== menu_sign("$H/x"));
@@ -46,7 +52,7 @@ ok("schema.org-Speisekarte", $r["kind"] === "items" && $r["sections"][0]["items"
 $r = menu_find("$H/bild", null);
 ok("Karte als Bilder", $r["kind"] === "files" && array_column($r["files"], "type") === ["image", "image"], $r);
 ok("keine Karte: nichts behaupten", menu_find("$H/leer", null)["kind"] === "none");
-ok("Karte nur mit JavaScript: Verweis auf die Seite", menu_find("$H/js", null) === ["kind" => "page", "url" => "$H/speisekarte-js", "photo" => null]);
+ok("Karte nur mit JavaScript: Verweis auf die Seite", menu_find("$H/js", null) === ["kind" => "page", "url" => "$H/speisekarte-js", "photos" => []]);
 $r = menu_find(null, "$H/latin");
 ok("alter Zeichensatz", ($r["sections"][0]["items"][0]["name"] ?? "") === "Knödel", $r);
 ok("Weiterleitung", menu_find(null, "$H/weiter")["kind"] === "items");

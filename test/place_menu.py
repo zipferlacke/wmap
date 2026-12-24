@@ -2,6 +2,7 @@
 Was der Server liest, prüfen test/menu.php und test/fuel.php.
 1. Speisekarte aus der Website: drei Gerichte gleich im Blatt, alles mit Suche und Abschnitten im Dialog, Verweis auf die Quelle.
 2. PDF-Karte: Seiten in der App gezeichnet; geht das nicht, ein Knopf zum Öffnen. Keine Karte: nichts.
+   Dazu Bilder von der Website des Lokals: Winziges und Kaputtes fällt weg, Quelle verlinkt, Einbinden bleibt für die Website sperrbar.
 3. Fotos: Leiste, groß mit Name und Lizenz; Karten und Winziges fehlen; für Haltestellen, Läden und Häuser wird nicht gefragt.
 4. Spritpreise: Italien und Spanien (Euro), Mexiko (Peso), Island (Krone), Slowenien; Zeitpunkt und Quelle stehen dabei."""
 import base64
@@ -13,12 +14,13 @@ PDF = b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pag
 FAKE = r"""
 const own = window.fetch; window._u = []; window._pdf = Uint8Array.from(atob(PDFB64), (c) => c.charCodeAt(0)); window._img = IMG;
 const J = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'content-type': 'application/json' } });
-window._menu = { kind: 'items', url: 'https://www.loewen.example/speisekarte', title: 'Speisekarte', photo: null, sections: [
+window._menu = { kind: 'items', url: 'https://www.loewen.example/speisekarte', title: 'Speisekarte', photos: SITE, sections: [
   { title: 'Vorspeisen', items: [{ name: 'Kürbissuppe', text: 'Kernöl, Croûtons', price: '6,90 €' }, { name: 'Feldsalat', text: 'Speck, Walnüsse, Kartoffeldressing', price: '8,50 €' }] },
   { title: 'Hauptgerichte', items: [{ name: 'Wiener Schnitzel', text: 'vom Kalb, mit Pommes und Preiselbeeren', price: '19,80 €' }, { name: 'Käsespätzle', text: 'Röstzwiebeln, grüner Salat', price: '13,50 €' }, { name: 'Zanderfilet', text: 'Rahmkraut, Kartoffelpüree', price: '22,50 €' }, { name: 'Waldpilzrisotto', text: 'Parmesan, Thymian (vegetarisch)', price: '16,90 €' }] },
   { title: 'Getränke', items: [{ name: 'Apfelschorle 0,4 l', text: '', price: '3,80 €' }, { name: 'Hausgemachte Limonade', text: 'Zitrone-Minze', price: '4,20 €' }] }] };
 const pic = (id, title, w, h, mime = 'image/jpeg') => ({ pageid: id, title: `File:${title}.jpg`, index: id, imageinfo: [{ thumburl: window._img[id % window._img.length], width: w, height: h, mime, descriptionurl: 'https://commons.wikimedia.org/wiki/File:x.jpg',
   extmetadata: { Artist: { value: '<a href="//x">Erika Beispiel</a>' }, LicenseShortName: { value: 'CC BY-SA 4.0' }, LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0' }, ImageDescription: { value: `<b>${title}</b>` } } }] });
+window._site = SITE;
 const PRICE = { it: { p95: 1.869, diesel: 1.789, currency: 'EUR', at: 1798095600 }, es: { e5: 1.459, diesel: 1.399, currency: 'EUR', at: 1798095600 }, mx: { regular: 23.5, premium: 26.4, diesel: 26.9, currency: 'MXN', at: 1798095600 }, is: { p95: 232.1, diesel: 300.9, currency: 'ISK', at: 1798095600 } };
 window.fetch = async (u, o) => {
   const s = String(u?.url ?? u); window._u.push(s);
@@ -38,14 +40,18 @@ showPlace({ type: 'Feature', geometry: { type: 'Point', coordinates: p }, proper
 IMGS = ['data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=']
 
 
-def main(b, imgs=IMGS, pdf=PDF, shot=lambda n: None, at=(9.93, 51.53)):
+SVG = lambda w, h: 'data:image/svg+xml;base64,' + base64.b64encode(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><rect width="100%" height="100%" fill="#b5651d"/></svg>'.encode()).decode()
+SITE = [SVG(1200, 800), SVG(120, 90), 'data:image/png;base64,kaputt', SVG(1000, 1000)]
+
+
+def main(b, imgs=IMGS, site=SITE, pdf=PDF, shot=lambda n: None, at=(9.93, 51.53)):
     bad = []
     def ok(name, c, more=''):
         print('ok    ' if c else 'FALSCH', name, more if not c else '')
         if not c: bad.append(name)
     call = lambda code, *a: b.d.execute_async_script('const done = arguments[arguments.length - 1]; (async (...arguments_) => {' + code.replace('arguments[', 'arguments_[') + '})(...[...arguments].slice(0, -1)).then(done, (e) => done("FEHLER " + e.stack))', *a)
     text = lambda sel: b.js("return document.querySelector(arguments[0])?.innerText.replace(/\\s+/g, ' ').trim() ?? null", sel)
-    call(FAKE.replace('PDFB64', repr(base64.b64encode(pdf).decode())).replace('IMG', repr(imgs), 1).replace('= IMG', '= ' + repr(imgs)))
+    call(FAKE.replace('PDFB64', repr(base64.b64encode(pdf).decode())).replace('IMG', repr(imgs), 1).replace('= IMG', '= ' + repr(imgs)).replace('SITE', repr(site)))
     b.js("localStorage.removeItem('wmap.regions'); document.querySelectorAll('dialog[open]').forEach((d) => { if (!d.querySelector('[data-view]')) d.remove(); })")
     V = '[data-view="place"] '
     # 1. Speisekarte
@@ -53,7 +59,18 @@ def main(b, imgs=IMGS, pdf=PDF, shot=lambda n: None, at=(9.93, 51.53)):
     b.wait("return document.querySelector('.menu-card .menu-list') && document.querySelector('.photo-row')", 10)
     card = text(V + '.menu-card')
     ok('Drei Hauptgerichte gleich im Blatt', card and 'Wiener Schnitzel' in card and '19,80 €' in card and 'Zanderfilet' in card and 'Kürbissuppe' not in card and 'Ganze Speisekarte (8)' in card, card)
+    getattr(b, 'g', None) and b.g.wait_for_timeout(500)
+    b.js("document.querySelectorAll('.photo-row img').forEach((x) => { x.loading = 'eager'; })")
+    getattr(b, 'g', None) and b.g.wait_for_timeout(800)
+    strip = b.js("const s = document.querySelector('.photo-strip'); return [s.querySelector('h3').textContent, s.querySelectorAll('button').length, s.querySelector('.photo-source').textContent, s.querySelector('img').referrerPolicy]")
+    ok('Bilder des Lokals zuerst, Winziges und Kaputtes weg, Quelle dabei', strip == ['Bilder von der Website', 2, 'Bilder von loewen.example', 'origin'], strip)
     shot('ort-speisekarte')
+    b.js("document.querySelectorAll('.photo-strip button')[1].click()")
+    b.wait("return document.querySelector('.photo-view[open] figure')", 5)
+    ok('Groß: nur die gezeigten, mit Verweis', b.js("return [document.querySelectorAll('.photo-view figure').length, document.querySelector('.photo-view figcaption a').href]") == [2, 'https://www.loewen.example/speisekarte'])
+    getattr(b, 'g', None) and b.g.wait_for_timeout(500)
+    shot('bilder-lokal')
+    b.js("document.querySelector('dialog.confirm[open] .uD-bar-right').click()")
     b.js("document.querySelector('.menu-card .button[data-menu]').click()")
     b.wait("return document.querySelector('.menu-view[open] .menu-list')", 5)
     ok('Ganze Karte in der App, mit Quelle', b.js("return [document.querySelectorAll('.menu-view .menu-list li').length, document.querySelectorAll('.menu-view .menu-tabs .chip').length, document.querySelector('.menu-view .menu-source a').href]") == [8, 3, 'https://www.loewen.example/speisekarte'])
@@ -66,7 +83,7 @@ def main(b, imgs=IMGS, pdf=PDF, shot=lambda n: None, at=(9.93, 51.53)):
     close = "document.querySelector('dialog.confirm[open] .uD-bar-right').click()"
     b.js(close)
     # 2. PDF
-    b.js("window._menu = { kind: 'files', url: 'https://wirt.example/karte', photo: null, files: [{ type: 'pdf', url: 'https://wirt.example/karte.pdf', label: 'Abendkarte', get: 'file=x&sig=y' }] }")
+    b.js("window._menu = { kind: 'files', url: 'https://wirt.example/karte', photos: [], files: [{ type: 'pdf', url: 'https://wirt.example/karte.pdf', label: 'Abendkarte', get: 'file=x&sig=y' }] }")
     call(SHOW, ['Wirtshaus', {'amenity': 'restaurant', 'website': 'https://wirt.example'}, list(at)])
     b.wait("return document.querySelector('.menu-card .button[data-menu]') && !document.querySelector('.menu-card .menu-list')", 10)
     b.js("document.querySelector('.menu-card .button[data-menu]').click()")
@@ -82,7 +99,7 @@ def main(b, imgs=IMGS, pdf=PDF, shot=lambda n: None, at=(9.93, 51.53)):
     b.wait("return document.querySelector('.menu-view [data-pdf] a')", 20)
     ok('PDF nicht erreichbar: Knopf zum Öffnen', b.js("return document.querySelector('.menu-view [data-pdf] a')?.href") == 'https://wirt.example/karte.pdf')
     b.js(close)
-    b.js("window._menu = { kind: 'none', photo: null }")
+    b.js("window._menu = { kind: 'none', photos: [] }")
     call(SHOW, ['Imbiss', {'amenity': 'fast_food', 'website': 'https://imbiss.example'}, list(at)])
     b.wait("return window._u.some((u) => u.includes('imbiss'))", 5)
     getattr(b, 'g', None) and b.g.wait_for_timeout(600)
@@ -106,6 +123,18 @@ def main(b, imgs=IMGS, pdf=PDF, shot=lambda n: None, at=(9.93, 51.53)):
         call(SHOW, ['x', tags, list(at)])
         getattr(b, 'g', None) and b.g.wait_for_timeout(300)
     ok('Läden, Haltestellen, Parkplätze: keine Anfragen', b.js("return window._u.filter((u) => /commons|menu\\.php/.test(u)).length") == 0)
+    # Bilder für Geschäfte und andere Orte
+    b.js("window._u.length = 0; window._menu = { kind: 'none', photos: window._site }")
+    call(SHOW, ['Buchladen', {'shop': 'books', 'website': 'www.buchladen.example'}, list(at)])
+    b.wait("return document.querySelector('.photo-strip')", 8)
+    ok('Geschäft: Bilder von der Website, keine Speisekarte', b.js("return [document.querySelector('.photo-source').textContent, !document.querySelector('.menu-card'), window._u.find((u) => u.includes('menu.php'))?.split('?')[1]]") == ['Bilder von buchladen.example', True, 'site=www.buchladen.example&only=photos'])
+    getattr(b, 'g', None) and b.g.wait_for_timeout(500)
+    shot('laden-bilder')
+    b.js("window._u.length = 0")
+    for tags in ({'shop': 'supermarket', 'brand': 'Kette', 'website': 'https://www.kette.example/de/'}, {'amenity': 'doctors', 'website': 'https://praxis.example'}, {'amenity': 'school', 'website': 'https://schule.example'}):
+        call(SHOW, ['x', tags, list(at)])
+        getattr(b, 'g', None) and b.g.wait_for_timeout(300)
+    ok('Startseite einer Kette, Arztpraxis, Schule: nicht gefragt', b.js("return window._u.filter((u) => /menu\\.php/.test(u)).length") == 0)
     # 4. Spritpreise
     for name, p, want in (('Italien', [12.49, 41.9], ['Super 95 1,869 €', 'Diesel 1,789 €', 'Stand', 'MIMIT']), ('Spanien', [-3.7, 40.4], ['Super E5 1,459 €', 'MITECO']), ('Mexiko', [-99.13, 19.43], ['Normal 23,50', 'Premium 26,40', 'CNE']),
                           ('Island', [-21.9, 64.1], ['232,1', '300,9', 'Gasvaktin']), ('Slowenien', [14.5034, 46.058], ['Super 95 1,530 €', 'Diesel 1,657 €', 'goriva.si'])):

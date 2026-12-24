@@ -4747,7 +4747,8 @@
       "note": "CC BY 4.0, plugin"
     },
     "images": {
-      "what": "Images et textes"
+      "what": "Images et textes",
+      "note": "auteur et licence indiqués sur chaque photo"
     },
     "transit": {
       "what": "Bus et trains, départs",
@@ -4780,7 +4781,6 @@
     },
     "roads": {
       "what": "Fermetures et travaux",
-      "name": "Gestionnaires des routes",
       "note": "la source figure sur chaque message"
     },
     "fuel_eu": {
@@ -4788,6 +4788,13 @@
     },
     "pdf": {
       "what": "Cartes au format PDF"
+    },
+    "ocpdb": {
+      "what": "Bornes de recharge en Allemagne",
+      "note": "données de la Bundesnetzagentur et des opérateurs"
+    },
+    "charts": {
+      "what": "Graphiques"
     }
   },
   "map_page": {
@@ -4946,7 +4953,8 @@
         "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture",
         "Prix des carburants désormais aussi en Espagne, Italie, Slovénie, Islande et au Mexique, sans inscription",
         "Cartes des restaurants dans l’app : WMap les lit sur le site du restaurant, même en PDF, avec recherche",
-        "Photos libres des curiosités, places et sentiers, avec auteur et licence"
+        "Photos libres des curiosités, places et sentiers, avec auteur et licence",
+        "Restaurants, commerces, hôtels et musées affichent les photos de leur site ; l’aperçu cite toutes les sources avec leur licence"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
@@ -5407,6 +5415,7 @@
     "of_place": "Photos",
     "along": "Photos le long du parcours",
     "source": "Photos libres de Wikimedia Commons – touchez pour l’auteur et la licence",
-    "from_site": "Image : {host}"
+    "website": "Photos du site web",
+    "website_source": "Images de {host}"
   }
 }

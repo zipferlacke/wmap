@@ -4718,7 +4718,8 @@
       "note": "CC BY 4.0, plugin"
     },
     "images": {
-      "what": "Images and text"
+      "what": "Images and text",
+      "note": "author and licence are shown with each photo"
     },
     "transit": {
       "what": "Bus & train departures",
@@ -4751,7 +4752,6 @@
     },
     "roads": {
       "what": "Closures and roadworks",
-      "name": "Road authorities",
       "note": "the source is named with every report"
     },
     "fuel_eu": {
@@ -4759,6 +4759,13 @@
     },
     "pdf": {
       "what": "Menus as PDF"
+    },
+    "ocpdb": {
+      "what": "Charging stations in Germany",
+      "note": "data from the Bundesnetzagentur and operators"
+    },
+    "charts": {
+      "what": "Charts"
     }
   },
   "map_page": {
@@ -4917,7 +4924,8 @@
         "Tour planner: “Suggest a loop” finds three round trips of the length you want, on foot, by bike or car",
         "Fuel prices now also in Spain, Italy, Slovenia, Iceland and Mexico, no sign-up needed",
         "Menus right in the app: WMap reads them from the restaurant’s website, PDFs too, with search",
-        "Free photos of sights, squares and hiking trails, with author and licence"
+        "Free photos of sights, squares and hiking trails, with author and licence",
+        "Restaurants, shops, hotels and museums show photos from their own website; the overview lists all data sources with licences"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",
@@ -5378,6 +5386,7 @@
     "of_place": "Photos",
     "along": "Photos along the route",
     "source": "Free photos from Wikimedia Commons – tap for author and licence",
-    "from_site": "Image: {host}"
+    "website": "Photos from the website",
+    "website_source": "Images from {host}"
   }
 }

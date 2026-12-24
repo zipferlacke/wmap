@@ -2,10 +2,11 @@
 /**
  * Speisekarte eines Restaurants von seiner eigenen Website, damit WMap sie selbst zeigen kann (js/app/menu.js).
  *   GET menu.php?site=<website>[&menu=<website:menu>]
- *     → { kind: 'items', url, title, sections: [{ title, items: [{ name, text, price }] }], photo }    Gerichte gelesen
- *       { kind: 'files', url, files: [{ type: 'pdf'|'image', url, label, get }], photo }               PDF oder Bild; `get`: menu.php?file=…
- *       { kind: 'page', url, photo }                                                                   Karte gefunden, nicht lesbar
- *       { kind: 'none', photo }
+ *     → { kind: 'items', url, title, sections: [{ title, items: [{ name, text, price }] }], photos }    Gerichte gelesen
+ *       { kind: 'files', url, files: [{ type: 'pdf'|'image', url, label, get }], photos }              PDF oder Bild; `get`: menu.php?file=…
+ *       { kind: 'page', url, photos }                                                                  Karte gefunden, nicht lesbar
+ *       { kind: 'none', photos }     (photos: Adressen von Bildern der Website)
+ *   GET menu.php?site=<website>&only=photos   → { kind: 'none', photos }: nur die Bilder (Geschäfte, Hotels, Museen …), höchstens zwei Seiten
  *   GET menu.php?file=<adresse>&sig=<unterschrift>   → die Datei selbst (PDF), für pdf.js
  *
  * Gesucht wird erst nach strukturierten Daten (schema.org Menu), dann nach Zeilen mit Preis, sonst nach PDF oder Bild. Höchstens
@@ -217,11 +218,37 @@ function menu_links($doc, $base, $inMenu){
     usort($out, fn($a, $b) => $b[0] <=> $a[0]);
     return $out;
 }
-/** Bild der Seite, wie es auch Messenger als Vorschau zeigen (og:image) – keine Logos */
-function menu_photo($doc, $base){
-    foreach (['//meta[@property="og:image"]/@content', '//meta[@name="twitter:image"]/@content'] as $q) foreach ((new DOMXPath($doc))->query($q) as $a) {
-        $u = menu_abs($a->nodeValue, $base);
-        if ($a->nodeValue !== "" && !preg_match('/logo|icon|favicon|placeholder|default|\.svg/i', $u)) return preg_replace('#^http:#', 'https:', $u);
+/**
+ * Bilder der Website: das Vorschaubild (og:image) und Fotos im Text, keine Logos und Symbole. Es kommen nur Adressen zurück – die App
+ * lädt sie von der Website selbst, hier wird nichts kopiert. Wer Bilder ausdrücklich nicht in Suchdiensten will (noimageindex), bleibt außen vor.
+ */
+function menu_photos($doc, $base){
+    $x = new DOMXPath($doc); $out = [];
+    foreach ($x->query('//meta[@name="robots" or @name="googlebot"]/@content') as $r) if (preg_match('/noimageindex|\bnone\b/i', $r->nodeValue)) return [];
+    $add = function ($src) use (&$out, $base) {
+        $src = trim((string)$src);
+        if ($src === "" || preg_match('/^(data|blob):/i', $src)) return;
+        $u = preg_replace('#^http://#', 'https://', menu_abs($src, $base)); $path = rawurldecode((string)parse_url($u, PHP_URL_PATH));
+        if (preg_match('/logo|icon|favicon|placeholder|platzhalter|default|sprite|banner-?ad|badge|siegel|button|pixel|avatar|payment|facebook|instagram|tripadvisor|\.(svg|gif|ico)$/i', $path)) return;
+        // Dasselbe Bild in mehreren Größen (WordPress: bild-300x200.jpg) nur einmal
+        $out[preg_replace('/(-\d{2,4}x\d{2,4}|-scaled)(?=\.\w+$)/', '', $path)] ??= $u;
+    };
+    foreach (['//meta[@property="og:image"]/@content', '//meta[@name="twitter:image"]/@content'] as $q) foreach ($x->query($q) as $a) $add($a->nodeValue);
+    foreach ($x->query('//body//img[not(ancestor::nav) and not(ancestor::footer)]') as $i) {
+        foreach (["width", "height"] as $k) if (preg_match('/^\d+$/', $i->getAttribute($k)) && (int)$i->getAttribute($k) < 200) continue 2;
+        // Das größte bis 1600 px aus srcset, sonst die nachgeladene, sonst die einfache Adresse
+        $best = null; $size = 0;
+        preg_match_all('/(\S+)\s+(\d+)w/', $i->getAttribute("srcset") ?: $i->getAttribute("data-srcset"), $m, PREG_SET_ORDER);
+        foreach ($m as [, $u, $w]) if ((int)$w > $size && (int)$w <= 1600) { $best = ltrim($u, ","); $size = (int)$w; }
+        $add($best ?? ($i->getAttribute("data-src") ?: $i->getAttribute("data-lazy-src") ?: $i->getAttribute("src")));
+    }
+    return array_values($out);
+}
+/** Seite mit Bildern: Galerie, Impressionen … */
+function menu_gallery($doc, $base){
+    foreach ((new DOMXPath($doc))->query('//a[@href]') as $a) {
+        $u = menu_abs($a->getAttribute("href"), $base);
+        if (parse_url($u, PHP_URL_HOST) === parse_url($base, PHP_URL_HOST) && !preg_match('/\.\w{3,4}$/', (string)parse_url($u, PHP_URL_PATH)) && preg_match('/galer(ie|y|ia)|impressionen|ambiente|bilder|fotos|photos|r(ä|ae)umlichkeiten/iu', menu_text($a->textContent, 60)." ".$u)) return $u;
     }
     return null;
 }
@@ -233,8 +260,20 @@ function menu_secret(){
 }
 function menu_sign($url){ return substr(hash_hmac("sha256", $url, menu_secret()), 0, 32); }
 
-function menu_find($site, $menu){
-    $photo = null; $files = []; $page = null; $seen = []; $queue = [];
+const MENU_PHOTOS = 10;
+/** Karte und Bilder → Antwort (siehe oben) */
+function menu_find($site, $menu, $only = false){
+    $photos = []; $gallery = null;
+    if ($only) {
+        $r = ["kind" => "none"]; $got = menu_get($site);
+        if ($got && str_contains($got[1], "html")) { $doc = menu_dom($got[0], $got[1]); $photos = menu_photos($doc, $got[2]); $gallery = menu_gallery($doc, $got[2]); }
+    } else $r = menu_search($site, $menu, $photos, $gallery);
+    // Wenige Bilder und eine Galerie: eine Seite mehr
+    if (count($photos) < 5 && $gallery && ($got = menu_get($gallery)) && str_contains($got[1], "html")) $photos = array_merge($photos, menu_photos(menu_dom($got[0], $got[1]), $got[2]));
+    return $r + ["photos" => array_slice(array_values(array_unique($photos)), 0, MENU_PHOTOS)];
+}
+function menu_search($site, $menu, &$photos, &$gallery){
+    $files = []; $page = null; $seen = []; $queue = [];
     if ($menu) $queue[] = [20, $menu, "", "page"];
     if ($site) $queue[] = [1, $site, "", "page"];
     for ($n = 0; $n < MENU_PAGES && $queue; $n++) {
@@ -250,14 +289,14 @@ function menu_find($site, $menu){
         if (str_starts_with($type, "image/")) { $files[$url] ??= ["type" => "image", "url" => $url, "label" => $label]; continue; }
         if (!str_contains($type, "html") && !preg_match('/<html|<body|<!doctype/i', substr($body, 0, 2000))) continue;
         $doc = menu_dom($body, $type);
-        $photo ??= menu_photo($doc, $url);
+        $photos = array_merge($photos, menu_photos($doc, $url)); $gallery ??= menu_gallery($doc, $url);
         $title = menu_text($doc->getElementsByTagName("title")->item(0)?->textContent ?? "", 120);
         [$sections, $link] = menu_ld($doc);
-        if (array_sum(array_map(fn($s) => count($s["items"]), $sections)) >= 3) return ["kind" => "items", "url" => $url, "title" => $title, "sections" => $sections, "photo" => $photo];
+        if (array_sum(array_map(fn($s) => count($s["items"]), $sections)) >= 3) return ["kind" => "items", "url" => $url, "title" => $title, "sections" => $sections];
         $isMenu = $points >= 5;
         [$sections, $priced] = menu_items(menu_lines($doc));
         // Auf der Startseite braucht es mehr als ein paar Zahlen (Mittagstisch, Eintritt)
-        if ($priced >= ($isMenu ? 3 : 8)) return ["kind" => "items", "url" => $url, "title" => $title, "sections" => $sections, "photo" => $photo];
+        if ($priced >= ($isMenu ? 3 : 8)) return ["kind" => "items", "url" => $url, "title" => $title, "sections" => $sections];
         if ($isMenu) $page ??= $url;
         if ($link) $queue[] = [15, $link, "", "page"];
         foreach (menu_links($doc, $url, $isMenu) as [$p, $u, $l, $t]) {
@@ -269,9 +308,9 @@ function menu_find($site, $menu){
     if ($files) {
         usort($files, fn($a, $b) => ($b["p"] ?? 99) <=> ($a["p"] ?? 99));
         $files = array_map(fn($f) => ["type" => $f["type"], "url" => $f["url"], "label" => $f["label"]] + ($f["type"] === "pdf" ? ["get" => "file=".rawurlencode($f["url"])."&sig=".menu_sign($f["url"])] : []), array_slice($files, 0, 8));
-        return ["kind" => "files", "url" => $page ?? $site ?: $menu, "files" => $files, "photo" => $photo];
+        return ["kind" => "files", "url" => $page ?? $site ?: $menu, "files" => $files];
     }
-    return $page || $menu ? ["kind" => "page", "url" => $page ?? $menu, "photo" => $photo] : ["kind" => "none", "photo" => $photo];
+    return $page || $menu ? ["kind" => "page", "url" => $page ?? $menu] : ["kind" => "none"];
 }
 
 if (defined("MENU_AS_LIBRARY")) return;
@@ -302,10 +341,11 @@ if (isset($_GET["file"])) {
 $clean = function ($s) { $s = trim((string)$s); if ($s === "") return null; return menu_enc(preg_match('#^https?://#i', $s) ? $s : "https://$s"); };
 $site = $clean($_GET["site"] ?? ""); $menu = $clean($_GET["menu"] ?? "");
 if (!$site && !$menu) $fail(400, "Adresse fehlt");
-$cache = MENU_DIR."/".hash("sha256", "2|$site|$menu").".json";
+$only = ($_GET["only"] ?? "") === "photos" && $site;
+$cache = MENU_DIR."/".hash("sha256", "3|$site|$menu|".($only ? "p" : "")).".json";
 if (!is_file($cache) || time() - filemtime($cache) > MENU_TTL) {
     set_time_limit(60);
-    file_put_contents($cache, json_encode(menu_find($site, $menu), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);
+    file_put_contents($cache, json_encode(menu_find($site, $menu, $only), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);
     // Altes wegräumen
     if (random_int(1, 40) === 1) foreach (glob(MENU_DIR."/*.json") as $f) if (time() - filemtime($f) > MENU_TTL) @unlink($f);
 }
