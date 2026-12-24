@@ -22,7 +22,7 @@ RUN = """return Promise.all([import('./js/app/charging.js'), import('./js/core/c
   return { r, text: view.querySelector('.cat-list').textContent.replace(/\\s+/g, ' ') };
 })"""
 
-with Browser(412, 915) as b:
+with Browser(412, 915, page=True) as b:
     b.open('index.html', 3)
     bad = []
     def ok(name, c, more=''):

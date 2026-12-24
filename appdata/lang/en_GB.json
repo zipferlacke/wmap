@@ -4925,7 +4925,8 @@
         "Fuel prices now also in Spain, Italy, Slovenia, Iceland and Mexico, no sign-up needed",
         "Menus right in the app: WMap reads them from the restaurant’s website, PDFs too, with search",
         "Free photos of sights, squares and hiking trails, with author and licence",
-        "Restaurants, shops, hotels and museums show photos from their own website; the overview lists all data sources with licences"
+        "Restaurants, shops, hotels and museums show photos from their own website; the overview lists all data sources with licences",
+        "Fix: In a tour’s chart the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways"
       ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",

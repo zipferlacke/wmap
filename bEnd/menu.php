@@ -35,8 +35,8 @@ function menu_target($url){
     $u = parse_url($url); $scheme = strtolower($u["scheme"] ?? ""); $host = strtolower(trim($u["host"] ?? "", "[]."));
     if (!in_array($scheme, ["http", "https"], true) || $host === "" || isset($u["user"]) || strlen($url) > 1500) return null;
     $port = $u["port"] ?? ($scheme === "https" ? 443 : 80);
-    if (!in_array($port, [80, 443], true) && !defined("MENU_TEST_PORT")) return null;
     if (defined("MENU_TEST_PORT") && $port === MENU_TEST_PORT) return [$url, $host, $port, "127.0.0.1"];
+    if (!in_array($port, [80, 443], true)) return null;
     if (filter_var($host, FILTER_VALIDATE_IP)) $ips = [$host];
     else {
         if (!str_contains($host, ".")) return null;
@@ -162,6 +162,8 @@ function menu_items($lines){
             continue;
         }
         if (preg_match('/\d{1,2}[.:]\d{2}\s*(?:Uhr)?\s*(?:-|–|bis|to|à|til)\s*\d{1,2}[.:]\d{2}(?!\s*€)/iu', $s)) { $wait = []; continue; }      // Öffnungszeiten
+        // Termine („26.12“ ohne Währung) und Bedingungen (Stornogebühr) sind keine Gerichte
+        if (preg_match('/^(0?[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])$/', trim($m[0])) || preg_match('/storn|no.?show|cancel|annul/iu', $s)) { $wait = []; continue; }
         if (mb_strlen($s) > 320) { $wait = []; continue; }            // Fließtext mit einer Zahl
         $price = preg_match('/\d[.,]\d|€|EUR|CHF|kr|zł|£|\$|,-/iu', $m[0]) ? trim($m[0]) : "";
         if ($price === "") continue;
@@ -342,7 +344,7 @@ $clean = function ($s) { $s = trim((string)$s); if ($s === "") return null; retu
 $site = $clean($_GET["site"] ?? ""); $menu = $clean($_GET["menu"] ?? "");
 if (!$site && !$menu) $fail(400, "Adresse fehlt");
 $only = ($_GET["only"] ?? "") === "photos" && $site;
-$cache = MENU_DIR."/".hash("sha256", "3|$site|$menu|".($only ? "p" : "")).".json";
+$cache = MENU_DIR."/".hash("sha256", "4|$site|$menu|".($only ? "p" : "")).".json";
 if (!is_file($cache) || time() - filemtime($cache) > MENU_TTL) {
     set_time_limit(60);
     file_put_contents($cache, json_encode(menu_find($site, $menu, $only), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);

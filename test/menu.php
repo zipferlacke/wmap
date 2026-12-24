@@ -49,6 +49,8 @@ ok("PDF mit Umlaut und Leerzeichen, Facebook nicht", $r["kind"] === "files" && c
 ok("PDF abrufbar, Unterschrift gilt nur dafür", str_starts_with(menu_get($r["files"][0]["url"])[0] ?? "", "%PDF") && str_ends_with($r["files"][0]["get"], menu_sign($r["files"][0]["url"])) && menu_sign("$H/") !== menu_sign("$H/x"));
 $r = menu_find("$H/ld", null);
 ok("schema.org-Speisekarte", $r["kind"] === "items" && $r["sections"][0]["items"][0] === ["name" => "Burger", "text" => "with fries", "price" => "12,50 €"] && $r["sections"][0]["items"][1]["price"] === "24,00 GBP" && $r["sections"][0]["items"][2]["price"] === "", $r);
+[$x, $n] = menu_items([["Suppe 6,50", false], ["3. Advent, 18 Uhr 13.12", false], ["Bei Stornierung berechnen wir 100 €", false], ["Rösti 18.50", false]]);
+ok("Termine und Stornogebühr sind keine Gerichte", $n === 2 && array_column($x[0]["items"], "name") === ["Suppe", "Rösti"], $x);
 $r = menu_find("$H/bild", null);
 ok("Karte als Bilder", $r["kind"] === "files" && array_column($r["files"], "type") === ["image", "image"], $r);
 ok("keine Karte: nichts behaupten", menu_find("$H/leer", null)["kind"] === "none");

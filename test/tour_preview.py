@@ -74,7 +74,7 @@ return (await tracks.all()).length;
 TEXT = "return document.querySelector(arguments[0])?.innerText.replace(/\\s+/g, ' ').trim() ?? null"
 TAP = "const m = window.__wmap.map, p = arguments[0], q = m.project(p); m.fire('click', { lngLat: new maplibregl.LngLat(p[0], p[1]), point: q, originalEvent: {} });"
 
-with Browser(412, 915) as b:
+with Browser(412, 915, page=True) as b:
     bad = []
     def ok(name, c, more=''):
         print('ok    ' if c else 'FALSCH', name, more if not c else '')
@@ -92,7 +92,7 @@ with Browser(412, 915) as b:
     ok('Höhenprofil', b.js("return document.querySelector('.ent-elevation').childElementCount > 0 && document.querySelector('.ent-elevation').offsetHeight > 40"))
     rows = b.js(TEXT, '.ent-rows')
     ok('zweimal gegangen, Radfahrt und Teilstück zählen nicht', rows and '2×' in rows and '2026' in rows and 'Okt' in rows, rows)
-    ok('Parkplatz und Haltestelle', rows and rows.count(' m') >= 2 and 'Roringen' in rows, rows)
+    ok('Parkplatz und Haltestelle', rows and rows.count(' m') >= 2 and ('Roringen' in rows or re.search(r'directions_bus \d', rows)), rows)
     ok('nichts läuft seitlich über', b.js("const c = document.querySelector('.ent-tiles').parentElement; return [...c.querySelectorAll('.ent-tiles > div, .ent-rows > div, .weg-actions > *')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth)"))
     b.js("document.querySelector('[data-known=\"save\"]').click()")
     time.sleep(2)

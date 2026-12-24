@@ -4954,7 +4954,8 @@
         "Prix des carburants désormais aussi en Espagne, Italie, Slovénie, Islande et au Mexique, sans inscription",
         "Cartes des restaurants dans l’app : WMap les lit sur le site du restaurant, même en PDF, avec recherche",
         "Photos libres des curiosités, places et sentiers, avec auteur et licence",
-        "Restaurants, commerces, hôtels et musées affichent les photos de leur site ; l’aperçu cite toutes les sources avec leur licence"
+        "Restaurants, commerces, hôtels et musées affichent les photos de leur site ; l’aperçu cite toutes les sources avec leur licence",
+        "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",

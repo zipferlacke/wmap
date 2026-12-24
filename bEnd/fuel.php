@@ -170,9 +170,11 @@ foreach (FUEL as $id => $s) {
 $text = json_encode($answer, JSON_UNESCAPED_UNICODE);
 header($answer["pending"] ? "Cache-Control: no-store" : "Cache-Control: private, max-age=600");
 $later = function_exists("fastcgi_finish_request") ? "fastcgi_finish_request" : (function_exists("litespeed_finish_request") ? "litespeed_finish_request" : null);
+// Ohne „nach der Antwort“: Länge nennen, damit der Browser nicht auf das Nachladen wartet
+if ($stale && !$later) { header("Content-Length: ".strlen($text)); header("Connection: close"); }
 echo $text;
 if ($stale) {
-    if ($later) $later(); else { header("Content-Length: ".strlen($text)); header("Connection: close"); while (ob_get_level()) ob_end_flush(); flush(); }
+    if ($later) $later(); else { while (ob_get_level()) ob_end_flush(); flush(); }
     ignore_user_abort(true); set_time_limit(300);
     foreach ($stale as $id) fuel_refresh($id);
 }

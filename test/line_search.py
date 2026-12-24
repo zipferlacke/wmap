@@ -90,7 +90,7 @@ window.fetch = async (u, o) => {
 };
 """
 
-with Browser(412, 915) as b:
+with Browser(412, 915, page=True) as b:
     b.open('index.html', 4)
     bad = []
     def ok(name, c, more=''):

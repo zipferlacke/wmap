@@ -4854,7 +4854,8 @@
         "Bränslepriser nu även i Spanien, Italien, Slovenien, Island och Mexiko, utan registrering",
         "Menyer direkt i appen: WMap läser dem från restaurangens webbplats, även PDF, med sökning",
         "Fria foton av sevärdheter, torg och vandringsleder, med namn och licens",
-        "Restauranger, butiker, hotell och museer visar bilder från sin egen webbplats; översikten nämner alla datakällor med licens"
+        "Restauranger, butiker, hotell och museer visar bilder från sin egen webbplats; översikten nämner alla datakällor med licens",
+        "Rättning: I diagrammet för en tur hamnade värderutan fel efter rullning, och hela sidan gick att skjuta i sidled"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",

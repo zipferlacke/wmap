@@ -1,4 +1,4 @@
-"""Weg mit Puls und Frequenz: Diagramm-Reihen frei kombinierbar (Chip schaltet dazu/weg, je Reihe eine Skala), Diagramm im Vollbild, Runden (1/2/5 km), schnellste/langsamste, GPX mit Messwerten."""
+"""Weg mit Puls und Frequenz: Diagramm-Reihen frei kombinierbar (Chip schaltet dazu/weg, je Reihe eine Skala), Diagramm im Vollbild, Runden (1/2/5 km), schnellste/langsamste, GPX mit Messwerten; Tooltip bei Berührung nach dem Scrollen."""
 import sys
 import time
 from common import Browser
@@ -28,7 +28,15 @@ const fitBack = { size: bytes.length, start: fit.start === t.start, end: fit.end
 return { n: t.times.length, hr: !!t.hr, cad: !!t.cad, gpxHr: !!back.hr, gpxCad: !!back.cad, gpxMarks: back.marks, linkMarks, fit: fitBack };
 """
 
-with Browser(width=420, height=900) as b:
+# Finger auf der Mitte des Diagramms
+TOUCH = """
+const el = document.querySelector('.dg_canvas svg'), r = el.getBoundingClientRect();
+for (const [i, type] of arguments[0].entries()) {
+  const at = [new Touch({ identifier: 1, target: el, clientX: r.left + r.width / 2 + i * 6, clientY: r.top + r.height / 2 })];
+  el.dispatchEvent(new TouchEvent(type, { touches: type === 'touchend' ? [] : at, targetTouches: type === 'touchend' ? [] : at, changedTouches: at, bubbles: true, cancelable: true }));
+}"""
+
+with Browser(width=420, height=900, touch=True) as b:
     b.open('wege.html', wait=3)
     made = b.d.execute_async_script(
         'const done = arguments[0]; (async () => {' + MAKE + '})().then(done, (e) => done(String(e) + e.stack))')
@@ -78,6 +86,17 @@ with Browser(width=420, height=900) as b:
         'Vollbild: geht danach wieder auf, zu per Esc': again[:2] == [True, True] and esc == closed,
     }.items():
         print('ok    ' if ok else 'FALSCH', name)
+    # Tooltip bei Berührung, dazwischen gescrollt: steht direkt über dem Diagramm, die Seite wird nicht größer
+    tips = []
+    for block in ['end', 'center', 'start']:
+        b.js("document.querySelector('.dg_canvas').scrollIntoView({block: arguments[0]})", block); time.sleep(.4)
+        b.js(TOUCH, ['touchstart', 'touchmove']); time.sleep(.8)
+        tips.append(b.js("""const tip = [...document.querySelectorAll('div')].find((d) => /z-index: 9999999/.test(d.style.cssText));
+          const r = tip?.getBoundingClientRect(), dg = document.querySelector('.elevation').getBoundingClientRect(), e = document.documentElement;
+          return r ? [Math.round(dg.top - r.bottom), e.scrollWidth - e.clientWidth, e.scrollHeight - e.clientHeight] : null"""))
+        b.js(TOUCH, ['touchend']); time.sleep(.3)
+    print('Tooltip bei Berührung (Abstand zum Diagramm, Überstand rechts, unten):', tips)
+    print('ok    ' if all(t and 0 <= t[0] <= 10 and t[1:] == [0, 0] for t in tips) else 'FALSCH', 'Tooltip bei Berührung: direkt über dem Diagramm, auch nach dem Scrollen; nichts lässt sich schieben')
     b.js("document.querySelector('[data-lap-size=watch]').click()")
     watch = b.js("return [[...document.querySelectorAll('[data-lap-size]')].map(c => c.innerText.trim()), [...document.querySelectorAll('.laps-table tbody tr')].map(r => r.innerText.replace(/\\s+/g, ' ').split(' ').slice(0, 4).join(' '))]")
     print('Runden der Uhr:', watch)

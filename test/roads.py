@@ -109,7 +109,7 @@ window.fetch = async (u, o) => {
   window._asked.push([s, o?.body ?? null]);
   return new Response(JSON.stringify({ items: window._items, sources: { 'de-bw': ['Testamt', 'https://example.org'] }, pending: [] }));
 };"""
-with Browser(412, 915) as b:
+with Browser(412, 915, page=True) as b:
     b.open('index.html', 4)
     b.js("const t = document.createElement('script'); t.textContent = arguments[0]; document.head.append(t); window._items = arguments[1];", FAKE, ITEMS)
     route = """const c = []; for (let i = 0; i <= 40; i += 1) c.push([%f + i * 50 * %r, %f]); const cum = c.map((_, i) => i * 50);

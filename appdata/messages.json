@@ -30,7 +30,8 @@
                 "Spritpreise jetzt auch in Spanien, Italien, Slowenien, Island und Mexiko, ohne Anmeldung",
                 "Speisekarten direkt in der App: WMap liest sie von der Website des Restaurants, auch als PDF, mit Suche",
                 "Freie Fotos zu Sehenswürdigkeiten, Plätzen und Wanderwegen, mit Name und Lizenz",
-                "Restaurants, Geschäfte, Hotels und Museen zeigen Bilder von ihrer eigenen Website; die Übersicht nennt alle Datenquellen mit Lizenz"
+                "Restaurants, Geschäfte, Hotels und Museen zeigen Bilder von ihrer eigenen Website; die Übersicht nennt alle Datenquellen mit Lizenz",
+                "Fix: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben"
             ]
         },
         {

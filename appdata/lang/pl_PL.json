@@ -5036,7 +5036,8 @@
         "Ceny paliw także w Hiszpanii, Włoszech, Słowenii, Islandii i Meksyku, bez rejestracji",
         "Menu restauracji w aplikacji: WMap czyta je ze strony restauracji, także PDF, z wyszukiwaniem",
         "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją",
-        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony; przegląd wymienia wszystkie źródła danych z licencjami"
+        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony; przegląd wymienia wszystkie źródła danych z licencjami",
+        "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

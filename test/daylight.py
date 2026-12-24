@@ -5,7 +5,7 @@ import sys
 import time
 from common import Browser
 
-with Browser(412, 915) as b:
+with Browser(412, 915, page=True) as b:
     b.open('index.html', 3)
     bad = []
     def ok(name, c, more=''):
