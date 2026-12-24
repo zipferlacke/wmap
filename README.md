@@ -2190,7 +2190,8 @@ Weg zum Ziel. Gilt am Handy und im Auto; nach einem Neustart der App mitten in d
   (Zuhause und Arbeit als Knöpfe, antippen: alle gemerkten Orte als Raster
   aus Kacheln mit Entfernung – `bookmarks` in `js/car/car.js`,
   `BookmarksScreen`; die Zeile steht auch ohne Gemerktes da), dann die
-  letzten Ziele. Kachel, Knopf und letztes
+  ersten drei Lesezeichen und die letzten Ziele. Die Schlüssel der Zeilen enthalten Lage und Name,
+  sie gelten auch nach einem Neuladen der Seite. Kachel, Knopf und letztes
   Ziel führen gleich zur Routenwahl. Mit Text findet die Suche gemerkte
   Orte weiter in der Liste.
   **Meine Touren:** nur die **fürs Auto geplanten** Touren (Planer →
