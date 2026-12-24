@@ -10,8 +10,8 @@
 #
 # Start: von Hand unter „Actions“ (workflow_dispatch) oder durch einen Tag
 # wie `app-v1.0.0` (`git-release --app`, ohne --app wird nichts gebaut; der Tag entsteht aus dem obersten Eintrag in
-# appdata/messages.json). Bei einem Tag wird daraus ein Release: Titel und
-# Text kommen aus der Tag-Beschreibung, alle gebauten Dateien hängen dran.
+# appdata/messages.json). Bei einem Tag kommen die gebauten Dateien an das Release der
+# Version (`v1.0.0`) und ersetzen dort die übernommenen; das Release selbst legt release.yml an.
 
 name: Build
 
@@ -283,6 +283,7 @@ jobs:
             | sed '/^-----BEGIN PGP SIGNATURE-----/,$d' \
             | sed '/^[[:space:]]*$/d; s/^[-*][[:space:]]*//; s/^/- /' > release-notes.md
           echo "TITLE=WMap ${TITLE:-$GITHUB_REF_NAME}" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=${GITHUB_REF_NAME#app-}" >> "$GITHUB_ENV"
           cat release-notes.md
 
       - uses: actions/download-artifact@v4
@@ -291,6 +292,7 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           name: ${{ env.TITLE }}
           body_path: release-notes.md
           files: dist/**/*

@@ -2477,10 +2477,11 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   `appdata/store/de-DE/`. Die Bilder aus Android Auto kommen aus dem
   Simulator: Navigation (`screenshot-auto*.png`) und Routenwahl mit „Los“
   (`screenshot-auto-route*.png`), je Tag und Nacht.
-- **GitHub Actions** (`.github/workflows/build.yml`, wie bei WKeePass): ein Tag
-  `app-v*` (von `git-release --app`; ohne `--app` wird nichts gebaut) baut Windows (.exe), macOS (.dmg), Linux (RPM,
-  AppImage, je x86_64/aarch64) und Android (AAB + APKs) und hängt alles an
-  ein Release – mit festen Dateinamen, auf die wuefl.de/wmap über
+- **GitHub Actions:** Ein Tag `v*` (von `git-release`) legt das Release an und übernimmt die App-Dateien des letzten
+  (`.github/workflows/release.yml`), gebaut wird dabei nichts. Ein Tag `app-v*` (von `git-release --app`,
+  `.github/workflows/build.yml`, wie bei WKeePass) baut Windows (.exe), macOS (.dmg), Linux (RPM,
+  AppImage, je x86_64/aarch64) und Android (AAB + APKs) und ersetzt damit die
+  Dateien im Release der Version – mit festen Dateinamen, auf die wuefl.de/wmap über
   `releases/latest/download/…` zeigt: `wmap-windows-setup.exe`,
   `wmap-macos.dmg`, `wmap-x86_64.AppImage`, `wmap-aarch64.AppImage`,
   `wmap-x86_64.rpm`, `wmap-aarch64.rpm`, `wmap-android.apk` (dazu `-armv7`,
