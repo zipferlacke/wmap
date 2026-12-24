@@ -6,7 +6,7 @@ import { Sheet } from '../ui/sheet.js';
 import { clearCategory } from './category.js';
 import { $, $$, current, debounce, map, q, sheet } from './core.js';
 import { nav } from './nav.js';
-import { clearPlace, closeOver, expandPlaceActions, resetOver } from './place.js';
+import { clearPlace, closeOver, resetOver } from './place.js';
 import { clearReach } from './reach.js';
 import { leaveRouteMode } from './route-plan.js';
 import { fitRoute } from './route-results.js';
@@ -17,7 +17,6 @@ import { fitRoute } from './route-results.js';
 
 const sheetCtl = new Sheet(sheet, {
   onResize: () => recenter(),
-  onPull: () => { if (sheet.dataset.current === 'place') expandPlaceActions(); },
   topLimit: () => $('#search').getBoundingClientRect().bottom,
 });
 
@@ -70,11 +69,13 @@ export function openSheet(view) {
   // show() statt showModal(): kein Hintergrund, die Karte bleibt bedienbar
   if (!sheet.open) sheet.show();
   paintBack();
+  sheet.dispatchEvent(new CustomEvent('wmap:view', { detail: view }));
 }
 
 export function closeSheet() {
   if (sheet.open) sheet.close();
   delete sheet.dataset.current;
+  sheet.dispatchEvent(new CustomEvent('wmap:view', { detail: null }));
 }
 
 /** Alles zu: Sheet, Hervorhebungen, Planung. In der Navigation nur das Sheet. */

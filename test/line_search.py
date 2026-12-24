@@ -70,6 +70,7 @@ window.fetch = async (u, o) => {
   if (/XML_[A-Z]+_REQUEST/.test(url)) return window._efa ? J(efa(new URL(url))) : new Response('', { status: 503 });
   if (url.includes('transitous')) return J(motis(new URL(url)));
   if (url.includes('photon') && /q=(G%C3%B6ttingen|London)/.test(url)) { const gb = url.includes('London'); return J({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: gb ? [-0.1276, 51.5072] : [9.9356, 51.5328] }, properties: { name: gb ? 'London' : 'Göttingen', type: 'city', osm_value: 'city', osm_type: 'R', osm_id: gb ? 5 : 4 } }] }); }
+  if (url.includes('photon') && /q=Wien/.test(url)) return J({ features: [url.includes('lon=') ? ['Wiensen', 'village', 9.62, 51.65] : ['Wien', 'city', 16.37, 48.21]].map(([name, kind, lon, lat]) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: { name, type: 'city', osm_key: 'place', osm_value: kind, osm_type: 'R', osm_id: lat } })) });
   if (url.includes('photon') && /q=Haupt/.test(url)) return new Response(JSON.stringify({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [8.6, 49.8] }, properties: { name: 'Hauptstraße', type: 'street', osm_key: 'highway', osm_value: 'residential', osm_type: 'W', osm_id: 2 } }] }));
   if (url.includes('photon')) return new Response(JSON.stringify({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [8.65, 49.87] }, properties: { name: 'Darmstadt', type: 'city', osm_value: 'city', osm_type: 'R', osm_id: 1 } }] }));
   if (o?.body instanceof URLSearchParams) {
@@ -99,7 +100,7 @@ with Browser(412, 915, page=True) as b:
     cases = {
         'Bus 11': ['11', 'Bus 11', ''], 'Linie9': ['9', 'Linie 9', ''], 'Göttingen Linie 11': ['11', 'Linie 11', 'Göttingen'],
         'Bus 11 in Göttingen': ['11', 'Bus 11', 'Göttingen'], 'Darmstadt Bus L': ['L', 'Bus L', 'Darmstadt'], 'Bus 154': ['154', 'Bus 154', ''],
-        'S3': ['S3', 'S-Bahn S3', ''], 'Tram 3': ['3', 'Tram 3', ''], 'Busstation': None, 'Linienstraße': None, 'Bus nach': None, 'Linien': None,
+        'S3': ['S3', 'S-Bahn S3', ''], 'Göttingen Bus Linie 154': ['154', 'Bus 154', 'Göttingen'], 'Bus-Linie 154': ['154', 'Bus 154', ''], 'Linie Nr. 154': ['154', 'Linie 154', ''], 'Linie: 154': ['154', 'Linie 154', ''], 'Tram 3': ['3', 'Tram 3', ''], 'Busstation': None, 'Linienstraße': None, 'Bus nach': None, 'Linien': None,
         'Bahnhof': None, 'Hauptstraße 11': None,
     }
     got = b.js("""return import('./js/services/transit.js').then((t) => Object.fromEntries(arguments[0].map((x) => { const r = t.parseLineQuery(x); return [x, r && [r.ref, r.label, r.place]]; })))""", list(cases))
@@ -127,8 +128,8 @@ with Browser(412, 915, page=True) as b:
     pick()
     for _ in range(30):
         time.sleep(.3)
-        if b.js("return !!document.querySelector('[data-view=lines] [data-line]') && document.querySelector('[data-view=lines] [aria-pressed=true]')"): break
-    ok('Ansicht offen', b.js("return document.querySelector('#sheet, dialog')?.dataset.current ?? document.querySelector('[data-view=lines]').hidden === false") in ('lines', True))
+        if b.js("return !!document.querySelector('[data-view=lines] .line-dirs [aria-pressed=true]') && !document.querySelector('.line-dirs .spin')"): break
+    ok('Seitenleiste offen, Zurück oben links', b.js("return document.querySelector('#lines-panel[open] .uD-bar-group-left button')?.textContent.trim()") == 'arrow_back')
     ids = b.js("return [...document.querySelectorAll('[data-view=lines] [data-line]')].map((x) => x.dataset.line)")
     ok('nur der nächste Verbund', sorted(ids) == ['1', '2'], ids)
     ok('erste Richtung gewählt', b.js("return document.querySelector('[data-view=lines] [aria-pressed=true]')?.dataset.line") == '1')
@@ -136,17 +137,17 @@ with Browser(412, 915, page=True) as b:
     time.sleep(1.5)
     ok('andere Richtung', b.js("return document.querySelector('[data-view=lines] [aria-pressed=true]')?.dataset.line") == '2')
     ok('auf der Karte', shown() == 2)
-    b.js("document.querySelector('[data-view=lines] .close-sheet').click()")
+    b.js("document.querySelector('#lines-panel .uD-bar-group-right button').click()")
     time.sleep(.5)
     ok('Schließen räumt weg', shown() is None)
     type_('Darmstadt Bus L')
     pick()
     for _ in range(30):
         time.sleep(.3)
-        if b.js("return document.querySelector('[data-view=lines] [aria-pressed=true]')"): break
+        if b.js("return !!document.querySelector('[data-view=lines] [aria-pressed=true]') && !document.querySelector('.line-dirs .spin')"): break
     q = b.js("return _asked.find((x) => x.includes('\"^L$\"')) ?? ''")
     ok('beim Ort gesucht', '49.' in q and '8.' in q, q[60:150])
-    b.js("document.querySelector('[data-view=lines] .close-sheet').click()")
+    b.js("document.querySelector('#lines-panel .uD-bar-group-right button').click()")
     type_('Bus 99')
     pick()
     for _ in range(20):
@@ -155,12 +156,12 @@ with Browser(412, 915, page=True) as b:
         if 'Keine Linie' in t: break
     ok('nichts gefunden', 'Keine Linie 99' in t, t[:50])
     def line(q):
-        b.js("document.querySelector('[data-view=lines] .close-sheet').click()")
+        b.js("document.querySelector('#lines-panel .uD-bar-group-right button')?.click()")
         type_(q)
         pick()
         for _ in range(40):
             time.sleep(.3)
-            if b.js("return document.querySelector('[data-view=lines] [aria-pressed=true]') || /Keine Linie|nicht/.test(document.querySelector('[data-view=lines] .lines-list').textContent)"): break
+            if b.js("return (!!document.querySelector('[data-view=lines] [aria-pressed=true]') && !document.querySelector('.line-dirs .spin')) || /Keine Linie|nicht/.test(document.querySelector('[data-view=lines] .lines-list').textContent)"): break
         return b.js("return { ids: [...document.querySelectorAll('[data-view=lines] [data-line]')].map((x) => x.dataset.line), text: document.querySelector('[data-view=lines]').textContent, active: document.querySelector('[data-view=lines] [aria-pressed=true]')?.dataset.line }")
     r = line('Göttingen Bus 154')
     ok('Fahrplan: nur Göttingen, beide Richtungen, Jahre zusammen', sorted(r['ids']) == ['efa|rbb:49A00:L:H', 'efa|rbb:49A00:L:R'], r['ids'])
@@ -170,7 +171,16 @@ with Browser(412, 915, page=True) as b:
     b.js("[...document.querySelectorAll('[data-view=lines] [data-line]')].find((x) => x.getAttribute('aria-pressed') !== 'true').click()")
     time.sleep(1.5)
     ok('Fahrplan: andere Richtung', b.js("return document.querySelector('[data-view=lines] [aria-pressed=true]')?.dataset.line") not in (None, r['active']))
-    r = line('Göttingen Linie 154')
+    deps = lambda: b.wait("return !!document.querySelector('[data-view=lines] .dep-list, [data-view=lines] .line-none')", 8) and b.js("return { stop: document.querySelector('.line-stop select')?.selectedOptions[0].textContent, stops: [...document.querySelectorAll('.line-stop option')].map((x) => x.textContent), to: [...document.querySelectorAll('[data-dep] .dep-to')].map((x) => x.textContent.trim()) }")
+    d = deps()
+    ok('Abfahrten: nur diese Richtung, Halt beim Ort', d['to'] and set(d['to']) == {'Göttingen Bahnhof/ZOB'} and 'Göttingen Bahnhof/ZOB' not in d['stops'], d)
+    r = line('Göttingen Linie 154'); d = deps()
+    ok('Abfahrten: Halt beim Ort, kein Endhalt', d['stop'] == 'Göttingen Bahnhof/ZOB' and set(d['to']) == {'Beienrode Kirche'} and 'Beienrode Kirche' not in d['stops'], d)
+    b.js("const s = document.querySelector('.line-stop select'); s.value = '1'; s.dispatchEvent(new Event('change', { bubbles: true }))"); time.sleep(.6)
+    ok('Anderer Halt: neu gefragt', b.js("return new URL(_urls.filter((x) => x.includes('XML_DM')).at(-1)).searchParams.get('name_dm')") == 'de:03159:1' and deps()['stop'] == 'Kerstlingerode Kirche')
+    b.js("document.querySelector('[data-view=lines] [data-dep]').click()"); time.sleep(.8)
+    ok('Abfahrt angetippt: Fahrt mit Halten', b.js("return document.querySelectorAll('[data-view=lines] .trip-detail li').length") == 3)
+    ok('Karte bei der Linie', b.js("const c = __wmap.map.getCenter(); return Math.abs(c.lng - 10) < .3 && Math.abs(c.lat - 51.5) < .3"))
     ok('Fahrplan: „Göttingen Linie 154“', len(r['ids']) == 2, r['ids'])
     r = line('Darmstadt Bus H')
     ok('Fahrplan: Darmstadt H (Ziel nur aus dem Namen)', sorted(r['ids']) == ['efa|rmv:02030: :H', 'efa|rmv:02030: :R'] and 'Luisenplatz' in r['text'], r['ids'])
@@ -180,4 +190,7 @@ with Browser(412, 915, page=True) as b:
     b.js("_efa = false")
     r = line('London Bus 24')
     ok('London: Transitous', len(r['ids']) == 1 and r['ids'][0].startswith('motis|') and 'Hampstead Heath' in r['text'], r['ids'])
+    line('Wien Bus 24')
+    u = b.js("return _urls.filter((x) => x.includes('stoptimes')).find((x) => decodeURIComponent(x).includes('center=48.21')) ?? ''")
+    ok('Wien: die Stadt, nicht „Wiensen“ nebenan', bool(u), u[:120])
     sys.exit(b.report() or bool(bad))

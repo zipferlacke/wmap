@@ -168,7 +168,7 @@ export function viewPadding() {
     return pad;
   }
   // Rechner: Dialoge stehen links unter der Suche – die Karte rechts ist frei
-  const sheet = $('#sheet');
+  const side = $('.side-view[open]'), sheet = side ?? $('#sheet');
   if (!matchMedia('(max-width: 700px)').matches && sheet.open) {
     const r = sheet.getBoundingClientRect();
     return { top: 60, bottom: 40, left: r.right - map.getContainer().getBoundingClientRect().left + 24, right: 64 };

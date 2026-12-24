@@ -18,7 +18,7 @@ export const sitePhotos = (urls, page) => {
 };
 
 const siteLink = (p) => t('photos.website_source', { host: `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.host)}</a>` });
-const SMALL = 280;
+const SMALL = 280, DOTS = 12;
 export function photoStrip(list, title, source = t('photos.source')) {
   const box = document.createElement('section');
   box.className = 'photo-strip';
@@ -39,22 +39,35 @@ export function photoStrip(list, title, source = t('photos.source')) {
   return box;
 }
 
-function openPhotos(all, picked, title) {
-  const list = all.filter((p) => !p.gone), start = list.indexOf(all[picked]);
+/** Bilder groß als Slideshow (wuefl-libs): Pfeile, Punkte, Wischen und Pfeiltasten */
+async function openPhotos(all, picked, title) {
+  const { initSlideshow } = await import('../../libs/wuefl-libs/slideshow/slideshow.js');
+  const list = all.filter((p) => !p.gone), start = Math.max(0, list.indexOf(all[picked])), one = list.length < 2;
   ask({
     icon: 'photo_library', title, className: 'photo-view',
-    html: `<div class="photo-pages">${list.map((p) => `<figure><img src="${esc(p.full)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="${p.referrer ?? 'no-referrer'}">
+    html: `<div class="slideshow" data-images data-arrows="${!one}" data-dots="${!one && list.length <= DOTS}">${list.map((p) => `<figure class="slide"><img class="slide_img" data-src="${esc(p.full)}" alt="${esc(p.title)}" referrerpolicy="${p.referrer ?? 'no-referrer'}">
       <figcaption>${p.title ? `<strong>${esc(p.title)}</strong>` : ''}<span>${p.host ? siteLink(p) : [
     p.artist && `© ${esc(p.artist)}`,
     p.license && (p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license)),
     `<a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`].filter(Boolean).join(' · ')}</span></figcaption></figure>`).join('')}</div>`,
     buttons: [],
     setup(dlg) {
-      const pages = dlg.querySelector('.photo-pages');
-      pages.scrollLeft = pages.children[start].offsetLeft - pages.offsetLeft;
+      const box = dlg.querySelector('.slideshow'), slides = [...box.querySelectorAll('.slide')];
+      // Geladen werden nur das gezeigte Bild und seine Nachbarn
+      const load = () => {
+        const now = slides.findIndex((s) => !s.hasAttribute('close'));
+        for (const d of [0, 1, -1]) {
+          const img = slides.at((now + d) % slides.length).querySelector('img');
+          if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+        }
+      };
+      const show = initSlideshow(box, { start });
+      load();
+      new MutationObserver(load).observe(box, { subtree: true, attributeFilter: ['close'] });
       dlg.addEventListener('keydown', (e) => {
-        const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-        if (d) pages.scrollBy({ left: d * pages.clientWidth, behavior: 'smooth' });
+        if (one) return;
+        if (e.key === 'ArrowLeft') show.prev();
+        if (e.key === 'ArrowRight') show.next();
       });
     },
   });

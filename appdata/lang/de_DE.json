@@ -3046,6 +3046,8 @@
     }
   },
   "lines": {
+    "departures_from": "Abfahrten ab",
+    "no_departures": "In den nächsten Tagen keine Abfahrten an diesem Halt gefunden",
     "directions": "Richtungen",
     "searching": "Linie wird gesucht …",
     "none": "Keine Linie {ref} {where} gefunden",
@@ -5293,8 +5295,6 @@
   },
   "menu": {
     "title": "Speisekarte",
-    "all": "Ganze Speisekarte ({n})",
-    "show": "Speisekarte ansehen",
     "on_site": "Speisekarte auf {host}",
     "source": "Quelle: {host}",
     "note": "Automatisch von der Website gelesen – Preise können abweichen.",

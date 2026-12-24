@@ -3019,6 +3019,8 @@
     }
   },
   "lines": {
+    "departures_from": "Departures from",
+    "no_departures": "No departures found at this stop in the next few days",
     "directions": "Directions",
     "searching": "Searching for the line …",
     "none": "No line {ref} found {where}",
@@ -4944,7 +4946,7 @@
     },
     "changes": {
       "3.2.0": [
-        "“Göttingen Bus 154” or “Darmstadt Bus H” now reliably finds the line: from the timetable, with its route, all stops and the times of the next trip",
+        "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top, and below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
         "Addresses appear instantly when you press on a house – straight from the map, without waiting",
         "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
         "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)",
@@ -4959,10 +4961,10 @@
         "Discover now shows duration, ascent, elevation profile, unpaved share, parking and stop near the start and whether you have walked the route before – with “Start” and “Save”",
         "Tour planner: “Suggest a loop” finds three round trips of the length you want, on foot, by bike or car",
         "Fuel prices now also in Spain, Italy, Slovenia, Iceland and Mexico, no sign-up needed",
-        "Menus right in the app: WMap reads them from the restaurant’s website, PDFs too, with search",
+        "Menus right in the app: “Menu” sits next to “Website” on the place and opens its own panel with search and sections, as wide as you like on a computer",
         "Free photos of sights, squares and hiking trails, with author and licence",
-        "Restaurants, shops, hotels and museums show photos from their own website; the overview lists all data sources with licences",
-        "Places are clearer on the phone: Route, Share and Save are right there, everything else is under “More” or when you pull the sheet up. If opening hours or the menu (as a link) are missing, you can add or suggest them right there",
+        "Restaurants, shops, hotels and museums show photos from their own website, full size to flick through; the overview lists all data sources with licences",
+        "Places are clearer: Route, Share and Save are right there, everything else is behind the arrow. If opening hours or the menu (as a link) are missing, you can add or suggest them right there",
         "Change opening hours in their own dialog, including single holidays, time off and short-notice changes – every year or just this time. The place shows such days up to two months ahead",
         "Menus as PDF (experimental): WMap reads the dishes with sections and search, with the original alongside, and shows how old the menu is. Large menus open in the app too, and with several branches the right one comes first. If the menu is only an image, WMap recognises the text on your device",
         "Fix: In a tour’s chart the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways"
@@ -5411,8 +5413,6 @@
   },
   "menu": {
     "title": "Menu",
-    "all": "Full menu ({n})",
-    "show": "View menu",
     "on_site": "Menu on {host}",
     "source": "Source: {host}",
     "note": "Read automatically from the website – prices may differ.",

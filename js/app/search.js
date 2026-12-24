@@ -361,6 +361,15 @@ $('#search-form').addEventListener('submit', async (e) => {
   if (suggest.active >= 0) { suggest.pick(); return; }
   const text = q.value.trim();
   if (!text) return;
+  // „Darmstadt Bus L“: ohne auf die Ortssuche zu warten
+  const line = lineItem(text, searchCenter);
+  if (line) {
+    updateSearchSuggestions.cancel();
+    suggest.hide();
+    q.blur();
+    line.run();
+    return;
+  }
   // Die Vorschläge zu genau diesem Text stehen schon da: den obersten nehmen
   if (suggest.items.length && suggest.forText === text) { suggest.pick(0); return; }
   // Sonst frisch suchen und die verzögerte Vorschlagssuche verwerfen: sie würde diese

@@ -3030,6 +3030,8 @@
     }
   },
   "lines": {
+    "departures_from": "Départs de",
+    "no_departures": "Aucun départ trouvé à cet arrêt dans les prochains jours",
     "directions": "Directions",
     "searching": "Recherche de la ligne …",
     "none": "Aucune ligne {ref} trouvée {where}",
@@ -4973,7 +4975,7 @@
     },
     "changes": {
       "3.2.0": [
-        "« Göttingen Bus 154 » ou « Darmstadt Bus H » trouve désormais la ligne à coup sûr : à partir des horaires, avec le tracé, tous les arrêts et les heures du prochain trajet",
+        "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, et dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
         "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
         "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
         "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",
@@ -4988,10 +4990,10 @@
         "Découvrir affiche avant le départ la durée, le dénivelé, le profil, la part non revêtue, le parking et l’arrêt proches et si vous avez déjà parcouru l’itinéraire – avec « Démarrer » et « Enregistrer »",
         "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture",
         "Prix des carburants désormais aussi en Espagne, Italie, Slovénie, Islande et au Mexique, sans inscription",
-        "Cartes des restaurants dans l’app : WMap les lit sur le site du restaurant, même en PDF, avec recherche",
+        "Cartes des restaurants dans l’app : la carte se trouve à côté de « Site web » et s’ouvre dans son propre panneau avec recherche et rubriques, aussi large que vous voulez sur ordinateur",
         "Photos libres des curiosités, places et sentiers, avec auteur et licence",
-        "Restaurants, commerces, hôtels et musées affichent les photos de leur site ; l’aperçu cite toutes les sources avec leur licence",
-        "Les lieux sont plus clairs sur le téléphone : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve sous « Plus » ou en tirant le panneau vers le haut. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
+        "Restaurants, commerces, hôtels et musées affichent les photos de leur site, en grand et à faire défiler ; l’aperçu cite toutes les sources avec leur licence",
+        "Les lieux sont plus clairs : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve derrière la flèche. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
         "Modifier les horaires dans une fenêtre dédiée, y compris pour certains jours fériés, les congés et les changements de dernière minute – chaque année ou cette fois seulement. Le lieu affiche ces jours jusqu’à deux mois à l’avance",
         "Cartes en PDF (expérimental) : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier. Si la carte n’est qu’une image, WMap reconnaît le texte sur ton appareil",
         "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté"
@@ -5440,8 +5442,6 @@
   },
   "menu": {
     "title": "Carte",
-    "all": "Toute la carte ({n})",
-    "show": "Voir la carte",
     "on_site": "Carte sur {host}",
     "source": "Source : {host}",
     "note": "Lu automatiquement sur le site – les prix peuvent différer.",

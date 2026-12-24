@@ -13,7 +13,7 @@ import { placeMedia, fuelPrices } from '../services/media.js';
 import { fetchMenu, hasPhotos, isEatery, isFood, menuLink } from '../services/menu.js';
 import { photosOf } from '../services/photos.js';
 import { photoStrip, sitePhotos, siteSource } from '../ui/photos.js';
-import { menuCard } from './menu.js';
+import { menuChip } from './menu.js';
 import { whenText } from '../services/roads.js';
 import { chargerAt } from '../services/charging.js';
 import { chargerHtml } from './charging.js';
@@ -179,10 +179,25 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
 
   // Ohne Namen (Parkplatz, Bank, Toilette …) steht groß, was es ist – nicht „Ort“; die Art klein darunter bleibt
   const unnamed = !f.properties.name && !f.properties._point && !f.properties.street;
+  let menu = null;
+  /** Speisekarte zu den Links des Orts, statt eines eingetragenen Links zu ihr */
+  const addMenu = () => {
+    if (!menu) return;
+    const card = $('.poi-card', facts);
+    let links = $('.poi-links', facts);
+    if (!links) {
+      links = Object.assign(document.createElement('div'), { className: 'poi-links' });
+      const after = card && ($('.poi-access', card) ?? $('.poi-status', card) ?? $('header', card));
+      if (after) after.after(links); else facts.append(links);
+    }
+    [...links.children].find((a) => a !== menu && a.firstElementChild?.textContent === 'menu_book')?.remove();
+    links.prepend(menu);
+  };
   const show = (tags) => {
     const info = describePoi(tags, { name: unnamed ? '' : d.title, fallbackType: d.type, point: p });
     const addHours = canAdd(f) && lacksHours(tags) ? addRow('schedule', t('place.add.no_hours'), addLabel(), 'data-edit-hours') : '';
     facts.innerHTML = info.facts.length || info.status || info.website || addHours ? poiCard(info, { addHours, editHours: canAdd(f) ? (account.loggedIn() ? t('place.add.change') : t('place.add.suggest_change')) : '' }) : '';
+    addMenu();
     const title = unnamed && (tags.name || tags.brand || info.type);
     if (title) {
       f.properties.name = title;
@@ -235,7 +250,7 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
       const before = JSON.stringify(regionOf(p));
       lookupRegion(p).then((r) => { if (still() && JSON.stringify(r) !== before) show(tags); });
     }
-    await enrich(tags, p, media, signal, canAdd(f), f.properties);
+    await enrich(tags, p, media, signal, { editable: canAdd(f), address: f.properties, onMenu: (chip) => { menu = chip; addMenu(); } });
   } catch { /* Details sind Zugabe */ } finally {
     facts.classList.remove('loading');
   }
@@ -251,7 +266,7 @@ function editCurrentPlace(open = null) {
   }, { toast, open }).then(() => { if (state.place === f && f.properties._tags) showPlace(f, { push: false, fly: false, over: !!overState }); });
 }
 
-/** Am Handy stehen nur die wichtigsten Knöpfe da; „Mehr“ oder das Aufziehen des Blatts zeigt alle. */
+/** Es stehen nur die wichtigsten Knöpfe da; der Pfeil zeigt alle. */
 export function expandPlaceActions(open = true) {
   const box = $('[data-view="place"] .actions');
   box.classList.toggle('open', open);
@@ -286,7 +301,7 @@ export function paintPlaceActions() {
     ];
   } else {
     list = [
-      // Route, Teilen, Merken immer; der Rest (letzter Wert true) am Handy erst ausgeklappt. „Als Start“ gibt es in der Routenplanung
+      // Route, Teilen, Merken immer; der Rest (letzter Wert true) erst ausgeklappt. „Als Start“ gibt es in der Routenplanung
       ['directions', t('place.actions.route'), true, () => enterRoute({ to: wp })],
       // Mit Android Auto verbunden: der Ort geht ans Auto – dort Route, Parkplatz davor und „Los“
       carLink.connected && ['directions_car', t('place.actions.to_car'), false, () => sendToCar({ type: 'place', point, label, poi: !!wp.poi }, toast), true],
@@ -372,7 +387,7 @@ export function showPoint(point, { fly = false, name = '', zoom = null } = {}) {
  * Bild, Kurzbeschreibung aus Wikipedia, bei Tankstellen aktuelle Preise,
  * bei Ladesäulen Stecker und Belegung. Alles optional; was es nicht gibt, bleibt weg.
  */
-async function enrich(tags, point, box, signal, editable = false, address = {}) {
+async function enrich(tags, point, box, signal, { editable = false, address = {}, onMenu }) {
   // Feste Plätze, damit nichts springt, wenn die Antworten in beliebiger Reihenfolge kommen
   const slot = (cls) => { const el = Object.assign(document.createElement('div'), { className: `media-slot ${cls}` }); box.append(el); return el; };
   const head = slot('slot-head'), food = slot('slot-menu'), strip = slot('slot-photos');
@@ -403,8 +418,8 @@ async function enrich(tags, point, box, signal, editable = false, address = {}) 
     const near = m.files?.length > 1 && !address.district ? (await geocode.reverse(point).catch(() => null))?.properties ?? {} : {};
     if (signal.aborted) return;
     const where = { ...near, ...address };
-    const card = menuCard(m, tags.name, [tags['addr:suburb'], where.district, where.locality, tags['addr:city'], where.city, tags['addr:street'], where.street].filter(Boolean));
-    if (card) food.append(card);
+    const chip = menuChip(m, tags.name, [tags['addr:suburb'], where.district, where.locality, tags['addr:city'], where.city, tags['addr:street'], where.street].filter(Boolean));
+    if (chip) onMenu(chip);
     let page = m.url ?? site;
     if (page && !/^https?:/i.test(page)) page = `https://${page}`;
     if (m.photos?.length && page && hasPhotos(tags)) strip.prepend(photoStrip(sitePhotos(m.photos, page), t('photos.website'), siteSource(page)));

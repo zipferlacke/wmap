@@ -91,7 +91,8 @@ const PLACE_WORDS = new Set(words('lines.place_words'));
  * Die übrigen Wörter sind der Ort („Göttingen Bus 11“, „Bus 11 in Göttingen“).
  */
 export function parseLineQuery(text) {
-  const words = String(text ?? '').trim().split(/\s+/).filter(Boolean);
+  // „Bus-Linie 154“, „Linie Nr. 154“, „Linie: 154“
+  const words = String(text ?? '').trim().replace(/-(?=lini?e\b)/gi, ' ').split(/[\s:]+/).filter((w) => w && !/^(?:nr\.?|nummer|no\.)$/i.test(w));
   for (let i = 0; i < words.length; i += 1) {
     const low = words[i].toLowerCase();
     let ref = null, kind = null, used = 1;
@@ -99,7 +100,10 @@ export function parseLineQuery(text) {
     else if (LINE_GLUED.test(low)) { const m = low.match(LINE_GLUED); kind = LINE_WORDS[m[1]]; ref = m[2]; }
     else if (LINE_BARE.test(low)) { const m = low.match(LINE_BARE); kind = BARE_KINDS[m[1]]; ref = `${m[1]}${m[2]}`; }
     if (!ref) continue;
-    const place = [...words.slice(0, i), ...words.slice(i + used)].filter((w) => !PLACE_WORDS.has(w.toLowerCase())).join(' ');
+    const rest = [...words.slice(0, i), ...words.slice(i + used)];
+    // „Bus Linie 154“: das zweite Wort ist kein Ort, sagt aber die Verkehrsart
+    kind = kind[0] ? kind : rest.map((w) => LINE_WORDS[w.toLowerCase()]).find((k) => k?.[0]) ?? kind;
+    const place = rest.filter((w) => !PLACE_WORDS.has(w.toLowerCase()) && !LINE_WORDS[w.toLowerCase()]).join(' ');
     return { ref: ref.toUpperCase(), kinds: kind[0], label: `${kind[1]} ${ref.toUpperCase()}`, place };
   }
   return null;
@@ -278,7 +282,7 @@ export function mountTransitLine(map) {
     const pts = here !== null && next.length > 1 ? [from, ...next.map((s) => s.point)] : null;
     const bounds = pts ? [[Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1]))], [Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))]]
       : b ? [[b.minlon, b.minlat], [b.maxlon, b.maxlat]] : null;
-    return { tags: { id, ...tags }, stops: stops.map((s) => s.name), next: here === null ? null : next.map((s) => s.name), bounds };
+    return { tags: { id, ...tags }, stops: stops.map((s) => s.name), points: stops.map(({ name, point }) => ({ id: '', name, point })), next: here === null ? null : next.map((s) => s.name), bounds };
   }
 
   /**
@@ -304,7 +308,8 @@ export function mountTransitLine(map) {
     map.getSource(SRC).setData({ type: 'FeatureCollection', features });
     shown = key;
     const next = index >= 0 ? stops.slice(index) : null;
-    const pts = (next && next.length > 1 ? next : stops).map((x) => x.point).filter(Boolean);
+    // Ganze Linie: auch ihre Bögen neben den Halten
+    const pts = next ? (next.length > 1 ? next : stops).map((x) => x.point).filter(Boolean) : [...line, ...stops.map((x) => x.point).filter(Boolean)];
     const bounds = pts.length ? [[Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1]))], [Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))]] : null;
     return { stops, next, bounds };
   }

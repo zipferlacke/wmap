@@ -3142,6 +3142,8 @@
     }
   },
   "lines": {
+    "departures_from": "Odjazdy z",
+    "no_departures": "Nie znaleziono odjazdów z tego przystanku w najbliższych dniach",
     "directions": "Kierunki",
     "searching": "Szukam linii …",
     "none": "Nie znaleziono linii {ref} {where}",
@@ -5055,7 +5057,7 @@
     },
     "changes": {
       "3.2.0": [
-        "„Göttingen Bus 154” lub „Darmstadt Bus H” teraz niezawodnie znajduje linię: z rozkładu, z trasą, wszystkimi przystankami i godzinami najbliższego kursu",
+        "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek, a niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",
         "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
         "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
         "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
@@ -5070,10 +5072,10 @@
         "Odkrywaj pokazuje czas, podejście, profil wysokości, udział dróg nieutwardzonych, parking i przystanek przy starcie oraz czy trasa była już przebyta – z „Start” i „Zapisz”",
         "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem",
         "Ceny paliw także w Hiszpanii, Włoszech, Słowenii, Islandii i Meksyku, bez rejestracji",
-        "Menu restauracji w aplikacji: WMap czyta je ze strony restauracji, także PDF, z wyszukiwaniem",
+        "Menu restauracji w aplikacji: menu znajduje się przy miejscu obok strony internetowej i otwiera się w osobnym panelu z wyszukiwaniem i działami, na komputerze dowolnie szerokim",
         "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją",
-        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony; przegląd wymienia wszystkie źródła danych z licencjami",
-        "Miejsca są czytelniejsze na telefonie: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta znajduje się pod „Więcej” lub po podciągnięciu panelu. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
+        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony, duże i do przeglądania; przegląd wymienia wszystkie źródła danych z licencjami",
+        "Miejsca są czytelniejsze: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta kryje się za strzałką. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
         "Zmiana godzin otwarcia w osobnym oknie, także dla poszczególnych świąt, urlopu i nagłych zmian – co roku lub tylko tym razem. Miejsce pokazuje takie dni do dwóch miesięcy naprzód",
         "Menu w PDF (eksperymentalnie): WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze. Jeśli menu jest tylko obrazem, WMap rozpoznaje tekst na twoim urządzeniu",
         "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki"
@@ -5534,8 +5536,6 @@
   },
   "menu": {
     "title": "Menu",
-    "all": "Całe menu ({n})",
-    "show": "Zobacz menu",
     "on_site": "Menu na {host}",
     "source": "Źródło: {host}",
     "note": "Odczytane automatycznie ze strony – ceny mogą się różnić.",

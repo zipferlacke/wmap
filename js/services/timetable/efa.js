@@ -141,7 +141,7 @@ export async function findLines({ ref, classes }, [lon, lat], { signal, feature 
     efa('XML_SERVINGLINES_REQUEST', { mode: 'line', lineName: ref, mergeDir: '0', lineReqType: '1' }, signal, feature),
     efa('XML_COORD_REQUEST', { coord: `${lon.toFixed(5)}:${lat.toFixed(5)}:${COORD}`, coordOutputFormat: COORD, inclFilter: '1', type_1: 'STOP', radius_1: '8000', max: '60' }, signal, feature),
   ]);
-  const stops = new Set((near.locations ?? []).map((l) => l.id));
+  const stops = new Map((near.locations ?? []).map((l) => [l.id, l.coord ? [l.coord[1], l.coord[0]] : null]));
   const towns = [...new Set((near.locations ?? []).map((l) => fold(l.parent?.name)).filter((x) => x.trim().length > 2))];
   if (!stops.size) return [];
   // „rbb:49A00:L:H:j27“: Netz, Linie, Ergänzung, Richtung, Fahrplanjahr – die Fahrpläne zweier Jahre gehören zusammen
@@ -164,7 +164,7 @@ export async function findLines({ ref, classes }, [lon, lat], { signal, feature 
     const wanted = [...new Set(from.map((g) => g.line))].slice(0, CHECK);
     return Promise.all(wanted.flatMap((line) => list.filter((g) => g.line === line).slice(0, 4)).map(async (g) => {
       const d = await efa('XML_LINESTOP_REQUEST', { line: g.ids.at(-1), allStopInfo: '0' }, signal, feature).catch((err) => { if (signal?.aborted) throw err; return null; });
-      const seq = (d?.locationSequence ?? []).map((x) => ({ id: x.id, name: x.name, town: fold(x.parent?.name) }));
+      const seq = (d?.locationSequence ?? []).map((x) => ({ id: x.id, name: x.name, town: fold(x.parent?.name), point: stops.get(x.id) ?? null }));
       // In Großstädten sind die 60 nächsten Halte nur ein Viertel: Der Ort zählt auch, aber weniger
       return { ...g, seq, hits: seq.reduce((n, x) => n + (stops.has(x.id) ? 5 : towns.includes(x.town) ? 1 : 0), 0) };
     }));
@@ -173,27 +173,62 @@ export async function findLines({ ref, classes }, [lon, lat], { signal, feature 
   if (!checked.some((g) => g.hits)) checked = await check(list.filter((g) => !named.includes(g)));
   const best = Math.max(0, ...checked.map((g) => g.hits));
   if (!best) return [];
-  const seen = new Set();
-  return checked.filter((g) => g.hits && g.hits >= best / 3 && g.seq.length > 1).sort((a, b) => b.hits - a.hits).filter((g) => {
-    const key = `${g.seq[0].name}|${g.seq.at(-1).name}`;
+  const seen = new Set(), order = [...stops.keys()];
+  const found = checked.filter((g) => g.hits && g.hits >= best / 3 && g.seq.length > 1).sort((a, b) => b.hits - a.hits).filter((g) => {
+    const key = `${g.key.split(':').at(-1)}|${g.seq[0].name}|${g.seq.at(-1).name}`;
     return !seen.has(key) && seen.add(key);
   }).slice(0, 6).map((g) => ({
     id: `efa|${g.key}`, ref: g.l.number ?? ref, cls: g.l.product?.class ?? null, from: g.seq[0].name, to: g.seq.at(-1).name,
-    operator: g.l.operator?.name ?? '', lines: g.ids, stops: g.seq,
+    operator: g.l.operator?.name ?? '', lines: g.ids, stops: g.seq, near: order.find((id) => g.seq.some((x) => x.id === id)) ?? null,
   }));
+  // Linien mit Wendeschleife nennen für beide Richtungen dieselben Halte: dann gilt das häufigste Ziel der nächsten Fahrten
+  await Promise.all(found.filter((x) => x.near && found.some((y) => y !== x && y.to === x.to)).map(async (x) => {
+    const count = new Map();
+    for (const dep of await board(x, x.near, null, signal, feature).catch(() => [])) count.set(dep.to, (count.get(dep.to) ?? 0) + 1);
+    const top = [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
+    if (top) Object.assign(x, { to: top, from: '' });
+  }));
+  return found;
 }
 
-/** Verlauf einer Linie aus findLines: ihre nächste Fahrt, auch wenn sie erst morgen kommt → wie tripCourse */
+/** Fahrten der Linie (nur ihre Richtung) an einer Haltestelle, ab `when` oder jetzt */
+async function board(item, stopId, when, signal, feature) {
+  const d = await efa('XML_DM_REQUEST', {
+    name_dm: stopId.split(':').slice(0, 3).join(':'), type_dm: 'any', mode: 'direct', useRealtime: '1', limit: '20', depType: 'stopEvents',
+    coordOutputFormat: COORD, ...(when ? { ...efaTime(when), itdDateTimeDepArr: 'dep' } : {}),
+  }, signal, feature, item.lines);
+  return (d.stopEvents ?? []).map(departure).filter((x) => x.course && item.lines.includes(x.course.lineId));
+}
+
+/** Verlauf einer Linie aus findLines: der ihrer nächsten Fahrt → wie tripCourse */
 export async function lineCourse(item, { signal, feature = null } = {}) {
-  const n = item.stops.length;
-  // Fährt am ersten Halt nichts ab (Fahrten, die später einsetzen), dann weiter hinten schauen
-  for (const stop of [item.stops[0], item.stops[Math.floor(n / 3)], item.stops[Math.floor(n / 2)]]) {
-    const d = await efa('XML_DM_REQUEST', { name_dm: stop.id, type_dm: 'any', mode: 'direct', useRealtime: '1', limit: '10', depType: 'stopEvents', coordOutputFormat: COORD }, signal, feature, item.lines);
-    const list = (d.stopEvents ?? []).map(departure).filter((x) => x.course && item.lines.includes(x.course.lineId) && !x.cancelled);
+  const at = (part) => item.stops[Math.floor((item.stops.length - 1) * part)].id;
+  // Zuerst der Halt in der Gegend; nicht an jedem fährt gerade etwas ab, dann mehrere entlang der Linie zugleich
+  for (const ids of [[item.near ?? at(0)], [at(0), at(0.25), at(0.5), at(0.75)]]) {
+    const lists = await Promise.all(ids.map((id) => board(item, id, null, signal, feature)));
+    const list = (lists.find((l) => l.some((x) => !x.cancelled)) ?? []).filter((x) => !x.cancelled);
     const dep = list.find((x) => plain(x.to).endsWith(plain(item.to))) ?? list[0];
     if (dep) return { ...await tripCourse(dep, { signal, feature }), index: -1 };      // -1: ganze Linie zeigen, nicht ab hier
   }
   throw new Error(t('services.departures.error.no_course'));
+}
+
+const DAYS = 5;
+
+/**
+ * Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id }, nur in ihre Richtung. Die EFA schaut etwa einen Tag voraus:
+ * Kommt da zu wenig (Wochenende, Feiertage), fragt WMap die folgenden Tage dazu.
+ */
+export async function lineDepartures(item, stop, { want = 8, signal, feature = null } = {}) {
+  const found = new Map(), now = Date.now();
+  const add = (list) => { for (const x of list) if (+x.time + (x.delay ?? 0) * 60000 >= now - 30000) found.set(`${x.course.tripCode}|${+x.time}`, x); };
+  add(await board(item, stop.id, null, signal, feature));
+  if (found.size < want) {
+    const days = Array.from({ length: DAYS - 1 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); d.setHours(3, 0, 0, 0); return d; });
+    const lists = await Promise.all(days.map((d) => board(item, stop.id, d, signal, feature)));
+    for (const list of lists) if (found.size < want) add(list);
+  }
+  return [...found.values()].sort((a, b) => a.time - b.time);
 }
 
 /* ── Verbindungen von A nach B ──────────────────────────────────────────── */

@@ -3013,6 +3013,8 @@
     }
   },
   "lines": {
+    "departures_from": "Avganger fra",
+    "no_departures": "Fant ingen avganger fra denne holdeplassen de neste dagene",
     "directions": "Retninger",
     "searching": "Søker etter linje …",
     "none": "Fant ingen linje {ref} {where}",
@@ -4844,7 +4846,7 @@
     },
     "changes": {
       "3.2.0": [
-        "«Göttingen Bus 154» eller «Darmstadt Bus H» finner nå linjen pålitelig: fra rutetabellen, med trasé, alle stopp og tidene for neste tur",
+        "Søk etter buss- og toglinjer, for eksempel «Göttingen Bus 154», «Darmstadt Bus L» eller «Praha Tram 22»: Kartet hopper dit med en gang, øverst bytter du retning, og under står de neste avgangene fra holdeplassen din, også de neste dagene. Trykk på en avgang for å se hele turen",
         "Adresser vises med en gang når du trykker på et hus – rett fra kartet, uten ventetid",
         "Åpningstider med dato for de neste sju dagene, også på helligdager, i det meste av Europa, USA og Canada. Mangler tidene for en helligdag, står det der",
         "Avganger, turer og forbindelser med kollektivtransport finnes nå også i det meste av Europa, USA og mange andre land (via Transitous)",
@@ -4859,10 +4861,10 @@
         "Oppdag viser varighet, stigning, høydeprofil, andel grus/sti, parkering og holdeplass ved starten, og om du har gått ruten før – med «Start» og «Lagre»",
         "Turplanlegger: «Foreslå en rundtur» finner tre rundturer i ønsket lengde, til fots, på sykkel eller med bil",
         "Drivstoffpriser nå også i Spania, Italia, Slovenia, Island og Mexico, uten registrering",
-        "Menyer rett i appen: WMap leser dem fra restaurantens nettsted, også som PDF, med søk",
+        "Menyer rett i appen: Menyen står ved siden av nettstedet på stedet og åpnes i et eget panel med søk og avsnitt, så bredt du vil på datamaskinen",
         "Frie bilder av severdigheter, plasser og turstier, med navn og lisens",
-        "Restauranter, butikker, hoteller og museer viser bilder fra eget nettsted; oversikten nevner alle datakilder med lisens",
-        "Steder er mer oversiktlige på mobilen: Rute, Del og Lagre står der med en gang, resten finnes under «Mer» eller når du drar opp panelet. Mangler åpningstider eller menyen (som lenke), kan du legge dem til eller foreslå dem der",
+        "Restauranter, butikker, hoteller og museer viser bilder fra eget nettsted, store og til å bla i; oversikten nevner alle datakilder med lisens",
+        "Steder er mer oversiktlige: Rute, Del og Lagre står der med en gang, resten finnes bak pilen. Mangler åpningstider eller menyen (som lenke), kan du legge dem til eller foreslå dem der",
         "Endre åpningstider i en egen dialog, også for enkelte helligdager, ferie og endringer på kort varsel – hvert år eller bare denne gangen. Stedet viser slike dager opptil to måneder frem",
         "Menyer som PDF (eksperimentelt): WMap leser ut rettene med avsnitt og søk, originalen står ved siden av, og du ser hvor gammel menyen er. Store menyer åpnes også i appen; ved flere avdelinger kommer den riktige først. Er menyen bare et bilde, gjenkjenner WMap teksten på enheten din",
         "Rettelse: I diagrammet for en tur sto verdiboksen på feil sted etter rulling, og hele siden kunne skyves sidelengs"
@@ -5311,8 +5313,6 @@
   },
   "menu": {
     "title": "Meny",
-    "all": "Hele menyen ({n})",
-    "show": "Se menyen",
     "on_site": "Meny på {host}",
     "source": "Kilde: {host}",
     "note": "Lest automatisk fra nettstedet – priser kan avvike.",

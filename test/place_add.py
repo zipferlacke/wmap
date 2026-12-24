@@ -1,4 +1,4 @@
-"""Ortsblatt (app/place.js): am Handy nur Route, Teilen, Merken – der Rest über „Mehr“ oder Aufziehen, am Rechner alles.
+"""Ortsblatt (app/place.js): nur Route, Teilen, Merken – der Rest hinter dem Pfeil, am Handy wie am Rechner.
 Fehlende Öffnungszeiten und Speisekarte: Zeile mit „Vorschlagen“ (ohne Konto) bzw. „Hinzufügen“ (mit Konto), führt an die passende
 Stelle im Bearbeiten-Dialog; der Link zur Speisekarte wird als website:menu gespeichert. Es wird nichts an OSM gesendet (nachgestellt)."""
 import sys
@@ -57,7 +57,7 @@ with Browser(360, 780, page=True) as b:
     r = b.js(ADD); ok('Laden: Öffnungszeiten, keine Speisekarte', [x[0] for x in r] == ['Keine Öffnungszeiten bekannt'], r)
     b.js("""const g = document.querySelector('.sheet-grip'), y = g.getBoundingClientRect().top + 5; g.setPointerCapture = () => {};
       for (const [t, dy] of [['pointerdown', 0], ['pointermove', -15], ['pointermove', -60], ['pointerup', -60]]) g.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 1, clientX: 100, clientY: y + dy }))""")
-    r = b.js(BTN); ok('Aufziehen zeigt alle', len(r) == 7, r)
+    r = b.js(BTN); ok('Aufziehen lässt die Knöpfe eingeklappt', len(r) == 4, r)
     for name, tags in (('mit Zeiten und Karte', {'amenity': 'restaurant', 'opening_hours': 'Mo-Fr 10:00-18:00', 'website:menu': 'https://x.example/k.pdf'}), ('Bank', {'amenity': 'bench'}), ('leerer Laden', {'shop': 'vacant'}), ('Parkplatz', {'amenity': 'parking'})):
         call(b, SHOW, ['X', tags, 3]); time.sleep(.6)
         r = b.js(ADD); ok(f'Nichts vorzuschlagen: {name}', r == [], r)
@@ -84,7 +84,8 @@ with Browser(360, 780, page=True) as b:
 
 with Browser(1200, 850, page=True) as b:
     run(b)
-    r = b.js(BTN); ok('Rechner: alle Knöpfe, kein Mehr', r == ['Route', 'Teilen', 'Merken', 'Erreichbar', 'Umsehen', 'Bearbeiten'], r)
+    r = b.js(BTN); ok('Rechner: auch nur drei Knöpfe und Mehr', r == ['Route', 'Teilen', 'Merken', '…'], r)
+    ok('… in einer Zeile', b.js("return new Set([...document.querySelectorAll('[data-view=place] .actions button')].filter((x) => x.offsetParent).map((x) => x.offsetTop)).size") == 1)
     call(b, "const { account } = await import('./js/osm/api.js'); account.loggedIn = () => true; return 1")
     call(b, SHOW, ['Imbiss', {'amenity': 'fast_food'}, 1]); time.sleep(.8)
     r = b.js(ADD); ok('Mit Konto: Hinzufügen', r and all(x[1] == 'Hinzufügen' for x in r), r)

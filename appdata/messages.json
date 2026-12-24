@@ -13,7 +13,7 @@
             "date": "2026-12-24",
             "appVersion": "2.3.1",
             "changes": [
-                "„Göttingen Bus 154“, „Göttingen Linie 154“ oder „Darmstadt Bus H“ findet die Linie jetzt zuverlässig: aus dem Fahrplan, mit Verlauf, allen Halten und Zeiten der nächsten Fahrt",
+                "Bus- und Bahnlinien suchen, zum Beispiel „Göttingen Bus 154“, „Darmstadt Bus L“ oder „Prag Tram 22“: Die Karte springt gleich hin, oben schaltest du die Richtung um, darunter stehen die nächsten Abfahrten an deinem Halt, auch die der folgenden Tage. Eine Abfahrt angetippt zeigt die ganze Fahrt",
                 "Lange auf ein Haus gedrückt: Die Adresse steht sofort da, direkt aus der Karte und ohne Wartezeit",
                 "Öffnungszeiten mit Datum für die nächsten sieben Tage, auch an Feiertagen, in fast ganz Europa, den USA und Kanada. Fehlt die Angabe zum Feiertag, steht das dabei",
                 "Abfahrten, Fahrtverlauf und Verbindungen mit Bus & Bahn gibt es jetzt auch in fast ganz Europa, den USA und vielen anderen Ländern (über Transitous)",
@@ -28,10 +28,10 @@
                 "Entdecken zeigt vor dem Losgehen Dauer, Anstieg, Höhenprofil, unbefestigten Anteil, Parkplatz und Haltestelle am Start und ob du den Weg schon gegangen bist – mit „Starten“ und „Merken“",
                 "Tourenplaner: „Runde vorschlagen“ findet drei Rundtouren in der gewünschten Länge, zu Fuß, mit dem Rad oder Auto",
                 "Spritpreise jetzt auch in Spanien, Italien, Slowenien, Island und Mexiko, ohne Anmeldung",
-                "Speisekarten direkt in der App: WMap liest sie von der Website des Restaurants, auch als PDF, mit Suche",
+                "Speisekarten direkt in der App: „Speisekarte“ steht am Ort neben „Website“ und öffnet eine eigene Leiste mit Suche und Abschnitten, am Rechner beliebig breit",
                 "Freie Fotos zu Sehenswürdigkeiten, Plätzen und Wanderwegen, mit Name und Lizenz",
-                "Restaurants, Geschäfte, Hotels und Museen zeigen Bilder von ihrer eigenen Website; die Übersicht nennt alle Datenquellen mit Lizenz",
-                "Orte am Handy übersichtlicher: Route, Teilen und Merken stehen direkt da, alles Weitere unter „Mehr“ oder beim Aufziehen. Fehlen Öffnungszeiten oder die Speisekarte (als Link), kannst du sie gleich dort eintragen oder vorschlagen",
+                "Restaurants, Geschäfte, Hotels und Museen zeigen Bilder von ihrer eigenen Website, groß zum Durchblättern; die Übersicht nennt alle Datenquellen mit Lizenz",
+                "Orte übersichtlicher: Route, Teilen und Merken stehen direkt da, alles Weitere hinter dem Pfeil. Fehlen Öffnungszeiten oder die Speisekarte (als Link), kannst du sie gleich dort eintragen oder vorschlagen",
                 "Öffnungszeiten ändern in einem eigenen Dialog, auch für einzelne Feiertage, Urlaub und kurzfristige Änderungen – jedes Jahr oder nur dieses Mal. Der Ort zeigt solche Tage bis zwei Monate im Voraus",
                 "Speisekarten als PDF (experimentell): WMap liest die Gerichte mit Abschnitten und Suche heraus, das Original steht daneben; ist die Karte nur ein Bild, erkennt WMap den Text auf deinem Gerät. Dazu steht, von wann die Karte ist. Auch große Karten öffnen in der App, bei mehreren Filialen die passende zuerst",
                 "Fix: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben"

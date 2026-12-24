@@ -1,15 +1,16 @@
 /**
- * Speisekarte im Ortsblatt: ein paar Gerichte gleich zu sehen, „Ganze Speisekarte“ zeigt alles in der App – gelesene Gerichte als
- * Liste mit Suche und Abschnitten, PDF und Bilder als Seiten. Aus PDFs mit richtigem Text liest WMap die Gerichte (menu-pdf.js) und zeigt
- * daneben das Original; steckt der Text nur im Bild, erkennt WMap ihn beim Öffnen (menu-ocr.js). Dazu, von wann die Karte ist. Immer mit Verweis auf die Website des Lokals (services/menu.js, bEnd/menu.php).
- *   menuCard(data, name, place)  → Element oder null; `place`: Wörter zum Ort (Ortsteil, Stadt, Straße) – bei mehreren Filialen kommt
+ * Speisekarte: ein Chip im Ortsblatt neben „Website“; antippen öffnet sie als Seitenleiste (app/panel.js, wie Meine Touren) – gelesene
+ * Gerichte als Liste mit Suche und Abschnitten, PDF und Bilder als Seiten. Aus PDFs mit richtigem Text liest WMap die Gerichte (menu-pdf.js)
+ * und zeigt daneben das Original; steckt der Text nur im Bild, erkennt WMap ihn beim Öffnen (menu-ocr.js). Dazu, von wann die Karte ist.
+ * Immer mit Verweis auf die Website des Lokals (services/menu.js, bEnd/menu.php).
+ *   menuChip(data, name, place)  → Element oder null; `place`: Wörter zum Ort (Ortsteil, Stadt, Straße) – bei mehreren Filialen kommt
  *                                  deren Karte zuerst
  */
 import { fileUrl } from '../services/menu.js';
-import { ask } from '../ui/dialogs.js';
 import { esc } from '../core/geo.js';
 import { readMenu, textItems } from './menu-pdf.js';
 import { recognize } from './menu-ocr.js';
+import { openPanel } from './panel.js';
 import { locale, t } from '../core/i18n.js';
 
 const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } };
@@ -43,30 +44,15 @@ function forPlace(files, place) {
   return files.map((f, i) => [score(f), i, f]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
 }
 
-/** Drei Gerichte als Vorgeschmack: lieber mit Beschreibung und nicht nur Getränke */
-function taste(sections) {
-  const food = sections.filter((s) => !/getr|drink|wein|wine|bier|beer|kaffee|coffee|boisson|bevande|bebida/i.test(s.title));
-  const pool = food.length ? food : sections;
-  const main = pool.find((s) => /haupt|main|plats|secondi|principal|pizza|burger/i.test(s.title));
-  return (main && main.items.length >= 3 ? main.items : pool.flatMap((s) => s.items)).slice(0, 3);
-}
-
-export function menuCard(data, name, place = []) {
+export function menuChip(data, name, place = []) {
   if (!data || data.kind === 'none') return null;
   if (data.files?.length > 1) data = { ...data, files: forPlace(data.files, place) };
-  const box = document.createElement('section');
-  box.className = 'menu-card';
-  const files = data.files ?? [], pdf = files.some((f) => f.type === 'pdf');
-  const about = [dated(dayOf(data.date ?? files[0]?.date)), files[0]?.size > 1e6 ? megabytes(files[0].size) : ''].filter(Boolean).join(' · ');
-  box.innerHTML = `<h3><span class="msr">menu_book</span> ${t('menu.title')}</h3>
-    ${data.kind === 'items' ? `<ul class="menu-list">${taste(data.sections).map(dish).join('')}</ul>` : ''}
-    ${data.kind === 'files' && files[0].type === 'image' ? `<button type="button" class="menu-peek" data-menu><img src="${esc(files[0].url)}" alt="${t('menu.title')}" loading="lazy" referrerpolicy="no-referrer"></button>` : ''}
-    ${data.kind === 'page' ? `<a class="button" href="${esc(data.url)}" target="_blank" rel="noopener"><span class="msr">open_in_new</span> ${t('menu.on_site', { host: esc(host(data.url)) })}</a>`
-    : `<button type="button" class="button" data-menu><span class="msr">${pdf ? 'picture_as_pdf' : 'restaurant_menu'}</span> ${data.kind === 'items'
-      ? t('menu.all', { n: data.sections.reduce((a, s) => a + s.items.length, 0) }) : t('menu.show')}</button>`}
-    ${about ? `<p class="menu-source">${esc(about)}</p>` : ''}`;
-  box.addEventListener('click', (e) => { if (e.target.closest('[data-menu]')) openMenu(data, name); });
-  return box;
+  const page = data.kind === 'page', chip = document.createElement(page ? 'a' : 'button');
+  chip.className = 'chip menu-chip';
+  chip.innerHTML = `<span class="msr">menu_book</span>${t('menu.title')}`;
+  if (page) Object.assign(chip, { href: data.url, target: '_blank', rel: 'noopener', title: t('menu.on_site', { host: host(data.url) }) });
+  else { chip.type = 'button'; chip.addEventListener('click', () => openMenu(data, name)); }
+  return chip;
 }
 
 /** Was zusammen eine Karte ist: jede PDF für sich, alle Bilder gemeinsam */
@@ -80,34 +66,31 @@ const shortLabel = (s) => String(s ?? '').replace(/^\s*(?:speise|menü|getränke
 
 const trial = () => `<span class="menu-trial"><span class="msr">science</span>${t('menu.experimental')}</span>`;
 
-/** Oben eine Zeile: Menü oder Original, welche Karte (bei mehreren), Stand; darunter die Gerichte bzw. das Original */
-function openMenu(data, name) {
+/** Seitenleiste mit der Karte. Oben eine Zeile: Menü oder Original, welche Karte (bei mehreren), Stand; darunter die Gerichte bzw. das Original */
+function openMenu(data, name, push = true) {
   const items = data.kind === 'items', cards = items ? [] : cardsOf(data.files);
   const button = (kind, icon, text) => `<button type="button" class="chip" data-kind="${kind}" aria-pressed="false"><span class="msr">${icon}</span>${text}</button>`;
-  ask({
-    icon: 'menu_book', title: name || t('menu.title'), className: 'menu-view', buttons: [],
-    html: `<div class="menu-bar"><div class="menu-kind" role="group">${button('list', 'restaurant_menu', t('menu.dishes'))}${items
-      ? `<a class="chip" href="${esc(data.url)}" target="_blank" rel="noopener"><span class="msr">open_in_new</span>${t('menu.original')}</a>` : button('pages', cards[0].images ? 'image' : 'picture_as_pdf', t('menu.original'))}</div>
-      ${cards.length > 1 ? `<select class="menu-pick" aria-label="${t('menu.title')}">${cards.map((c, i) => `<option value="${i}">${esc(shortLabel(c.label) || `${t('menu.title')} ${i + 1}`)}${i && c.size > BIG ? ` (${megabytes(c.size)})` : ''}</option>`).join('')}</select>` : ''}
-      <span class="menu-meta">${items ? esc(dated(dayOf(data.date))) : ''}</span></div>
-      <div class="menu-body">${items ? itemsHtml(data) : ''}</div>${source(data.url)}`,
-    setup(dlg) {
-      if (items) { dlg.querySelector('[data-kind=list]').setAttribute('aria-pressed', 'true'); mountList(dlg); } else mountCards(dlg, cards);
-    },
-  });
+  const root = Object.assign(document.createElement('div'), { className: 'menu-view' });
+  root.innerHTML = `<div class="menu-bar"><div class="menu-kind" role="group">${button('list', 'restaurant_menu', t('menu.dishes'))}${items
+    ? `<a class="chip" href="${esc(data.url)}" target="_blank" rel="noopener"><span class="msr">open_in_new</span>${t('menu.original')}</a>` : button('pages', cards[0].images ? 'image' : 'picture_as_pdf', t('menu.original'))}</div>
+    ${cards.length > 1 ? `<select class="menu-pick" aria-label="${t('menu.title')}">${cards.map((c, i) => `<option value="${i}">${esc(shortLabel(c.label) || `${t('menu.title')} ${i + 1}`)}${i && c.size > BIG ? ` (${megabytes(c.size)})` : ''}</option>`).join('')}</select>` : ''}
+    <span class="menu-meta">${items ? esc(dated(dayOf(data.date))) : ''}</span></div>
+    <div class="menu-body">${items ? itemsHtml(data) : ''}</div>${source(data.url)}`;
+  const { signal } = openPanel('menu', { root, title: t('menu.title'), sub: name, start: 0.9, restore: push && (() => openMenu(data, name, false)) });
+  if (items) { root.querySelector('[data-kind=list]').setAttribute('aria-pressed', 'true'); mountList(root); } else mountCards(root, cards, signal);
 }
 
-/** Karten im Dialog: je Karte Liste und Original; geladen wird eine Karte erst, wenn sie gewählt ist */
-function mountCards(dlg, cards) {
-  const body = dlg.querySelector('.menu-body'), open = [];
+/** Karten in der Leiste: je Karte Liste und Original; geladen wird eine Karte erst, wenn sie gewählt ist */
+function mountCards(root, cards, signal) {
+  const body = root.querySelector('.menu-body'), open = [];
   let now = 0;
   const paint = () => {
     open.forEach((c, i) => { if (c) c.el.hidden = i !== now; });
     const c = open[now];
     c.read.hidden = c.kind !== 'list';
     c.pages.hidden = c.kind !== 'pages';
-    dlg.querySelectorAll('[data-kind]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.kind === c.kind)); b.disabled = b.dataset.kind === 'list' && c.listless; });
-    dlg.querySelector('.menu-meta').innerHTML = `${esc(dated(c.date))}${c.trial ? trial() : ''}`;
+    root.querySelectorAll('[data-kind]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.kind === c.kind)); b.disabled = b.dataset.kind === 'list' && c.listless; });
+    root.querySelector('.menu-meta').innerHTML = `${esc(dated(c.date))}${c.trial ? trial() : ''}`;
     if (c.kind === 'pages') c.draw?.();
   };
   const show = (i) => {
@@ -120,15 +103,15 @@ function mountCards(dlg, cards) {
       const c = { el, read: el.firstElementChild, pages: el.lastElementChild, kind: images ? 'pages' : 'list', listless: !!images, date: dayOf((file ?? images[0]).date), trial: false, draw: null, paint };
       open[i] = c;
       if (images) c.pages.innerHTML = images.map((f) => `<img src="${esc(f.url)}" alt="${esc(f.label)}" loading="lazy" referrerpolicy="no-referrer">`).join('');
-      else showPdf(c, file, dlg);
+      else showPdf(c, file, signal);
     }
     paint();
   };
-  dlg.querySelector('.menu-kind').addEventListener('click', (e) => {
+  root.querySelector('.menu-kind').addEventListener('click', (e) => {
     const kind = e.target.closest('[data-kind]')?.dataset.kind;
     if (kind) { open[now].kind = kind; paint(); }
   });
-  dlg.querySelector('.menu-pick')?.addEventListener('change', (e) => show(Number(e.target.value)));
+  root.querySelector('.menu-pick')?.addEventListener('change', (e) => show(Number(e.target.value)));
   show(0);
 }
 
@@ -149,16 +132,16 @@ function itemsHtml({ sections }, note = t('menu.note')) {
     <p class="menu-none muted" hidden>${t('menu.none')}</p><p class="menu-source">${esc(note)}</p>`;
 }
 
-function search(dlg, text) {
+function search(root, text) {
   const low = text.trim().toLowerCase();
   let any = false;
-  dlg.querySelectorAll('[data-section]').forEach((s) => {
+  root.querySelectorAll('[data-section]').forEach((s) => {
     let hit = false;
     s.querySelectorAll('li').forEach((li) => { li.hidden = !!low && !li.textContent.toLowerCase().includes(low); hit ||= !li.hidden; });
     s.hidden = !hit;
     any ||= hit;
   });
-  dlg.querySelector('.menu-none').hidden = any;
+  root.querySelector('.menu-none').hidden = any;
 }
 
 /* ── PDF ────────────────────────────────────────────────────────────────── */
@@ -219,29 +202,57 @@ async function drawPages(doc, el, frame) {
   }
 }
 
-/** Eine PDF laden und lesen; c: Karte im Dialog (mountCards) */
-async function showPdf(c, file, dlg) {
+/** PDF laden → { doc, pages: Text je Seite, date, list: gelesene Gerichte oder null }; was sich lesen ließ, wird gemerkt */
+async function loadPdf(file, signal) {
+  const [m, res] = await Promise.all([pdfjs(), fetch(fileUrl(file), { signal })]);
+  if (!res.ok) throw new Error(String(res.status));
+  const doc = await m.getDocument({ data: new Uint8Array(await res.arrayBuffer()), isEvalSupported: false, enableXfa: false }).promise;
+  const pages = [];
+  for (let n = 1; n <= Math.min(doc.numPages, MAX_PAGES); n += 1) {
+    const page = await doc.getPage(n), view = page.getViewport({ scale: 1 });
+    pages.push({ width: view.width, height: view.height, items: textItems(await page.getTextContent(), view) });
+  }
+  const date = pdfDate((await doc.getMetadata().catch(() => null))?.info), list = readMenu(pages);
+  if (list) keep(file, list, date, list.partial ? 'partial' : 'from_pdf');
+  return { doc, pages, date, list };
+}
+
+/** Eine PDF zeigen; c: Karte (mountCards). Schon einmal Gelesenes steht sofort da, das Original lädt dann erst auf Wunsch */
+async function showPdf(c, file, signal) {
   let doc = null;
-  dlg.addEventListener('close', () => doc?.loadingTask?.destroy());
-  try {
-    const [m, res] = await Promise.all([pdfjs(), fetch(fileUrl(file))]);
-    if (!res.ok) throw new Error(String(res.status));
-    const task = m.getDocument({ data: new Uint8Array(await res.arrayBuffer()), isEvalSupported: false, enableXfa: false });
-    doc = await task.promise;
-    const pages = [];
-    for (let n = 1; n <= Math.min(doc.numPages, MAX_PAGES); n += 1) {
-      const page = await doc.getPage(n), view = page.getViewport({ scale: 1 });
-      pages.push({ width: view.width, height: view.height, items: textItems(await page.getTextContent(), view) });
-    }
-    c.date = pdfDate((await doc.getMetadata().catch(() => null))?.info) ?? c.date;
+  signal.addEventListener('abort', () => doc?.loadingTask?.destroy());
+  const load = async () => {
+    const got = await loadPdf(file, signal);
+    doc = got.doc;
+    if (!c.el.isConnected) { doc.loadingTask?.destroy(); return null; }
+    return got;
+  };
+  const failed = () => {
     if (!c.el.isConnected) return;
-    c.draw = () => { c.draw = null; drawPages(doc, c.pages, c.el).catch(() => fallback(c.pages, file)); };
-    const list = readMenu(pages);
-    if (list) showList(c, list, list.partial ? t('menu.partial') : t('menu.from_pdf')); else readImage(c, doc, pages, file, dlg);
-  } catch {
-    if (!c.el.isConnected) return;
+    c.pages.replaceChildren();
     fallback(c.pages, file);
-    onlyOriginal(c);
+  };
+  const draw = () => drawPages(doc, c.pages, c.el).catch(failed);
+  const old = stored(file);
+  if (old) {
+    if (old.date) c.date = new Date(old.date);
+    c.draw = async () => {
+      c.draw = null;
+      c.pages.innerHTML = `<p class="muted"><span class="msr spin">progress_activity</span> ${t('menu.loading')}</p>`;
+      try { if (await load()) { c.pages.replaceChildren(); draw(); } } catch { failed(); }
+    };
+    showList(c, old.list, t(`menu.${old.note}`));
+    return;
+  }
+  try {
+    const got = await load();
+    if (!got) return;
+    c.date = got.date ?? c.date;
+    c.draw = () => { c.draw = null; draw(); };
+    if (got.list) showList(c, got.list, t(got.list.partial ? 'menu.partial' : 'menu.from_pdf')); else readImage(c, doc, got.pages, signal, file);
+  } catch {
+    failed();
+    if (c.el.isConnected) onlyOriginal(c);
   }
 }
 
@@ -259,19 +270,22 @@ function onlyOriginal(c) {
   c.paint();
 }
 
-/* Erkannte Karten merken: Die Erkennung dauert, die Karte ändert sich selten */
-const KEEP = 'wmap.menu.read', KEEP_MAX = 6;
+/* Gelesene Karten merken: Laden und Erkennen dauert, die Karte ändert sich selten */
+const KEEP = 'wmap.menu.read', KEEP_MAX = 8;
 const kept = () => { try { return JSON.parse(localStorage.getItem(KEEP)) ?? []; } catch { return []; } };
 const keyOf = (file) => [file.url, file.size ?? '', file.date ?? ''].join('|');
-function keep(file, list) {
+/** Gemerkte Karte → { list, date, note: Schlüssel des Hinweises unter menu.* } oder null */
+function stored(file) {
+  const x = kept().find((k) => k.key === keyOf(file));
+  return x ? { note: 'recognized', ...x } : null;
+}
+function keep(file, list, date, note) {
   const rest = kept().filter((x) => x.key !== keyOf(file)).slice(0, KEEP_MAX - 1);
-  try { localStorage.setItem(KEEP, JSON.stringify([{ key: keyOf(file), list }, ...rest])); } catch { /* Speicher voll: beim nächsten Mal neu erkennen */ }
+  try { localStorage.setItem(KEEP, JSON.stringify([{ key: keyOf(file), list, date: date ? +date : null, note }, ...rest])); } catch { /* Speicher voll: beim nächsten Mal neu lesen */ }
 }
 
 /** Kein lesbarer Text in der PDF: Texterkennung auf dem Gerät, gleich beim Öffnen – bei eingeschaltetem Datensparen erst auf Antippen */
-async function readImage(c, doc, pages, file, dlg) {
-  const old = kept().find((x) => x.key === keyOf(file));
-  if (old) { showList(c, old.list, t('menu.recognized')); return; }
+async function readImage(c, doc, pages, signal, file) {
   c.trial = true;
   c.paint();
   if (navigator.connection?.saveData) {
@@ -279,12 +293,11 @@ async function readImage(c, doc, pages, file, dlg) {
     await new Promise((go) => { c.read.querySelector('[data-read]').addEventListener('click', go); });
   }
   c.read.innerHTML = `<div class="menu-ocr"><p class="muted"><span class="msr spin">progress_activity</span> ${t('menu.reading')}</p><progress max="1"></progress><p class="menu-source">${t('menu.reading_hint')}</p></div>`;
-  const bar = c.read.querySelector('progress'), off = new AbortController();
-  dlg.addEventListener('close', () => off.abort());
+  const bar = c.read.querySelector('progress');
   let list = null;
-  try { list = await recognize(doc, pages, { signal: off.signal, progress: (x) => { bar.value = x; } }); } catch (e) { console.warn('Speisekarte erkennen:', e); }
-  if (!c.el.isConnected || off.signal.aborted) return;
-  if (list) { keep(file, list); showList(c, list, t('menu.recognized')); return; }
+  try { list = await recognize(doc, pages, { signal, progress: (x) => { bar.value = x; } }); } catch (e) { console.warn('Speisekarte erkennen:', e); }
+  if (!c.el.isConnected || signal.aborted) return;
+  if (list) { keep(file, list, c.date, 'recognized'); showList(c, list, t('menu.recognized')); return; }
   c.trial = false;
   onlyOriginal(c);
 }

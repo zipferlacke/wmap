@@ -21,7 +21,7 @@ WANT = {'Pizza': [['Margherita', 'Tomaten, Basilikum', '8,50 / 14,50 €'], ['Fu
 
 
 def read(b, most):
-    b.js("document.querySelector('.menu-card [data-menu]').click()")
+    b.js("document.querySelector('.menu-chip').click()")
     ok('Erkennung beginnt von selbst, mit Fortschritt', b.wait("return !!document.querySelector('.menu-view .menu-read progress, .menu-view .menu-read li')", 40))
     began = time.time()
     b.shot('ocr_vorher')
@@ -37,7 +37,7 @@ with Browser(*SIZE, page=True) as b:
     start(b)
     if '--echt' in sys.argv:
         b.js(SHOW, 'Pizza-Haus & mehr', 'Wöllmarshausen', [10.0885, 51.4883], 'http://pizzahaus-und-mehr.de/')
-        b.wait("return !!document.querySelector('.menu-card')", 20)
+        b.wait("return !!document.querySelector('.menu-chip')", 20)
         r = read(b, 170)
         flat = {n: p for s in (r or {}).values() for n, _, p in s}
         print(json.dumps(r, ensure_ascii=False, indent=0)[:9000] if '-v' in sys.argv else {k: len(v) for k, v in (r or {}).items()})
@@ -47,11 +47,11 @@ with Browser(*SIZE, page=True) as b:
     b.js(FAKE, {}, {'kind': 'files', 'url': 'https://wirt.example/', 'photos': [], 'files': [F('a', 'Speisekarte', 9e5, '2026-11-14')]})
     b.d.execute_async_script(CARD)
     b.js(SHOW, 'Bildkarte', 'x')
-    b.wait("return !!document.querySelector('.menu-card')", 8)
+    b.wait("return !!document.querySelector('.menu-chip')", 8)
     r = read(b, 60)
     ok('Raster, Zeilen, Überschriften, Preise', r == WANT, r)
-    w = b.js("const r = document.querySelector('dialog.menu-view').getBoundingClientRect(); return [r.width / innerWidth, document.querySelector('dialog.menu-view').scrollWidth <= innerWidth]")
-    ok('Dialog groß genug', w[0] > (.65 if WIDE else .95) and w[1], w)
-    b.js("document.querySelector('.menu-view').close(); setTimeout(() => document.querySelector('.menu-card [data-menu]').click(), 500)")
-    ok('Beim zweiten Mal gleich da', b.wait("return !!document.querySelector('.menu-view[open] .menu-read li') && !document.querySelector('.menu-view progress')", 10))
+    w = b.js("const r = document.querySelector('dialog.menu-panel').getBoundingClientRect(); return [r.width / innerWidth, document.querySelector('dialog.menu-panel').scrollWidth <= innerWidth]")
+    ok('Leiste: Handy ganz breit, Rechner daneben die Karte', (.25 < w[0] < .8 if WIDE else w[0] > .95) and w[1], w)
+    b.js("document.querySelector('#menu-panel .uD-bar-group-left button').click(); setTimeout(() => document.querySelector('.menu-chip').click(), 500)")
+    ok('Beim zweiten Mal gleich da', b.wait("return !!document.querySelector('.menu-panel[open] .menu-read li') && !document.querySelector('.menu-view progress')", 10))
 sys.exit(bool(bad))

@@ -108,7 +108,7 @@ const plain = (s) => String(s ?? '').toLowerCase().replace(/[\s-]+/g, '');
 
 /**
  * Linien mit dieser Nummer, die in der Gegend abfahren: Abfahrten im Umkreis zu einer Tageszeit, zu der sie fahren
- * (nachts die des nächsten Vormittags) → [{ id, ref, cls, from, to, operator, dep }], je Richtung eine.
+ * (nachts die des nächsten Vormittags) → [{ id, ref, cls, from, to, operator, dir, dep }], je Richtung eine mit ihrem häufigsten Ziel.
  */
 export async function findLines({ ref, classes }, point, { signal, feature = null } = {}) {
   // Ortszeit grob aus der Länge (15° je Stunde): die Uhr des Geräts kann in einer anderen Zeitzone stehen
@@ -121,16 +121,34 @@ export async function findLines({ ref, classes }, point, { signal, feature = nul
     const d = await motis('api/v6/stoptimes', { center: at(point), radius, exactRadius: true, n, time: when.toISOString(), mode: modes.length ? modes : null, withAlerts: false }, signal, feature, 30000);
     for (const e of d.stopTimes ?? []) {
       if (![e.displayName, e.routeShortName].some((x) => plain(x) === plain(ref))) continue;
-      const key = `${plain(e.tripFrom?.name)}|${plain(e.tripTo?.name ?? e.headsign)}`;
-      const had = found.get(key);
-      if (had) { had.n += 1; continue; }
-      const dep = departure(e);
-      if (dep.course) found.set(key, { id: `motis|${e.tripId}`, ref: lineOf(e), cls: dep.cls, from: e.tripFrom?.name ?? '', to: e.tripTo?.name ?? e.headsign ?? '', operator: e.agencyName ?? '', dep, n: 1 });
+      const to = e.tripTo?.name ?? e.headsign ?? '', dir = e.directionId ?? null;
+      // Varianten mit anderem Ende gehören zur selben Richtung; ohne Angabe der Richtung zählen Anfang und Ende
+      const key = `${e.agencyName}|${dir ?? `${plain(e.tripFrom?.name)}|${plain(to)}`}`;
+      const dep = departure(e), had = found.get(key);
+      if (had) {
+        had.n += 1;
+        const way = had.ways.get(to) ?? { n: 0, to, from: e.tripFrom?.name ?? '', dep };
+        way.n += 1;
+        had.ways.set(to, way);
+        continue;
+      }
+      if (dep.course) found.set(key, { id: `motis|${e.tripId}`, ref: lineOf(e), cls: dep.cls, operator: e.agencyName ?? '', dir, n: 1, ways: new Map([[to, { n: 1, to, from: e.tripFrom?.name ?? '', dep }]]) });
     }
     if (found.size) break;
   }
   const list = [...found.values()].sort((a, b) => b.n - a.n);
-  return list.filter((x) => x.operator === list[0].operator).slice(0, 6);
+  return list.filter((x) => x.operator === list[0].operator).slice(0, 6).map(({ n, ways, ...x }) => {
+    const { to, from, dep } = [...ways.values()].filter((w) => w.dep.course).sort((a, b) => b.n - a.n)[0];
+    return { ...x, from, to, dep };
+  });
 }
 
 export const lineCourse = async (item, opts) => ({ ...await tripCourse(item.dep, opts), index: -1 });
+
+/** Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id }, nur in ihre Richtung */
+export async function lineDepartures(item, stop, { signal, feature = null } = {}) {
+  const d = await motis('api/v6/stoptimes', { stopId: stop.id, n: 100, withAlerts: false }, signal, feature);
+  return (d.stopTimes ?? []).filter((e) => plain(lineOf(e)) === plain(item.ref)
+    && (item.dir !== null && e.directionId !== undefined ? e.directionId === item.dir : plain(e.tripTo?.name ?? e.headsign) === plain(item.to)))
+    .map(departure).filter((x) => x.course && !Number.isNaN(+x.time));
+}

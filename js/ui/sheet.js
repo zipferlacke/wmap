@@ -8,28 +8,25 @@
  * und „Starten“.
  */
 export class Sheet {
-  #el; #grip; #onResize; #onPull; #lastTap = 0;
+  #el; #grip; #onResize; #lastTap = 0;
 
   /**
    * @param {HTMLElement} el         der Dialog
    * @param {object}      opts
    * @param {Function}    opts.onResize   nach dem Ziehen bzw. Umschalten
-   * @param {Function}    opts.onPull     beim Aufziehen (einmal je Zug) und beim Umschalten auf ganz offen
    * @param {Function}    opts.topLimit   oberste erlaubte Kante in px (z. B. unter der Suchleiste)
    */
-  constructor(el, { onResize, onPull, topLimit = () => 0 } = {}) {
+  constructor(el, { onResize, topLimit = () => 0 } = {}) {
     this.#el = el;
     this.#grip = el.querySelector('.sheet-grip');
     this.#onResize = onResize;
-    this.#onPull = onPull;
     this.topLimit = topLimit;
 
-    let startY = null, startH = 0, moved = false, pulled = false;
+    let startY = null, startH = 0, moved = false;
     this.#grip.addEventListener('pointerdown', (e) => {
       startY = e.clientY;
       startH = el.getBoundingClientRect().height;
       moved = false;
-      pulled = false;
       this.#grip.setPointerCapture(e.pointerId);
       el.classList.add('dragging');
     });
@@ -37,7 +34,6 @@ export class Sheet {
       if (startY === null) return;
       const dy = e.clientY - startY;
       if (Math.abs(dy) > 3) moved = true;
-      if (dy < -24 && !pulled) { pulled = true; this.#onPull?.(); }
       if (moved) this.height = startH - dy;
     });
     const end = () => {
@@ -99,7 +95,6 @@ export class Sheet {
   toggle() {
     const h = this.#el.getBoundingClientRect().height;
     const open = h < this.max - 20;
-    if (open) this.#onPull?.();
     this.height = open ? this.max : this.min;
     this.#el.scrollTop = 0;
     this.#onResize?.();

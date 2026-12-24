@@ -15,7 +15,8 @@
  *   tripCourse(dep)           → { coords, stops, index } – Verlauf der Fahrt einer Abfahrt
  *   journeys(from, to, o)     → Routen wie getRoutes mit `transit` (timetable/common.js buildRoute, pickJourneys)
  *   refineJourney(route)      echten Verlauf der gewählten Verbindung nachladen
- *   findLines(query, point)   Linien nach Nummer in der Gegend, je Richtung eine; lineCourse(item) → Verlauf
+ *   findLines(query, point)   Linien nach Nummer in der Gegend, je Richtung eine; lineCourse(item) → Verlauf;
+ *                             lineDepartures(item, stop) → Abfahrten nur dieser Linie und Richtung
  */
 import * as efa from './efa.js';
 import * as rmv from './hafas.js';
@@ -124,7 +125,37 @@ export async function findLines(query, point, { signal, feature = null } = {}) {
   return [];
 }
 
-export const lineCourse = (item, opts = {}) => byId(item.src).lineCourse(item, opts);
+/** Fahrten der Linie in ihre Richtung bei den übrigen Anbietern, wenn ihr eigener dort keine kennt */
+async function elsewhere(item, stop, { signal, feature = null } = {}) {
+  const plain = (s) => String(s ?? '').toLowerCase().replace(/[\s-]+/g, ''), to = plain(item.to);
+  for (const p of stop?.point ? order([stop.point]).filter((x) => x.id !== item.src) : []) {
+    try {
+      const { list } = await p.departures(stop.point, { name: stop.name, limit: 100, signal, feature });
+      const own = list.filter((d) => plain(d.line) === plain(item.ref) && to && d.to && (plain(d.to).includes(to) || to.includes(plain(d.to))));
+      if (own.length) return tag(p, own);
+    } catch (err) { if (aborted(err, signal)) throw err; }
+  }
+  return [];
+}
+
+/** Verlauf einer Linie aus findLines → wie tripCourse */
+export async function lineCourse(item, opts = {}) {
+  try {
+    return await byId(item.src).lineCourse(item, opts);
+  } catch (err) {
+    if (aborted(err, opts.signal)) throw err;
+    const [dep] = await elsewhere(item, item.stops?.find((x) => x.id === item.near), opts);
+    if (!dep) throw err;
+    return { ...await tripCourse(dep, opts), index: -1 };
+  }
+}
+
+/** Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id, name, point } → wie die Liste von departures */
+export async function lineDepartures(item, stop, opts = {}) {
+  const p = byId(item.src);
+  const list = tag(p, await p.lineDepartures(item, stop, opts));
+  return list.length ? list : elsewhere(item, stop, opts);
+}
 
 /* ── Verbindungen ──────────────────────────────────────────────────────── */
 

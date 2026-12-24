@@ -228,8 +228,12 @@ zur zuvor besuchten Seite zu gehen.
   (`'openchargemap' => '…'`), sonst aus OpenStreetMap; die Belegung meldet dort niemand in einer gemeinsamen Quelle.
 - **Linie suchen:** „Bus 11“, „Linie9“, „Göttingen Bus 154“, „Göttingen Linie 154“, „Darmstadt Bus H“, „S3“ – in der
   Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). Antippen sucht sie beim genannten Ort,
-  sonst um den Standort bzw. die Kartenmitte (`services/transit.js` `findLines`), und zeigt die erste Richtung gleich
-  auf der Karte, die andere ist wählbar.
+  sonst um den Standort bzw. die Kartenmitte (`services/transit.js` `findLines`); gleichnamige Städte gehen dabei kleinen Orten in
+  der Nähe vor. Die Karte springt sofort zum Ort, dann zur Linie. Alles steht in der Seitenleiste (`js/app/panel.js`, wie Meine Touren):
+  - **Richtung** oben zum Umschalten, **Abfahrten** dieser Linie darunter: am nächsten Halt zum Standort (bis 3 km), sonst zum
+    gesuchten Ort, jeder andere Halt ist wählbar. Antippen zeigt die Fahrt mit Zeiten auf der Karte, unten stehen alle Halte.
+  - `lineDepartures`: Die EFA schaut etwa einen Tag voraus; sind das zu wenige Fahrten, kommen die vier folgenden Tage dazu.
+    Kennt sie für die Linie keine, fragt WMap die übrigen Anbieter. Transitous fasst Varianten einer Richtung zusammen.
   - **Zuerst der Fahrplan** (`services/timetable` `findLines`): Die EFA nennt alle Linien „154“ in Deutschland
     (`XML_SERVINGLINES_REQUEST`); welche hier fährt, sagen Ort und Halte (`XML_COORD_REQUEST`, `XML_LINESTOP_REQUEST`).
     Verlauf, Halte und Zeiten kommen von ihrer nächsten Fahrt (`XML_DM_REQUEST` mit `line=`) – auch wenn die erst morgen
@@ -351,7 +355,7 @@ Umschaltung (`services/overpass.js`).
   Wikipedia/Commons, an Bahnhöfen die Abfahrten, an Tankstellen die Preise, bei Lokalen die
   Speisekarte, bei Sehenswertem Fotos (alles unten). Knöpfe: **Route**, Teilen,
   Merken; dazu Erreichbar, Umsehen, Bearbeiten (OSM) bzw. am freien Punkt „Hier
-  eintragen“ – am Handy (bis 700 px) erst nach „Mehr“ oder beim Aufziehen des Blatts
+  eintragen“ – erst nach dem Pfeil
   („Als Start“ gibt es in der Routenplanung).
 - **Fehlt noch:** Hat ein Laden, Lokal, Museum … keine Öffnungszeiten (`lacksHours`) oder ein Lokal keine
   Speisekarte (weder verlinkt noch auf der Website gefunden), steht das als Zeile da, mit OSM-Konto mit „Hinzufügen“,
@@ -359,16 +363,16 @@ Umschaltung (`services/overpass.js`).
   Zeiten haben „Ändern“. Die
   Speisekarte ist ein Link (`website:menu`: Seite, PDF oder Bild) – Fotos nimmt OpenStreetMap nicht auf.
 - **Speisekarte** (`js/app/menu.js`, `bEnd/menu.php`): Der WMap-Server sucht sie auf der Website des Lokals (`website:menu`,
-  sonst `website`, höchstens vier Seiten): schema.org-Daten, Zeilen mit Preis, sonst PDF oder Bild. Im Ortsblatt stehen drei
-  Gerichte, „Ganze Speisekarte“ zeigt alles in der App mit Suche und Abschnitten; PDFs (bis 40 MB) zeichnet PDF.js (`libs/pdfjs/`, erst bei
+  sonst `website`, höchstens vier Seiten): schema.org-Daten, Zeilen mit Preis, sonst PDF oder Bild. Im Ortsblatt steht der
+  Chip „Speisekarte“ neben „Website“, er öffnet die Karte in der Seitenleiste (`js/app/panel.js`) mit Suche und Abschnitten; PDFs (bis 40 MB) zeichnet PDF.js (`libs/pdfjs/`, erst bei
   Bedarf geladen). Steht im PDF richtiger Text, liest `js/app/menu-pdf.js` daraus Gerichte, Abschnitte und Preise (nach Spalten,
   Schriftgröße und Lage), das Original liegt daneben; ist die Aufteilung unsicher (eingescannt, Namen gezeichnet, Fließtext), kommt nur
   das Original, vorher versucht es die Texterkennung: `js/app/menu-ocr.js` zeichnet die Seiten und liest sie auf dem Gerät mit Tesseract
   (`libs/tesseract/`, rund 5 MB, erst beim Öffnen einer solchen Karte, bei Datensparen auf Antippen), `js/app/menu-layout.js` ordnet Namen, Zutaten und Überschriften nach Lage und
   Größe zu; Preise kommen genau aus dem PDF-Text, soweit vorhanden. Preise ohne sicheren Namen fallen weg. Alles aus einer PDF
   Gelesene trägt „Experimentell“, Gerichte von der Website nicht. Das Ergebnis merkt sich
-  der Browser für die letzten sechs Karten. „Stand …“: Datum aus dem PDF, sonst was der Server der Website nennt. Mehrere Karten: die der Filiale (Ortsteil, Stadt)
-  zuerst, die anderen in einer Auswahl oben (erst dann geladen). Der Dialog hat oben „Menü“ und „Original“ (PDF, Bild oder Website). Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
+  der Browser für die letzten acht Karten; beim nächsten Öffnen lädt das PDF dann erst für „Original“. „Stand …“: Datum aus dem PDF, sonst was der Server der Website nennt. Mehrere Karten: die der Filiale (Ortsteil, Stadt)
+  zuerst, die anderen in einer Auswahl oben (erst dann geladen). Die Leiste hat oben „Menü“ und „Original“ (PDF, Bild oder Website). Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
   öffentliche Adressen ab, je Absender begrenzt, und gibt Dateien nur mit eigener Unterschrift heraus. Karten, die nur mit
   JavaScript erscheinen oder ein eingebettetes Fremdsystem sind, kann er nicht lesen – dann ein Verweis auf die Website.
 - **Fotos** (`js/services/photos.js`, `js/ui/photos.js`): freie Fotos von Wikimedia Commons, bei Sehenswertem, Plätzen, Parks und
