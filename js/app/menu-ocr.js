@@ -90,6 +90,7 @@ export async function recognize(doc, pages, { progress = () => {}, signal } = {}
       for (let job = jobs.shift(); job; job = jobs.shift()) {
         if (signal?.aborted) return;
         const canvas = await draw(job);
+        if (signal?.aborted) return;
         const { data } = await w.recognize(canvas, {}, { blocks: true, text: false });
         canvas.width = 0;
         for (const l of (data.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((x) => x.lines))) {

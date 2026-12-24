@@ -1,5 +1,5 @@
 {
-"build": "b2f9fe9710",
+"build": "9fa7f0b6d3",
 "files": {
 "./": "8731435e9466",
 "appdata/manifest.json": "cedeec05da74",
@@ -53,7 +53,7 @@
 "js/app/lines.js": "0f6e39db6e24",
 "js/app/map-clicks.js": "d335067b37cc",
 "js/app/menu-layout.js": "53cec26fb3e0",
-"js/app/menu-ocr.js": "0126208ad9e6",
+"js/app/menu-ocr.js": "c738c6e41525",
 "js/app/menu-pdf.js": "faa4c29bd980",
 "js/app/menu.js": "aa67ddbaa03e",
 "js/app/mitmachen.js": "3936d9e99fdd",
