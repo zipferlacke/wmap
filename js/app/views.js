@@ -6,7 +6,7 @@ import { Sheet } from '../ui/sheet.js';
 import { clearCategory } from './category.js';
 import { $, $$, current, debounce, map, q, sheet } from './core.js';
 import { nav } from './nav.js';
-import { clearPlace, closeOver, resetOver } from './place.js';
+import { clearPlace, closeOver, expandPlaceActions, resetOver } from './place.js';
 import { clearReach } from './reach.js';
 import { leaveRouteMode } from './route-plan.js';
 import { fitRoute } from './route-results.js';
@@ -17,6 +17,7 @@ import { fitRoute } from './route-results.js';
 
 const sheetCtl = new Sheet(sheet, {
   onResize: () => recenter(),
+  onPull: () => { if (sheet.dataset.current === 'place') expandPlaceActions(); },
   topLimit: () => $('#search').getBoundingClientRect().bottom,
 });
 

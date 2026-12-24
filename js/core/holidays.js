@@ -186,6 +186,29 @@ export function holidayOn(date, region) {
   return { name: r.name ?? (NAMES[r.rule] ? t(`holidays.${NAMES[r.rule]}`) : t('poi.hours.holiday')) };
 }
 
+/**
+ * Feiertage, Heiligabend und Silvester der nächsten zwölf Monate → [{ date, name, eve, fixed, easter }].
+ * `fixed`: jedes Jahr am selben Tag; `easter`: Abstand zu Ostern in Tagen; beides nicht: Datum gilt nur dieses Mal.
+ */
+export function comingHolidays(region, from) {
+  const out = [];
+  const at = (y, m, d) => new Date(y, m, d);
+  for (let i = 0; i < 365; i += 1) {
+    const date = at(from.getFullYear(), from.getMonth(), from.getDate() + i);
+    const y = date.getFullYear(), m = date.getMonth(), d = date.getDate();
+    const h = holidayOn(date, region);
+    if (!h) {
+      if (m === 11 && (d === 24 || d === 31)) out.push({ date, name: t(`holidays.${d === 24 ? 'christmas_eve' : 'new_years_eve'}`), eve: true, fixed: true, easter: null });
+      continue;
+    }
+    const e = easterSunday(y), off = Math.round((Date.UTC(y, m, d) - Date.UTC(y, e.getMonth(), e.getDate())) / 86400000);
+    const always = (day) => [1, 2, 3, 4, 5].every((n) => holidayOn(day(y + n), region)?.name === h.name);
+    const fixed = always((x) => at(x, m, d));
+    out.push({ date, name: h.name, eve: false, fixed, easter: !fixed && always((x) => { const s = easterSunday(x); return at(x, s.getMonth(), s.getDate() + off); }) ? off : null });
+  }
+  return out;
+}
+
 /** Zeitzone der Region – null, wenn unbekannt */
 export function zoneOf(region) {
   const c = region?.country;

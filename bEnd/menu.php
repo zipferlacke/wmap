@@ -2,8 +2,8 @@
 /**
  * Speisekarte eines Restaurants von seiner eigenen Website, damit WMap sie selbst zeigen kann (js/app/menu.js).
  *   GET menu.php?site=<website>[&menu=<website:menu>]
- *     → { kind: 'items', url, title, sections: [{ title, items: [{ name, text, price }] }], photos }    Gerichte gelesen
- *       { kind: 'files', url, files: [{ type: 'pdf'|'image', url, label, get }], photos }              PDF oder Bild; `get`: menu.php?file=…
+ *     → { kind: 'items', url, title, date, sections: [{ title, items: [{ name, text, price }] }], photos }    Gerichte gelesen
+ *       { kind: 'files', url, files: [{ type: 'pdf'|'image', url, label, get, size, date }], photos }   PDF oder Bild; `get`: menu.php?file=…, Größe in Byte, geändert am (JJJJ-MM-TT)
  *       { kind: 'page', url, photos }                                                                  Karte gefunden, nicht lesbar
  *       { kind: 'none', photos }     (photos: Adressen von Bildern der Website)
  *   GET menu.php?site=<website>&only=photos   → { kind: 'none', photos }: nur die Bilder (Geschäfte, Hotels, Museen …), höchstens zwei Seiten
@@ -23,7 +23,7 @@ const MENU_DIR = __DIR__."/data/menu";
 const MENU_TTL = 86400;
 const MENU_PAGES = 4;
 const MENU_HTML = 3000000;
-const MENU_FILE = 20000000;
+const MENU_FILE = 40000000;
 const MENU_PER_MINUTE = 30;
 const MENU_AGENT = "Mozilla/5.0 (compatible; WMap; +https://app.wuefl.de/wmap/)";
 
@@ -70,6 +70,35 @@ function menu_get($url, $max = MENU_HTML, $timeout = 10){
     }
     return null;
 }
+/** Größe und Änderungstag einer Datei, ohne sie zu laden → ['size' => Byte, 'date' => 'JJJJ-MM-TT'], was der Server nennt */
+function menu_info($url){
+    for ($hop = 0; $hop < 4; $hop++) {
+        if (!($t = menu_target($url))) return [];
+        [, $host, $port, $ip] = $t; $h = [];
+        $c = curl_init($url);
+        curl_setopt_array($c, [
+            CURLOPT_RESOLVE => ["$host:$port:".(str_contains($ip, ":") ? "[$ip]" : $ip)], CURLOPT_PROXY => defined("MENU_TEST_PORT") ? "" : null, CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+            CURLOPT_NOBODY => true, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_TIMEOUT => 4, CURLOPT_USERAGENT => MENU_AGENT,
+            CURLOPT_HEADERFUNCTION => function ($c, $l) use (&$h) { if (preg_match('/^([\w-]+):\s*(.*?)\s*$/', $l, $m)) $h[strtolower($m[1])] = $m[2]; return strlen($l); },
+        ]);
+        curl_exec($c); $code = curl_getinfo($c, CURLINFO_RESPONSE_CODE); curl_close($c);
+        if ($code >= 300 && $code < 400 && isset($h["location"])) { $url = menu_abs($h["location"], $url); continue; }
+        if ($code !== 200) return [];
+        $out = []; $at = strtotime($h["last-modified"] ?? "");
+        if ((int)($h["content-length"] ?? 0) > 0) $out["size"] = (int)$h["content-length"];
+        // Gerade eben „geändert“: der Server erzeugt die Datei nur neu
+        if ($at && $at < time() - 3600) $out["date"] = gmdate("Y-m-d", $at);
+        return $out;
+    }
+    return [];
+}
+/** Wann die Seite zuletzt geändert wurde (Angabe der Website) → 'JJJJ-MM-TT' oder null */
+function menu_date($doc){
+    $x = new DOMXPath($doc);
+    foreach ($x->query('//meta[@property="article:modified_time" or @property="og:updated_time" or @name="last-modified"]/@content') as $a) if (($at = strtotime($a->nodeValue)) && $at < time()) return gmdate("Y-m-d", $at);
+    foreach ($x->query('//script[@type="application/ld+json"]') as $s) if (preg_match('/"dateModified"\s*:\s*"(\d{4}-\d\d-\d\d)/', $s->textContent, $m)) return $m[1];
+    return null;
+}
 /** Verweis auf einer Seite → vollständige Adresse */
 function menu_abs($href, $base){
     $href = trim(html_entity_decode($href, ENT_QUOTES | ENT_HTML5));
@@ -102,7 +131,7 @@ function menu_dom($html, $type){
     @$doc->loadHTML('<?xml encoding="UTF-8">'.preg_replace('/<meta[^>]+charset[^>]*>/i', '', $text), LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
     return $doc;
 }
-function menu_text($s, $max = 400){ return mb_substr(trim(preg_replace('/[\s\x{00a0}\x{200b}]+/u', ' ', (string)$s)), 0, $max); }
+function menu_text($s, $max = 400){ return mb_substr(trim(preg_replace(['/\x{00ad}/u', '/[\s\x{00a0}\x{200b}]+/u'], ['', ' '], (string)$s)), 0, $max); }
 
 /** schema.org: Menu/hasMenu mit hasMenuSection und hasMenuItem → [Abschnitte, Adresse der Karte] */
 function menu_ld($doc){
@@ -294,11 +323,11 @@ function menu_search($site, $menu, &$photos, &$gallery){
         $photos = array_merge($photos, menu_photos($doc, $url)); $gallery ??= menu_gallery($doc, $url);
         $title = menu_text($doc->getElementsByTagName("title")->item(0)?->textContent ?? "", 120);
         [$sections, $link] = menu_ld($doc);
-        if (array_sum(array_map(fn($s) => count($s["items"]), $sections)) >= 3) return ["kind" => "items", "url" => $url, "title" => $title, "sections" => $sections];
+        if (array_sum(array_map(fn($s) => count($s["items"]), $sections)) >= 3) return ["kind" => "items", "url" => $url, "title" => $title, "date" => menu_date($doc), "sections" => $sections];
         $isMenu = $points >= 5;
         [$sections, $priced] = menu_items(menu_lines($doc));
         // Auf der Startseite braucht es mehr als ein paar Zahlen (Mittagstisch, Eintritt)
-        if ($priced >= ($isMenu ? 3 : 8)) return ["kind" => "items", "url" => $url, "title" => $title, "sections" => $sections];
+        if ($priced >= ($isMenu ? 3 : 8)) return ["kind" => "items", "url" => $url, "title" => $title, "date" => menu_date($doc), "sections" => $sections];
         if ($isMenu) $page ??= $url;
         if ($link) $queue[] = [15, $link, "", "page"];
         foreach (menu_links($doc, $url, $isMenu) as [$p, $u, $l, $t]) {
@@ -310,6 +339,7 @@ function menu_search($site, $menu, &$photos, &$gallery){
     if ($files) {
         usort($files, fn($a, $b) => ($b["p"] ?? 99) <=> ($a["p"] ?? 99));
         $files = array_map(fn($f) => ["type" => $f["type"], "url" => $f["url"], "label" => $f["label"]] + ($f["type"] === "pdf" ? ["get" => "file=".rawurlencode($f["url"])."&sig=".menu_sign($f["url"])] : []), array_slice($files, 0, 8));
+        foreach ($files as $i => $f) if ($i < 4 && $f["type"] === "pdf") $files[$i] += menu_info($f["url"]);
         return ["kind" => "files", "url" => $page ?? $site ?: $menu, "files" => $files];
     }
     return $page || $menu ? ["kind" => "page", "url" => $page ?? $menu] : ["kind" => "none"];
@@ -344,7 +374,7 @@ $clean = function ($s) { $s = trim((string)$s); if ($s === "") return null; retu
 $site = $clean($_GET["site"] ?? ""); $menu = $clean($_GET["menu"] ?? "");
 if (!$site && !$menu) $fail(400, "Adresse fehlt");
 $only = ($_GET["only"] ?? "") === "photos" && $site;
-$cache = MENU_DIR."/".hash("sha256", "4|$site|$menu|".($only ? "p" : "")).".json";
+$cache = MENU_DIR."/".hash("sha256", "5|$site|$menu|".($only ? "p" : "")).".json";
 if (!is_file($cache) || time() - filemtime($cache) > MENU_TTL) {
     set_time_limit(60);
     file_put_contents($cache, json_encode(menu_find($site, $menu, $only), JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);

@@ -2277,6 +2277,21 @@
         "always": "Ouvert 24 h/24, 7 j/7",
         "gone": "Fermé définitivement",
         "raw": "Comme texte"
+      },
+      "too_long": "Trop long pour OpenStreetMap (255 caractères au plus) – indiquez moins de jours particuliers.",
+      "special": {
+        "title": "Jours fériés et jours particuliers",
+        "hint": "Remplace les horaires ci-dessus, par ex. le 24 décembre, pendant les congés ou en cas de changement de dernière minute.",
+        "add": "Autre jour ou période",
+        "day": "Jour particulier",
+        "from": "Du",
+        "until": "Au (laisser vide pour un seul jour)",
+        "repeat": "Fréquence",
+        "once": "cette fois seulement",
+        "yearly": "chaque année",
+        "reset": "Réinitialiser",
+        "usual": "comme d’habitude",
+        "like_all": "comme tous les jours fériés"
       }
     },
     "edit": {
@@ -2361,6 +2376,10 @@
         "description": {
           "title": "Description – courte et factuelle, pas de publicité",
           "placeholder": "p. ex. Boulangerie bio avec café, pain au levain maison"
+        },
+        "menu": {
+          "title": "Carte – lien vers la page, le PDF ou l’image",
+          "placeholder": "https://…/carte"
         }
       },
       "traits": {
@@ -2435,6 +2454,10 @@
         },
         "hint": "Le point se place là où tu as fait un appui long. Uniquement ce qui existe vraiment – vu sur place.",
         "button": "Saisir"
+      },
+      "only": {
+        "hours": "Horaires : {name}",
+        "menu": "Carte : {name}"
       }
     },
     "survey": {
@@ -3135,7 +3158,9 @@
       "save": "Enregistrer",
       "saved": "Enregistré",
       "add_here": "Ajouter ici",
-      "edit": "Modifier"
+      "edit": "Modifier",
+      "more": "Plus",
+      "less": "Moins"
     },
     "fuel": {
       "euro": "€",
@@ -3168,6 +3193,14 @@
         "other": "Autres"
       },
       "source_ocm": "Source : Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Horaires d’ouverture inconnus",
+      "no_menu": "Carte inconnue",
+      "add": "Ajouter",
+      "suggest": "Proposer",
+      "change": "Modifier",
+      "suggest_change": "Proposer une modification"
     }
   },
   "reach": {
@@ -4789,6 +4822,9 @@
     "pdf": {
       "what": "Cartes au format PDF"
     },
+    "ocr": {
+      "what": "Reconnaissance de texte dans les cartes"
+    },
     "ocpdb": {
       "what": "Bornes de recharge en Allemagne",
       "note": "données de la Bundesnetzagentur et des opérateurs"
@@ -4955,6 +4991,9 @@
         "Cartes des restaurants dans l’app : WMap les lit sur le site du restaurant, même en PDF, avec recherche",
         "Photos libres des curiosités, places et sentiers, avec auteur et licence",
         "Restaurants, commerces, hôtels et musées affichent les photos de leur site ; l’aperçu cite toutes les sources avec leur licence",
+        "Les lieux sont plus clairs sur le téléphone : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve sous « Plus » ou en tirant le panneau vers le haut. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
+        "Modifier les horaires dans une fenêtre dédiée, y compris pour certains jours fériés, les congés et les changements de dernière minute – chaque année ou cette fois seulement. Le lieu affiche ces jours jusqu’à deux mois à l’avance",
+        "Cartes en PDF : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier",
         "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté"
       ],
       "3.1.1": [
@@ -5207,7 +5246,8 @@
       "may_differ": "peut varier",
       "add_holidays": "Ajouter les jours fériés",
       "checked": "Dernière vérification : {date}",
-      "unchecked": "Dernière vérification : inconnue"
+      "unchecked": "Dernière vérification : inconnue",
+      "changed": "Exception"
     },
     "links": {
       "website": "Site web",
@@ -5409,7 +5449,21 @@
     "none": "Aucun résultat",
     "loading": "Chargement de la carte …",
     "page": "Page {n} de la carte",
-    "open_file": "Ouvrir la carte dans le navigateur"
+    "open_file": "Ouvrir la carte dans le navigateur",
+    "date": "Version du {date}",
+    "old": "peut-être obsolète",
+    "load": "Charger la carte ({size})",
+    "dishes": "Plats",
+    "original": "Original",
+    "from_pdf": "Lu automatiquement dans le PDF – l’original fait foi.",
+    "partial": "Lu automatiquement dans le PDF, une partie n’a pas pu être attribuée – la carte complète est dans l’original.",
+    "experimental": "Expérimental",
+    "read": "Reconnaître les plats",
+    "read_hint": "Cette carte n’est enregistrée que sous forme d’image. WMap peut y lire les plats sur ton appareil : environ 5 Mo une seule fois, jusqu’à une minute.",
+    "reading": "Reconnaissance des plats …",
+    "recognized": "Lu par reconnaissance de texte : les noms et ingrédients peuvent contenir des erreurs, certains plats peuvent manquer – seul l’original fait foi.",
+    "read_failed": "Aucun plat n’a pu être lu de façon fiable – voici l’original.",
+    "zoom": "Toucher pour agrandir"
   },
   "photos": {
     "nearby": "Photos à proximité",

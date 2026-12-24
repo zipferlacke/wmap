@@ -12,6 +12,11 @@ const URL_ = web ? new URL('bEnd/menu.php', location.href.replace(/[^/]*$/, ''))
 const FOOD = new Set(['restaurant', 'fast_food', 'cafe', 'bar', 'pub', 'biergarten', 'food_court', 'ice_cream']);
 const cache = new Map();
 
+/** Lokal, zu dem eine Speisekarte gehört */
+export const isEatery = (tags = {}) => FOOD.has(tags.amenity);
+/** Eingetragener Link zur Speisekarte */
+export const menuLink = (tags = {}) => tags['website:menu'] ?? tags['contact:menu'] ?? tags.menu;
+
 export const isFood = (tags = {}) => FOOD.has(tags.amenity) || ['pastry', 'coffee', 'bakery'].includes(tags.shop) || tags.cuisine !== undefined;
 
 // Orte, deren Website Bilder von ihnen selbst zeigt. Behörden, Ärzte, Schulen und Ähnliches bewusst nicht: dort sind es Porträts
@@ -28,7 +33,7 @@ export function hasPhotos(tags = {}) {
 }
 
 export async function fetchMenu(tags = {}, { signal } = {}) {
-  const site = tags.website ?? tags['contact:website'] ?? tags.url, menu = tags['website:menu'] ?? tags['contact:menu'] ?? tags.menu;
+  const site = tags.website ?? tags['contact:website'] ?? tags.url, menu = menuLink(tags);
   // Bäckereien und Läden: eine Karte nur, wenn sie eingetragen ist – sonst wie andere Orte nur Bilder
   const food = isFood(tags) && (menu || (site && FOOD.has(tags.amenity)));
   if (!food && (!site || !hasPhotos(tags))) return null;

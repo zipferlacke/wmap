@@ -6,7 +6,7 @@
  *                    Angaben     was die Ortskarte zeigt (ui/poi-info.js
  *                                editFields: Stellplätze, Stecker, Gebühr …)
  *                    Grundlegendes  Beschreibung, Öffnungszeiten, Telefon,
- *                                Website – soweit nicht schon bei den Angaben
+ *                                Website, bei Lokalen Link zur Speisekarte – soweit nicht schon bei den Angaben
  *                    Ausgefülltes  weitere Felder mit Wert (Adresse, Bild,
  *                                Programm, Merkmale wie Lieferdienst, Bio …)
  *                    Weiteres    zugeklappt: die leeren weiteren Felder, am
@@ -29,6 +29,7 @@ import { esc } from '../core/geo.js';
 import { hoursField, mountHours } from './hours-editor.js';
 import { openLink } from '../core/links.js';
 import { TRAITS, EQUIPMENT, editFields, EDIT_SOCKETS } from '../ui/poi-info.js';
+import { isEatery } from '../services/menu.js';
 import { t, tBase } from '../core/i18n.js';
 // Auswahl mit Suche für <select data-sp-picker> (legt sich selbst an)
 import '../../libs/wuefl-libs/selectpicker/selectpicker.js';
@@ -113,6 +114,7 @@ const FIELDS = [
   ['website', t('osm.edit.fields.website.title'), 'url', t('osm.edit.fields.website.placeholder')],
   ['website:events', t('osm.edit.fields.events.title'), 'url', t('osm.edit.fields.events.placeholder')],
   ['image', t('osm.edit.fields.image.title'), 'url', t('osm.edit.fields.image.placeholder')],
+  ['website:menu', t('osm.edit.fields.menu.title'), 'url', t('osm.edit.fields.menu.placeholder')],
   // Art steuert nur die Tastatur – alle Felder sehen gleich aus
 ];
 const ADDRESS = [
@@ -239,6 +241,10 @@ function imageTags(set) {
   return { ...rest, wikimedia_commons: decodeURIComponent(m[1]).replace(/_/g, ' ') };
 }
 
+/** Adressen ohne „https://“ ergänzen – sonst wären es keine Links */
+const URL_KEYS = ['website', 'contact:website', 'website:menu', 'contact:menu', 'menu'];
+const withScheme = (set) => Object.fromEntries(Object.entries(set).map(([k, v]) => [k, v && URL_KEYS.includes(k) && !/^https?:\/\//i.test(v) ? `https://${v}` : v]));
+
 /** Häkchen: gesetzt = yes; ein abgehaktes „yes“ = entfernen, sonst bleibt der alte Wert (z. B. no) */
 const inputValue = (i) => (i.type === 'checkbox' ? (i.checked ? 'yes' : (i.dataset.orig === 'yes' ? '' : i.dataset.orig ?? '')) : i.value.trim());
 const valuesOf = (dlg) => Object.fromEntries([...dlg.querySelectorAll('input[name], select[name], textarea[name]')].map((i) => [i.name, inputValue(i)]));
@@ -279,7 +285,8 @@ async function send({ edits = [], creates = [], note = null }, comment, toast, k
  * Ort aus OSM bearbeiten.
  * @param osm   { type: 'node'|'way'|'relation', id }
  * @param tags  aktuelle Tags
- * @param open  'hours': mit aufgeklappten Öffnungszeiten beginnen
+ * @param open  nur ein Teil statt aller Angaben: 'hours' Öffnungszeiten, 'holidays' dieselben, bei den Feiertagen beginnend,
+ *              'menu' Website und Link zur Speisekarte
  */
 export async function editPlace({ osm, tags, point, title }, { toast, open = null }) {
   const mode = account.loggedIn() ? 'edit' : await withoutAccount(t('osm.edit.what_change'));
@@ -287,10 +294,14 @@ export async function editPlace({ osm, tags, point, title }, { toast, open = nul
   // Bild von Commons: als Link zeigen – geändert gilt nur, was davon abweicht
   const shown = { ...tags, image: tags.image ?? (tags.wikimedia_commons ? `https://commons.wikimedia.org/wiki/${tags.wikimedia_commons.replace(/ /g, '_')}` : '') };
   // Telefon, Website: den Tag ändern, den es schon gibt (contact:website statt eines zweiten website)
-  const alias = (k) => ((k === 'phone' || k === 'website') && !tags[k] && tags[`contact:${k}`] ? `contact:${k}` : k);
+  const alias = (k) => ((k === 'phone' || k === 'website') && !tags[k] && tags[`contact:${k}`] ? `contact:${k}` : k === 'website:menu' && !tags[k] ? ['contact:menu', 'menu'].find((x) => tags[x]) ?? k : k);
   const text = ([k, ...rest]) => field([alias(k), ...rest], shown[alias(k)] ?? '');
   const hours = () => hoursField(tags.opening_hours ?? '');
-  const [, phone, website, events, image] = FIELDS;
+  const [, phone, website, events, image, menu] = FIELDS;
+
+  const name = title || t('osm.edit.place');
+  const only = open === 'hours' || open === 'holidays' ? { icon: 'schedule', title: t('osm.edit.only.hours', { name }), html: hoursField(tags.opening_hours ?? '', { solo: true }) }
+    : open === 'menu' ? { icon: 'menu_book', title: t('osm.edit.only.menu', { name }), html: text(menu) + text(website) } : null;
 
   // Angaben wie in der Ortskarte – was dort steht, kommt unten nicht noch einmal
   const card = editFields(tags);
@@ -304,6 +315,7 @@ export async function editPlace({ osm, tags, point, title }, { toast, open = nul
     ['opening_hours', hours],
     ['phone', () => text(phone)],
     ['website', () => text(website)],
+    ...(isEatery(tags) ? [['website:menu', () => text(menu)]] : []),
   ].filter(([k]) => !inCard.has(k));
   // Weitere: ausgefüllte über „Weiteres“, leere darin – [Name, ausgefüllt?, HTML]
   const extra = [
@@ -314,22 +326,23 @@ export async function editPlace({ osm, tags, point, title }, { toast, open = nul
   const traits = EDIT_TRAITS.filter(([k]) => !inCard.has(k));
   const filled = traits.filter(([k]) => tags[k]);
   const vals = await ask({
-    icon: 'edit_location_alt', title: t('osm.edit.edit.title', { name: title || t('osm.edit.place') }), className: 'osm-edit',
-    html: `<div class="osm-form">${field(FIELDS[0], tags.name ?? '')}
+    icon: only?.icon ?? 'edit_location_alt', title: only?.title ?? t('osm.edit.edit.title', { name }), className: 'osm-edit',
+    html: `${only ? `<div class="osm-form">${only.html}</div>` : `<div class="osm-form">${field(FIELDS[0], tags.name ?? '')}
         ${factsBlock(card, cardField)}
         ${basic.map(([, html]) => html()).join('')}
         ${extra.filter(([, full]) => full).map(([, , html]) => html()).join('')}${traitsBlock(filled, tags)}
         ${moreBlock(`${extra.filter(([, full]) => !full).map(([, , html]) => html()).join('')}${traitsBlock(traits.filter((x) => !filled.includes(x)), tags)}
           ${rawBlock(tags, t('osm.edit.raw.edit_hint'))}`,
-        [...extra.filter(([, full]) => !full).map(([name]) => name), ...(filled.length < traits.length ? [t('osm.edit.more.traits')] : []), t('osm.edit.more.all_tags')])}</div>
+        [...extra.filter(([, full]) => !full).map(([name]) => name), ...(filled.length < traits.length ? [t('osm.edit.more.traits')] : []), t('osm.edit.more.all_tags')])}</div>`}
       <p class="muted">${t('osm.edit.edit.hint')}</p>`,
     buttons: [{ value: 'cancel', label: t('common.cancel') }, { value: 'ok', label: mode === 'note' ? t('osm.edit.send_note') : t('common.save'), primary: true }],
     read: valuesOf,
     setup(dlg) {
-      mountHours(dlg);
+      mountHours(dlg, { point, holidays: open === 'holidays' });
       syncRaw(dlg);
-      const block = open === 'hours' && dlg.querySelector('.oh-block');
-      if (block) { block.open = true; setTimeout(() => block.scrollIntoView({ block: 'start' }), 350); }
+      if (open === 'holidays') setTimeout(() => dlg.querySelector('.oh-ph')?.scrollIntoView({ block: 'start' }), 350);
+      const link = open === 'menu' && dlg.querySelector(`[name="${alias('website:menu')}"]`);
+      if (link) setTimeout(() => link.focus(), 350);
     },
   });
   if (!vals || typeof vals !== 'object') return;
@@ -344,7 +357,7 @@ export async function editPlace({ osm, tags, point, title }, { toast, open = nul
   const changed = Object.fromEntries(Object.entries(form).filter(([k, v]) => (shown[k] ?? '') !== v));
   // Bild geleert, das von Commons kam: dann dort weg
   if ('image' in changed && !changed.image && !tags.image && tags.wikimedia_commons) changed.wikimedia_commons = '';
-  for (const [k, v] of Object.entries(imageTags(changed))) { if (v) next[k] = v; else delete next[k]; }
+  for (const [k, v] of Object.entries(imageTags(withScheme(changed)))) { if (v) next[k] = v; else delete next[k]; }
   const set = {};
   for (const [k, v] of Object.entries(next)) if (tags[k] !== v) set[k] = v;
   for (const k of Object.keys(tags)) if (!(k in next)) set[k] = '';
@@ -383,7 +396,7 @@ export async function addPlace(point, { address = {}, toast }) {
     buttons: [{ value: 'cancel', label: t('common.cancel') }, { value: 'ok', label: mode === 'note' ? t('osm.edit.send_note') : t('osm.edit.add.button'), primary: true }],
     read: valuesOf,
     setup(dlg) {
-      mountHours(dlg);
+      mountHours(dlg, { point });
       // Marken passend zur Art vorschlagen
       const sel = dlg.querySelector('select[name="type"]');
       const brand = dlg.querySelector('.osm-brand');
@@ -403,7 +416,7 @@ export async function addPlace(point, { address = {}, toast }) {
   const { type, gone: _, [RAW]: raw, ...rest } = vals;
   if (!rest.name) { toast(t('osm.edit.toast.need_name')); return; }
   const kind = TYPE_LIST.find(([id]) => id === type) ?? TYPE_LIST[0];
-  const tags = { ...parseRaw(raw), ...kind[2], ...imageTags(Object.fromEntries(Object.entries(rest).filter(([, v]) => v))) };
+  const tags = { ...parseRaw(raw), ...kind[2], ...imageTags(withScheme(Object.fromEntries(Object.entries(rest).filter(([, v]) => v)))) };
   if (mode === 'note') {
     await send({ note: { point, text: noteText(tBase('osm.edit.note.new', { kind: kind[1], name: rest.name }), tags) } }, '', toast, 'neu');
     return;

@@ -2277,6 +2277,21 @@
         "always": "Åbent 24/7",
         "gone": "Lukket for altid",
         "raw": "Som tekst"
+      },
+      "too_long": "For langt til OpenStreetMap (højst 255 tegn) – angiv færre enkelte dage.",
+      "special": {
+        "title": "Enkelte helligdage og særlige dage",
+        "hint": "Gælder i stedet for tiderne ovenfor, f.eks. juleaften, i ferien eller ved en ændring med kort varsel.",
+        "add": "Anden dag eller periode",
+        "day": "Særlig dag",
+        "from": "Fra",
+        "until": "Til (lad stå tomt for én dag)",
+        "repeat": "Hvor ofte",
+        "once": "kun denne gang",
+        "yearly": "hvert år",
+        "reset": "Nulstil",
+        "usual": "som normalt",
+        "like_all": "som alle helligdage"
       }
     },
     "edit": {
@@ -2361,6 +2376,10 @@
         "description": {
           "title": "Beskrivelse – kort og saglig, ingen reklame",
           "placeholder": "f.eks. Økologisk bageri med café, brød af eget surdej"
+        },
+        "menu": {
+          "title": "Menukort – link til siden, PDF’en eller billedet",
+          "placeholder": "https://…/menukort"
         }
       },
       "traits": {
@@ -2435,6 +2454,10 @@
         },
         "hint": "Punktet ligger der, hvor du trykkede længe. Skriv kun det ind, der virkelig findes – set på stedet.",
         "button": "Tilføj"
+      },
+      "only": {
+        "hours": "Åbningstider: {name}",
+        "menu": "Menukort: {name}"
       }
     },
     "survey": {
@@ -3114,7 +3137,9 @@
       "save": "Gem",
       "saved": "Gemt",
       "add_here": "Tilføj her",
-      "edit": "Rediger"
+      "edit": "Rediger",
+      "more": "Mere",
+      "less": "Mindre"
     },
     "fuel": {
       "euro": "€",
@@ -3147,6 +3172,14 @@
         "other": "Andre"
       },
       "source_ocm": "Kilde: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Ingen kendte åbningstider",
+      "no_menu": "Intet kendt menukort",
+      "add": "Tilføj",
+      "suggest": "Foreslå",
+      "change": "Ret",
+      "suggest_change": "Foreslå en ændring"
     }
   },
   "reach": {
@@ -4713,6 +4746,9 @@
     "pdf": {
       "what": "Menukort som PDF"
     },
+    "ocr": {
+      "what": "Tekstgenkendelse i menukort"
+    },
     "ocpdb": {
       "what": "Ladestandere i Tyskland",
       "note": "data fra Bundesnetzagentur og operatørerne"
@@ -4879,6 +4915,9 @@
         "Menukort direkte i appen: WMap læser dem fra restaurantens websted, også som PDF, med søgning",
         "Frie fotos af seværdigheder, pladser og vandreruter, med navn og licens",
         "Restauranter, butikker, hoteller og museer viser billeder fra deres eget websted; oversigten nævner alle datakilder med licens",
+        "Steder er mere overskuelige på telefonen: Rute, Del og Gem står der med det samme, resten findes under „Mere“, eller når du trækker panelet op. Mangler åbningstider eller menukortet (som link), kan du tilføje eller foreslå dem med det samme",
+        "Ret åbningstider i en egen dialog, også for enkelte helligdage, ferie og ændringer med kort varsel – hvert år eller kun denne gang. Stedet viser sådanne dage op til to måneder frem",
+        "Menukort som PDF: WMap læser retterne med afsnit og søgning, originalen står ved siden af, og du ser, hvor gammelt kortet er. Store menukort åbner også i appen; ved flere afdelinger kommer det rigtige først",
         "Rettelse: I diagrammet for en tur stod værdiboksen det forkerte sted efter rulning, og hele siden kunne skubbes sidelæns"
       ],
       "3.1.1": [
@@ -5131,7 +5170,8 @@
       "may_differ": "kan afvige",
       "add_holidays": "Tilføj helligdage",
       "checked": "Sidst tjekket: {date}",
-      "unchecked": "Sidst tjekket: ukendt"
+      "unchecked": "Sidst tjekket: ukendt",
+      "changed": "Afvigende"
     },
     "links": {
       "website": "Websted",
@@ -5333,7 +5373,21 @@
     "none": "Intet fundet",
     "loading": "Menukortet indlæses …",
     "page": "Menukort side {n}",
-    "open_file": "Åbn menukortet i browseren"
+    "open_file": "Åbn menukortet i browseren",
+    "date": "Fra {date}",
+    "old": "måske forældet",
+    "load": "Hent menukort ({size})",
+    "dishes": "Retter",
+    "original": "Original",
+    "from_pdf": "Læst automatisk fra PDF’en – originalen gælder.",
+    "partial": "Læst automatisk fra PDF’en, noget kunne ikke placeres – hele menukortet står i originalen.",
+    "experimental": "Eksperimentel",
+    "read": "Genkend retter",
+    "read_hint": "Dette menukort er kun gemt som billede. WMap kan læse retterne på din enhed: ca. 5 MB én gang, tager op til et minut.",
+    "reading": "Retterne genkendes …",
+    "recognized": "Læst med tekstgenkendelse: navne og ingredienser kan indeholde fejl, og enkelte retter kan mangle – originalen gælder.",
+    "read_failed": "Ingen retter kunne læses sikkert – her er originalen.",
+    "zoom": "Tryk for at forstørre"
   },
   "photos": {
     "nearby": "Fotos fra området",

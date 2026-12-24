@@ -35,6 +35,7 @@ const CREDITS = [
     ['MITECO', 'https://geoportalgasolineras.es', 'CC BY 4.0'], ['MIMIT', 'https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti', 'IODL 2.0'],
     ['CNE', 'https://historico.datos.gob.mx/busca/dataset/estaciones-de-servicio-gasolineras-y-precios-finales-de-gasolina-y-diesel', 'Libre Uso MX'], ['Gasvaktin', 'https://github.com/gasvaktin/gasvaktin', 'MIT']] },
   { what: t('credits.pdf.what'), name: 'PDF.js (Mozilla)', url: 'https://mozilla.github.io/pdf.js/', note: 'Apache-2.0' },
+  { what: t('credits.ocr.what'), name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', note: 'Apache-2.0' },
   { what: t('credits.rendering.what'), name: 'MapLibre GL JS', url: 'https://maplibre.org', note: 'BSD-3-Clause' },
   { what: t('credits.charts.what'), name: 'Apache ECharts', url: 'https://echarts.apache.org', note: 'Apache-2.0' },
 ];

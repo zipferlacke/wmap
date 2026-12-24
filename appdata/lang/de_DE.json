@@ -2277,6 +2277,21 @@
         "always": "24/7 geöffnet",
         "gone": "Dauerhaft geschlossen",
         "raw": "Als Text"
+      },
+      "too_long": "Zu lang für OpenStreetMap (höchstens 255 Zeichen) – bitte weniger einzelne Tage.",
+      "special": {
+        "title": "Einzelne Feiertage und besondere Tage",
+        "hint": "Gilt statt der Zeiten oben, z. B. an Heiligabend, im Urlaub oder bei einer kurzfristigen Änderung.",
+        "add": "Anderer Tag oder Zeitraum",
+        "day": "Besonderer Tag",
+        "from": "Von",
+        "until": "Bis (freilassen für einen Tag)",
+        "repeat": "Wie oft",
+        "once": "nur dieses Mal",
+        "yearly": "jedes Jahr",
+        "reset": "Zurücksetzen",
+        "usual": "wie üblich",
+        "like_all": "wie alle Feiertage"
       }
     },
     "edit": {
@@ -2361,6 +2376,10 @@
         "description": {
           "title": "Beschreibung – kurz und sachlich, keine Werbung",
           "placeholder": "z. B. Bio-Bäckerei mit Café, Brot aus eigenem Sauerteig"
+        },
+        "menu": {
+          "title": "Speisekarte – Link zur Seite, zum PDF oder Bild",
+          "placeholder": "https://…/speisekarte"
         }
       },
       "traits": {
@@ -2446,6 +2465,10 @@
         },
         "hint": "Der Punkt liegt dort, wo du lange gedrückt hast. Bitte nur, was es wirklich gibt – vor Ort gesehen.",
         "button": "Eintragen"
+      },
+      "only": {
+        "hours": "Öffnungszeiten: {name}",
+        "menu": "Speisekarte: {name}"
       }
     },
     "survey": {
@@ -3143,7 +3166,9 @@
       "save": "Merken",
       "saved": "Gemerkt",
       "add_here": "Hier eintragen",
-      "edit": "Bearbeiten"
+      "edit": "Bearbeiten",
+      "more": "Mehr",
+      "less": "Weniger"
     },
     "fuel": {
       "euro": "€",
@@ -3176,6 +3201,14 @@
         "other": "Sonstige"
       },
       "source_ocm": "Quelle: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Keine Öffnungszeiten bekannt",
+      "no_menu": "Keine Speisekarte bekannt",
+      "add": "Hinzufügen",
+      "suggest": "Vorschlagen",
+      "change": "Ändern",
+      "suggest_change": "Änderung vorschlagen"
     }
   },
   "reach": {
@@ -4691,6 +4724,9 @@
     "pdf": {
       "what": "Speisekarten als PDF"
     },
+    "ocr": {
+      "what": "Texterkennung in Speisekarten"
+    },
     "ocpdb": {
       "what": "Ladesäulen in Deutschland",
       "note": "Daten der Bundesnetzagentur und der Betreiber"
@@ -5063,7 +5099,8 @@
       "may_differ": "kann abweichen",
       "add_holidays": "Feiertage eintragen",
       "checked": "Zuletzt geprüft: {date}",
-      "unchecked": "Zuletzt geprüft: unbekannt"
+      "unchecked": "Zuletzt geprüft: unbekannt",
+      "changed": "Abweichend"
     },
     "links": {
       "website": "Website",
@@ -5265,7 +5302,21 @@
     "none": "Nichts gefunden",
     "loading": "Speisekarte wird geladen …",
     "page": "Seite {n} der Speisekarte",
-    "open_file": "Speisekarte im Browser öffnen"
+    "open_file": "Speisekarte im Browser öffnen",
+    "date": "Stand {date}",
+    "old": "vielleicht veraltet",
+    "load": "Karte laden ({size})",
+    "dishes": "Gerichte",
+    "original": "Original",
+    "from_pdf": "Automatisch aus dem PDF gelesen – maßgeblich ist das Original.",
+    "partial": "Automatisch aus dem PDF gelesen, ein Teil ließ sich nicht zuordnen – die ganze Karte steht im Original.",
+    "experimental": "Experimentell",
+    "read": "Gerichte erkennen",
+    "read_hint": "Diese Karte ist nur als Bild gespeichert. WMap kann die Gerichte auf deinem Gerät daraus lesen: einmalig etwa 5 MB, dauert bis zu einer Minute.",
+    "reading": "Gerichte werden erkannt …",
+    "recognized": "Per Texterkennung gelesen: Namen und Zutaten können Lesefehler haben, einzelne Gerichte fehlen – maßgeblich ist das Original.",
+    "read_failed": "Aus dieser Karte ließen sich keine Gerichte sicher lesen – hier ist das Original.",
+    "zoom": "Antippen vergrößert"
   },
   "photos": {
     "nearby": "Fotos aus der Umgebung",

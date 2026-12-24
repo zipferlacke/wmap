@@ -350,12 +350,25 @@ Umschaltung (`services/overpass.js`).
   Wickeltisch, WLAN, Klimaanlage, Hunde erlaubt), Adresse, Bild und Kurztext aus
   Wikipedia/Commons, an Bahnhöfen die Abfahrten, an Tankstellen die Preise, bei Lokalen die
   Speisekarte, bei Sehenswertem Fotos (alles unten). Knöpfe: **Route**, Teilen,
-  Erreichbar, Merken, Bearbeiten (OSM) bzw. am freien Punkt „Hier
-  eintragen“ („Als Start“ gibt es in der Routenplanung).
+  Merken; dazu Erreichbar, Umsehen, Bearbeiten (OSM) bzw. am freien Punkt „Hier
+  eintragen“ – am Handy (bis 700 px) erst nach „Mehr“ oder beim Aufziehen des Blatts
+  („Als Start“ gibt es in der Routenplanung).
+- **Fehlt noch:** Hat ein Laden, Lokal, Museum … keine Öffnungszeiten (`lacksHours`) oder ein Lokal keine
+  Speisekarte (weder verlinkt noch auf der Website gefunden), steht das als Zeile da, mit OSM-Konto mit „Hinzufügen“,
+  ohne mit „Vorschlagen“ (geht als Hinweis). Der Knopf öffnet einen Dialog nur mit Zeiten bzw. Speisekarte und Website; vorhandene
+  Zeiten haben „Ändern“. Die
+  Speisekarte ist ein Link (`website:menu`: Seite, PDF oder Bild) – Fotos nimmt OpenStreetMap nicht auf.
 - **Speisekarte** (`js/app/menu.js`, `bEnd/menu.php`): Der WMap-Server sucht sie auf der Website des Lokals (`website:menu`,
   sonst `website`, höchstens vier Seiten): schema.org-Daten, Zeilen mit Preis, sonst PDF oder Bild. Im Ortsblatt stehen drei
-  Gerichte, „Ganze Speisekarte“ zeigt alles in der App mit Suche und Abschnitten; PDFs zeichnet PDF.js (`libs/pdfjs/`, erst bei
-  Bedarf geladen). Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
+  Gerichte, „Ganze Speisekarte“ zeigt alles in der App mit Suche und Abschnitten; PDFs (bis 40 MB) zeichnet PDF.js (`libs/pdfjs/`, erst bei
+  Bedarf geladen). Steht im PDF richtiger Text, liest `js/app/menu-pdf.js` daraus Gerichte, Abschnitte und Preise (nach Spalten,
+  Schriftgröße und Lage), das Original liegt daneben; ist die Aufteilung unsicher (eingescannt, Namen gezeichnet, Fließtext), kommt nur
+  das Original mit „Gerichte erkennen“: `js/app/menu-ocr.js` zeichnet die Seiten und liest sie auf dem Gerät mit Tesseract
+  (`libs/tesseract/`, rund 5 MB, erst auf Antippen), `js/app/menu-layout.js` ordnet Namen, Zutaten und Überschriften nach Lage und
+  Größe zu; Preise kommen genau aus dem PDF-Text, soweit vorhanden. Preise ohne sicheren Namen fallen weg. Alles aus einer PDF
+  Gelesene trägt „Experimentell“, Gerichte von der Website nicht. Das Ergebnis merkt sich
+  der Browser für die letzten sechs Karten. „Stand …“: Datum aus dem PDF, sonst was der Server der Website nennt. Mehrere Karten: die der Filiale (Ortsteil, Stadt)
+  zuerst, weitere ab 10 MB erst auf Antippen. Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
   öffentliche Adressen ab, je Absender begrenzt, und gibt Dateien nur mit eigener Unterschrift heraus. Karten, die nur mit
   JavaScript erscheinen oder ein eingebettetes Fremdsystem sind, kann er nicht lesen – dann ein Verweis auf die Website.
 - **Fotos** (`js/services/photos.js`, `js/ui/photos.js`): freie Fotos von Wikimedia Commons, bei Sehenswertem, Plätzen, Parks und
@@ -1978,7 +1991,10 @@ In der App schickt `js/core/theme.js` beim Start einer Seite zu
   je Tag, schmale Felder fürs Handy), „+ Zeit“, bei Feiertagen „wie
   Sonntag“; unten „Montag für Di–Fr“, „24/7 geöffnet“, „Dauerhaft
   geschlossen“ (geht immer als Hinweis) und „Als Text“ – zurück aus dem Text
-  wird gelesen, was dasteht, nie Platzhalterzeiten. Verschachteltes
+  wird gelesen, was dasteht, nie Platzhalterzeiten. Darunter **einzelne Feiertage und
+  besondere Tage**: jeder Feiertag der nächsten zwölf Monate mit Name und Datum, dazu eigene Tage oder Zeiträume (Urlaub, kurzfristige
+  Änderung) – jedes Jahr (`Dec 24 …`, `easter +1 day …`) oder nur dieses Mal (`2026 Dec 30 …`); vergangene einmalige fallen beim Ändern
+  weg. Der Ort zeigt solche Tage mit Datum, Zeit und Name bis zwei Monate voraus. Verschachteltes
   (Monate, Schulferien) bleibt als Text, Unverändertes bleibt genau so
   stehen.
   Lange drücken → **Hier eintragen** legt einen Ort an: Art aus einer
@@ -2517,7 +2533,7 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
 - Fremde Bibliotheken liegen fest versioniert in `libs/` und stehen in Git –
   kein CDN, damit Web, App und Offline-Cache dasselbe laden:
   MapLibre GL JS (`libs/maplibre-gl/`), PDF.js für Speisekarten (`libs/pdfjs/`, nur bei
-  Bedarf geladen), Apache ECharts für das Höhenprofil (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
+  Bedarf geladen), Tesseract.js für die Texterkennung darin (`libs/tesseract/`, nur auf Antippen), Apache ECharts für das Höhenprofil (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
   (`libs/earcut/`). Versionen in `libs/VERSIONEN.txt`; neue Version: Nummer
   in `tools/libs-holen.sh` ändern und das Skript laufen lassen.
 - Lokal: Docker-Container `php` (Port 8080), Live-Neuladen auf Port 3001 nur

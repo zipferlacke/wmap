@@ -7,10 +7,10 @@ import { lookupRegion, regionOf } from '../core/region.js';
 import { tileAddress } from '../map/tile-address.js';
 import * as geocode from '../services/geocode.js';
 import { byId } from '../core/categories.js';
-import { describePoi, poiCard, categoryFor } from '../ui/poi-info.js';
+import { addRow, describePoi, lacksHours, poiCard, categoryFor } from '../ui/poi-info.js';
 import * as osm from '../osm/objects.js';
 import { placeMedia, fuelPrices } from '../services/media.js';
-import { fetchMenu, hasPhotos, isFood } from '../services/menu.js';
+import { fetchMenu, hasPhotos, isEatery, isFood, menuLink } from '../services/menu.js';
 import { photosOf } from '../services/photos.js';
 import { photoStrip, sitePhotos, siteSource } from '../ui/photos.js';
 import { menuCard } from './menu.js';
@@ -22,6 +22,7 @@ import { places } from '../data/saved.js';
 import { share, placeUrl } from '../ui/share.js';
 import { toast } from '../ui/dialogs.js';
 import { editPlace, addPlace } from '../osm/edit.js';
+import { account } from '../osm/api.js';
 import { bboxAround, clockFormat, distance, esc } from '../core/geo.js';
 import { fmtDms, fmtLatLon, fmtMgrs, fmtPlus, fmtUtm } from '../core/coords.js';
 import { local } from '../data/store.js';
@@ -110,8 +111,17 @@ export function closeOver() {
   overState = null;
 }
 
-// „Feiertage eintragen“ unter den Öffnungszeiten
-$('[data-view="place"] .place-facts').addEventListener('click', (e) => { if (e.target.closest('[data-edit-hours]')) editCurrentPlace('hours'); });
+// „Öffnungszeiten“ bzw. „Speisekarte“ hinzufügen, „Feiertage eintragen“ unter den Öffnungszeiten
+$('[data-view="place"]').addEventListener('click', (e) => {
+  const hours = e.target.closest('[data-edit-hours]');
+  if (hours) editCurrentPlace(hours.dataset.editHours || 'hours');
+  else if (e.target.closest('[data-edit-menu]')) editCurrentPlace('menu');
+});
+
+/** Lässt sich der Ort gerade in OpenStreetMap ergänzen? Unterwegs nicht. */
+const canAdd = (f) => !nav.active && !!f.properties.osm_type && !!f.properties.osm_id && !!f.properties._tags;
+/** Mit OSM-Konto „Hinzufügen“, ohne „Vorschlagen“ (geht als Hinweis) */
+const addLabel = () => (account.loggedIn() ? t('place.add.add') : t('place.add.suggest'));
 
 /**
  * Ort zeigen: Marker, Sheet mit Details, Hervorhebung der echten Form.
@@ -128,6 +138,7 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
   } else {
     overState ??= { hl: lastHl };
   }
+  if (state.place !== f) expandPlaceActions(false);
   state.place = f;
   const d = f.properties._point ? { title: f.properties.name, type: '', subtitle: '' } : geocode.describe(f);
   const p = f.geometry.coordinates;
@@ -170,7 +181,8 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
   const unnamed = !f.properties.name && !f.properties._point && !f.properties.street;
   const show = (tags) => {
     const info = describePoi(tags, { name: unnamed ? '' : d.title, fallbackType: d.type, point: p });
-    facts.innerHTML = info.facts.length || info.status || info.website ? poiCard(info) : '';
+    const addHours = canAdd(f) && lacksHours(tags) ? addRow('schedule', t('place.add.no_hours'), addLabel(), 'data-edit-hours') : '';
+    facts.innerHTML = info.facts.length || info.status || info.website || addHours ? poiCard(info, { addHours, editHours: canAdd(f) ? (account.loggedIn() ? t('place.add.change') : t('place.add.suggest_change')) : '' }) : '';
     const title = unnamed && (tags.name || tags.brand || info.type);
     if (title) {
       f.properties.name = title;
@@ -223,7 +235,7 @@ export async function showPlace(f, { push = true, fly = true, over = false } = {
       const before = JSON.stringify(regionOf(p));
       lookupRegion(p).then((r) => { if (still() && JSON.stringify(r) !== before) show(tags); });
     }
-    await enrich(tags, p, media, signal);
+    await enrich(tags, p, media, signal, canAdd(f), f.properties);
   } catch { /* Details sind Zugabe */ } finally {
     facts.classList.remove('loading');
   }
@@ -237,6 +249,17 @@ function editCurrentPlace(open = null) {
     osm: { type: { N: 'node', W: 'way', R: 'relation' }[f.properties.osm_type] ?? f.properties.osm_type, id: Number(f.properties.osm_id) },
     tags: f.properties._tags ?? {}, point: f.geometry.coordinates, title: geocode.describe(f).title,
   }, { toast, open }).then(() => { if (state.place === f && f.properties._tags) showPlace(f, { push: false, fly: false, over: !!overState }); });
+}
+
+/** Am Handy stehen nur die wichtigsten Knöpfe da; „Mehr“ oder das Aufziehen des Blatts zeigt alle. */
+export function expandPlaceActions(open = true) {
+  const box = $('[data-view="place"] .actions');
+  box.classList.toggle('open', open);
+  const more = box.querySelector('.actions-more');
+  if (!more) return;
+  more.setAttribute('aria-expanded', String(open));
+  more.title = open ? t('place.actions.less') : t('place.actions.more');
+  more.setAttribute('aria-label', more.title);
 }
 
 /**
@@ -263,30 +286,37 @@ export function paintPlaceActions() {
     ];
   } else {
     list = [
-      // Route, Teilen, Erreichbar, Merken, Bearbeiten – „Als Start“ gibt es in der Routenplanung
+      // Route, Teilen, Merken immer; der Rest (letzter Wert true) am Handy erst ausgeklappt. „Als Start“ gibt es in der Routenplanung
       ['directions', t('place.actions.route'), true, () => enterRoute({ to: wp })],
       // Mit Android Auto verbunden: der Ort geht ans Auto – dort Route, Parkplatz davor und „Los“
-      carLink.connected && ['directions_car', t('place.actions.to_car'), false, () => sendToCar({ type: 'place', point, label, poi: !!wp.poi }, toast)],
+      carLink.connected && ['directions_car', t('place.actions.to_car'), false, () => sendToCar({ type: 'place', point, label, poi: !!wp.poi }, toast), true],
       ['share', t('place.actions.share'), false, () => share({ title: label, text: label, url: () => placeUrl(point, label), geo: { point, name: label } }, toast)],
-      ['radar', t('reach.title'), false, () => openReach({ origin: point, label })],
-      ['streetview', t('place.actions.look_around'), false, () => { closeAll(); dispatchEvent(new CustomEvent('wmap:street', { detail: point })); }],
       [places.find(point) ? 'bookmark_added' : 'bookmark_add', places.find(point) ? t('place.actions.saved') : t('place.actions.save'), false,
         () => togglePlace(f, point, label, f.properties._point ? '' : geocode.describe(f).subtitle)],
+      ['radar', t('reach.title'), false, () => openReach({ origin: point, label }), true],
+      ['streetview', t('place.actions.look_around'), false, () => { closeAll(); dispatchEvent(new CustomEvent('wmap:street', { detail: point })); }, true],
       // OpenStreetMap: Ort aus OSM bearbeiten, am freien Punkt einen neuen eintragen
       f.properties._point
-        ? ['add_business', t('place.actions.add_here'), false, () => addPlace(point, { address: f.properties._address ?? {}, toast })]
-        : f.properties.osm_type && f.properties.osm_id && ['edit_location_alt', t('place.actions.edit'), false, () => editCurrentPlace()],
+        ? ['add_business', t('place.actions.add_here'), false, () => addPlace(point, { address: f.properties._address ?? {}, toast }), true]
+        : f.properties.osm_type && f.properties.osm_id && ['edit_location_alt', t('place.actions.edit'), false, () => editCurrentPlace(), true],
     ];
   }
   const box = $('[data-view="place"] .actions');
-  box.replaceChildren(...list.filter(Boolean).map(([icon, text, primary, fn]) => {
+  box.replaceChildren(...list.filter(Boolean).map(([icon, text, primary, fn, extra]) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `button${primary ? ' primary' : ''}`;
+    b.className = `button${primary ? ' primary' : ''}${extra ? ' extra' : ''}`;
     b.innerHTML = `<span class="msr">${icon}</span> ${esc(text)}`;
     b.addEventListener('click', fn);
     return b;
   }));
+  const first = box.querySelector('.extra');
+  if (first) {
+    const more = Object.assign(document.createElement('button'), { type: 'button', className: 'button actions-more', innerHTML: '<span class="msr">expand_more</span>' });
+    more.addEventListener('click', () => expandPlaceActions(!box.classList.contains('open')));
+    first.before(more);
+    expandPlaceActions(box.classList.contains('open'));
+  }
 }
 
 const HOUSE_M = 40;
@@ -342,7 +372,7 @@ export function showPoint(point, { fly = false, name = '', zoom = null } = {}) {
  * Bild, Kurzbeschreibung aus Wikipedia, bei Tankstellen aktuelle Preise,
  * bei Ladesäulen Stecker und Belegung. Alles optional; was es nicht gibt, bleibt weg.
  */
-async function enrich(tags, point, box, signal) {
+async function enrich(tags, point, box, signal, editable = false, address = {}) {
   // Feste Plätze, damit nichts springt, wenn die Antworten in beliebiger Reihenfolge kommen
   const slot = (cls) => { const el = Object.assign(document.createElement('div'), { className: `media-slot ${cls}` }); box.append(el); return el; };
   const head = slot('slot-head'), food = slot('slot-menu'), strip = slot('slot-photos');
@@ -363,11 +393,19 @@ async function enrich(tags, point, box, signal) {
       if (!signal.aborted && list.length) strip.append(photoStrip(list, own ? t('photos.of_place') : t('photos.nearby')));
     }).catch(() => {}));
   }
-  jobs.push(fetchMenu(tags, { signal }).then((m) => {
-    if (signal.aborted || !m) return;
-    const card = menuCard(m, tags.name);
+  jobs.push(fetchMenu(tags, { signal }).then(async (m) => {
+    if (signal.aborted) return;
+    // Lokal ohne Karte: weder verlinkt noch auf der Website gefunden
+    const site = tags.website ?? tags['contact:website'] ?? tags.url;
+    if (editable && isEatery(tags) && !menuLink(tags) && (m ? m.kind === 'none' : !site)) food.innerHTML = addRow('menu_book', t('place.add.no_menu'), addLabel(), 'data-edit-menu');
+    if (!m) return;
+    // Mehrere Karten (Filialen): Ortsteil und Stadt entscheiden, welche zuerst kommt – notfalls nachgeschlagen
+    const near = m.files?.length > 1 && !address.district ? (await geocode.reverse(point).catch(() => null))?.properties ?? {} : {};
+    if (signal.aborted) return;
+    const where = { ...near, ...address };
+    const card = menuCard(m, tags.name, [tags['addr:suburb'], where.district, where.locality, tags['addr:city'], where.city, tags['addr:street'], where.street].filter(Boolean));
     if (card) food.append(card);
-    let page = m.url ?? tags.website ?? tags['contact:website'] ?? tags.url;
+    let page = m.url ?? site;
     if (page && !/^https?:/i.test(page)) page = `https://${page}`;
     if (m.photos?.length && page && hasPhotos(tags)) strip.prepend(photoStrip(sitePhotos(m.photos, page), t('photos.website'), siteSource(page)));
   }).catch(() => {}));

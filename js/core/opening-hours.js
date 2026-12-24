@@ -4,11 +4,12 @@
  * Zeiten über Mitternacht.
  *
  *   parseHours(oh)               → Regeln oder null (nicht lesbar, z. B. „by appointment“)
- *   planOf(rules, day, ctx)      → { spans: [[von, bis]] in Minuten, rule, holiday, known }
+ *   planOf(rules, day, ctx)      → { spans: [[von, bis]] in Minuten, holiday, known, own }
  *   stateAt(oh, now, ctx)        → { open, always, until, next, nextDay, holiday, eve, guess } oder null
- *   daysFrom(oh, now, ctx, n)    → [{ date, spans, holiday, eve, guess }] ab heute
+ *   daysFrom(oh, now, ctx, n)    → [{ date, spans, holiday, eve, guess, own }] ab heute
  *   ctx: { region, point, tags }
  *
+ * `own`: Eine Regel gilt nur für diesen Tag oder wenige Tage darum („Dec 24“, „2026 Jul 10-24“, „easter“).
  * `known`: Die Angabe sagt etwas zu Feiertagen (PH), nennt den Tag selbst oder ist ohnehin geschlossen. Sonst ist an einem
  * Feiertag offen, was gilt – `guess`: 'closed' (Läden, Ämter, Praxen in Ländern mit Feiertagsruhe) oder 'maybe'.
  */
@@ -197,21 +198,22 @@ function minutes(x, d, point) {
 
 export function planOf(rules, day, { region = null, point = null } = {}) {
   const holiday = holidayOn(day, region);
-  let spans = [], known = false, openEnd = false;
+  let spans = [], known = false, own = false, openEnd = false;
   const mentionsPh = rules.some((r) => r.ph || r.always);
   for (const r of rules) {
     const len = onDay(r, day, holiday);
     if (!len) continue;
-    const own = r.spans.map((x) => {
+    const times = r.spans.map((x) => {
       const a = minutes(x.a, day, point);
       let b = x.b === null ? 1440 : minutes(x.b, day, point);
       if (b <= a) b += 1440;
       return [a, b, x.open];
     });
-    if (!r.more) { spans = []; known = false; }
+    if (!r.more) { spans = []; known = false; own = false; }
     // Eine Regel für genau diese Tage („Dec 24-26“) meint den Feiertag mit
     if (r.dates && len <= 14) known = true;
-    spans = r.off ? [] : [...spans, ...own];
+    if (r.dates && len <= 21) own = true;
+    spans = r.off ? [] : [...spans, ...times];
   }
   spans.sort((a, b) => a[0] - b[0]);
   const out = [];
@@ -219,7 +221,7 @@ export function planOf(rules, day, { region = null, point = null } = {}) {
     if (out.length && a <= out.at(-1)[1]) out.at(-1)[1] = Math.max(out.at(-1)[1], b); else out.push([a, b]);
     if (o) openEnd = true;
   }
-  return { spans: out, holiday, known: known || mentionsPh || !out.length, openEnd };
+  return { spans: out, holiday, known: known || mentionsPh || !out.length, own, openEnd };
 }
 
 /* ── Feiertag ohne Angabe ─────────────────────────────────────────────────── */

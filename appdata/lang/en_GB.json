@@ -2277,6 +2277,21 @@
         "always": "Open 24/7",
         "gone": "Permanently closed",
         "raw": "As text"
+      },
+      "too_long": "Too long for OpenStreetMap (255 characters at most) – please use fewer single days.",
+      "special": {
+        "title": "Single holidays and special days",
+        "hint": "Replaces the hours above, e.g. on Christmas Eve, during holidays or for a short-notice change.",
+        "add": "Another day or period",
+        "day": "Special day",
+        "from": "From",
+        "until": "Until (leave empty for one day)",
+        "repeat": "How often",
+        "once": "this time only",
+        "yearly": "every year",
+        "reset": "Reset",
+        "usual": "as usual",
+        "like_all": "like all holidays"
       }
     },
     "edit": {
@@ -2361,6 +2376,10 @@
         "description": {
           "title": "Description – short and factual, no advertising",
           "placeholder": "e.g. Organic bakery with café, bread from its own sourdough"
+        },
+        "menu": {
+          "title": "Menu – link to the page, PDF or image",
+          "placeholder": "https://…/menu"
         }
       },
       "traits": {
@@ -2435,6 +2454,10 @@
         },
         "hint": "The point is where you long-pressed. Please only enter what really exists – seen on site.",
         "button": "Add"
+      },
+      "only": {
+        "hours": "Opening hours: {name}",
+        "menu": "Menu: {name}"
       }
     },
     "survey": {
@@ -3129,7 +3152,9 @@
       "save": "Save",
       "saved": "Saved",
       "add_here": "Add here",
-      "edit": "Edit"
+      "edit": "Edit",
+      "more": "More",
+      "less": "Less"
     },
     "fuel": {
       "euro": "€",
@@ -3162,6 +3187,14 @@
         "other": "Other"
       },
       "source_ocm": "Source: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "No opening hours known",
+      "no_menu": "No menu known",
+      "add": "Add",
+      "suggest": "Suggest",
+      "change": "Edit",
+      "suggest_change": "Suggest a change"
     }
   },
   "reach": {
@@ -4760,6 +4793,9 @@
     "pdf": {
       "what": "Menus as PDF"
     },
+    "ocr": {
+      "what": "Text recognition in menus"
+    },
     "ocpdb": {
       "what": "Charging stations in Germany",
       "note": "data from the Bundesnetzagentur and operators"
@@ -4926,6 +4962,9 @@
         "Menus right in the app: WMap reads them from the restaurant’s website, PDFs too, with search",
         "Free photos of sights, squares and hiking trails, with author and licence",
         "Restaurants, shops, hotels and museums show photos from their own website; the overview lists all data sources with licences",
+        "Places are clearer on the phone: Route, Share and Save are right there, everything else is under “More” or when you pull the sheet up. If opening hours or the menu (as a link) are missing, you can add or suggest them right there",
+        "Change opening hours in their own dialog, including single holidays, time off and short-notice changes – every year or just this time. The place shows such days up to two months ahead",
+        "Menus as PDF: WMap reads the dishes with sections and search, with the original alongside, and shows how old the menu is. Large menus open in the app too, and with several branches the right one comes first",
         "Fix: In a tour’s chart the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways"
       ],
       "3.1.1": [
@@ -5178,7 +5217,8 @@
       "may_differ": "may differ",
       "add_holidays": "Add holiday hours",
       "checked": "Last checked: {date}",
-      "unchecked": "Last checked: unknown"
+      "unchecked": "Last checked: unknown",
+      "changed": "Different"
     },
     "links": {
       "website": "Website",
@@ -5380,7 +5420,21 @@
     "none": "Nothing found",
     "loading": "Loading menu …",
     "page": "Menu page {n}",
-    "open_file": "Open menu in browser"
+    "open_file": "Open menu in browser",
+    "date": "As of {date}",
+    "old": "possibly outdated",
+    "load": "Load menu ({size})",
+    "dishes": "Dishes",
+    "original": "Original",
+    "from_pdf": "Read automatically from the PDF – the original is authoritative.",
+    "partial": "Read automatically from the PDF, some of it could not be assigned – the original has the full menu.",
+    "experimental": "Experimental",
+    "read": "Recognise dishes",
+    "read_hint": "This menu is only stored as an image. WMap can read the dishes from it on your device: about 5 MB once, takes up to a minute.",
+    "reading": "Recognising dishes …",
+    "recognized": "Read by text recognition: names and ingredients may contain errors and some dishes may be missing – the original is what counts.",
+    "read_failed": "No dishes could be read reliably from this menu – here is the original.",
+    "zoom": "Tap to enlarge"
   },
   "photos": {
     "nearby": "Photos nearby",

@@ -313,6 +313,7 @@ textarea.share-link {
         font-size: var(--fs-100);
         font-weight: 600;
         .msr { font-size: 1rem; }
+        .chip { margin-left: auto; font-weight: 400; }
     }
 }
 
@@ -325,6 +326,7 @@ textarea.share-link {
     th { width: 3rem; text-align: left; font-weight: 500; color: var(--muted); padding: .15rem 0; }
     td { padding: .15rem 0; }
     tr.closed td { color: var(--muted); }
+    tr.later th { white-space: nowrap; padding-right: .6rem; }
     tr.today {
         font-weight: 700;
         th { color: var(--route); }
@@ -392,6 +394,13 @@ textarea.share-link {
     label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
 }
 
+/* Fehlt noch (Öffnungszeiten, Speisekarte): Zeile mit Knopf zum Eintragen */
+.place-add {
+    display: flex; align-items: center; gap: .45rem; margin: 0; padding: .4rem .5rem .4rem .7rem;
+    border: 1px dashed var(--line); border-radius: .65rem; color: var(--muted); font-size: var(--fs-200);
+    > .msr { font-size: 1.2rem; }
+    .chip { margin-left: auto; }
+}
 /* Fotos und Speisekarte (ui/photos.js, app/menu.js) */
 .media-slot { display: contents; &:empty { display: none; } }
 .place-photo { margin: 0; }
@@ -419,16 +428,24 @@ textarea.share-link {
     .menu-peek { padding: 0; border: 0; border-radius: .6rem; overflow: hidden; background: var(--surface-2); cursor: pointer; img { display: block; width: 100%; height: 8rem; object-fit: cover; object-position: top; } }
 }
 .userDialog.menu-view, .userDialog.photo-view { .confirm-actions { display: none; } }
+/* Speisekarte am Rechner: fast das ganze Fenster, Gerichte nebeneinander */
+.userDialog.confirm.menu-view { --uD-max-height: 94dvh; @media (min-width: 701px) { --uD-width: min(84rem, 95vw); --uD-max-width: 95vw; } }
 .menu-view {
-    section { display: grid; gap: .2rem; scroll-margin-top: .5rem; &[hidden] { display: none; } }
+    section { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; scroll-margin-top: .5rem; &[hidden] { display: none; } }
     h3 { margin: .6rem 0 0; font-size: var(--fs-300); }
     .menu-search { width: 100%; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); }
     .menu-tabs {
         display: flex; gap: .35rem; margin-top: .5rem; overflow-x: auto; scrollbar-width: none;
         .chip { flex: none; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); cursor: pointer; }
     }
+    .menu-kind { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .2rem 0 .4rem; }
+    .menu-sheet { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; canvas { max-width: none; cursor: zoom-in; } &.zoomed canvas { cursor: zoom-out; } }
+    .menu-read[hidden], .menu-pages[hidden] { display: none; }
     .menu-pages { display: grid; gap: .6rem; canvas, img { display: block; width: 100%; height: auto; border-radius: .4rem; background: #fff; } }
     .menu-source { margin-top: .5rem; }
+    .menu-read .menu-list, > .uD-main .menu-list { @media (min-width: 701px) { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); column-gap: 1.8rem; } }
+    .menu-trial { display: inline-flex; align-items: center; gap: .25rem; color: var(--muted); font-size: var(--fs-100); .msr { font-size: 1rem; } }
+    .menu-ocr { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin: .3rem 0 .6rem; .menu-source { flex-basis: 100%; margin: 0; } progress { width: 100%; accent-color: var(--route); } }
 }
 .photo-view {
     .photo-pages {

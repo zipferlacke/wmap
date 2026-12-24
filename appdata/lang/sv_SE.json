@@ -2277,6 +2277,21 @@
         "always": "Öppet 24/7",
         "gone": "Permanent stängt",
         "raw": "Som text"
+      },
+      "too_long": "För långt för OpenStreetMap (högst 255 tecken) – ange färre enskilda dagar.",
+      "special": {
+        "title": "Enskilda helgdagar och särskilda dagar",
+        "hint": "Gäller i stället för tiderna ovan, t.ex. på julafton, under semestern eller vid en ändring med kort varsel.",
+        "add": "Annan dag eller period",
+        "day": "Särskild dag",
+        "from": "Från",
+        "until": "Till (lämna tomt för en dag)",
+        "repeat": "Hur ofta",
+        "once": "bara den här gången",
+        "yearly": "varje år",
+        "reset": "Återställ",
+        "usual": "som vanligt",
+        "like_all": "som alla helgdagar"
       }
     },
     "edit": {
@@ -2361,6 +2376,10 @@
         "description": {
           "title": "Beskrivning – kort och saklig, ingen reklam",
           "placeholder": "t.ex. Ekologiskt bageri med café, bröd på egen surdeg"
+        },
+        "menu": {
+          "title": "Meny – länk till sidan, PDF:en eller bilden",
+          "placeholder": "https://…/meny"
         }
       },
       "traits": {
@@ -2435,6 +2454,10 @@
         },
         "hint": "Punkten ligger där du tryckte länge. Lägg bara in det som verkligen finns – sett på plats.",
         "button": "Lägg in"
+      },
+      "only": {
+        "hours": "Öppettider: {name}",
+        "menu": "Meny: {name}"
       }
     },
     "survey": {
@@ -3118,7 +3141,9 @@
       "save": "Spara",
       "saved": "Sparad",
       "add_here": "Lägg till här",
-      "edit": "Redigera"
+      "edit": "Redigera",
+      "more": "Mer",
+      "less": "Mindre"
     },
     "fuel": {
       "euro": "€",
@@ -3151,6 +3176,14 @@
         "other": "Övriga"
       },
       "source_ocm": "Källa: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Inga kända öppettider",
+      "no_menu": "Ingen känd meny",
+      "add": "Lägg till",
+      "suggest": "Föreslå",
+      "change": "Ändra",
+      "suggest_change": "Föreslå en ändring"
     }
   },
   "reach": {
@@ -4689,6 +4722,9 @@
     "pdf": {
       "what": "Menyer som PDF"
     },
+    "ocr": {
+      "what": "Textigenkänning i menyer"
+    },
     "ocpdb": {
       "what": "Laddstationer i Tyskland",
       "note": "data från Bundesnetzagentur och operatörerna"
@@ -4855,6 +4891,9 @@
         "Menyer direkt i appen: WMap läser dem från restaurangens webbplats, även PDF, med sökning",
         "Fria foton av sevärdheter, torg och vandringsleder, med namn och licens",
         "Restauranger, butiker, hotell och museer visar bilder från sin egen webbplats; översikten nämner alla datakällor med licens",
+        "Platser är tydligare i mobilen: Rutt, Dela och Spara syns direkt, resten finns under ”Mer” eller när du drar upp panelen. Saknas öppettider eller menyn (som länk) kan du lägga till eller föreslå dem direkt där",
+        "Ändra öppettider i en egen dialogruta, även för enskilda helgdagar, semester och ändringar med kort varsel – varje år eller bara den här gången. Platsen visar sådana dagar upp till två månader framåt",
+        "Menyer som PDF: WMap läser ut rätterna med avsnitt och sökning, originalet finns bredvid, och du ser hur gammal menyn är. Även stora menyer öppnas i appen; vid flera filialer kommer rätt meny först",
         "Rättning: I diagrammet för en tur hamnade värderutan fel efter rullning, och hela sidan gick att skjuta i sidled"
       ],
       "3.1.1": [
@@ -5107,7 +5146,8 @@
       "may_differ": "kan avvika",
       "add_holidays": "Lägg till helgdagar",
       "checked": "Senast kontrollerat: {date}",
-      "unchecked": "Senast kontrollerat: okänt"
+      "unchecked": "Senast kontrollerat: okänt",
+      "changed": "Avvikande"
     },
     "links": {
       "website": "Webbplats",
@@ -5309,7 +5349,21 @@
     "none": "Inget hittades",
     "loading": "Menyn laddas …",
     "page": "Meny sida {n}",
-    "open_file": "Öppna menyn i webbläsaren"
+    "open_file": "Öppna menyn i webbläsaren",
+    "date": "Från {date}",
+    "old": "kanske inaktuell",
+    "load": "Hämta menyn ({size})",
+    "dishes": "Rätter",
+    "original": "Original",
+    "from_pdf": "Läst automatiskt från PDF:en – originalet gäller.",
+    "partial": "Läst automatiskt från PDF:en, en del gick inte att tolka – hela menyn finns i originalet.",
+    "experimental": "Experimentell",
+    "read": "Känn igen rätter",
+    "read_hint": "Den här menyn är bara sparad som bild. WMap kan läsa rätterna på din enhet: cirka 5 MB en gång, tar upp till en minut.",
+    "reading": "Rätterna känns igen …",
+    "recognized": "Läst med textigenkänning: namn och ingredienser kan innehålla fel och enstaka rätter kan saknas – originalet gäller.",
+    "read_failed": "Inga rätter kunde läsas säkert – här är originalet.",
+    "zoom": "Tryck för att förstora"
   },
   "photos": {
     "nearby": "Foton från omgivningen",

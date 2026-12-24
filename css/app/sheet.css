@@ -124,6 +124,18 @@
     gap: .5rem;
 }
 
+/* Am Handy nur Route, Teilen, Merken – der Rest ausgeklappt (app/place.js expandPlaceActions) */
+.actions-more { display: none; }
+@media (max-width: 700px) {
+    .actions:not(.open) .extra { display: none; }
+    .actions-more {
+        display: inline-flex;
+        margin-left: auto;
+        .msr { transition: rotate .2s; }
+        &[aria-expanded="true"] .msr { rotate: 180deg; }
+    }
+}
+
 /* „In der Nähe“: Überschrift und Chips mit demselben Abstand wie im Dialog –
    die Überschrift rückt per negativem Rand an die Chips heran */
 .nearby-wrap {

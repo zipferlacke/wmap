@@ -2392,6 +2392,21 @@
         "always": "Czynne 24/7",
         "gone": "Zamknięte na stałe",
         "raw": "Jako tekst"
+      },
+      "too_long": "Za długie dla OpenStreetMap (maks. 255 znaków) – podaj mniej pojedynczych dni.",
+      "special": {
+        "title": "Poszczególne święta i dni szczególne",
+        "hint": "Obowiązuje zamiast godzin powyżej, np. w Wigilię, podczas urlopu lub przy nagłej zmianie.",
+        "add": "Inny dzień lub okres",
+        "day": "Dzień szczególny",
+        "from": "Od",
+        "until": "Do (puste dla jednego dnia)",
+        "repeat": "Jak często",
+        "once": "tylko tym razem",
+        "yearly": "co roku",
+        "reset": "Resetuj",
+        "usual": "jak zwykle",
+        "like_all": "jak wszystkie święta"
       }
     },
     "edit": {
@@ -2476,6 +2491,10 @@
         "description": {
           "title": "Opis – krótki i rzeczowy, bez reklamy",
           "placeholder": "np. Piekarnia ekologiczna z kawiarnią, chleb na własnym zakwasie"
+        },
+        "menu": {
+          "title": "Menu – link do strony, pliku PDF lub zdjęcia",
+          "placeholder": "https://…/menu"
         }
       },
       "traits": {
@@ -2550,6 +2569,10 @@
         },
         "hint": "Punkt znajdzie się tam, gdzie długo naciskasz. Dodawaj tylko to, co naprawdę istnieje – widziane na miejscu.",
         "button": "Dodaj"
+      },
+      "only": {
+        "hours": "Godziny otwarcia: {name}",
+        "menu": "Menu: {name}"
       }
     },
     "survey": {
@@ -3246,7 +3269,9 @@
       "save": "Zapamiętaj",
       "saved": "Zapamiętano",
       "add_here": "Dodaj tutaj",
-      "edit": "Edytuj"
+      "edit": "Edytuj",
+      "more": "Więcej",
+      "less": "Mniej"
     },
     "fuel": {
       "euro": "€",
@@ -3279,6 +3304,14 @@
         "other": "Inne"
       },
       "source_ocm": "Źródło: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Brak godzin otwarcia",
+      "no_menu": "Brak menu",
+      "add": "Dodaj",
+      "suggest": "Zaproponuj",
+      "change": "Zmień",
+      "suggest_change": "Zaproponuj zmianę"
     }
   },
   "reach": {
@@ -4871,6 +4904,9 @@
     "pdf": {
       "what": "Menu w formacie PDF"
     },
+    "ocr": {
+      "what": "Rozpoznawanie tekstu w menu"
+    },
     "ocpdb": {
       "what": "Stacje ładowania w Niemczech",
       "note": "dane Bundesnetzagentur i operatorów"
@@ -5037,6 +5073,9 @@
         "Menu restauracji w aplikacji: WMap czyta je ze strony restauracji, także PDF, z wyszukiwaniem",
         "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją",
         "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony; przegląd wymienia wszystkie źródła danych z licencjami",
+        "Miejsca są czytelniejsze na telefonie: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta znajduje się pod „Więcej” lub po podciągnięciu panelu. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
+        "Zmiana godzin otwarcia w osobnym oknie, także dla poszczególnych świąt, urlopu i nagłych zmian – co roku lub tylko tym razem. Miejsce pokazuje takie dni do dwóch miesięcy naprzód",
+        "Menu w PDF: WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze",
         "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki"
       ],
       "3.1.1": [
@@ -5301,7 +5340,8 @@
       "may_differ": "może się różnić",
       "add_holidays": "Dodaj święta",
       "checked": "Ostatnio sprawdzone: {date}",
-      "unchecked": "Ostatnio sprawdzone: brak danych"
+      "unchecked": "Ostatnio sprawdzone: brak danych",
+      "changed": "Wyjątek"
     },
     "links": {
       "website": "Strona internetowa",
@@ -5503,7 +5543,21 @@
     "none": "Nic nie znaleziono",
     "loading": "Ładowanie menu …",
     "page": "Strona {n} menu",
-    "open_file": "Otwórz menu w przeglądarce"
+    "open_file": "Otwórz menu w przeglądarce",
+    "date": "Stan na {date}",
+    "old": "może być nieaktualne",
+    "load": "Wczytaj menu ({size})",
+    "dishes": "Dania",
+    "original": "Oryginał",
+    "from_pdf": "Odczytane automatycznie z PDF – wiążący jest oryginał.",
+    "partial": "Odczytane automatycznie z PDF, części nie udało się przypisać – pełne menu jest w oryginale.",
+    "experimental": "Eksperymentalne",
+    "read": "Rozpoznaj dania",
+    "read_hint": "To menu jest zapisane tylko jako obraz. WMap może odczytać dania na twoim urządzeniu: jednorazowo ok. 5 MB, trwa do minuty.",
+    "reading": "Rozpoznawanie dań …",
+    "recognized": "Odczytano przez rozpoznawanie tekstu: nazwy i składniki mogą zawierać błędy, niektórych dań może brakować – obowiązuje oryginał.",
+    "read_failed": "Nie udało się pewnie odczytać dań z tego menu – oto oryginał.",
+    "zoom": "Dotknij, aby powiększyć"
   },
   "photos": {
     "nearby": "Zdjęcia z okolicy",
