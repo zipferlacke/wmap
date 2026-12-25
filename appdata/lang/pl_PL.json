@@ -5084,7 +5084,8 @@
         "Miejsca są czytelniejsze: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta kryje się za strzałką. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
         "Zmiana godzin otwarcia w osobnym oknie, także dla poszczególnych świąt, urlopu i nagłych zmian – co roku lub tylko tym razem. Miejsce pokazuje takie dni do dwóch miesięcy naprzód",
         "Menu w PDF (eksperymentalnie): WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze. Jeśli menu jest tylko obrazem, WMap rozpoznaje tekst na twoim urządzeniu",
-        "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki"
+        "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki",
+        "Poprawka: aktualizacja czasem kończyła się błędem wczytywania, chociaż nowa wersja była już gotowa"
       ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",

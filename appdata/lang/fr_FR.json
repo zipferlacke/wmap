@@ -5002,7 +5002,8 @@
         "Les lieux sont plus clairs : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve derrière la flèche. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
         "Modifier les horaires dans une fenêtre dédiée, y compris pour certains jours fériés, les congés et les changements de dernière minute – chaque année ou cette fois seulement. Le lieu affiche ces jours jusqu’à deux mois à l’avance",
         "Cartes en PDF (expérimental) : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier. Si la carte n’est qu’une image, WMap reconnaît le texte sur ton appareil",
-        "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté"
+        "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté",
+        "Correction : « Mettre à jour » échouait parfois au chargement alors que la nouvelle version était prête"
       ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",

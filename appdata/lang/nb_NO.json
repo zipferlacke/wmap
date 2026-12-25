@@ -4873,7 +4873,8 @@
         "Steder er mer oversiktlige: Rute, Del og Lagre står der med en gang, resten finnes bak pilen. Mangler åpningstider eller menyen (som lenke), kan du legge dem til eller foreslå dem der",
         "Endre åpningstider i en egen dialog, også for enkelte helligdager, ferie og endringer på kort varsel – hvert år eller bare denne gangen. Stedet viser slike dager opptil to måneder frem",
         "Menyer som PDF (eksperimentelt): WMap leser ut rettene med avsnitt og søk, originalen står ved siden av, og du ser hvor gammel menyen er. Store menyer åpnes også i appen; ved flere avdelinger kommer den riktige først. Er menyen bare et bilde, gjenkjenner WMap teksten på enheten din",
-        "Rettelse: I diagrammet for en tur sto verdiboksen på feil sted etter rulling, og hele siden kunne skyves sidelengs"
+        "Rettelse: I diagrammet for en tur sto verdiboksen på feil sted etter rulling, og hele siden kunne skyves sidelengs",
+        "Fikset: Oppdateringen stoppet noen ganger med en lastefeil, selv om den nye versjonen var klar"
       ],
       "3.1.1": [
         "Kun Tyskland: buss og tog fra tre kilder – avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; faller én ut, tar den neste over",

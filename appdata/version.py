@@ -14,6 +14,8 @@ Ziele:
                                 BUILD – Prüfsumme über alle Dateien aus sw-files.json:
                                 ändert sich eine Datei bei gleicher Nummer, ist es
                                 trotzdem ein neuer Service Worker mit eigenem Speicher
+    sw-app.js                   derselbe BUILD: Ändert sich nur das eingebundene sw.js, startet Chromium
+                                den neuen Service Worker beim Update nicht („ServiceWorker cannot be started“)
     appdata/lang/languages.json welche Sprachen es gibt (eine Datei je Sprache im selben Ordner)
     appdata/sw-files.json       was der Service Worker vorab lädt (alle Dateien,
                                 die die Seiten über import/@import/url()/src/href
@@ -52,6 +54,13 @@ TARGETS = [
 ]
 
 
+# Wo BUILD steht – beide müssen sich mit jeder Fassung ändern (siehe oben)
+BUILD = {
+    'sw.js': r"(const BUILD = ')([^']*)(')",
+    'sw-app.js': r'(\n// Stand: )(\S+)(\n)',
+}
+
+
 # Seiten und was sonst ohne Verweis gebraucht wird (Manifest, Symbole, Neuigkeiten)
 EXTRA = ['./', 'appdata/manifest.json', 'appdata/messages.json', 'appdata/logo.svg', 'appdata/logo.png',
          'appdata/wmap-192.png', 'appdata/wmap-512.png', 'appdata/wmap-maskable-192.png']
@@ -88,8 +97,8 @@ def app_files():
                 if os.path.isfile(target) and ROOT in target.parents:
                     todo.append(target)
     files = sorted(str(p.relative_to(ROOT)) for p in seen)
-    # sw.js selbst nicht: Es trägt BUILD, die Prüfsumme über diese Liste
-    files = [x for x in files if not x.startswith(('test/', 'src-tauri/', 'bEnd/')) and x != 'sw.js']
+    # sw.js und sw-app.js selbst nicht: Sie tragen BUILD, die Prüfsumme über diese Liste
+    files = [x for x in files if not x.startswith(('test/', 'src-tauri/', 'bEnd/')) and x not in BUILD]
     lang = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'appdata/lang').glob('*.json'))
     return EXTRA + lang + [x for x in files if x not in EXTRA and x not in lang]
 
@@ -158,24 +167,24 @@ def write_files(check, hashes, build):
     return f'{LIST}: Dateiliste neu'
 
 
-BUILD = r"(const BUILD = ')([^']*)(')"
-
-
 def write_build(check, build):
-    """BUILD in sw.js – ändert sich eine Datei bei gleicher Nummer, ist es trotzdem ein neuer Service Worker"""
+    """BUILD in sw.js und sw-app.js – ändert sich eine Datei bei gleicher Nummer, ist es trotzdem ein neuer Service Worker"""
     # Im Export von git-release fehlt libs/wuefl-libs – dort lässt sich nichts prüfen
     if check and not (ROOT / LIBS).is_dir():
-        return None
-    path = ROOT / 'sw.js'
-    text = path.read_text(encoding='utf-8')
-    m = re.search(BUILD, text)
-    if not m:
-        sys.exit('sw.js: BUILD nicht gefunden')
-    if m.group(2) == build:
-        return None
-    if not check:
-        path.write_text(text[:m.start(2)] + build + text[m.end(2):], encoding='utf-8')
-    return f'sw.js: Stand {m.group(2)} → {build}'
+        return []
+    off = []
+    for rel, pattern in BUILD.items():
+        path = ROOT / rel
+        text = path.read_text(encoding='utf-8')
+        m = re.search(pattern, text)
+        if not m:
+            sys.exit(f'{rel}: BUILD nicht gefunden')
+        if m.group(2) == build:
+            continue
+        if not check:
+            path.write_text(text[:m.start(2)] + build + text[m.end(2):], encoding='utf-8')
+        off.append(f'{rel}: Stand {m.group(2)} → {build}')
+    return off
 
 
 def main():
@@ -203,9 +212,7 @@ def main():
     files = write_files(check, hashes, build)
     if files:
         off.append(files)
-    stand = write_build(check, build)
-    if stand:
-        off.append(stand)
+    off += write_build(check, build)
     if not off:
         print(f'Version {version} steht überall.')
         return 0

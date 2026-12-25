@@ -4902,7 +4902,8 @@
         "Platser är tydligare: Rutt, Dela och Spara syns direkt, resten finns bakom pilen. Saknas öppettider eller menyn (som länk) kan du lägga till eller föreslå dem direkt där",
         "Ändra öppettider i en egen dialogruta, även för enskilda helgdagar, semester och ändringar med kort varsel – varje år eller bara den här gången. Platsen visar sådana dagar upp till två månader framåt",
         "Menyer som PDF (experimentellt): WMap läser ut rätterna med avsnitt och sökning, originalet finns bredvid, och du ser hur gammal menyn är. Även stora menyer öppnas i appen; vid flera filialer kommer rätt meny först. Är menyn bara en bild känner WMap igen texten på din enhet",
-        "Rättning: I diagrammet för en tur hamnade värderutan fel efter rullning, och hela sidan gick att skjuta i sidled"
+        "Rättning: I diagrammet för en tur hamnade värderutan fel efter rullning, och hela sidan gick att skjuta i sidled",
+        "Åtgärdat: Uppdateringen avbröts ibland med ett laddningsfel, trots att den nya versionen var klar"
       ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",

@@ -4926,7 +4926,8 @@
         "Steder er mere overskuelige: Rute, Del og Gem står der med det samme, resten findes bag pilen. Mangler åbningstider eller menukortet (som link), kan du tilføje eller foreslå dem med det samme",
         "Ret åbningstider i en egen dialog, også for enkelte helligdage, ferie og ændringer med kort varsel – hvert år eller kun denne gang. Stedet viser sådanne dage op til to måneder frem",
         "Menukort som PDF (eksperimentelt): WMap læser retterne med afsnit og søgning, originalen står ved siden af, og du ser, hvor gammelt kortet er. Store menukort åbner også i appen; ved flere afdelinger kommer det rigtige først. Er kortet kun et billede, genkender WMap teksten på din enhed",
-        "Rettelse: I diagrammet for en tur stod værdiboksen det forkerte sted efter rulning, og hele siden kunne skubbes sidelæns"
+        "Rettelse: I diagrammet for en tur stod værdiboksen det forkerte sted efter rulning, og hele siden kunne skubbes sidelæns",
+        "Rettet: Opdateringen stoppede nogle gange med en indlæsningsfejl, selvom den nye version var klar"
       ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",

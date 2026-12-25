@@ -2101,6 +2101,10 @@ Was die Karte betrifft (Datensparmodus), gilt beim nächsten Öffnen der Karte.
   die neue gilt ab dem nächsten Start (Alt und Neu mischen sich nie). Nur
   `appdata/messages.json` kommt immer erst aus dem Netz (sie sagt, ob es
   Neues gibt), `bEnd/` nur aus dem Netz.
+- **`sw-app.js` trägt denselben Stand wie `sw.js`** (`// Stand: …`, von
+  `appdata/version.py`): Ändert sich nur das eingebundene `sw.js`, startet
+  Chromium den neuen Service Worker beim Update nicht („ServiceWorker cannot be
+  started“).
 - **Updates** (`js/ui/news.js`, nur mit Netz): Ist im `changelog` eine
   neuere Version, fragt ein Popup „Aktualisieren“ oder „Später“ (dann erst beim
   nächsten Start wieder). Nach „Aktualisieren“ gehen die Knöpfe weg, es zeigt

@@ -34,7 +34,8 @@
                 "Orte übersichtlicher: Route, Teilen und Merken stehen direkt da, alles Weitere hinter dem Pfeil. Fehlen Öffnungszeiten oder die Speisekarte (als Link), kannst du sie gleich dort eintragen oder vorschlagen",
                 "Öffnungszeiten ändern in einem eigenen Dialog, auch für einzelne Feiertage, Urlaub und kurzfristige Änderungen – jedes Jahr oder nur dieses Mal. Der Ort zeigt solche Tage bis zwei Monate im Voraus",
                 "Speisekarten als PDF (experimentell): WMap liest die Gerichte mit Abschnitten und Suche heraus, das Original steht daneben; ist die Karte nur ein Bild, erkennt WMap den Text auf deinem Gerät. Dazu steht, von wann die Karte ist. Auch große Karten öffnen in der App, bei mehreren Filialen die passende zuerst",
-                "Fix: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben"
+                "Fix: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben",
+                "Fix: „Aktualisieren“ brach manchmal mit „Das Laden hat nicht geklappt“ ab, obwohl die neue Version bereitlag"
             ]
         },
         {
