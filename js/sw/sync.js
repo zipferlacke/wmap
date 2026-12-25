@@ -47,7 +47,7 @@ function track(p) {
 }
 const anyJob = () => Promise.allSettled([...jobs]);
 
-/** Sprachdatei: erst aus dem Speicher dieser Fassung, damit es ohne Netz geht (auf localhost wie sw.js erst das Netz) */
+/** Sprachdatei: erst aus dem Speicher dieser Fassung, damit es ohne Netz geht (auf localhost wie sw-app.js erst das Netz) */
 async function readLang(code) {
   const url = new URL(`../../appdata/lang/${code}.json`, import.meta.url).href;
   const net = () => fetch(url).then((res) => (res.ok ? res.json() : null)).catch(() => null);

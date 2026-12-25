@@ -4,7 +4,7 @@
  * 10 Tagen weg) bleiben sie und lassen sich neu laden.
  *
  *   Liste         localStorage „wmap.areas“: Name, Form, Detail, Größe, Stand
- *   Kacheln       Cache „wmap-area-<id>-<Zeit>“ – sw.js liefert daraus, auch
+ *   Kacheln       Cache „wmap-area-<id>-<Zeit>“ – sw-app.js liefert daraus, auch
  *                 wenn OpenFreeMap inzwischen eine neue Kartenversion hat
  *   Laden         in Stapeln über den Service Worker; bricht es ab (Seite zu,
  *                 Netz weg), geht es mit „Weiter laden“ dort weiter

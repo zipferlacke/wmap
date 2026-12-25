@@ -8,7 +8,7 @@
  *               – `text` Absatz oder Liste von Absätzen (HTML erlaubt), jede
  *               Nachricht einmal, nur zwischen `from` und `until` (Datum)
  *
- * Updates (nur mit Netz – messages.json kommt dann frisch vom Server, sw.js):
+ * Updates (nur mit Netz – messages.json kommt dann frisch vom Server, sw-app.js):
  *
  *   neuere Version im changelog   Popup „Neue Version verfügbar“: Aktualisieren
  *                                 oder Später (fragt erst beim nächsten Start
@@ -24,18 +24,18 @@
  *                                 die installierte
  *                                 älter: Hinweis „App aktualisieren“ mit Link
  *                                 (Play Store bzw. wuefl.de), „Später“ geht. Die
- *                                 neue Oberfläche kommt so lange nicht – der neue
- *                                 Service Worker installiert sich in einer älteren
- *                                 App nicht (sw.js appCurrent). Die neue App
+ *                                 neue Oberfläche kommt so lange nicht: Der Service
+ *                                 Worker lädt sie in einer älteren App nicht
+ *                                 (sw-app.js appTooOld). Die neue App
  *                                 muss also vor der Oberfläche zu haben sein
  *   minAppVersion                 ist die App selbst älter (Tauri-Teil, native.js
  *                                 appVersion): gesperrt – sichern (Ordner bzw.
  *                                 ZIP), dann Play Store bzw. wuefl.de; der
  *                                 Service Worker hilft da nicht
  *
- * Aktualisieren: Die Knöpfe gehen weg, das Popup zeigt den Ladebalken. Der neue Service Worker lädt beim Installieren
- * alles und meldet den Fortschritt (sw.js „update-progress“) – läuft das schon im Hintergrund, steht der Balken gleich
- * dort –, dann wird er aktiv, die Seite lädt neu. Scheitert das Laden, bleibt alles, wie es ist, und die Knöpfe kommen wieder.
+ * Aktualisieren: Die Knöpfe gehen weg, das Popup zeigt den Ladebalken. Der Service Worker lädt und prüft die neue
+ * Fassung und meldet den Fortschritt (sw-app.js „update-progress“) – läuft das schon im Hintergrund, steht der Balken
+ * gleich dort –, dann schaltet er um, die Seite lädt neu. Scheitert das Laden, bleibt alles, wie es ist, und die Knöpfe kommen wieder.
  *
  * In anderen Sprachen stehen die Texte unter „news“ in der Sprachdatei: `welcome.text` [Absätze], `changes` { Version: [Punkte] },
  * `messages` { id: { title, text } }. Was dort fehlt, bleibt so, wie es in messages.json steht.
@@ -76,7 +76,7 @@ export function compareVersions(a, b) {
 
 let loaded = null;
 /**
- * messages.json vom Server – ohne Netz die gespeicherte (dann `offline: true`, sw.js). Geholt über messages.php:
+ * messages.json vom Server – ohne Netz die gespeicherte (dann `offline: true`, sw-app.js). Geholt über messages.php:
  * Es liefert dieselbe Datei und zählt dabei den Seitenaufruf (bEnd/stats.php „Zugriffe“). Ohne PHP (Kopie der
  * Dateien auf einem einfachen Server) oder wenn es scheitert: die Datei selbst.
  */
@@ -101,7 +101,7 @@ const session = {
  * zeigen (nur die Karte beim normalen Start); das Banner kommt immer.
  */
 /**
- * Laufende Version: vom Service Worker (sw.js VERSION) – sie gehört zu den Dateien in seinem Speicher, auch wenn ein
+ * Laufende Version: vom Service Worker (sw-app.js version) – sie gehört zu den Dateien in seinem Speicher, auch wenn ein
  * Update halb kaputt ist. Ohne ihn (erster Besuch, localhost ohne SW): config.js.
  */
 export async function runningVersion() {
@@ -285,12 +285,6 @@ async function underway() {
   return !!recorder.active;
 }
 
-/** Steht eine neuere Nummer an? Die kommt nur über „Aktualisieren“ (data/offline.js freshOnOpen) */
-export async function versionOffered() {
-  const latest = (await load())?.changelog?.[0]?.version;
-  return !!latest && compareVersions(await runningVersion(), latest) < 0;
-}
-
 /** Neue Oberfläche: „Neue Version verfügbar“ (mit Später) bzw. zwingend; nach „Aktualisieren“ nur noch der Ladebalken */
 async function uiUpdate(latest, { forced, current = APP_VERSION }) {
   await whenFree();
@@ -314,10 +308,7 @@ async function uiUpdate(latest, { forced, current = APP_VERSION }) {
       text.textContent = t('news.update.loading', { version: latest ?? '' });
       bar.hidden = false;
       status(dlg, t('news.update.moment'));
-      // Passt auf dem Server nicht alles zur neuen Fassung (Upload unvollständig), installiert sie sich nicht (sw.js)
-      let unavailable = false;
       const onProgress = (e) => {
-        if (e.data?.type === 'update-unavailable') unavailable = true;
         if (e.data?.type !== 'update-progress' || !e.data.total) return;
         const pct = Math.round((e.data.done / e.data.total) * 100);
         bar.setAttribute('aria-valuenow', pct);
@@ -325,12 +316,14 @@ async function uiUpdate(latest, { forced, current = APP_VERSION }) {
         status(dlg, t('news.update.percent', { pct }));
       };
       navigator.serviceWorker?.addEventListener('message', onProgress);
-      if (!await applyUpdate()) {
+      const r = await applyUpdate();
+      if (r) {
         navigator.serviceWorker?.removeEventListener('message', onProgress);
         actions.style.display = '';
         text.textContent = before;
         bar.hidden = true;
-        status(dlg, t(unavailable ? 'news.update.unavailable' : 'news.update.failed'));
+        // Passt auf dem Server nicht alles zusammen (Upload unvollständig), kommt die neue Fassung nicht (sw-app.js)
+        status(dlg, r.state === 'unavailable' ? t('news.update.unavailable') : `${t('news.update.failed')}${r.why ? ` (${r.why})` : ''}`);
       }
       return false;
     },
@@ -338,42 +331,22 @@ async function uiUpdate(latest, { forced, current = APP_VERSION }) {
 }
 
 /**
- * Neuen Service Worker aktiv machen und neu laden → true, wenn neu geladen wird. Gibt es keinen neuen (sw.js nicht
- * geändert?), die gespeicherte Oberfläche verwerfen – dann kommt sie frisch. Scheitert das Laden (kein Netz,
- * Abbruch): false – die gespeicherte Oberfläche bleibt, ohne sie ginge offline nichts mehr.
+ * Neueste Fassung laden, prüfen, umschalten und neu laden (core/updater.js, sw-app.js) → null, wenn neu geladen wird.
+ * Klappt es nicht (kein Netz, Upload unvollständig …): { state, why? } – die gespeicherte Fassung bleibt.
  */
 export async function applyUpdate() {
   session.set(UPDATED, '1');
-  const failed = () => { session.set(UPDATED, null); return false; };
-  const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
-  if (reg) {
-    // Ohne Netz: Was schon fertig geladen wartet, geht trotzdem
-    try { await reg.update(); } catch { if (!reg.waiting && !reg.installing) return failed(); }
-    const loading = reg.installing;
-    const worker = reg.waiting ?? await installed(loading, 120000);
-    if (worker) {
-      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
-      worker.postMessage({ type: 'skip-waiting' });
-      setTimeout(() => location.reload(), 10000);
-      return true;
-    }
-    if (loading) return failed();
-  }
-  try { for (const k of await caches.keys()) if (k.startsWith('wmap-app-')) await caches.delete(k); } catch { /* gesperrt */ }
-  location.reload();
-  return true;
-}
-
-/** Wartet, bis ein Service Worker fertig installiert ist → er oder null */
-function installed(worker, ms) {
-  if (!worker) return Promise.resolve(null);
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(null), ms);
-    worker.addEventListener('statechange', () => {
-      if (worker.state === 'installed') { clearTimeout(timer); resolve(worker); }
-      if (worker.state === 'redundant') { clearTimeout(timer); resolve(null); }
-    });
-  });
+  const up = window.wmapUpdater;
+  const r = await up.update().catch((err) => ({ state: 'failed', why: err?.message }));
+  if (r.state === 'ready') { await up.apply(); return null; }
+  // Die Neuigkeiten nennen schon eine neue Nummer, die Dateiliste noch nicht: Der Upload läuft
+  const latest = (await load())?.changelog?.[0]?.version;
+  const own = r.state === 'none' ? await up.version() : null;
+  if (own && latest && compareVersions(own.version, latest) < 0) { session.set(UPDATED, null); return { state: 'unavailable' }; }
+  // Sonst läuft schon die neueste (oder es gibt keinen Service Worker): Dann ist nur die Seite von vorhin
+  if (r.state === 'none') { location.reload(); return null; }
+  session.set(UPDATED, null);
+  return r;
 }
 
 const STORE = 'https://play.google.com/store/apps/details?id=de.wuefl.wmap';
@@ -388,7 +361,7 @@ const openStore = (android) => {
 
 /**
  * Es gibt eine neuere App (Tauri-Teil) als die installierte: Hinweis mit Link, „Später“ geht. Die neue
- * Oberfläche kommt erst nach dem Update der App (sw.js appCurrent).
+ * Oberfläche kommt erst nach dem Update der App (sw-app.js appTooOld).
  */
 function appHint(app, want) {
   const android = /Android/i.test(navigator.userAgent);

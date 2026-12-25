@@ -21,45 +21,34 @@ export const offlineSetting = {
 };
 
 /*
- * Neue Fassung gleich beim Öffnen: Bei gleicher Versionsnummer (nur geänderte Dateien) wartete sie still, bis alle
- * WMap-Tabs zu waren – Neu laden reichte nicht, auf dev sah man lange die alte. Jetzt: Wartet beim Öffnen eine
- * (oder wird sie in den ersten 20 s fertig) und hat man noch nichts angefasst, wird sie aktiv und die Seite lädt
- * einmal neu. Danach wie bisher (sw.js): Mitten im Arbeiten springt nichts.
+ * Neue Fassung gleich beim Öffnen: Ist bei gleicher Versionsnummer nur der Hashwert neu, fragt niemand nach
+ * „Aktualisieren“ (ui/news.js). Liegt beim Öffnen so eine bereit (oder wird sie in den ersten 20 s fertig) und hat man
+ * noch nichts angefasst, wird sie genommen und die Seite lädt einmal neu. Sonst gilt sie ab dem nächsten Start
+ * (sw-app.js): Mitten im Arbeiten springt nichts.
  */
 const FRESH_MS = 20000;
 let touched = false;
 for (const t of ['pointerdown', 'keydown', 'wheel']) addEventListener(t, () => { touched = true; }, { once: true, capture: true, passive: true });
 
 async function freshOnOpen() {
-  // Nicht im Kreis: höchstens einmal je Minute
-  try { if (Date.now() - Number(sessionStorage.getItem('wmap.fresh') ?? 0) < 60000) return; } catch { return; }
-  const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
-  // Allererster Besuch: Die erste Fassung wird ohnehin sofort aktiv
-  if (!reg?.active) return;
-  const take = async (w) => {
-    if (!w || touched || performance.now() > FRESH_MS) return;
-    // Neue Nummer: die kommt nur über „Aktualisieren“ (ui/news.js)
-    const { versionOffered } = await import('../ui/news.js');
-    if (await versionOffered() || touched) return;
-    try { sessionStorage.setItem('wmap.fresh', String(Date.now())); } catch { return; }
-    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
-    w.postMessage({ type: 'skip-waiting' });
+  const up = window.wmapUpdater;
+  const take = async () => {
+    if (touched || performance.now() > FRESH_MS) return;
+    // Nicht im Kreis: höchstens einmal je Minute
+    try {
+      if (Date.now() - Number(sessionStorage.getItem('wmap.fresh') ?? 0) < 60000) return;
+      sessionStorage.setItem('wmap.fresh', String(Date.now()));
+    } catch { return; }
+    up.apply();
   };
-  if (reg.waiting) { take(reg.waiting); return; }
-  reg.addEventListener('updatefound', () => {
-    const w = reg.installing;
-    w?.addEventListener('statechange', () => { if (w.state === 'installed') take(w); });
-  });
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.type === 'update-ready' && e.data.same) take(); });
+  const v = await up?.version();
+  // Neue Nummer: die kommt nur über „Aktualisieren“ (ui/news.js)
+  if (v?.next && v.next.version === v.version) take();
 }
 
 export async function registerOffline() {
   if (!('serviceWorker' in navigator)) return;
-  // Ein neuer Service Worker fragt vor dem Installieren, wie alt die App (Tauri-Teil) ist (sw.js appCurrent) –
-  // im Browser: null
-  navigator.serviceWorker.addEventListener('message', (e) => {
-    if (e.data?.type !== 'app-version' || !e.ports?.[0]) return;
-    Promise.resolve(window.__TAURI__?.app?.getVersion?.() ?? null).catch(() => null).then((v) => e.ports[0].postMessage(v));
-  });
   // Erst die Seite: Beim allerersten Besuch lädt der Service Worker alle
   // Dateien in seinen Speicher – das soll nicht mit dem Aufbau der Seite um
   // die Leitung streiten. Ist er schon da, kostet das Anmelden nichts
@@ -68,10 +57,9 @@ export async function registerOffline() {
     await new Promise((r) => setTimeout(r, 1500));
   }
   try {
-    // Als Modul mit dem Abgleich (sw-app.js); kann der Browser das nicht, sw.js allein. `updateViaCache: 'none'`:
-    // auch die eingebundenen Dateien beim Prüfen auf Updates frisch holen, nicht aus dem HTTP-Cache
-    await navigator.serviceWorker.register('./sw-app.js', { type: 'module', updateViaCache: 'none' })
-      .catch(() => navigator.serviceWorker.register('./sw.js'));
+    // `updateViaCache: 'none'`: auch die eingebundenen Dateien beim Prüfen frisch holen, nicht aus dem HTTP-Cache. Kann
+    // der Browser keinen Service Worker als Modul (Firefox vor 147), gibt es keinen: Dann geht WMap dort nur mit Netz
+    await navigator.serviceWorker.register('./sw-app.js', { type: 'module', updateViaCache: 'none' });
     freshOnOpen();
     const reg = await navigator.serviceWorker.ready;
     // Was schon geladen ist, bevor der Service Worker mitlesen konnte
@@ -203,7 +191,7 @@ async function prefetchHere(urls, tiles, onProgress) {
 
 /* ── Was für Navigationen vorgeladen ist (Übersicht, Seite „Offline“) ─────── */
 
-const TILE_CACHE = 'wmap-tiles-v1';     // Namen wie in sw.js
+const TILE_CACHE = 'wmap-tiles-v1';     // Namen wie in sw-app.js
 const NAV_CACHE = 'wmap-nav-';
 /** So viele Tage bleibt eine vorgeladene Navigation, dann löscht sie der Service Worker */
 export const NAV_DAYS = 10;

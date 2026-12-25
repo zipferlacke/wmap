@@ -10,17 +10,14 @@ von appdata/messages.json:
 
 Ziele:
     js/core/config.js           APP_VERSION (Anzeige, Neuigkeiten, minVersion)
-    sw.js                       VERSION – neue Nummer = neuer Service Worker = Update
-                                BUILD – Prüfsumme über alle Dateien aus sw-files.json:
-                                ändert sich eine Datei bei gleicher Nummer, ist es
-                                trotzdem ein neuer Service Worker mit eigenem Speicher
-    sw-app.js                   derselbe BUILD: Ändert sich nur das eingebundene sw.js, startet Chromium
-                                den neuen Service Worker beim Update nicht („ServiceWorker cannot be started“)
+    appdata/sw-files.json       Version, Hashwert (`build`: Prüfsumme über alle Dateien) und je Datei ein Prüfwert.
+                                Danach richtet sich das Update: Steht auf dem Server ein anderer Hashwert als
+                                der installierte, lädt und prüft der Service Worker die neue Fassung. Drin steht
+                                alles, was die Seiten über import/@import/url()/src/href erreichen – aus
+                                wuefl-libs nur das Genutzte
+    sw-app.js                   Stand – Prüfsumme über den Service Worker und was er einbindet. Ändert sich nur
+                                eine eingebundene Datei, startet Chromium den neuen Service Worker sonst nicht
     appdata/lang/languages.json welche Sprachen es gibt (eine Datei je Sprache im selben Ordner)
-    appdata/sw-files.json       was der Service Worker vorab lädt (alle Dateien,
-                                die die Seiten über import/@import/url()/src/href
-                                erreichen – aus wuefl-libs nur die genutzten), mit
-                                BUILD und je Datei einem Prüfwert (sw.js precache)
     src-tauri/tauri.conf.json   Version der App (Android: versionCode daraus)
     src-tauri/Cargo.toml        Version des Rust-Pakets
     src-tauri/Cargo.lock        dieselbe, damit Cargo nichts nachträgt
@@ -47,18 +44,14 @@ def target_version():
 # Datei, Muster (Gruppe 1 = davor, Gruppe 2 = Version, Gruppe 3 = danach)
 TARGETS = [
     ('js/core/config.js', r"(export const APP_VERSION = ')([^']+)(')"),
-    ('sw.js', r"(const VERSION = ')([^']+)(')"),
     ('src-tauri/tauri.conf.json', r'(\n  "version": ")([^"]+)(")'),
     ('src-tauri/Cargo.toml', r'(\[package\][^\[]*?\nversion = ")([^"]+)(")'),
     ('src-tauri/Cargo.lock', r'(\nname = "wmap"\nversion = ")([^"]+)(")'),
 ]
 
 
-# Wo BUILD steht – beide müssen sich mit jeder Fassung ändern (siehe oben)
-BUILD = {
-    'sw.js': r"(const BUILD = ')([^']*)(')",
-    'sw-app.js': r'(\n// Stand: )(\S+)(\n)',
-}
+SW = 'sw-app.js'
+STAND = r'(\n// Stand: )(\S+)(\n)'
 
 
 # Seiten und was sonst ohne Verweis gebraucht wird (Manifest, Symbole, Neuigkeiten)
@@ -73,10 +66,8 @@ REF = [
 ]
 
 
-def app_files():
-    """Alle Dateien, die von den Seiten aus erreichbar sind – relativ zu sw.js"""
-    # dazu der Service Worker als Modul (sw-app.js → js/sw/sync.js)
-    todo = sorted(ROOT.glob('*.html')) + [ROOT / 'sw-app.js']
+def reach(todo):
+    """Alle Dateien, die von `todo` aus erreichbar sind"""
     seen = set()
     while todo:
         f = todo.pop()
@@ -96,9 +87,15 @@ def app_files():
                 # os.path.isfile: Path.is_file() bricht vor Python 3.14 bei zu langen Namen ab („File name too long“)
                 if os.path.isfile(target) and ROOT in target.parents:
                     todo.append(target)
+    return seen
+
+
+def app_files():
+    """Alle Dateien, die von den Seiten und vom Service Worker aus erreichbar sind – relativ zum Hauptordner"""
+    seen = reach(sorted(ROOT.glob('*.html')) + [ROOT / SW])
     files = sorted(str(p.relative_to(ROOT)) for p in seen)
-    # sw.js und sw-app.js selbst nicht: Sie tragen BUILD, die Prüfsumme über diese Liste
-    files = [x for x in files if not x.startswith(('test/', 'src-tauri/', 'bEnd/')) and x not in BUILD]
+    # Den Service Worker selbst nicht: Den holt und tauscht der Browser (sw.js: nur noch zum Abmelden)
+    files = [x for x in files if not x.startswith(('test/', 'src-tauri/', 'bEnd/')) and x not in ('sw.js', SW)]
     lang = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'appdata/lang').glob('*.json'))
     return EXTRA + lang + [x for x in files if x not in EXTRA and x not in lang]
 
@@ -124,8 +121,8 @@ LIST = 'appdata/sw-files.json'
 
 
 def file_hashes():
-    """Je Datei der Anfang ihres SHA-256 – der Service Worker vergleicht beim Vorladen (sw.js precache). Die Liste
-    selbst ohne Prüfwert (null): Sie trägt BUILD und hinge sonst von sich selbst ab."""
+    """Je Datei der Anfang ihres SHA-256 – der Service Worker vergleicht beim Laden (sw-app.js download). Die Liste
+    selbst ohne Prüfwert (null): Sie trägt den Hashwert und hinge sonst von sich selbst ab."""
     out = {}
     for rel in app_files():
         f = ROOT / ('index.html' if rel == './' else rel)
@@ -137,7 +134,7 @@ def file_hashes():
 
 
 def build_of(hashes):
-    """BUILD: Prüfsumme über alle Prüfwerte"""
+    """Hashwert der Fassung: Prüfsumme über alle Prüfwerte"""
     h = hashlib.sha256()
     for rel, sha in hashes.items():
         if sha:
@@ -145,11 +142,11 @@ def build_of(hashes):
     return h.hexdigest()[:10]
 
 
-def write_files(check, hashes, build):
-    """appdata/sw-files.json: { build, files: { Pfad: Prüfwert } } – gehört genau zu diesem sw.js (BUILD). Passt
-    beim Vorladen eine Datei nicht (Upload noch nicht fertig), installiert sich die Fassung nicht."""
+def write_files(check, hashes, version, build):
+    """appdata/sw-files.json: { version, build, files: { Pfad: Prüfwert } }. Passt beim Laden eine Datei nicht (Upload
+    noch nicht fertig), bleibt es bei der alten Fassung."""
     path = ROOT / LIST
-    text = json.dumps({'build': build, 'files': hashes}, ensure_ascii=False, indent=0) + '\n'
+    text = json.dumps({'version': version, 'build': build, 'files': hashes}, ensure_ascii=False, indent=0) + '\n'
     old = path.read_text(encoding='utf-8') if path.exists() else ''
     if old == text:
         return None
@@ -157,34 +154,37 @@ def write_files(check, hashes, build):
     # (Verweis aufs Nachbarprojekt, in .gitignore). Dann nur den Rest vergleichen.
     if check and not (ROOT / LIBS).is_dir():
         try:
-            before = {k: v for k, v in json.loads(old)['files'].items() if not k.startswith(LIBS)}
+            was = json.loads(old)
+            before = {k: v for k, v in was['files'].items() if not k.startswith(LIBS)} if was['version'] == version else None
         except (ValueError, KeyError, TypeError, AttributeError):
             before = None
         if before == {k: v for k, v in hashes.items() if not k.startswith(LIBS)}:
             return None
     if not check:
         path.write_text(text, encoding='utf-8')
-    return f'{LIST}: Dateiliste neu'
+    return f'{LIST}: Version {version}, Hashwert {build}'
 
 
-def write_build(check, build):
-    """BUILD in sw.js und sw-app.js – ändert sich eine Datei bei gleicher Nummer, ist es trotzdem ein neuer Service Worker"""
+def write_stand(check):
+    """Stand in sw-app.js: Prüfsumme über den Service Worker (ohne den Stand selbst) und alles, was er einbindet"""
     # Im Export von git-release fehlt libs/wuefl-libs – dort lässt sich nichts prüfen
     if check and not (ROOT / LIBS).is_dir():
-        return []
-    off = []
-    for rel, pattern in BUILD.items():
-        path = ROOT / rel
-        text = path.read_text(encoding='utf-8')
-        m = re.search(pattern, text)
-        if not m:
-            sys.exit(f'{rel}: BUILD nicht gefunden')
-        if m.group(2) == build:
-            continue
-        if not check:
-            path.write_text(text[:m.start(2)] + build + text[m.end(2):], encoding='utf-8')
-        off.append(f'{rel}: Stand {m.group(2)} → {build}')
-    return off
+        return None
+    path = ROOT / SW
+    text = path.read_text(encoding='utf-8')
+    m = re.search(STAND, text)
+    if not m:
+        sys.exit(f'{SW}: Stand nicht gefunden')
+    h = hashlib.sha256((text[:m.start(2)] + text[m.end(2):]).encode())
+    for f in sorted(reach([path]) - {path}):
+        if f.suffix == '.js':
+            h.update(f'{f.relative_to(ROOT)}\0'.encode() + f.read_bytes())
+    stand = h.hexdigest()[:10]
+    if m.group(2) == stand:
+        return None
+    if not check:
+        path.write_text(text[:m.start(2)] + stand + text[m.end(2):], encoding='utf-8')
+    return f'{SW}: Stand {m.group(2)} → {stand}'
 
 
 def main():
@@ -208,11 +208,12 @@ def main():
     if langs:
         off.append(langs)
     hashes = file_hashes()
-    build = build_of(hashes)
-    files = write_files(check, hashes, build)
+    files = write_files(check, hashes, version, build_of(hashes))
     if files:
         off.append(files)
-    off += write_build(check, build)
+    stand = write_stand(check)
+    if stand:
+        off.append(stand)
     if not off:
         print(f'Version {version} steht überall.')
         return 0

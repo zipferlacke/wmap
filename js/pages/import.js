@@ -6,7 +6,7 @@
  *                            core/theme.js schickt beim Start hierher
  *   installierte Web-App     Dateizuordnung (manifest file_handlers →
  *                            launchQueue) bzw. Teilen-Menü am Handy
- *                            (share_target → sw.js legt sie in „wmap-share“)
+ *                            (share_target → sw-app.js legt sie in „wmap-share“)
  *   sonst                    über die Dateiauswahl hier
  *
  * Eine einzelne geöffnete Datei wird gleich gezeigt (preview): mit Zeiten als
@@ -193,7 +193,7 @@ async function incoming() {
     // FIT kommt in Base64 (`data`)
     got.push(...(r?.files ?? []).map((f) => (f.data ? { name: f.name, bytes: Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0)).buffer } : f)));
   }
-  // Web-App: Teilen-Menü (sw.js hat die Dateien abgelegt)
+  // Web-App: Teilen-Menü (sw-app.js hat die Dateien abgelegt)
   if (new URLSearchParams(location.search).has('shared') && 'caches' in window) {
     try {
       const cache = await caches.open(SHARE);

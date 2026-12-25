@@ -1845,7 +1845,7 @@ Wie die Datei ankommt:
 |---|---|
 | Android-App | „Öffnen mit“ (`ACTION_VIEW`) und „Teilen“ (`ACTION_SEND`) – Intent-Filter aus `tools/android-einbinden.py`, das folder-Plugin liest die Datei (nur mit `<gpx` oder FIT-Kopf; FIT kommt in Base64 als `data`), `opened` gibt sie der Seite |
 | Rechner-Apps | Dateizuordnung `.gpx` und `.fit` (`bundle.fileAssociations`): Start mit Datei, zweiter Start (single-instance) bzw. macOS „Opened“ → `open_paths()` im folder-Plugin |
-| installierte Web-App | Chrome/Edge am Rechner: `file_handlers` im Manifest (`launchQueue`); am Handy das Teilen-Menü: `share_target` → `sw.js` legt die Dateien in den Cache `wmap-share` → `import.html?shared` |
+| installierte Web-App | Chrome/Edge am Rechner: `file_handlers` im Manifest (`launchQueue`); am Handy das Teilen-Menü: `share_target` → `sw-app.js` legt die Dateien in den Cache `wmap-share` → `import.html?shared` |
 | sonst | Dateiauswahl auf der Seite |
 
 In der App schickt `js/core/theme.js` beim Start einer Seite zu
@@ -2084,27 +2084,41 @@ Was die Karte betrifft (Datensparmodus), gilt beim nächsten Öffnen der Karte.
 
 ## 20. Offline und Datenverbrauch
 
-- Der Service Worker (`sw.js`, angemeldet als Modul `sw-app.js` mit dem
-  Abgleich, siehe Abschnitt 15; kann ein Browser das nicht, `sw.js` allein)
-  hält **genau eine Version** der App bereit –
-  **erst Cache, sonst Netz**, auch mit Netz. Jede Fassung hat ihren Cache
-  `wmap-app-<Version>-<Stand>`; beim Installieren lädt er alle Dateien aus
-  `appdata/sw-files.json` vorab (von `appdata/version.py` erzeugt: alles,
-  was die Seiten über `import`, `@import`, `url()`, `src`/`href` erreichen –
-  aus wuefl-libs nur das Genutzte, zurzeit gut 8 MB) – im Hintergrund, sechs
-  zugleich, jede Datei nur nachgefragt (unverändert bzw. gerade von der Seite
-  geladen: 304, nichts wird doppelt übertragen). Angemeldet wird er beim
-  ersten Besuch erst, wenn die Seite steht. Der **Stand** (`BUILD` in
-  `sw.js`) ist eine Prüfsumme über alle diese Dateien: Dieselbe Nummer mit
-  geänderten Dateien noch einmal hochgeladen ist ein neuer Service Worker
-  mit eigenem Speicher – die laufende Seite bleibt ganz bei ihrer Fassung,
-  die neue gilt ab dem nächsten Start (Alt und Neu mischen sich nie). Nur
-  `appdata/messages.json` kommt immer erst aus dem Netz (sie sagt, ob es
-  Neues gibt), `bEnd/` nur aus dem Netz.
-- **`sw-app.js` trägt denselben Stand wie `sw.js`** (`// Stand: …`, von
-  `appdata/version.py`): Ändert sich nur das eingebundene `sw.js`, startet
-  Chromium den neuen Service Worker beim Update nicht („ServiceWorker cannot be
-  started“).
+- Es gibt **einen Service Worker, `sw-app.js`** (als Modul, mit dem Abgleich aus
+  Abschnitt 15). Er hält **genau eine Version** der App bereit – **erst
+  Speicher, sonst Netz**, auch mit Netz. Jede Fassung hat ihren Cache
+  `wmap-app-<Version>-<Hashwert>`; angemeldet wird er beim ersten Besuch erst,
+  wenn die Seite steht. Nur `appdata/messages.json` kommt immer erst aus dem
+  Netz (sie sagt, ob es Neues gibt), `bEnd/` nur aus dem Netz.
+- **So kommt ein Update** (alles in `sw-app.js`, ohne neuen Service Worker):
+  1. `appdata/sw-files.json` (von `appdata/version.py`) nennt **Version und
+     Hashwert** (`build`) der neuesten Fassung und je Datei einen Prüfwert –
+     alles, was die Seiten über `import`, `@import`, `url()`, `src`/`href`
+     erreichen, aus wuefl-libs nur das Genutzte.
+  2. Beim Öffnen einer Seite (höchstens einmal je Minute) und bei
+     „Aktualisieren“ holt der Service Worker die Liste. Hashwert wie der der
+     laufenden Fassung: fertig.
+  3. Sonst füllt er im Hintergrund einen neuen Speicher, sechs Dateien
+     zugleich. Was gleich blieb, kommt aus dem alten – geladen wird nur, was
+     sich geändert hat.
+  4. Jede Datei muss zu ihrem Prüfwert passen. Passt eine nicht (der Upload
+     läuft noch), wird das Neue verworfen, die alte Fassung bleibt.
+  5. Passt alles, liegt die neue bereit. „Aktualisieren“ schaltet um und lädt
+     die Seite neu; sonst gilt sie ab dem nächsten Start, wenn vorher alle
+     WMap-Tabs zu waren. Bei gleicher Nummer und neuem Hashwert fragt niemand:
+     Sie wird beim Öffnen genommen, solange man noch nichts angefasst hat.
+
+  Was läuft und was bereitliegt, steht im Cache `wmap-state`.
+- **`sw-app.js` selbst** vergleicht und tauscht der Browser, das lässt sich
+  nicht abstellen. Dazu gehört auch, was er einbindet. Darum schreibt
+  `appdata/version.py` darüber eine Prüfsumme hinein (`// Stand: …`): Ist nur
+  eine eingebundene Datei neu, startet Chromium den neuen Service Worker sonst
+  nicht („ServiceWorker cannot be started“ – daran scheiterte das Update von
+  3.1.1 auf die erste 3.2.0). Ein normales Update hängt daran nicht.
+- **`sw.js` ist nur noch zum Abmelden da und muss auf dem Server bleiben:**
+  Browser ohne Service Worker als Modul (Firefox vor 147) hatten bis 3.2.0
+  diese Datei. Sie räumt dort die alte Fassung weg; WMap läuft in ihnen
+  danach nur noch mit Netz.
 - **Updates** (`js/ui/news.js`, nur mit Netz): Ist im `changelog` eine
   neuere Version, fragt ein Popup „Aktualisieren“ oder „Später“ (dann erst beim
   nächsten Start wieder). Nach „Aktualisieren“ gehen die Knöpfe weg, es zeigt
@@ -2158,7 +2172,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   Ende nutzbar), **Weiter laden** nach Abbruch, umbenennen, löschen. Die
   Kacheln von OpenFreeMap liegen dort ohne Version im Pfad – OpenFreeMap
   baut die Karte wöchentlich neu, das Gebiet passt trotzdem
-  (`sw.js`, `js/data/offline-areas.js`).
+  (`sw-app.js`, `js/data/offline-areas.js`).
 - Suche, Routing und Overpass gehen nur mit Netz.
 
 ## 21. Was wo gespeichert wird
@@ -2580,12 +2594,12 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   | `messages` | Nachrichten als Dialog, jede einmal (gemerkt über `id`); `from`/`until` (Datum) optional, `text` HTML erlaubt |
   | `minVersion` | kleinste Version der **Oberfläche**. Ist die laufende älter (z. B. nach einer Änderung an der Server-API): „Update nötig“ – nur **Aktualisieren**, lädt den neuen Service Worker |
   | `minAppVersion` | kleinste Version der **App selbst** (Tauri-Teil: Rust, Kotlin, Plugins, Rechte). Ist die installierte App älter: gesperrt mit „WMap-App aktualisieren“ – sichern (in den Ordner bzw. als ZIP), dann Play Store bzw. wuefl.de. Im Browser gilt es nicht (`src-tauri/README.md`) |
-  | `changelog[].appVersion` | die **App** (Tauri-Teil), die zu dieser Version gehört – steht an jedem Eintrag, es gilt die des neuesten. Ist die installierte App älter: Hinweis „Neue Version der WMap-App“ mit Link zum Play Store bzw. zu wuefl.de („Später“ geht) – und die neue Oberfläche kommt so lange nicht: Der neue Service Worker fragt die offene Seite nach der App-Version und installiert sich in einer älteren App nicht (`sw.js` `appCurrent`). Die neue App muss deshalb vor der Web-App zu haben sein |
+  | `changelog[].appVersion` | die **App** (Tauri-Teil), die zu dieser Version gehört – steht an jedem Eintrag, es gilt die des neuesten. Ist die installierte App älter: Hinweis „Neue Version der WMap-App“ mit Link zum Play Store bzw. zu wuefl.de („Später“ geht) – und die neue Oberfläche kommt so lange nicht: Der Service Worker fragt vor dem Laden die offene Seite nach der App-Version und lädt sie in einer älteren App nicht (`sw-app.js` `appTooOld`). Die neue App muss deshalb vor der Web-App zu haben sein |
 
   **Neue Version:** oben im `changelog` eintragen, dann
   `python3 appdata/version.py` – trägt die Nummer in `js/core/config.js`,
-  `sw.js`, `src-tauri/tauri.conf.json`, `Cargo.toml` und `Cargo.lock` ein und
-  schreibt `appdata/sw-files.json` und den Stand (`BUILD` in `sw.js`) neu
+  `src-tauri/tauri.conf.json`, `Cargo.toml` und `Cargo.lock` ein und
+  schreibt `appdata/sw-files.json` (Version, Hashwert, Prüfwerte) und den Stand in `sw-app.js` neu
   (`--pruefen` nur prüfen; `git-release` prüft das vor dem Tag). **Vor jedem
   Hochladen** laufen lassen, auch ohne neue Nummer – sonst bekommen
   Installierte die geänderten Dateien nicht.

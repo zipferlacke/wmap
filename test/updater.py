@@ -1,12 +1,13 @@
-"""Gekapseltes Aktualisieren und Prüfen (js/core/updater.js, sw.js verify/repair) – über 127.0.0.1, damit der Service
+"""Gekapseltes Aktualisieren und Prüfen (js/core/updater.js, sw-app.js verify/repair) – über 127.0.0.1, damit der Service
 Worker wie draußen cache first liefert und prüft:
 
-1. Version kommt vom Service Worker (wmapUpdater.version, Dashboard) – die aus sw.js
+1. Version kommt vom Service Worker (wmapUpdater.version, Dashboard) – die aus appdata/sw-files.json
 2. Einstellungen → „App prüfen und neu laden“: alles heil → „… geprüft – alles in Ordnung“ nach dem Neuladen
 3. Eine Datei im Speicher kaputt → derselbe Knopf erneuert sie („… 1 erneuert“), im Speicher wieder richtig
 4. Modul passt nicht (Alt und Neu gemischt) → eigenes Fenster „WMap konnte nicht vollständig laden“, „Aktualisieren“
    repariert, danach Karte da
 """
+import json
 import re
 import sys
 import time
@@ -14,7 +15,7 @@ import common
 from common import Browser
 
 common.BASE = common.BASE.replace('//localhost', '//127.0.0.1')
-VERSION = re.search(r"const VERSION = '([^']+)'", open('../sw.js', encoding='utf-8').read()).group(1)
+VERSION = json.load(open('../appdata/sw-files.json', encoding='utf-8'))['version']
 MAP = """const m = window.__wmap?.map; return !!m && m.loaded() && (m.getStyle?.()?.layers?.length ?? 0) > 10;"""
 SPOIL = """const done = arguments[arguments.length - 1];
   (async () => {
