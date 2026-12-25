@@ -4,6 +4,7 @@
 @import "./maplibre_custom.css";
 /* Oberfläche über der Karte – die Reihenfolge der Importe bestimmt die Kaskade */
 @import "./app/base.css";
+@import "./side-panel.css";
 @import "./app/search.css";
 @import "./app/sheet.css";
 @import "./app/map.css";

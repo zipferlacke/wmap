@@ -10,26 +10,32 @@ von appdata/messages.json:
 
 Ziele:
     js/core/config.js           APP_VERSION (Anzeige, Neuigkeiten, minVersion)
-    sw.js                       VERSION – neue Nummer = neuer Service Worker = Update
-                                BUILD – Prüfsumme über alle Dateien aus sw-files.json:
-                                ändert sich eine Datei bei gleicher Nummer, ist es
-                                trotzdem ein neuer Service Worker mit eigenem Speicher
+    appdata/sw-files.json       Version, Hashwert (`build`: Prüfsumme über alle Dateien) und je Datei ein Prüfwert.
+                                Danach richtet sich das Update: Steht auf dem Server ein anderer Hashwert als
+                                der installierte, lädt und prüft der Service Worker die neue Fassung. Drin steht
+                                alles, was die Seiten über import/@import/url()/src/href erreichen – aus
+                                wuefl-libs nur das Genutzte
+    sw-app.js                   Stand – Prüfsumme über den Service Worker und was er einbindet. Ändert sich nur
+                                eine eingebundene Datei, startet Chromium den neuen Service Worker sonst nicht
     appdata/lang/languages.json welche Sprachen es gibt (eine Datei je Sprache im selben Ordner)
-    appdata/sw-files.json       was der Service Worker vorab lädt (alle Dateien,
-                                die die Seiten über import/@import/url()/src/href
-                                erreichen – aus wuefl-libs nur die genutzten), mit
-                                BUILD und je Datei einem Prüfwert (sw.js precache)
     src-tauri/tauri.conf.json   Version der App (Android: versionCode daraus)
     src-tauri/Cargo.toml        Version des Rust-Pakets
     src-tauri/Cargo.lock        dieselbe, damit Cargo nichts nachträgt
 
 git-release ruft das Skript vor dem Tag auf, wenn es da ist.
+
+--pruefen vergleicht außerdem die genutzten Dateien aus wuefl-libs (Prüfwerte in appdata/sw-files.json) mit dem neuesten
+Tag auf GitHub (den nehmen die gebauten Apps) und mit dem Server. Abweichungen sind nur eine Warnung, die Rückgabe bleibt.
 """
 import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,11 +51,14 @@ def target_version():
 # Datei, Muster (Gruppe 1 = davor, Gruppe 2 = Version, Gruppe 3 = danach)
 TARGETS = [
     ('js/core/config.js', r"(export const APP_VERSION = ')([^']+)(')"),
-    ('sw.js', r"(const VERSION = ')([^']+)(')"),
     ('src-tauri/tauri.conf.json', r'(\n  "version": ")([^"]+)(")'),
     ('src-tauri/Cargo.toml', r'(\[package\][^\[]*?\nversion = ")([^"]+)(")'),
     ('src-tauri/Cargo.lock', r'(\nname = "wmap"\nversion = ")([^"]+)(")'),
 ]
+
+
+SW = 'sw-app.js'
+STAND = r'(\n// Stand: )(\S+)(\n)'
 
 
 # Seiten und was sonst ohne Verweis gebraucht wird (Manifest, Symbole, Neuigkeiten)
@@ -64,10 +73,8 @@ REF = [
 ]
 
 
-def app_files():
-    """Alle Dateien, die von den Seiten aus erreichbar sind – relativ zu sw.js"""
-    # dazu der Service Worker als Modul (sw-app.js → js/sw/sync.js)
-    todo = sorted(ROOT.glob('*.html')) + [ROOT / 'sw-app.js']
+def reach(todo):
+    """Alle Dateien, die von `todo` aus erreichbar sind"""
     seen = set()
     while todo:
         f = todo.pop()
@@ -84,11 +91,18 @@ def app_files():
                     continue
                 # Verweise in wuefl-libs gehen über den Symlink – Pfad über libs/ behalten
                 target = Path(os.path.normpath(f.parent / ref))
-                if target.is_file() and ROOT in target.parents:
+                # os.path.isfile: Path.is_file() bricht vor Python 3.14 bei zu langen Namen ab („File name too long“)
+                if os.path.isfile(target) and ROOT in target.parents:
                     todo.append(target)
+    return seen
+
+
+def app_files():
+    """Alle Dateien, die von den Seiten und vom Service Worker aus erreichbar sind – relativ zum Hauptordner"""
+    seen = reach(sorted(ROOT.glob('*.html')) + [ROOT / SW])
     files = sorted(str(p.relative_to(ROOT)) for p in seen)
-    # sw.js selbst nicht: Es trägt BUILD, die Prüfsumme über diese Liste
-    files = [x for x in files if not x.startswith(('test/', 'src-tauri/', 'bEnd/')) and x != 'sw.js']
+    # Den Service Worker selbst nicht: Den holt und tauscht der Browser (sw.js: nur noch zum Abmelden)
+    files = [x for x in files if not x.startswith(('test/', 'src-tauri/', 'bEnd/')) and x not in ('sw.js', SW)]
     lang = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'appdata/lang').glob('*.json'))
     return EXTRA + lang + [x for x in files if x not in EXTRA and x not in lang]
 
@@ -114,8 +128,8 @@ LIST = 'appdata/sw-files.json'
 
 
 def file_hashes():
-    """Je Datei der Anfang ihres SHA-256 – der Service Worker vergleicht beim Vorladen (sw.js precache). Die Liste
-    selbst ohne Prüfwert (null): Sie trägt BUILD und hinge sonst von sich selbst ab."""
+    """Je Datei der Anfang ihres SHA-256 – der Service Worker vergleicht beim Laden (sw-app.js download). Die Liste
+    selbst ohne Prüfwert (null): Sie trägt den Hashwert und hinge sonst von sich selbst ab."""
     out = {}
     for rel in app_files():
         f = ROOT / ('index.html' if rel == './' else rel)
@@ -127,7 +141,7 @@ def file_hashes():
 
 
 def build_of(hashes):
-    """BUILD: Prüfsumme über alle Prüfwerte"""
+    """Hashwert der Fassung: Prüfsumme über alle Prüfwerte"""
     h = hashlib.sha256()
     for rel, sha in hashes.items():
         if sha:
@@ -135,11 +149,11 @@ def build_of(hashes):
     return h.hexdigest()[:10]
 
 
-def write_files(check, hashes, build):
-    """appdata/sw-files.json: { build, files: { Pfad: Prüfwert } } – gehört genau zu diesem sw.js (BUILD). Passt
-    beim Vorladen eine Datei nicht (Upload noch nicht fertig), installiert sich die Fassung nicht."""
+def write_files(check, hashes, version, build):
+    """appdata/sw-files.json: { version, build, files: { Pfad: Prüfwert } }. Passt beim Laden eine Datei nicht (Upload
+    noch nicht fertig), bleibt es bei der alten Fassung."""
     path = ROOT / LIST
-    text = json.dumps({'build': build, 'files': hashes}, ensure_ascii=False, indent=0) + '\n'
+    text = json.dumps({'version': version, 'build': build, 'files': hashes}, ensure_ascii=False, indent=0) + '\n'
     old = path.read_text(encoding='utf-8') if path.exists() else ''
     if old == text:
         return None
@@ -147,34 +161,115 @@ def write_files(check, hashes, build):
     # (Verweis aufs Nachbarprojekt, in .gitignore). Dann nur den Rest vergleichen.
     if check and not (ROOT / LIBS).is_dir():
         try:
-            before = {k: v for k, v in json.loads(old)['files'].items() if not k.startswith(LIBS)}
+            was = json.loads(old)
+            before = {k: v for k, v in was['files'].items() if not k.startswith(LIBS)} if was['version'] == version else None
         except (ValueError, KeyError, TypeError, AttributeError):
             before = None
         if before == {k: v for k, v in hashes.items() if not k.startswith(LIBS)}:
             return None
     if not check:
         path.write_text(text, encoding='utf-8')
-    return f'{LIST}: Dateiliste neu'
+    return f'{LIST}: Version {version}, Hashwert {build}'
 
 
-BUILD = r"(const BUILD = ')([^']*)(')"
-
-
-def write_build(check, build):
-    """BUILD in sw.js – ändert sich eine Datei bei gleicher Nummer, ist es trotzdem ein neuer Service Worker"""
+def write_stand(check):
+    """Stand in sw-app.js: Prüfsumme über den Service Worker (ohne den Stand selbst) und alles, was er einbindet"""
     # Im Export von git-release fehlt libs/wuefl-libs – dort lässt sich nichts prüfen
     if check and not (ROOT / LIBS).is_dir():
         return None
-    path = ROOT / 'sw.js'
+    path = ROOT / SW
     text = path.read_text(encoding='utf-8')
-    m = re.search(BUILD, text)
+    m = re.search(STAND, text)
     if not m:
-        sys.exit('sw.js: BUILD nicht gefunden')
-    if m.group(2) == build:
+        sys.exit(f'{SW}: Stand nicht gefunden')
+    h = hashlib.sha256((text[:m.start(2)] + text[m.end(2):]).encode())
+    for f in sorted(reach([path]) - {path}):
+        if f.suffix == '.js':
+            h.update(f'{f.relative_to(ROOT)}\0'.encode() + f.read_bytes())
+    stand = h.hexdigest()[:10]
+    if m.group(2) == stand:
         return None
     if not check:
-        path.write_text(text[:m.start(2)] + build + text[m.end(2):], encoding='utf-8')
-    return f'sw.js: Stand {m.group(2)} → {build}'
+        path.write_text(text[:m.start(2)] + stand + text[m.end(2):], encoding='utf-8')
+    return f'{SW}: Stand {m.group(2)} → {stand}'
+
+
+SERVER = 'https://app.wuefl.de/wmap/'
+
+
+def libs_repo():
+    """Ordner von wuefl-libs mit Git – im Export von git-release der des Projekts, aus dem es läuft; sonst None"""
+    for base in (ROOT, Path.cwd()):
+        if (base / LIBS / '.git').exists():
+            return base / LIBS
+    return None
+
+
+def libs_warnings():
+    """Genutzte Dateien aus wuefl-libs mit dem neuesten Tag und dem Server vergleichen → Zeilen für die Ausgabe"""
+    try:
+        files = json.loads((ROOT / LIST).read_text(encoding='utf-8'))['files']
+    except (OSError, ValueError, KeyError):
+        return []
+    want = {k[len(LIBS):]: v for k, v in files.items() if k.startswith(LIBS)}
+    repo = libs_repo()
+    if not want:
+        return []
+
+    def git(*args):
+        env = {**os.environ, 'GIT_TERMINAL_PROMPT': '0'}
+        return subprocess.run(['git', '-C', str(repo), *args], capture_output=True, timeout=10, check=True, env=env).stdout
+
+    def differing(load):
+        """Dateien, die beim Laden etwas anderes ergeben; None fehlt dort. Verbindungsfehler gehen an den Aufrufer"""
+        with ThreadPoolExecutor(8) as pool:
+            got = dict(zip(want, pool.map(load, want)))
+        return [k for k, v in got.items() if v is None or hashlib.sha256(v).hexdigest()[:12] != want[k]]
+
+    def names(list_):
+        return ', '.join(list_[:4]) + (f' und {len(list_) - 4} weitere' if len(list_) > 4 else '')
+
+    out, tag = [], None
+    if repo and repo.parent.parent != ROOT:
+        # Im Export vergleicht main() die Bibliothek nicht
+        off = differing(lambda k: (repo / k).read_bytes() if (repo / k).is_file() else None)
+        if off:
+            out.append(f'  ACHTUNG: Hier ist wuefl-libs inzwischen anders als eingetragen ({names(off)}). Auf main: python3 appdata/version.py')
+    try:
+        if repo:
+            refs = git('ls-remote', '--tags', '--refs', '--sort=v:refname', 'https://github.com/zipferlacke/wuefl-libs.git').decode().split()
+            tag = refs[-1].rsplit('/', 1)[1] if refs else None
+            if tag:
+                commit = refs[-2]
+                if subprocess.run(['git', '-C', str(repo), 'cat-file', '-e', commit], capture_output=True).returncode:
+                    out.append(f'  ACHTUNG: {tag} auf GitHub fehlt hier. In wuefl-libs: git fetch --tags')
+                else:
+                    def from_tag(k):
+                        x = subprocess.run(['git', '-C', str(repo), 'show', f'{commit}:{k}'], capture_output=True)
+                        return x.stdout if x.returncode == 0 else None
+                    off = differing(from_tag)
+                    out.append(f'  ACHTUNG: {tag} auf GitHub ist nicht der Stand von hier ({names(off)}). In wuefl-libs erst git-release machen'
+                               if off else f'  {tag} auf GitHub: gleich')
+    except (subprocess.SubprocessError, OSError):
+        out.append('  GitHub nicht erreichbar, Tag nicht geprüft')
+
+    def from_server(k):
+        req = urllib.request.Request(f'{SERVER}{LIBS}{k}', headers={'User-Agent': 'wmap-check/1.0', 'Cache-Control': 'no-cache'})
+        try:
+            with urllib.request.urlopen(req, timeout=8) as res:
+                return res.read()
+        except urllib.error.HTTPError as err:
+            if err.code == 404:
+                return None
+            raise
+    try:
+        off = differing(from_server)
+        out.append(f'  ACHTUNG: Auf dem Server liegt ein anderer Stand ({names(off)}). wuefl-libs nach wmap/libs/wuefl-libs hochladen,\n'
+                   '           sonst lässt sich die neue Fassung nicht installieren'
+                   if off else '  Server: gleich')
+    except OSError:
+        out.append('  Server nicht erreichbar, nicht geprüft')
+    return ['wuefl-libs (die Dateien, die WMap nutzt):'] + out
 
 
 def main():
@@ -198,17 +293,20 @@ def main():
     if langs:
         off.append(langs)
     hashes = file_hashes()
-    build = build_of(hashes)
-    files = write_files(check, hashes, build)
+    files = write_files(check, hashes, version, build_of(hashes))
     if files:
         off.append(files)
-    stand = write_build(check, build)
+    stand = write_stand(check)
     if stand:
         off.append(stand)
     if not off:
         print(f'Version {version} steht überall.')
+    else:
+        print(('Weicht ab:' if check else f'Version {version} eingetragen:') + '\n  ' + '\n  '.join(off))
+    if check:
+        print('\n'.join(libs_warnings()))
+    if not off:
         return 0
-    print(('Weicht ab:' if check else f'Version {version} eingetragen:') + '\n  ' + '\n  '.join(off))
     return 1 if check else 0
 
 

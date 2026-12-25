@@ -30,8 +30,10 @@ import { share, pageUrl, myName } from '../ui/share.js';
 import { shortLink, resolveShort, collabLink, collabUrl, collabGet, collabPut, collabState, COLLAB_OPEN } from '../data/short-link.js';
 import { mergeTours, resolve as resolveMerge } from '../data/tour-merge.js';
 import * as geocode from '../services/geocode.js';
-import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtDistance, fmtDuration, esc } from '../core/geo.js';
+import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtClock, fmtDistance, fmtDuration, esc } from '../core/geo.js';
+import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
 import { setupStages } from '../ui/tour-stages.js';
+import { setupRounds } from './tour-rounds.js';
 import { tourLine, originalRoute, searchTours } from '../services/known-tours.js';
 import { locale, t } from '../core/i18n.js';
 import '../data/folder.js';   // gespeicherte Touren landen auch im verbundenen Ordner
@@ -191,6 +193,7 @@ $('.tour-profiles').addEventListener('change', (e) => {
   tour.profile = e.target.value;
   local.set('wmap.tourProfile', tour.profile);
   paintProfiles();
+  rounds?.profileChanged();
   recompute();
 });
 
@@ -199,6 +202,7 @@ $('.tour-profiles').addEventListener('change', (e) => {
    ══════════════════════════════════════════════════════════════════════════ */
 
 const undoStack = [];
+let rounds = null;                      // Rundenvorschlag (tour-rounds.js), unten eingerichtet
 
 function change(fn) {
   const prev = tour.points.map((p) => p.slice());
@@ -215,6 +219,7 @@ $('#undo').addEventListener('click', () => {
   const prev = undoStack.pop();
   if (!prev) return;
   tour.points = prev;
+  if (prev.shape) tour.shape = prev.shape;
   tour.fixed = prev.fixed && !!tour.shape;
   recompute();
 });
@@ -256,7 +261,7 @@ function renderMarkers() {
   });
   $('#undo').disabled = !undoStack.length;
   const hint = $('.tour-hint');
-  hint.hidden = readOnly || n >= 2;
+  hint.hidden = readOnly || n >= 2 || rounds?.busy;
   hint.textContent = n === 0 ? t('tour.hint.start') : t('tour.hint.next');
 }
 
@@ -314,7 +319,7 @@ map.on('click', (e) => {
   // Zusammenführen: Tippen wählt eine Fassung, setzt keinen Punkt
   if (picking) { picking(e); return; }
   // Etappen-Modus: Tippen auf die Linie setzt ein Tagesende (auch bei geteilten Touren)
-  if (stages.click(e)) return;
+  if (stages.click(e) || rounds?.click(e)) return;
   if (readOnly || e.originalEvent?.target?.closest?.('.wp-marker')) return;
   // Vorschau eines Suchtreffers offen: erst die schließen
   if (found) { clearFound(); return; }
@@ -740,6 +745,23 @@ map.on('mousemove', 'route-main', (e) => {
 });
 map.on('mouseleave', 'route-main', () => { showHover(map, null); elevation.showAt(null); });
 
+/* Runde vorschlagen: übernommen wird genau der gezeigte Verlauf, geändert wird er wie jede Tour mit festem Verlauf */
+rounds = setupRounds({
+  map, box: $('.tour-rounds', sheet), button: $('#rounds'), getTour: () => tour, timeFor, padding: viewPadding, toast,
+  onChange: () => renderMarkers(),
+  onTake(r) {
+    const prev = tour.points.map((p) => p.slice());
+    prev.fixed = !!tour.fixed;
+    prev.shape = tour.shape;
+    undoStack.push(prev);
+    tour.points = simplifyTo(r.coords, 12);
+    tour.shape = shapeOf(r.coords.length > 1500 ? simplifyTo(r.coords, 1500) : r.coords);
+    tour.fixed = true;
+    tour.stages = [];
+    recompute({ fit: true }).then(fitRoute);
+  },
+});
+
 function status(text, error = false) {
   const el = $('.tour-status');
   el.hidden = !text;
@@ -755,6 +777,7 @@ async function recompute({ fit = false } = {}) {
     showRoutes(map, [], -1);
     elevation.show(null);
     paintStats();
+    rounds?.refresh();
     routeChanged();
     $('.tour-ways').innerHTML = '';
     status(null);
@@ -820,6 +843,13 @@ function paintStats() {
   $('.st-time').textContent = route ? fmtDuration(route.time) : '–';
   $('.st-up').textContent = route ? t('tour.unit.m', { v: route.ascent }) : '–';
   $('.st-down').textContent = route ? t('tour.unit.m', { v: route.descent }) : '–';
+  // Bis wann muss man heute los? Mehrtägige Touren (Etappen) ohne
+  const box = $('.tour-light');
+  const one = route && !tour.stages?.length;
+  const by = one ? lastStart(route.coords, route.time) : null;
+  const dark = one && !by ? daylight(route.coords, route.time) : null;
+  box.hidden = !by && !dark;
+  box.innerHTML = by ? `<span class="msr">wb_twilight</span> <span>${esc(t('daylight.start_by', { latest: fmtClock(by.latest), set: fmtClock(by.set) }))}</span>` : daylightHtml(dark);
 }
 
 /* Wegtypen und Beläge als Balken – wie viel Asphalt, Schotter, Pfad … */

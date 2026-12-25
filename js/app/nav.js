@@ -15,7 +15,8 @@ import { recordingNotice } from '../ui/permissions.js';
 import { carLink, sendToCar } from '../data/car-link.js';
 import { trace, trips } from '../data/trace.js';
 import { registerOffline, saveRouteOffline, offlineSetting, rememberNav, forgetNav, savedNav } from '../data/offline.js';
-import { nearestOnLine, pointAt, simplifyTo, fmtDistance, esc, cumulative } from '../core/geo.js';
+import { sunTimes } from '../core/sun.js';
+import { nearestOnLine, pointAt, simplifyTo, fmtClock, fmtDistance, esc, cumulative } from '../core/geo.js';
 import { filterHits, numberHits, renderResultList, tilePointsAlong } from './category.js';
 import { $, $$, CAR, SIMULATING, chipHtml, current, map, state } from './core.js';
 import { askAfterTrip, askContributeOnce } from './mitmachen.js';
@@ -32,8 +33,10 @@ import { t } from '../core/i18n.js';
    Navigation
    ══════════════════════════════════════════════════════════════════════════ */
 
+let darkSaid = false;
 export const nav = new Navigation(map, $('#nav'), {
   onExit({ arrived }) {
+    darkSaid = false;
     forgetNav();
     pip.close();
     alongStop();
@@ -81,6 +84,15 @@ export const nav = new Navigation(map, $('#nav'), {
   // Abgewichen: „Gesperrt?“ erst, wenn man wirklich ≥ 100 m neben der alten Route ist (ask-along.js)
   onReroute: (ev) => alongReroute(ev),
   // Für den Autobildschirm (car/car.js)
+  // Zu Fuß und mit dem Rad: einmal Bescheid geben, wenn es vor dem Ziel dunkel wird – 45 Minuten vorher
+  onEta({ left, secs, to, profile }) {
+    if (darkSaid || profile === 'car' || secs < 600) return;
+    const { set } = sunTimes(new Date(), to);
+    const until = set ? set - Date.now() : Infinity;
+    if (until > 45 * 60000 || until < 0 || secs * 1000 < until) return;
+    darkSaid = true;
+    toast(t('daylight.nav', { set: fmtClock(set), left: fmtDistance(left) }));
+  },
   onGuidance: (g) => dispatchEvent(new CustomEvent('wmap:guidance', { detail: g })),
 });
 window.__wmap.nav = nav;

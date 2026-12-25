@@ -23,6 +23,7 @@ import { byId, matchCategory } from '../core/categories.js';
 import * as geocode from '../services/geocode.js';
 import * as overpass from '../services/overpass.js';
 import * as osm from '../osm/objects.js';
+import { briefChargers } from '../app/charging.js';
 import { describePoi, categoryFor } from '../ui/poi-info.js';
 import { places, PLACE_KINDS } from '../data/saved.js';
 import { recent, tours } from '../data/store.js';
@@ -63,11 +64,29 @@ const send = (type, data) => {
 /** Kategorien für „In der Nähe“ – was man im Auto sucht */
 const NEARBY = ['parking', 'fuel', 'charging', 'rest', 'toilets', 'cafe', 'fastfood', 'restaurant', 'supermarket', 'bakery', 'pharmacy', 'hotel'];
 const RADIUS_M = 4000;
+const SAVED_FIRST = 3;             // Lesezeichen direkt in der leeren Suche
 
-/** Treffer der letzten Liste – Kotlin wählt per Schlüssel */
+/**
+ * Treffer der Listen – Kotlin wählt per Schlüssel. Im Schlüssel stehen auch Lage und Name: Lädt das Auto die Seite neu
+ * (Grafik verloren, App im Hintergrund beendet), führt eine Zeile, die noch auf dem Bildschirm steht, trotzdem ans Ziel.
+ */
 const hits = new Map();
 let seq = 0;
-const keep = (f) => { const key = `h${++seq}`; hits.set(key, f); return key; };
+const keep = (f) => {
+  const [lon, lat] = f.geometry.coordinates;
+  const name = f.properties._point ? f.properties.name : geocode.describe(f).title;
+  const key = `h${++seq}|${Number(lon).toFixed(6)},${Number(lat).toFixed(6)}|${isPoi(f) ? 1 : 0}|${name ?? ''}`;
+  hits.set(key, f);
+  return key;
+};
+function hitOf(key) {
+  const known = hits.get(key);
+  if (known) return known;
+  const [, at, poi, ...name] = String(key ?? '').split('|');
+  const point = (at ?? '').split(',').map(Number);
+  if (point.length !== 2 || !point.every(Number.isFinite)) return null;
+  return { type: 'Feature', geometry: { type: 'Point', coordinates: point }, properties: { name: name.join('|'), _point: true, _poi: poi === '1' } };
+}
 
 const here = () => state.position ?? map.getCenter().toArray();
 const dist = (p) => (state.position ? distance(state.position, p) : null);
@@ -146,7 +165,7 @@ async function details(f) {
   if (!f.properties._tags && type && id) {
     try { tags = await osm.tags(type, id); f.properties._tags = tags; } catch { /* dann ohne */ }
   }
-  const info = describePoi(tags, { name: d.title, fallbackType: d.type });
+  const info = describePoi(tags, { name: d.title, fallbackType: d.type, point: f.geometry.coordinates });
   let address = d.subtitle;
   if (!address) {
     try { const r = await geocode.reverse(f.geometry.coordinates); if (r) address = [geocode.describe(r).title, geocode.describe(r).subtitle].filter(Boolean).join(', '); } catch { /* ohne Adresse */ }
@@ -199,13 +218,13 @@ async function catRows(cat, points) {
     .sort((a, b) => a.m - b.m)
     .slice(0, 30)
     .map(({ p, m }, i) => {
-      const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name });
+      const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name, point: p.geometry.coordinates });
       const f = featureFromPoint(p);
       // Nummer am Namen und am Punkt auf der Karte – „Parkplatz, (3)“ in der Liste ist die 3 auf der Karte;
       // mit Komma und in Klammern, damit sie nicht wie ein Teil des Namens aussieht
       return {
         key: keep(f), nr: i + 1, title: `${info.name}, (${i + 1})`, icon: cat.icon, color: cat.color, point: p.geometry.coordinates, dist: m,
-        sub: [fmtDistance(m), info.status].filter(Boolean).join(' · '), rest: info.status ?? '',
+        sub: [fmtDistance(m), p.properties.brief, info.status].filter(Boolean).join(' · '), rest: [p.properties.brief, info.status].filter(Boolean).join(' · '),
       };
     });
   // Die nächsten drei mit der Strecke auf der Straße, die übrigen mit „≈“ und Luftlinie
@@ -268,6 +287,11 @@ async function category(id) {
     if (signal.aborted) return;
     const ids = new Set(points.map((p) => p.properties.id));
     const all = [...points, ...tiles.filter((p) => p.properties.id && !ids.has(p.properties.id))];
+    if (cat.id === 'charging') {
+      // Belegung und Leistung der nächsten zwölf – so weit reicht die Liste im Auto
+      const ref = here();
+      await briefChargers([...all].sort((a, b) => distance(ref, a.geometry.coordinates) - distance(ref, b.geometry.coordinates)), { signal });
+    }
     const rows = await catRows(cat, all);
     if (signal.aborted) return;
     showHl({ shapes });
@@ -294,7 +318,7 @@ function savedRows(text = '', limit = 6) {
     .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind))
     .slice(0, limit)
     .map((p) => {
-      const f = { type: 'Feature', geometry: { type: 'Point', coordinates: p.point }, properties: { name: p.name, _point: true, _poi: !!p.poi } };
+      const f = { type: 'Feature', geometry: { type: 'Point', coordinates: p.point }, properties: { name: p.name || p.label || PLACE_KINDS[p.kind]?.label || t('car.destination'), _point: true, _poi: !!p.poi } };
       const m = dist(p.point);
       return {
         ...row(f), kind: 'target', place: p.kind, icon: PLACE_KINDS[p.kind]?.icon ?? 'star', color: KIND_COLOR[p.kind] ?? null,
@@ -306,8 +330,14 @@ function savedRows(text = '', limit = 6) {
 let searchCtl = null;
 async function search(text) {
   const q = String(text ?? '').trim();
-  // Leer: zuletzt gefahren – Zuhause, Arbeit und Gemerktes stehen als Zeile „Lesezeichen“ darüber (bookmarks)
-  if (q.length < 2) return { items: await withPng(await withRoad(methods.recentTargets())) };
+  // Leer: die ersten Lesezeichen, dann zuletzt gefahren. Alle Lesezeichen stehen unter der Zeile „Lesezeichen“ (bookmarks) –
+  // von hier ist es ein Bildschirm weniger bis zur Route, und Android Auto erlaubt nur fünf hintereinander
+  if (q.length < 2) {
+    shareSync();
+    const marks = savedRows('', SAVED_FIRST);
+    const recents = methods.recentTargets().filter((r) => !marks.some((m) => distance(m.point, r.point) < 30));
+    return { items: await withPng(await withRoad([...marks, ...recents])) };
+  }
   searchCtl?.abort();
   searchCtl = new AbortController();
   const found = await geocode.search(q, { center: here(), zoom: Math.max(map.getZoom(), 12), limit: 8, signal: searchCtl.signal });
@@ -348,7 +378,7 @@ async function routesReady() {
 }
 
 async function routeTo(key) {
-  const f = hits.get(key);
+  const f = hitOf(key);
   if (!f) throw new Error(t('car.errors.place_unknown'));
   const title = f.properties._point ? f.properties.name : geocode.describe(f).title;
   return routeToPoint(f.geometry.coordinates, title, isPoi(f));
@@ -596,12 +626,12 @@ const methods = {
     return { items: await withPng(await withRoad([...savedRows(), ...methods.recentTargets()])) };
   },
   async place(key) {
-    const f = hits.get(key);
+    const f = hitOf(key);
     if (!f) throw new Error(t('car.errors.place_unknown'));
     return openPlace(f);
   },
   save(key) {
-    const f = hits.get(key);
+    const f = hitOf(key);
     if (!f) return false;
     const title = f.properties._point ? f.properties.name : geocode.describe(f).title;
     places.save({ kind: 'fav', name: title, point: f.geometry.coordinates, poi: isPoi(f) });

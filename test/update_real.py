@@ -4,8 +4,8 @@ müssen die Texte stimmen, auch beim nächsten Öffnen.
 
     python3 update_real.py [von] [nach] [--mix]   von: Tag/Commit (Vorgabe main), nach: Tag/Commit oder WORK (Arbeitsstand)
 
---mix: erst ein halber Upload (sw.js, sw-files.json, messages.json und die Sprachdateien neu, der Rest alt) – die neue
-Fassung darf sich so nicht installieren (sw.js precache: Prüfwerte); danach der ganze Upload, dann klappt es.
+--mix: erst ein halber Upload (sw.js, sw-app.js, sw-files.json, messages.json und die Sprachdateien neu, der Rest alt) – die neue
+Fassung darf sich so nicht installieren (sw-app.js download: Prüfwerte); danach der ganze Upload, dann klappt es.
 
 Die Fassungen liegen in ~/Dokumente/dev/web/wmap-updatetest (neben dem Projekt, vom PHP-Container ausgeliefert).
 """
@@ -113,7 +113,7 @@ with Browser(420, 900) as b:
         half = state(b, 'halber Upload, „Aktualisieren“:')
         b.open('index.html', 8)
         half = state(b, 'halber Upload, wieder geöffnet:') and half
-        # Der gescheiterte Versuch muss bald zu Ende sein (sw.js bricht bei der ersten unpassenden Datei ab)
+        # Der gescheiterte Versuch muss bald zu Ende sein (sw-app.js bricht bei der ersten unpassenden Datei ab)
         for _ in range(60):
             if not version(b)[1]:
                 break
@@ -122,7 +122,7 @@ with Browser(420, 900) as b:
     put(TO)
     update(b)
     after = state(b, 'nach „Aktualisieren“:')
-    want = re.search(r"const VERSION = '([^']+)'", (T / 'sw.js').read_text(encoding='utf-8')).group(1)
+    want = re.search(r"APP_VERSION = '([^']+)'", (T / 'js/core/config.js').read_text(encoding='utf-8')).group(1)
     now = version(b)
     print('Version jetzt:', now, 'erwartet:', want)
     after = after and now[0] == want

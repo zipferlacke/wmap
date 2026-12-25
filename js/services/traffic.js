@@ -2,9 +2,7 @@
  * Verkehrslage auf Autobahnen – offene Daten der Autobahn GmbH des Bundes
  * (verkehr.autobahn.de): Sperrungen, Baustellen, Verkehrsmeldungen.
  *
- * Für Bundes-, Landes- und Kreisstraßen gibt es keine vergleichbare offene
- * Schnittstelle ohne Anmeldung; die Daten der Länder liegen verstreut und
- * meist als DATEX II im Mobilithek-Portal (Registrierung nötig).
+ * Bundes-, Landes- und Kreisstraßen: services/roads.js.
  */
 import { API } from '../core/config.js';
 import { nearestOnLine } from '../core/geo.js';

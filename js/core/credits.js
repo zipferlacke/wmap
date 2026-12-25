@@ -15,13 +15,32 @@ const CREDITS = [
   { what: t('credits.satellite.what'), name: t('credits.satellite.name'), url: 'https://s2maps.eu', note: t('credits.satellite.note') },
   { what: t('credits.geology_de.what'), name: t('credits.geology_de.name'), url: 'https://www.bgr.bund.de', note: t('credits.geology_de.note') },
   { what: t('credits.geology_world.what'), name: 'Macrostrat', url: 'https://macrostrat.org', note: t('credits.geology_world.note') },
-  { what: t('credits.images.what'), name: 'Wikipedia, Wikimedia Commons', url: 'https://www.wikipedia.org' },
+  { what: t('credits.images.what'), list: [['Wikipedia', 'https://www.wikipedia.org', 'CC BY-SA'], ['Wikimedia Commons', 'https://commons.wikimedia.org', '']], note: t('credits.images.note') },
   { what: t('credits.transit.what'), name: t('credits.transit.name'), url: 'https://www.nvbw.de/open-data', note: t('credits.transit.note') },
+  { what: t('credits.motis.what'), name: t('credits.motis.name'), url: 'https://transitous.org/sources/', note: t('credits.motis.note') },
   { what: t('credits.aerial.what'), name: t('credits.aerial.name'), url: 'https://www.adv-online.de', note: t('credits.aerial.note') },
   { what: t('credits.traffic.what'), name: t('credits.traffic.name'), url: 'https://verkehr.autobahn.de' },
+  { what: t('credits.ocpdb.what'), name: 'OCPDB, MobiData BW', url: 'https://mobidata-bw.de', note: t('credits.ocpdb.note') },
+  { what: t('credits.ocm.what'), name: 'Open Charge Map', url: 'https://openchargemap.org' },
+  { what: t('credits.roads.what'), note: t('credits.roads.note'), list: [
+    ['MobiData BW', 'https://mobidata-bw.de/dataset/baustelleninformationen-baden-wurttemberg', 'dl-de/by-2-0'], ['LBV.SH, Geokompetenz/LVermGeo SH', 'https://dienste.gdi-sh.de', 'CC BY 4.0'],
+    ['VIZ Berlin', 'https://viz.berlin.de', 'dl-de/by-2-0'], ['Landesbetrieb Straßenwesen Brandenburg', 'https://www.ls.brandenburg.de', 'dl-de/by-2-0'],
+    ['Baustelleninformationssystem Sachsen', 'https://www.baustellen.sachsen.de', 'CC BY 4.0'], ['Sperrinfo Sachsen-Anhalt', 'https://sperrinfo.sachsen-anhalt.de', ''],
+    ['Landeshauptstadt München', 'https://opendata.muenchen.de', 'dl-de/by-2-0'], ['Stadt Köln', 'https://www.stadt-koeln.de/leben-in-koeln/verkehr/verkehrskalender/', 'dl-de/zero-2-0'],
+    ['NDW', 'https://opendata.ndw.nu', ''], ['GIPOD, Digitaal Vlaanderen', 'https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/gipod', ''], ['CITA Luxemburg', 'https://cita.lu', 'CC0'],
+    ['Bison Futé', 'https://www.bison-fute.gouv.fr', 'Licence Ouverte 2.0'], ['Fintraffic / digitraffic.fi', 'https://www.digitraffic.fi', 'CC BY 4.0'], ['Via Lietuva', 'https://eismoinfo.lt', 'CC BY 4.0']] },
   { what: t('credits.fuel.what'), name: 'Tankerkönig', url: 'https://creativecommons.tankerkoenig.de', note: t('credits.fuel.note') },
-  { what: t('credits.rendering.what'), name: 'MapLibre GL JS', url: 'https://maplibre.org' },
+  { what: t('credits.fuel_eu.what'), list: [
+    ['prix-carburants.gouv.fr', 'https://www.prix-carburants.gouv.fr/rubrique/opendata/', 'Licence Ouverte 2.0'], ['E-Control', 'https://www.spritpreisrechner.at', ''], ['goriva.si', 'https://goriva.si', ''],
+    ['MITECO', 'https://geoportalgasolineras.es', 'CC BY 4.0'], ['MIMIT', 'https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti', 'IODL 2.0'],
+    ['CNE', 'https://historico.datos.gob.mx/busca/dataset/estaciones-de-servicio-gasolineras-y-precios-finales-de-gasolina-y-diesel', 'Libre Uso MX'], ['Gasvaktin', 'https://github.com/gasvaktin/gasvaktin', 'MIT']] },
+  { what: t('credits.pdf.what'), name: 'PDF.js (Mozilla)', url: 'https://mozilla.github.io/pdf.js/', note: 'Apache-2.0' },
+  { what: t('credits.ocr.what'), name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', note: 'Apache-2.0' },
+  { what: t('credits.rendering.what'), name: 'MapLibre GL JS', url: 'https://maplibre.org', note: 'BSD-3-Clause' },
+  { what: t('credits.charts.what'), name: 'Apache ECharts', url: 'https://echarts.apache.org', note: 'Apache-2.0' },
 ];
 
+const link = (name, url, license) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>${license ? ` (${license})` : ''}`;
+/** `list`: mehrere Quellen für dieselbe Sache, jede mit eigenem Verweis und eigener Lizenz */
 export const creditList = () => CREDITS.map((c) =>
-  `<li>${c.what}: <a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>${c.note ? ` (${c.note})` : ''}</li>`).join('');
+  `<li>${c.what}: ${c.list ? c.list.map((x) => link(...x)).join(', ') + (c.note ? ` – ${c.note}` : '') : link(c.name, c.url, c.note)}</li>`).join('');

@@ -1,5 +1,5 @@
 /**
- * Seitenleiste neben der Karte (Meine Touren, Entdecken, Tour planen): der `userDialog` aus wuefl-libs –
+ * Seitenleiste neben der Karte (Meine Touren, Entdecken, Tour planen, Speisekarte): der `userDialog` aus wuefl-libs –
  * am Rechner links in voller Höhe, am Handy von unten, die Karte dahinter bleibt bedienbar
  * (`position: { wide: 'left', small: 'bottom' }`, `backgroundUsage`). Leiste oben, Griff, Ziehen und
  * Einklappen bringt die Bibliothek mit.
@@ -26,12 +26,13 @@ const START = 0.58;
  * @param o.title        Titel (HTML) – leer, wenn die Seite dort ein eigenes Feld einsetzt
  * @param o.className    weitere Klassen am Dialog
  * @param o.barLeft, o.barRight   Knöpfe oben, wie bei userDialog
+ * @param o.start        Starthöhe am Handy als Anteil der Fensterhöhe
  * @param o.key          Größe und „eingeklappt“ unter diesem Namen merken
  * @param o.onChange     ({ collapsed, size }) nach Ziehen und Klappen – z. B. Karte neu einpassen
  * @param o.onEsc        Esc (der Dialog bleibt offen)
  * @returns {{ dialog, title, left, right, collapse(on), readonly collapsed, readonly size }}
  */
-export function sidePanel(src, { id = 'panel', label = '', title = '', className = '', barLeft = null, barRight = null, key = null, onChange = () => {}, onEsc = null } = {}) {
+export function sidePanel(src, { id = 'panel', label = '', title = '', className = '', barLeft = null, barRight = null, key = null, start: part = START, onChange = () => {}, onEsc = null } = {}) {
   let dlg = null;
   userDialog({
     id, title, position: { wide: 'left', small: 'bottom' }, backgroundUsage: true, barLeft, barRight,
@@ -76,7 +77,7 @@ export function sidePanel(src, { id = 'panel', label = '', title = '', className
   const start = () => {
     const s = saved[vertical() ? 'v' : 'h'];
     if (s) dragTo(s);
-    else if (vertical()) dragTo(Math.round(innerHeight * START));
+    else if (vertical()) dragTo(Math.round(innerHeight * part));
     if (saved.collapsed) collapse(true);
   };
   start();

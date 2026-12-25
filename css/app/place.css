@@ -23,10 +23,17 @@
         font-size: 1.35rem;
     }
     .poi-status {
-        font-size: var(--fs-200);
-        font-weight: 600;
-        &.open { color: var(--clr-success-700); }
-        &.closed { color: var(--clr-danger-600); }
+        /* Farbiges Feld: grün geöffnet, rot geschlossen, gelb vermutet (Feiertag ohne Angabe) */
+        padding: .5rem .7rem;
+        border: 1px solid;
+        border-radius: .65rem;
+        font-size: var(--fs-300);
+        font-weight: 650;
+        line-height: 1.3;
+        &.open { color: light-dark(#1b7a3d, #8ce99a); background: light-dark(#e9f7ee, #12331f); border-color: light-dark(#bfe5cb, #1f5a35); }
+        &.closed { color: light-dark(#b42318, #ffa8a8); background: light-dark(#fdeeee, #3a1717); border-color: light-dark(#f5cccc, #6b2a2a); }
+        &.guess { color: light-dark(#9a5a00, #ffc078); background: light-dark(#fff4e0, #3a2a10); border-color: light-dark(#f3dcb0, #6b4d1c); }
+        small { display: block; margin-top: .1rem; color: light-dark(#4b555e, #ced4da); font-size: var(--fs-100); font-weight: 400; }
     }
     /* Zugang eingeschränkt (Kundenparkplatz …) oder privat: deutlich, gleich unter dem Namen */
     .poi-access {
@@ -306,6 +313,7 @@ textarea.share-link {
         font-size: var(--fs-100);
         font-weight: 600;
         .msr { font-size: 1rem; }
+        .chip { margin-left: auto; font-weight: 400; }
     }
 }
 
@@ -318,6 +326,7 @@ textarea.share-link {
     th { width: 3rem; text-align: left; font-weight: 500; color: var(--muted); padding: .15rem 0; }
     td { padding: .15rem 0; }
     tr.closed td { color: var(--muted); }
+    tr.later th { white-space: nowrap; padding-right: .6rem; }
     tr.today {
         font-weight: 700;
         th { color: var(--route); }
@@ -325,7 +334,18 @@ textarea.share-link {
         th { border-radius: .4rem 0 0 .4rem; padding-left: .4rem; }
         td { border-radius: 0 .4rem .4rem 0; }
     }
+    /* Die nächsten sieben Tage: Datum, Zeiten, rechts der Name des Feiertags */
+    &.days {
+        th { width: 5.2rem; white-space: nowrap; }
+        td:nth-child(2) { border-radius: 0; }
+        .day-name { text-align: right; color: light-dark(#b3541e, #ffb37a); font-size: var(--fs-100); font-weight: 500; padding-right: .4rem; white-space: nowrap; vertical-align: top; }
+        tr.guess td:nth-child(2) { color: light-dark(#9a5a00, #ffc078); }
+        tr:not(.today) th { padding-left: .4rem; }
+        td small { display: block; color: var(--muted); font-size: var(--fs-100); font-weight: 400; }
+    }
 }
+
+.hours-source { margin-top: .35rem; color: var(--muted); font-size: var(--fs-100); }
 
 .poi-links {
     display: flex;
@@ -336,7 +356,7 @@ textarea.share-link {
 
 .fuel-prices {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--n, 3), 1fr);
     gap: .4rem;
     text-align: center;
 
@@ -372,4 +392,68 @@ textarea.share-link {
     background: var(--surface-2);
     font-size: var(--fs-200);
     label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+}
+
+/* Fehlt noch (Öffnungszeiten, Speisekarte): Zeile mit Knopf zum Eintragen */
+.place-add {
+    display: flex; align-items: center; gap: .45rem; margin: 0; padding: .4rem .5rem .4rem .7rem;
+    border: 1px dashed var(--line); border-radius: .65rem; color: var(--muted); font-size: var(--fs-200);
+    > .msr { font-size: 1.2rem; }
+    .chip { margin-left: auto; }
+}
+/* Fotos (ui/photos.js) und Speisekarte (app/menu.js) */
+.media-slot { display: contents; &:empty { display: none; } }
+.place-photo { margin: 0; }
+.photo-strip {
+    display: grid; gap: .45rem; min-width: 0;
+    h3 { display: flex; align-items: center; gap: .35rem; margin: 0; font-size: var(--fs-300); .msr { color: var(--route); font-size: 1.2rem; } }
+}
+.photo-row {
+    display: flex; gap: .4rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    button { flex: none; padding: 0; border: 0; border-radius: .7rem; overflow: hidden; background: var(--surface-2); cursor: pointer; scroll-snap-align: start; }
+    img { display: block; height: 7rem; min-width: 5rem; max-width: 12rem; object-fit: cover; }
+}
+.photo-source, .menu-source { margin: 0; color: var(--muted); font-size: var(--fs-100); a { color: var(--route); } }
+.menu-list {
+    display: grid; margin: 0; padding: 0; list-style: none;
+    li { display: flex; justify-content: space-between; gap: .8rem; padding: .4rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-200); &[hidden] { display: none; } }
+    strong { font-weight: 600; }
+    small { display: block; color: var(--muted); font-size: var(--fs-100); line-height: 1.35; }
+    span { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+.menu-trial { display: inline-flex; align-items: center; gap: .25rem; color: var(--muted); font-size: var(--fs-100); .msr { font-size: 1rem; } }
+.menu-chip { font-family: inherit; font-size: var(--fs-200); cursor: pointer; }
+.userDialog.photo-view .confirm-actions { display: none; }
+.menu-view {
+    section { display: grid; grid-template-columns: minmax(0, 1fr); gap: .2rem; scroll-margin-top: .5rem; &[hidden] { display: none; } }
+    h3 { margin: .6rem 0 0; font-size: var(--fs-300); }
+    /* Kopf: Menü/Original, Karte und Stand in einer Zeile */
+    .menu-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; }
+    .menu-kind { display: flex; gap: .4rem; a { color: inherit; text-decoration: none; } [disabled] { opacity: .45; cursor: default; } }
+    .menu-pick { flex: 0 1 auto; min-width: 0; @container (max-width: 30rem) { flex: 1 1 7rem; width: 0; } max-width: 100%; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); }
+    .menu-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; color: var(--muted); font-size: var(--fs-100); }
+    /* Suche und Abschnitte bleiben beim Scrollen stehen */
+    .menu-find { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; padding: .3rem 0 .45rem; background: var(--surface);
+        @container (min-width: 38rem) { grid-template-columns: 16rem minmax(0, 1fr); align-items: center; column-gap: .8rem; } }
+    .menu-group { margin-top: .5rem; scroll-margin-top: 5.6rem; > h3 { margin: 0; padding-bottom: .25rem; border-bottom: 2px solid var(--route); } }
+    .menu-search { width: 100%; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); }
+    .menu-tabs {
+        display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none;
+        .chip { flex: none; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); cursor: pointer; }
+    }
+    .menu-sheet { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; canvas { max-width: none; cursor: zoom-in; } &.zoomed canvas { cursor: zoom-out; } }
+    .menu-read[hidden], .menu-pages[hidden] { display: none; }
+    .menu-pages { display: grid; gap: .6rem; canvas, img { display: block; width: 100%; height: auto; border-radius: .4rem; background: #fff; } }
+    .menu-source { margin-top: .5rem; }
+    .menu-list { @container (min-width: 38rem) { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); column-gap: 1.8rem; } }
+    .menu-ocr { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin: .3rem 0 .6rem; .menu-source { flex-basis: 100%; margin: 0; } progress { width: 100%; accent-color: var(--route); } }
+}
+/* Bilder groß: fast das ganze Fenster, Bild vollständig, Text darunter */
+.userDialog.confirm.photo-view { --uD-max-height: 96dvh; --uD-width: 96vw; --uD-max-width: 96vw; }
+.photo-view .slideshow {
+    aspect-ratio: auto; height: calc(96dvh - 7rem); border-radius: .7rem; background: var(--surface-2);
+    &[data-images] .slide { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; margin: 0; .slide_img { grid-area: 1 / 1; min-height: 0; object-fit: contain; } }
+    figcaption { grid-area: 2 / 1; display: grid; gap: .1rem; padding: .5rem .8rem; text-align: center; font-size: var(--fs-200); background: var(--surface);
+        strong { font-weight: 600; } span { color: var(--muted); font-size: var(--fs-100); } a { color: var(--route); } }
+    .slideshow_navi_dots { bottom: 3.6rem; }
 }

@@ -1,0 +1,40 @@
+/* Seitenleiste neben der Karte (js/ui/side-panel.js): Meine Touren, Entdecken, Tour planen, Speisekarte */
+.wege-panel {
+    /* Abstände – an der Kante mit dem Griff setzt sie die Bibliothek (Griff, am Handy die Gestenleiste) */
+    padding-left: .75rem;
+    @media (min-width: 701px) { padding-top: .5rem; padding-bottom: 1rem; padding-right: calc(var(--uD-grip) + .5rem); }
+    @media (max-width: 700px) { padding-right: .75rem; padding-bottom: var(--uD-safe-bottom); }
+    /* Spalte: Kopf, ggf. Reiter, Inhalt – nur der Inhalt wächst und scrollt */
+    &[open] { display: flex; flex-direction: column; }
+    /* Am Handy: ungezogen fast die ganze Höhe – so weit lässt sich die Leiste ziehen; geöffnet wird sie bei
+       58 % (ui/side-panel.js) */
+    @media (max-width: 700px) { --uD-height: 90dvh; --uD-max-height: 100dvh; }
+    /* Das Formular der Bibliothek trägt nur die Kopfzeile – der Inhalt der Seite steht dahinter (side-panel.js) */
+    > .uD-form {
+        display: block; flex: none; max-height: none;
+        .content { display: block; overflow: visible; padding-right: 0; }
+        .uD-main { display: none; }
+    }
+    .wege-bar {
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem;
+        padding-bottom: .4rem; font-size: var(--fs-500); font-weight: 700;
+        .uD-bar-btn { width: 2.5rem; height: 2.5rem; .msr { font-size: 1.5rem; } }
+    }
+    .wege-bar .uD-title { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wege-bar .uD-title.panel-title-edit { text-overflow: clip; }
+    .wege-bar [hidden] { visibility: hidden; display: inline-grid !important; }
+    .wege-content { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .75rem; padding: 0 .25rem .5rem; }
+    .muted { color: var(--muted); font-size: var(--fs-200); }
+}
+
+/* Speisekarte und Linie (js/app/panel.js): Name bzw. Betreiber klein unter dem Titel; am Rechner liegt die Leiste über Suche und Blatt */
+.side-view {
+    .uD-title small { display: block; overflow: hidden; color: var(--muted); font-size: var(--fs-200); font-weight: 400; text-overflow: ellipsis; }
+    .wege-content { display: block; padding-right: .7rem; }
+}
+.lines-panel { @media (min-width: 701px) { --uD-width: 28rem; } }
+.menu-panel { @media (min-width: 701px) { --uD-width: min(40rem, 80vw); } }
+/* Aufteilung der Gerichte nach der Breite der Leiste */
+.menu-view { container-type: inline-size; }
+body:has(.side-view[open]) #sheet { visibility: hidden; }
+@media (min-width: 701px) { body:has(.side-view[open]) #search { visibility: hidden; } }

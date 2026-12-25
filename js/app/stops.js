@@ -10,6 +10,9 @@ import { $, afterLayout, fitTo, map } from './core.js';
 import { locale, t } from '../core/i18n.js';
 import { feature } from '../services/usage.js';
 
+/** Wer die Abfahrten geliefert hat – Transitous wünscht den Verweis auf seine Quellen */
+const SOURCES = { efa: 'NVBW EFA-BW', trias: 'NVBW EFA-BW', hafas: 'RMV', rmv: 'RMV', motis: '<a href="https://transitous.org/sources/" target="_blank" rel="noopener">Transitous</a>' };
+
 // Haltestelle → Linien; eine davon komplett auf der Karte
 export const transitLine = mountTransitLine(map);
 let stop = null;                 // angetippte Haltestelle: Linien, Abfahrten, Ansicht
@@ -48,10 +51,11 @@ export async function showStop(f, tags, title, signal) {
     }).catch((err) => { if (err.name !== 'AbortError' && stop === mine) { stop.error = err.message; stop.all = []; paintStop(); } });
   };
   feature('departures');
-  departures(point, { name, ifopt: stop.ifopt, signal, feature: 'departures' }).then(({ list, stopId }) => {
+  departures(point, { name, ifopt: stop.ifopt, signal, feature: 'departures' }).then(({ list, stopId, src }) => {
     if (stop !== mine) return;
     stop.deps = list;
     stop.stopId = stopId;
+    stop.src = src;
     stop.firstDep = list[0] ? +list[0].time : null;
     paintStop();
     osmLines(list.length > 0);
@@ -112,7 +116,7 @@ function sideOf(s) {
   return new Set(near.filter(([, d]) => d <= near[0][1] + 8).map(([id]) => id));
 }
 
-const tripKey = (x) => x.key;
+export const tripKey = (x) => x.key;
 
 /** Passende OSM-Linie zu einer Abfahrt (gleiche Nummer, Ziel passt) */
 function relFor(x, all = stop?.all ?? []) {
@@ -184,35 +188,41 @@ function paintStop() {
 }
 
 /** Fahrt im Detail: alle Halte mit Zeit – schon gefahrene blass, dieser Halt fett */
-function tripDetailHtml({ stops, next }) {
+export function tripDetailHtml({ stops, next }) {
   const at = next ? stops.length - next.length : -1;
   return `<ol class="trip-detail">${stops.map((x, i) => `<li class="${i < at ? 'past' : ''}${i === at ? ' here' : ''}">
     <time>${x.time ? clock(x.time) : ''}</time><span>${esc(x.name)}</span></li>`).join('')}</ol>`;
 }
+
+/** Eine Abfahrt als Zeile; ohne `color` ohne Liniennummer (alle von derselben Linie) */
+export function depRow(x, { index, pressed, color = null, via = '' }) {
+  const at = x.delay ? new Date(+x.time + x.delay * 60000) : x.time, mins = Math.round((at - Date.now()) / 60000);
+  const info = [mins >= 0 && mins < 60 ? t('stops.departures.in_minutes', { n: mins }) : '', x.platform ? t('stops.departures.platform', { platform: esc(x.platform) }) : '', via && esc(via)];
+  return `<li><button type="button" class="dep-row${color ? '' : ' one-line'}${at < Date.now() ? ' dep-past' : ''}" data-dep="${index}" data-key="${esc(tripKey(x))}" aria-pressed="${pressed}">
+      <time>${clock(x.time)}${x.delay ? `<b class="${x.delay > 0 ? 'late' : 'early'}">${x.delay > 0 ? '+' : ''}${x.delay}</b>` : ''}</time>
+      ${color ? `<span class="transit-badge" style="--c:${esc(color)}">${esc(x.line)}</span>` : ''}
+      <span class="dep-to">${x.cancelled ? '<s>' : ''}${esc(x.to)}${x.cancelled ? `</s> ${t('stops.departures.cancelled')}` : ''}</span>
+      <small>${info.filter(Boolean).join(' · ')}</small>
+    </button></li>`;
+}
+
+export const sourceHtml = (src, deps) => `${t('stops.departures.source.title', { source: SOURCES[src] ?? SOURCES.efa })}${deps.some((x) => x.delay !== null) ? ` · ${t('stops.departures.source.realtime')}` : ''}`;
 
 function departuresHtml(s, deps, filtered) {
   if (s.depError) return `<p class="muted">${t('stops.departures.unavailable', { error: esc(s.depError) })}</p>`;
   if (!deps) return `<p class="muted"><span class="msr spin">progress_activity</span> ${t('stops.departures.loading')}</p>`;
   const earlierBtn = s.deps.length ? `<button type="button" class="button transit-more dep-earlier" data-transit="earlier"${s.earlierBusy ? ' disabled' : ''}><span class="msr${s.earlierBusy ? ' spin' : ''}">${s.earlierBusy ? 'progress_activity' : 'expand_less'}</span> ${t('stops.departures.earlier.title')}</button>` : '';
   if (!deps.length) return `${earlierBtn}<p class="muted">${t('stops.departures.none')}</p>`;
-  const now = Date.now();
   // Frühere zählen nicht mit: „Frühere Abfahrten“ soll keine späteren aus der Liste schieben
   const earlier = deps.filter((x) => +x.time < s.firstDep).length;
   const rows = deps.slice(0, (s.depMore ? 40 : 12) + earlier).map((x) => {
     // Passende Linie aus OSM: Farbe, und antippen zeigt sie auf der Karte
     const rel = relFor(x, s.all ?? []);
-    const at = x.delay ? new Date(+x.time + x.delay * 60000) : x.time;
-    const mins = Math.round((at - now) / 60000);
-    return `<li><button type="button" class="dep-row${at < now ? ' dep-past' : ''}" data-dep="${s.deps.indexOf(x)}" data-key="${esc(tripKey(x))}" aria-pressed="${tripKey(x) === s.active}">
-      <time>${clock(x.time)}${x.delay ? `<b class="${x.delay > 0 ? 'late' : 'early'}">${x.delay > 0 ? '+' : ''}${x.delay}</b>` : ''}</time>
-      <span class="transit-badge" style="--c:${esc(rel ? colorOf(rel) : x.color)}">${esc(x.line)}</span>
-      <span class="dep-to">${x.cancelled ? '<s>' : ''}${esc(x.to)}${x.cancelled ? `</s> ${t('stops.departures.cancelled')}` : ''}</span>
-      <small>${mins >= 0 && mins < 60 ? t('stops.departures.in_minutes', { n: mins }) : ''}${x.platform ? ` · ${t('stops.departures.platform', { platform: esc(x.platform) })}` : ''}</small>
-    </button></li>`;
+    return depRow(x, { index: s.deps.indexOf(x), pressed: tripKey(x) === s.active, color: rel ? colorOf(rel) : x.color });
   }).join('');
   return `${earlierBtn}<ul class="dep-list">${rows}</ul>
     ${deps.length > 12 + earlier && !s.depMore ? `<button type="button" class="button transit-more" data-transit="deps"><span class="msr">expand_more</span> ${t('stops.departures.more')}</button>` : ''}
-    <p class="muted dep-source">${t('stops.departures.source.title')}${deps.some((x) => x.delay !== null) ? ` · ${t('stops.departures.source.realtime')}` : ''}${filtered ? ` · ${t('stops.departures.source.platform_only')}` : ''}</p>`;
+    <p class="muted dep-source">${sourceHtml(s.src, deps)}${filtered ? ` · ${t('stops.departures.source.platform_only')}` : ''}</p>`;
 }
 
 $('[data-view="place"] .place-transit').addEventListener('click', async (e) => {

@@ -34,7 +34,7 @@ const SIGN_PX = 32;            // Schriftgröße, in der das Schild gesetzt und 
 const DETAIL_R = 200;          // Felder mit Details aus Overpass, die näher als das liegen (m)
 const CELL_Z = 16;             // Raster der Overpass-Abfragen: eine Kachel dieser Stufe (Darmstadt: 400 × 400 m)
 const KEEP_MS = 30 * 24 * 3600 * 1000;
-const STORE = 'wmap-street';   // Cache Storage – sw.js räumt ihn nicht weg
+const STORE = 'wmap-street';   // Cache Storage – sw-app.js räumt ihn nicht weg
 const SKIP = new Set(['bus', 'railway', 'aerialway', 'ferry_terminal', 'harbor', 'park', 'playground', 'campsite',
   'information', 'toilets', 'drinking_water', 'parking', 'bicycle_parking', 'motorcycle_parking', 'bench']);
 // Bauwerke: Name ohne farbiges Erdgeschoss, mit eigenem Symbol

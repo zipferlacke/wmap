@@ -26,6 +26,14 @@ export const API = {
   // RMV (HAFAS) und TRIAS der EFA-BW: brauchen einen Schlüssel, darum nur über den WMap-Server (bEnd/proxy.php)
   rmv: ['wmap:rmv'],
   trias: ['wmap:trias'],
+  // Transitous (MOTIS): Fahrpläne weltweit, ehrenamtlich betrieben – Nutzungsregeln: https://transitous.org/api/
+  motis: ['https://api.transitous.org'],
+  // Open Charge Map: Ladesäulen weltweit – braucht einen (kostenlosen) Schlüssel, darum nur über den WMap-Server
+  ocm: ['wmap:ocm'],
+  // Spritpreise in Frankreich, Österreich und Slowenien: offen, ohne Schlüssel; über den WMap-Server, falls der Browser nicht darf
+  fuel_fr: ['https://data.economie.gouv.fr', 'wmap:fuel_fr'],
+  fuel_at: ['https://api.e-control.at', 'wmap:fuel_at'],
+  fuel_si: ['wmap:fuel_si'],
   // OSM-API: einzelne Objekte nach Klick – Tags und Umriss in ~0,1 s
   osm: 'https://api.openstreetmap.org/api/0.6',
   // Wikipedia/Wikidata/Commons: Bilder und Kurzbeschreibung zu Orten
@@ -123,7 +131,7 @@ export const TANKERKOENIG_KEY = '';
 export const MAX_ROUTES = 5;
 
 /** Steht im Changeset (created_by) – bei neuen Versionen mitziehen. */
-export const APP_VERSION = '3.1.1';
+export const APP_VERSION = '3.2.0';
 
 /**
  * Öffentliche Adresse der Web-App (mit / am Ende). Geteilte Links zeigen im

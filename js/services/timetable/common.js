@@ -1,5 +1,5 @@
 /**
- * Gemeinsame Teile der Fahrplan-Anbieter (efa.js, hafas.js, trias.js): Verkehrsmittel als Produktklasse im Schema der
+ * Gemeinsame Teile der Fahrplan-Anbieter (efa.js, hafas.js, trias.js, motis.js): Verkehrsmittel als Produktklasse im Schema der
  * EFA (cls), Farben, Strecken und aus den Abschnitten (legs) einer Verbindung die Route, wie sie die App zeigt.
  */
 import { t } from '../../core/i18n.js';
@@ -58,6 +58,9 @@ function dropLoops(legs) {
 function bookingLink(rides) {
   const trains = rides.filter((l) => TRAINS.has(l.cls));
   if (!trains.length) return null;
+  // Die Bahn verkauft Züge in Europa, nicht in Übersee
+  const [lon, lat] = trains[0].coords?.[0] ?? [10, 50];
+  if (lon < -11 || lon > 33 || lat < 35 || lat > 72) return null;
   const a = trains[0], b = trains.at(-1);
   const d = a.planned, pad = (n) => String(n).padStart(2, '0');
   const hd = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;

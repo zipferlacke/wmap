@@ -175,6 +175,18 @@
     input[type=time]::-webkit-date-and-time-value { margin: 0; text-align: center; }
     /* Firefox zeigt ein Uhr-Symbol im Feld, das sich nicht ausblenden lässt */
     @supports (-moz-appearance: none) { input[type=time] { width: 5.8rem; } }
+    /* Eigener Dialog nur für die Zeiten */
+    &.solo { border: 0; > summary { display: none; } .oh-body, .oh-quick { padding-inline: 0; } }
+    .oh-special {
+        > summary { display: flex; align-items: center; gap: .4rem; padding: .5rem 0; cursor: pointer; font-weight: 600; .msr { color: var(--route); font-size: 1.2rem; } }
+        small { color: var(--muted); font-weight: 400; }
+        .oh-new { margin: .4rem 0; background: var(--surface-2); }
+    }
+    /* Mit Uhrzeiten: Zeiten unter Name und Knöpfen, damit nichts überlappt */
+    .oh-exception:has(.oh-span) { grid-template-columns: minmax(0, 1fr); .oh-times { align-items: flex-start; } }
+    .oh-dates { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; i { color: var(--muted); font-style: normal; font-weight: 400; } }
+    input[type=date], .oh-repeat { min-width: 0; padding: .25rem .35rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface-2, transparent); color: inherit; font: inherit; font-weight: 400; }
+    .oh-long { display: flex; gap: .4rem; margin: 0; padding: .5rem .7rem; color: var(--clr-danger-600); &[hidden] { display: none; } }
     .oh-day, .oh-times, .oh-span { min-width: 0; }
     .oh-quick {
         display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;

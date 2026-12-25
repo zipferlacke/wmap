@@ -184,7 +184,7 @@ const LANE_ICON = {
 /* ── Navigation ───────────────────────────────────────────────────────────── */
 
 export class Navigation {
-  #map; #el; #onExit; #onRoute; #onFix; #onReroute; #onSearch; #onArrive; #onReport; #onShare; #onGuidance; #guide = null;
+  #map; #el; #onExit; #onRoute; #onFix; #onReroute; #onSearch; #onArrive; #onReport; #onShare; #onGuidance; #onEta; #guide = null;
   #route = null; #profile = 'car'; #highways = true; #targets = []; #extras = null; #tourLine = null;
   #watch = null; #sim = null; #wakeLock = null; #marker = null; #targetMarkers = [];
   #roadFor = null; #cover = null; #shift = 0; #lefts = null; #towards = new Map();
@@ -206,12 +206,13 @@ export class Navigation {
    * @param opts.onSearch   „Entlang der Route suchen“ gedrückt
    * @param opts.onArrive   am Ziel angekommen (Punkt des Ziels, Profil)
    * @param opts.onReport   „Melden“ gedrückt (eigener Standort)
+   * @param opts.onEta      bei jeder Ortung: { left, secs, to, profile }
    * @param opts.onGuidance nach jeder Meldung die Anweisung als Daten – für
    *                        den Autobildschirm (car/car.js): { type (Valhalla),
    *                        exit, dist, street, toward, next, left, secs } bzw.
    *                        { arrived: true }
    */
-  constructor(map, el, { onExit, onRoute, onFix, onReroute, onSearch, onArrive, onReport, onShare, onGuidance } = {}) {
+  constructor(map, el, { onExit, onRoute, onFix, onReroute, onSearch, onArrive, onReport, onShare, onGuidance, onEta } = {}) {
     this.#map = map;
     this.#el = el;
     this.#onExit = onExit;
@@ -223,6 +224,7 @@ export class Navigation {
     this.#onReport = onReport;
     this.#onShare = onShare;
     this.#onGuidance = onGuidance;
+    this.#onEta = onEta;
     // Knöpfe rechts und Tempo links stehen immer über der Leiste unten – die
     // wird mit Gestenleiste, großer Systemschrift oder Offline-Hinweis höher
     const bar = el.querySelector('.nav-bar');
@@ -866,6 +868,7 @@ export class Navigation {
     const $ = (s) => this.#el.querySelector(s);
     $('.nav-eta').textContent = fmtClock(new Date(Date.now() + secs * 1000));
     $('.nav-remaining').textContent = `${fmtDuration(secs)} · ${fmtDistance(left)}`;
+    this.#onEta?.({ left, secs, to: r.coords.at(-1), profile: this.#profile });
     if (this.#guide) this.#onGuidance?.({ ...this.#guide, left, secs });
   }
 

@@ -1731,10 +1731,6 @@
       "time": "Tid",
       "down": "Nedför"
     },
-    "legend": {
-      "slow": "långsamt",
-      "fast": "snabbt"
-    },
     "look": {
       "title": "Typ, färg och visning",
       "hidden": "dold",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} tur har fått ett namn av typ, trakt och tid på dagen",
       "other": "{n} turer har fått ett namn av typ, trakt och tid på dagen"
+    },
+    "color": {
+      "label": "Linjens färg",
+      "grade": "Lutning",
+      "plain": "Enfärgad",
+      "bpm": "{v} bpm",
+      "flat": "Plant (under 3 %)",
+      "up": "Uppför",
+      "steep": "Brant (från 12 %)",
+      "down": "Nedför"
+    },
+    "edit": {
+      "button": "Beskär",
+      "button_title": "Beskär början och slut, dela, foga ihop",
+      "title": "Beskär",
+      "from": "Början",
+      "to": "Slut",
+      "split": "Dela vid handtaget",
+      "join": "Foga ihop med tur",
+      "smooth": "Ta bort GPS-hopp",
+      "apply": "Använd",
+      "instead": "i stället för {v}",
+      "duration": "Tid",
+      "mean": "Snitt i rörelse",
+      "hint": "Dra handtagen dit turen ska börja och sluta.",
+      "cut_note": "Det grå tas bort",
+      "split_note": "Varje del blir en egen tur",
+      "smoothed": "{n} hopp borttagna",
+      "smooth_none": "Inga GPS-hopp hittades",
+      "joined": "Ihopfogad med {names}",
+      "join_title": "Foga ihop med vilken tur?",
+      "join_text": "Båda blir en tur. Den andra står inte längre för sig i listan.",
+      "join_none": "Ingen tur samma dag före eller efter",
+      "join_failed": "Turen går inte att foga ihop – den överlappar i tid eller är otillgänglig",
+      "too_short": "För kort – minst 200 m måste vara kvar",
+      "no_times": "Det kräver tider i inspelningen",
+      "part_name": "{name} – del {n}",
+      "done": "Turen ändrad",
+      "done_split": "Delad i {n} turer",
+      "undo": "Ångra",
+      "restore": "Återställ original",
+      "restore_title": "Återställa originalet?",
+      "restore_text": "Turen ser ut som före beskärningen. Avdelade bitar försvinner, ihopfogade turer står var för sig igen.",
+      "restored": "Originalet återställt"
     }
   },
   "entdecken": {
@@ -1917,6 +1957,22 @@
         "text": "Turen försvinner för alla.",
         "done": "Borttagen"
       }
+    },
+    "preview": {
+      "unpaved": "obelagt",
+      "access": "Ta sig dit",
+      "access_none": "ingen parkering eller hållplats inom 600 m",
+      "walked": "Gått förut",
+      "ridden": "Cyklat förut",
+      "times": "{n}×, senast {date}",
+      "part": "du känner till {v} % av den",
+      "never": "inte än",
+      "light": "Ljust till {set} i dag",
+      "start_by": "starta senast {latest}",
+      "start": "Starta",
+      "save": "Spara",
+      "saved": "Sparad under ”Planerade”",
+      "saved_already": "Finns redan under ”Planerade”"
     }
   },
   "tour": {
@@ -1943,7 +1999,8 @@
       "reverse": "Vänd om",
       "roundtrip": "Tillbaka till start",
       "clear": "Ta bort alla punkter",
-      "discover": "Upptäck turer"
+      "discover": "Upptäck turer",
+      "rounds": "Föreslå en rundtur"
     },
     "stats": {
       "length": "Sträcka",
@@ -2114,7 +2171,33 @@
       "login_reason": "För att publicera",
       "done": "Publicerad – syns under ”Upptäck”"
     },
-    "delete_confirm": "Vill du verkligen ta bort ”{name}”?"
+    "delete_confirm": "Vill du verkligen ta bort ”{name}”?",
+    "rounds": {
+      "title": "Föreslå en rundtur",
+      "from_point": "Start och mål är din första punkt.",
+      "from_here": "Start och mål är din position.",
+      "from_center": "Start och mål är kartans mitt – eller tryck först på en startpunkt.",
+      "length": "Längd",
+      "here": "Min position",
+      "unpaved": "{v} % obelagt",
+      "busy": "Söker rundturer …",
+      "find": "Sök rundturer",
+      "take": "Använd",
+      "more": "Föreslå andra",
+      "none": "Ingen passande rundtur här. Prova en annan längd eller startpunkt.",
+      "failed": "Rundturerna kunde inte beräknas. Försök igen om en stund.",
+      "no_location": "Positionen är inte tillgänglig",
+      "dir": {
+        "n": "Norrut",
+        "ne": "Mot nordost",
+        "e": "Österut",
+        "se": "Mot sydost",
+        "s": "Söderut",
+        "sw": "Mot sydväst",
+        "w": "Västerut",
+        "nw": "Mot nordväst"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -2194,6 +2277,21 @@
         "always": "Öppet 24/7",
         "gone": "Permanent stängt",
         "raw": "Som text"
+      },
+      "too_long": "För långt för OpenStreetMap (högst 255 tecken) – ange färre enskilda dagar.",
+      "special": {
+        "title": "Enskilda helgdagar och särskilda dagar",
+        "hint": "Gäller i stället för tiderna ovan, t.ex. på julafton, under semestern eller vid en ändring med kort varsel.",
+        "add": "Annan dag eller period",
+        "day": "Särskild dag",
+        "from": "Från",
+        "until": "Till (lämna tomt för en dag)",
+        "repeat": "Hur ofta",
+        "once": "bara den här gången",
+        "yearly": "varje år",
+        "reset": "Återställ",
+        "usual": "som vanligt",
+        "like_all": "som alla helgdagar"
       }
     },
     "edit": {
@@ -2278,6 +2376,10 @@
         "description": {
           "title": "Beskrivning – kort och saklig, ingen reklam",
           "placeholder": "t.ex. Ekologiskt bageri med café, bröd på egen surdeg"
+        },
+        "menu": {
+          "title": "Meny – länk till sidan, PDF:en eller bilden",
+          "placeholder": "https://…/meny"
         }
       },
       "traits": {
@@ -2352,6 +2454,10 @@
         },
         "hint": "Punkten ligger där du tryckte länge. Lägg bara in det som verkligen finns – sett på plats.",
         "button": "Lägg in"
+      },
+      "only": {
+        "hours": "Öppettider: {name}",
+        "menu": "Meny: {name}"
       }
     },
     "survey": {
@@ -2901,10 +3007,19 @@
       "found_free": "{n} platser med ledig laddpunkt",
       "none_free": "Ingen ledig laddpunkt inom {km} km",
       "found": "{n} platser {area}",
-      "failed": "Beläggning ej tillgänglig – laddare från kartan"
+      "failed": "Beläggning ej tillgänglig – laddare från kartan",
+      "fast": "från {kw} kW"
     }
   },
   "lines": {
+    "all": "Alla",
+    "variants": "Mål och vägar",
+    "via": "via {places}",
+    "direct": "Direkt",
+    "example": "Går inte de närmaste dagarna. Så här går den andra dagar:",
+    "from": "från {place}",
+    "departures_from": "Avgångar från",
+    "no_departures": "Inga avgångar hittades vid den här hållplatsen de närmaste dagarna",
     "directions": "Riktningar",
     "searching": "Söker linje …",
     "none": "Hittade ingen linje {ref} {where}",
@@ -2989,7 +3104,7 @@
         "failed": "Tidigare avgångar kan inte hämtas just nu – försök igen om en stund"
       },
       "source": {
-        "title": "Tidtabell: NVBW EFA-BW",
+        "title": "Tidtabell: {source}",
         "realtime": "med realtid",
         "platform_only": "bara det här läget"
       }
@@ -3034,7 +3149,9 @@
       "save": "Spara",
       "saved": "Sparad",
       "add_here": "Lägg till här",
-      "edit": "Redigera"
+      "edit": "Redigera",
+      "more": "Mer",
+      "less": "Mindre"
     },
     "fuel": {
       "euro": "€",
@@ -3043,7 +3160,11 @@
       "diesel": "Diesel",
       "live": "Priser live",
       "closed": "Stängt just nu",
-      "source": "Källa: MTS-K via Tankerkönig"
+      "source": "Källa: {source}",
+      "p95": "Bensin 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "Per {time}"
     },
     "charging": {
       "title": "Laddpunkter",
@@ -3061,7 +3182,16 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Övriga"
-      }
+      },
+      "source_ocm": "Källa: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Inga kända öppettider",
+      "no_menu": "Ingen känd meny",
+      "add": "Lägg till",
+      "suggest": "Föreslå",
+      "change": "Ändra",
+      "suggest_change": "Föreslå en ändring"
     }
   },
   "reach": {
@@ -3165,7 +3295,7 @@
     }
   },
   "traffic": {
-    "title": "Trafikläge motorväg",
+    "title": "Trafikläget",
     "blocked": "Helt avstängd",
     "source": "Källa: Autobahn GmbH des Bundes",
     "closures": {
@@ -4067,7 +4197,8 @@
         "elbilsladdning",
         "ladda elbil",
         "ladda bilen",
-        "wallbox"
+        "wallbox",
+        "snabbladdare"
       ]
     },
     "bakery": {
@@ -4557,7 +4688,8 @@
       "note": "CC BY 4.0, tillägg"
     },
     "images": {
-      "what": "Bilder och texter"
+      "what": "Bilder och texter",
+      "note": "namn och licens står vid varje foto"
     },
     "transit": {
       "what": "Buss & tåg, avgångar",
@@ -4579,6 +4711,34 @@
     },
     "rendering": {
       "what": "Kartpresentation"
+    },
+    "motis": {
+      "what": "Kollektivtrafik utanför Tyskland",
+      "name": "Transitous",
+      "note": "drivs av frivilliga med öppna tidtabeller; källor: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Laddstationer utanför Tyskland"
+    },
+    "roads": {
+      "what": "Avstängningar och vägarbeten",
+      "note": "källan anges vid varje meddelande"
+    },
+    "fuel_eu": {
+      "what": "Bränslepriser utanför Tyskland"
+    },
+    "pdf": {
+      "what": "Menyer som PDF"
+    },
+    "ocr": {
+      "what": "Textigenkänning i menyer"
+    },
+    "ocpdb": {
+      "what": "Laddstationer i Tyskland",
+      "note": "data från Bundesnetzagentur och operatörerna"
+    },
+    "charts": {
+      "what": "Diagram"
     }
   },
   "map_page": {
@@ -4669,7 +4829,11 @@
       "none": "Inga ännu – under ”Hantera” finns geologi, flygbilder och mer."
     },
     "manage": "Hantera",
-    "button": "Lager: satellit, vandringsleder, plugin"
+    "button": "Lager: satellit, vandringsleder, plugin",
+    "roads": {
+      "title": "Avstängningar & vägarbeten",
+      "hint": "Delar av Tyskland, Nederländerna, Belgien, Frankrike …"
+    }
   },
   "news": {
     "message_title": "Nyhet",
@@ -4716,6 +4880,31 @@
       "deny": "Skicka inte"
     },
     "changes": {
+      "3.2.0": [
+        "Sök buss- och tåglinjer, till exempel ”Göttingen Bus 154”, ”Darmstadt Bus L” eller ”Prag Tram 22”: Kartan hoppar dit direkt, högst upp byter du riktning och väljer mål eller väg om linjen har flera; under står nästa avgångar från din hållplats, även de följande dagarna. Tryck på en avgång för att se hela resan",
+        "Adresser visas direkt när du trycker på ett hus – rakt från kartan, utan väntetid",
+        "Öppettider med datum för de kommande sju dagarna, även på helgdagar, i större delen av Europa, USA och Kanada. Saknas tiderna för en helgdag står det där",
+        "Avgångar, turer och resor med kollektivtrafik finns nu även i större delen av Europa, USA och många andra länder (via Transitous)",
+        "Laddstationer: filter ”från 50 kW”; effekt och lediga laddpunkter även längs rutten och i bilen; från bensinstationer direkt till laddstationer",
+        "Avstängda vägar och vägarbeten utanför motorvägen: som kartlager och längs rutten med ”Kör förbi” – stora delar av Tyskland, Nederländerna, Belgien, Luxemburg, Frankrike, Finland och Litauen",
+        "Till fots och på cykel: besked om du kommer fram efter solnedgången; turplaneraren visar när du senast måste starta",
+        "Android Auto: de första bokmärkena finns nu direkt i sökningen och leder till rutten med ett tryck, även om kartan i bilen har laddats om",
+        "Bränslepriser på macken nu även i Frankrike och Österrike",
+        "Mina turer: filtret visar åter ”Alla typer”, och spår utan typ (”GPX”) går att filtrera",
+        "Beskär inspelade turer: ta bort början och slut, dela, foga ihop två turer och ta bort GPS-hopp; originalet går att återställa",
+        "En turs linje kan färgas efter fart, lutning, puls eller höjd, med riktiga värden i förklaringen",
+        "Upptäck visar tid, stigning, höjdprofil, andel obelagt, parkering och hållplats vid starten och om du har gått leden förut – med ”Starta” och ”Spara”",
+        "Turplaneraren: ”Föreslå en rundtur” hittar tre rundturer med önskad längd, till fots, med cykel eller bil",
+        "Bränslepriser nu även i Spanien, Italien, Slovenien, Island och Mexiko, utan registrering",
+        "Menyer direkt i appen: Menyn finns bredvid webbplatsen på platsen och öppnas i en egen panel med sökning och avsnitt, så bred du vill på datorn",
+        "Fria foton av sevärdheter, torg och vandringsleder, med namn och licens",
+        "Restauranger, butiker, hotell och museer visar bilder från sin egen webbplats, stora och att bläddra i; översikten nämner alla datakällor med licens",
+        "Platser är tydligare: Rutt, Dela och Spara syns direkt, resten finns bakom pilen. Saknas öppettider eller menyn (som länk) kan du lägga till eller föreslå dem direkt där",
+        "Ändra öppettider i en egen dialogruta, även för enskilda helgdagar, semester och ändringar med kort varsel – varje år eller bara den här gången. Platsen visar sådana dagar upp till två månader framåt",
+        "Menyer som PDF (experimentellt): WMap läser ut rätterna med avsnitt och sökning, originalet finns bredvid, och du ser hur gammal menyn är. Även stora menyer öppnas i appen; vid flera filialer kommer rätt meny först. Är menyn bara en bild känner WMap igen texten på din enhet",
+        "Rättning: I diagrammet för en tur hamnade värderutan fel efter rullning, och hela sidan gick att skjuta i sidled",
+        "Åtgärdat: Uppdateringen avbröts ibland med ett laddningsfel, trots att den nya versionen var klar"
+      ],
       "3.1.1": [
         "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",
         "Endast Tyskland: laddstationer med lediga platser – effekt per kontakt och ”x av y lediga”",
@@ -4941,9 +5130,14 @@
       "status": {
         "always": "Öppet dygnet runt",
         "open": "Öppet nu · till {until}",
-        "off_season": "Stängt · öppet {when}",
         "next": "Stängt · öppnar {next}",
-        "today_closed": "Stängt idag"
+        "open_end": "Öppet nu",
+        "may_differ": "helgdag, tiderna kan avvika",
+        "holiday_closed": "Helgdag · troligen stängt",
+        "closed": "Stängt",
+        "tomorrow": "Stängt · öppnar i morgon kl. {next}",
+        "on_day": "Stängt · öppnar {day} kl. {next}",
+        "on_date": "Stängt · öppnar igen den {date}"
       },
       "closed": "stängt",
       "all_day": "hela dagen",
@@ -4951,7 +5145,18 @@
       "holiday": "Helgdag",
       "holidays": "Helgdagar: {hours}",
       "always": "dygnet runt",
-      "school_holidays": "Skollov"
+      "school_holidays": "Skollov",
+      "note": {
+        "not_listed": "{name} – tiderna är inte angivna",
+        "early": "{name} – stänger ofta tidigare"
+      },
+      "today": "I dag",
+      "probably_closed": "troligen stängt",
+      "may_differ": "kan avvika",
+      "add_holidays": "Lägg till helgdagar",
+      "checked": "Senast kontrollerat: {date}",
+      "unchecked": "Senast kontrollerat: okänt",
+      "changed": "Avvikande"
     },
     "links": {
       "website": "Webbplats",
@@ -5098,5 +5303,80 @@
       "delete_failed": "Raderingen misslyckades – inget har raderats. Försök igen senare."
     },
     "bad_request": "Hittade ingenting... Felaktig begäran"
+  },
+  "holidays": {
+    "new_year": "Nyårsdagen",
+    "epiphany": "Trettondedag jul",
+    "orthodox_christmas": "Ortodox jul",
+    "st_joseph": "Sankt Josefs dag",
+    "maundy_thursday": "Skärtorsdagen",
+    "good_friday": "Långfredagen",
+    "holy_saturday": "Påskafton",
+    "easter": "Påskdagen",
+    "easter_monday": "Annandag påsk",
+    "labour_day": "Första maj",
+    "victory_day": "Segerdagen",
+    "ascension": "Kristi himmelsfärdsdag",
+    "pentecost": "Pingstdagen",
+    "whit_monday": "Annandag pingst",
+    "corpus_christi": "Kristi lekamens fest",
+    "midsummer": "Midsommardagen",
+    "assumption": "Marie himmelsfärd",
+    "all_saints": "Alla helgons dag",
+    "armistice": "Vapenstilleståndsdagen",
+    "immaculate_conception": "Jungfru Marie obefläckade avlelse",
+    "christmas_eve": "Julafton",
+    "christmas": "Juldagen",
+    "second_christmas": "Annandag jul",
+    "new_years_eve": "Nyårsafton"
+  },
+  "roads": {
+    "when": {
+      "until": "till {to}",
+      "from": "från {from}",
+      "span": "{from} till {to}"
+    },
+    "source": "Källa: {source}",
+    "failed": "Avstängningar kan inte hämtas just nu ({error})",
+    "zoom_in": "Zooma in för att se avstängningar"
+  },
+  "daylight": {
+    "late": "Solnedgång {set}, ankomst först ca {arrive} – ta med ljus",
+    "long": "Längre än dagsljuset i dag – solnedgång {set}",
+    "night": "Det är mörkt, soluppgång {rise}",
+    "start_by": "Starta senast {latest} i dag så är det ljust hela vägen (solnedgång {set})",
+    "nav": "Solnedgång {set}, {left} kvar till målet"
+  },
+  "menu": {
+    "title": "Meny",
+    "on_site": "Meny på {host}",
+    "source": "Källa: {host}",
+    "note": "Läst automatiskt från webbplatsen – priser kan avvika.",
+    "search": "Sök i menyn",
+    "none": "Inget hittades",
+    "loading": "Menyn laddas …",
+    "page": "Meny sida {n}",
+    "open_file": "Öppna menyn i webbläsaren",
+    "date": "Från {date}",
+    "old": "kanske inaktuell",
+    "dishes": "Meny",
+    "original": "Original",
+    "from_pdf": "Läst automatiskt från PDF:en – originalet gäller.",
+    "partial": "Läst automatiskt från PDF:en, en del gick inte att tolka – hela menyn finns i originalet.",
+    "experimental": "Experimentell",
+    "read": "Känn igen rätter",
+    "read_hint": "Den här menyn är bara sparad som bild. WMap kan läsa rätterna på din enhet: cirka 5 MB en gång, tar upp till en minut.",
+    "reading": "Rätterna känns igen …",
+    "reading_hint": "Upp till en minut första gången. Du kan redan se menyn under ”Original”.",
+    "recognized": "Läst med textigenkänning: namn och ingredienser kan innehålla fel och enstaka rätter kan saknas – originalet gäller.",
+    "zoom": "Tryck för att förstora"
+  },
+  "photos": {
+    "nearby": "Foton från omgivningen",
+    "of_place": "Foton",
+    "along": "Foton längs leden",
+    "source": "Fria foton från Wikimedia Commons – tryck för namn och licens",
+    "website": "Bilder från webbplatsen",
+    "website_source": "Bilder från {host}"
   }
 }

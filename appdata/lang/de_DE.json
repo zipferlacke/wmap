@@ -1731,10 +1731,6 @@
       "time": "Dauer",
       "down": "Abstieg"
     },
-    "legend": {
-      "slow": "langsam",
-      "fast": "schnell"
-    },
     "look": {
       "title": "Art, Farbe und Anzeige",
       "hidden": "ausgeblendet",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} Tour hat einen Namen aus Art, Gegend und Tageszeit bekommen",
       "other": "{n} Touren haben einen Namen aus Art, Gegend und Tageszeit bekommen"
+    },
+    "color": {
+      "label": "Farbe der Linie",
+      "grade": "Steigung",
+      "plain": "Einfarbig",
+      "bpm": "{v} bpm",
+      "flat": "Flach (unter 3 %)",
+      "up": "Bergauf",
+      "steep": "Steil (ab 12 %)",
+      "down": "Bergab"
+    },
+    "edit": {
+      "button": "Zuschneiden",
+      "button_title": "Anfang und Ende abschneiden, teilen, verbinden",
+      "title": "Zuschneiden",
+      "from": "Anfang",
+      "to": "Ende",
+      "split": "Am Griff teilen",
+      "join": "Mit Weg verbinden",
+      "smooth": "Sprünge glätten",
+      "apply": "Übernehmen",
+      "instead": "statt {v}",
+      "duration": "Dauer",
+      "mean": "Ø in Bewegung",
+      "hint": "Zieh die Griffe an die Stelle, ab der bzw. bis zu der der Weg gelten soll.",
+      "cut_note": "Das Graue fällt weg",
+      "split_note": "Jedes Stück wird eine eigene Tour",
+      "smoothed": "{n} Sprünge entfernt",
+      "smooth_none": "Keine GPS-Sprünge gefunden",
+      "joined": "Verbunden mit {names}",
+      "join_title": "Mit welchem Weg verbinden?",
+      "join_text": "Aus beiden wird ein Weg. Der andere steht danach nicht mehr einzeln in der Liste.",
+      "join_none": "Kein Weg am selben Tag davor oder danach",
+      "join_failed": "Dieser Weg lässt sich nicht verbinden – er überschneidet sich zeitlich oder ist nicht erreichbar",
+      "too_short": "Zu kurz – es müssen mindestens 200 m bleiben",
+      "no_times": "Ohne Zeiten in der Aufzeichnung geht das nicht",
+      "part_name": "{name} – Teil {n}",
+      "done": "Weg geändert",
+      "done_split": "In {n} Touren geteilt",
+      "undo": "Rückgängig",
+      "restore": "Original wiederherstellen",
+      "restore_title": "Original wiederherstellen?",
+      "restore_text": "Der Weg sieht wieder aus wie vor dem Zuschneiden. Abgeteilte Stücke verschwinden, verbundene Wege stehen wieder einzeln da.",
+      "restored": "Original wiederhergestellt"
     }
   },
   "entdecken": {
@@ -1917,6 +1957,22 @@
         "text": "Die Tour verschwindet für alle.",
         "done": "Gelöscht"
       }
+    },
+    "preview": {
+      "unpaved": "unbefestigt",
+      "access": "Hinkommen",
+      "access_none": "kein Parkplatz oder Halt in 600 m",
+      "walked": "Schon gegangen",
+      "ridden": "Schon gefahren",
+      "times": "{n}×, zuletzt {date}",
+      "part": "{v} % davon kennst du",
+      "never": "noch nicht",
+      "light": "Heute hell bis {set}",
+      "start_by": "bis {latest} los",
+      "start": "Starten",
+      "save": "Merken",
+      "saved": "Unter „Geplant“ gemerkt",
+      "saved_already": "Steht schon unter „Geplant“"
     }
   },
   "tour": {
@@ -1943,7 +1999,8 @@
       "reverse": "Umdrehen",
       "roundtrip": "Zurück zum Start",
       "clear": "Alle Punkte löschen",
-      "discover": "Touren entdecken"
+      "discover": "Touren entdecken",
+      "rounds": "Runde vorschlagen"
     },
     "stats": {
       "length": "Strecke",
@@ -2114,7 +2171,33 @@
       "login_reason": "Zum Veröffentlichen",
       "done": "Veröffentlicht – unter „Entdecken“ zu sehen"
     },
-    "delete_confirm": "„{name}“ wirklich löschen?"
+    "delete_confirm": "„{name}“ wirklich löschen?",
+    "rounds": {
+      "title": "Runde vorschlagen",
+      "from_point": "Start und Ziel ist dein erster Punkt.",
+      "from_here": "Start und Ziel ist dein Standort.",
+      "from_center": "Start und Ziel ist die Kartenmitte – oder tippe erst einen Startpunkt in die Karte.",
+      "length": "Länge",
+      "here": "Mein Standort",
+      "unpaved": "{v} % unbefestigt",
+      "busy": "Suche Runden …",
+      "find": "Runden suchen",
+      "take": "Übernehmen",
+      "more": "Andere vorschlagen",
+      "none": "Hier lässt sich keine passende Runde finden. Probiere eine andere Länge oder einen anderen Start.",
+      "failed": "Runden konnten nicht berechnet werden. Bitte gleich noch einmal versuchen.",
+      "no_location": "Standort nicht verfügbar",
+      "dir": {
+        "n": "Nach Norden",
+        "ne": "Nach Nordosten",
+        "e": "Nach Osten",
+        "se": "Nach Südosten",
+        "s": "Nach Süden",
+        "sw": "Nach Südwesten",
+        "w": "Nach Westen",
+        "nw": "Nach Nordwesten"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -2194,6 +2277,21 @@
         "always": "24/7 geöffnet",
         "gone": "Dauerhaft geschlossen",
         "raw": "Als Text"
+      },
+      "too_long": "Zu lang für OpenStreetMap (höchstens 255 Zeichen) – bitte weniger einzelne Tage.",
+      "special": {
+        "title": "Einzelne Feiertage und besondere Tage",
+        "hint": "Gilt statt der Zeiten oben, z. B. an Heiligabend, im Urlaub oder bei einer kurzfristigen Änderung.",
+        "add": "Anderer Tag oder Zeitraum",
+        "day": "Besonderer Tag",
+        "from": "Von",
+        "until": "Bis (freilassen für einen Tag)",
+        "repeat": "Wie oft",
+        "once": "nur dieses Mal",
+        "yearly": "jedes Jahr",
+        "reset": "Zurücksetzen",
+        "usual": "wie üblich",
+        "like_all": "wie alle Feiertage"
       }
     },
     "edit": {
@@ -2278,6 +2376,10 @@
         "description": {
           "title": "Beschreibung – kurz und sachlich, keine Werbung",
           "placeholder": "z. B. Bio-Bäckerei mit Café, Brot aus eigenem Sauerteig"
+        },
+        "menu": {
+          "title": "Speisekarte – Link zur Seite, zum PDF oder Bild",
+          "placeholder": "https://…/speisekarte"
         }
       },
       "traits": {
@@ -2363,6 +2465,10 @@
         },
         "hint": "Der Punkt liegt dort, wo du lange gedrückt hast. Bitte nur, was es wirklich gibt – vor Ort gesehen.",
         "button": "Eintragen"
+      },
+      "only": {
+        "hours": "Öffnungszeiten: {name}",
+        "menu": "Speisekarte: {name}"
       }
     },
     "survey": {
@@ -2935,10 +3041,19 @@
       "searching": "Suche freie Ladepunkte …",
       "found_free": "{n} Standorte mit freiem Ladepunkt",
       "none_free": "Kein freier Ladepunkt bis {km} km",
-      "failed": "Belegung nicht erreichbar – Ladesäulen aus der Karte"
+      "failed": "Belegung nicht erreichbar – Ladesäulen aus der Karte",
+      "fast": "ab {kw} kW"
     }
   },
   "lines": {
+    "all": "Alle",
+    "variants": "Ziele und Wege",
+    "via": "über {places}",
+    "direct": "Direkt",
+    "example": "Fährt in den nächsten Tagen nicht. So fährt sie an anderen Tagen:",
+    "from": "ab {place}",
+    "departures_from": "Abfahrten ab",
+    "no_departures": "In den nächsten Tagen keine Abfahrten an diesem Halt gefunden",
     "directions": "Richtungen",
     "searching": "Linie wird gesucht …",
     "none": "Keine Linie {ref} {where} gefunden",
@@ -2988,7 +3103,8 @@
       "train": "Zug"
     },
     "place_words": [
-      "in"
+      "in",
+      "bei"
     ]
   },
   "stops": {
@@ -3013,7 +3129,7 @@
         "failed": "Frühere Abfahrten gerade nicht abrufbar – bitte gleich noch einmal versuchen"
       },
       "source": {
-        "title": "Fahrplan: NVBW EFA-BW",
+        "title": "Fahrplan: {source}",
         "realtime": "mit Echtzeit",
         "platform_only": "nur dieser Steig"
       }
@@ -3058,7 +3174,9 @@
       "save": "Merken",
       "saved": "Gemerkt",
       "add_here": "Hier eintragen",
-      "edit": "Bearbeiten"
+      "edit": "Bearbeiten",
+      "more": "Mehr",
+      "less": "Weniger"
     },
     "fuel": {
       "euro": "€",
@@ -3067,7 +3185,11 @@
       "diesel": "Diesel",
       "live": "Preise live",
       "closed": "Gerade geschlossen",
-      "source": "Quelle: MTS-K über Tankerkönig"
+      "source": "Quelle: {source}",
+      "p95": "Super 95",
+      "regular": "Normal",
+      "premium": "Premium",
+      "at": "Stand {time}"
     },
     "charging": {
       "title": "Ladepunkte",
@@ -3085,7 +3207,16 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Sonstige"
-      }
+      },
+      "source_ocm": "Quelle: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Keine Öffnungszeiten bekannt",
+      "no_menu": "Keine Speisekarte bekannt",
+      "add": "Hinzufügen",
+      "suggest": "Vorschlagen",
+      "change": "Ändern",
+      "suggest_change": "Änderung vorschlagen"
     }
   },
   "reach": {
@@ -3189,7 +3320,7 @@
     }
   },
   "traffic": {
-    "title": "Verkehrslage Autobahn",
+    "title": "Verkehrslage",
     "blocked": "Vollsperrung",
     "source": "Quelle: Autobahn GmbH des Bundes",
     "closures": {
@@ -4088,7 +4219,12 @@
         "elektrotankstelle",
         "wallbox",
         "strom tanken",
-        "elektroauto laden"
+        "elektroauto laden",
+        "etankstelle",
+        "stromtankstelle",
+        "schnelllader",
+        "schnellladesaeule",
+        "eauto laden"
       ]
     },
     "bakery": {
@@ -4554,7 +4690,8 @@
       "note": "CC BY 4.0, Plugin"
     },
     "images": {
-      "what": "Bilder und Texte"
+      "what": "Bilder und Texte",
+      "note": "Name und Lizenz stehen an jedem Foto"
     },
     "transit": {
       "what": "Bus & Bahn, Abfahrten",
@@ -4576,6 +4713,34 @@
     },
     "rendering": {
       "what": "Kartendarstellung"
+    },
+    "motis": {
+      "what": "Bus & Bahn außerhalb Deutschlands",
+      "name": "Transitous",
+      "note": "ehrenamtlich, aus offenen Fahrplänen; alle Quellen: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Ladesäulen außerhalb Deutschlands"
+    },
+    "roads": {
+      "what": "Sperrungen und Baustellen",
+      "note": "die Quelle steht an jeder Meldung"
+    },
+    "fuel_eu": {
+      "what": "Spritpreise außerhalb Deutschlands"
+    },
+    "pdf": {
+      "what": "Speisekarten als PDF"
+    },
+    "ocr": {
+      "what": "Texterkennung in Speisekarten"
+    },
+    "ocpdb": {
+      "what": "Ladesäulen in Deutschland",
+      "note": "Daten der Bundesnetzagentur und der Betreiber"
+    },
+    "charts": {
+      "what": "Diagramme"
     }
   },
   "map_page": {
@@ -4666,7 +4831,11 @@
       "none": "Noch keine – unter „Verwalten“ gibt es Geologie, Luftbilder und mehr."
     },
     "manage": "Verwalten",
-    "button": "Ebenen: Satellit, Wanderwege, Plugins"
+    "button": "Ebenen: Satellit, Wanderwege, Plugins",
+    "roads": {
+      "title": "Sperrungen & Baustellen",
+      "hint": "Teile Deutschlands, Niederlande, Belgien, Frankreich …"
+    }
   },
   "news": {
     "message_title": "Neuigkeit",
@@ -4913,9 +5082,14 @@
       "status": {
         "always": "Rund um die Uhr geöffnet",
         "open": "Jetzt geöffnet · bis {until}",
-        "off_season": "Geschlossen · geöffnet {when}",
         "next": "Geschlossen · öffnet um {next}",
-        "today_closed": "Heute geschlossen"
+        "open_end": "Jetzt geöffnet",
+        "may_differ": "Feiertag, Zeiten können abweichen",
+        "holiday_closed": "Feiertag · vermutlich geschlossen",
+        "closed": "Geschlossen",
+        "tomorrow": "Geschlossen · öffnet morgen um {next}",
+        "on_day": "Geschlossen · öffnet {day} um {next}",
+        "on_date": "Geschlossen · öffnet wieder am {date}"
       },
       "closed": "geschlossen",
       "all_day": "ganztägig",
@@ -4923,7 +5097,18 @@
       "holiday": "Feiertag",
       "holidays": "Feiertage: {hours}",
       "always": "rund um die Uhr",
-      "school_holidays": "Schulferien"
+      "school_holidays": "Schulferien",
+      "note": {
+        "not_listed": "{name} – Zeiten dafür sind nicht eingetragen",
+        "early": "{name} – schließt oft früher"
+      },
+      "today": "Heute",
+      "probably_closed": "vermutlich geschlossen",
+      "may_differ": "kann abweichen",
+      "add_holidays": "Feiertage eintragen",
+      "checked": "Zuletzt geprüft: {date}",
+      "unchecked": "Zuletzt geprüft: unbekannt",
+      "changed": "Abweichend"
     },
     "links": {
       "website": "Website",
@@ -5070,5 +5255,80 @@
       "delete_failed": "Löschen ging nicht – es wurde nichts gelöscht. Bitte später noch einmal."
     },
     "bad_request": "nix gefunden... Anfrage falsch"
+  },
+  "holidays": {
+    "new_year": "Neujahr",
+    "epiphany": "Heilige Drei Könige",
+    "orthodox_christmas": "Orthodoxes Weihnachten",
+    "st_joseph": "Josefstag",
+    "maundy_thursday": "Gründonnerstag",
+    "good_friday": "Karfreitag",
+    "holy_saturday": "Karsamstag",
+    "easter": "Ostersonntag",
+    "easter_monday": "Ostermontag",
+    "labour_day": "Tag der Arbeit",
+    "victory_day": "Tag der Befreiung",
+    "ascension": "Christi Himmelfahrt",
+    "pentecost": "Pfingstsonntag",
+    "whit_monday": "Pfingstmontag",
+    "corpus_christi": "Fronleichnam",
+    "midsummer": "Mittsommer",
+    "assumption": "Mariä Himmelfahrt",
+    "all_saints": "Allerheiligen",
+    "armistice": "Waffenstillstandstag",
+    "immaculate_conception": "Mariä Empfängnis",
+    "christmas_eve": "Heiligabend",
+    "christmas": "1. Weihnachtstag",
+    "second_christmas": "2. Weihnachtstag",
+    "new_years_eve": "Silvester"
+  },
+  "roads": {
+    "when": {
+      "until": "bis {to}",
+      "from": "ab {from}",
+      "span": "{from} bis {to}"
+    },
+    "source": "Quelle: {source}",
+    "failed": "Sperrungen gerade nicht abrufbar ({error})",
+    "zoom_in": "Sperrungen erscheinen, wenn du näher heranzoomst"
+  },
+  "daylight": {
+    "late": "Sonnenuntergang {set}, Ankunft erst gegen {arrive} – Licht mitnehmen",
+    "long": "Länger, als es heute hell ist – Sonnenuntergang {set}",
+    "night": "Es ist dunkel, Sonnenaufgang {rise}",
+    "start_by": "Heute bis {latest} losgehen, dann bleibt es hell (Sonnenuntergang {set})",
+    "nav": "Sonnenuntergang {set}, noch {left} bis zum Ziel"
+  },
+  "menu": {
+    "title": "Speisekarte",
+    "on_site": "Speisekarte auf {host}",
+    "source": "Quelle: {host}",
+    "note": "Automatisch von der Website gelesen – Preise können abweichen.",
+    "search": "In der Karte suchen",
+    "none": "Nichts gefunden",
+    "loading": "Speisekarte wird geladen …",
+    "page": "Seite {n} der Speisekarte",
+    "open_file": "Speisekarte im Browser öffnen",
+    "date": "Stand {date}",
+    "old": "vielleicht veraltet",
+    "dishes": "Menü",
+    "original": "Original",
+    "from_pdf": "Automatisch aus dem PDF gelesen – maßgeblich ist das Original.",
+    "partial": "Automatisch aus dem PDF gelesen, ein Teil ließ sich nicht zuordnen – die ganze Karte steht im Original.",
+    "experimental": "Experimentell",
+    "read": "Gerichte erkennen",
+    "read_hint": "Diese Karte ist nur als Bild gespeichert. WMap kann die Gerichte auf deinem Gerät daraus lesen: einmalig etwa 5 MB, dauert bis zu einer Minute.",
+    "reading": "Gerichte werden erkannt …",
+    "reading_hint": "Beim ersten Mal bis zu einer Minute. Unter „Original“ kannst du die Karte schon ansehen.",
+    "recognized": "Per Texterkennung gelesen: Namen und Zutaten können Lesefehler haben, einzelne Gerichte fehlen – maßgeblich ist das Original.",
+    "zoom": "Antippen vergrößert"
+  },
+  "photos": {
+    "nearby": "Fotos aus der Umgebung",
+    "of_place": "Fotos",
+    "along": "Fotos vom Weg",
+    "source": "Freie Fotos von Wikimedia Commons – antippen für Name und Lizenz",
+    "website": "Bilder von der Website",
+    "website_source": "Bilder von {host}"
   }
 }

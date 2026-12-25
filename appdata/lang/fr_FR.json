@@ -1731,10 +1731,6 @@
       "time": "Durée",
       "down": "Descente"
     },
-    "legend": {
-      "slow": "lent",
-      "fast": "rapide"
-    },
     "look": {
       "title": "Type, couleur et affichage",
       "hidden": "masqué",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} parcours a reçu un nom d'après le type, la région et le moment de la journée",
       "other": "{n} parcours ont reçu un nom d'après le type, la région et le moment de la journée"
+    },
+    "color": {
+      "label": "Couleur du tracé",
+      "grade": "Pente",
+      "plain": "Uni",
+      "bpm": "{v} bpm",
+      "flat": "Plat (moins de 3 %)",
+      "up": "Montée",
+      "steep": "Raide (dès 12 %)",
+      "down": "Descente"
+    },
+    "edit": {
+      "button": "Découper",
+      "button_title": "Couper le début et la fin, diviser, relier",
+      "title": "Découper",
+      "from": "Début",
+      "to": "Fin",
+      "split": "Diviser au repère",
+      "join": "Relier à une trace",
+      "smooth": "Lisser les sauts",
+      "apply": "Appliquer",
+      "instead": "au lieu de {v}",
+      "duration": "Durée",
+      "mean": "Moy. en mouvement",
+      "hint": "Faites glisser les repères au début et à la fin voulus.",
+      "cut_note": "La partie grise est supprimée",
+      "split_note": "Chaque partie devient une sortie",
+      "smoothed": "{n} sauts supprimés",
+      "smooth_none": "Aucun saut GPS trouvé",
+      "joined": "Relié à {names}",
+      "join_title": "Relier à quelle trace ?",
+      "join_text": "Les deux ne forment plus qu’une trace. L’autre n’apparaît plus séparément.",
+      "join_none": "Aucune trace le même jour avant ou après",
+      "join_failed": "Impossible de relier cette trace : horaires superposés ou trace indisponible",
+      "too_short": "Trop court : il faut garder au moins 200 m",
+      "no_times": "Impossible sans horaires dans l’enregistrement",
+      "part_name": "{name} – partie {n}",
+      "done": "Trace modifiée",
+      "done_split": "Divisé en {n} sorties",
+      "undo": "Annuler",
+      "restore": "Rétablir l’original",
+      "restore_title": "Rétablir l’original ?",
+      "restore_text": "La trace redevient comme avant le découpage. Les parties séparées disparaissent, les traces reliées redeviennent distinctes.",
+      "restored": "Original rétabli"
     }
   },
   "entdecken": {
@@ -1917,6 +1957,22 @@
         "text": "Le parcours disparaît pour tout le monde.",
         "done": "Supprimé"
       }
+    },
+    "preview": {
+      "unpaved": "non revêtu",
+      "access": "Accès",
+      "access_none": "ni parking ni arrêt à 600 m",
+      "walked": "Déjà parcouru",
+      "ridden": "Déjà parcouru",
+      "times": "{n}×, la dernière fois le {date}",
+      "part": "vous en connaissez {v} %",
+      "never": "pas encore",
+      "light": "Jour jusqu’à {set} aujourd’hui",
+      "start_by": "partir avant {latest}",
+      "start": "Démarrer",
+      "save": "Enregistrer",
+      "saved": "Enregistré dans « Prévues »",
+      "saved_already": "Déjà dans « Prévues »"
     }
   },
   "tour": {
@@ -1943,7 +1999,8 @@
       "reverse": "Inverser",
       "roundtrip": "Retour au départ",
       "clear": "Supprimer tous les points",
-      "discover": "Découvrir des parcours"
+      "discover": "Découvrir des parcours",
+      "rounds": "Proposer une boucle"
     },
     "stats": {
       "length": "Distance",
@@ -2114,7 +2171,33 @@
       "login_reason": "Pour publier",
       "done": "Publié – visible sous « Découvrir »"
     },
-    "delete_confirm": "Vraiment supprimer « {name} » ?"
+    "delete_confirm": "Vraiment supprimer « {name} » ?",
+    "rounds": {
+      "title": "Proposer une boucle",
+      "from_point": "Départ et arrivée à votre premier point.",
+      "from_here": "Départ et arrivée à votre position.",
+      "from_center": "Départ et arrivée au centre de la carte – ou touchez d’abord un point de départ.",
+      "length": "Longueur",
+      "here": "Ma position",
+      "unpaved": "{v} % non revêtu",
+      "busy": "Recherche de boucles …",
+      "find": "Chercher des boucles",
+      "take": "Utiliser",
+      "more": "Autres propositions",
+      "none": "Aucune boucle adaptée ici. Essayez une autre longueur ou un autre départ.",
+      "failed": "Impossible de calculer les boucles. Réessayez dans un instant.",
+      "no_location": "Position indisponible",
+      "dir": {
+        "n": "Vers le nord",
+        "ne": "Vers le nord-est",
+        "e": "Vers l’est",
+        "se": "Vers le sud-est",
+        "s": "Vers le sud",
+        "sw": "Vers le sud-ouest",
+        "w": "Vers l’ouest",
+        "nw": "Vers le nord-ouest"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -2194,6 +2277,21 @@
         "always": "Ouvert 24 h/24, 7 j/7",
         "gone": "Fermé définitivement",
         "raw": "Comme texte"
+      },
+      "too_long": "Trop long pour OpenStreetMap (255 caractères au plus) – indiquez moins de jours particuliers.",
+      "special": {
+        "title": "Jours fériés et jours particuliers",
+        "hint": "Remplace les horaires ci-dessus, par ex. le 24 décembre, pendant les congés ou en cas de changement de dernière minute.",
+        "add": "Autre jour ou période",
+        "day": "Jour particulier",
+        "from": "Du",
+        "until": "Au (laisser vide pour un seul jour)",
+        "repeat": "Fréquence",
+        "once": "cette fois seulement",
+        "yearly": "chaque année",
+        "reset": "Réinitialiser",
+        "usual": "comme d’habitude",
+        "like_all": "comme tous les jours fériés"
       }
     },
     "edit": {
@@ -2278,6 +2376,10 @@
         "description": {
           "title": "Description – courte et factuelle, pas de publicité",
           "placeholder": "p. ex. Boulangerie bio avec café, pain au levain maison"
+        },
+        "menu": {
+          "title": "Carte – lien vers la page, le PDF ou l’image",
+          "placeholder": "https://…/carte"
         }
       },
       "traits": {
@@ -2352,6 +2454,10 @@
         },
         "hint": "Le point se place là où tu as fait un appui long. Uniquement ce qui existe vraiment – vu sur place.",
         "button": "Saisir"
+      },
+      "only": {
+        "hours": "Horaires : {name}",
+        "menu": "Carte : {name}"
       }
     },
     "survey": {
@@ -2919,10 +3025,19 @@
       "searching": "Recherche de points de charge libres …",
       "found_free": "{n} sites avec un point de charge libre",
       "none_free": "Aucun point de charge libre à moins de {km} km",
-      "failed": "Occupation indisponible – bornes de la carte"
+      "failed": "Occupation indisponible – bornes de la carte",
+      "fast": "dès {kw} kW"
     }
   },
   "lines": {
+    "all": "Tous",
+    "variants": "Destinations et itinéraires",
+    "via": "via {places}",
+    "direct": "Direct",
+    "example": "Ne circule pas ces prochains jours. Les autres jours, elle circule ainsi :",
+    "from": "de {place}",
+    "departures_from": "Départs de",
+    "no_departures": "Aucun départ trouvé à cet arrêt dans les prochains jours",
     "directions": "Directions",
     "searching": "Recherche de la ligne …",
     "none": "Aucune ligne {ref} trouvée {where}",
@@ -3006,7 +3121,7 @@
         "failed": "Départs précédents indisponibles pour le moment – réessaie dans un instant"
       },
       "source": {
-        "title": "Horaires : NVBW EFA-BW",
+        "title": "Horaires : {source}",
         "realtime": "en temps réel",
         "platform_only": "ce quai uniquement"
       }
@@ -3051,7 +3166,9 @@
       "save": "Enregistrer",
       "saved": "Enregistré",
       "add_here": "Ajouter ici",
-      "edit": "Modifier"
+      "edit": "Modifier",
+      "more": "Plus",
+      "less": "Moins"
     },
     "fuel": {
       "euro": "€",
@@ -3060,7 +3177,11 @@
       "diesel": "Diesel",
       "live": "Prix en direct",
       "closed": "Fermé actuellement",
-      "source": "Source : MTS-K via Tankerkönig"
+      "source": "Source : {source}",
+      "p95": "Sans-plomb 95",
+      "regular": "Ordinaire",
+      "premium": "Premium",
+      "at": "État au {time}"
     },
     "charging": {
       "title": "Points de charge",
@@ -3078,7 +3199,16 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Autres"
-      }
+      },
+      "source_ocm": "Source : Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Horaires d’ouverture inconnus",
+      "no_menu": "Carte inconnue",
+      "add": "Ajouter",
+      "suggest": "Proposer",
+      "change": "Modifier",
+      "suggest_change": "Proposer une modification"
     }
   },
   "reach": {
@@ -3182,7 +3312,7 @@
     }
   },
   "traffic": {
-    "title": "Trafic sur l'autoroute",
+    "title": "Info trafic",
     "blocked": "Fermeture complète",
     "source": "Source : Autobahn GmbH des Bundes",
     "closures": {
@@ -4101,7 +4231,9 @@
         "point de charge",
         "wallbox",
         "recharger voiture électrique",
-        "recharge électrique"
+        "recharge électrique",
+        "borne rapide",
+        "superchargeur"
       ]
     },
     "bakery": {
@@ -4656,7 +4788,8 @@
       "note": "CC BY 4.0, plugin"
     },
     "images": {
-      "what": "Images et textes"
+      "what": "Images et textes",
+      "note": "auteur et licence indiqués sur chaque photo"
     },
     "transit": {
       "what": "Bus et trains, départs",
@@ -4678,6 +4811,34 @@
     },
     "rendering": {
       "what": "Rendu de la carte"
+    },
+    "motis": {
+      "what": "Transports en commun hors d’Allemagne",
+      "name": "Transitous",
+      "note": "géré par des bénévoles à partir d’horaires ouverts ; sources : transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Bornes de recharge hors d’Allemagne"
+    },
+    "roads": {
+      "what": "Fermetures et travaux",
+      "note": "la source figure sur chaque message"
+    },
+    "fuel_eu": {
+      "what": "Prix des carburants hors d’Allemagne"
+    },
+    "pdf": {
+      "what": "Cartes au format PDF"
+    },
+    "ocr": {
+      "what": "Reconnaissance de texte dans les cartes"
+    },
+    "ocpdb": {
+      "what": "Bornes de recharge en Allemagne",
+      "note": "données de la Bundesnetzagentur et des opérateurs"
+    },
+    "charts": {
+      "what": "Graphiques"
     }
   },
   "map_page": {
@@ -4768,7 +4929,11 @@
       "none": "Aucune pour l’instant – sous « Gérer », il y a la géologie, les photos aériennes et plus encore."
     },
     "manage": "Gérer",
-    "button": "Couches : satellite, sentiers, plugins"
+    "button": "Couches : satellite, sentiers, plugins",
+    "roads": {
+      "title": "Routes barrées & travaux",
+      "hint": "Parties de l’Allemagne, Pays-Bas, Belgique, France …"
+    }
   },
   "news": {
     "message_title": "Nouveauté",
@@ -4815,6 +4980,31 @@
       "deny": "Ne pas envoyer"
     },
     "changes": {
+      "3.2.0": [
+        "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
+        "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
+        "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
+        "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",
+        "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service",
+        "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie",
+        "À pied et à vélo : un avertissement si vous arrivez après le coucher du soleil ; le planificateur indique l’heure limite de départ",
+        "Android Auto : vos premiers favoris sont directement dans la recherche et mènent à l’itinéraire en un geste, même si la carte a été rechargée entre-temps",
+        "Prix des carburants en station désormais aussi en France et en Autriche",
+        "Mes tours : le filtre affiche de nouveau « Tous les types », et les traces sans type (« GPX ») peuvent être filtrées",
+        "Découper les sorties enregistrées : couper le début et la fin, diviser, relier deux traces et supprimer les sauts GPS ; l’original peut être rétabli",
+        "Le tracé d’une sortie peut être coloré selon la vitesse, la pente, le pouls ou l’altitude, avec de vraies valeurs en légende",
+        "Découvrir affiche avant le départ la durée, le dénivelé, le profil, la part non revêtue, le parking et l’arrêt proches et si vous avez déjà parcouru l’itinéraire – avec « Démarrer » et « Enregistrer »",
+        "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture",
+        "Prix des carburants désormais aussi en Espagne, Italie, Slovénie, Islande et au Mexique, sans inscription",
+        "Cartes des restaurants dans l’app : la carte se trouve à côté de « Site web » et s’ouvre dans son propre panneau avec recherche et rubriques, aussi large que vous voulez sur ordinateur",
+        "Photos libres des curiosités, places et sentiers, avec auteur et licence",
+        "Restaurants, commerces, hôtels et musées affichent les photos de leur site, en grand et à faire défiler ; l’aperçu cite toutes les sources avec leur licence",
+        "Les lieux sont plus clairs : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve derrière la flèche. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
+        "Modifier les horaires dans une fenêtre dédiée, y compris pour certains jours fériés, les congés et les changements de dernière minute – chaque année ou cette fois seulement. Le lieu affiche ces jours jusqu’à deux mois à l’avance",
+        "Cartes en PDF (expérimental) : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier. Si la carte n’est qu’une image, WMap reconnaît le texte sur ton appareil",
+        "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté",
+        "Correction : « Mettre à jour » échouait parfois au chargement alors que la nouvelle version était prête"
+      ],
       "3.1.1": [
         "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
         "Allemagne uniquement : bornes de recharge avec disponibilité – puissance par prise et « x sur y libres »",
@@ -5040,9 +5230,14 @@
       "status": {
         "always": "Ouvert 24 h/24",
         "open": "Ouvert maintenant · jusqu’à {until}",
-        "off_season": "Fermé · ouvert {when}",
         "next": "Fermé · ouvre à {next}",
-        "today_closed": "Fermé aujourd’hui"
+        "open_end": "Ouvert actuellement",
+        "may_differ": "jour férié, horaires susceptibles de varier",
+        "holiday_closed": "Jour férié · probablement fermé",
+        "closed": "Fermé",
+        "tomorrow": "Fermé · ouvre demain à {next}",
+        "on_day": "Fermé · ouvre {day} à {next}",
+        "on_date": "Fermé · rouvre le {date}"
       },
       "closed": "fermé",
       "all_day": "toute la journée",
@@ -5050,7 +5245,18 @@
       "holiday": "Jour férié",
       "holidays": "Jours fériés : {hours}",
       "always": "24 h/24",
-      "school_holidays": "Vacances scolaires"
+      "school_holidays": "Vacances scolaires",
+      "note": {
+        "not_listed": "{name} – horaires non renseignés",
+        "early": "{name} – ferme souvent plus tôt"
+      },
+      "today": "Aujourd’hui",
+      "probably_closed": "probablement fermé",
+      "may_differ": "peut varier",
+      "add_holidays": "Ajouter les jours fériés",
+      "checked": "Dernière vérification : {date}",
+      "unchecked": "Dernière vérification : inconnue",
+      "changed": "Exception"
     },
     "links": {
       "website": "Site web",
@@ -5197,5 +5403,80 @@
       "delete_failed": "La suppression a échoué – rien n'a été supprimé. Réessaie plus tard."
     },
     "bad_request": "Rien trouvé... requête incorrecte"
+  },
+  "holidays": {
+    "new_year": "Jour de l’an",
+    "epiphany": "Épiphanie",
+    "orthodox_christmas": "Noël orthodoxe",
+    "st_joseph": "Saint-Joseph",
+    "maundy_thursday": "Jeudi saint",
+    "good_friday": "Vendredi saint",
+    "holy_saturday": "Samedi saint",
+    "easter": "Dimanche de Pâques",
+    "easter_monday": "Lundi de Pâques",
+    "labour_day": "Fête du Travail",
+    "victory_day": "Victoire de 1945",
+    "ascension": "Ascension",
+    "pentecost": "Pentecôte",
+    "whit_monday": "Lundi de Pentecôte",
+    "corpus_christi": "Fête-Dieu",
+    "midsummer": "Saint-Jean",
+    "assumption": "Assomption",
+    "all_saints": "Toussaint",
+    "armistice": "Armistice de 1918",
+    "immaculate_conception": "Immaculée Conception",
+    "christmas_eve": "Veille de Noël",
+    "christmas": "Noël",
+    "second_christmas": "Lendemain de Noël",
+    "new_years_eve": "Saint-Sylvestre"
+  },
+  "roads": {
+    "when": {
+      "until": "jusqu’au {to}",
+      "from": "à partir du {from}",
+      "span": "du {from} au {to}"
+    },
+    "source": "Source : {source}",
+    "failed": "Fermetures indisponibles pour le moment ({error})",
+    "zoom_in": "Zoomez pour voir les fermetures"
+  },
+  "daylight": {
+    "late": "Coucher du soleil {set}, arrivée vers {arrive} – prévoyez une lampe",
+    "long": "Plus long que le jour – coucher du soleil {set}",
+    "night": "Il fait nuit, lever du soleil {rise}",
+    "start_by": "Partez avant {latest} aujourd’hui pour rester de jour (coucher du soleil {set})",
+    "nav": "Coucher du soleil {set}, encore {left} jusqu’à l’arrivée"
+  },
+  "menu": {
+    "title": "Carte",
+    "on_site": "Carte sur {host}",
+    "source": "Source : {host}",
+    "note": "Lu automatiquement sur le site – les prix peuvent différer.",
+    "search": "Chercher dans la carte",
+    "none": "Aucun résultat",
+    "loading": "Chargement de la carte …",
+    "page": "Page {n} de la carte",
+    "open_file": "Ouvrir la carte dans le navigateur",
+    "date": "Version du {date}",
+    "old": "peut-être obsolète",
+    "dishes": "Menu",
+    "original": "Original",
+    "from_pdf": "Lu automatiquement dans le PDF – l’original fait foi.",
+    "partial": "Lu automatiquement dans le PDF, une partie n’a pas pu être attribuée – la carte complète est dans l’original.",
+    "experimental": "Expérimental",
+    "read": "Reconnaître les plats",
+    "read_hint": "Cette carte n’est enregistrée que sous forme d’image. WMap peut y lire les plats sur ton appareil : environ 5 Mo une seule fois, jusqu’à une minute.",
+    "reading": "Reconnaissance des plats …",
+    "reading_hint": "Jusqu’à une minute la première fois. La carte est déjà visible sous « Original ».",
+    "recognized": "Lu par reconnaissance de texte : les noms et ingrédients peuvent contenir des erreurs, certains plats peuvent manquer – seul l’original fait foi.",
+    "zoom": "Toucher pour agrandir"
+  },
+  "photos": {
+    "nearby": "Photos à proximité",
+    "of_place": "Photos",
+    "along": "Photos le long du parcours",
+    "source": "Photos libres de Wikimedia Commons – touchez pour l’auteur et la licence",
+    "website": "Photos du site web",
+    "website_source": "Images de {host}"
   }
 }

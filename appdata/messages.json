@@ -9,6 +9,36 @@
     "messages": [],
     "changelog": [
         {
+            "version": "3.2.0",
+            "date": "2026-12-24",
+            "appVersion": "2.3.1",
+            "changes": [
+                "Bus- und Bahnlinien suchen, zum Beispiel „Göttingen Bus 154“, „Darmstadt Bus L“ oder „Prag Tram 22“: Die Karte springt gleich hin, oben schaltest du die Richtung um und wählst, wenn die Linie verschiedene Ziele oder Wege hat, einen davon; darunter stehen die nächsten Abfahrten an deinem Halt, auch die der folgenden Tage. Eine Abfahrt angetippt zeigt die ganze Fahrt",
+                "Lange auf ein Haus gedrückt: Die Adresse steht sofort da, direkt aus der Karte und ohne Wartezeit",
+                "Öffnungszeiten mit Datum für die nächsten sieben Tage, auch an Feiertagen, in fast ganz Europa, den USA und Kanada. Fehlt die Angabe zum Feiertag, steht das dabei",
+                "Abfahrten, Fahrtverlauf und Verbindungen mit Bus & Bahn gibt es jetzt auch in fast ganz Europa, den USA und vielen anderen Ländern (über Transitous)",
+                "Ladesäulen: Filter „ab 50 kW“, Leistung und freie Ladepunkte auch entlang der Route und im Auto; von den Tankstellen geht es direkt zu den Ladesäulen. „E-Tankstelle“ und „Schnelllader“ werden gefunden",
+                "Straßensperrungen und Baustellen abseits der Autobahn: als Ebene auf der Karte und auf der Route mit „Umfahren“ – für große Teile Deutschlands, die Niederlande, Belgien, Luxemburg, Frankreich, Finnland und Litauen",
+                "Zu Fuß und mit dem Rad: Hinweis, wenn du erst nach Sonnenuntergang ankommst; der Tourenplaner zeigt, bis wann du losgehen musst",
+                "Android Auto: Die ersten Lesezeichen stehen jetzt direkt in der Suche und führen mit einem Tipp zur Route; das klappt auch, wenn die Karte im Auto zwischendurch neu geladen wurde",
+                "Spritpreise an der Tankstelle jetzt auch in Frankreich und Österreich",
+                "Meine Touren: Der Filter zeigt wieder „Alle Arten“ an, und Wege ohne Art („GPX“) lassen sich einzeln filtern",
+                "Aufgezeichnete Touren zuschneiden: Anfang und Ende abschneiden, teilen, zwei Wege verbinden und GPS-Sprünge entfernen; das Original lässt sich wiederherstellen",
+                "Die Linie einer Tour lässt sich nach Tempo, Steigung, Puls oder Höhe einfärben, mit echten Werten in der Legende",
+                "Entdecken zeigt vor dem Losgehen Dauer, Anstieg, Höhenprofil, unbefestigten Anteil, Parkplatz und Haltestelle am Start und ob du den Weg schon gegangen bist – mit „Starten“ und „Merken“",
+                "Tourenplaner: „Runde vorschlagen“ findet drei Rundtouren in der gewünschten Länge, zu Fuß, mit dem Rad oder Auto",
+                "Spritpreise jetzt auch in Spanien, Italien, Slowenien, Island und Mexiko, ohne Anmeldung",
+                "Speisekarten direkt in der App: „Speisekarte“ steht am Ort neben „Website“ und öffnet eine eigene Leiste mit Suche und Abschnitten, am Rechner beliebig breit",
+                "Freie Fotos zu Sehenswürdigkeiten, Plätzen und Wanderwegen, mit Name und Lizenz",
+                "Restaurants, Geschäfte, Hotels und Museen zeigen Bilder von ihrer eigenen Website, groß zum Durchblättern; die Übersicht nennt alle Datenquellen mit Lizenz",
+                "Orte übersichtlicher: Route, Teilen und Merken stehen direkt da, alles Weitere hinter dem Pfeil. Fehlen Öffnungszeiten oder die Speisekarte (als Link), kannst du sie gleich dort eintragen oder vorschlagen",
+                "Öffnungszeiten ändern in einem eigenen Dialog, auch für einzelne Feiertage, Urlaub und kurzfristige Änderungen – jedes Jahr oder nur dieses Mal. Der Ort zeigt solche Tage bis zwei Monate im Voraus",
+                "Speisekarten als PDF (experimentell): WMap liest die Gerichte mit Abschnitten und Suche heraus, das Original steht daneben; ist die Karte nur ein Bild, erkennt WMap den Text auf deinem Gerät. Dazu steht, von wann die Karte ist. Auch große Karten öffnen in der App, bei mehreren Filialen die passende zuerst",
+                "Fix: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben",
+                "Fix: „Aktualisieren“ brach manchmal mit „Das Laden hat nicht geklappt“ ab, obwohl die neue Version bereitlag"
+            ]
+        },
+        {
             "version": "3.1.1",
             "date": "2026-11-12",
             "appVersion": "2.3.1",

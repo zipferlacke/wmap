@@ -45,7 +45,7 @@ def grey_on_map(b, want):
     return got
 
 
-with Browser(width=420, height=900) as b:
+with Browser(width=420, height=900, page=True) as b:
     checks = {}
     b.d.script.add_preload_script(PRELOAD)
     b.open('index.html?view=9.9360,51.5341,17,0,0', wait=5)

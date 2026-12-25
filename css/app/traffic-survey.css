@@ -17,6 +17,15 @@
     .msr { font-size: 1.3rem; }
     .button { margin-left: auto; height: 2.1rem; }
 }
+.traffic-when {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0 0 .4rem;
+    font-weight: 600;
+    font-size: var(--fs-200);
+    .msr { font-size: 1.1rem; }
+}
 .traffic-text { font-size: var(--fs-200); line-height: 1.4; max-height: 14rem; overflow-y: auto; }
 
 .keys-table {

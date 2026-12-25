@@ -1,10 +1,12 @@
 /**
- * Fahrplan für Bus & Bahn aus drei Quellen: EFA der NVBW (efa.js, offen), RMV (hafas.js) und TRIAS der EFA-BW
- * (trias.js, beide über den WMap-Server mit Schlüssel). Alle kennen ganz Deutschland und liefern dasselbe Format.
+ * Fahrplan für Bus & Bahn aus vier Quellen: EFA der NVBW (efa.js, offen), RMV (hafas.js) und TRIAS der EFA-BW
+ * (trias.js, beide über den WMap-Server mit Schlüssel) kennen ganz Deutschland, Transitous (motis.js, offen) den Rest der
+ * Welt. Alle liefern dasselbe Format.
  *
  *   Auswahl     je Anfrage ein Anbieter per Zufall unter denen, die das Gebiet kennen (covers(point), der RMV nur in
  *               Hessen); scheitert er (Fehler, keine Haltestelle, keine Verbindung), der nächste; ein gescheiterter hat
  *               PAUSE_MS Pause (alle in Pause: alle in Zufallsfolge)
+ *   Gegend      in Deutschland Transitous erst, wenn die anderen scheitern, außerhalb zuerst
  *   Zuordnung   Abfahrten und Verbindungen tragen `src`; Verlauf einer Fahrt und frühere Abfahrten fragen denselben
  *               Anbieter (dessen Kennungen gelten nur dort), stopId lautet „<anbieter>|<kennung>“
  *
@@ -13,10 +15,15 @@
  *   tripCourse(dep)           → { coords, stops, index } – Verlauf der Fahrt einer Abfahrt
  *   journeys(from, to, o)     → Routen wie getRoutes mit `transit` (timetable/common.js buildRoute, pickJourneys)
  *   refineJourney(route)      echten Verlauf der gewählten Verbindung nachladen
+ *   findLines(query, point)   Linien nach Nummer in der Gegend, je Richtung eine; lineCourse(item) → Verlauf;
+ *                             lineDepartures(item, stop) → Abfahrten nur dieser Linie und Richtung; lineSamples(item, stop) →
+ *                             Beispielfahrten mit allen Zielen und Wegen
  */
 import * as efa from './efa.js';
 import * as rmv from './hafas.js';
 import * as trias from './trias.js';
+import * as motis from './motis.js';
+import { inGermany } from '../../core/region.js';
 import { buildRoute, cum, bboxOf, modeColor, pickJourneys, sliceBetween } from './common.js';
 import { segment } from '../routing.js';
 import { served } from '../usage.js';
@@ -24,7 +31,7 @@ import { t } from '../../core/i18n.js';
 
 export { samePlatform } from './common.js';
 
-const PROVIDERS = [efa, rmv, trias];
+const PROVIDERS = [efa, rmv, trias, motis];
 const PAUSE_MS = 10 * 60 * 1000;
 const resting = new Map();            // Anbieter → Pause bis (ms)
 
@@ -38,7 +45,10 @@ function order(points, first = null) {
     [list[i], list[j]] = [list[j], list[i]];
   }
   const now = Date.now();
-  const rank = (p) => (p.id === first ? -1 : resting.get(p.id) > now ? 1 : 0);
+  // In Deutschland Transitous zuletzt (ehrenamtlich, die anderen sind hier besser), sonst zuerst – dann die EFA, sie kennt
+  // auch Nachbarländer
+  const home = points.every(inGermany);
+  const rank = (p) => (p.id === first ? -1 : (resting.get(p.id) > now ? 10 : 0) + ((p.id === 'motis') === home ? 1 : 0));
   return list.sort((a, b) => rank(a) - rank(b));
 }
 
@@ -64,7 +74,8 @@ async function first(list, fn, signal, feature = null) {
       last = err;
     }
     served(feature, p.id, false);
-    resting.set(p.id, Date.now() + PAUSE_MS);
+    // Kennt Transitous einen Halt nicht, fehlt dort nur dieser Fahrplan – keine Pause
+    if (p.id !== 'motis' || last) resting.set(p.id, Date.now() + PAUSE_MS);
   }
   if (last) throw last;
   return null;
@@ -94,6 +105,65 @@ export async function tripCourse(dep, opts = {}) {
   const p = byId(dep.src);
   if (!p || !dep.course) throw new Error(t('services.departures.error.no_course'));
   return p.tripCourse(dep, opts);
+}
+
+/* ── Linie nach Nummer ─────────────────────────────────────────────────── */
+
+/** Linien { ref, classes } um den Punkt → [{ id, src, ref, cls, from, to, operator, … }], leer, wenn keiner sie kennt */
+export async function findLines(query, point, { signal, feature = null } = {}) {
+  const home = inGermany(point);
+  let failed = null;
+  for (const p of home ? [efa, motis] : [motis, efa]) {
+    try {
+      const list = await p.findLines(query, point, { signal, feature });
+      if (list.length) return list.map((x) => ({ ...x, src: p.id }));
+    } catch (err) {
+      if (aborted(err, signal)) throw new DOMException('Abgebrochen', 'AbortError');
+      failed = err;
+    }
+  }
+  if (failed) throw failed;
+  return [];
+}
+
+/** Fahrten der Linie in ihre Richtung (Ziel: ihr Ende oder ein Halt nach diesem) bei den übrigen Anbietern, wenn ihr eigener dort keine kennt */
+async function elsewhere(item, stop, { signal, feature = null } = {}) {
+  const plain = (s) => String(s ?? '').toLowerCase().replace(/[\s-]+/g, ''), to = plain(item.to);
+  const names = (item.stops ?? []).map((x) => plain(x.name)), ahead = new Set(names.slice(names.indexOf(plain(stop?.name)) + 1));
+  for (const p of stop?.point ? order([stop.point]).filter((x) => x.id !== item.src) : []) {
+    try {
+      const { list } = await p.departures(stop.point, { name: stop.name, limit: 100, signal, feature });
+      const own = list.filter((d) => plain(d.line) === plain(item.ref) && to && d.to && (plain(d.to).includes(to) || to.includes(plain(d.to)) || ahead.has(plain(d.to))));
+      if (own.length) return tag(p, own);
+    } catch (err) { if (aborted(err, signal)) throw err; }
+  }
+  return [];
+}
+
+/** Verlauf einer Linie aus findLines → wie tripCourse */
+export async function lineCourse(item, opts = {}) {
+  try {
+    return await byId(item.src).lineCourse(item, opts);
+  } catch (err) {
+    if (aborted(err, opts.signal)) throw err;
+    const [dep] = await elsewhere(item, item.stops?.find((x) => x.id === item.near), opts);
+    if (!dep) throw err;
+    return { ...await tripCourse(dep, opts), index: -1 };
+  }
+}
+
+/** Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id, name, point } → wie die Liste von departures; mit o.fits nur passende
+ * und nur beim eigenen Anbieter */
+export async function lineDepartures(item, stop, opts = {}) {
+  const p = byId(item.src);
+  const list = tag(p, await p.lineDepartures(item, stop, opts));
+  return list.length || opts.fits ? list : elsewhere(item, stop, opts);
+}
+
+/** Beispielfahrten einer Linie aus findLines mit all ihren Zielen und Wegen → wie lineDepartures */
+export async function lineSamples(item, stop, opts = {}) {
+  const p = byId(item.src);
+  return tag(p, await p.lineSamples(item, stop, opts));
 }
 
 /* ── Verbindungen ──────────────────────────────────────────────────────── */
@@ -154,7 +224,7 @@ export async function refineJourney(route, { signal, feature = null } = {}) {
           .map((m) => ({ text: m.instruction, distance: Math.round((m.length ?? 0) * 1000) }));
         l.distance = Math.round(w.length);
         changed = true;
-      } else if (p && l.course) {
+      } else if (p && l.course && p.id !== 'motis') {                 // Transitous liefert den Verlauf gleich mit
         const c = await p.tripCourse(l, { signal, feature });
         const part = sliceBetween(c.coords, a, b);
         // Nur, wenn es plausibel ist (nicht viel länger als von Halt zu Halt)

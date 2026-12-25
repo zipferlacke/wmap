@@ -64,8 +64,26 @@ function packed(b, [s, e]) {
   return out;
 }
 
-/** Punkte der Ebene „poi“ einer Kachel → [{ id, props, point: [lon, lat] }] */
-function decodePois(buf, x, y) {
+/** Linien aus den Zeichenbefehlen einer Kachel (MoveTo, LineTo) → [[[px, py], …], …] */
+function linesOf(geom) {
+  const out = [];
+  let px = 0, py = 0;
+  for (let i = 0; i < geom.length;) {
+    const cmd = geom[i] & 7, count = geom[i] >> 3;
+    i += 1;
+    if (cmd === 7) continue;
+    for (let k = 0; k < count; k += 1, i += 2) {
+      px += zigzag(geom[i]);
+      py += zigzag(geom[i + 1]);
+      if (cmd === 1) out.push([]);
+      out.at(-1).push([px, py]);
+    }
+  }
+  return out;
+}
+
+/** Punkte einer Ebene (Vorgabe „poi“) einer Kachel → [{ id, props, point: [lon, lat] }], mit lines ihre Linien → [{ id, props, lines }] */
+export function decodeLayer(buf, x, y, layer = 'poi', { lines = false } = {}) {
   const b = new Uint8Array(buf);
   const view = new DataView(buf);
   const out = [];
@@ -80,9 +98,13 @@ function decodePois(buf, x, y) {
       else if (lf === 4) values.push(lv);
       else if (lf === 5) extent = lv;
     }
-    if (name !== 'poi') continue;
+    if (name !== layer) continue;
     const vals = values.map((r) => readValue(b, r, view));
     const n = 2 ** Z;
+    const lonLat = ([px, py]) => {
+      const m = Math.PI - (2 * Math.PI * (y + py / extent)) / n;
+      return [((x + px / extent) / n) * 360 - 180, (Math.atan(Math.sinh(m)) * 180) / Math.PI];
+    };
     for (const fr of feats) {
       let id = 0, tags = [], type = 0, geom = [];
       for (const [ff, , fv] of fields(b, fr[0], fr[1])) {
@@ -91,14 +113,11 @@ function decodePois(buf, x, y) {
         else if (ff === 3) type = fv;
         else if (ff === 4) geom = packed(b, fv);
       }
-      if (type !== 1 || geom.length < 3) continue;  // nur Punkte
-      const px = zigzag(geom[1]), py = zigzag(geom[2]);
-      const lon = ((x + px / extent) / n) * 360 - 180;
-      const m = Math.PI - (2 * Math.PI * (y + py / extent)) / n;
-      const lat = (Math.atan(Math.sinh(m)) * 180) / Math.PI;
+      if (type !== (lines ? 2 : 1) || geom.length < 3) continue;
       const props = {};
       for (let i = 0; i + 1 < tags.length; i += 2) props[keys[tags[i]]] = vals[tags[i + 1]];
-      out.push({ id, props, point: [lon, lat] });
+      if (lines) out.push({ id, props, lines: linesOf(geom).map((l) => l.map(lonLat)) });
+      else out.push({ id, props, point: lonLat([zigzag(geom[1]), zigzag(geom[2])]) });
     }
   }
   return out;
@@ -106,7 +125,7 @@ function decodePois(buf, x, y) {
 
 /* ── Kacheln holen ────────────────────────────────────────────────────────── */
 
-function tileRange([w, s, e, n]) {
+export function tileRange([w, s, e, n]) {
   const size = 2 ** Z;
   const tx = (lon) => Math.floor(((lon + 180) / 360) * size);
   const ty = (lat) => {
@@ -129,7 +148,7 @@ async function loadTiles(template, tiles, signal) {
         const url = template.replace('{z}', z).replace('{x}', x).replace('{y}', y);
         try {
           const res = await fetch(url, { signal });
-          cache.set(key, res.ok ? decodePois(await res.arrayBuffer(), x, y) : []);
+          cache.set(key, res.ok ? decodeLayer(await res.arrayBuffer(), x, y) : []);
           if (cache.size > 400) cache.delete(cache.keys().next().value);
         } catch (err) {
           if (err.name === 'AbortError') throw err;

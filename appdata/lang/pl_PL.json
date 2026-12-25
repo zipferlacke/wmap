@@ -1833,10 +1833,6 @@
       "time": "Czas",
       "down": "Zejście"
     },
-    "legend": {
-      "slow": "wolno",
-      "fast": "szybko"
-    },
     "look": {
       "title": "Rodzaj, kolor i wyświetlanie",
       "hidden": "ukryta",
@@ -1923,6 +1919,50 @@
       "few": "{n} trasy dostały nazwę z rodzaju, okolicy i pory dnia",
       "many": "{n} tras dostało nazwę z rodzaju, okolicy i pory dnia",
       "other": "{n} trasy dostały nazwę z rodzaju, okolicy i pory dnia"
+    },
+    "color": {
+      "label": "Kolor linii",
+      "grade": "Nachylenie",
+      "plain": "Jednolity",
+      "bpm": "{v} bpm",
+      "flat": "Płasko (poniżej 3 %)",
+      "up": "Pod górę",
+      "steep": "Stromo (od 12 %)",
+      "down": "W dół"
+    },
+    "edit": {
+      "button": "Przytnij",
+      "button_title": "Przytnij początek i koniec, podziel, połącz",
+      "title": "Przytnij",
+      "from": "Początek",
+      "to": "Koniec",
+      "split": "Podziel przy uchwycie",
+      "join": "Połącz z trasą",
+      "smooth": "Usuń skoki GPS",
+      "apply": "Zastosuj",
+      "instead": "zamiast {v}",
+      "duration": "Czas",
+      "mean": "Śr. w ruchu",
+      "hint": "Przeciągnij uchwyty tam, gdzie trasa ma się zaczynać i kończyć.",
+      "cut_note": "Szara część zostanie usunięta",
+      "split_note": "Każda część stanie się osobną trasą",
+      "smoothed": "usunięto skoki: {n}",
+      "smooth_none": "Nie znaleziono skoków GPS",
+      "joined": "Połączono z: {names}",
+      "join_title": "Z którą trasą połączyć?",
+      "join_text": "Z obu powstanie jedna trasa. Druga nie będzie już osobno na liście.",
+      "join_none": "Brak trasy tego samego dnia przed ani po",
+      "join_failed": "Nie można połączyć tej trasy – nakłada się w czasie lub jest niedostępna",
+      "too_short": "Za krótko – musi zostać co najmniej 200 m",
+      "no_times": "Wymaga czasów w nagraniu",
+      "part_name": "{name} – część {n}",
+      "done": "Trasa zmieniona",
+      "done_split": "Podzielono na trasy: {n}",
+      "undo": "Cofnij",
+      "restore": "Przywróć oryginał",
+      "restore_title": "Przywrócić oryginał?",
+      "restore_text": "Trasa wygląda jak przed przycięciem. Wydzielone części znikną, połączone trasy znów będą osobno.",
+      "restored": "Przywrócono oryginał"
     }
   },
   "entdecken": {
@@ -2028,6 +2068,22 @@
         "text": "Trasa zniknie dla wszystkich.",
         "done": "Usunięto"
       }
+    },
+    "preview": {
+      "unpaved": "nieutwardzone",
+      "access": "Dojazd",
+      "access_none": "brak parkingu i przystanku w promieniu 600 m",
+      "walked": "Już przebyte",
+      "ridden": "Już przejechane",
+      "times": "{n}×, ostatnio {date}",
+      "part": "znasz {v}% trasy",
+      "never": "jeszcze nie",
+      "light": "Dziś jasno do {set}",
+      "start_by": "wyrusz do {latest}",
+      "start": "Start",
+      "save": "Zapisz",
+      "saved": "Zapisano w „Zaplanowane”",
+      "saved_already": "Już jest w „Zaplanowane”"
     }
   },
   "tour": {
@@ -2054,7 +2110,8 @@
       "reverse": "Odwróć",
       "roundtrip": "Powrót na start",
       "clear": "Usuń wszystkie punkty",
-      "discover": "Odkrywaj trasy"
+      "discover": "Odkrywaj trasy",
+      "rounds": "Zaproponuj pętlę"
     },
     "stats": {
       "length": "Dystans",
@@ -2225,7 +2282,33 @@
       "login_reason": "Aby opublikować",
       "done": "Opublikowano – widoczne w „Odkrywaj”"
     },
-    "delete_confirm": "Na pewno usunąć „{name}”?"
+    "delete_confirm": "Na pewno usunąć „{name}”?",
+    "rounds": {
+      "title": "Zaproponuj pętlę",
+      "from_point": "Start i meta w pierwszym punkcie.",
+      "from_here": "Start i meta w Twojej lokalizacji.",
+      "from_center": "Start i meta na środku mapy – albo najpierw dotknij punktu startu.",
+      "length": "Długość",
+      "here": "Moja lokalizacja",
+      "unpaved": "{v}% nieutwardzone",
+      "busy": "Szukam pętli …",
+      "find": "Szukaj pętli",
+      "take": "Użyj",
+      "more": "Zaproponuj inne",
+      "none": "Brak pasującej pętli. Spróbuj innej długości lub innego startu.",
+      "failed": "Nie udało się obliczyć pętli. Spróbuj ponownie za chwilę.",
+      "no_location": "Lokalizacja niedostępna",
+      "dir": {
+        "n": "Na północ",
+        "ne": "Na północny wschód",
+        "e": "Na wschód",
+        "se": "Na południowy wschód",
+        "s": "Na południe",
+        "sw": "Na południowy zachód",
+        "w": "Na zachód",
+        "nw": "Na północny zachód"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -2309,6 +2392,21 @@
         "always": "Czynne 24/7",
         "gone": "Zamknięte na stałe",
         "raw": "Jako tekst"
+      },
+      "too_long": "Za długie dla OpenStreetMap (maks. 255 znaków) – podaj mniej pojedynczych dni.",
+      "special": {
+        "title": "Poszczególne święta i dni szczególne",
+        "hint": "Obowiązuje zamiast godzin powyżej, np. w Wigilię, podczas urlopu lub przy nagłej zmianie.",
+        "add": "Inny dzień lub okres",
+        "day": "Dzień szczególny",
+        "from": "Od",
+        "until": "Do (puste dla jednego dnia)",
+        "repeat": "Jak często",
+        "once": "tylko tym razem",
+        "yearly": "co roku",
+        "reset": "Resetuj",
+        "usual": "jak zwykle",
+        "like_all": "jak wszystkie święta"
       }
     },
     "edit": {
@@ -2393,6 +2491,10 @@
         "description": {
           "title": "Opis – krótki i rzeczowy, bez reklamy",
           "placeholder": "np. Piekarnia ekologiczna z kawiarnią, chleb na własnym zakwasie"
+        },
+        "menu": {
+          "title": "Menu – link do strony, pliku PDF lub zdjęcia",
+          "placeholder": "https://…/menu"
         }
       },
       "traits": {
@@ -2467,6 +2569,10 @@
         },
         "hint": "Punkt znajdzie się tam, gdzie długo naciskasz. Dodawaj tylko to, co naprawdę istnieje – widziane na miejscu.",
         "button": "Dodaj"
+      },
+      "only": {
+        "hours": "Godziny otwarcia: {name}",
+        "menu": "Menu: {name}"
       }
     },
     "survey": {
@@ -3031,10 +3137,19 @@
       "found_free": "{n} lokalizacji z wolnym punktem ładowania",
       "none_free": "Brak wolnego punktu ładowania w promieniu {km} km",
       "found": "{n} lokalizacji {area}",
-      "failed": "Zajętość niedostępna – ładowarki z mapy"
+      "failed": "Zajętość niedostępna – ładowarki z mapy",
+      "fast": "od {kw} kW"
     }
   },
   "lines": {
+    "all": "Wszystkie",
+    "variants": "Cele i trasy",
+    "via": "przez {places}",
+    "direct": "Bezpośrednio",
+    "example": "Nie kursuje w najbliższych dniach. W inne dni kursuje tak:",
+    "from": "z {place}",
+    "departures_from": "Odjazdy z",
+    "no_departures": "Nie znaleziono odjazdów z tego przystanku w najbliższych dniach",
     "directions": "Kierunki",
     "searching": "Szukam linii …",
     "none": "Nie znaleziono linii {ref} {where}",
@@ -3117,7 +3232,7 @@
         "failed": "Wcześniejsze odjazdy są teraz niedostępne – spróbuj za chwilę jeszcze raz"
       },
       "source": {
-        "title": "Rozkład: NVBW EFA-BW",
+        "title": "Rozkład: {source}",
         "realtime": "z danymi na żywo",
         "platform_only": "tylko to stanowisko"
       }
@@ -3162,7 +3277,9 @@
       "save": "Zapamiętaj",
       "saved": "Zapamiętano",
       "add_here": "Dodaj tutaj",
-      "edit": "Edytuj"
+      "edit": "Edytuj",
+      "more": "Więcej",
+      "less": "Mniej"
     },
     "fuel": {
       "euro": "€",
@@ -3171,7 +3288,11 @@
       "diesel": "Diesel",
       "live": "Ceny na żywo",
       "closed": "Teraz zamknięte",
-      "source": "Źródło: MTS-K przez Tankerkönig"
+      "source": "Źródło: {source}",
+      "p95": "Benzyna 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "Stan na {time}"
     },
     "charging": {
       "title": "Punkty ładowania",
@@ -3189,7 +3310,16 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Inne"
-      }
+      },
+      "source_ocm": "Źródło: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Brak godzin otwarcia",
+      "no_menu": "Brak menu",
+      "add": "Dodaj",
+      "suggest": "Zaproponuj",
+      "change": "Zmień",
+      "suggest_change": "Zaproponuj zmianę"
     }
   },
   "reach": {
@@ -3295,7 +3425,7 @@
     }
   },
   "traffic": {
-    "title": "Sytuacja na autostradach",
+    "title": "Sytuacja na drodze",
     "blocked": "Całkowite zamknięcie",
     "source": "Źródło: Autobahn GmbH des Bundes",
     "closures": {
@@ -4222,7 +4352,8 @@
         "ładowarka samochodowa",
         "wallbox",
         "naładować auto",
-        "ładowanie samochodu elektrycznego"
+        "ładowanie samochodu elektrycznego",
+        "szybka ładowarka"
       ]
     },
     "bakery": {
@@ -4739,7 +4870,8 @@
       "note": "CC BY 4.0, wtyczka"
     },
     "images": {
-      "what": "Zdjęcia i teksty"
+      "what": "Zdjęcia i teksty",
+      "note": "autor i licencja przy każdym zdjęciu"
     },
     "transit": {
       "what": "Autobusy i pociągi, odjazdy",
@@ -4761,6 +4893,34 @@
     },
     "rendering": {
       "what": "Wyświetlanie mapy"
+    },
+    "motis": {
+      "what": "Transport publiczny poza Niemcami",
+      "name": "Transitous",
+      "note": "prowadzone przez wolontariuszy, z otwartych rozkładów; źródła: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Ładowarki poza Niemcami"
+    },
+    "roads": {
+      "what": "Zamknięcia i roboty drogowe",
+      "note": "źródło podano przy każdym zgłoszeniu"
+    },
+    "fuel_eu": {
+      "what": "Ceny paliw poza Niemcami"
+    },
+    "pdf": {
+      "what": "Menu w formacie PDF"
+    },
+    "ocr": {
+      "what": "Rozpoznawanie tekstu w menu"
+    },
+    "ocpdb": {
+      "what": "Stacje ładowania w Niemczech",
+      "note": "dane Bundesnetzagentur i operatorów"
+    },
+    "charts": {
+      "what": "Wykresy"
     }
   },
   "map_page": {
@@ -4851,7 +5011,11 @@
       "none": "Jeszcze brak – w „Zarządzaj” znajdziesz geologię, zdjęcia lotnicze i więcej."
     },
     "manage": "Zarządzaj",
-    "button": "Warstwy: satelita, szlaki piesze, wtyczki"
+    "button": "Warstwy: satelita, szlaki piesze, wtyczki",
+    "roads": {
+      "title": "Zamknięcia i roboty drogowe",
+      "hint": "Części Niemiec, Holandia, Belgia, Francja …"
+    }
   },
   "news": {
     "message_title": "Nowość",
@@ -4898,6 +5062,31 @@
       "deny": "Nie wysyłaj"
     },
     "changes": {
+      "3.2.0": [
+        "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",
+        "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
+        "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
+        "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
+        "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek",
+        "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Objedź” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa",
+        "Pieszo i na rowerze: informacja, gdy dotrzesz po zachodzie słońca; planer tras pokazuje, do kiedy najpóźniej wyruszyć",
+        "Android Auto: pierwsze zakładki są teraz od razu w wyszukiwaniu i jednym dotknięciem prowadzą do trasy, także gdy mapa w aucie wczytała się ponownie",
+        "Ceny paliw na stacji teraz także we Francji i Austrii",
+        "Moje trasy: filtr znów pokazuje „Wszystkie rodzaje”, a ślady bez rodzaju („GPX”) można filtrować",
+        "Przycinanie nagranych tras: usuń początek i koniec, podziel, połącz dwie trasy i usuń skoki GPS; oryginał można przywrócić",
+        "Linię trasy można pokolorować według tempa, nachylenia, tętna lub wysokości, z prawdziwymi wartościami w legendzie",
+        "Odkrywaj pokazuje czas, podejście, profil wysokości, udział dróg nieutwardzonych, parking i przystanek przy starcie oraz czy trasa była już przebyta – z „Start” i „Zapisz”",
+        "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem",
+        "Ceny paliw także w Hiszpanii, Włoszech, Słowenii, Islandii i Meksyku, bez rejestracji",
+        "Menu restauracji w aplikacji: menu znajduje się przy miejscu obok strony internetowej i otwiera się w osobnym panelu z wyszukiwaniem i działami, na komputerze dowolnie szerokim",
+        "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją",
+        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony, duże i do przeglądania; przegląd wymienia wszystkie źródła danych z licencjami",
+        "Miejsca są czytelniejsze: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta kryje się za strzałką. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
+        "Zmiana godzin otwarcia w osobnym oknie, także dla poszczególnych świąt, urlopu i nagłych zmian – co roku lub tylko tym razem. Miejsce pokazuje takie dni do dwóch miesięcy naprzód",
+        "Menu w PDF (eksperymentalnie): WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze. Jeśli menu jest tylko obrazem, WMap rozpoznaje tekst na twoim urządzeniu",
+        "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki",
+        "Poprawka: aktualizacja czasem kończyła się błędem wczytywania, chociaż nowa wersja była już gotowa"
+      ],
       "3.1.1": [
         "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
         "Tylko Niemcy: stacje ładowania z zajętością – moc każdego złącza i „x z y wolnych”",
@@ -5135,9 +5324,14 @@
       "status": {
         "always": "Otwarte całą dobę",
         "open": "Teraz otwarte · do {until}",
-        "off_season": "Zamknięte · otwarte {when}",
         "next": "Zamknięte · otwiera się o {next}",
-        "today_closed": "Dziś zamknięte"
+        "open_end": "Teraz otwarte",
+        "may_differ": "święto, godziny mogą się różnić",
+        "holiday_closed": "Święto · prawdopodobnie zamknięte",
+        "closed": "Zamknięte",
+        "tomorrow": "Zamknięte · otwarcie jutro o {next}",
+        "on_day": "Zamknięte · otwarcie: {day}, {next}",
+        "on_date": "Zamknięte · ponowne otwarcie {date}"
       },
       "closed": "zamknięte",
       "all_day": "całodobowo",
@@ -5145,7 +5339,18 @@
       "holiday": "Święto",
       "holidays": "Święta: {hours}",
       "always": "całą dobę",
-      "school_holidays": "Ferie i wakacje szkolne"
+      "school_holidays": "Ferie i wakacje szkolne",
+      "note": {
+        "not_listed": "{name} – brak podanych godzin",
+        "early": "{name} – często zamknięte wcześniej"
+      },
+      "today": "Dzisiaj",
+      "probably_closed": "prawdopodobnie zamknięte",
+      "may_differ": "może się różnić",
+      "add_holidays": "Dodaj święta",
+      "checked": "Ostatnio sprawdzone: {date}",
+      "unchecked": "Ostatnio sprawdzone: brak danych",
+      "changed": "Wyjątek"
     },
     "links": {
       "website": "Strona internetowa",
@@ -5292,5 +5497,80 @@
       "delete_failed": "Usuwanie się nie udało – nic nie zostało usunięte. Spróbuj później."
     },
     "bad_request": "nic nie znaleziono... Nieprawidłowe żądanie"
+  },
+  "holidays": {
+    "new_year": "Nowy Rok",
+    "epiphany": "Trzech Króli",
+    "orthodox_christmas": "Prawosławne Boże Narodzenie",
+    "st_joseph": "Dzień św. Józefa",
+    "maundy_thursday": "Wielki Czwartek",
+    "good_friday": "Wielki Piątek",
+    "holy_saturday": "Wielka Sobota",
+    "easter": "Wielkanoc",
+    "easter_monday": "Poniedziałek Wielkanocny",
+    "labour_day": "Święto Pracy",
+    "victory_day": "Dzień Zwycięstwa",
+    "ascension": "Wniebowstąpienie",
+    "pentecost": "Zielone Świątki",
+    "whit_monday": "Drugi dzień Zielonych Świątek",
+    "corpus_christi": "Boże Ciało",
+    "midsummer": "Dzień św. Jana",
+    "assumption": "Wniebowzięcie NMP",
+    "all_saints": "Wszystkich Świętych",
+    "armistice": "Dzień Zawieszenia Broni",
+    "immaculate_conception": "Niepokalane Poczęcie NMP",
+    "christmas_eve": "Wigilia",
+    "christmas": "Boże Narodzenie",
+    "second_christmas": "Drugi dzień Świąt",
+    "new_years_eve": "Sylwester"
+  },
+  "roads": {
+    "when": {
+      "until": "do {to}",
+      "from": "od {from}",
+      "span": "{from} do {to}"
+    },
+    "source": "Źródło: {source}",
+    "failed": "Zamknięcia chwilowo niedostępne ({error})",
+    "zoom_in": "Przybliż mapę, aby zobaczyć zamknięcia"
+  },
+  "daylight": {
+    "late": "Zachód słońca {set}, dotarcie dopiero ok. {arrive} – weź światło",
+    "long": "Dłużej niż dzisiejszy dzień – zachód słońca {set}",
+    "night": "Jest ciemno, wschód słońca {rise}",
+    "start_by": "Wyrusz dziś do {latest}, żeby zdążyć przed zmrokiem (zachód słońca {set})",
+    "nav": "Zachód słońca {set}, do celu jeszcze {left}"
+  },
+  "menu": {
+    "title": "Menu",
+    "on_site": "Menu na {host}",
+    "source": "Źródło: {host}",
+    "note": "Odczytane automatycznie ze strony – ceny mogą się różnić.",
+    "search": "Szukaj w menu",
+    "none": "Nic nie znaleziono",
+    "loading": "Ładowanie menu …",
+    "page": "Strona {n} menu",
+    "open_file": "Otwórz menu w przeglądarce",
+    "date": "Stan na {date}",
+    "old": "może być nieaktualne",
+    "dishes": "Menu",
+    "original": "Oryginał",
+    "from_pdf": "Odczytane automatycznie z PDF – wiążący jest oryginał.",
+    "partial": "Odczytane automatycznie z PDF, części nie udało się przypisać – pełne menu jest w oryginale.",
+    "experimental": "Eksperymentalne",
+    "read": "Rozpoznaj dania",
+    "read_hint": "To menu jest zapisane tylko jako obraz. WMap może odczytać dania na twoim urządzeniu: jednorazowo ok. 5 MB, trwa do minuty.",
+    "reading": "Rozpoznawanie dań …",
+    "reading_hint": "Za pierwszym razem do minuty. Menu możesz już obejrzeć w zakładce „Oryginał”.",
+    "recognized": "Odczytano przez rozpoznawanie tekstu: nazwy i składniki mogą zawierać błędy, niektórych dań może brakować – obowiązuje oryginał.",
+    "zoom": "Dotknij, aby powiększyć"
+  },
+  "photos": {
+    "nearby": "Zdjęcia z okolicy",
+    "of_place": "Zdjęcia",
+    "along": "Zdjęcia z trasy",
+    "source": "Wolne zdjęcia z Wikimedia Commons – dotknij, by zobaczyć autora i licencję",
+    "website": "Zdjęcia ze strony",
+    "website_source": "Zdjęcia z {host}"
   }
 }

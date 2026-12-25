@@ -19,8 +19,8 @@ import { t, lang, FALLBACK } from '../../core/i18n.js';
 export const id = 'efa';
 const COORD = 'WGS84[dd.ddddd]';
 
-async function efa(path, params, signal, feature = null) {
-  const res = await askServer('efa', `${path}?${new URLSearchParams({ outputFormat: 'rapidJSON', ...(lang === FALLBACK ? {} : { language: lang.split('_')[0] }), ...params })}`, { signal }, { timeout: 20000, feature });
+async function efa(path, params, signal, feature = null, lines = null) {
+  const res = await askServer('efa', `${path}?${new URLSearchParams({ outputFormat: 'rapidJSON', ...(lang === FALLBACK ? {} : { language: lang.split('_')[0] }), ...params })}${(lines ?? []).map((l) => `&line=${encodeURIComponent(l)}`).join('')}`, { signal }, { timeout: 20000, feature });
   if (!res.ok) throw new Error(t('services.departures.error.status', { status: res.status }));
   return res.json();
 }
@@ -45,6 +45,33 @@ async function stopNear([lon, lat], name, signal, feature) {
   return (low && list.find((l) => l.name?.toLowerCase().includes(low)))?.id ?? list[0]?.id ?? null;
 }
 
+/** Halt der EFA → { name, place: Ort ohne Zusatz in Klammern } */
+const wayStop = (x) => ({ name: x.parent?.name ?? x.name ?? '', place: (x.parent?.parent?.name ?? '').replace(/\s*\(.*/, '') });
+
+/** Abfahrt der EFA → gemeinsames Format; `way`: Halte ab hier, wenn mit angefragt */
+function departure(e) {
+  const t = e.transportation ?? {};
+  const planned = new Date(e.departureTimePlanned);
+  const est = e.departureTimeEstimated ? new Date(e.departureTimeEstimated) : null;
+  const train = t.properties?.trainType;
+  const cls = t.product?.class ?? null;
+  return {
+    time: planned,
+    delay: est ? Math.round((est - planned) / 60000) : null,
+    line: t.disassembledName ?? (train ? `${train} ${t.properties?.trainNumber ?? ''}`.trim() : null) ?? t.number ?? t.name ?? '',
+    product: t.product?.name ?? '',
+    cls,
+    to: t.destination?.name ?? '',
+    platform: e.location?.properties?.platformName ?? e.location?.properties?.platform ?? e.location?.disassembledName ?? '',
+    platformId: e.location?.id ?? '',
+    // Lage des Steigs – daran erkennt WMap die Seite, die angetippt wurde
+    platformPoint: e.location?.coord ? [e.location.coord[1], e.location.coord[0]] : null,
+    cancelled: !!e.isCancelled,
+    ...(e.onwardLocations?.length ? { way: [e.location ?? {}, ...e.onwardLocations].map(wayStop) } : {}),
+    course: t.id && t.properties?.tripCode != null
+      ? { lineId: t.id, tripCode: t.properties.tripCode, platformId: e.location?.id ?? '', time: planned } : null,
+  };
+}
 
 /**
  * Abfahrten → { stop, stopId, list: [{ time, delay, line, product, cls, to, platform, platformId, platformPoint, cancelled, course }] }
@@ -67,28 +94,7 @@ export async function departures(point, { name = '', ifopt = '', stopId = null, 
     stop = await stopNear(point, name, signal, feature);
     if (stop) d = await ask(stop);
   }
-  const list = (d.stopEvents ?? []).map((e) => {
-    const t = e.transportation ?? {};
-    const planned = new Date(e.departureTimePlanned);
-    const est = e.departureTimeEstimated ? new Date(e.departureTimeEstimated) : null;
-    const train = t.properties?.trainType;
-    const cls = t.product?.class ?? null;
-    return {
-      time: planned,
-      delay: est ? Math.round((est - planned) / 60000) : null,
-      line: t.disassembledName ?? (train ? `${train} ${t.properties?.trainNumber ?? ''}`.trim() : null) ?? t.number ?? t.name ?? '',
-      product: t.product?.name ?? '',
-      cls,
-      to: t.destination?.name ?? '',
-      platform: e.location?.properties?.platformName ?? e.location?.properties?.platform ?? e.location?.disassembledName ?? '',
-      platformId: e.location?.id ?? '',
-      // Lage des Steigs – daran erkennt WMap die Seite, die angetippt wurde
-      platformPoint: e.location?.coord ? [e.location.coord[1], e.location.coord[0]] : null,
-      cancelled: !!e.isCancelled,
-      course: t.id && t.properties?.tripCode != null
-        ? { lineId: t.id, tripCode: t.properties.tripCode, platformId: e.location?.id ?? '', time: planned } : null,
-    };
-  }).filter((x) => !Number.isNaN(+x.time));
+  const list = (d.stopEvents ?? []).map(departure).filter((x) => !Number.isNaN(+x.time));
   return { stop: d.locations?.[0]?.name ?? stop, stopId: stop, list };
 }
 
@@ -119,6 +125,154 @@ export async function tripCourse(dep, { signal, feature = null } = {}) {
   });
   const index = stops.findIndex((x) => samePlatform(x.id, c.platformId) || samePlatform(x.id.split('::')[0], c.platformId.split('::')[0]));
   return { coords: (leg.coords ?? []).map(([lat, lon]) => [lon, lat]), stops, index };
+}
+
+/* ── Linie nach Nummer ────────────────────────────────────────────────────── */
+
+const plain = (x) => String(x ?? '').toLowerCase().replace(/[\s-]+/g, '');
+const fold = (x) => ` ${String(x ?? '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9äöüßà-ÿ]+/g, ' ').trim()} `;
+const NEAR = ['8000', '60'], WIDE = ['30000', '400'];   // Umkreis in m und Zahl der Haltestellen
+const CHECK = 8;                 // so viele Linien höchstens auf ihre Halte prüfen
+
+/**
+ * Linien mit dieser Nummer in der Gegend → [{ id, ref, cls, from, to, operator, lines, stops }], je Richtung eine.
+ *
+ * Die EFA nennt alle Linien „154“ in Deutschland (rund 70 KB). Welche davon hier fährt: Ihr Ziel oder ihre Beschreibung
+ * nennt einen Ort der 60 nächsten Haltestellen, und ihre Halte liegen dort. Der Ort muss kein Halt sein,
+ * an dem gerade etwas fährt – so gibt es die Linie auch nachts. Fährt in der Nähe keine, gilt die nächste im weiten Umkreis.
+ */
+export async function findLines({ ref, classes }, [lon, lat], { signal, feature = null } = {}) {
+  const around = ([radius, max]) => efa('XML_COORD_REQUEST', { coord: `${lon.toFixed(5)}:${lat.toFixed(5)}:${COORD}`, coordOutputFormat: COORD, inclFilter: '1', type_1: 'STOP', radius_1: radius, max }, signal, feature);
+  const [all, near] = await Promise.all([
+    efa('XML_SERVINGLINES_REQUEST', { mode: 'line', lineName: ref, mergeDir: '0', lineReqType: '1' }, signal, feature),
+    around(NEAR),
+  ]);
+  let stops, towns;
+  const reach = (d) => {
+    stops = new Map((d.locations ?? []).map((l) => [l.id, l.coord ? [l.coord[1], l.coord[0]] : null]));
+    towns = [...new Set((d.locations ?? []).map((l) => fold(l.parent?.name)).filter((x) => x.trim().length > 2))];
+  };
+  reach(near);
+  // „rbb:49A00:L:H:j27“: Netz, Linie, Ergänzung, Richtung, Fahrplanjahr – Ergänzungen und die Fahrpläne zweier Jahre gehören zusammen
+  const groups = new Map();
+  for (const l of all.lines ?? []) {
+    if (!l.name || ![l.number, l.disassembledName].some((x) => plain(x) === plain(ref))) continue;
+    if (classes && !classes.includes(l.product?.class)) continue;
+    const parts = l.id.split(':');
+    const key = parts.slice(0, -1).join(':');
+    if (!groups.has(key)) groups.set(key, { key, line: parts.slice(0, 2).join(':'), ids: [], l });
+    const g = groups.get(key);
+    g.ids.push(l.id);
+    g.l = l;
+    g.text = fold(`${l.description ?? ''} ${l.destination?.name ?? ''}`);
+  }
+  const list = [...groups.values()];
+  if (!list.length) return [];
+  const named = () => list.filter((g) => towns.some((x) => g.text.includes(x)));
+  const courses = new Map();     // Halte je Linie, einmal geholt
+  // Halte der Linien holen, beide Richtungen und Varianten zusammen: zuerst die, die einen Ort von hier nennen
+  const check = (from) => {
+    const wanted = [...new Set(from.map((g) => g.line))].slice(0, CHECK);
+    return Promise.all(wanted.flatMap((line) => list.filter((g) => g.line === line).slice(0, 4)).map(async (g) => {
+      if (!courses.has(g.key)) courses.set(g.key, efa('XML_LINESTOP_REQUEST', { line: g.ids.at(-1), allStopInfo: '0' }, signal, feature).catch((err) => { if (signal?.aborted) throw err; return null; }));
+      const d = await courses.get(g.key);
+      const seq = (d?.locationSequence ?? []).map((x) => ({ id: x.id, name: x.name, town: fold(x.parent?.name), point: stops.get(x.id) ?? null }));
+      // In Großstädten sind die 60 nächsten Halte nur ein Viertel: Der Ort zählt auch, aber weniger
+      return { ...g, seq, hits: seq.reduce((n, x) => n + (stops.has(x.id) ? 5 : towns.includes(x.town) ? 1 : 0), 0) };
+    }));
+  };
+  const lookup = async () => {
+    const first = named(), got = await check(first);
+    return got.some((g) => g.hits) ? got : check(list.filter((g) => !first.includes(g)));
+  };
+  let checked = stops.size ? await lookup() : [];
+  const wide = !checked.some((g) => g.hits);
+  if (wide) {
+    reach(await around(WIDE));
+    if (!stops.size) return [];
+    checked = await lookup();
+  }
+  const order = [...stops.keys()];
+  if (wide) {
+    // Im weiten Umkreis gibt es mehrere Linien dieser Nummer: Es bleibt die, deren Halt am nächsten liegt
+    const nearest = (g) => { const i = order.findIndex((id) => g.seq.some((x) => x.id === id)); return i < 0 ? Infinity : i; };
+    const first = checked.map((g) => [nearest(g), g]).sort((a, b) => a[0] - b[0])[0];
+    checked = first && first[0] < Infinity ? checked.filter((g) => g.line === first[1].line) : [];
+  }
+  const best = Math.max(0, ...checked.map((g) => g.hits));
+  if (!best) return [];
+  const seen = new Map();
+  const found = checked.filter((g) => g.hits && g.hits >= best / 3 && g.seq.length > 1).sort((a, b) => b.hits - a.hits).filter((g) => {
+    const dir = g.key.split(':').at(-1);
+    const had = seen.get(`${g.line}|${dir}`) ?? seen.get(`${dir}|${g.seq[0].name}|${g.seq.at(-1).name}`);
+    if (had) { if (had.line === g.line) had.ids.push(...g.ids); return false; }
+    seen.set(`${g.line}|${dir}`, g).set(`${dir}|${g.seq[0].name}|${g.seq.at(-1).name}`, g);
+    return true;
+  }).slice(0, 6).map((g) => ({
+    id: `efa|${g.key}`, ref: g.l.number ?? ref, cls: g.l.product?.class ?? null, from: g.seq[0].name, to: g.seq.at(-1).name,
+    operator: g.l.operator?.name ?? '', lines: g.ids, stops: g.seq, near: order.find((id) => g.seq.some((x) => x.id === id)) ?? null,
+  }));
+  // Linien mit Wendeschleife nennen für beide Richtungen dieselben Halte: dann gilt das häufigste Ziel der nächsten Fahrten
+  await Promise.all(found.filter((x) => x.near && found.some((y) => y !== x && y.to === x.to)).map(async (x) => {
+    const count = new Map();
+    for (const dep of await board(x, x.near, null, signal, feature).catch(() => [])) count.set(dep.to, (count.get(dep.to) ?? 0) + 1);
+    const top = [...count].sort((a, b) => b[1] - a[1])[0]?.[0];
+    if (top) Object.assign(x, { to: top, from: '' });
+  }));
+  return found;
+}
+
+/** Fahrten der Linie (nur ihre Richtung) an einer Haltestelle, ab `when` oder jetzt; `way`: mit den folgenden Halten */
+async function board(item, stopId, when, signal, feature, { limit = 20, way = false } = {}) {
+  const d = await efa('XML_DM_REQUEST', {
+    name_dm: stopId.split(':').slice(0, 3).join(':'), type_dm: 'any', mode: 'direct', useRealtime: '1', limit: String(limit), depType: 'stopEvents',
+    coordOutputFormat: COORD, ...(when ? { ...efaTime(when), itdDateTimeDepArr: 'dep' } : {}), ...(way ? { includeCompleteStopSeq: '1' } : {}),
+  }, signal, feature, item.lines);
+  return (d.stopEvents ?? []).map(departure).filter((x) => x.course && item.lines.includes(x.course.lineId));
+}
+
+/** Verlauf einer Linie aus findLines: der ihrer nächsten Fahrt, fährt sie gerade nicht, der eines Werktags → wie tripCourse */
+export async function lineCourse(item, { signal, feature = null } = {}) {
+  const at = (part) => item.stops[Math.floor((item.stops.length - 1) * part)].id;
+  const near = item.near ?? at(0);
+  // Zuerst der nächste Tag am Halt in der Gegend, dann gewöhnliche Werktage dort (Feiertage, Wochenende), dann entlang der Linie
+  for (const load of [() => [board(item, near, null, signal, feature)], () => [lineSamples(item, { id: near }, { signal, feature })],
+    () => [0, 0.25, 0.5, 0.75].map((part) => lineSamples(item, { id: at(part) }, { signal, feature }))]) {
+    const lists = await Promise.all(load());
+    const list = (lists.find((l) => l.some((x) => !x.cancelled)) ?? []).filter((x) => !x.cancelled);
+    const dep = list.find((x) => plain(x.to).endsWith(plain(item.to))) ?? list[0];
+    if (dep) return { ...await tripCourse(dep, { signal, feature }), index: -1 };      // -1: ganze Linie zeigen, nicht ab hier
+  }
+  throw new Error(t('services.departures.error.no_course'));
+}
+
+const DAYS = 5;
+
+/**
+ * Nächste Abfahrten einer Linie aus findLines an einem ihrer Halte { id }, nur in ihre Richtung. Die EFA schaut etwa einen Tag voraus:
+ * Kommt da zu wenig (Wochenende, Feiertage), fragt WMap die folgenden Tage dazu.
+ * @param o.fits  nur Fahrten, für die das gilt (Ziel oder Weg)
+ */
+export async function lineDepartures(item, stop, { want = 8, fits = () => true, signal, feature = null } = {}) {
+  const found = new Map(), now = Date.now();
+  const add = (list) => { for (const x of list) if (+x.time + (x.delay ?? 0) * 60000 >= now - 30000 && fits(x)) found.set(`${x.course.tripCode}|${+x.time}`, x); };
+  add(await board(item, stop.id, null, signal, feature, { way: true }));
+  if (found.size < want) {
+    const days = Array.from({ length: DAYS - 1 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); d.setHours(3, 0, 0, 0); return d; });
+    const lists = await Promise.all(days.map((d) => board(item, stop.id, d, signal, feature, { way: true })));
+    for (const list of lists) if (found.size < want) add(list);
+  }
+  return [...found.values()].sort((a, b) => a.time - b.time);
+}
+
+/**
+ * Fahrten zweier gewöhnlicher Dienstage (in gut zwei und gut sieben Wochen, damit einer außerhalb der Ferien liegt) → wie lineDepartures.
+ * Sie zeigen alle Ziele und Wege einer Linie, auch wenn heute nur ein Teil davon fährt.
+ */
+export async function lineSamples(item, stop, { signal, feature = null } = {}) {
+  const days = [14, 49].map((n) => { const d = new Date(); d.setDate(d.getDate() + n + ((9 - d.getDay()) % 7)); d.setHours(5, 0, 0, 0); return d; });
+  const lists = await Promise.all(days.map((d) => board(item, stop.id, d, signal, feature, { limit: 40, way: true }).catch((err) => { if (signal?.aborted) throw err; return []; })));
+  return lists.flat();
 }
 
 /* ── Verbindungen von A nach B ──────────────────────────────────────────── */

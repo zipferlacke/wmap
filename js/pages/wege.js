@@ -57,6 +57,9 @@ import { packJson, unpackJson } from '../data/store.js';
 import { legBadge, changesText, transitLegsHtml } from '../ui/transit-legs.js';
 import { healthAvailable, refreshHealthValues, appName } from '../services/health.js';
 import { paintCompare } from './wege-compare.js';
+import { openEdit } from './wege-edit.js';
+import { undoEdit } from '../data/track-edit.js';
+import { COLOR_MODES, colorModes, lineColor, gradeParts } from '../data/track-color.js';
 import { sameRoutes, SAME_LEVELS } from '../data/same-route.js';
 import { nameAll } from '../data/auto-name.js';
 import { locale, t } from '../core/i18n.js';
@@ -159,7 +162,8 @@ const view = { sort: 'date', dir: -1, sport: '', tag: '', since: '', ...(local.g
 const saveView = () => local.set(VIEW_KEY, view);
 const tagsOf = (tk) => tk.tags ?? [];
 const allTags = () => [...new Set(all.flatMap(tagsOf))].sort((a, b) => a.localeCompare(b, locale));
-const sportKey = (tk) => sportOf(tk) ?? '';
+// Ohne Art „-“: '' heißt im Filter „Alle Arten“
+const sportKey = (tk) => sportOf(tk) ?? '-';
 function sinceOk(tk) {
   if (!view.since) return true;
   if (view.since === 'year') return yearOf(tk) === new Date().getFullYear();
@@ -186,7 +190,7 @@ function viewHead() {
     <button type="button" class="chip head-dir" data-view-dir title="${view.dir < 0 ? t('wege.view.dir.down') : t('wege.view.dir.up')}">
       <span class="msr">${view.dir < 0 ? 'arrow_downward' : 'arrow_upward'}</span></button>
     <label class="head-pick${view.sport ? ' on' : ''}"><span class="msr">directions_run</span><select data-view="sport" aria-label="${t('wege.view.sport.label')}">
-      ${opt('', t('wege.view.sport.all'), view.sport)}${sports.map((k) => opt(k, sportName(k || null), view.sport)).join('')}</select></label>
+      ${opt('', t('wege.view.sport.all'), view.sport)}${sports.map((k) => opt(k, sportName(k === '-' ? null : k), view.sport)).join('')}</select></label>
     ${tags.length || view.tag ? `<label class="head-pick${view.tag ? ' on' : ''}"><span class="msr">sell</span><select data-view="tag" aria-label="${t('wege.view.tag.label')}">
       ${opt('', t('wege.view.tag.all'), view.tag)}${tags.map((k) => opt(k, k, view.tag)).join('')}</select></label>` : ''}
     <label class="head-pick${view.since ? ' on' : ''}"><span class="msr">date_range</span><select data-view="since" aria-label="${t('wege.view.since.label')}">
@@ -224,6 +228,7 @@ function backToList() {
 }
 
 function showList({ push = false } = {}) {
+  stopEdit();
   if (listStale) { listStale = false; listSoon(); }
   selected = null;
   comparing = null;
@@ -671,6 +676,7 @@ async function tagPicked() {
  * (Mehrfachauswahl) ersetzen den Eintrag.
  */
 async function openCompare(ids, { push = false, replace = false, focus = null, same = null } = {}) {
+  stopEdit();
   tab = 'wege';
   selected = null;
   const url = `./wege.html?compare=${ids.map(encodeURIComponent).join(',')}${focus ? `&focus=${encodeURIComponent(focus)}` : ''}${same ? `&same=${encodeURIComponent(same)}` : ''}`;
@@ -822,6 +828,7 @@ const tempo = (tk, mps) => {
 };
 
 async function select(id, { push = false } = {}) {
+  stopEdit();
   const card = all.find((x) => x.id === id);
   if (!card) { showList(); return; }
   tab = 'wege';
@@ -855,12 +862,19 @@ async function select(id, { push = false } = {}) {
     folderPaint = null;
   }
   showElevation(trackCoords(tk), tk, (h) => {
+    if (editing) return;
     $('.st-up', content).textContent = h ? t('wege.unit.m', { v: h.ascent }) : '–';
+    // Steigung und Höhe gibt es erst jetzt
+    const grad = paintLegend(tk);
+    if (map.getLayer('weg-sel')) {
+      map.setPaintProperty('weg-sel', 'line-gradient', grad ?? undefined);
+      if (!grad) map.setPaintProperty('weg-sel', 'line-color', colorOf(tk));
+    }
     paintCharts(tk);
     paintLaps(tk);
   });
   // Aus Health Connect übernommen, aber noch ohne Puls & Co.: nachladen
-  if (tk.kind === 'health' && healthAvailable && !tk.source?.values) {
+  if (tk.kind === 'health' && healthAvailable && !tk.source?.values && !tk.original) {
     refreshHealthValues(tk).then(async (next) => {
       if (!next) return;
       await load();
@@ -939,6 +953,82 @@ content.addEventListener('click', (e) => {
   if (same.length) openCompare(ids, { focus: ids.includes(compareFocus) ? compareFocus : own.id, same: own.id, replace: true });
 });
 
+/* Farbe der Linie: Tempo, Steigung, Puls, Höhe oder einfarbig – gemerkt; fehlt das Gemerkte, gilt das Tempo */
+const COLOR_KEY = 'wmap.trackColor';
+const colorName = (k) => (k === 'plain' ? t('wege.color.plain') : k === 'grade' ? t('wege.color.grade') : t(`wege.charts.${k}`));
+/** Auswahl und Legende zeichnen → Farbverlauf für die Karte oder null (einfarbig) */
+function paintLegend(tk) {
+  const box = $('.track-color', content);
+  if (!box) return null;
+  const modes = colorModes(tk, heights);
+  const want = local.get(COLOR_KEY, 'speed');
+  const mode = modes.includes(want) ? want : modes[0];
+  const c = lineColor(tk, mode, heights);
+  const parts = mode === 'grade' ? gradeParts(heights, tk.length) : null;
+  box.hidden = modes.length < 2;
+  box.innerHTML = `<h3 class="track-color-title">${t('wege.color.label')}</h3><div class="chip-row" role="group" aria-label="${t('wege.color.label')}">${modes.map((k) => `
+      <button type="button" class="chip" data-line-color="${k}" aria-pressed="${k === mode}"><span class="msr">${COLOR_MODES[k]}</span> ${esc(colorName(k))}</button>`).join('')}</div>
+    ${c ? `<div class="track-legend"><i></i>${c.stops.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
+    ${parts ? `<dl class="grade-parts">${[['flat', t('wege.color.flat')], ['up', t('wege.color.up'), parts.up ? ` · Ø ${Math.round(parts.upMean)} %` : ''], ['steep', t('wege.color.steep')], ['down', t('wege.color.down')]]
+    .map(([k, label, more = '']) => `<div><dt>${esc(label)}</dt><dd>${esc(fmtDistance(parts[k]))}${esc(more)}</dd></div>`).join('')}</dl>` : ''}`;
+  return c?.gradient ?? null;
+}
+content.addEventListener('click', (e) => {
+  const mode = e.target.closest('[data-line-color]')?.dataset.lineColor;
+  if (!mode || !selected || !('start' in selected)) return;
+  local.set(COLOR_KEY, mode);
+  const grad = paintLegend(selected);
+  map.setPaintProperty('weg-sel', 'line-gradient', grad ?? undefined);
+  if (!grad) map.setPaintProperty('weg-sel', 'line-color', colorOf(selected));
+});
+
+/* ── Bearbeiten (wege-edit.js) ────────────────────────────────────────────── */
+
+let editing = null;
+/** Bearbeiten zu, auch wenn man über die Karte, einen Reiter oder die Zurück-Taste weggeht */
+function stopEdit() {
+  editing?.close();
+  editing = null;
+  if (map.getLayer('weg-sel-casing')) map.setPaintProperty('weg-sel-casing', 'line-opacity', 1);
+}
+function startEdit(tk) {
+  elevation = null;
+  showHover(map, null);
+  showLap(null);
+  markers.forEach((m) => m.remove());
+  markers = [];
+  map.getSource('weg-km')?.setData({ type: 'FeatureCollection', features: [] });
+  // Die Vorschau liegt über dem Weg – sein Farbverlauf stört darunter
+  for (const id of ['weg-sel', 'weg-sel-casing']) if (map.getLayer(id)) map.setPaintProperty(id, 'line-opacity', 0);
+  trackHeader({ ...tk, name: t('wege.edit.title'), shared: true }, () => select(tk.id));
+  editing = openEdit({
+    tk, all, heights, map, box: content, padding: () => page.padding(),
+    onCancel: () => select(tk.id),
+    onDone: async ({ track, extra, joined }) => {
+      await tracks.put(track);
+      for (const x of extra) await tracks.put(x);
+      for (const x of joined) await tracks.remove(x.id);
+      await load();
+      await select(track.id);
+      fitView();
+      toast(extra.length ? t('wege.edit.done_split', { n: extra.length + 1 }) : t('wege.edit.done'), { action: { label: t('wege.edit.undo'), run: () => restoreTrack(track.id) } });
+    },
+  });
+}
+/** Zurück zum Verlauf vor der ersten Änderung: Abgeteiltes verschwindet, Verbundenes steht wieder einzeln da */
+async function restoreTrack(id) {
+  const tk = all.find((x) => x.id === id);
+  const r = tk && undoEdit(tk);
+  if (!r) return;
+  await tracks.put(r.track);
+  for (const x of r.remove) await tracks.remove(x);
+  for (const x of r.add) await tracks.put(x);
+  await load();
+  await select(id);
+  fitView();
+  toast(t('wege.edit.restored'));
+}
+
 /** Kopf, Zahlen, Aussehen und Knöpfe eines Wegs; `note`: Hinweis, solange bzw. weil die Punkte fehlen */
 function paintTrack(tk, note = '') {
   const mv = moving(tk);
@@ -972,7 +1062,7 @@ function paintTrack(tk, note = '') {
       ${avg(tk.cad) ? `<div><strong>${avg(tk.cad)}</strong><small>${t('wege.stats.avg', { name: esc(cadName(tk)) })}</small></div>` : ''}
       ${avg(tk.pow) ? `<div><strong>${t('wege.stats.watt', { v: avg(tk.pow) })}</strong><small>${t('wege.stats.avg_pow')}</small></div>` : ''}
     </div>
-    <div class="track-legend" hidden><span>${t('wege.legend.slow')}</span><i></i><span>${t('wege.legend.fast')}</span></div>
+    <section class="track-color"></section>
     <div class="chip-row weg-chart-tabs" role="group" aria-label="${t('wege.charts.label')}" hidden></div>
     <div class="elevation"></div>
     <section class="weg-laps" hidden></section>
@@ -1005,6 +1095,8 @@ function paintTrack(tk, note = '') {
       <button type="button" class="button" data-do="gpx" title="${t('wege.actions.download_title')}"><span class="msr">download</span> ${t('wege.actions.download')}</button>` : `
       <a class="button primary" href="./index.html?track=${encodeURIComponent(tk.id)}&start"><span class="msr">navigation</span> ${t('wege.actions.navigate')}</a>
       <button type="button" class="button" data-do="plan" title="${t('wege.actions.plan_title')}"><span class="msr">edit_road</span> ${t('wege.actions.as_plan')}</button>
+      <button type="button" class="button" data-do="edit" title="${t('wege.edit.button_title')}"><span class="msr">content_cut</span> ${t('wege.edit.button')}</button>
+      ${tk.original ? `<button type="button" class="button" data-do="restore"><span class="msr">history</span> ${t('wege.edit.restore')}</button>` : ''}
       <button type="button" class="button" data-do="share" title="${t('wege.actions.share_title')}"><span class="msr">share</span> ${t('wege.actions.share')}</button>
       <button type="button" class="button" data-do="gpx" title="${t('wege.actions.download_title')}"><span class="msr">download</span> ${t('wege.actions.download')}</button>
       <button type="button" class="button" data-do="compare" title="${t('wege.actions.compare_title')}"><span class="msr">compare_arrows</span> ${t('wege.pick.compare')}</button>
@@ -1276,6 +1368,12 @@ content.addEventListener('click', async (e) => {
   if (act === 'same') { openCompare($('.weg-same', content).dataset.ids.split(','), { push: true, focus: tk.id, same: tk.id }); return; }
   if (act === 'compare') { picking = new Set([tk.id]); showList({ push: true }); toast(t('wege.pick.more')); return; }
   if (tk.stub && act !== 'delete') { toast(t('wege.track.need_folder')); return; }
+  if (act === 'edit') { startEdit(tk); return; }
+  if (act === 'restore') {
+    const v = await ask({ icon: 'history', title: t('wege.edit.restore_title'), text: t('wege.edit.restore_text'), buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('wege.edit.restore'), primary: true }] });
+    if (v === 'yes') await restoreTrack(tk.id);
+    return;
+  }
   if (act === 'plan') {
     // Der Verlauf als neue Planung im Planer – ungespeichert, wie eine geteilte Tour
     try { location.href = `./tour.html#t=${await encodeShare(asTour(tk))}`; } catch (err) { toast(err.message); }
@@ -1501,34 +1599,6 @@ function selectConn(id, { push = false } = {}) {
 
 /* ── Karte ────────────────────────────────────────────────────────────────── */
 
-/**
- * Tempo als Farbverlauf entlang des gewählten Wegs (langsam grün, schnell
- * rot) – eingeordnet zwischen dem langsamsten und schnellsten Zehntel.
- */
-function speedGradient(tk) {
-  const c = trackCoords(tk), ts = tk.times, cum = cumulative(c);
-  if (!ts || ts.length !== c.length || c.length < 3) return null;
-  const v = [];
-  for (let i = 1; i < c.length; i += 1) { const dt = ts[i] - ts[i - 1]; v.push(dt > 0 ? distance(c[i - 1], c[i]) / dt : null); }
-  const ok = v.filter((x) => x !== null && x < 70).sort((a, b) => a - b);
-  if (ok.length < 3) return null;
-  const lo = ok[Math.floor(ok.length * 0.1)], hi = ok[Math.floor(ok.length * 0.9)];
-  if (hi - lo < 0.5) return null;
-  const total = cum.at(-1);
-  const color = (x) => { const k = Math.max(0, Math.min(1, ((x ?? lo) - lo) / (hi - lo))); return `hsl(${Math.round(135 - k * 135)} 80% ${Math.round(40 + k * 8)}%)`; };
-  const stops = [];
-  let last = -1;
-  const step = Math.max(1, Math.floor(v.length / 150));
-  for (let i = 0; i < v.length; i += step) {
-    const p = ((cum[i] + cum[i + 1]) / 2) / total;
-    if (p <= last + 1e-6) continue;
-    const win = v.slice(Math.max(0, i - 2), i + step + 2).filter((x) => x !== null);
-    stops.push(p, color(win.length ? win.reduce((a, b) => a + b) / win.length : null));
-    last = p;
-  }
-  return stops.length >= 4 ? ['interpolate', ['linear'], ['line-progress'], ...stops] : null;
-}
-
 /** Startpunkte der Linien – für die Punkte weit draußen */
 const startsOf = (fc) => ({ type: 'FeatureCollection', features: fc.features.filter((f) => f.geometry.coordinates.length)
   .map((f) => ({ type: 'Feature', properties: f.properties, geometry: { type: 'Point', coordinates: f.geometry.coordinates[0] } })) });
@@ -1699,10 +1769,9 @@ async function paintMap() {
     const isTrack = 'start' in selected;
     const c = isTrack ? trackCoords(selected) : coordsOf(selected.shape);
     map.getSource('weg-sel').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } });
-    const grad = isTrack ? speedGradient(selected) : null;
+    const grad = isTrack ? paintLegend(selected) : null;
     map.setPaintProperty('weg-sel', 'line-gradient', grad ?? undefined);
     if (!grad) map.setPaintProperty('weg-sel', 'line-color', isTrack ? colorOf(selected) : groupOf(selected).color);
-    $('.track-legend', content)?.toggleAttribute('hidden', !grad);
     for (const [p, cls, icon] of [[c[0], 'start', 'trip_origin'], [c.at(-1), 'dest', 'sports_score']]) {
       if (!p) continue;
       const el = Object.assign(document.createElement('div'), { className: `wp-marker ${cls}`, innerHTML: `<span class="msr">${icon}</span>` });

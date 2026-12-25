@@ -1,4 +1,4 @@
-"""Updates (sw.js, js/ui/news.js): Service Worker lädt die Version vorab (cache first, über 127.0.0.1 statt localhost),
+"""Updates (sw-app.js, js/ui/news.js): Service Worker lädt die Version vorab (cache first, über 127.0.0.1 statt localhost),
 neue Version: Aktualisieren und Später, erst nach dem Klick Ladebalken ohne Knöpfe (nicht unterwegs, Scheitern bringt die Knöpfe zurück), minVersion zwingend, auch unterwegs,
 minAppVersion sperrt die App (sichern, Download-Seite), appVersion: ältere App bekommt den Hinweis statt des Web-Updates, Aktualisieren springt zur neuesten und zeigt alles Neue seit der gesehenen Version."""
 import json
@@ -21,12 +21,11 @@ const escape = () => dialog()?.dispatchEvent(new Event('cancel', { cancelable: t
 (async () => {
   const { checkUpdates } = await import('./js/ui/news.js');
   const out = {};
-  // Service Worker nachgestellt: wir geben Fortschritt und Ende selbst vor (die Seite läd sonst neu)
-  const fake = new EventTarget(); fake.state = 'installing';
+  // Laden nachgestellt: wir geben Fortschritt und Ende selbst vor (die Seite läd sonst neu)
   const sw = navigator.serviceWorker;
-  const real = sw.getRegistration.bind(sw);
-  let updates = 0;
-  sw.getRegistration = async () => ({ update: async () => { updates += 1; }, installing: fake, waiting: null });
+  const real = window.wmapUpdater.update;
+  let updates = 0, finish;
+  window.wmapUpdater.update = () => { updates += 1; return new Promise((r) => { finish = r; }); };
   // Neue Version ohne Zwang: erst fragen, nichts laden, kein Balken
   let p = checkUpdates({ changelog: [{ version: '9.9.9' }] });
   await wait(400);
@@ -53,7 +52,7 @@ const escape = () => dialog()?.dispatchEvent(new Event('cancel', { cancelable: t
   out.stays = !!dialog()?.open;
   // Laden gescheitert: kein Neuladen, die Knöpfe sind wieder da
   window.__before = 1;
-  fake.state = 'redundant'; fake.dispatchEvent(new Event('statechange'));
+  finish({ state: 'failed', why: 'Testgrund' });
   await wait(400);
   out.failed = { buttons: buttons(), bar: barShown(), status: text(dialog()?.querySelector('.update-status')) };
   click('later');
@@ -65,8 +64,6 @@ const escape = () => dialog()?.dispatchEvent(new Event('cancel', { cancelable: t
   out.navSkips = !dialog()?.open;
   document.body.classList.remove('navigating');
   // minVersion: zwingend, auch unterwegs, nur Aktualisieren
-  const fake2 = new EventTarget(); fake2.state = 'installing';
-  sw.getRegistration = async () => ({ update: async () => {}, installing: fake2, waiting: null });
   document.body.classList.add('navigating');
   checkUpdates({ changelog: [{ version: '9.9.9' }], minVersion: '9.9.9' });
   await wait(400);
@@ -75,7 +72,7 @@ const escape = () => dialog()?.dispatchEvent(new Event('cancel', { cancelable: t
   escape(); await wait(200);
   out.forcedStays = !!dialog()?.open;
   dialog()?.remove();
-  sw.getRegistration = real;
+  window.wmapUpdater.update = real;
   // minAppVersion: App zu alt → gesperrt, sichern und zur Download-Seite
   window.__TAURI__ = { app: { getVersion: async () => '2.0.0' } };
   checkUpdates({ changelog: [{ version: '2.1.0' }], minAppVersion: '2.1.0' });
@@ -131,7 +128,7 @@ with Browser(width=420, height=900) as b:
         and not r['afterLater'] and not r['askedAgain'] \
         and r['loading']['buttons'] == [] and r['loading']['bar'] and r['loading']['updates'] == 1 and 'wird geladen' in r['loading']['text'] \
         and r['progress'] == {'now': '25', 'width': '25%', 'text': '25 %'} and r['stays'] \
-        and r['failed']['buttons'] == ['Später', 'system_update Aktualisieren'] and not r['failed']['bar'] and 'nicht geklappt' in r['failed']['status'] and r['navSkips'] \
+        and r['failed']['buttons'] == ['Später', 'system_update Aktualisieren'] and not r['failed']['bar'] and 'nicht geklappt' in r['failed']['status'] and 'Testgrund' in r['failed']['status'] and r['navSkips'] \
         and r['forced'] == {'title': 'system_update Update nötig', 'buttons': ['system_update Aktualisieren'], 'bar': False} and r['forcedStays'] \
         and r['app']['title'] == 'system_update WMap-App aktualisieren' and r['app']['buttons'] == ['save Als ZIP sichern', 'open_in_new Zur Download-Seite'] \
         and r['appStays']
@@ -142,7 +139,7 @@ with Browser(width=420, height=900) as b:
     print('appVersion stimmt (App älter: Hinweis statt Web-Update, Später gilt bis zum nächsten Start; App aktuell: Web-Update):', hint)
     ok = ok and hint
 
-    # Aktualisieren: ohne neuen Service Worker die gespeicherte Oberfläche verwerfen, neu laden –
+    # Aktualisieren, obwohl schon die neueste läuft: nur neu laden –
     # danach alles Neue seit der gesehenen Version (auch ohne Karte beim normalen Start)
     b.open('dashboard.html', wait=3)
     b.js("localStorage.setItem('wmap.seen', JSON.stringify({ version: '2.0.0', messages: [] })); localStorage.setItem('wmap.stats.asked', '1'); window.__alt = 1;")

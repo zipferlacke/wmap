@@ -4,7 +4,9 @@
  * gemischt). Eigene kurze Texte in allen Sprachen – die Sprachdateien könnten ja das Kaputte sein.
  *
  *   wmapUpdater.version()     → { version, build } vom Service Worker: gehört zu den Dateien in seinem Speicher
- *                               (sw.js VERSION, von appdata/version.py aus messages.json); ohne ihn null
+ *                               (aus appdata/sw-files.json, von appdata/version.py); ohne ihn null
+ *   wmapUpdater.update()      neuere Fassung laden und prüfen lassen → { state, why? } (sw-app.js update); 'ready': liegt bereit
+ *   wmapUpdater.apply()       die bereitliegende Fassung nehmen und neu laden
  *   wmapUpdater.check()       Einstellungen → „App prüfen und neu laden“: jede gespeicherte Datei gegen ihren
  *                               Prüfwert, Kaputtes neu vom Server, neuere Fassung holen, neu laden
  *   wmapUpdater.reinstall()   Aktualisieren, wenn die Seite nicht startet: neue Fassung holen, sonst die laufende
@@ -47,35 +49,63 @@
     });
   }
 
-  /** Neue Fassung installieren lassen → 'new' (wartet, aktiv machen), 'none' (keine neuere), 'unavailable' (Upload unvollständig) */
-  async function newer(reg) {
-    let unavail = false;
-    const listen = (e) => { if (e.data?.type === 'update-unavailable') unavail = true; };
-    sw.addEventListener('message', listen);
-    try {
-      try { await reg.update(); } catch { /* ohne Netz: was schon wartet, geht trotzdem */ }
+  // Vor einem Update fragt der Service Worker, wie alt die App (Tauri-Teil) ist (sw-app.js appTooOld) – im Browser: null
+  sw?.addEventListener('message', (e) => {
+    if (e.data?.type !== 'app-version' || !e.ports?.[0]) return;
+    Promise.resolve(window.__TAURI__?.app?.getVersion?.() ?? null).catch(() => null).then((v) => e.ports[0].postMessage(v));
+  });
+
+  /** Wie ask, aber ohne feste Grenze: Aufgegeben wird erst, wenn `ms` lang kein Fortschritt mehr kommt */
+  async function askLong(type, ms = 60000) {
+    const w = (await sw?.getRegistration().catch(() => null))?.active;
+    if (!w) return null;
+    return new Promise((resolve) => {
+      const ch = new MessageChannel();
+      let t;
+      const end = (r) => { clearTimeout(t); sw.removeEventListener('message', alive); resolve(r); };
+      const wait = () => { clearTimeout(t); t = setTimeout(() => end(null), ms); };
+      const alive = (e) => { if (e.data?.type === 'update-progress') wait(); };
+      sw.addEventListener('message', alive);
+      ch.port1.onmessage = (e) => end(e.data);
+      wait();
+      try { w.postMessage({ type }, [ch.port2]); } catch { end(null); }
+    });
+  }
+
+  /** Neuere Fassung laden und prüfen lassen → { state: 'ready' | 'none' | 'unavailable' | 'app' | 'offline' | 'failed', version?, why? } */
+  async function update() {
+    const reg = await sw?.getRegistration().catch(() => null);
+    if (!reg?.active) return { state: 'none' };
+    // Den Service Worker selbst tauscht der Browser. Klappt das gerade nicht, geht das Update trotzdem
+    const code = reg.update().catch(() => null);
+    if (!(await ask('version'))?.own) {
+      // Noch einer bis 3.2.0: Der neue bringt die neue Fassung mit
+      await code;
       const w = reg.waiting ?? reg.installing;
-      if (!w) return 'none';
-      if (w.state !== 'installed') {
+      if (w && w.state === 'installing') {
         await new Promise((resolve) => {
           const t = setTimeout(resolve, 150000);
-          w.addEventListener('statechange', () => { if (w.state === 'installed' || w.state === 'redundant') { clearTimeout(t); resolve(); } });
+          w.addEventListener('statechange', () => { clearTimeout(t); resolve(); });
         });
       }
-      if (reg.waiting) return 'new';
-      return unavail ? 'unavailable' : 'none';
-    } finally { sw.removeEventListener('message', listen); }
+      return { state: reg.waiting ? 'ready' : 'failed' };
+    }
+    const r = await askLong('update');
+    return r?.state ? r : { state: 'failed', why: r?.error };
   }
 
-  /** Wartende Fassung aktiv machen, dann neu laden */
-  function activate(reg) {
-    sw.addEventListener('controllerchange', () => location.reload(), { once: true });
-    reg.waiting.postMessage({ type: 'skip-waiting' });
-    setTimeout(() => location.reload(), 10000);
-  }
-
-  async function dropCaches() {
-    try { for (const k of await caches.keys()) if (k.startsWith('wmap-app-')) await caches.delete(k); } catch { /* gesperrt */ }
+  /** Die bereitliegende Fassung nehmen (ein neuer Service Worker gleich mit), dann neu laden */
+  async function apply() {
+    const reg = await sw?.getRegistration().catch(() => null);
+    await ask('apply', 10000);
+    if (reg?.waiting) {
+      await new Promise((resolve) => {
+        const t = setTimeout(resolve, 10000);
+        sw.addEventListener('controllerchange', () => { clearTimeout(t); resolve(); }, { once: true });
+        reg.waiting.postMessage({ type: 'skip-waiting' });
+      });
+    }
+    location.reload();
   }
 
   /** Prüfen, reparieren, neuere Fassung holen, neu laden → { text, ok } (wenn es nicht neu lädt) */
@@ -84,16 +114,10 @@
     const reg = await sw?.getRegistration().catch(() => null);
     if (!reg?.active) { location.reload(); return null; }
     const now = await ask('version');
-    const state = await newer(reg);
-    if (state === 'new') {
-      const next = await new Promise((resolve) => {
-        const ch = new MessageChannel();
-        const t = setTimeout(() => resolve(null), 3000);
-        ch.port1.onmessage = (e) => { clearTimeout(t); resolve(e.data); };
-        try { reg.waiting.postMessage({ type: 'version' }, [ch.port2]); } catch { clearTimeout(t); resolve(null); }
-      });
-      store(sessionStorage, NOTE, JSON.stringify({ text: next?.version && next.version !== now?.version ? say('newer', { v: next.version }) : say('fresh'), ok: true }));
-      activate(reg);
+    const { state, version } = await update();
+    if (state === 'ready') {
+      store(sessionStorage, NOTE, JSON.stringify({ text: version && version !== now?.version ? say('newer', { v: version }) : say('fresh'), ok: true }));
+      await apply();
       return null;
     }
     // Keine neue Fassung: die laufende prüfen und reparieren
@@ -103,12 +127,13 @@
       location.reload();
       return null;
     }
-    // Auf dem Server liegt ein halber Upload: nichts verwerfen – sonst käme genau der in den Speicher
-    if (state === 'unavailable') return { text: say('unavailable'), ok: false };
+    // Auf dem Server liegt ein halber Upload oder er ist nicht zu erreichen: nichts verwerfen
+    if (state === 'unavailable' || state === 'app') return { text: say('unavailable'), ok: false };
+    if (state === 'offline') return { text: say('offline'), ok: false };
     if (r?.dev) { location.reload(); return null; }
     // Nicht zu reparieren (Server hat schon eine andere Fassung, Liste fehlt): Speicher verwerfen – die Dateien
     // kommen frisch vom Server, der Service Worker legt sie wieder ab
-    await dropCaches();
+    if (!(await ask('version'))?.own || !(await ask('drop', 10000).then(() => true))) await dropCaches();
     store(sessionStorage, NOTE, JSON.stringify({ text: say('fresh'), ok: true }));
     location.reload();
     return null;
@@ -155,6 +180,8 @@
 
   window.wmapUpdater = {
     version: async () => { const r = await ask('version', 1500); return r?.version ? r : null; },
+    update,
+    apply,
     check: () => run(),
     reinstall: () => run(),
     note: () => { const n = store(sessionStorage, NOTE); store(sessionStorage, NOTE, null); try { return n ? JSON.parse(n) : null; } catch { return null; } },

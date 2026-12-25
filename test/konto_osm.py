@@ -137,7 +137,8 @@ try:
         br.shot('konto-geloescht')
         errs = [e for e in br.errors if 'tile' not in e[1].lower()]
         check('keine JS-Fehler', not errs, errs)
-    db.execute("DELETE FROM Statistics WHERE event IN ('konto_neu', 'konto_geloescht') AND time > datetime('now', '-5 minutes')")
+    db.execute("ATTACH DATABASE ? AS stat", (os.path.join(os.path.dirname(os.path.abspath(__file__)), '../bEnd/data/stats.sqlite'),))
+    db.execute("DELETE FROM stat.Statistics WHERE event IN ('konto_neu', 'konto_geloescht') AND time > datetime('now', '-5 minutes')")
     db.commit()
 finally:
     if old is None:

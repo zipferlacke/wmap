@@ -127,6 +127,31 @@ body.readonly .save-state { background: var(--route); color: #fff; }
     .button:disabled { opacity: .45; }
 }
 
+.tour-tools .button[aria-pressed="true"] { background: var(--route); color: #fff; }
+.tour-rounds {
+    display: grid; gap: .55rem; padding: .7rem .75rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface);
+    &[hidden] { display: none; }
+    h2 { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: var(--fs-300); .msr { color: var(--route); font-size: 1.2rem; } }
+    p { margin: 0; font-size: var(--fs-200); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: .35rem; overflow: visible; }
+    .chip {
+        display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); cursor: pointer;
+        .msr { font-size: 1rem; }
+        &[aria-pressed="true"] { background: var(--route); border-color: var(--route); color: #fff; }
+    }
+    .round-list {
+        display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none;
+        &:empty { display: none; }
+        .button { width: 100%; justify-content: flex-start; gap: .6rem; text-align: start; border: 1.5px solid transparent; border-radius: .6rem; background: var(--surface-2); font-size: var(--fs-200); }
+        .button[aria-pressed="true"] { border-color: var(--c); }
+        .round-dot { flex: none; width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); }
+        strong, small { display: block; }
+        small { color: var(--muted); font-weight: 400; }
+    }
+    .round-actions { display: flex; flex-wrap: wrap; gap: .4rem; .button { font-size: var(--fs-200); background: var(--surface-2); } .button.primary { background: var(--route); color: #fff; } }
+}
+
 .tour-panel .tour-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -407,34 +432,6 @@ label.button.primary { background: var(--route); color: #fff; cursor: pointer; .
 body.wege-page { overflow: hidden; }
 .wege-page #map { position: fixed; inset: 0; }
 
-.wege-panel {
-    /* Abstände – an der Kante mit dem Griff setzt sie die Bibliothek (Griff, am Handy die Gestenleiste) */
-    padding-left: .75rem;
-    @media (min-width: 701px) { padding-top: .5rem; padding-bottom: 1rem; padding-right: calc(var(--uD-grip) + .5rem); }
-    @media (max-width: 700px) { padding-right: .75rem; padding-bottom: var(--uD-safe-bottom); }
-    /* Spalte: Kopf, ggf. Reiter, Inhalt – nur der Inhalt wächst und scrollt */
-    &[open] { display: flex; flex-direction: column; }
-    /* Am Handy: ungezogen fast die ganze Höhe – so weit lässt sich die Leiste ziehen; geöffnet wird sie bei
-       58 % (ui/side-panel.js) */
-    @media (max-width: 700px) { --uD-height: 90dvh; --uD-max-height: 100dvh; }
-    /* Das Formular der Bibliothek trägt nur die Kopfzeile – der Inhalt der Seite steht dahinter (side-panel.js) */
-    > .uD-form {
-        display: block; flex: none; max-height: none;
-        .content { display: block; overflow: visible; padding-right: 0; }
-        .uD-main { display: none; }
-    }
-    .wege-bar {
-        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem;
-        padding-bottom: .4rem; font-size: var(--fs-500); font-weight: 700;
-        .uD-bar-btn { width: 2.5rem; height: 2.5rem; .msr { font-size: 1.5rem; } }
-    }
-    .wege-bar .uD-title { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .wege-bar .uD-title.panel-title-edit { text-overflow: clip; }
-    .wege-bar [hidden] { visibility: hidden; display: inline-grid !important; }
-    .wege-content { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .75rem; padding: 0 .25rem .5rem; }
-    .muted { color: var(--muted); font-size: var(--fs-200); }
-}
-
 .wege-search { position: sticky; top: 0; z-index: 2; box-shadow: 0 0 0 .4rem var(--surface); }
 
 /* Jahr (bzw. Gruppe) als Aufklapp-Zeile – mit Pfeil, damit man sieht, dass sie aufgeht */
@@ -504,15 +501,66 @@ body.wege-page { overflow: hidden; }
     div:nth-child(-n+3) {
         grid-column: span 2; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: 0;
         margin-bottom: .4rem; padding: .45rem .3rem; border: 0; border-radius: .6rem; background: var(--surface-2);
-        strong { font-size: var(--fs-500); }
+        /* „29 min 45 s“ passt am Handy sonst nicht in die Kachel */
+        strong { font-size: clamp(var(--fs-300), 4.3vw, var(--fs-500)); }
         small { font-size: var(--fs-100); }
     }
 }
 .weg-actions { display: flex; flex-wrap: wrap; gap: .5rem; .button { background: var(--surface-2); } .button.primary { background: var(--route); color: #fff; } }
-.wege-page .track-legend {
-    display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: var(--fs-200);
-    i { flex: 0 1 8rem; height: .45rem; border-radius: 999px; background: linear-gradient(90deg, hsl(135 80% 40%), hsl(68 80% 44%), hsl(0 80% 48%)); }
+.track-color {
+    display: grid; gap: .45rem;
+    .track-color-title { margin: 0; color: var(--muted); font-size: var(--fs-200); font-weight: 600; }
     &[hidden] { display: none; }
+}
+/* Farbe der Linie mit echten Werten darunter: niedrig, Mitte, hoch */
+.track-legend {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: .2rem 0; color: var(--muted); font-size: var(--fs-100);
+    i { grid-column: 1 / -1; height: .45rem; border-radius: 999px; background: linear-gradient(90deg, hsl(135 80% 40%), hsl(68 80% 44%), hsl(0 80% 48%)); }
+    span:nth-of-type(2) { text-align: center; }
+    span:nth-of-type(3) { text-align: right; }
+}
+.grade-parts {
+    margin: 0; font-size: var(--fs-200);
+    div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+}
+
+/* Weg zuschneiden – pages/wege-edit.js */
+.weg-edit {
+    display: grid; gap: .6rem;
+    .edit-chart {
+        position: relative; height: 7rem; margin: 0 .6rem; border-radius: .5rem; background: var(--surface-2);
+        svg { display: block; width: 100%; height: 100%; border-radius: inherit; }
+        .cut { fill: light-dark(#ced4da, #495057); }
+        .keep { fill: light-dark(#74c0fc, #1971c2); }
+        /* Die Griffe als Striche über die ganze Höhe; ziehen lassen sich die Regler darüber */
+        &::before, &::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; border-radius: 3px; pointer-events: none; }
+        &::before { left: var(--a); background: #2f9e44; }
+        &::after { left: var(--b); background: #e03131; }
+        input {
+            --w: 1.9rem;
+            position: absolute; inset: 0; width: calc(100% + var(--w)); height: 100%; margin: 0 calc(var(--w) / -2); padding: 0;
+            appearance: none; background: none; pointer-events: none; z-index: 1;
+            &::-webkit-slider-runnable-track { height: 100%; background: none; }
+            &::-moz-range-track { height: 100%; background: none; }
+            &::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: var(--w); height: 7rem; border: 0; border-radius: 0; background: radial-gradient(circle at 50% 50%, #fff 0 .42rem, var(--c) .43rem .62rem, transparent .64rem); box-shadow: none; cursor: ew-resize; }
+            &::-moz-range-thumb { pointer-events: auto; width: var(--w); height: 7rem; border: 0; border-radius: 0; background: radial-gradient(circle at 50% 50%, #fff 0 .42rem, var(--c) .43rem .62rem, transparent .64rem); cursor: ew-resize; }
+            &:focus-visible { outline: 2px solid var(--route); outline-offset: -2px; }
+        }
+        .edit-from { --c: #2f9e44; }
+        .edit-to { --c: #e03131; }
+    }
+    .edit-times { display: flex; justify-content: space-between; margin: 0 .6rem; font-size: var(--fs-200); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .edit-stats {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem;
+        div { display: grid; justify-items: center; padding: .4rem .2rem; border-radius: .6rem; background: var(--surface-2); }
+        strong { font-size: var(--fs-300); white-space: nowrap; }
+        small { color: var(--muted); font-size: var(--fs-100); }
+    }
+    .edit-tools { flex-wrap: wrap; overflow: visible; }
+    .edit-note { margin: 0; font-size: var(--fs-200); }
+    .edit-go { display: flex; justify-content: flex-end; gap: .5rem; .button { background: var(--surface-2); } .button.primary { background: var(--route); color: #fff; } }
 }
 
 /* Diagramm umschalten (Höhe, Tempo, Puls …) und Runden – pages/wege.js */
@@ -568,6 +616,21 @@ body.wege-page { overflow: hidden; }
     display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; color: var(--muted); font-size: var(--fs-200);
     > span { display: inline-flex; align-items: center; gap: .25rem; }
     .msr { font-size: 1.1rem; color: var(--route); }
+}
+.ent-tiles {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem;
+    > div { display: grid; align-content: start; min-width: 0; padding: .45rem .3rem; border-radius: .6rem; background: var(--surface-2); text-align: center; }
+    strong { font-size: var(--fs-300); overflow-wrap: anywhere; }
+    small { color: var(--muted); font-size: var(--fs-100, .72rem); overflow-wrap: anywhere; hyphens: auto; }
+}
+.ent-rows {
+    display: grid; margin: 0; font-size: var(--fs-200);
+    > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+    > div[hidden] { display: none; }
+    dt { color: var(--muted); }
+    dd { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .1rem .8rem; margin: 0; margin-inline-start: auto; text-align: end; font-weight: 500; }
+    .whole dt { display: flex; gap: .35rem; color: var(--clr-warning-700, #b06000); }
+    .msr { font-size: 1.05rem; color: var(--route); vertical-align: -.2em; }
 }
 .ent-stars { color: #f59f00; letter-spacing: .05em; white-space: nowrap; font-size: 1rem; }
 .ent-rate {

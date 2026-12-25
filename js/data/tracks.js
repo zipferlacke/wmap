@@ -14,6 +14,7 @@
  *        source.type bzw. das Profil, siehe data/track-look.js),
  *        color? (eigene Farbe), hidden? (true/false: auf der Karte
  *        aus- bzw. eingeblendet, ohne Angabe gilt die Einstellung),
+ *        original? (Verlauf vor dem Bearbeiten, data/track-edit.js – nur dieses Gerät),
  *        pin? (offline verfügbar: bleibt ganz in der App, nur dieses Gerät) }
  *
  * Mit verbundenem Ordner liegt von älteren Wegen nur eine Karteikarte in der
@@ -160,7 +161,7 @@ const STUB_POINTS = 60;
 const VALUES = ['hr', 'cad', 'pow'];
 // Was die Karteikarte selbst weiß und beim Lesen der Datei gilt (dort geändert: Name, Art, Farbe …)
 const CARD = ['id', 'kind', 'profile', 'name', 'nameAuto', 'tags', 'from', 'to', 'description', 'sport', 'color', 'hidden', 'pin', 'updated',
-  'start', 'end', 'length', 'moving', 'top'];
+  'start', 'end', 'length', 'moving', 'top', 'original'];
 
 /** Weg → Karteikarte. `fhash`: Fingerabdruck der Datei, die alles enthält */
 export function stubOf(t, fhash) {

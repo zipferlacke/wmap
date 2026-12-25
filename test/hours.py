@@ -49,7 +49,7 @@ with Browser(width=420, height=900) as b:
                        ('Saison und Feiertage darunter', r['cap'] == 'Geöffnet Februar bis OktoberFeiertage: 12:00–20:00'),
                        ('Text auf Deutsch', r['text'] == 'Feb–Okt: Mo–Sa 09:00–21:00\nFeb–Okt: So, Feiertag 12:00–20:00'),
                        ('im Oktober offen', r['inn'] and r['inn']['open']),
-                       ('im Dezember zu', r['out'] and not r['out']['open'] and r['out'].get('offSeason')),
+                       ('im Dezember zu', r['out'] and not r['out']['open'] and r['out'].get('nextIn') == 46),
                        ('Ausstattung als Chips', r['seat'] == [False, 'Außenplätze', 'Toiletten für Gäste'])]:
         print('ok    ' if good else 'FEHLER', '12.', name)
         fails += not good

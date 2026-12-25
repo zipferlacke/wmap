@@ -69,11 +69,13 @@ export function openSheet(view) {
   // show() statt showModal(): kein Hintergrund, die Karte bleibt bedienbar
   if (!sheet.open) sheet.show();
   paintBack();
+  sheet.dispatchEvent(new CustomEvent('wmap:view', { detail: view }));
 }
 
 export function closeSheet() {
   if (sheet.open) sheet.close();
   delete sheet.dataset.current;
+  sheet.dispatchEvent(new CustomEvent('wmap:view', { detail: null }));
 }
 
 /** Alles zu: Sheet, Hervorhebungen, Planung. In der Navigation nur das Sheet. */

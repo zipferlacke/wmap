@@ -200,20 +200,6 @@
                 <ul class="result-list cat-list"></ul>
             </section>
 
-            <!-- Linie aus der Suche („Bus 11“) -->
-            <section class="view" data-view="lines" hidden>
-                <header class="sheet-head">
-                    <div>
-                        <h2 class="lines-title"></h2>
-                        <p class="lines-sub"></p>
-                    </div>
-                    <button type="button" class="button close-sheet" data-shape="round no-background" data-i18n-title="common.close" title="Schließen">
-                        <span class="msr">close</span>
-                    </button>
-                </header>
-                <div class="place-transit lines-list"></div>
-            </section>
-
             <!-- Erreichbarkeit -->
             <section class="view" data-view="reach" hidden>
                 <header class="sheet-head">
@@ -287,10 +273,11 @@
                 </header>
                 <p class="route-status" hidden></p>
                 <p class="route-park" hidden></p>
+                <p class="route-light" hidden></p>
                 <div class="route-options" role="listbox" data-i18n-aria-label="route.sheet.options" aria-label="Routen"></div>
                 <div class="elevation"></div>
                 <section class="traffic" hidden>
-                    <h3 class="section-title" data-i18n="traffic.title">Verkehrslage Autobahn</h3>
+                    <h3 class="section-title" data-i18n="traffic.title">Verkehrslage</h3>
                     <p class="traffic-alert" hidden></p>
                     <ul class="result-list traffic-list"></ul>
                 </section>
@@ -317,7 +304,6 @@
                 </div>
             </section>
         </dialog>
-
         <!-- Navigation -->
         <section id="nav" class="nav" hidden>
             <div class="nav-top">

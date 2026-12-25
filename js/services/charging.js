@@ -13,8 +13,14 @@
  *   plugs: [{ type, kw, total, free, busy, broken }] je Steckerart, die stärkste Leistung zuerst
  *   live:  ob der Betreiber die Belegung meldet; sonst zählen die Ladepunkte nur in `total`
  *   open:  nach den Öffnungszeiten gerade offen (true/false), null ohne Angabe
+ *
+ * Außerhalb Deutschlands: Open Charge Map (weltweit, Leistung und Stecker, keine Belegung), wenn der WMap-Server einen
+ * Schlüssel dafür hat (bEnd/proxy.php „ocm“) – sonst nehmen die Listen die Ladesäulen aus der Karte.
+ *   worldChargers(point, radius)  → Standorte wie oben, `live` false; [] ohne Schlüssel
  */
 import { distance } from '../core/geo.js';
+import { inGermany } from '../core/region.js';
+import { askServer } from './servers.js';
 import { feature, used } from './usage.js';
 
 export const OCPDB = 'https://api.mobidata-bw.de/ocpdb/api/public/v1/locations';
@@ -120,25 +126,77 @@ export async function chargersNear(point, radius, { signal, feature: feat = null
   return list;
 }
 
+/* ── Open Charge Map ───────────────────────────────────────────────────── */
+
+const OCM_PLUG = { 2: 'chademo', 25: 'type2', 1036: 'type2', 33: 'ccs', 32: 'ccs', 27: 'tesla', 30: 'tesla', 28: 'schuko', 23: 'schuko' };
+let ocmOff = false;              // der Server hat keinen Schlüssel – in dieser Sitzung nicht noch einmal fragen
+
+/** Eintrag von Open Charge Map (compact) → Standort */
+export function fromOcm(x, from = null) {
+  const a = x.AddressInfo ?? {};
+  const point = [Number(a.Longitude), Number(a.Latitude)];
+  const plugs = new Map();
+  let total = 0;
+  for (const c of x.Connections ?? []) {
+    const type = OCM_PLUG[c.ConnectionTypeID] ?? 'other', n = c.Quantity || 1;
+    const p = plugs.get(type) ?? { type, kw: 0, total: 0, free: 0, busy: 0, broken: 0 };
+    p.kw = Math.max(p.kw, c.PowerKW ?? 0);
+    p.total += n; total += n;
+    plugs.set(type, p);
+  }
+  return {
+    id: `ocm-${x.ID}`, name: a.Title ?? '', operator: x.OperatorInfo?.Title ?? '', address: [a.AddressLine1, [a.Postcode, a.Town].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+    point, dist: from ? distance(from, point) : null, live: false, total: x.NumberOfPoints || total, free: 0, busy: 0, broken: 0,
+    plugs: [...plugs.values()].sort((p, q) => q.kw - p.kw), open: null, updated: x.DateLastVerified ? Date.parse(x.DateLastVerified) : null, src: 'ocm',
+  };
+}
+
+export async function worldChargers(point, radius, { signal, feature: feat = null, max = 40 } = {}) {
+  if (ocmOff) return [];
+  const q = new URLSearchParams({ output: 'json', latitude: point[1].toFixed(5), longitude: point[0].toFixed(5), distance: (radius / 1000).toFixed(2), distanceunit: 'km', maxresults: max, compact: 'true', verbose: 'false' });
+  const res = await askServer('ocm', `v3/poi?${q}`, { signal }, { timeout: 12000, feature: feat });
+  if (res.status === 503) { ocmOff = true; return []; }
+  if (!res.ok) throw new Error(String(res.status));
+  // 100, 150, 200: außer Betrieb, geplant, abgebaut
+  return (await res.json()).filter((x) => !(x.StatusTypeID >= 100)).map((x) => fromOcm(x, point)).filter((s) => s.total && s.point.every(Number.isFinite))
+    .sort((a, b) => a.dist - b.dist);
+}
+
 export async function chargerAt(point, { signal } = {}) {
   feature('charger_card');
-  const [best] = (await chargersNear(point, 80, { signal, feature: 'charger_card' })).filter((s) => s.dist <= 80);
+  const [best] = (await (inGermany(point) ? chargersNear : worldChargers)(point, 80, { signal, feature: 'charger_card' })).filter((s) => s.dist <= 80);
   return best ?? null;
 }
 
+const looked = new Map();
+/** Standort zu jedem Punkt einer Liste ([lon, lat]) – für „Entlang der Route“ und das Auto; 3 Minuten gemerkt → [Standort | null] */
+export function chargersAt(points, { signal } = {}) {
+  const find = (p) => {
+    const key = p.map((v) => v.toFixed(4)).join();
+    const had = looked.get(key);
+    if (had && Date.now() - had.at < 180000) return had.s;
+    const s = (inGermany(p) ? chargersNear : worldChargers)(p, 80, { signal, feature: 'chargers_list' }).then((l) => l.find((x) => x.dist <= 80) ?? null)
+      .catch(() => { looked.delete(key); return null; });
+    looked.set(key, { at: Date.now(), s });
+    return s;
+  };
+  return Promise.all(points.map(find));
+}
+
 /** Freie Ladepunkte mit einem der Stecker (leer: jeder) */
-export const freeFor = (s, plugs = []) => (plugs.length ? s.plugs.filter((p) => plugs.includes(p.type)).reduce((n, p) => n + p.free, 0) : s.free);
-/** Hat der Standort einen der Stecker (leer: ja) */
-export const hasPlug = (s, plugs = []) => !plugs.length || s.plugs.some((p) => plugs.includes(p.type));
+const fits = (p, plugs, kw) => (!plugs.length || plugs.includes(p.type)) && p.kw >= kw;
+export const freeFor = (s, plugs = [], kw = 0) => (plugs.length || kw ? s.plugs.filter((p) => fits(p, plugs, kw)).reduce((n, p) => n + p.free, 0) : s.free);
+/** Hat der Standort einen der Stecker (leer: ja) mit mindestens `kw` */
+export const hasPlug = (s, plugs = [], kw = 0) => (!plugs.length && !kw) || s.plugs.some((p) => fits(p, plugs, kw));
 
 export const STEPS = [1000, 3000, 8000, 25000];
 
-export async function freeChargers(point, plugs = [], n = 5, { signal, steps = STEPS, open = false } = {}) {
+export async function freeChargers(point, plugs = [], n = 5, { signal, steps = STEPS, open = false, kw = 0 } = {}) {
   feature('chargers_free');
   let found = [];
   for (const radius of steps) {
     const all = await chargersNear(point, radius, { signal, feature: 'chargers_free' });
-    found = all.filter((s) => freeFor(s, plugs) > 0 && !(open && s.open === false));
+    found = all.filter((s) => freeFor(s, plugs, kw) > 0 && !(open && s.open === false));
     // Genug gefunden – oder schon so viele Standorte, dass ein größerer Umkreis nur mehr Daten brächte
     if (found.length >= n || all.full) break;
   }

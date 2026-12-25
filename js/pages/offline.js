@@ -2,7 +2,7 @@
  * Seite „Offline-Karten“ (Gebiete-Editor): Gebiete als Rechteck oder freie
  * Form auf der Karte wählen, Größe vorher sehen, herunterladen. In der Liste:
  * hinzoomen, neu laden (Aktualisieren), umbenennen, löschen. Die Logik liegt
- * in data/offline-areas.js, das Ausliefern ohne Netz in sw.js. Erreichbar über
+ * in data/offline-areas.js, das Ausliefern ohne Netz in sw-app.js. Erreichbar über
  * die Seite „Offline“ (offline-daten.html), die alles Gespeicherte nach Art
  * zeigt: ?neu legt gleich ein Gebiet an, ?gebiet=ID zoomt auf eins.
  */

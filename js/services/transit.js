@@ -10,11 +10,12 @@
  *                   noch kommt, kräftig, der Weg bis hierher blass
  *
  *   Linie suchen    „Bus 11“, „Göttingen Linie 9“, „Darmstadt Bus L“, „S3“ – die
- *                   Linie dieses Namens am nächsten (parseLineQuery, findLines)
+ *                   Linie dieses Namens am nächsten (parseLineQuery, findLines: Fahrplan, sonst OSM)
  *
  * Farbe aus dem Tag „colour“, sonst rot (Bus) bzw. nach Verkehrsart.
  */
 import { run } from './overpass.js';
+import * as timetable from './timetable/index.js';
 import { esc, cumulative, nearestOnLine, clockFormat } from '../core/geo.js';
 import { theme } from '../core/theme.js';
 import { locale, t, words } from '../core/i18n.js';
@@ -90,7 +91,8 @@ const PLACE_WORDS = new Set(words('lines.place_words'));
  * Die übrigen Wörter sind der Ort („Göttingen Bus 11“, „Bus 11 in Göttingen“).
  */
 export function parseLineQuery(text) {
-  const words = String(text ?? '').trim().split(/\s+/).filter(Boolean);
+  // „Bus-Linie 154“, „Linie Nr. 154“, „Linie: 154“
+  const words = String(text ?? '').trim().replace(/-(?=lini?e\b)/gi, ' ').split(/[\s:]+/).filter((w) => w && !/^(?:nr\.?|nummer|no\.)$/i.test(w));
   for (let i = 0; i < words.length; i += 1) {
     const low = words[i].toLowerCase();
     let ref = null, kind = null, used = 1;
@@ -98,7 +100,10 @@ export function parseLineQuery(text) {
     else if (LINE_GLUED.test(low)) { const m = low.match(LINE_GLUED); kind = LINE_WORDS[m[1]]; ref = m[2]; }
     else if (LINE_BARE.test(low)) { const m = low.match(LINE_BARE); kind = BARE_KINDS[m[1]]; ref = `${m[1]}${m[2]}`; }
     if (!ref) continue;
-    const place = [...words.slice(0, i), ...words.slice(i + used)].filter((w) => !PLACE_WORDS.has(w.toLowerCase())).join(' ');
+    const rest = [...words.slice(0, i), ...words.slice(i + used)];
+    // „Bus Linie 154“: das zweite Wort ist kein Ort, sagt aber die Verkehrsart
+    kind = kind[0] ? kind : rest.map((w) => LINE_WORDS[w.toLowerCase()]).find((k) => k?.[0]) ?? kind;
+    const place = rest.filter((w) => !PLACE_WORDS.has(w.toLowerCase()) && !LINE_WORDS[w.toLowerCase()]).join(' ');
     return { ref: ref.toUpperCase(), kinds: kind[0], label: `${kind[1]} ${ref.toUpperCase()}`, place };
   }
   return null;
@@ -108,12 +113,34 @@ const LINE_KM = 30;
 const kmTo = (center, e) => (e.center
   ? Math.hypot((e.center.lon - center[0]) * Math.cos(center[1] * Math.PI / 180), e.center.lat - center[1]) * 111.32 : Infinity);
 
+/* Verkehrsarten von OSM → Produktklassen des Fahrplans (services/timetable) und zurück */
+const CLASSES = { bus: [5, 6, 7, 10, 17], trolleybus: [5], share_taxi: [10], tram: [4], light_rail: [3, 1], subway: [2], train: [0, 1, 13, 14, 15, 16, 18], ferry: [9] };
+const routeOf = (cls) => (cls === 2 ? 'subway' : cls === 4 ? 'tram' : cls === 3 ? 'light_rail' : cls === 9 ? 'ferry' : [0, 1, 13, 14, 15, 16, 18].includes(cls) ? 'train' : cls === 10 ? 'share_taxi' : 'bus');
+
 /**
- * Linien dieses Namens um den Punkt → Relationen wie bei linesAt, je mit `stop` { name, point }: ihr erster Halt (nur
- * die Mitglieder und Halte, ohne Wege). Dieselbe Nummer gibt es überall: es bleibt der Verkehrsverbund der nächsten
+ * Linie suchen: zuerst im Fahrplan (services/timetable findLines – schnell, kennt auch Linien, die gerade
+ * nicht fahren), sonst in OpenStreetMap. Einträge wie bei linesAt; die aus dem Fahrplan tragen `line` für lineCourse.
+ */
+export async function findLines(query, center, { signal, feature = null } = {}) {
+  let failed = null;
+  try {
+    const list = await timetable.findLines({ ref: query.ref, classes: query.kinds ? [...new Set(query.kinds.flatMap((k) => CLASSES[k] ?? []))] : null }, center, { signal, feature });
+    if (list.length) return list.map((x) => ({ id: x.id, route: routeOf(x.cls), ref: x.ref, from: x.from, to: x.to, operator: x.operator, line: x }));
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    failed = err;
+  }
+  const list = await osmLines(query, center, { signal, feature }).catch((err) => { throw err.name === 'AbortError' ? err : failed ?? err; });
+  if (!list.length && failed) throw failed;
+  return list;
+}
+
+/**
+ * Linien dieses Namens um den Punkt aus OpenStreetMap → je Richtung eine: die längste Relation wie bei linesAt, mit `stop` { name, point }
+ * (ihr erster Halt) und `ways`, allen Relationen der Richtung (nur die Mitglieder und Halte, ohne Wege). Dieselbe Nummer gibt es überall: es bleibt der Verkehrsverbund der nächsten
  * (und was ohnehin ganz nah fährt).
  */
-export async function findLines({ ref, kinds }, center, { signal, feature = null } = {}) {
+export async function osmLines({ ref, kinds }, center, { signal, feature = null } = {}) {
   const dy = LINE_KM / 111.32, dx = dy / Math.cos(center[1] * Math.PI / 180);
   const bbox = [center[1] - dy, center[0] - dx, center[1] + dy, center[0] + dx].map((v) => v.toFixed(4)).join(',');
   // „S3“ steht in OSM auch als „S 3“
@@ -124,14 +151,34 @@ export async function findLines({ ref, kinds }, center, { signal, feature = null
   if (!list.length) return [];
   const net = (e) => e.tags?.network ?? e.tags?.operator ?? '';
   const near = net(list[0]);
-  return list.filter((e) => net(e) === near || kmTo(center, e) <= 5).map((e) => ({ id: e.id, ...e.tags, stop: firstOf(e, nodes) }));
+  const nets = new Map();
+  for (const e of list) if (net(e) === near || kmTo(center, e) <= 5) nets.set(net(e), [...nets.get(net(e)) ?? [], e]);
+  return [...nets.values()].flatMap((rels) => directionsOf(rels.map((e) => {
+    const stop = endOf(e, nodes), end = endOf(e, nodes, true);
+    return { id: e.id, ...e.tags, from: e.tags?.from ?? stop?.name, to: e.tags?.to ?? end?.name, stop, end };
+  })));
 }
 
-/** Erster Halt einer Relation (Mitglied stop…/platform… als Punkt) → { name, point } oder null */
-function firstOf(rel, nodes) {
-  for (const m of rel.members ?? []) {
+/** Relationen einer Linie → höchstens zwei Richtungen; Maß ist die längste: Was ihr entgegen läuft, ist die Gegenrichtung */
+function directionsOf(rels) {
+  const span = (r) => (r.stop && r.end ? [(r.end.point[0] - r.stop.point[0]) * Math.cos(r.stop.point[1] * Math.PI / 180), r.end.point[1] - r.stop.point[1]] : null);
+  const size = (r) => Math.hypot(...span(r) ?? [0]);
+  const sorted = [...rels].sort((a, b) => size(b) - size(a)), [main] = sorted, axis = span(main);
+  const back = (r) => {
+    const own = span(r);
+    return own && axis ? own[0] * axis[0] + own[1] * axis[1] < 0 : r !== main && !!r.to && (r.to === main.from || r.from === main.to);
+  };
+  return [false, true].map((x) => {
+    const seen = new Set();
+    return sorted.filter((r) => back(r) === x).filter((r) => { const key = `${r.from}|${r.to}|${r.via}`; return !seen.has(key) && seen.add(key); });
+  }).filter((l) => l.length).map((ways) => ({ ...ways[0], ways }));
+}
+
+/** Erster oder letzter Halt einer Relation (Mitglied stop…/platform… als Punkt) → { name, point } oder null */
+function endOf(rel, nodes, last = false) {
+  for (const m of last ? [...rel.members ?? []].reverse() : rel.members ?? []) {
     const n = m.type === 'node' && /^(stop|platform)/.test(m.role) ? nodes.get(m.ref) : null;
-    if (n) return { name: n.tags?.name ?? rel.tags?.from ?? '', point: [n.lon, n.lat] };
+    if (n) return { name: n.tags?.name ?? rel.tags?.[last ? 'to' : 'from'] ?? '', point: [n.lon, n.lat] };
   }
   return null;
 }
@@ -255,7 +302,7 @@ export function mountTransitLine(map) {
     const pts = here !== null && next.length > 1 ? [from, ...next.map((s) => s.point)] : null;
     const bounds = pts ? [[Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1]))], [Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))]]
       : b ? [[b.minlon, b.minlat], [b.maxlon, b.maxlat]] : null;
-    return { tags: { id, ...tags }, stops: stops.map((s) => s.name), next: here === null ? null : next.map((s) => s.name), bounds };
+    return { tags: { id, ...tags }, stops: stops.map((s) => s.name), points: stops.map(({ name, point }) => ({ id: '', name, point })), next: here === null ? null : next.map((s) => s.name), bounds };
   }
 
   /**
@@ -281,7 +328,8 @@ export function mountTransitLine(map) {
     map.getSource(SRC).setData({ type: 'FeatureCollection', features });
     shown = key;
     const next = index >= 0 ? stops.slice(index) : null;
-    const pts = (next && next.length > 1 ? next : stops).map((x) => x.point).filter(Boolean);
+    // Ganze Linie: auch ihre Bögen neben den Halten
+    const pts = next ? (next.length > 1 ? next : stops).map((x) => x.point).filter(Boolean) : [...line, ...stops.map((x) => x.point).filter(Boolean)];
     const bounds = pts.length ? [[Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1]))], [Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))]] : null;
     return { stops, next, bounds };
   }

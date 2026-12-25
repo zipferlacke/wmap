@@ -193,7 +193,7 @@ zur zuvor besuchten Seite zu gehen.
     wo ist: alle Halte mit Zeit, gefahrene blass, dieser Halt fett. Kennt der
     Fahrplan den Verlauf nicht, kommt die Linie aus OSM (Overpass).
   - OSM (Overpass) läuft nur nebenher im Hintergrund-Modus für die echten
-    Linienfarben; ohne Fahrplan (Ausland) liefert es die Linien wie früher.
+    Linienfarben; ohne Fahrplan liefert es die Linien.
   - **Merken** (wie bei jedem Ort) legt die Haltestelle als Lesezeichen ab –
     in der Routenplanung mit Bus & Bahn steht sie dann ganz oben.
   - Ein eigenes Liniennetz wird nie gezeichnet.
@@ -206,11 +206,49 @@ zur zuvor besuchten Seite zu gehen.
   einer Fehlermeldung Namen aus dem geladenen Kartenausschnitt (`mapPlaces` in `js/app/search.js` –
   Orte, POIs, Straßen, Gewässer) und darunter einen Hinweis. Enter in Start oder Ziel nimmt den ersten
   davon. Kostet beim normalen Suchen nichts.
-- **Linie suchen:** „Bus 11“, „Linie9“, „Göttingen Linie 11“, „Darmstadt Bus L“, „S3“ – in der
-  Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). Antippen sucht sie
-  in OSM im Umkreis von 30 km um den genannten Ort, sonst um den Standort bzw. die Kartenmitte,
-  und behält den Verkehrsverbund der nächsten (`services/transit.js` `findLines`). Die erste
-  Richtung liegt gleich auf der Karte, die andere ist wählbar.
+- **Reicht das Tageslicht?** (`js/core/daylight.js`, `js/core/sun.js`, gerechnet auf dem Gerät): Zu Fuß und mit dem Rad steht
+  unter der Route, wenn man erst nach Sonnenuntergang ankommt, der Weg länger ist als der Tag oder es schon dunkel ist. In der
+  Navigation kommt der Hinweis einmal, 45 Minuten vor Sonnenuntergang. Der Tourenplaner zeigt bei Eintagestouren, bis wann man
+  heute losgehen muss.
+- **Sperrungen & Baustellen** abseits der Autobahn (`bEnd/roads.php`, `js/services/roads.js`): offene Daten der
+  Straßenverwaltungen, kostenlos und ohne Schlüssel – Baden-Württemberg, Schleswig-Holstein, Niedersachsen
+  (Bundesstraßen), Mecklenburg-Vorpommern, Hamburg, Berlin, Brandenburg, Sachsen, Sachsen-Anhalt, München, Köln, die Niederlande,
+  Flandern, Luxemburg, Frankreich (mautfreie Nationalstraßen), Finnland und Litauen.
+  - **Auf der Karte:** Ebenen-Menü → „Sperrungen & Baustellen“, ab Zoom 10; Geplantes (14 Tage) blass. Antippen zeigt
+    Grund, Zeitraum, Umleitung und Quelle.
+  - **Auf der Route** (Auto): steht unter „Verkehrslage“, zusammen mit der Autobahn. „Vollsperrung“ heißt es nur, wenn ein
+    Stück der Route auf der gesperrten Strecke liegt, die Richtung stimmt und sie zur Ankunftszeit gilt (Nachtsperrungen);
+    **Umfahren** rechnet die Route darum herum. Unsichere Meldungen (`soft`) werden nur gezeigt.
+  - **Server:** holt eine Quelle erst, wenn jemand in ihre Gegend schaut, und hebt sie 10–60 Minuten auf (`bEnd/data/roads/`).
+    `roads.php?status` zeigt Stand und Fehler je Quelle. Kein Cronjob. Neue Quelle: ein Eintrag in `ROADS`.
+- **Ladesäulen** (Kategorie, neben den Tankstellen – dort führt ein Chip direkt hin): In Deutschland mit Belegung aus der
+  Ladesäulen-Datenbank der MobiData BW (offen, ohne Schlüssel; `js/services/charging.js`), Filter „Nur freie“, „ab 50 kW“
+  und Stecker. „Entlang der Route“ und im Auto stehen Leistung und freie Ladepunkte an den ersten zwölf. Außerhalb
+  Deutschlands kommen Leistung und Stecker von Open Charge Map, wenn in `bEnd/keys.php` ein (kostenloser) Schlüssel steht
+  (`'openchargemap' => '…'`), sonst aus OpenStreetMap; die Belegung meldet dort niemand in einer gemeinsamen Quelle.
+- **Linie suchen:** „Bus 11“, „Linie9“, „Göttingen Bus 154“, „Göttingen Linie 154“, „Darmstadt Bus H“, „S3“ – in der
+  Suche steht die Linie als erster Vorschlag (ohne Anfrage, `js/app/lines.js`). Antippen sucht sie beim genannten Ort,
+  sonst um den Standort bzw. die Kartenmitte (`services/transit.js` `findLines`); gleichnamige Städte gehen dabei kleinen Orten in
+  der Nähe vor. Die Karte springt sofort zum Ort, dann zur Linie. Alles steht in der Seitenleiste (`js/app/panel.js`, wie Meine Touren):
+  - **Richtung** oben zum Umschalten, aus jeder Quelle höchstens zwei je Linie. Darunter die **Varianten** (`js/app/line-variants.js`): die Ziele
+    der Fahrten, bei nur einem Ziel die Wege („über …“). Eine gewählte Variante gilt für Liste und Karte. `lineSamples` holt dafür zwei gewöhnliche
+    Dienstage (in gut zwei und sieben Wochen), so stehen auch Schulfahrten in den Ferien da; fährt eine in den nächsten Tagen nicht, zeigt die Leiste
+    ihre Fahrten an einem solchen Tag. Den Weg jeder Abfahrt liefert die EFA mit (`includeCompleteStopSeq`).
+  - **Abfahrten** dieser Linie darunter: am nächsten Halt zum Standort (bis 3 km), sonst zum
+    gesuchten Ort, jeder andere Halt ist wählbar. Antippen zeigt die Fahrt mit Zeiten auf der Karte, unten stehen alle Halte.
+  - `lineDepartures`: Die EFA schaut etwa einen Tag voraus; sind das zu wenige Fahrten, kommen die vier folgenden Tage dazu.
+    Kennt sie für die Linie keine, fragt WMap die übrigen Anbieter. Transitous fasst Varianten einer Richtung zusammen.
+  - **Zuerst der Fahrplan** (`services/timetable` `findLines`): Die EFA nennt alle Linien „154“ in Deutschland
+    (`XML_SERVINGLINES_REQUEST`); welche hier fährt, sagen Ort und Halte (`XML_COORD_REQUEST`, `XML_LINESTOP_REQUEST`),
+    zuerst im Umkreis von 8 km, dann 30 km.
+    Verlauf, Halte und Zeiten kommen von ihrer nächsten Fahrt (`XML_DM_REQUEST` mit `line=`) – auch wenn die erst morgen
+    früh fährt. Außerhalb Deutschlands Transitous: Abfahrten im Umkreis zu einer Tageszeit, zu der die Linie fährt.
+  - **Sonst OpenStreetMap** (Overpass): im Umkreis von 30 km, nur der Verkehrsverbund der nächsten.
+- **Bus & Bahn außerhalb Deutschlands:** Abfahrten, Verlauf und Verbindungen über
+  [Transitous](https://transitous.org) (`services/timetable/motis.js`; MOTIS, ohne Schlüssel) – fast ganz Europa, die USA und
+  viele andere Länder, Echtzeit, wo sie offen ist. In Deutschland fragt WMap es erst, wenn EFA, RMV und TRIAS ausfallen: Der
+  Dienst ist ehrenamtlich und nur für freie, nicht kommerzielle Projekte ([Regeln](https://transitous.org/api/)). Wer WMap
+  für viele Leute betreibt, meldet sich vorher dort.
 - **Bus & Bahn** (Art in der Routenplanung): Verbindungen nach Fahrplan über
   die EFA der NVBW (ganz Deutschland, ohne Schlüssel, Echtzeit wo es sie
   gibt). Keine Navigation; Zwischenziele zählen hier nicht.
@@ -299,6 +337,10 @@ Umschaltung (`services/overpass.js`).
   `geo:`; Google-Kurzlinks (maps.app.goo.gl) löst nur Google auf – dazu ein
   Hinweis. Auch in den Feldern der Routenplanung: eine Koordinate wird
   Wegpunkt. Adressen mit Hausnummer („Weg 1, 2“) bleiben Suche.
+- **Adresse sofort:** Lange auf ein Haus gedrückt, steht Straße und Hausnummer in Millisekunden im Titel
+  (`js/map/tile-address.js`): die nächste Hausnummer aus der Kachel der Karte (Zoom 14, liegt schon im Browser; höchstens 40 m) und die ihr
+  nächste Straße. Liegen zwei Straßen fast gleich nah (Ecke), steht sie nur als „bei …“ darunter. Photon ergänzt
+  Postleitzahl und Ort und berichtigt; ohne Netz bleibt die Adresse aus der Karte.
 - **Koordinaten jedes Orts** stehen im Sheet direkt unter den Knöpfen: Breite/Länge
   und MGRS (das Gitter von NATO, Bundeswehr, Feuerwehr, THW, auf 1 m) – ein
   Tipp kopiert (`paintCoords` in `js/app/place.js`).
@@ -312,14 +354,51 @@ Umschaltung (`services/overpass.js`).
   auch an Flächen (`numberHits` in `js/app/category.js`; Ebenen `hl-nr`,
   `poi-nr`, Bild `hit-<Kategorie>-<Nummer>` in `js/map/map.js`). Treffer,
   die die Liste nicht mehr zeigt, behalten den Tropfen ohne Nummer.
-- **Ortskarte:** Name, Art, Öffnungszeiten (Wochentabelle, auch mit Saison
-  wie „Feb-Oct:“ – außerhalb „Geschlossen · geöffnet Februar bis Oktober“),
+- **Ortskarte:** Name, Art, Öffnungszeiten (die nächsten sieben Tage, siehe unten),
   Ausstattung als Chips (Außenplätze, Toiletten für Gäste/öffentlich,
   Wickeltisch, WLAN, Klimaanlage, Hunde erlaubt), Adresse, Bild und Kurztext aus
-  Wikipedia/Commons, an Bahnhöfen die Abfahrten, an Tankstellen die Preise
-  (mit eigenem Tankerkönig-Schlüssel). Knöpfe: **Route**, Teilen,
-  Erreichbar, Merken, Bearbeiten (OSM) bzw. am freien Punkt „Hier
-  eintragen“ („Als Start“ gibt es in der Routenplanung).
+  Wikipedia/Commons, an Bahnhöfen die Abfahrten, an Tankstellen die Preise, bei Lokalen die
+  Speisekarte, bei Sehenswertem Fotos (alles unten). Knöpfe: **Route**, Teilen,
+  Merken; dazu Erreichbar, Umsehen, Bearbeiten (OSM) bzw. am freien Punkt „Hier
+  eintragen“ – erst nach dem Pfeil
+  („Als Start“ gibt es in der Routenplanung).
+- **Fehlt noch:** Hat ein Laden, Lokal, Museum … keine Öffnungszeiten (`lacksHours`) oder ein Lokal keine
+  Speisekarte (weder verlinkt noch auf der Website gefunden), steht das als Zeile da, mit OSM-Konto mit „Hinzufügen“,
+  ohne mit „Vorschlagen“ (geht als Hinweis). Der Knopf öffnet einen Dialog nur mit Zeiten bzw. Speisekarte und Website; vorhandene
+  Zeiten haben „Ändern“. Die
+  Speisekarte ist ein Link (`website:menu`: Seite, PDF oder Bild) – Fotos nimmt OpenStreetMap nicht auf.
+- **Speisekarte** (`js/app/menu.js`, `bEnd/menu.php`): Der WMap-Server sucht sie auf der Website des Lokals (`website:menu`,
+  sonst `website`, höchstens vier Seiten): schema.org-Daten, Zeilen mit Preis, sonst PDF oder Bild. Im Ortsblatt steht der
+  Chip „Speisekarte“ neben „Website“, er öffnet die Karte in der Seitenleiste (`js/app/panel.js`) mit Suche und Abschnitten; PDFs (bis 40 MB) zeichnet PDF.js (`libs/pdfjs/`, erst bei
+  Bedarf geladen). Steht im PDF richtiger Text, liest `js/app/menu-pdf.js` daraus Gerichte, Abschnitte und Preise (nach Spalten,
+  Schriftgröße und Lage), das Original liegt daneben; ist die Aufteilung unsicher (eingescannt, Namen gezeichnet, Fließtext), kommt nur
+  das Original, vorher versucht es die Texterkennung: `js/app/menu-ocr.js` zeichnet die Seiten und liest sie auf dem Gerät mit Tesseract
+  (`libs/tesseract/`, rund 5 MB, erst beim Öffnen einer solchen Karte, bei Datensparen auf Antippen), `js/app/menu-layout.js` ordnet Namen, Zutaten und Überschriften nach Lage und
+  Größe zu; Preise kommen genau aus dem PDF-Text, soweit vorhanden. Preise ohne sicheren Namen fallen weg. Alles aus einer PDF
+  Gelesene trägt „Experimentell“, Gerichte von der Website nicht. Das Ergebnis merkt sich
+  der Browser für die letzten acht Karten; beim nächsten Öffnen lädt das PDF dann erst für „Original“. „Stand …“: Datum aus dem PDF, sonst was der Server der Website nennt. Mehrere Karten: die der Filiale (Ortsteil, Stadt)
+  zuerst, die anderen in einer Auswahl oben (erst dann geladen). Die Leiste hat oben „Menü“ und „Original“ (PDF, Bild oder Website). Immer mit Verweis auf die Quelle, auf dem Server einen Tag gemerkt (`data/menu/`). Der Server ruft nur
+  öffentliche Adressen ab, je Absender begrenzt, und gibt Dateien nur mit eigener Unterschrift heraus. Karten, die nur mit
+  JavaScript erscheinen oder ein eingebettetes Fremdsystem sind, kann er nicht lesen – dann ein Verweis auf die Website.
+- **Fotos** (`js/services/photos.js`, `js/ui/photos.js`): freie Fotos von Wikimedia Commons, bei Sehenswertem, Plätzen, Parks und
+  Lokalen aus der Umgebung (35 bis 250 m) oder aus der Kategorie des Orts, in Entdecken entlang des Wegs. Groß immer mit Name,
+  Lizenz und Quelle – das verlangen die Lizenzen. Davor bei Lokalen, Geschäften,
+  Hotels, Museen und Freizeitorten „Bilder von der Website“ (bis zehn, auch aus der Galerie; ohne Logos): Der Server nennt nur die Adressen, geladen wird direkt von dort und
+  mit Herkunft, damit eine Website das Einbinden sperren kann. `noimageindex` wird beachtet.
+  Nicht bei Startseiten von Ketten (Werbung) und nicht bei Praxen, Schulen und Ämtern (dort meist Porträts).
+- **Spritpreise** (`js/services/media.js`, `bEnd/fuel.php`): ohne Schlüssel in Frankreich, Österreich (die fünf billigsten je
+  Sorte), Slowenien, Spanien, Italien (Stand 8 Uhr am Vortag), Island und Mexiko; Deutschland nur mit Tankerkönig-Schlüssel.
+  Spanien, Italien, Island und Mexiko veröffentlichen nur ganze Listen: Der Server holt sie höchstens alle 1 bis 6 Stunden
+  (`data/fuel/`, `fuel.php?status` zeigt Alter und Fehler) und beantwortet daraus jede Anfrage.
+- **Öffnungszeiten** (`js/core/opening-hours.js`): die nächsten sieben Tage ab heute mit Datum, Feiertage beim
+  Namen. Ausgewertet werden Feiertagsregeln (`PH`), feste Tage („Dec 24 08:00-13:00“), Betriebsferien, Saison,
+  Wochen, „erster Donnerstag“, Sonnenstand und Zeiten über Mitternacht, immer in der Uhrzeit am Ort. Sagt OSM
+  nichts zum Feiertag, behauptet WMap nicht „geöffnet“: Läden, Ämter und Praxen gelten in Ländern mit
+  Feiertagsruhe (DE, AT, CH, LI, LU, NO, PL) als „vermutlich geschlossen“, sonst heißt es „Zeiten können
+  abweichen“; „Feiertage eintragen“ öffnet den Bearbeiten-Dialog. Schulferien kennt WMap nicht.
+  **Feiertage** (`js/core/holidays.js`): Regeln statt Datumslisten, rund 7 KB gepackt, für 45 Länder in Europa,
+  die USA und Kanada, mit Bundesländern, Kantonen und Regionen; Feste nach dem Mond (Türkei, Bosnien …)
+  fehlen. Land und Bundesland fragt `js/core/region.js` einmal je Gegend bei Photon und merkt sie sich.
 - **Merken:** ein Tipp legt ein **Lesezeichen** in der Liste „Allgemein“ an
   (Ort, Adresse, Haltestelle); die Meldung bietet „Ändern“: eigener Name
   („Oma“, „Verein“ …), eine andere oder neue **Liste** („Hannover Urlaub“),
@@ -1001,8 +1080,13 @@ Die ersten zwei:
     geteilte und geöffnete nur lesen – `header()` in `js/ui/map-page.js`),
     Datum und Uhrzeit, Zeit in Bewegung, Strecke, Ø und max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und
     Leistung (aus GPX oder Health Connect) – Zeit, Strecke und Tempo groß
-    in einer Zeile, der Rest kompakt in zwei Spalten; die Linie ist nach Tempo
-    gefärbt (langsam grün → schnell rot).
+    in einer Zeile, der Rest kompakt in zwei Spalten; die Linie ist gefärbt:
+    **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist), Puls, Höhe
+    oder einfarbig, gemerkt in `wmap.trackColor`; die Legende nennt Werte (`js/data/track-color.js`).
+    **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): zwei Griffe unter dem Verlauf; das Graue fällt weg,
+    oder „Am Griff teilen“ macht eigene Touren daraus (das längste Stück bleibt diese Tour). „Mit Weg verbinden“ hängt einen
+    vom selben Tag an, „Sprünge glätten“ entfernt GPS-Ausreißer. Vorschau bis „Übernehmen“. Der alte Verlauf bleibt auf
+    dem Gerät (`original`), „Original wiederherstellen“ holt ihn samt geteilter und verbundener Wege zurück.
     **Diagramm**: von Anfang an alles in einem – Höhe, Tempo, Puls, Schritt- bzw.
     Trittfrequenz, Leistung, nur, was gemessen wurde; jeder Chip schaltet
     seine Reihe dazu oder weg (eine bleibt, gemerkt in `wmap.chart`). Mehrere
@@ -1183,6 +1267,11 @@ Die ersten zwei:
   an anderen Punkten „Zum Start machen“ (im Rundweg „Hier starten und
   enden“: die Runde dreht sich, der Punkt wird Start und Ziel) und „Zum Ziel
   machen“.
+- **Runde vorschlagen** (`js/pages/tour-rounds.js`, `js/services/roundtrips.js`): drei Rundtouren ab dem ersten Punkt, der
+  Kartenmitte oder dem Standort – zu Fuß 5/10/15/25 km, mit dem Rad 20–100, mit dem Auto 50–200. Je Richtung ein Kreis mit
+  drei Punkten, einmal nach dem Ergebnis angepasst (Ziel ± 12 %); was zu über einem Drittel auf demselben Weg zurückführt,
+  fällt weg. Nacheinander, höchstens sechs Anfragen – der Routing-Server ist ein Gemeinschaftsdienst. Wählen in der Liste oder
+  auf der Karte, „Übernehmen“ nimmt genau diesen Verlauf (rückgängig möglich), „Andere vorschlagen“ dreht die Richtungen.
 - **Touren entdecken** (bei den Werkzeugen) → Entdecken.
 - **Etappen – in Tagestouren teilen** (ab 5 km): „Etappen“ an, dann setzt ein
   Tipp auf die Linie ein Tagesende (Fähnchen mit Nummer, antippen entfernt
@@ -1278,6 +1367,12 @@ Die ersten zwei:
   Bruchstücke abseits weggelassen und Lücken über echte Wege geroutet statt
   als gerade Linie gezogen; „Im Planer öffnen“ übernimmt den
   Originalverlauf. Gesamtwege mit bis zu 60 Etappen werden zusammengesetzt.
+
+- **Vor dem Losgehen** (`js/services/tour-preview.js`): Strecke, Dauer, Anstieg, unbefestigter Anteil (bis 80 km), Höhenprofil,
+  wie lange es heute hell ist und bis wann man los muss, nächster Parkplatz und nächste Haltestelle mit Linien (600 m um den
+  Start, bei Rundwegen bis 30 km irgendwo am Weg; aus den Kartenkacheln) und wie oft man den Weg schon gegangen oder gefahren
+  ist (eigene Aufzeichnungen, die ihn zu 85 % überdecken, Richtung egal). Jeder Teil lädt für sich, Ausfälle bleiben ein Strich.
+  **Starten** navigiert, **Merken** legt den Weg mit seinem Verlauf einmal unter „Geplant“ ab.
 
 **Von anderen:** Touren, die WMap-Nutzer veröffentlicht haben, im
 Kartenausschnitt – mit Sternen. Detail mit Kommentaren, Bewerten (Konto),
@@ -1750,7 +1845,7 @@ Wie die Datei ankommt:
 |---|---|
 | Android-App | „Öffnen mit“ (`ACTION_VIEW`) und „Teilen“ (`ACTION_SEND`) – Intent-Filter aus `tools/android-einbinden.py`, das folder-Plugin liest die Datei (nur mit `<gpx` oder FIT-Kopf; FIT kommt in Base64 als `data`), `opened` gibt sie der Seite |
 | Rechner-Apps | Dateizuordnung `.gpx` und `.fit` (`bundle.fileAssociations`): Start mit Datei, zweiter Start (single-instance) bzw. macOS „Opened“ → `open_paths()` im folder-Plugin |
-| installierte Web-App | Chrome/Edge am Rechner: `file_handlers` im Manifest (`launchQueue`); am Handy das Teilen-Menü: `share_target` → `sw.js` legt die Dateien in den Cache `wmap-share` → `import.html?shared` |
+| installierte Web-App | Chrome/Edge am Rechner: `file_handlers` im Manifest (`launchQueue`); am Handy das Teilen-Menü: `share_target` → `sw-app.js` legt die Dateien in den Cache `wmap-share` → `import.html?shared` |
 | sonst | Dateiauswahl auf der Seite |
 
 In der App schickt `js/core/theme.js` beim Start einer Seite zu
@@ -1905,7 +2000,10 @@ In der App schickt `js/core/theme.js` beim Start einer Seite zu
   je Tag, schmale Felder fürs Handy), „+ Zeit“, bei Feiertagen „wie
   Sonntag“; unten „Montag für Di–Fr“, „24/7 geöffnet“, „Dauerhaft
   geschlossen“ (geht immer als Hinweis) und „Als Text“ – zurück aus dem Text
-  wird gelesen, was dasteht, nie Platzhalterzeiten. Verschachteltes
+  wird gelesen, was dasteht, nie Platzhalterzeiten. Darunter **einzelne Feiertage und
+  besondere Tage**: jeder Feiertag der nächsten zwölf Monate mit Name und Datum, dazu eigene Tage oder Zeiträume (Urlaub, kurzfristige
+  Änderung) – jedes Jahr (`Dec 24 …`, `easter +1 day …`) oder nur dieses Mal (`2026 Dec 30 …`); vergangene einmalige fallen beim Ändern
+  weg. Der Ort zeigt solche Tage mit Datum, Zeit und Name bis zwei Monate voraus. Verschachteltes
   (Monate, Schulferien) bleibt als Text, Unverändertes bleibt genau so
   stehen.
   Lange drücken → **Hier eintragen** legt einen Ort an: Art aus einer
@@ -1986,23 +2084,41 @@ Was die Karte betrifft (Datensparmodus), gilt beim nächsten Öffnen der Karte.
 
 ## 20. Offline und Datenverbrauch
 
-- Der Service Worker (`sw.js`, angemeldet als Modul `sw-app.js` mit dem
-  Abgleich, siehe Abschnitt 15; kann ein Browser das nicht, `sw.js` allein)
-  hält **genau eine Version** der App bereit –
-  **erst Cache, sonst Netz**, auch mit Netz. Jede Fassung hat ihren Cache
-  `wmap-app-<Version>-<Stand>`; beim Installieren lädt er alle Dateien aus
-  `appdata/sw-files.json` vorab (von `appdata/version.py` erzeugt: alles,
-  was die Seiten über `import`, `@import`, `url()`, `src`/`href` erreichen –
-  aus wuefl-libs nur das Genutzte, zurzeit gut 8 MB) – im Hintergrund, sechs
-  zugleich, jede Datei nur nachgefragt (unverändert bzw. gerade von der Seite
-  geladen: 304, nichts wird doppelt übertragen). Angemeldet wird er beim
-  ersten Besuch erst, wenn die Seite steht. Der **Stand** (`BUILD` in
-  `sw.js`) ist eine Prüfsumme über alle diese Dateien: Dieselbe Nummer mit
-  geänderten Dateien noch einmal hochgeladen ist ein neuer Service Worker
-  mit eigenem Speicher – die laufende Seite bleibt ganz bei ihrer Fassung,
-  die neue gilt ab dem nächsten Start (Alt und Neu mischen sich nie). Nur
-  `appdata/messages.json` kommt immer erst aus dem Netz (sie sagt, ob es
-  Neues gibt), `bEnd/` nur aus dem Netz.
+- Es gibt **einen Service Worker, `sw-app.js`** (als Modul, mit dem Abgleich aus
+  Abschnitt 15). Er hält **genau eine Version** der App bereit – **erst
+  Speicher, sonst Netz**, auch mit Netz. Jede Fassung hat ihren Cache
+  `wmap-app-<Version>-<Hashwert>`; angemeldet wird er beim ersten Besuch erst,
+  wenn die Seite steht. Nur `appdata/messages.json` kommt immer erst aus dem
+  Netz (sie sagt, ob es Neues gibt), `bEnd/` nur aus dem Netz.
+- **So kommt ein Update** (alles in `sw-app.js`, ohne neuen Service Worker):
+  1. `appdata/sw-files.json` (von `appdata/version.py`) nennt **Version und
+     Hashwert** (`build`) der neuesten Fassung und je Datei einen Prüfwert –
+     alles, was die Seiten über `import`, `@import`, `url()`, `src`/`href`
+     erreichen, aus wuefl-libs nur das Genutzte.
+  2. Beim Öffnen einer Seite (höchstens einmal je Minute) und bei
+     „Aktualisieren“ holt der Service Worker die Liste. Hashwert wie der der
+     laufenden Fassung: fertig.
+  3. Sonst füllt er im Hintergrund einen neuen Speicher, sechs Dateien
+     zugleich. Was gleich blieb, kommt aus dem alten – geladen wird nur, was
+     sich geändert hat.
+  4. Jede Datei muss zu ihrem Prüfwert passen. Passt eine nicht (der Upload
+     läuft noch), wird das Neue verworfen, die alte Fassung bleibt.
+  5. Passt alles, liegt die neue bereit. „Aktualisieren“ schaltet um und lädt
+     die Seite neu; sonst gilt sie ab dem nächsten Start, wenn vorher alle
+     WMap-Tabs zu waren. Bei gleicher Nummer und neuem Hashwert fragt niemand:
+     Sie wird beim Öffnen genommen, solange man noch nichts angefasst hat.
+
+  Was läuft und was bereitliegt, steht im Cache `wmap-state`.
+- **`sw-app.js` selbst** vergleicht und tauscht der Browser, das lässt sich
+  nicht abstellen. Dazu gehört auch, was er einbindet. Darum schreibt
+  `appdata/version.py` darüber eine Prüfsumme hinein (`// Stand: …`): Ist nur
+  eine eingebundene Datei neu, startet Chromium den neuen Service Worker sonst
+  nicht („ServiceWorker cannot be started“ – daran scheiterte das Update von
+  3.1.1 auf die erste 3.2.0). Ein normales Update hängt daran nicht.
+- **`sw.js` ist nur noch zum Abmelden da und muss auf dem Server bleiben:**
+  Browser ohne Service Worker als Modul (Firefox vor 147) hatten bis 3.2.0
+  diese Datei. Sie räumt dort die alte Fassung weg; WMap läuft in ihnen
+  danach nur noch mit Netz.
 - **Updates** (`js/ui/news.js`, nur mit Netz): Ist im `changelog` eine
   neuere Version, fragt ein Popup „Aktualisieren“ oder „Später“ (dann erst beim
   nächsten Start wieder). Nach „Aktualisieren“ gehen die Knöpfe weg, es zeigt
@@ -2056,7 +2172,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   Ende nutzbar), **Weiter laden** nach Abbruch, umbenennen, löschen. Die
   Kacheln von OpenFreeMap liegen dort ohne Version im Pfad – OpenFreeMap
   baut die Karte wöchentlich neu, das Gebiet passt trotzdem
-  (`sw.js`, `js/data/offline-areas.js`).
+  (`sw-app.js`, `js/data/offline-areas.js`).
 - Suche, Routing und Overpass gehen nur mit Netz.
 
 ## 21. Was wo gespeichert wird
@@ -2149,7 +2265,8 @@ Weg zum Ziel. Gilt am Handy und im Auto; nach einem Neustart der App mitten in d
   (Zuhause und Arbeit als Knöpfe, antippen: alle gemerkten Orte als Raster
   aus Kacheln mit Entfernung – `bookmarks` in `js/car/car.js`,
   `BookmarksScreen`; die Zeile steht auch ohne Gemerktes da), dann die
-  letzten Ziele. Kachel, Knopf und letztes
+  ersten drei Lesezeichen und die letzten Ziele. Die Schlüssel der Zeilen enthalten Lage und Name,
+  sie gelten auch nach einem Neuladen der Seite. Kachel, Knopf und letztes
   Ziel führen gleich zur Routenwahl. Mit Text findet die Suche gemerkte
   Orte weiter in der Liste.
   **Meine Touren:** nur die **fürs Auto geplanten** Touren (Planer →
@@ -2378,10 +2495,11 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   `appdata/store/de-DE/`. Die Bilder aus Android Auto kommen aus dem
   Simulator: Navigation (`screenshot-auto*.png`) und Routenwahl mit „Los“
   (`screenshot-auto-route*.png`), je Tag und Nacht.
-- **GitHub Actions** (`.github/workflows/build.yml`, wie bei WKeePass): ein Tag
-  `v*` (von `git-release`) baut Windows (.exe), macOS (.dmg), Linux (RPM,
-  AppImage, je x86_64/aarch64) und Android (AAB + APKs) und hängt alles an
-  ein Release – mit festen Dateinamen, auf die wuefl.de/wmap über
+- **GitHub Actions:** Ein Tag `v*` (von `git-release`) legt das Release an und übernimmt die App-Dateien des letzten
+  (`.github/workflows/release.yml`), gebaut wird dabei nichts. Ein Tag `app-v*` (von `git-release --app`,
+  `.github/workflows/build.yml`, wie bei WKeePass) baut Windows (.exe), macOS (.dmg), Linux (RPM,
+  AppImage, je x86_64/aarch64) und Android (AAB + APKs) und ersetzt damit die
+  Dateien im Release der Version – mit festen Dateinamen, auf die wuefl.de/wmap über
   `releases/latest/download/…` zeigt: `wmap-windows-setup.exe`,
   `wmap-macos.dmg`, `wmap-x86_64.AppImage`, `wmap-aarch64.AppImage`,
   `wmap-x86_64.rpm`, `wmap-aarch64.rpm`, `wmap-android.apk` (dazu `-armv7`,
@@ -2442,8 +2560,8 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   fester Reihenfolge ein – die Reihenfolge ist die Kaskade, nicht umsortieren.
 - Fremde Bibliotheken liegen fest versioniert in `libs/` und stehen in Git –
   kein CDN, damit Web, App und Offline-Cache dasselbe laden:
-  MapLibre GL JS (`libs/maplibre-gl/`) und Apache ECharts für das Höhenprofil
-  (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
+  MapLibre GL JS (`libs/maplibre-gl/`), PDF.js für Speisekarten (`libs/pdfjs/`, nur bei
+  Bedarf geladen), Tesseract.js für die Texterkennung darin (`libs/tesseract/`, nur bei Bedarf geladen), Apache ECharts für das Höhenprofil (`libs/echarts/`) und earcut für die Dächer der Satelliten-Häuser
   (`libs/earcut/`). Versionen in `libs/VERSIONEN.txt`; neue Version: Nummer
   in `tools/libs-holen.sh` ändern und das Skript laufen lassen.
 - Lokal: Docker-Container `php` (Port 8080), Live-Neuladen auf Port 3001 nur
@@ -2476,12 +2594,12 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   | `messages` | Nachrichten als Dialog, jede einmal (gemerkt über `id`); `from`/`until` (Datum) optional, `text` HTML erlaubt |
   | `minVersion` | kleinste Version der **Oberfläche**. Ist die laufende älter (z. B. nach einer Änderung an der Server-API): „Update nötig“ – nur **Aktualisieren**, lädt den neuen Service Worker |
   | `minAppVersion` | kleinste Version der **App selbst** (Tauri-Teil: Rust, Kotlin, Plugins, Rechte). Ist die installierte App älter: gesperrt mit „WMap-App aktualisieren“ – sichern (in den Ordner bzw. als ZIP), dann Play Store bzw. wuefl.de. Im Browser gilt es nicht (`src-tauri/README.md`) |
-  | `changelog[].appVersion` | die **App** (Tauri-Teil), die zu dieser Version gehört – steht an jedem Eintrag, es gilt die des neuesten. Ist die installierte App älter: Hinweis „Neue Version der WMap-App“ mit Link zum Play Store bzw. zu wuefl.de („Später“ geht) – und die neue Oberfläche kommt so lange nicht: Der neue Service Worker fragt die offene Seite nach der App-Version und installiert sich in einer älteren App nicht (`sw.js` `appCurrent`). Die neue App muss deshalb vor der Web-App zu haben sein |
+  | `changelog[].appVersion` | die **App** (Tauri-Teil), die zu dieser Version gehört – steht an jedem Eintrag, es gilt die des neuesten. Ist die installierte App älter: Hinweis „Neue Version der WMap-App“ mit Link zum Play Store bzw. zu wuefl.de („Später“ geht) – und die neue Oberfläche kommt so lange nicht: Der Service Worker fragt vor dem Laden die offene Seite nach der App-Version und lädt sie in einer älteren App nicht (`sw-app.js` `appTooOld`). Die neue App muss deshalb vor der Web-App zu haben sein |
 
   **Neue Version:** oben im `changelog` eintragen, dann
   `python3 appdata/version.py` – trägt die Nummer in `js/core/config.js`,
-  `sw.js`, `src-tauri/tauri.conf.json`, `Cargo.toml` und `Cargo.lock` ein und
-  schreibt `appdata/sw-files.json` und den Stand (`BUILD` in `sw.js`) neu
+  `src-tauri/tauri.conf.json`, `Cargo.toml` und `Cargo.lock` ein und
+  schreibt `appdata/sw-files.json` (Version, Hashwert, Prüfwerte) und den Stand in `sw-app.js` neu
   (`--pruefen` nur prüfen; `git-release` prüft das vor dem Tag). **Vor jedem
   Hochladen** laufen lassen, auch ohne neue Nummer – sonst bekommen
   Installierte die geänderten Dateien nicht.

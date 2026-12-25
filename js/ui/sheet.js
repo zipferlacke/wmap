@@ -94,8 +94,8 @@ export class Sheet {
   /** Ganz auf (so weit der Inhalt reicht) oder aufs Minimum. */
   toggle() {
     const h = this.#el.getBoundingClientRect().height;
-    const max = this.max;
-    this.height = h >= max - 20 ? this.min : max;
+    const open = h < this.max - 20;
+    this.height = open ? this.max : this.min;
     this.#el.scrollTop = 0;
     this.#onResize?.();
   }

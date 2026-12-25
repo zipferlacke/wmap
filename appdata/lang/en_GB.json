@@ -1731,10 +1731,6 @@
       "time": "Duration",
       "down": "Descent"
     },
-    "legend": {
-      "slow": "slow",
-      "fast": "fast"
-    },
     "look": {
       "title": "Type, colour and display",
       "hidden": "hidden",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} tour has been given a name based on type, area and time of day",
       "other": "{n} tours have been given a name based on type, area and time of day"
+    },
+    "color": {
+      "label": "Line colour",
+      "grade": "Gradient",
+      "plain": "Plain",
+      "bpm": "{v} bpm",
+      "flat": "Flat (under 3 %)",
+      "up": "Uphill",
+      "steep": "Steep (12 % and up)",
+      "down": "Downhill"
+    },
+    "edit": {
+      "button": "Trim",
+      "button_title": "Trim start and end, split, join",
+      "title": "Trim",
+      "from": "Start",
+      "to": "End",
+      "split": "Split at handle",
+      "join": "Join with track",
+      "smooth": "Remove GPS jumps",
+      "apply": "Apply",
+      "instead": "was {v}",
+      "duration": "Duration",
+      "mean": "Avg moving",
+      "hint": "Drag the handles to where the track should start and end.",
+      "cut_note": "The grey part is removed",
+      "split_note": "Each part becomes its own tour",
+      "smoothed": "{n} jumps removed",
+      "smooth_none": "No GPS jumps found",
+      "joined": "Joined with {names}",
+      "join_title": "Join with which track?",
+      "join_text": "Both become one track. The other one is no longer listed separately.",
+      "join_none": "No track before or after on the same day",
+      "join_failed": "This track cannot be joined – it overlaps in time or is unavailable",
+      "too_short": "Too short – at least 200 m must remain",
+      "no_times": "This needs times in the recording",
+      "part_name": "{name} – part {n}",
+      "done": "Track changed",
+      "done_split": "Split into {n} tours",
+      "undo": "Undo",
+      "restore": "Restore original",
+      "restore_title": "Restore the original?",
+      "restore_text": "The track looks as it did before trimming. Split parts disappear, joined tracks are separate again.",
+      "restored": "Original restored"
     }
   },
   "entdecken": {
@@ -1917,6 +1957,22 @@
         "text": "The tour will disappear for everyone.",
         "done": "Deleted"
       }
+    },
+    "preview": {
+      "unpaved": "unpaved",
+      "access": "Getting there",
+      "access_none": "no parking or stop within 600 m",
+      "walked": "Walked before",
+      "ridden": "Ridden before",
+      "times": "{n}×, last on {date}",
+      "part": "you know {v}% of it",
+      "never": "not yet",
+      "light": "Light until {set} today",
+      "start_by": "start by {latest}",
+      "start": "Start",
+      "save": "Save",
+      "saved": "Saved under “Planned”",
+      "saved_already": "Already under “Planned”"
     }
   },
   "tour": {
@@ -1943,7 +1999,8 @@
       "reverse": "Reverse",
       "roundtrip": "Back to start",
       "clear": "Delete all points",
-      "discover": "Discover tours"
+      "discover": "Discover tours",
+      "rounds": "Suggest a loop"
     },
     "stats": {
       "length": "Distance",
@@ -2114,7 +2171,33 @@
       "login_reason": "To publish",
       "done": "Published – visible under “Discover”"
     },
-    "delete_confirm": "Really delete “{name}”?"
+    "delete_confirm": "Really delete “{name}”?",
+    "rounds": {
+      "title": "Suggest a loop",
+      "from_point": "Starts and ends at your first point.",
+      "from_here": "Starts and ends at your location.",
+      "from_center": "Starts and ends at the centre of the map – or tap a starting point first.",
+      "length": "Length",
+      "here": "My location",
+      "unpaved": "{v}% unpaved",
+      "busy": "Looking for loops …",
+      "find": "Find loops",
+      "take": "Use this",
+      "more": "Suggest others",
+      "none": "No suitable loop found here. Try another length or starting point.",
+      "failed": "Loops could not be calculated. Please try again shortly.",
+      "no_location": "Location not available",
+      "dir": {
+        "n": "North",
+        "ne": "Northeast",
+        "e": "East",
+        "se": "Southeast",
+        "s": "South",
+        "sw": "Southwest",
+        "w": "West",
+        "nw": "Northwest"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -2194,6 +2277,21 @@
         "always": "Open 24/7",
         "gone": "Permanently closed",
         "raw": "As text"
+      },
+      "too_long": "Too long for OpenStreetMap (255 characters at most) – please use fewer single days.",
+      "special": {
+        "title": "Single holidays and special days",
+        "hint": "Replaces the hours above, e.g. on Christmas Eve, during holidays or for a short-notice change.",
+        "add": "Another day or period",
+        "day": "Special day",
+        "from": "From",
+        "until": "Until (leave empty for one day)",
+        "repeat": "How often",
+        "once": "this time only",
+        "yearly": "every year",
+        "reset": "Reset",
+        "usual": "as usual",
+        "like_all": "like all holidays"
       }
     },
     "edit": {
@@ -2278,6 +2376,10 @@
         "description": {
           "title": "Description – short and factual, no advertising",
           "placeholder": "e.g. Organic bakery with café, bread from its own sourdough"
+        },
+        "menu": {
+          "title": "Menu – link to the page, PDF or image",
+          "placeholder": "https://…/menu"
         }
       },
       "traits": {
@@ -2352,6 +2454,10 @@
         },
         "hint": "The point is where you long-pressed. Please only enter what really exists – seen on site.",
         "button": "Add"
+      },
+      "only": {
+        "hours": "Opening hours: {name}",
+        "menu": "Menu: {name}"
       }
     },
     "survey": {
@@ -2908,10 +3014,19 @@
       "searching": "Looking for free charging points …",
       "found_free": "{n} locations with a free charging point",
       "none_free": "No free charging point within {km} km",
-      "failed": "Occupancy unavailable – chargers from the map"
+      "failed": "Occupancy unavailable – chargers from the map",
+      "fast": "{kw} kW and up"
     }
   },
   "lines": {
+    "all": "All",
+    "variants": "Destinations and routes",
+    "via": "via {places}",
+    "direct": "Direct",
+    "example": "Not running in the next few days. On other days it runs like this:",
+    "from": "from {place}",
+    "departures_from": "Departures from",
+    "no_departures": "No departures found at this stop in the next few days",
     "directions": "Directions",
     "searching": "Searching for the line …",
     "none": "No line {ref} found {where}",
@@ -3000,7 +3115,7 @@
         "failed": "Earlier departures currently unavailable – please try again shortly"
       },
       "source": {
-        "title": "Timetable: NVBW EFA-BW",
+        "title": "Timetable: {source}",
         "realtime": "with real time",
         "platform_only": "this platform only"
       }
@@ -3045,7 +3160,9 @@
       "save": "Save",
       "saved": "Saved",
       "add_here": "Add here",
-      "edit": "Edit"
+      "edit": "Edit",
+      "more": "More",
+      "less": "Less"
     },
     "fuel": {
       "euro": "€",
@@ -3054,7 +3171,11 @@
       "diesel": "Diesel",
       "live": "Live prices",
       "closed": "Currently closed",
-      "source": "Source: MTS-K via Tankerkönig"
+      "source": "Source: {source}",
+      "p95": "Unleaded 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "As of {time}"
     },
     "charging": {
       "title": "Charging points",
@@ -3072,7 +3193,16 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Other"
-      }
+      },
+      "source_ocm": "Source: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "No opening hours known",
+      "no_menu": "No menu known",
+      "add": "Add",
+      "suggest": "Suggest",
+      "change": "Edit",
+      "suggest_change": "Suggest a change"
     }
   },
   "reach": {
@@ -3176,7 +3306,7 @@
     }
   },
   "traffic": {
-    "title": "Motorway traffic",
+    "title": "Traffic",
     "blocked": "Full closure",
     "source": "Source: Autobahn GmbH des Bundes",
     "closures": {
@@ -4084,7 +4214,11 @@
         "charge point",
         "electric car charging",
         "wallbox",
-        "ev charging"
+        "ev charging",
+        "ev station",
+        "rapid charger",
+        "fast charger",
+        "supercharger"
       ]
     },
     "bakery": {
@@ -4625,7 +4759,8 @@
       "note": "CC BY 4.0, plugin"
     },
     "images": {
-      "what": "Images and text"
+      "what": "Images and text",
+      "note": "author and licence are shown with each photo"
     },
     "transit": {
       "what": "Bus & train departures",
@@ -4647,6 +4782,34 @@
     },
     "rendering": {
       "what": "Map rendering"
+    },
+    "motis": {
+      "what": "Public transport outside Germany",
+      "name": "Transitous",
+      "note": "run by volunteers from open timetables; all sources: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Charging stations outside Germany"
+    },
+    "roads": {
+      "what": "Closures and roadworks",
+      "note": "the source is named with every report"
+    },
+    "fuel_eu": {
+      "what": "Fuel prices outside Germany"
+    },
+    "pdf": {
+      "what": "Menus as PDF"
+    },
+    "ocr": {
+      "what": "Text recognition in menus"
+    },
+    "ocpdb": {
+      "what": "Charging stations in Germany",
+      "note": "data from the Bundesnetzagentur and operators"
+    },
+    "charts": {
+      "what": "Charts"
     }
   },
   "map_page": {
@@ -4737,7 +4900,11 @@
       "none": "None yet – under “Manage” you'll find geology, aerial imagery and more."
     },
     "manage": "Manage",
-    "button": "Layers: satellite, hiking trails, plugins"
+    "button": "Layers: satellite, hiking trails, plugins",
+    "roads": {
+      "title": "Closures & roadworks",
+      "hint": "Parts of Germany, Netherlands, Belgium, France …"
+    }
   },
   "news": {
     "message_title": "News",
@@ -4784,6 +4951,31 @@
       "deny": "Don’t send"
     },
     "changes": {
+      "3.2.0": [
+        "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
+        "Addresses appear instantly when you press on a house – straight from the map, without waiting",
+        "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
+        "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)",
+        "Charging stations: “50 kW and up” filter; power and free charge points now also along the route and in the car; one tap from petrol stations to charging stations",
+        "Road closures and roadworks off the motorway: as a map layer and along your route with “Avoid” – for large parts of Germany, the Netherlands, Belgium, Luxembourg, France, Finland and Lithuania",
+        "Walking and cycling: a note if you would arrive after sunset; the tour planner shows when to start at the latest",
+        "Android Auto: your first bookmarks are now right in the search and lead to the route with one tap, even if the map in the car reloaded in between",
+        "Fuel prices at petrol stations now also in France and Austria",
+        "My tours: the filter shows “All types” again, and tracks without a type (“GPX”) can be filtered",
+        "Trim recorded tours: cut off the start and end, split, join two tracks and remove GPS jumps; the original can be restored",
+        "Colour a tour’s line by speed, gradient, heart rate or elevation, with real values in the legend",
+        "Discover now shows duration, ascent, elevation profile, unpaved share, parking and stop near the start and whether you have walked the route before – with “Start” and “Save”",
+        "Tour planner: “Suggest a loop” finds three round trips of the length you want, on foot, by bike or car",
+        "Fuel prices now also in Spain, Italy, Slovenia, Iceland and Mexico, no sign-up needed",
+        "Menus right in the app: “Menu” sits next to “Website” on the place and opens its own panel with search and sections, as wide as you like on a computer",
+        "Free photos of sights, squares and hiking trails, with author and licence",
+        "Restaurants, shops, hotels and museums show photos from their own website, full size to flick through; the overview lists all data sources with licences",
+        "Places are clearer: Route, Share and Save are right there, everything else is behind the arrow. If opening hours or the menu (as a link) are missing, you can add or suggest them right there",
+        "Change opening hours in their own dialog, including single holidays, time off and short-notice changes – every year or just this time. The place shows such days up to two months ahead",
+        "Menus as PDF (experimental): WMap reads the dishes with sections and search, with the original alongside, and shows how old the menu is. Large menus open in the app too, and with several branches the right one comes first. If the menu is only an image, WMap recognises the text on your device",
+        "Fix: In a tour’s chart the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways",
+        "Fix: “Update” sometimes stopped with “Loading didn’t work”, although the new version was ready"
+      ],
       "3.1.1": [
         "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",
         "Germany only: charging stations with availability – power per connector and “x of y free”",
@@ -5009,9 +5201,14 @@
       "status": {
         "always": "Open 24 hours",
         "open": "Open now · until {until}",
-        "off_season": "Closed · open {when}",
         "next": "Closed · opens at {next}",
-        "today_closed": "Closed today"
+        "open_end": "Open now",
+        "may_differ": "public holiday, hours may differ",
+        "holiday_closed": "Public holiday · probably closed",
+        "closed": "Closed",
+        "tomorrow": "Closed · opens tomorrow at {next}",
+        "on_day": "Closed · opens {day} at {next}",
+        "on_date": "Closed · opens again on {date}"
       },
       "closed": "closed",
       "all_day": "all day",
@@ -5019,7 +5216,18 @@
       "holiday": "Public holiday",
       "holidays": "Public holidays: {hours}",
       "always": "24 hours",
-      "school_holidays": "School holidays"
+      "school_holidays": "School holidays",
+      "note": {
+        "not_listed": "{name} – no hours listed for it",
+        "early": "{name} – often closes earlier"
+      },
+      "today": "Today",
+      "probably_closed": "probably closed",
+      "may_differ": "may differ",
+      "add_holidays": "Add holiday hours",
+      "checked": "Last checked: {date}",
+      "unchecked": "Last checked: unknown",
+      "changed": "Different"
     },
     "links": {
       "website": "Website",
@@ -5166,5 +5374,80 @@
       "delete_failed": "Deleting didn't work – nothing was deleted. Please try again later."
     },
     "bad_request": "Nothing found... bad request"
+  },
+  "holidays": {
+    "new_year": "New Year’s Day",
+    "epiphany": "Epiphany",
+    "orthodox_christmas": "Orthodox Christmas",
+    "st_joseph": "Saint Joseph’s Day",
+    "maundy_thursday": "Maundy Thursday",
+    "good_friday": "Good Friday",
+    "holy_saturday": "Holy Saturday",
+    "easter": "Easter Sunday",
+    "easter_monday": "Easter Monday",
+    "labour_day": "Labour Day",
+    "victory_day": "Victory Day",
+    "ascension": "Ascension Day",
+    "pentecost": "Pentecost",
+    "whit_monday": "Whit Monday",
+    "corpus_christi": "Corpus Christi",
+    "midsummer": "Midsummer Day",
+    "assumption": "Assumption Day",
+    "all_saints": "All Saints’ Day",
+    "armistice": "Armistice Day",
+    "immaculate_conception": "Immaculate Conception",
+    "christmas_eve": "Christmas Eve",
+    "christmas": "Christmas Day",
+    "second_christmas": "Second Day of Christmas",
+    "new_years_eve": "New Year’s Eve"
+  },
+  "roads": {
+    "when": {
+      "until": "until {to}",
+      "from": "from {from}",
+      "span": "{from} to {to}"
+    },
+    "source": "Source: {source}",
+    "failed": "Closures not available right now ({error})",
+    "zoom_in": "Zoom in to see closures"
+  },
+  "daylight": {
+    "late": "Sunset {set}, arrival only around {arrive} – bring a light",
+    "long": "Longer than today’s daylight – sunset {set}",
+    "night": "It is dark, sunrise {rise}",
+    "start_by": "Start by {latest} today to stay in daylight (sunset {set})",
+    "nav": "Sunset {set}, {left} left to your destination"
+  },
+  "menu": {
+    "title": "Menu",
+    "on_site": "Menu on {host}",
+    "source": "Source: {host}",
+    "note": "Read automatically from the website – prices may differ.",
+    "search": "Search the menu",
+    "none": "Nothing found",
+    "loading": "Loading menu …",
+    "page": "Menu page {n}",
+    "open_file": "Open menu in browser",
+    "date": "As of {date}",
+    "old": "possibly outdated",
+    "dishes": "Menu",
+    "original": "Original",
+    "from_pdf": "Read automatically from the PDF – the original is authoritative.",
+    "partial": "Read automatically from the PDF, some of it could not be assigned – the original has the full menu.",
+    "experimental": "Experimental",
+    "read": "Recognise dishes",
+    "read_hint": "This menu is only stored as an image. WMap can read the dishes from it on your device: about 5 MB once, takes up to a minute.",
+    "reading": "Recognising dishes …",
+    "reading_hint": "Up to a minute the first time. You can already view the menu under “Original”.",
+    "recognized": "Read by text recognition: names and ingredients may contain errors and some dishes may be missing – the original is what counts.",
+    "zoom": "Tap to enlarge"
+  },
+  "photos": {
+    "nearby": "Photos nearby",
+    "of_place": "Photos",
+    "along": "Photos along the route",
+    "source": "Free photos from Wikimedia Commons – tap for author and licence",
+    "website": "Photos from the website",
+    "website_source": "Images from {host}"
   }
 }

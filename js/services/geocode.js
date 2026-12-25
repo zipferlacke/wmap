@@ -84,11 +84,11 @@ export async function search(q, { center, zoom, limit = 7, signal, bbox } = {}) 
   return dedupe([...stations, ...top, ...local, ...rest.filter(isNear), ...rest.filter((f) => !isNear(f))]).slice(0, limit);
 }
 
-export async function reverse([lon, lat], { signal } = {}) {
+export async function reverse([lon, lat], { signal, lang = PHOTON_LANG } = {}) {
   const u = new URL('/reverse', 'https://photon');
   u.searchParams.set('lon', lon.toFixed(6));
   u.searchParams.set('lat', lat.toFixed(6));
-  u.searchParams.set('lang', PHOTON_LANG);
+  u.searchParams.set('lang', lang);
   u.searchParams.set('limit', '1');
   return (await ask(u.pathname + u.search, signal)).features?.[0] ?? null;
 }

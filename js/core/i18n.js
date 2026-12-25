@@ -12,7 +12,7 @@
  * und in den Einstellungen.
  *
  * Wartet beim Laden auf die Datei (top-level await), damit alle Module beim Start schon Texte haben. Darum nie aus dem
- * Service Worker (js/sw/, sw.js) laden: Dort ist das nicht erlaubt. Was er lädt, nimmt core/i18n-text.js.
+ * Service Worker (js/sw/, sw-app.js) laden: Dort ist das nicht erlaubt. Was er lädt, nimmt core/i18n-text.js.
  */
 import { CHOICE, FALLBACK, lang, locale, setTexts, t, tBase, textOf, words, ownValue, baseValue } from './i18n-text.js';
 

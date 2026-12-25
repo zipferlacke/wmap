@@ -1731,10 +1731,6 @@
       "time": "Varighed",
       "down": "Fald"
     },
-    "legend": {
-      "slow": "langsom",
-      "fast": "hurtig"
-    },
     "look": {
       "title": "Type, farve og visning",
       "hidden": "skjult",
@@ -1819,6 +1815,50 @@
     "auto_names": {
       "one": "{n} tur har fået et navn ud fra type, område og tidspunkt på dagen",
       "other": "{n} ture har fået et navn ud fra type, område og tidspunkt på dagen"
+    },
+    "color": {
+      "label": "Linjens farve",
+      "grade": "Stigning",
+      "plain": "Ensfarvet",
+      "bpm": "{v} bpm",
+      "flat": "Fladt (under 3 %)",
+      "up": "Opad",
+      "steep": "Stejlt (fra 12 %)",
+      "down": "Nedad"
+    },
+    "edit": {
+      "button": "Beskær",
+      "button_title": "Beskær start og slut, del, forbind",
+      "title": "Beskær",
+      "from": "Start",
+      "to": "Slut",
+      "split": "Del ved håndtaget",
+      "join": "Forbind med tur",
+      "smooth": "Fjern GPS-spring",
+      "apply": "Anvend",
+      "instead": "i stedet for {v}",
+      "duration": "Varighed",
+      "mean": "Gns. i bevægelse",
+      "hint": "Træk håndtagene til, hvor turen skal starte og slutte.",
+      "cut_note": "Det grå fjernes",
+      "split_note": "Hvert stykke bliver sin egen tur",
+      "smoothed": "{n} spring fjernet",
+      "smooth_none": "Ingen GPS-spring fundet",
+      "joined": "Forbundet med {names}",
+      "join_title": "Forbind med hvilken tur?",
+      "join_text": "De bliver til én tur. Den anden står ikke længere for sig selv på listen.",
+      "join_none": "Ingen tur samme dag før eller efter",
+      "join_failed": "Turen kan ikke forbindes – den overlapper i tid eller er ikke tilgængelig",
+      "too_short": "For kort – der skal være mindst 200 m tilbage",
+      "no_times": "Det kræver tider i optagelsen",
+      "part_name": "{name} – del {n}",
+      "done": "Tur ændret",
+      "done_split": "Delt i {n} ture",
+      "undo": "Fortryd",
+      "restore": "Gendan original",
+      "restore_title": "Gendan originalen?",
+      "restore_text": "Turen ser ud som før beskæringen. Fradelte stykker forsvinder, forbundne ture står igen hver for sig.",
+      "restored": "Original gendannet"
     }
   },
   "entdecken": {
@@ -1917,6 +1957,22 @@
         "text": "Turen forsvinder for alle.",
         "done": "Slettet"
       }
+    },
+    "preview": {
+      "unpaved": "ubefæstet",
+      "access": "Sådan kommer du dertil",
+      "access_none": "ingen parkering eller stop inden for 600 m",
+      "walked": "Gået før",
+      "ridden": "Kørt før",
+      "times": "{n}×, senest {date}",
+      "part": "du kender {v} % af den",
+      "never": "endnu ikke",
+      "light": "Lyst til {set} i dag",
+      "start_by": "start senest {latest}",
+      "start": "Start",
+      "save": "Gem",
+      "saved": "Gemt under „Planlagt“",
+      "saved_already": "Står allerede under „Planlagt“"
     }
   },
   "tour": {
@@ -1943,7 +1999,8 @@
       "reverse": "Vend om",
       "roundtrip": "Tilbage til start",
       "clear": "Slet alle punkter",
-      "discover": "Udforsk ture"
+      "discover": "Udforsk ture",
+      "rounds": "Foreslå en rundtur"
     },
     "stats": {
       "length": "Distance",
@@ -2114,7 +2171,33 @@
       "login_reason": "For at udgive",
       "done": "Udgivet – kan ses under „Udforsk“"
     },
-    "delete_confirm": "Slet „{name}“ for altid?"
+    "delete_confirm": "Slet „{name}“ for altid?",
+    "rounds": {
+      "title": "Foreslå en rundtur",
+      "from_point": "Start og mål er dit første punkt.",
+      "from_here": "Start og mål er din placering.",
+      "from_center": "Start og mål er midten af kortet – eller tryk først på et startpunkt.",
+      "length": "Længde",
+      "here": "Min placering",
+      "unpaved": "{v} % ubefæstet",
+      "busy": "Søger rundture …",
+      "find": "Find rundture",
+      "take": "Brug",
+      "more": "Foreslå andre",
+      "none": "Ingen passende rundtur her. Prøv en anden længde eller et andet startpunkt.",
+      "failed": "Rundturene kunne ikke beregnes. Prøv igen om lidt.",
+      "no_location": "Placering ikke tilgængelig",
+      "dir": {
+        "n": "Mod nord",
+        "ne": "Mod nordøst",
+        "e": "Mod øst",
+        "se": "Mod sydøst",
+        "s": "Mod syd",
+        "sw": "Mod sydvest",
+        "w": "Mod vest",
+        "nw": "Mod nordvest"
+      }
+    }
   },
   "osm": {
     "login": {
@@ -2194,6 +2277,21 @@
         "always": "Åbent 24/7",
         "gone": "Lukket for altid",
         "raw": "Som tekst"
+      },
+      "too_long": "For langt til OpenStreetMap (højst 255 tegn) – angiv færre enkelte dage.",
+      "special": {
+        "title": "Enkelte helligdage og særlige dage",
+        "hint": "Gælder i stedet for tiderne ovenfor, f.eks. juleaften, i ferien eller ved en ændring med kort varsel.",
+        "add": "Anden dag eller periode",
+        "day": "Særlig dag",
+        "from": "Fra",
+        "until": "Til (lad stå tomt for én dag)",
+        "repeat": "Hvor ofte",
+        "once": "kun denne gang",
+        "yearly": "hvert år",
+        "reset": "Nulstil",
+        "usual": "som normalt",
+        "like_all": "som alle helligdage"
       }
     },
     "edit": {
@@ -2278,6 +2376,10 @@
         "description": {
           "title": "Beskrivelse – kort og saglig, ingen reklame",
           "placeholder": "f.eks. Økologisk bageri med café, brød af eget surdej"
+        },
+        "menu": {
+          "title": "Menukort – link til siden, PDF’en eller billedet",
+          "placeholder": "https://…/menukort"
         }
       },
       "traits": {
@@ -2352,6 +2454,10 @@
         },
         "hint": "Punktet ligger der, hvor du trykkede længe. Skriv kun det ind, der virkelig findes – set på stedet.",
         "button": "Tilføj"
+      },
+      "only": {
+        "hours": "Åbningstider: {name}",
+        "menu": "Menukort: {name}"
       }
     },
     "survey": {
@@ -2899,10 +3005,19 @@
       "searching": "Søger efter ledige ladepunkter …",
       "found_free": "{n} steder med ledigt ladepunkt",
       "none_free": "Intet ledigt ladepunkt inden for {km} km",
-      "failed": "Belægning ikke tilgængelig – ladere fra kortet"
+      "failed": "Belægning ikke tilgængelig – ladere fra kortet",
+      "fast": "fra {kw} kW"
     }
   },
   "lines": {
+    "all": "Alle",
+    "variants": "Destinationer og ruter",
+    "via": "via {places}",
+    "direct": "Direkte",
+    "example": "Kører ikke de næste dage. Sådan kører den på andre dage:",
+    "from": "fra {place}",
+    "departures_from": "Afgange fra",
+    "no_departures": "Ingen afgange fundet ved dette stop de næste dage",
     "directions": "Retninger",
     "searching": "Søger linje …",
     "none": "Ingen linje {ref} {where} fundet",
@@ -2985,7 +3100,7 @@
         "failed": "Tidligere afgange kan ikke hentes lige nu – prøv igen om lidt"
       },
       "source": {
-        "title": "Køreplan: NVBW EFA-BW",
+        "title": "Køreplan: {source}",
         "realtime": "med realtid",
         "platform_only": "kun dette spor"
       }
@@ -3030,7 +3145,9 @@
       "save": "Gem",
       "saved": "Gemt",
       "add_here": "Tilføj her",
-      "edit": "Rediger"
+      "edit": "Rediger",
+      "more": "Mere",
+      "less": "Mindre"
     },
     "fuel": {
       "euro": "€",
@@ -3039,7 +3156,11 @@
       "diesel": "Diesel",
       "live": "Priser live",
       "closed": "Lukket lige nu",
-      "source": "Kilde: MTS-K via Tankerkönig"
+      "source": "Kilde: {source}",
+      "p95": "Blyfri 95",
+      "regular": "Regular",
+      "premium": "Premium",
+      "at": "Pr. {time}"
     },
     "charging": {
       "title": "Ladepunkter",
@@ -3057,7 +3178,16 @@
         "tesla": "Tesla",
         "schuko": "Schuko",
         "other": "Andre"
-      }
+      },
+      "source_ocm": "Kilde: Open Charge Map"
+    },
+    "add": {
+      "no_hours": "Ingen kendte åbningstider",
+      "no_menu": "Intet kendt menukort",
+      "add": "Tilføj",
+      "suggest": "Foreslå",
+      "change": "Ret",
+      "suggest_change": "Foreslå en ændring"
     }
   },
   "reach": {
@@ -3161,7 +3291,7 @@
     }
   },
   "traffic": {
-    "title": "Trafikforhold motorvej",
+    "title": "Trafik",
     "blocked": "Fuld spærring",
     "source": "Kilde: Autobahn GmbH des Bundes",
     "closures": {
@@ -4066,7 +4196,9 @@
         "elbil opladning",
         "oplade elbil",
         "wallbox",
-        "lade elbil"
+        "lade elbil",
+        "lynlader",
+        "hurtiglader"
       ]
     },
     "bakery": {
@@ -4580,7 +4712,8 @@
       "note": "CC BY 4.0, plugin"
     },
     "images": {
-      "what": "Billeder og tekster"
+      "what": "Billeder og tekster",
+      "note": "navn og licens står ved hvert foto"
     },
     "transit": {
       "what": "Bus & tog, afgange",
@@ -4602,6 +4735,34 @@
     },
     "rendering": {
       "what": "Kortgengivelse"
+    },
+    "motis": {
+      "what": "Kollektiv trafik uden for Tyskland",
+      "name": "Transitous",
+      "note": "drevet af frivillige med åbne køreplaner; kilder: transitous.org/sources"
+    },
+    "ocm": {
+      "what": "Ladestandere uden for Tyskland"
+    },
+    "roads": {
+      "what": "Spærringer og vejarbejde",
+      "note": "kilden står ved hver melding"
+    },
+    "fuel_eu": {
+      "what": "Brændstofpriser uden for Tyskland"
+    },
+    "pdf": {
+      "what": "Menukort som PDF"
+    },
+    "ocr": {
+      "what": "Tekstgenkendelse i menukort"
+    },
+    "ocpdb": {
+      "what": "Ladestandere i Tyskland",
+      "note": "data fra Bundesnetzagentur og operatørerne"
+    },
+    "charts": {
+      "what": "Diagrammer"
     }
   },
   "map_page": {
@@ -4692,7 +4853,11 @@
       "none": "Ingen endnu – under „Administrer“ finder du geologi, luftfotos og mere."
     },
     "manage": "Administrer",
-    "button": "Lag: satellit, vandrestier, plugins"
+    "button": "Lag: satellit, vandrestier, plugins",
+    "roads": {
+      "title": "Spærringer & vejarbejde",
+      "hint": "Dele af Tyskland, Nederlandene, Belgien, Frankrig …"
+    }
   },
   "news": {
     "message_title": "Nyhed",
@@ -4739,6 +4904,31 @@
       "deny": "Send ikke"
     },
     "changes": {
+      "3.2.0": [
+        "Søg efter bus- og toglinjer, for eksempel „Göttingen Bus 154“, „Darmstadt Bus L“ eller „Prag Tram 22“: Kortet springer derhen med det samme, øverst skifter du retning og vælger en destination eller rute, hvis linjen har flere; nedenunder står de næste afgange ved dit stop, også de følgende dage. Tryk på en afgang for at se hele turen",
+        "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
+        "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
+        "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)",
+        "Ladestandere: filter „fra 50 kW“; effekt og ledige ladepunkter også langs ruten og i bilen; fra tankstationer direkte til ladestandere",
+        "Vejspærringer og vejarbejde uden for motorvejen: som kortlag og langs ruten med „Kør udenom“ – store dele af Tyskland, Nederlandene, Belgien, Luxembourg, Frankrig, Finland og Litauen",
+        "Til fods og på cykel: besked, hvis du først er fremme efter solnedgang; turplanlæggeren viser, hvornår du senest skal af sted",
+        "Android Auto: de første bogmærker står nu direkte i søgningen og fører til ruten med ét tryk, også hvis kortet i bilen er genindlæst undervejs",
+        "Brændstofpriser på tankstationen nu også i Frankrig og Østrig",
+        "Mine ture: filteret viser igen „Alle typer“, og spor uden type („GPX“) kan filtreres",
+        "Beskær optagede ture: skær start og slut fra, del, forbind to ture og fjern GPS-spring; originalen kan gendannes",
+        "En turs linje kan farves efter fart, stigning, puls eller højde, med rigtige værdier i forklaringen",
+        "Opdag viser varighed, stigning, højdeprofil, ubefæstet andel, parkering og stop ved starten, og om du har gået ruten før – med „Start“ og „Gem“",
+        "Turplanlægger: „Foreslå en rundtur“ finder tre rundture i den ønskede længde, til fods, på cykel eller i bil",
+        "Brændstofpriser nu også i Spanien, Italien, Slovenien, Island og Mexico, uden tilmelding",
+        "Menukort direkte i appen: Menukortet står ved siden af webstedet på stedet og åbner i sit eget panel med søgning og afsnit, så bredt du vil på computeren",
+        "Frie fotos af seværdigheder, pladser og vandreruter, med navn og licens",
+        "Restauranter, butikker, hoteller og museer viser billeder fra deres eget websted, store og til at bladre i; oversigten nævner alle datakilder med licens",
+        "Steder er mere overskuelige: Rute, Del og Gem står der med det samme, resten findes bag pilen. Mangler åbningstider eller menukortet (som link), kan du tilføje eller foreslå dem med det samme",
+        "Ret åbningstider i en egen dialog, også for enkelte helligdage, ferie og ændringer med kort varsel – hvert år eller kun denne gang. Stedet viser sådanne dage op til to måneder frem",
+        "Menukort som PDF (eksperimentelt): WMap læser retterne med afsnit og søgning, originalen står ved siden af, og du ser, hvor gammelt kortet er. Store menukort åbner også i appen; ved flere afdelinger kommer det rigtige først. Er kortet kun et billede, genkender WMap teksten på din enhed",
+        "Rettelse: I diagrammet for en tur stod værdiboksen det forkerte sted efter rulning, og hele siden kunne skubbes sidelæns",
+        "Rettet: Opdateringen stoppede nogle gange med en indlæsningsfejl, selvom den nye version var klar"
+      ],
       "3.1.1": [
         "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",
         "Kun Tyskland: ladestandere med ledige pladser – effekt pr. stik og „x af y ledige“",
@@ -4964,9 +5154,14 @@
       "status": {
         "always": "Åbent døgnet rundt",
         "open": "Åbent nu · til {until}",
-        "off_season": "Lukket · åbent {when}",
         "next": "Lukket · åbner kl. {next}",
-        "today_closed": "Lukket i dag"
+        "open_end": "Åbent nu",
+        "may_differ": "helligdag, tiderne kan afvige",
+        "holiday_closed": "Helligdag · sandsynligvis lukket",
+        "closed": "Lukket",
+        "tomorrow": "Lukket · åbner i morgen kl. {next}",
+        "on_day": "Lukket · åbner {day} kl. {next}",
+        "on_date": "Lukket · åbner igen den {date}"
       },
       "closed": "lukket",
       "all_day": "hele dagen",
@@ -4974,7 +5169,18 @@
       "holiday": "Helligdag",
       "holidays": "Helligdage: {hours}",
       "always": "døgnet rundt",
-      "school_holidays": "Skoleferie"
+      "school_holidays": "Skoleferie",
+      "note": {
+        "not_listed": "{name} – tiderne er ikke angivet",
+        "early": "{name} – lukker ofte tidligere"
+      },
+      "today": "I dag",
+      "probably_closed": "sandsynligvis lukket",
+      "may_differ": "kan afvige",
+      "add_holidays": "Tilføj helligdage",
+      "checked": "Sidst tjekket: {date}",
+      "unchecked": "Sidst tjekket: ukendt",
+      "changed": "Afvigende"
     },
     "links": {
       "website": "Websted",
@@ -5121,5 +5327,80 @@
       "delete_failed": "Sletningen mislykkedes – der blev ikke slettet noget. Prøv igen senere."
     },
     "bad_request": "Ikke fundet... Forkert forespørgsel"
+  },
+  "holidays": {
+    "new_year": "Nytårsdag",
+    "epiphany": "Helligtrekonger",
+    "orthodox_christmas": "Ortodoks jul",
+    "st_joseph": "Sankt Josefs dag",
+    "maundy_thursday": "Skærtorsdag",
+    "good_friday": "Langfredag",
+    "holy_saturday": "Påskelørdag",
+    "easter": "Påskedag",
+    "easter_monday": "2. påskedag",
+    "labour_day": "Arbejdernes kampdag",
+    "victory_day": "Befrielsesdag",
+    "ascension": "Kristi himmelfartsdag",
+    "pentecost": "Pinsedag",
+    "whit_monday": "2. pinsedag",
+    "corpus_christi": "Kristi legemsfest",
+    "midsummer": "Sankthansdag",
+    "assumption": "Marias himmelfart",
+    "all_saints": "Allehelgensdag",
+    "armistice": "Våbenhviledag",
+    "immaculate_conception": "Marias ubesmittede undfangelse",
+    "christmas_eve": "Juleaftensdag",
+    "christmas": "Juledag",
+    "second_christmas": "2. juledag",
+    "new_years_eve": "Nytårsaften"
+  },
+  "roads": {
+    "when": {
+      "until": "til {to}",
+      "from": "fra {from}",
+      "span": "{from} til {to}"
+    },
+    "source": "Kilde: {source}",
+    "failed": "Spærringer kan ikke hentes lige nu ({error})",
+    "zoom_in": "Zoom ind for at se spærringer"
+  },
+  "daylight": {
+    "late": "Solnedgang {set}, ankomst først ca. {arrive} – tag lys med",
+    "long": "Længere end dagslyset i dag – solnedgang {set}",
+    "night": "Det er mørkt, solopgang {rise}",
+    "start_by": "Start senest {latest} i dag, så er det lyst hele vejen (solnedgang {set})",
+    "nav": "Solnedgang {set}, stadig {left} til målet"
+  },
+  "menu": {
+    "title": "Menukort",
+    "on_site": "Menukort på {host}",
+    "source": "Kilde: {host}",
+    "note": "Læst automatisk fra webstedet – priser kan afvige.",
+    "search": "Søg i menukortet",
+    "none": "Intet fundet",
+    "loading": "Menukortet indlæses …",
+    "page": "Menukort side {n}",
+    "open_file": "Åbn menukortet i browseren",
+    "date": "Fra {date}",
+    "old": "måske forældet",
+    "dishes": "Menu",
+    "original": "Original",
+    "from_pdf": "Læst automatisk fra PDF’en – originalen gælder.",
+    "partial": "Læst automatisk fra PDF’en, noget kunne ikke placeres – hele menukortet står i originalen.",
+    "experimental": "Eksperimentel",
+    "read": "Genkend retter",
+    "read_hint": "Dette menukort er kun gemt som billede. WMap kan læse retterne på din enhed: ca. 5 MB én gang, tager op til et minut.",
+    "reading": "Retterne genkendes …",
+    "reading_hint": "Op til et minut første gang. Du kan allerede se menukortet under „Original“.",
+    "recognized": "Læst med tekstgenkendelse: navne og ingredienser kan indeholde fejl, og enkelte retter kan mangle – originalen gælder.",
+    "zoom": "Tryk for at forstørre"
+  },
+  "photos": {
+    "nearby": "Fotos fra området",
+    "of_place": "Fotos",
+    "along": "Fotos fra ruten",
+    "source": "Frie fotos fra Wikimedia Commons – tryk for navn og licens",
+    "website": "Billeder fra webstedet",
+    "website_source": "Billeder fra {host}"
   }
 }

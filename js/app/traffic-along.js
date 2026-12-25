@@ -1,20 +1,22 @@
 /**
- * Verkehrslage der Autobahn GmbH und „Entlang der Route“ (Kategorien am Weg).
+ * Verkehrslage auf der Route (Autobahn GmbH, Sperrungen und Baustellen der Straßenverwaltungen) und „Entlang der Route“ (Kategorien am Weg).
  */
 import { PROFILES } from '../core/config.js';
 import { showPois, showTraffic } from '../map/map.js';
 import { trafficAlong } from '../services/traffic.js';
+import { roadsAlong, whenText } from '../services/roads.js';
 import * as overpass from '../services/overpass.js';
 import { byId } from '../core/categories.js';
 import { reportsIn, reportsShared } from '../nav/reports.js';
 import { nearestOnLine, simplifyTo, bbox, fmtDistance, fmtClock, esc } from '../core/geo.js';
 import { filterHits, numberHits, renderResultList, tilePointsAlong } from './category.js';
+import { briefChargers } from './charging.js';
 import { $, $$, afterLayout, current, map, state, viewPadding } from './core.js';
 import { showTrafficItem } from './place.js';
 import { computeRoutes } from './route-results.js';
 import { t } from '../core/i18n.js';
 
-/* ── Verkehrslage (Autobahn) ──────────────────────────────────────────────── */
+/* ── Verkehrslage ─────────────────────────────────────────────────────────── */
 
 let trafficCtl = null;
 export let trafficItems = [];
@@ -31,11 +33,14 @@ export async function loadTraffic(r) {
   trafficCtl?.abort();
   showTraffic(map, []);
   box.hidden = true;
-  if (state.profile !== 'car' || !r.hasHighway) return;
+  if (state.profile !== 'car') return;
   trafficCtl = new AbortController();
   try {
-    const items = await trafficAlong(r, { signal: trafficCtl.signal });
-    if (current() !== r) return;
+    const { signal } = trafficCtl;
+    // Beide zugleich; fällt eins aus, bleibt das andere
+    const parts = await Promise.allSettled([r.hasHighway ? trafficAlong(r, { signal }) : [], roadsAlong(r, { signal })]);
+    if (current() !== r || signal.aborted) return;
+    const items = parts.flatMap((p) => p.value ?? []).sort((a, b) => a.along - b.along);
     items.forEach((item, i) => { item.i = i; });
     trafficItems = items;
     showTraffic(map, items);
@@ -48,7 +53,7 @@ export async function loadTraffic(r) {
     $('.traffic-list', box).innerHTML = items.map((item, i) => {
       const [icon, color] = TRAFFIC_ICON[item.kind];
       // Zeitraum und Art stehen meist in den ersten Zeilen
-      const detail = item.lines.find((l) => /^-\s|gesperrt|Fahrstreifen|Stau|Unfall/i.test(l)) ?? item.lines.find((l) => /\d{2}\.\d{2}\./.test(l)) ?? '';
+      const detail = item.periods ? whenText(item) : item.lines.find((l) => /^-\s|gesperrt|Fahrstreifen|Stau|Unfall/i.test(l)) ?? item.lines.find((l) => /\d{2}\.\d{2}\./.test(l)) ?? '';
       return `<li><button type="button" data-i="${i}">
         <span class="dot msr" style="--c:${color}">${icon}</span>
         <span class="sg-text"><strong>${esc(TRAFFIC_LABEL[item.kind])}${item.blocked ? ` · ${t('traffic.blocked')}` : ''}: ${esc(item.road)} ${esc(item.title)}</strong>
@@ -63,7 +68,7 @@ export async function loadTraffic(r) {
       afterLayout(() => map.flyTo({ center: item.point, zoom: 14, padding: viewPadding(), duration: 900 }));
     };
     $('.avoid-closures', box)?.addEventListener('click', () => {
-      state.avoid.push(...blocked.map((item) => item.point));
+      state.avoid.push(...blocked.map((item) => item.avoid ?? item.point));
       computeRoutes();
     });
   } catch { /* Verkehrslage ist Zugabe */ }
@@ -131,7 +136,10 @@ export async function runAlong(cat) {
     // Der Korridor der vereinfachten Linie ist etwas großzügig – nachschärfen
     const near = points.filter((p) => p.properties.offset <= radius * 1.3);
     const ids = new Set(near.map((p) => p.properties.id));
-    render([...near, ...fromTiles.filter((p) => p.properties.id && !ids.has(p.properties.id))], true);
+    const all = [...near, ...fromTiles.filter((p) => p.properties.id && !ids.has(p.properties.id))];
+    render(all, true);
+    // Ladesäulen: Belegung und Leistung der ersten dazu
+    if (cat.id === 'charging' && await briefChargers(filterHits(all).points, { signal }) && still()) render(all, true);
   } catch (err) {
     if (err.name === 'AbortError') return;
     await instant;
