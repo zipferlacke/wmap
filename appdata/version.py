@@ -23,12 +23,19 @@ Ziele:
     src-tauri/Cargo.lock        dieselbe, damit Cargo nichts nachträgt
 
 git-release ruft das Skript vor dem Tag auf, wenn es da ist.
+
+--pruefen vergleicht außerdem die genutzten Dateien aus wuefl-libs (Prüfwerte in appdata/sw-files.json) mit dem neuesten
+Tag auf GitHub (den nehmen die gebauten Apps) und mit dem Server. Abweichungen sind nur eine Warnung, die Rückgabe bleibt.
 """
 import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -187,6 +194,84 @@ def write_stand(check):
     return f'{SW}: Stand {m.group(2)} → {stand}'
 
 
+SERVER = 'https://app.wuefl.de/wmap/'
+
+
+def libs_repo():
+    """Ordner von wuefl-libs mit Git – im Export von git-release der des Projekts, aus dem es läuft; sonst None"""
+    for base in (ROOT, Path.cwd()):
+        if (base / LIBS / '.git').exists():
+            return base / LIBS
+    return None
+
+
+def libs_warnings():
+    """Genutzte Dateien aus wuefl-libs mit dem neuesten Tag und dem Server vergleichen → Zeilen für die Ausgabe"""
+    try:
+        files = json.loads((ROOT / LIST).read_text(encoding='utf-8'))['files']
+    except (OSError, ValueError, KeyError):
+        return []
+    want = {k[len(LIBS):]: v for k, v in files.items() if k.startswith(LIBS)}
+    repo = libs_repo()
+    if not want:
+        return []
+
+    def git(*args):
+        env = {**os.environ, 'GIT_TERMINAL_PROMPT': '0'}
+        return subprocess.run(['git', '-C', str(repo), *args], capture_output=True, timeout=10, check=True, env=env).stdout
+
+    def differing(load):
+        """Dateien, die beim Laden etwas anderes ergeben; None fehlt dort. Verbindungsfehler gehen an den Aufrufer"""
+        with ThreadPoolExecutor(8) as pool:
+            got = dict(zip(want, pool.map(load, want)))
+        return [k for k, v in got.items() if v is None or hashlib.sha256(v).hexdigest()[:12] != want[k]]
+
+    def names(list_):
+        return ', '.join(list_[:4]) + (f' und {len(list_) - 4} weitere' if len(list_) > 4 else '')
+
+    out, tag = [], None
+    if repo and repo.parent.parent != ROOT:
+        # Im Export vergleicht main() die Bibliothek nicht
+        off = differing(lambda k: (repo / k).read_bytes() if (repo / k).is_file() else None)
+        if off:
+            out.append(f'  ACHTUNG: Hier ist wuefl-libs inzwischen anders als eingetragen ({names(off)}). Auf main: python3 appdata/version.py')
+    try:
+        if repo:
+            refs = git('ls-remote', '--tags', '--refs', '--sort=v:refname', 'https://github.com/zipferlacke/wuefl-libs.git').decode().split()
+            tag = refs[-1].rsplit('/', 1)[1] if refs else None
+            if tag:
+                commit = refs[-2]
+                if subprocess.run(['git', '-C', str(repo), 'cat-file', '-e', commit], capture_output=True).returncode:
+                    out.append(f'  ACHTUNG: {tag} auf GitHub fehlt hier. In wuefl-libs: git fetch --tags')
+                else:
+                    def from_tag(k):
+                        x = subprocess.run(['git', '-C', str(repo), 'show', f'{commit}:{k}'], capture_output=True)
+                        return x.stdout if x.returncode == 0 else None
+                    off = differing(from_tag)
+                    out.append(f'  ACHTUNG: {tag} auf GitHub ist nicht der Stand von hier ({names(off)}). In wuefl-libs erst git-release machen'
+                               if off else f'  {tag} auf GitHub: gleich')
+    except (subprocess.SubprocessError, OSError):
+        out.append('  GitHub nicht erreichbar, Tag nicht geprüft')
+
+    def from_server(k):
+        req = urllib.request.Request(f'{SERVER}{LIBS}{k}', headers={'User-Agent': 'wmap-check/1.0', 'Cache-Control': 'no-cache'})
+        try:
+            with urllib.request.urlopen(req, timeout=8) as res:
+                return res.read()
+        except urllib.error.HTTPError as err:
+            if err.code == 404:
+                return None
+            raise
+    try:
+        off = differing(from_server)
+        out.append(f'  ACHTUNG: Auf dem Server liegt ein anderer Stand ({names(off)}). wuefl-libs nach wmap/libs/wuefl-libs hochladen,\n'
+                   '           sonst lässt sich die neue Fassung nicht installieren'
+                   if off else '  Server: gleich')
+    except OSError:
+        out.append('  Server nicht erreichbar, nicht geprüft')
+    return ['wuefl-libs (die Dateien, die WMap nutzt):'] + out
+
+
 def main():
     check = '--pruefen' in sys.argv[1:]
     version = target_version()
@@ -216,8 +301,12 @@ def main():
         off.append(stand)
     if not off:
         print(f'Version {version} steht überall.')
+    else:
+        print(('Weicht ab:' if check else f'Version {version} eingetragen:') + '\n  ' + '\n  '.join(off))
+    if check:
+        print('\n'.join(libs_warnings()))
+    if not off:
         return 0
-    print(('Weicht ab:' if check else f'Version {version} eingetragen:') + '\n  ' + '\n  '.join(off))
     return 1 if check else 0
 
 
