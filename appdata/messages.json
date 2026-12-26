@@ -9,6 +9,14 @@
     "messages": [],
     "changelog": [
         {
+            "version": "3.2.1",
+            "date": "2026-12-26",
+            "appVersion": "2.3.1",
+            "changes": [
+                "Fix: Ordner-Abgleich blieb hängen, wenn das Gerät bei einer Datei nicht antwortete – Trennen und Ordner ändern gehen jetzt auch dann, und WMap nennt die Datei"
+            ]
+        },
+        {
             "version": "3.2.0",
             "date": "2026-12-24",
             "appVersion": "2.3.1",

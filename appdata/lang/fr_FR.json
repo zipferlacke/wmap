@@ -1218,13 +1218,20 @@
         "unreachable": "Le dossier est injoignable pour le moment",
         "file_missing": "Le fichier de ce trajet manque dans le dossier",
         "file_unreadable": "Le fichier du dossier n'a pas pu être lu",
-        "move_needs_app": "Le déplacement nécessite la nouvelle application"
+        "move_needs_app": "Le déplacement nécessite la nouvelle application",
+        "no_answer": "Le dossier ne répond pas",
+        "no_answer_file": "Pas de réponse du dossier pour : {file}"
       },
       "step": {
         "load_setting": "Charger le réglage",
         "check_folder": "Vérifier le dossier",
         "read_file": "Lire le fichier",
         "evaluate": "analyser"
+      },
+      "missing": {
+        "title": "Tout n’a pas pu être récupéré",
+        "text": "Tours présents uniquement dans le dossier et non récupérés : {n}. Les fichiers restent dans le dossier ; dans l’application, tu n’en verras que le nom, la distance et la durée jusqu’à ce que tu reconnectes le dossier.",
+        "button": "Continuer quand même"
       }
     },
     "progress": {
@@ -1237,7 +1244,8 @@
         "seconds": " · encore environ {n} s",
         "minutes": " · encore environ {n} min"
       },
-      "state": "{what} … {i} sur {n} ({pct} %){rest}"
+      "state": "{what} … {i} sur {n} ({pct} %){rest}",
+      "fill": "Récupération des tours depuis le dossier"
     },
     "error": {
       "no_page": "Aucune page de WMap ouverte",
@@ -4980,6 +4988,9 @@
       "deny": "Ne pas envoyer"
     },
     "changes": {
+      "3.2.1": [
+        "Correction : la synchronisation du dossier se bloquait quand l’appareil ne répondait pas pour un fichier – déconnecter et changer de dossier fonctionnent maintenant quand même, et WMap indique le fichier"
+      ],
       "3.2.0": [
         "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
         "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",

@@ -67,6 +67,7 @@ if (sw && first) {
   sw.addEventListener('message', (e) => {
     const d = e.data ?? {};
     const port = e.ports?.[0];
+    if (d.ack) port?.postMessage({ ack: true });
     if (d.type === 'tauri-here') port?.postMessage(!!window.__TAURI__?.core);
     else if (d.type === 'tauri') {
       Promise.resolve().then(() => window.__TAURI__.core.invoke(d.cmd, d.args))

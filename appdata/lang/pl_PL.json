@@ -1280,13 +1280,20 @@
         "unreachable": "Folder jest teraz niedostępny",
         "file_missing": "Brakuje w folderze pliku do tej trasy",
         "file_unreadable": "Nie udało się odczytać pliku w folderze",
-        "move_needs_app": "Przeniesienie wymaga nowej aplikacji"
+        "move_needs_app": "Przeniesienie wymaga nowej aplikacji",
+        "no_answer": "Folder nie odpowiada",
+        "no_answer_file": "Brak odpowiedzi folderu dla: {file}"
       },
       "step": {
         "load_setting": "wczytywanie ustawienia",
         "check_folder": "sprawdzanie folderu",
         "read_file": "odczyt pliku",
         "evaluate": "ocena"
+      },
+      "missing": {
+        "title": "Nie wszystko udało się pobrać",
+        "text": "Trasy, które są tylko w folderze i których nie udało się pobrać: {n}. Pliki zostają w folderze; w aplikacji zobaczysz tylko nazwę, dystans i czas, dopóki nie połączysz folderu ponownie.",
+        "button": "Mimo to kontynuuj"
       }
     },
     "progress": {
@@ -1299,7 +1306,8 @@
         "seconds": " · jeszcze ok. {n} s",
         "minutes": " · jeszcze ok. {n} min"
       },
-      "state": "{what} … {i} z {n} ({pct} %){rest}"
+      "state": "{what} … {i} z {n} ({pct} %){rest}",
+      "fill": "Pobieram trasy z folderu"
     },
     "error": {
       "no_page": "Żadna strona WMap nie jest otwarta",
@@ -5062,6 +5070,9 @@
       "deny": "Nie wysyłaj"
     },
     "changes": {
+      "3.2.1": [
+        "Poprawka: synchronizacja folderu zawieszała się, gdy urządzenie nie odpowiadało dla jakiegoś pliku – odłączanie i zmiana folderu działają teraz mimo to, a WMap podaje nazwę pliku"
+      ],
       "3.2.0": [
         "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",
         "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",

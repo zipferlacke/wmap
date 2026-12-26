@@ -1218,13 +1218,20 @@
         "unreachable": "Mappen går inte att nå just nu",
         "file_missing": "Filen till den här färden saknas i mappen",
         "file_unreadable": "Filen i mappen gick inte att läsa",
-        "move_needs_app": "Flytta kräver den nya appen"
+        "move_needs_app": "Flytta kräver den nya appen",
+        "no_answer": "Mappen svarar inte",
+        "no_answer_file": "Inget svar från mappen för: {file}"
       },
       "step": {
         "load_setting": "Läs in inställning",
         "check_folder": "Kontrollera mappen",
         "read_file": "Läs filen",
         "evaluate": "utvärdera"
+      },
+      "missing": {
+        "title": "Allt kunde inte hämtas",
+        "text": "Turer som bara finns i mappen och inte kunde hämtas: {n}. Filerna ligger kvar i mappen; i appen ser du bara namn, sträcka och tid tills du ansluter mappen igen.",
+        "button": "Fortsätt ändå"
       }
     },
     "progress": {
@@ -1237,7 +1244,8 @@
         "seconds": " · cirka {n} s kvar",
         "minutes": " · cirka {n} min kvar"
       },
-      "state": "{what} … {i} av {n} ({pct} %){rest}"
+      "state": "{what} … {i} av {n} ({pct} %){rest}",
+      "fill": "Hämtar turer från mappen"
     },
     "error": {
       "no_page": "Ingen WMap-sida är öppen",
@@ -4880,6 +4888,9 @@
       "deny": "Skicka inte"
     },
     "changes": {
+      "3.2.1": [
+        "Åtgärdat: Mappsynkroniseringen hängde sig när enheten inte svarade för en fil – nu går det ändå att koppla från och byta mapp, och WMap anger filen"
+      ],
       "3.2.0": [
         "Sök buss- och tåglinjer, till exempel ”Göttingen Bus 154”, ”Darmstadt Bus L” eller ”Prag Tram 22”: Kartan hoppar dit direkt, högst upp byter du riktning och väljer mål eller väg om linjen har flera; under står nästa avgångar från din hållplats, även de följande dagarna. Tryck på en avgång för att se hela resan",
         "Adresser visas direkt när du trycker på ett hus – rakt från kartan, utan väntetid",

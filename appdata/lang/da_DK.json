@@ -1218,13 +1218,20 @@
         "unreachable": "Mappen er ikke tilgængelig lige nu",
         "file_missing": "Filen til denne rute mangler i mappen",
         "file_unreadable": "Filen i mappen kunne ikke læses",
-        "move_needs_app": "Flytning kræver den nye app"
+        "move_needs_app": "Flytning kræver den nye app",
+        "no_answer": "Mappen svarer ikke",
+        "no_answer_file": "Intet svar fra mappen for: {file}"
       },
       "step": {
         "load_setting": "Indlæs indstilling",
         "check_folder": "Tjek mappen",
         "read_file": "Læs filen",
         "evaluate": "vurdér"
+      },
+      "missing": {
+        "title": "Ikke alt kunne hentes",
+        "text": "Ture, der kun ligger i mappen og ikke kunne hentes: {n}. Filerne bliver i mappen; i appen ser du kun navn, distance og tid, indtil du forbinder mappen igen.",
+        "button": "Fortsæt alligevel"
       }
     },
     "progress": {
@@ -1237,7 +1244,8 @@
         "seconds": " · ca. {n} sek. tilbage",
         "minutes": " · ca. {n} min. tilbage"
       },
-      "state": "{what} … {i} af {n} ({pct} %){rest}"
+      "state": "{what} … {i} af {n} ({pct} %){rest}",
+      "fill": "Henter ture fra mappen"
     },
     "error": {
       "no_page": "Ingen side af WMap er åben",
@@ -4904,6 +4912,9 @@
       "deny": "Send ikke"
     },
     "changes": {
+      "3.2.1": [
+        "Rettet: Mappesynkroniseringen hang, når enheden ikke svarede for en fil – nu kan du alligevel afbryde og skifte mappe, og WMap nævner filen"
+      ],
       "3.2.0": [
         "Søg efter bus- og toglinjer, for eksempel „Göttingen Bus 154“, „Darmstadt Bus L“ eller „Prag Tram 22“: Kortet springer derhen med det samme, øverst skifter du retning og vælger en destination eller rute, hvis linjen har flere; nedenunder står de næste afgange ved dit stop, også de følgende dage. Tryk på en afgang for at se hele turen",
         "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
