@@ -1692,9 +1692,11 @@
       "hr": "Pouls",
       "cad": "Cadence",
       "pow": "Puissance",
-      "label": "Diagramme",
       "mean": "Moyenne",
-      "max": "Maximum"
+      "max": "Maximum",
+      "title": "Courbes",
+      "min": "Minimum",
+      "after": "après {time}"
     },
     "track": {
       "fetching": "Récupération du parcours depuis le dossier …",
@@ -1737,7 +1739,8 @@
       "watt": "{v} W",
       "avg_pow": "Puissance moy.",
       "time": "Durée",
-      "down": "Descente"
+      "down": "Descente",
+      "moving_pauses": "en mouvement / avec pauses"
     },
     "look": {
       "title": "Type, couleur et affichage",
@@ -1771,7 +1774,10 @@
       "as_plan": "Ouvrir comme plan",
       "share_title": "Partager l'enregistrement par lien – avec horaires, allure et, si tu veux, pouls &amp; Co.",
       "share": "Partager",
-      "compare_title": "Comparer avec d'autres enregistrements – à cocher dans la liste"
+      "compare_title": "Comparer avec d'autres enregistrements – à cocher dans la liste",
+      "more": "Plus",
+      "compare": "Comparer à un autre parcours",
+      "download_as": "Télécharger (GPX, FIT)"
     },
     "laps": {
       "fastest": "la plus rapide",
@@ -1782,8 +1788,18 @@
       "head": {
         "lap": "Tour",
         "time": "Temps",
-        "pace": "Allure"
-      }
+        "sum": "Temps total"
+      },
+      "per": "tous les {v}",
+      "of_watch": "Tours de la montre",
+      "columns": "Colonnes",
+      "by_dist": "Par distance",
+      "by_time": "Par durée",
+      "units": "Unités : {units}.",
+      "units_change": "Modifier dans les réglages",
+      "too_long": "Le parcours est plus court que deux de ces tours – choisis un découpage plus fin.",
+      "note_pauses": "En petit après la barre : pauses comprises. Sans pause, une seule valeur.",
+      "note_marks": "{fast} tour le plus rapide, {slow} tour le plus lent – calculé en mouvement."
     },
     "file_default": "trajet",
     "delete": {
@@ -1832,31 +1848,22 @@
       "flat": "Plat (moins de 3 %)",
       "up": "Montée",
       "steep": "Raide (dès 12 %)",
-      "down": "Descente"
+      "down": "Descente",
+      "on_map": "Couleur du tracé sur la carte"
     },
     "edit": {
       "button": "Découper",
-      "button_title": "Couper le début et la fin, diviser, relier",
+      "button_title": "Couper les extrémités, retirer un morceau au milieu, supprimer les points aberrants",
       "title": "Découper",
       "from": "Début",
       "to": "Fin",
-      "split": "Diviser au repère",
-      "join": "Relier à une trace",
-      "smooth": "Lisser les sauts",
+      "join": "Ajouter un autre parcours",
       "apply": "Appliquer",
       "instead": "au lieu de {v}",
-      "duration": "Durée",
-      "mean": "Moy. en mouvement",
-      "hint": "Faites glisser les repères au début et à la fin voulus.",
-      "cut_note": "La partie grise est supprimée",
-      "split_note": "Chaque partie devient une sortie",
-      "smoothed": "{n} sauts supprimés",
-      "smooth_none": "Aucun saut GPS trouvé",
-      "joined": "Relié à {names}",
-      "join_title": "Relier à quelle trace ?",
-      "join_text": "Les deux ne forment plus qu’une trace. L’autre n’apparaît plus séparément.",
-      "join_none": "Aucune trace le même jour avant ou après",
-      "join_failed": "Impossible de relier cette trace : horaires superposés ou trace indisponible",
+      "join_title": "Quel parcours ajouter ?",
+      "join_text": "Les deux deviennent un seul parcours. L’autre n’apparaît plus séparément dans la liste.",
+      "join_none": "Aucun parcours dans la journée avant ou après",
+      "join_failed": "Impossible d’ajouter ce parcours – il se chevauche ou n’est pas disponible",
       "too_short": "Trop court : il faut garder au moins 200 m",
       "no_times": "Impossible sans horaires dans l’enregistrement",
       "part_name": "{name} – partie {n}",
@@ -1866,7 +1873,75 @@
       "restore": "Rétablir l’original",
       "restore_title": "Rétablir l’original ?",
       "restore_text": "La trace redevient comme avant le découpage. Les parties séparées disparaissent, les traces reliées redeviennent distinctes.",
-      "restored": "Original rétabli"
+      "restored": "Original rétabli",
+      "hole_from": "De",
+      "hole_to": "À",
+      "tabs": {
+        "ends": "Extrémités",
+        "mid": "Milieu",
+        "out": "Aberrants"
+      },
+      "point": "Point {n}",
+      "step_back": "Un point GPS en arrière",
+      "step_on": "Un point GPS en avant",
+      "step_hint": "‹ et › avancent d’un seul point GPS. Touche la valeur pour saisir distance, durée ou heure.",
+      "mid_hint": "Retire un morceau au milieu, par exemple le trajet en bus. Sa distance et sa durée ne comptent plus.",
+      "hole_first": "Retirer un morceau",
+      "hole_more": "Retirer un autre morceau",
+      "unchanged": "aucune modification",
+      "out": {
+        "at": "à {v}",
+        "sure": "{m} à côté et retour, en {s} s",
+        "unsure": "{m} à côté – incertain, peut-être un petit détour",
+        "show": "Afficher sur la carte",
+        "found": "Points aberrants possibles : {n}",
+        "none": "Aucun point aberrant",
+        "hint": "Seul ce qui est coché est supprimé. Les autres points ne changent pas.",
+        "gone": "supprimé",
+        "after": "le tracé ensuite",
+        "own": "Supprimer un point toi-même",
+        "own_hint": "Zoome sur la carte et touche le point.",
+        "own_undo": "Rétablir le dernier ({n})",
+        "remove": "Supprimer le point"
+      },
+      "changes": {
+        "title": "Tes modifications",
+        "from": "Départ à {v}",
+        "to": "Fin à {v}",
+        "hole": "{a} à {b} retiré",
+        "out": "Point aberrant à {v}",
+        "outs": "{n} points aberrants supprimés",
+        "hand": "Point à {v} supprimé",
+        "hands": "{n} points supprimés par toi",
+        "join": "Ajouté : {name}"
+      },
+      "join_hint": "Réunit deux enregistrements, par exemple si tu as redémarré en route.",
+      "enter": {
+        "title": "{name} : où exactement ?",
+        "text": "Saisis ce que tu sais. Les autres champs suivent ; le point GPS le plus proche compte.",
+        "dist": "Distance depuis le départ",
+        "time": "Durée depuis le départ",
+        "clock": "Heure",
+        "point": "Point GPS",
+        "of": "sur {n}",
+        "done": "Terminé"
+      },
+      "discard": {
+        "title": "Abandonner les modifications ?",
+        "text": "Le parcours reste alors tel quel.",
+        "stay": "Continuer",
+        "yes": "Abandonner"
+      },
+      "ask": {
+        "title": "Appliquer les modifications",
+        "rest": "Que faire des morceaux coupés ?",
+        "drop": "Jeter",
+        "keep": "Garder comme parcours séparés",
+        "mid": "Et la coupe au milieu ?",
+        "one": "Garder un seul parcours",
+        "two": "En faire {n} parcours",
+        "save": "Enregistrer"
+      }
     }
   },
   "entdecken": {
@@ -4989,7 +5064,11 @@
     },
     "changes": {
       "3.2.1": [
-        "Correction : la synchronisation du dossier se bloquait quand l’appareil ne répondait pas pour un fichier – déconnecter et changer de dossier fonctionnent maintenant quand même, et WMap indique le fichier"
+        "Correction : la synchronisation du dossier se bloquait quand l’appareil ne répondait pas pour un fichier – déconnecter et changer de dossier fonctionnent maintenant quand même, et WMap indique le fichier",
+        "Parcours enregistrés simplifiés : durée, allure et tours affichent la valeur en mouvement et, en petit, celle avec pauses ; quatre boutons seulement, le reste sous « Plus »",
+        "Tours aussi tous les 10 km, par durée (5 minutes à 1 heure) et avec colonnes au choix",
+        "Nouvelle découpe : extrémités, morceaux au milieu et points GPS aberrants, le tout ensemble, au point près et annulable étape par étape",
+        "Correction : l’infobulle du graphique n’affichait pas toujours toutes les courbes et restait ouverte"
       ],
       "3.2.0": [
         "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",

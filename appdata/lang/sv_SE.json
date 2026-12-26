@@ -1692,9 +1692,11 @@
       "hr": "Puls",
       "cad": "Frekvens",
       "pow": "Effekt",
-      "label": "Diagram",
       "mean": "Genomsnitt",
-      "max": "Högsta värde"
+      "max": "Högsta värde",
+      "title": "Förlopp",
+      "min": "Lägsta",
+      "after": "efter {time}"
     },
     "track": {
       "fetching": "Hämtar turen från mappen …",
@@ -1737,7 +1739,8 @@
       "watt": "{v} W",
       "avg_pow": "Ø effekt",
       "time": "Tid",
-      "down": "Nedför"
+      "down": "Nedför",
+      "moving_pauses": "i rörelse / med pauser"
     },
     "look": {
       "title": "Typ, färg och visning",
@@ -1771,7 +1774,10 @@
       "as_plan": "Öppna som planering",
       "share_title": "Dela inspelningen som länk – med tider, tempo och på önskemål puls m.m.",
       "share": "Dela",
-      "compare_title": "Jämför med andra inspelningar – kryssa i listan"
+      "compare_title": "Jämför med andra inspelningar – kryssa i listan",
+      "more": "Mer",
+      "compare": "Jämför med en annan tur",
+      "download_as": "Ladda ner (GPX, FIT)"
     },
     "laps": {
       "fastest": "snabbast",
@@ -1782,8 +1788,18 @@
       "head": {
         "lap": "Varv",
         "time": "Tid",
-        "pace": "Tempo"
-      }
+        "sum": "Total tid"
+      },
+      "per": "per {v}",
+      "of_watch": "Klockans varv",
+      "columns": "Kolumner",
+      "by_dist": "Efter sträcka",
+      "by_time": "Efter tid",
+      "units": "Enheter: {units}.",
+      "units_change": "Ändra i inställningar",
+      "too_long": "Turen är kortare än två sådana varv – välj en mindre indelning.",
+      "note_pauses": "Smått efter snedstrecket: med pauser. Utan paus i varvet visas bara ett värde.",
+      "note_marks": "{fast} snabbaste varvet, {slow} långsammaste varvet – räknat i rörelse."
     },
     "file_default": "led",
     "delete": {
@@ -1832,31 +1848,22 @@
       "flat": "Plant (under 3 %)",
       "up": "Uppför",
       "steep": "Brant (från 12 %)",
-      "down": "Nedför"
+      "down": "Nedför",
+      "on_map": "Linjens färg på kartan"
     },
     "edit": {
       "button": "Beskär",
-      "button_title": "Beskär början och slut, dela, foga ihop",
+      "button_title": "Klipp av ändarna, skär ut en bit i mitten, ta bort GPS-avvikelser",
       "title": "Beskär",
       "from": "Början",
       "to": "Slut",
-      "split": "Dela vid handtaget",
-      "join": "Foga ihop med tur",
-      "smooth": "Ta bort GPS-hopp",
+      "join": "Lägg till en annan tur",
       "apply": "Använd",
       "instead": "i stället för {v}",
-      "duration": "Tid",
-      "mean": "Snitt i rörelse",
-      "hint": "Dra handtagen dit turen ska börja och sluta.",
-      "cut_note": "Det grå tas bort",
-      "split_note": "Varje del blir en egen tur",
-      "smoothed": "{n} hopp borttagna",
-      "smooth_none": "Inga GPS-hopp hittades",
-      "joined": "Ihopfogad med {names}",
-      "join_title": "Foga ihop med vilken tur?",
-      "join_text": "Båda blir en tur. Den andra står inte längre för sig i listan.",
+      "join_title": "Vilken tur ska läggas till?",
+      "join_text": "Båda blir en tur. Den andra står sedan inte längre för sig i listan.",
       "join_none": "Ingen tur samma dag före eller efter",
-      "join_failed": "Turen går inte att foga ihop – den överlappar i tid eller är otillgänglig",
+      "join_failed": "Turen kan inte läggas till – den överlappar i tid eller är inte tillgänglig",
       "too_short": "För kort – minst 200 m måste vara kvar",
       "no_times": "Det kräver tider i inspelningen",
       "part_name": "{name} – del {n}",
@@ -1866,7 +1873,75 @@
       "restore": "Återställ original",
       "restore_title": "Återställa originalet?",
       "restore_text": "Turen ser ut som före beskärningen. Avdelade bitar försvinner, ihopfogade turer står var för sig igen.",
-      "restored": "Originalet återställt"
+      "restored": "Originalet återställt",
+      "hole_from": "Från",
+      "hole_to": "Till",
+      "tabs": {
+        "ends": "Ändar",
+        "mid": "Mitten",
+        "out": "Avvikare"
+      },
+      "point": "Punkt {n}",
+      "step_back": "En GPS-punkt bakåt",
+      "step_on": "En GPS-punkt framåt",
+      "step_hint": "‹ och › flyttar exakt en GPS-punkt. Tryck på värdet för att ange sträcka, tid eller klockslag.",
+      "mid_hint": "Skär ut en bit i mitten, till exempel bussresan däremellan. Dess sträcka och tid räknas då inte med.",
+      "hole_first": "Skär ut en bit",
+      "hole_more": "Skär ut en bit till",
+      "unchanged": "inget ändrat ännu",
+      "out": {
+        "at": "vid {v}",
+        "sure": "{m} vid sidan av och tillbaka, på {s} s",
+        "unsure": "{m} vid sidan av – osäkert, kan vara en kort avstickare",
+        "show": "Visa på kartan",
+        "found": "Möjliga avvikare: {n}",
+        "none": "Inga avvikare hittades",
+        "hint": "Bara det förkryssade tas bort. Alla andra punkter lämnas som de är.",
+        "gone": "tas bort",
+        "after": "linjen efteråt",
+        "own": "Ta bort en punkt själv",
+        "own_hint": "Zooma in på kartan och tryck på punkten.",
+        "own_undo": "Återställ den senaste ({n})",
+        "remove": "Ta bort punkt"
+      },
+      "changes": {
+        "title": "Dina ändringar",
+        "from": "Börjar vid {v}",
+        "to": "Slutar vid {v}",
+        "hole": "{a} till {b} bortskuret",
+        "out": "Avvikare vid {v}",
+        "outs": "{n} avvikare borttagna",
+        "hand": "Punkt vid {v} borttagen",
+        "hands": "{n} punkter borttagna av dig",
+        "join": "Tillagd: {name}"
+      },
+      "join_hint": "Gör två inspelningar till en, till exempel om du startade om på vägen.",
+      "enter": {
+        "title": "{name}: var exakt?",
+        "text": "Fyll i det du vet. De andra fälten följer med; närmaste GPS-punkt gäller.",
+        "dist": "Sträcka från start",
+        "time": "Tid från start",
+        "clock": "Klockslag",
+        "point": "GPS-punkt",
+        "of": "av {n}",
+        "done": "Klar"
+      },
+      "discard": {
+        "title": "Kasta ändringarna?",
+        "text": "Turen förblir då som den var.",
+        "stay": "Fortsätt redigera",
+        "yes": "Kasta"
+      },
+      "ask": {
+        "title": "Tillämpa ändringar",
+        "rest": "Vad händer med det bortklippta?",
+        "drop": "Kasta",
+        "keep": "Behåll som egna turer",
+        "mid": "Och snittet i mitten?",
+        "one": "Behåll en tur",
+        "two": "Gör {n} turer",
+        "save": "Spara"
+      }
     }
   },
   "entdecken": {
@@ -4889,7 +4964,11 @@
     },
     "changes": {
       "3.2.1": [
-        "Åtgärdat: Mappsynkroniseringen hängde sig när enheten inte svarade för en fil – nu går det ändå att koppla från och byta mapp, och WMap anger filen"
+        "Åtgärdat: Mappsynkroniseringen hängde sig när enheten inte svarade för en fil – nu går det ändå att koppla från och byta mapp, och WMap anger filen",
+        "Inspelade turer är städade: tid, tempo och varv visar värdet i rörelse och med liten text det med pauser; bara fyra knappar, resten finns under ”Mer”",
+        "Varv även per 10 km, efter tid (5 minuter till 1 timme) och med valbara kolumner",
+        "Ny beskärning: klipp ändarna, skär ut bitar i mitten och ta bort GPS-avvikare – allt tillsammans, exakt på punkten och med ångra för varje steg",
+        "Rättning: diagrammets tooltip visade inte alltid alla kurvor och blev kvar efter tryck"
       ],
       "3.2.0": [
         "Sök buss- och tåglinjer, till exempel ”Göttingen Bus 154”, ”Darmstadt Bus L” eller ”Prag Tram 22”: Kartan hoppar dit direkt, högst upp byter du riktning och väljer mål eller väg om linjen har flera; under står nästa avgångar från din hållplats, även de följande dagarna. Tryck på en avgång för att se hela resan",

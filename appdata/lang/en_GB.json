@@ -1692,9 +1692,11 @@
       "hr": "Heart rate",
       "cad": "Cadence",
       "pow": "Power",
-      "label": "Chart",
       "mean": "Average",
-      "max": "Maximum"
+      "max": "Maximum",
+      "title": "Chart",
+      "min": "Lowest",
+      "after": "after {time}"
     },
     "track": {
       "fetching": "Fetching the tour from the folder …",
@@ -1737,7 +1739,8 @@
       "watt": "{v} W",
       "avg_pow": "Avg. power",
       "time": "Duration",
-      "down": "Descent"
+      "down": "Descent",
+      "moving_pauses": "moving / with breaks"
     },
     "look": {
       "title": "Type, colour and display",
@@ -1771,7 +1774,10 @@
       "as_plan": "Open as plan",
       "share_title": "Share the recording as a link – with times, pace and, if you wish, heart rate &amp; co.",
       "share": "Share",
-      "compare_title": "Compare with other recordings – tick them in the list"
+      "compare_title": "Compare with other recordings – tick them in the list",
+      "more": "More",
+      "compare": "Compare with another tour",
+      "download_as": "Download (GPX, FIT)"
     },
     "laps": {
       "fastest": "fastest",
@@ -1782,8 +1788,18 @@
       "head": {
         "lap": "Lap",
         "time": "Time",
-        "pace": "Pace"
-      }
+        "sum": "Total time"
+      },
+      "per": "every {v}",
+      "of_watch": "Watch laps",
+      "columns": "Columns",
+      "by_dist": "By distance",
+      "by_time": "By time",
+      "units": "Units: {units}.",
+      "units_change": "Change in settings",
+      "too_long": "The tour is shorter than two of these laps – choose a smaller split.",
+      "note_pauses": "Small, after the slash: including breaks. Laps without a break show one value.",
+      "note_marks": "{fast} fastest lap, {slow} slowest lap – based on moving time."
     },
     "file_default": "track",
     "delete": {
@@ -1832,31 +1848,22 @@
       "flat": "Flat (under 3 %)",
       "up": "Uphill",
       "steep": "Steep (12 % and up)",
-      "down": "Downhill"
+      "down": "Downhill",
+      "on_map": "Line colour on the map"
     },
     "edit": {
       "button": "Trim",
-      "button_title": "Trim start and end, split, join",
+      "button_title": "Trim the ends, cut out a middle section, remove GPS outliers",
       "title": "Trim",
       "from": "Start",
       "to": "End",
-      "split": "Split at handle",
-      "join": "Join with track",
-      "smooth": "Remove GPS jumps",
+      "join": "Attach another tour",
       "apply": "Apply",
       "instead": "was {v}",
-      "duration": "Duration",
-      "mean": "Avg moving",
-      "hint": "Drag the handles to where the track should start and end.",
-      "cut_note": "The grey part is removed",
-      "split_note": "Each part becomes its own tour",
-      "smoothed": "{n} jumps removed",
-      "smooth_none": "No GPS jumps found",
-      "joined": "Joined with {names}",
-      "join_title": "Join with which track?",
-      "join_text": "Both become one track. The other one is no longer listed separately.",
-      "join_none": "No track before or after on the same day",
-      "join_failed": "This track cannot be joined – it overlaps in time or is unavailable",
+      "join_title": "Which tour to attach?",
+      "join_text": "Both become one tour. The other one is then no longer listed separately.",
+      "join_none": "No tour within a day before or after",
+      "join_failed": "This tour cannot be attached – it overlaps in time or is not available",
       "too_short": "Too short – at least 200 m must remain",
       "no_times": "This needs times in the recording",
       "part_name": "{name} – part {n}",
@@ -1866,7 +1873,75 @@
       "restore": "Restore original",
       "restore_title": "Restore the original?",
       "restore_text": "The track looks as it did before trimming. Split parts disappear, joined tracks are separate again.",
-      "restored": "Original restored"
+      "restored": "Original restored",
+      "hole_from": "From",
+      "hole_to": "To",
+      "tabs": {
+        "ends": "Ends",
+        "mid": "Middle",
+        "out": "Outliers"
+      },
+      "point": "Point {n}",
+      "step_back": "Back one GPS point",
+      "step_on": "Forward one GPS point",
+      "step_hint": "‹ and › move exactly one GPS point. Tap the value to enter distance, time or time of day.",
+      "mid_hint": "Cut a section out of the middle, for example the bus ride in between. Its distance and time no longer count.",
+      "hole_first": "Cut out a section",
+      "hole_more": "Cut out another section",
+      "unchanged": "nothing changed yet",
+      "out": {
+        "at": "at {v}",
+        "sure": "{m} off and back, in {s} s",
+        "unsure": "{m} off – unsure, could be a short detour",
+        "show": "Show on the map",
+        "found": "Possible outliers: {n}",
+        "none": "No outliers found",
+        "hint": "Only what is ticked gets removed. All other points stay as they are.",
+        "gone": "is removed",
+        "after": "the line afterwards",
+        "own": "Remove a point yourself",
+        "own_hint": "Zoom into the map and tap the point.",
+        "own_undo": "Restore the last one ({n})",
+        "remove": "Remove point"
+      },
+      "changes": {
+        "title": "Your changes",
+        "from": "Starts at {v}",
+        "to": "Ends at {v}",
+        "hole": "{a} to {b} cut out",
+        "out": "Outlier at {v}",
+        "outs": "{n} outliers removed",
+        "hand": "Point at {v} removed",
+        "hands": "{n} points removed by you",
+        "join": "Attached: {name}"
+      },
+      "join_hint": "Turns two recordings into one, for example if you restarted on the way.",
+      "enter": {
+        "title": "{name}: where exactly?",
+        "text": "Enter what you know. The other fields follow; the nearest GPS point applies.",
+        "dist": "Distance from start",
+        "time": "Time from start",
+        "clock": "Time of day",
+        "point": "GPS point",
+        "of": "of {n}",
+        "done": "Done"
+      },
+      "discard": {
+        "title": "Discard changes?",
+        "text": "The tour then stays as it was.",
+        "stay": "Keep editing",
+        "yes": "Discard"
+      },
+      "ask": {
+        "title": "Apply changes",
+        "rest": "What happens to the parts cut off?",
+        "drop": "Discard",
+        "keep": "Keep as separate tours",
+        "mid": "And the cut in the middle?",
+        "one": "Keep one tour",
+        "two": "Make {n} tours",
+        "save": "Save"
+      }
     }
   },
   "entdecken": {
@@ -4960,7 +5035,11 @@
     },
     "changes": {
       "3.2.1": [
-        "Fix: Folder sync got stuck when the device didn’t respond for a file – disconnecting and changing the folder now work anyway, and WMap names the file"
+        "Fix: Folder sync got stuck when the device didn’t respond for a file – disconnecting and changing the folder now work anyway, and WMap names the file",
+        "Recorded tours tidied up: time, pace and laps show the moving value with the value including breaks in small print, and only four buttons remain – the rest is under “More”",
+        "Laps also every 10 km, by time (5 minutes to 1 hour) and with columns you choose",
+        "New trimming: cut the ends, remove sections from the middle and delete GPS outliers – all together, to the exact point, each step reversible",
+        "Fix: the chart tooltip did not always show all curves and stayed open after tapping"
       ],
       "3.2.0": [
         "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",

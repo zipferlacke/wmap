@@ -1305,7 +1305,7 @@ function tourRemoveQuiet(id) {
 const SETTINGS = [
   'wmap.theme', 'wmap.nav.zoom', 'wmap.nav.3d', 'wmap.voice', 'wmap.muted', 'wmap.offline', 'wmap.datasaver',
   'wmap.contribute', 'wmap.osm.anon', 'wmap.history', 'wmap.routePrefs', 'wmap.profile', 'wmap.myname',
-  'wmap.lapsize', 'wmap.chart', 'wmap.tankerkoenig', 'wmap.units', 'wmap.clock',
+  'wmap.lapsize', 'wmap.lapcols', 'wmap.chart', 'wmap.tankerkoenig', 'wmap.units', 'wmap.clock',
 ];
 
 function snapshot() {

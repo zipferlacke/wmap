@@ -1,4 +1,4 @@
-"""Weg mit Puls und Frequenz: Diagramm-Reihen frei kombinierbar (Chip schaltet dazu/weg, je Reihe eine Skala), Diagramm im Vollbild, Runden (1/2/5 km), schnellste/langsamste, GPX mit Messwerten; Tooltip bei Berührung nach dem Scrollen."""
+"""Weg mit Puls und Frequenz: Kurven an ihren Chips ein- und ausschalten, Werte je Kurve darunter, Vollbild, Runden nach Strecke, Zeit und Uhr, mit und ohne Pausen, schnellste/langsamste, GPX mit Messwerten; Tooltip bei Berührung nach dem Scrollen."""
 import sys
 import time
 from common import Browser
@@ -45,32 +45,27 @@ with Browser(width=420, height=900, touch=True) as b:
     print('ok    ' if f and f['start'] and f['end'] and f['km'] and f['hr'][0] == f['hr'][1] and abs(f['cad'][0] - f['cad'][1]) <= 1 and f['marks'] == [600, 1500] and f['sport'] == 'rowing' else 'FALSCH', 'FIT schreiben und lesen: Start, Ende, Länge, Puls, Frequenz, Runden und Art stimmen')
     print('ok    ' if isinstance(made, dict) and made['linkMarks'] == [600, 1500] and made['gpxMarks'] == [600, 1500] else 'FALSCH', 'Runden der Uhr gehen im geteilten Link und in der GPX-Datei mit')
     b.open('wege.html?id=wtest1', wait=5)
-    tabs = b.js("return [...document.querySelectorAll('.weg-chart-tabs .chip')].map(c => c.innerText.trim() + (c.getAttribute('aria-pressed') === 'true' ? ' *' : ''))")
-    print('Diagramme:', tabs)
-    print('ok    ' if tabs and all(x.endswith(' *') for x in tabs) else 'FALSCH', 'Ohne eigene Wahl alle Reihen in einem Diagramm')
-    b.js("localStorage.setItem('wmap.chart', JSON.stringify(['ele']))")
-    b.open('wege.html?id=wtest1', wait=5)
-    # Chips schalten Reihen dazu und weg – mindestens eine bleibt; der Titel nennt, was gezeigt wird
-    b.js("localStorage.setItem('wmap.chart', JSON.stringify(['ele'])); document.querySelector('[data-chart=speed]').click(); document.querySelector('[data-chart=speed]').click()")
-    shown = []
-    for kind in ['hr', 'ele', 'speed', 'hr', 'cad', 'speed', 'cad']:
-        b.js(f"document.querySelector('[data-chart={kind}]').click()")
-        time.sleep(.4)
-        shown.append(b.js("return [document.querySelector('.elevation .elev-mountain')?.title, [...document.querySelectorAll('.weg-chart-tabs [aria-pressed=true]')].map(c => c.dataset.chart).join('+'), document.querySelectorAll('.elevation .dg_chip, .elevation [class*=chip]').length]"))
-    print('Kombiniert:', shown)
-    want = [['Höhe + Puls', 'ele+hr'], ['Puls', 'hr'], ['Puls + Tempo', 'speed+hr'], ['Tempo', 'speed'], ['Tempo + Schrittfrequenz', 'speed+cad'], ['Schrittfrequenz', 'cad'], ['Schrittfrequenz', 'cad']]
-    for name, ok in {
-        'Reihen kombinieren: Puls zur Höhe, Höhe weg, Tempo dazu …, die letzte bleibt': [x[:2] for x in shown] == want,
-        'Zwei Reihen: je ein Chip mit dem Durchschnitt in ihrer Farbe': shown[2][2] >= 2,
-    }.items():
-        print('ok    ' if ok else 'FALSCH', name)
+    ITEMS = "return [...document.querySelectorAll('.elevation .dg_item, dialog.dg_fs .dg_item')].map((c) => c.dataset.key + (c.getAttribute('aria-pressed') === 'true' ? ' *' : ''))"
+    ROWS = "return [...document.querySelectorAll('.dg_data_bottom .dg_row')].map((r) => r.querySelector('.dg_row_icon').title + ': ' + r.querySelectorAll('.dg_chip').length)"
+    def ok(name, c, more=''):
+        print('ok    ' if c else 'FALSCH', name, '' if c else more)
+        if not c: b.errors.append(name)
+    tabs = b.js(ITEMS)
+    print('Kurven:', tabs)
+    ok('ohne eigene Wahl alle Kurven in einem Diagramm', len(tabs) >= 3 and all(x.endswith(' *') for x in tabs), tabs)
+    click = lambda k: (b.js("[...document.querySelectorAll('.dg_item')].find((x) => x.dataset.key === arguments[0]).click()", k), time.sleep(.4))
+    stored = lambda: b.js("return JSON.parse(localStorage.getItem('wmap.chart'))")
+    click('cad'); click('ele') if 'ele *' in tabs else None
+    ok('ausgeblendet: Zeile mit den Werten geht mit, Wahl gemerkt', b.js(ROWS) == ['Tempo: 3', 'Puls: 3'] and 'cad' not in stored() and 'speed' in stored(), [b.js(ROWS), stored()])
+    click('hr'); click('speed')
+    ok('die letzte Kurve bleibt', 'speed *' in b.js(ITEMS), b.js(ITEMS))
     b.shot('weg-diagramm')
-    # Vollbild: dasselbe Diagramm im Dialog, die Umschalter ziehen mit; zu per Knopf und per Esc, danach wieder zu öffnen
-    state = "const d = document.querySelector('dialog.dg_fs'), bar = document.querySelector('.weg-chart-tabs'); return [!!d?.open, !!bar?.closest('dialog.dg_fs'), [...(bar?.querySelectorAll('[aria-pressed=true]') ?? [])].map(c => c.dataset.chart).join('+'), document.querySelector('.dg_fsbtn')?.title, document.querySelector('.elev-mountain')?.title, document.querySelector('.elevation').offsetHeight > 400]"
+    # Vollbild: dasselbe Diagramm im Dialog, die Chips sind dabei; zu per Knopf und per Esc, danach wieder zu öffnen
+    state = "const d = document.querySelector('dialog.dg_fs'); return [!!d?.open, !!d?.querySelector('.dg_item'), document.querySelector('.dg_canvas').offsetHeight > 400]"
     b.js("document.querySelector('.elevation .dg_fsbtn').click()"); time.sleep(1)
     full = b.js(state)
-    b.js("document.querySelector('dialog.dg_fs [data-chart=hr]').click()"); time.sleep(1)
-    switched = b.js(state)
+    click('hr')
+    switched = b.js(ROWS)
     b.shot('weg-diagramm-vollbild')
     b.js("document.querySelector('dialog.dg_fs .dg_fsbtn').click()"); time.sleep(1)
     closed = b.js(state)
@@ -78,36 +73,51 @@ with Browser(width=420, height=900, touch=True) as b:
     again = b.js(state)
     b.js("document.querySelector('dialog.dg_fs').close()"); time.sleep(1)
     esc = b.js(state)
-    print('Vollbild:', full, switched, closed, again, esc)
-    for name, ok in {
-        'Vollbild: Diagramm füllt den Dialog, Umschalter sind dabei': full == [True, True, 'cad', 'Vollbild verlassen', 'Schrittfrequenz', True],
-        'Vollbild: Puls dazu, Knopf bleibt „verlassen“': switched == [True, True, 'hr+cad', 'Vollbild verlassen', 'Schrittfrequenz + Puls', True],
-        'Vollbild: zu per Knopf – Diagramm und Umschalter zurück im Blatt, Auswahl bleibt': closed == [False, False, 'hr+cad', 'Vollbild', 'Schrittfrequenz + Puls', False],
-        'Vollbild: geht danach wieder auf, zu per Esc': again[:2] == [True, True] and esc == closed,
-    }.items():
-        print('ok    ' if ok else 'FALSCH', name)
+    ok('Vollbild: füllt den Dialog, Chips sind dabei', full == [True, True, True], full)
+    ok('Vollbild: Puls dazu, Auswahl bleibt danach', switched == ['Tempo: 3', 'Puls: 3'] and b.js(ROWS) == switched, switched)
+    ok('Vollbild: zu per Knopf und per Esc, geht wieder auf', closed[0] is False and again[0] is True and esc[0] is False, [closed, again, esc])
     # Tooltip bei Berührung, dazwischen gescrollt: steht direkt über dem Diagramm, die Seite wird nicht größer
     tips = []
     for block in ['end', 'center', 'start']:
         b.js("document.querySelector('.dg_canvas').scrollIntoView({block: arguments[0]})", block); time.sleep(.4)
         b.js(TOUCH, ['touchstart', 'touchmove']); time.sleep(.8)
         tips.append(b.js("""const tip = [...document.querySelectorAll('div')].find((d) => /z-index: 9999999/.test(d.style.cssText));
-          const r = tip?.getBoundingClientRect(), dg = document.querySelector('.elevation').getBoundingClientRect(), e = document.documentElement;
+          window.__tip = tip?.innerText; const r = tip?.getBoundingClientRect(), dg = document.querySelector('.elevation').getBoundingClientRect(), e = document.documentElement;
           return r ? [Math.round(dg.top - r.bottom), e.scrollWidth - e.clientWidth, e.scrollHeight - e.clientHeight] : null"""))
         b.js(TOUCH, ['touchend']); time.sleep(.3)
     print('Tooltip bei Berührung (Abstand zum Diagramm, Überstand rechts, unten):', tips)
-    print('ok    ' if all(t and 0 <= t[0] <= 10 and t[1:] == [0, 0] for t in tips) else 'FALSCH', 'Tooltip bei Berührung: direkt über dem Diagramm, auch nach dem Scrollen; nichts lässt sich schieben')
-    b.js("document.querySelector('[data-lap-size=watch]').click()")
-    watch = b.js("return [[...document.querySelectorAll('[data-lap-size]')].map(c => c.innerText.trim()), [...document.querySelectorAll('.laps-table tbody tr')].map(r => r.innerText.replace(/\\s+/g, ' ').split(' ').slice(0, 4).join(' '))]")
-    print('Runden der Uhr:', watch)
-    for name, ok in {
-        'Runden der Uhr: Auswahl „Uhr“ steht vorn, drei Runden mit Strecke und Zeit (10:00, 15:00, Rest)': watch[0][0] == 'Uhr' and len(watch[1]) == 3 and '10:00' in watch[1][0] and '15:00' in watch[1][1] and 'km' in watch[1][0],
-    }.items():
-        print('ok    ' if ok else 'FALSCH', name)
+    ok( 'Tooltip bei Berührung: direkt über dem Diagramm, auch nach dem Scrollen; nichts lässt sich schieben', all(t and 0 <= t[0] <= 10 and t[1:] == [0, 0] for t in tips), tips)
+    ok('Tooltip nennt alle sichtbaren Kurven', all(x in (b.js("return window.__tip") or '') for x in ('Tempo', 'Puls', 'nach ')), b.js("return window.__tip"))
+    b.js("window.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }))"); time.sleep(.6)
+    ok('Tippen daneben: Tooltip weg', b.js("return [...document.querySelectorAll('.dg_tips > div')].every((d) => d.style.visibility === 'hidden' || getComputedStyle(d).opacity < .1 || !d.innerText)"))
+    TABLE = "return [...document.querySelectorAll('.laps-table tbody tr')].map((r) => r.className + '|' + [...r.cells].map((c) => c.textContent.replace(/\\s+/g, ' ').trim()).join('|'))"
+    pick = lambda x: (b.js("document.querySelector('[data-lap-size=\"' + arguments[0] + '\"]').click()", str(x)), time.sleep(.2))
+    pick('watch')
+    watch = b.js(TABLE)
+    ok('Runden der Uhr: drei Runden (10:00, 15:00, Rest)', len(watch) == 3 and '10:00' in watch[0] and '15:00' in watch[1] and 'km' in watch[0], watch)
     for size in [1000, 2000, 5000]:
-        b.js(f"document.querySelector('[data-lap-size=\"{size}\"]').click()")
-        rows = b.js("return [...document.querySelectorAll('.laps-table tbody tr')].map(r => r.className + ': ' + r.innerText.replace(/\\s+/g, ' '))")
-        print(f'Runden {size // 1000} km:', rows)
+        pick(size)
+        print(f'Runden {size // 1000} km:', b.js(TABLE))
+    pick('t600')
+    timed = b.js(TABLE)
+    ok('Runden nach Zeit: je 10 min mit Strecke', len(timed) >= 3 and all('km' in x or ' m' in x for x in timed), timed)
+    # Pausen: Zeit in Bewegung, dahinter mit Pausen; eine Lücke zählt gar nicht
+    calc = b.d.execute_async_script("""const done = arguments[0]; (async () => {
+      const { buildTrack, trackGpx, parseGpx, elapsed } = await import('./js/data/tracks.js'); const { laps } = await import('./js/data/track-stats.js');
+      const pts = []; let x = 9.9, ms = Date.UTC(2026, 5, 1, 8);
+      for (let i = 0; i <= 200; i += 1) { pts.push([x, 51.5, ms, 120, 0, 0]); if (i === 50) for (let k = 0; k < 18; k += 1) { ms += 10000; pts.push([x, 51.5, ms, 90, 0, 0]); } x += 30 / 69350; ms += 10000; }
+      const t = buildTrack(pts, { kind: 'rec', profile: 'foot', name: 'P', keepAll: true });
+      const g = pts.map((p) => p.slice()); const cut = [...g.slice(0, 100), ...g.slice(140)]; cut[100][6] = 1;
+      const h = buildTrack(cut, { kind: 'rec', profile: 'foot', name: 'L', keepAll: true }), back = parseGpx(trackGpx({ ...h, id: 'x' }))[0];
+      const r = laps(t, 1000), q = laps(h, 1000);
+      return { pause: r.list.map((l) => [Math.round(l.time), Math.round(l.total)]), pauses: r.pauses, gap: [h.gaps, h.length, h.moving, elapsed(h), Math.round(q.list.at(-1).sumTotal)], back: [back.gaps, back.length, back.moving] };
+    })().then(done, (e) => done(String(e)))""")
+    ok('Pause in der zweiten Runde: 5:33 in Bewegung, 8:33 mit Pause', isinstance(calc, dict) and calc['pauses'] and any(b_ - a_ >= 175 for a_, b_ in calc['pause']) and all(320 <= a_ <= 345 for a_, _ in calc['pause'][:5]), calc)
+    ok('Lücke zählt nicht mit – Strecke, Zeit, Runden – und übersteht die GPX-Datei', isinstance(calc, dict) and calc['gap'][0] == [100] and calc['gap'][3] == calc['gap'][4] and calc['back'] == calc['gap'][:3], calc)
+    pick(1000)
+    b.js("document.querySelector('[data-lap-col=hrMax]').click()")
+    ok('Spalten wählbar und gemerkt', b.js("return [!!document.querySelector('.laps-table [data-col=hrMax]'), JSON.parse(localStorage.getItem('wmap.lapcols')).includes('hrMax')]") == [True, True])
+    ok('unter der Tabelle: schnellste und langsamste erklärt', 'schnellste' in b.js("return document.querySelector('.laps-note').textContent") and 'langsamste' in b.js("return document.querySelector('.laps-note').textContent"))
     b.js("document.querySelector('[data-lap-size=\"1000\"]').click()")
     b.js("document.querySelector('.laps-table tr.fast').click()")
     import time; time.sleep(1)

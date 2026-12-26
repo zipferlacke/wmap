@@ -206,6 +206,14 @@ export const speedUnit = () => (imperial() ? units().mph : units().kmh);
 /** Tempo aus m/s mit Einheit: „23,4 km/h“ bzw. „14.5 mph“ */
 export const fmtSpeed = (mps, decimals = 1) => `${nf(speedOf(mps), decimals)} ${speedUnit()}`;
 
+/** „5:12“ bzw. „1:02:03“ */
+export function fmtSpan(sec) {
+  const s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`;
+}
+/** Tempo aus m/s als Zeit je Strecke (`pace`: { per, unit } aus data/track-look.js paceOf) – oder ohne: km/h bzw. mph */
+export const fmtTempo = (pace, mps) => (!(mps > 0) ? '–' : pace ? `${fmtSpan(pace.per / mps)} ${pace.unit}` : fmtSpeed(mps));
+
 export function fmtDuration(s) {
   const u = units();
   const min = Math.round(s / 60);

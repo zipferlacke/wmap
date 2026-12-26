@@ -165,7 +165,7 @@ const CARD = ['id', 'kind', 'profile', 'name', 'nameAuto', 'tags', 'from', 'to',
 
 /** Weg → Karteikarte. `fhash`: Fingerabdruck der Datei, die alles enthält */
 export function stubOf(t, fhash) {
-  const { times: _t, hr: _h, cad: _c, pow: _p, ...card } = t;
+  const { times: _t, hr: _h, cad: _c, pow: _p, gaps: _g, ...card } = t;
   const coords = trackCoords(t);
   return {
     ...card, shape: encodePolyline(simplifyTo(coords, STUB_POINTS), 5), stub: true, fhash, n: coords.length,
@@ -241,12 +241,14 @@ export function buildTrack(points, { kind, profile, name, from = '', to = '', ke
   if (points.length < 2) return null;
   let length = 0, moving = 0, top = 0;
   for (let i = 1; i < points.length; i += 1) {
+    // Lücke vor diesem Punkt (aus der Mitte etwas herausgeschnitten): Strecke und Zeit dazwischen zählen nicht
+    if (points[i][6]) continue;
     const d = distance(points[i - 1], points[i]);
     const dt = (points[i][2] - points[i - 1][2]) / 1000;
     length += d;
     if (dt > 0 && dt < 120 && d / dt > 0.5) moving += dt;
     // Spitzen über 3 Punkte glätten – ein GPS-Sprung ist kein Tempo
-    if (i >= 3) {
+    if (i >= 3 && !points[i - 1][6] && !points[i - 2][6]) {
       const span = (points[i][2] - points[i - 3][2]) / 1000;
       if (span > 2) top = Math.max(top, (distance(points[i - 3], points[i - 2]) + distance(points[i - 2], points[i - 1]) + d) / span);
     }
@@ -255,6 +257,7 @@ export function buildTrack(points, { kind, profile, name, from = '', to = '', ke
   const kept = keepAll ? points : keepEvery(points, simplify(points, TOLERANCE[profile] ?? 3),
     points.some((p) => p[3] > 0 || p[4] > 0 || p[5] > 0) ? 30000 : 60000);
   const t0 = points[0][2];
+  const gaps = kept.flatMap((p, i) => (p[6] && i ? [i] : []));
   return {
     id: `w${t0.toString(36)}${Math.random().toString(36).slice(2, 5)}`,
     kind, profile, name, from, to,
@@ -262,6 +265,8 @@ export function buildTrack(points, { kind, profile, name, from = '', to = '', ke
     length: Math.round(length), moving: Math.round(moving), top: Math.round(top * 10) / 10,
     shape: encodePolyline(kept.map(([x, y]) => [x, y]), 5),
     times: kept.map((p) => Math.round((p[2] - t0) / 1000)),
+    // Lücken: Nummer des ersten Punkts danach
+    ...(gaps.length ? { gaps } : {}),
     // Puls, Frequenz, Leistung (GPX-Erweiterungen) – nur, wenn es welche gibt
     ...perPoint(kept, 3, 'hr'), ...perPoint(kept, 4, 'cad'), ...perPoint(kept, 5, 'pow'),
     bbox: bbox(kept).map((v) => +v.toFixed(5)),
@@ -553,6 +558,8 @@ export function parseGpx(text, profile = null) {
       const marks = (attr('marks') ?? '').split(',').map(Number).filter((x) => Number.isFinite(x) && x > 0);
       if (marks.length) one = { ...one, marks };
       // Gemessenes nur, wenn die Datei noch die Punkte hat, zu denen die Werte gehören
+      const gaps = (attr('gaps') ?? '').split(',').map(Number).filter((x) => Number.isInteger(x) && x > 0 && x < points.length);
+      if (num('points') === points.length && gaps.length) one = { ...one, gaps };
       if (num('points') === points.length) one = { ...one, length: num('length') ?? one.length, moving: num('moving') ?? one.moving, top: num('top') ?? one.top };
     }
     out.push(health ? { ...one, source: { ...one.source, health } } : one);
@@ -571,7 +578,8 @@ export function trackGpx(track) {
     const pw = track.pow?.[i] > 0 ? `<power>${track.pow[i]}</power>` : '';
     return tpx || pw ? `<extensions>${pw}${tpx ? `<gpxtpx:TrackPointExtension>${tpx}</gpxtpx:TrackPointExtension>` : ''}</extensions>` : '';
   };
-  const pts = coords.map(([lon, lat], i) => `      <trkpt lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"><time>${new Date(track.start + (track.times?.[i] ?? 0) * 1000).toISOString()}</time>${ext(i)}</trkpt>`).join('\n');
+  // Nach einer Lücke ein neuer Abschnitt – so verbinden auch andere Programme die Enden nicht
+  const pts = coords.map(([lon, lat], i) => `${track.gaps?.includes(i) ? '    </trkseg>\n    <trkseg>\n' : ''}      <trkpt lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"><time>${new Date(track.start + (track.times?.[i] ?? 0) * 1000).toISOString()}</time>${ext(i)}</trkpt>`).join('\n');
   // Die Datei enthält nur die vereinfachten Punkte: was aus allen gemessen
   // wurde (Strecke, Zeit in Bewegung, Spitze) und woher der Weg kommt, steht
   // daneben – sonst wäre er auf dem nächsten Gerät kürzer und nur noch „GPX“
@@ -581,7 +589,9 @@ export function trackGpx(track) {
     // Tags („Rennen|Vorbereitung“) und der Name, den WMap vergeben hat (data/auto-name.js)
     tags: track.tags?.length ? track.tags.join('|') : undefined, nameAuto: typeof track.nameAuto === 'string' ? track.nameAuto : undefined,
     // Runden der Uhr: Sekunden ab Start, an denen eine Runde endete
-    marks: track.marks?.length ? track.marks.join(',') : undefined };
+    marks: track.marks?.length ? track.marks.join(',') : undefined,
+    // Lücken: Nummer des ersten Punkts danach
+    gaps: track.gaps?.length ? track.gaps.join(',') : undefined };
   const own = `<extensions><wmap:track ${Object.entries(attrs).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => `${k}="${esc(v)}"`).join(' ')}/></extensions>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="WMap" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" xmlns:wmap="https://app.wuefl.de/wmap/gpx">
@@ -625,6 +635,17 @@ export function guessProfile(t) {
 
 /** Ende eines Wegs in ms (ältere Wege haben kein `end`) */
 export const trackEnd = (t) => t.end ?? t.start + (t.times?.at(-1) ?? 0) * 1000;
+
+/** Dauer mit Pausen in Sekunden – ohne das, was aus der Mitte herausgeschnitten ist */
+export const elapsed = (t) => (trackEnd(t) - t.start) / 1000 - (t.times ? (t.gaps ?? []).reduce((a, g) => a + (t.times[g] - t.times[g - 1] || 0), 0) : 0);
+
+/** Verlauf für die Karte: über Lücken geht keine Linie */
+export function trackGeometry(t) {
+  const c = trackCoords(t);
+  if (!t.gaps?.length || t.stub) return { type: 'LineString', coordinates: c };
+  const edges = [0, ...t.gaps, c.length];
+  return { type: 'MultiLineString', coordinates: edges.slice(1).map((e, i) => c.slice(edges[i], e)).filter((p) => p.length > 1) };
+}
 
 /**
  * Derselbe Weg schon da? – dieselbe Aufzeichnung, gegen doppelte Importe:

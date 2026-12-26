@@ -1792,9 +1792,11 @@
       "hr": "Tętno",
       "cad": "Kadencja",
       "pow": "Moc",
-      "label": "Wykres",
       "mean": "Średnia",
-      "max": "Wartość maks."
+      "max": "Wartość maks.",
+      "title": "Przebieg",
+      "min": "Najniższa wartość",
+      "after": "po {time}"
     },
     "track": {
       "fetching": "Pobieram trasę z folderu …",
@@ -1839,7 +1841,8 @@
       "watt": "{v} W",
       "avg_pow": "Śr. moc",
       "time": "Czas",
-      "down": "Zejście"
+      "down": "Zejście",
+      "moving_pauses": "w ruchu / z przerwami"
     },
     "look": {
       "title": "Rodzaj, kolor i wyświetlanie",
@@ -1873,7 +1876,10 @@
       "as_plan": "Otwórz jako plan",
       "share_title": "Udostępnij nagranie jako link – z czasami, tempem i na życzenie z tętnem &amp; spółką",
       "share": "Udostępnij",
-      "compare_title": "Porównaj z innymi nagraniami – zaznacz na liście"
+      "compare_title": "Porównaj z innymi nagraniami – zaznacz na liście",
+      "more": "Więcej",
+      "compare": "Porównaj z inną trasą",
+      "download_as": "Pobierz (GPX, FIT)"
     },
     "laps": {
       "fastest": "najszybsze",
@@ -1884,8 +1890,18 @@
       "head": {
         "lap": "Okrążenie",
         "time": "Czas",
-        "pace": "Tempo"
-      }
+        "sum": "Czas łączny"
+      },
+      "per": "co {v}",
+      "of_watch": "Okrążenia z zegarka",
+      "columns": "Kolumny",
+      "by_dist": "Według dystansu",
+      "by_time": "Według czasu",
+      "units": "Jednostki: {units}.",
+      "units_change": "Zmień w ustawieniach",
+      "too_long": "Trasa jest krótsza niż dwa takie okrążenia – wybierz mniejszy podział.",
+      "note_pauses": "Małym drukiem po ukośniku: z przerwami. Bez przerwy w okrążeniu jest tylko jedna wartość.",
+      "note_marks": "{fast} najszybsze okrążenie, {slow} najwolniejsze – liczone w ruchu."
     },
     "file_default": "trasa",
     "delete": {
@@ -1936,31 +1952,22 @@
       "flat": "Płasko (poniżej 3 %)",
       "up": "Pod górę",
       "steep": "Stromo (od 12 %)",
-      "down": "W dół"
+      "down": "W dół",
+      "on_map": "Kolor linii na mapie"
     },
     "edit": {
       "button": "Przytnij",
-      "button_title": "Przytnij początek i koniec, podziel, połącz",
+      "button_title": "Przytnij końce, wytnij fragment ze środka, usuń błędne punkty GPS",
       "title": "Przytnij",
       "from": "Początek",
       "to": "Koniec",
-      "split": "Podziel przy uchwycie",
-      "join": "Połącz z trasą",
-      "smooth": "Usuń skoki GPS",
+      "join": "Dołącz inną trasę",
       "apply": "Zastosuj",
       "instead": "zamiast {v}",
-      "duration": "Czas",
-      "mean": "Śr. w ruchu",
-      "hint": "Przeciągnij uchwyty tam, gdzie trasa ma się zaczynać i kończyć.",
-      "cut_note": "Szara część zostanie usunięta",
-      "split_note": "Każda część stanie się osobną trasą",
-      "smoothed": "usunięto skoki: {n}",
-      "smooth_none": "Nie znaleziono skoków GPS",
-      "joined": "Połączono z: {names}",
-      "join_title": "Z którą trasą połączyć?",
+      "join_title": "Którą trasę dołączyć?",
       "join_text": "Z obu powstanie jedna trasa. Druga nie będzie już osobno na liście.",
       "join_none": "Brak trasy tego samego dnia przed ani po",
-      "join_failed": "Nie można połączyć tej trasy – nakłada się w czasie lub jest niedostępna",
+      "join_failed": "Nie można dołączyć tej trasy – nakłada się w czasie lub jest niedostępna",
       "too_short": "Za krótko – musi zostać co najmniej 200 m",
       "no_times": "Wymaga czasów w nagraniu",
       "part_name": "{name} – część {n}",
@@ -1970,7 +1977,75 @@
       "restore": "Przywróć oryginał",
       "restore_title": "Przywrócić oryginał?",
       "restore_text": "Trasa wygląda jak przed przycięciem. Wydzielone części znikną, połączone trasy znów będą osobno.",
-      "restored": "Przywrócono oryginał"
+      "restored": "Przywrócono oryginał",
+      "hole_from": "Od",
+      "hole_to": "Do",
+      "tabs": {
+        "ends": "Końce",
+        "mid": "Środek",
+        "out": "Błędy GPS"
+      },
+      "point": "Punkt {n}",
+      "step_back": "Jeden punkt GPS wstecz",
+      "step_on": "Jeden punkt GPS do przodu",
+      "step_hint": "‹ i › przesuwają dokładnie o jeden punkt GPS. Dotknij wartości, aby wpisać dystans, czas lub godzinę.",
+      "mid_hint": "Wytnij fragment ze środka, na przykład przejazd autobusem. Jego dystans i czas nie będą liczone.",
+      "hole_first": "Wytnij fragment",
+      "hole_more": "Wytnij kolejny fragment",
+      "unchanged": "brak zmian",
+      "out": {
+        "at": "przy {v}",
+        "sure": "{m} obok i z powrotem, w {s} s",
+        "unsure": "{m} obok – niepewne, może to krótki objazd",
+        "show": "Pokaż na mapie",
+        "found": "Możliwe błędy GPS: {n}",
+        "none": "Nie znaleziono błędów",
+        "hint": "Usunięte zostaną tylko zaznaczone. Pozostałe punkty się nie zmienią.",
+        "gone": "znika",
+        "after": "przebieg linii po zmianie",
+        "own": "Usuń punkt samodzielnie",
+        "own_hint": "Przybliż mapę i dotknij punktu.",
+        "own_undo": "Przywróć ostatni ({n})",
+        "remove": "Usuń punkt"
+      },
+      "changes": {
+        "title": "Twoje zmiany",
+        "from": "Początek od {v}",
+        "to": "Koniec przy {v}",
+        "hole": "{a} do {b} wycięte",
+        "out": "Błąd GPS przy {v}",
+        "outs": "Usunięte błędy GPS: {n}",
+        "hand": "Usunięty punkt przy {v}",
+        "hands": "Punkty usunięte przez ciebie: {n}",
+        "join": "Dołączono: {name}"
+      },
+      "join_hint": "Łączy dwa nagrania w jedno, na przykład gdy zacząłeś od nowa w drodze.",
+      "enter": {
+        "title": "{name}: gdzie dokładnie?",
+        "text": "Wpisz to, co wiesz. Pozostałe pola przeliczą się same; liczy się najbliższy punkt GPS.",
+        "dist": "Dystans od startu",
+        "time": "Czas od startu",
+        "clock": "Godzina",
+        "point": "Punkt GPS",
+        "of": "z {n}",
+        "done": "Gotowe"
+      },
+      "discard": {
+        "title": "Odrzucić zmiany?",
+        "text": "Trasa pozostanie bez zmian.",
+        "stay": "Edytuj dalej",
+        "yes": "Odrzuć"
+      },
+      "ask": {
+        "title": "Zastosuj zmiany",
+        "rest": "Co zrobić z odciętymi fragmentami?",
+        "drop": "Usuń",
+        "keep": "Zachowaj jako osobne trasy",
+        "mid": "A cięcie w środku?",
+        "one": "Zostaw jedną trasę",
+        "two": "Utwórz trasy: {n}",
+        "save": "Zapisz"
+      }
     }
   },
   "entdecken": {
@@ -5071,7 +5146,11 @@
     },
     "changes": {
       "3.2.1": [
-        "Poprawka: synchronizacja folderu zawieszała się, gdy urządzenie nie odpowiadało dla jakiegoś pliku – odłączanie i zmiana folderu działają teraz mimo to, a WMap podaje nazwę pliku"
+        "Poprawka: synchronizacja folderu zawieszała się, gdy urządzenie nie odpowiadało dla jakiegoś pliku – odłączanie i zmiana folderu działają teraz mimo to, a WMap podaje nazwę pliku",
+        "Uporządkowane nagrane trasy: czas, tempo i okrążenia pokazują wartość w ruchu, a małym drukiem z przerwami; tylko cztery przyciski, reszta pod „Więcej”",
+        "Okrążenia także co 10 km, według czasu (od 5 minut do 1 godziny) i z wybieranymi kolumnami",
+        "Nowe przycinanie: końce, fragmenty ze środka i błędne punkty GPS – wszystko razem, co do punktu i z cofaniem każdej zmiany",
+        "Poprawka: dymek na wykresie nie zawsze pokazywał wszystkie krzywe i nie znikał po dotknięciu"
       ],
       "3.2.0": [
         "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",

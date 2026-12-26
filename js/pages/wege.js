@@ -29,9 +29,9 @@
  */
 import { createMap, showHover } from '../map/map.js';
 import { heightsAlong } from '../services/routing.js';
-import { ElevationProfile } from '../ui/elevation.js';
-import { tracks, trackCoords, trackGpx, sameTrack, trackAsTour, hasValues, PROFILE_GROUP } from '../data/tracks.js';
-import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, trackShow, paceOf, cadName, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
+import { ElevationProfile, GREEN } from '../ui/elevation.js';
+import { tracks, trackCoords, trackGpx, sameTrack, trackAsTour, trackGeometry, elapsed, hasValues, PROFILE_GROUP } from '../data/tracks.js';
+import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, trackShow, paceOf, footPace, cadName, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
 import { findDuplicates, choices, combine } from '../data/duplicates.js';
 import { askMerge } from '../ui/merge-ask.js';
 import { readFiles, fileOf } from '../data/import-files.js';
@@ -39,7 +39,7 @@ import { importAsk, importSummary } from '../ui/import-ask.js';
 import { devLog } from '../core/devlog.js';
 import { encodeTrack, decodeTrack, without } from '../data/track-share.js';
 import { tours, shapeOf, coordsOf, encodeShare, toGpx, download, local } from '../data/store.js';
-import { metrics, laps, lapLine } from '../data/track-stats.js';
+import { metrics, laps, lapLine, lineOf, timeAt, PAUSE_MIN } from '../data/track-stats.js';
 import { PROFILES } from '../core/config.js';
 import { ask, toast } from '../ui/dialogs.js';
 import { share, pageUrl, canShareFiles, shareFile } from '../ui/share.js';
@@ -50,8 +50,8 @@ import { folder } from '../data/folder.js';
 import { autoSync } from '../data/auto-sync.js';
 import { mapPage } from '../ui/map-page.js';
 import { carLink, sendToCar } from '../data/car-link.js';
-import { cumulative, pointAt, nearestOnLine, simplifyTo, distance, fmtDistance, fmtDuration, fmtTime, fmtSpeed, speedUnit, esc, bbox, clockFormat } from '../core/geo.js';
-import { speedOf } from '../core/units.js';
+import { cumulative, pointAt, nearestOnLine, simplifyTo, distance, fmtDistance, fmtDuration, fmtTime, fmtSpan, fmtTempo, fmtSpeed, speedUnit, esc, bbox, clockFormat } from '../core/geo.js';
+import { imperial, speedOf, M_PER_FOOT, M_PER_MILE } from '../core/units.js';
 import { connections, places, DEFAULT_LIST, PLACE_KINDS } from '../data/saved.js';
 import { packJson, unpackJson } from '../data/store.js';
 import { legBadge, changesText, transitLegsHtml } from '../ui/transit-legs.js';
@@ -536,7 +536,7 @@ content.addEventListener('click', (e) => {
     if (item) tracks.put({ ...withShown(item, !shownOnMap(item)), updated: Date.now() }).then(load).then(() => { paintGroups(); });
     return;
   }
-  const tk = e.target.closest('[role="tab"]');
+  const tk = e.target.closest('.ent-tabs [role="tab"]');
   if (tk) {
     e.preventDefault();
     if (tk.dataset.tab !== tab) { tab = tk.dataset.tab; showList({ push: true }); fitView(); }
@@ -810,22 +810,24 @@ const top = (a) => { const v = (a ?? []).filter((x) => x > 0); return v.length ?
 
 /** Rundenlänge: gewählt (gemerkt), wenn es sie für die Art gibt – sonst 5 km fürs Rad, 1 km zu Fuß, 500 m auf dem Wasser */
 const lapSize = (tk) => {
-  const all = lapSizes(tk), want = local.get('wmap.lapsize');
-  if (all.includes(want)) return want;
-  const sizes = all.filter((x) => x !== 'watch');
-  return sizes[0] === 1000 && groupKey(tk) !== 'foot' && !paceOf(tk) ? 5000 : sizes[sizes.length > 2 && sizes[0] < 500 ? 1 : 0];
+  const o = lapSizes(tk), want = local.get('wmap.lapsize');
+  if (o.dist.includes(want) || o.time.includes(want) || (want === 'watch' && o.watch)) return want;
+  return o.dist.includes(500) ? 500 : groupKey(tk) === 'foot' || paceOf(tk) ? o.dist[0] : o.dist[2];
 };
-/** „5:12“ bzw. „1:02:03“ */
-const clock = (sec) => {
-  const s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
-  return h ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`;
+/** „1 km“, „500 m“, „2 mi“, „5 min“, „1 h“, „Uhr“ */
+const lapText = (x) => {
+  if (x === 'watch') return t('wege.laps.watch');
+  if (typeof x === 'string') { const min = Number(x.slice(1)) / 60; return min % 60 ? `${min} ${t('common.units.min')}` : `${min / 60} ${t('common.units.h')}`; }
+  if (x % M_PER_MILE === 0) return `${x / M_PER_MILE} ${t('common.units.mi')}`;
+  return x < 1000 ? t('wege.unit.m', { v: x }) : t('wege.unit.km', { v: x / 1000 });
 };
 /** Zu Fuß als Zeit je km, Rudern je 500 m, Schwimmen je 100 m – sonst km/h (track-look.js paceOf) */
-const tempo = (tk, mps) => {
-  if (!mps) return '–';
-  const pace = paceOf(tk);
-  return pace ? `${clock(pace.per / mps)} ${pace.unit}` : fmtSpeed(mps);
-};
+const tempo = (tk, mps) => fmtTempo(paceOf(tk), mps);
+/** Höhe in der eingestellten Einheit */
+const fmtHeight = (m) => (imperial() ? `${Math.round(m / M_PER_FOOT)} ${t('common.units.ft')}` : t('wege.unit.m', { v: Math.round(m) }));
+const num1 = (v) => v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+/** Wert in Bewegung, klein dahinter der mit Pausen – sind sie gleich, nur einer: „5:33 / 6:38“ */
+const pair = (a, b) => (a === b || b == null ? a : `${a} <small class="with-pauses">/ ${b}</small>`);
 
 async function select(id, { push = false } = {}) {
   stopEdit();
@@ -834,6 +836,7 @@ async function select(id, { push = false } = {}) {
   tab = 'wege';
   selected = card;
   heights = null;
+  elevation = null;
   chartScale = 1;
   showLap(null);
   if (push) history.pushState({ wege: 1, id }, '', `./wege.html?id=${encodeURIComponent(id)}`);
@@ -863,13 +866,10 @@ async function select(id, { push = false } = {}) {
   }
   showElevation(trackCoords(tk), tk, (h) => {
     if (editing) return;
-    $('.st-up', content).textContent = h ? t('wege.unit.m', { v: h.ascent }) : '–';
+    $('.st-up', content).textContent = h ? fmtHeight(h.ascent) : '–';
     // Steigung und Höhe gibt es erst jetzt
     const grad = paintLegend(tk);
-    if (map.getLayer('weg-sel')) {
-      map.setPaintProperty('weg-sel', 'line-gradient', grad ?? undefined);
-      if (!grad) map.setPaintProperty('weg-sel', 'line-color', colorOf(tk));
-    }
+    if (map.getLayer('weg-sel')) paintLine(tk, grad);
     paintCharts(tk);
     paintLaps(tk);
   });
@@ -956,6 +956,30 @@ content.addEventListener('click', (e) => {
 /* Farbe der Linie: Tempo, Steigung, Puls, Höhe oder einfarbig – gemerkt; fehlt das Gemerkte, gilt das Tempo */
 const COLOR_KEY = 'wmap.trackColor';
 const colorName = (k) => (k === 'plain' ? t('wege.color.plain') : k === 'grade' ? t('wege.color.grade') : t(`wege.charts.${k}`));
+const noGradient = () => { for (const id of ['weg-sel', 'weg-sel-casing']) map.setPaintProperty(id, 'line-gradient', undefined); };
+/** Linie des gewählten Wegs färben: Verlauf oder eine Farbe. Über Lücken (herausgeschnitten) ist sie unsichtbar. */
+function paintLine(tk, grad, color = colorOf(tk)) {
+  const line = tk.gaps?.length && !tk.stub ? lineOf(tk) : null;
+  if (!line) {
+    noGradient();
+    if (grad) map.setPaintProperty('weg-sel', 'line-gradient', grad); else map.setPaintProperty('weg-sel', 'line-color', color);
+    return;
+  }
+  const whole = line.geo.at(-1) || 1;
+  const holes = tk.gaps.map((g) => [line.geo[g - 1] / whole, line.geo[g] / whole]).filter(([a, b]) => b - a > 4e-5);
+  const withHoles = (stops) => {
+    const at = (p) => stops.reduce((c, x) => (x[0] <= p ? x[1] : c), stops[0][1]);
+    const none = 'rgba(0,0,0,0)', e = 1e-5;
+    const out = stops.filter(([p]) => !holes.some(([a, b]) => p >= a && p <= b));
+    for (const [a, b] of holes) out.push([a, at(a)], [a + e, none], [b - e, none], [b, at(b)]);
+    out.sort((x, y) => x[0] - y[0]);
+    return ['interpolate', ['linear'], ['line-progress'], ...out.filter((x, i) => !i || x[0] > out[i - 1][0]).flat()];
+  };
+  const stops = [];
+  for (let i = 3; grad && i < grad.length; i += 2) stops.push([grad[i], grad[i + 1]]);
+  map.setPaintProperty('weg-sel', 'line-gradient', withHoles(stops.length ? stops : [[0, color], [1, color]]));
+  map.setPaintProperty('weg-sel-casing', 'line-gradient', withHoles([[0, '#fff'], [1, '#fff']]));
+}
 /** Auswahl und Legende zeichnen → Farbverlauf für die Karte oder null (einfarbig) */
 function paintLegend(tk) {
   const box = $('.track-color', content);
@@ -966,8 +990,8 @@ function paintLegend(tk) {
   const c = lineColor(tk, mode, heights);
   const parts = mode === 'grade' ? gradeParts(heights, tk.length) : null;
   box.hidden = modes.length < 2;
-  box.innerHTML = `<h3 class="track-color-title">${t('wege.color.label')}</h3><div class="chip-row" role="group" aria-label="${t('wege.color.label')}">${modes.map((k) => `
-      <button type="button" class="chip" data-line-color="${k}" aria-pressed="${k === mode}"><span class="msr">${COLOR_MODES[k]}</span> ${esc(colorName(k))}</button>`).join('')}</div>
+  box.innerHTML = `<h3 class="track-color-title">${t('wege.color.on_map')}</h3><div class="chip-row" role="group" aria-label="${t('wege.color.label')}">${modes.map((k) => `
+      <button type="button" class="chip" data-line-color="${k}" aria-pressed="${k === mode}" title="${esc(colorName(k))}"><span class="msr">${COLOR_MODES[k]}</span>${k === 'plain' ? '' : ` ${esc(colorName(k))}`}</button>`).join('')}</div>
     ${c ? `<div class="track-legend"><i></i>${c.stops.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
     ${parts ? `<dl class="grade-parts">${[['flat', t('wege.color.flat')], ['up', t('wege.color.up'), parts.up ? ` · Ø ${Math.round(parts.upMean)} %` : ''], ['steep', t('wege.color.steep')], ['down', t('wege.color.down')]]
     .map(([k, label, more = '']) => `<div><dt>${esc(label)}</dt><dd>${esc(fmtDistance(parts[k]))}${esc(more)}</dd></div>`).join('')}</dl>` : ''}`;
@@ -978,8 +1002,7 @@ content.addEventListener('click', (e) => {
   if (!mode || !selected || !('start' in selected)) return;
   local.set(COLOR_KEY, mode);
   const grad = paintLegend(selected);
-  map.setPaintProperty('weg-sel', 'line-gradient', grad ?? undefined);
-  if (!grad) map.setPaintProperty('weg-sel', 'line-color', colorOf(selected));
+  paintLine(selected, grad);
 });
 
 /* ── Bearbeiten (wege-edit.js) ────────────────────────────────────────────── */
@@ -1000,7 +1023,7 @@ function startEdit(tk) {
   map.getSource('weg-km')?.setData({ type: 'FeatureCollection', features: [] });
   // Die Vorschau liegt über dem Weg – sein Farbverlauf stört darunter
   for (const id of ['weg-sel', 'weg-sel-casing']) if (map.getLayer(id)) map.setPaintProperty(id, 'line-opacity', 0);
-  trackHeader({ ...tk, name: t('wege.edit.title'), shared: true }, () => select(tk.id));
+  trackHeader({ ...tk, name: t('wege.edit.title'), shared: true }, () => (editing ? editing.leave() : select(tk.id)));
   editing = openEdit({
     tk, all, heights, map, box: content, padding: () => page.padding(),
     onCancel: () => select(tk.id),
@@ -1029,9 +1052,16 @@ async function restoreTrack(id) {
   toast(t('wege.edit.restored'));
 }
 
+/** Dauer in der Kachel: „1:06 h“, unter einer Stunde „52:10 min“ */
+const fmtLong = (sec) => { const s = Math.round(sec); return s >= 3600 ? `${fmtSpan(Math.round(s / 60))} ${t('common.units.h')}` : `${fmtSpan(s)} ${t('common.units.min')}`; };
+/** „min/km“, „min/500 m“ */
+const paceName = (pace) => `${t('common.units.min')}${pace.unit}`;
+
 /** Kopf, Zahlen, Aussehen und Knöpfe eines Wegs; `note`: Hinweis, solange bzw. weil die Punkte fehlen */
 function paintTrack(tk, note = '') {
-  const mv = moving(tk);
+  const mv = moving(tk), all_ = Math.max(mv, elapsed(tk)), paused = all_ - mv >= Math.max(PAUSE_MIN, 0.005 * all_);
+  // Tempo in Bewegung, dahinter klein mit Pausen
+  const v = mv ? tk.length / mv : 0, vAll = paused ? tk.length / all_ : v;
   const hr = (tk.hr ?? []).filter((x) => x > 0);
   const pace = paceOf(tk);
   const sport = sportOf(tk);
@@ -1040,33 +1070,37 @@ function paintTrack(tk, note = '') {
   const natural = sportOf(plain);
   const color = colorOf(tk);
   const shown = shownOnMap(tk);
+  const topSpeed = `<div><strong>${tk.top ? Math.round(speedOf(tk.top)) : '–'}</strong><small>${t('wege.stats.max_kmh').replace(t('common.units.kmh'), speedUnit())}</small></div>`;
   content.innerHTML = `
-    <p class="weg-when">${LONG.format(tk.start)}, ${t('wege.track.time', { from: TIME.format(tk.start), to: TIME.format(tk.end) })}
+    ${tk.imported ? `<p class="muted weg-note"><span class="msr">upload_file</span> ${t('wege.track.opened')}</p>` : tk.shared ? `<p class="muted weg-note"><span class="msr">share</span> ${t('wege.track.shared')}</p>` : ''}
+    ${note ? `<p class="muted weg-note weg-folder"><span class="msr">folder</span><span>${esc(note)}</span></p>` : ''}
+    <section class="track-color" hidden></section>
+    <p class="weg-when">${LONG.format(tk.start)}, ${t('wege.track.time', { from: TIME.format(tk.start), to: TIME.format(tk.end) })}${sport && !originOf(tk).includes(sportName(sport)) ? ` · ${esc(sportName(sport))}` : ''}
       <br><span class="muted">${esc(originOf(tk))}${tk.kind === 'health' ? t('wege.track.from_health') : ''}</span>
       ${tk.from || tk.to ? `<br><span class="muted">${esc([tk.from, tk.to].filter(Boolean).map((x) => x.split(',')[0]).join(' → '))}</span>` : ''}</p>
     ${tk.imported || tk.shared ? '' : `<div class="chip-row weg-tags" role="group" aria-label="${t('wege.tags.label')}"><span class="msr">sell</span>
       ${tagsOf(tk).map((x) => `<button type="button" class="chip" data-tag-del="${esc(x)}" aria-pressed="true" title="${t('wege.tags.remove')}">${esc(x)} <span class="msr">close</span></button>`).join('')}
       <button type="button" class="chip" data-tag-add><span class="msr">add</span> ${t('wege.tags.add')}</button></div>`}
-    ${tk.imported ? `<p class="muted weg-note"><span class="msr">upload_file</span> ${t('wege.track.opened')}</p>` : tk.shared ? `<p class="muted weg-note"><span class="msr">share</span> ${t('wege.track.shared')}</p>` : ''}
-    ${note ? `<p class="muted weg-note weg-folder"><span class="msr">folder</span><span>${esc(note)}</span></p>` : ''}
     <div class="weg-same" hidden></div>
+    <div class="weg-time" style="--part:${(mv / (all_ || 1) * 100).toFixed(1)}%">
+      <p><strong>${fmtLong(mv)}</strong>${paused ? ` <span>/ ${fmtLong(all_)}</span>` : ''}</p>
+      ${paused ? '<i aria-hidden="true"></i>' : ''}
+      <small>${paused ? t('wege.stats.moving_pauses') : t('wege.stats.moving')}</small>
+    </div>
     <div class="weg-stats">
-      <div><strong>${fmtTime(mv)}</strong><small>${t('wege.stats.moving')}</small></div>
       <div><strong>${fmtDistance(tk.length)}</strong><small>${t('wege.stats.length')}</small></div>
-      ${pace ? `<div><strong>${mv ? clock(pace.per / (tk.length / mv)) : '–'}</strong><small>${t('wege.stats.avg', { name: esc(pace.unit) })}</small></div>` : ''}
-      <div><strong>${mv ? speedOf(tk.length / mv).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–'}</strong><small>${t('wege.stats.avg_kmh').replace(t('common.units.kmh'), speedUnit())}</small></div>
-      <div><strong>${tk.top ? Math.round(speedOf(tk.top)) : '–'}</strong><small>${t('wege.stats.max_kmh').replace(t('common.units.kmh'), speedUnit())}</small></div>
+      ${pace ? `<div><strong>${v ? pair(fmtSpan(pace.per / v), fmtSpan(pace.per / vAll)) : '–'}</strong><small>${t('wege.stats.avg', { name: esc(paceName(pace)) })}</small></div>` : ''}
+      <div><strong>${v ? pair(num1(speedOf(v)), num1(speedOf(vAll))) : '–'}</strong><small>${t('wege.stats.avg_kmh').replace(t('common.units.kmh'), speedUnit())}</small></div>
+      ${topSpeed}
       ${tk.stub ? '' : `<div><strong class="st-up">…</strong><small>${t('wege.stats.up')}</small></div>`}
       ${hr.length ? `<div><strong>${avg(hr)}</strong><small>${t('wege.stats.avg_hr')}</small></div>
         <div><strong>${top(hr)}</strong><small>${t('wege.stats.max_hr')}</small></div>` : ''}
       ${avg(tk.cad) ? `<div><strong>${avg(tk.cad)}</strong><small>${t('wege.stats.avg', { name: esc(cadName(tk)) })}</small></div>` : ''}
       ${avg(tk.pow) ? `<div><strong>${t('wege.stats.watt', { v: avg(tk.pow) })}</strong><small>${t('wege.stats.avg_pow')}</small></div>` : ''}
     </div>
-    <section class="track-color"></section>
-    <div class="chip-row weg-chart-tabs" role="group" aria-label="${t('wege.charts.label')}" hidden></div>
     <div class="elevation"></div>
     <section class="weg-laps" hidden></section>
-    <details class="weg-look" ${lookOpen ? 'open' : ''} ${tk.shared ? 'hidden' : ''}>
+    <details class="weg-look" ${lookOpen && !tk.shared ? 'open' : 'hidden'}>
       <summary><span class="msr">palette</span><span class="weg-look-title">${t('wege.look.title')}</span>
         <small><i class="weg-look-dot" style="--c:${esc(color)}"></i>${esc([sportName(sport), shown ? '' : t('wege.look.hidden'), tk.pin ? t('wege.look.pinned') : ''].filter(Boolean).join(' · '))}</small>
         <span class="msr weg-look-arrow">expand_more</span></summary>
@@ -1088,19 +1122,23 @@ function paintTrack(tk, note = '') {
         ${folderOn ? `<button type="button" class="chip" data-flag="pin" aria-pressed="${!!tk.pin}" title="${t('wege.look.pin_title')}"><span class="msr">offline_pin</span> ${t('wege.row.pinned')}</button>` : ''}
       </div>
     </details>
-    <div class="weg-actions">${tk.imported ? `
+    <div class="weg-actions${tk.shared || tk.imported ? '' : ' tiles'}">${tk.imported ? `
       <button type="button" class="button primary" data-do="keep"><span class="msr">directions_walk</span> ${t('wege.actions.save_track')}</button>
       <button type="button" class="button" data-do="plan" title="${t('wege.actions.plan_title')}"><span class="msr">edit_road</span> ${t('wege.actions.open_plan')}</button>` : tk.shared ? `
       <button type="button" class="button primary" data-do="keep"><span class="msr">bookmark_add</span> ${t('wege.actions.keep')}</button>
       <button type="button" class="button" data-do="gpx" title="${t('wege.actions.download_title')}"><span class="msr">download</span> ${t('wege.actions.download')}</button>` : `
       <a class="button primary" href="./index.html?track=${encodeURIComponent(tk.id)}&start"><span class="msr">navigation</span> ${t('wege.actions.navigate')}</a>
-      <button type="button" class="button" data-do="plan" title="${t('wege.actions.plan_title')}"><span class="msr">edit_road</span> ${t('wege.actions.as_plan')}</button>
-      <button type="button" class="button" data-do="edit" title="${t('wege.edit.button_title')}"><span class="msr">content_cut</span> ${t('wege.edit.button')}</button>
-      ${tk.original ? `<button type="button" class="button" data-do="restore"><span class="msr">history</span> ${t('wege.edit.restore')}</button>` : ''}
       <button type="button" class="button" data-do="share" title="${t('wege.actions.share_title')}"><span class="msr">share</span> ${t('wege.actions.share')}</button>
-      <button type="button" class="button" data-do="gpx" title="${t('wege.actions.download_title')}"><span class="msr">download</span> ${t('wege.actions.download')}</button>
-      <button type="button" class="button" data-do="compare" title="${t('wege.actions.compare_title')}"><span class="msr">compare_arrows</span> ${t('wege.pick.compare')}</button>
-      <button type="button" class="button" data-do="delete"><span class="msr">delete</span> ${t('common.delete')}</button>`}
+      <button type="button" class="button" data-do="edit" title="${t('wege.edit.button_title')}"><span class="msr">content_cut</span> ${t('wege.edit.button')}</button>
+      <button type="button" class="button" popovertarget="weg-more"><span class="msr">more_horiz</span> ${t('wege.actions.more')}</button>
+      <div class="weg-pop weg-more" id="weg-more" popover>
+        <button type="button" data-do="look"><span class="msr">palette</span> ${t('wege.look.title')}</button>
+        <button type="button" data-do="plan" title="${t('wege.actions.plan_title')}"><span class="msr">edit_road</span> ${t('wege.actions.as_plan')}</button>
+        <button type="button" data-do="compare" title="${t('wege.actions.compare_title')}"><span class="msr">compare_arrows</span> ${t('wege.actions.compare')}</button>
+        <button type="button" data-do="gpx" title="${t('wege.actions.download_title')}"><span class="msr">download</span> ${t('wege.actions.download_as')}</button>
+        ${tk.original ? `<button type="button" data-do="restore"><span class="msr">history</span> ${t('wege.edit.restore')}</button>` : ''}
+        <button type="button" class="danger" data-do="delete"><span class="msr">delete</span> ${t('common.delete')}</button>
+      </div>`}
     </div>`;
   $('.weg-look', content)?.addEventListener('toggle', (e) => { lookOpen = e.target.open; });
   page.open();
@@ -1159,7 +1197,7 @@ async function saveLook(changes, { quiet = false } = {}) {
     metricCache = { id: null, m: {} };
     paintCharts(tk);
     paintLaps(tk);
-    showElevation(trackCoords(tk), tk, (h) => { $('.st-up', content).textContent = h ? t('wege.unit.m', { v: h.ascent }) : '–'; paintCharts(tk); paintLaps(tk); });
+    showElevation(trackCoords(tk), tk, (h) => { $('.st-up', content).textContent = h ? fmtHeight(h.ascent) : '–'; paintCharts(tk); paintLaps(tk); });
   }
   if (keep) content.scrollTop = keep;
 }
@@ -1191,74 +1229,139 @@ content.addEventListener('change', (e) => {
 });
 
 /**
- * Umschalter über dem Diagramm: Höhe, Tempo, Puls … – nur, was es gibt. Frei kombinierbar: jeder Chip schaltet
- * seine Reihe dazu oder weg (mindestens eine bleibt), gemerkt als Liste in wmap.chart.
+ * Verlauf: Höhe, Tempo, Puls, Frequenz, Leistung in einem Diagramm, jede Kurve mit eigener Skala. Welche zu sehen
+ * sind, schaltet man an ihren Chips (Legende im Diagramm, ui/elevation.js showTrack) – gemerkt in wmap.chart.
  */
-let metricCache = { id: null, m: {} };
-// Ohne eigene Wahl alle Reihen zusammen in einem Diagramm (Höhe, Tempo, Puls …) – je Reihe eine eigene Skala
-const chartWant = () => { const v = local.get('wmap.chart') ?? ['ele', 'speed', 'hr', 'cad', 'pow']; return Array.isArray(v) ? v : [v]; };
+let metricCache = { tk: null, m: {} };
+const chartWant = () => { const v = local.get('wmap.chart') ?? Object.keys(CHARTS); return Array.isArray(v) ? v : [v]; };
 function paintCharts(tk) {
-  const bar = $('.weg-chart-tabs', content) ?? $('dialog.dg_fs .weg-chart-tabs');
-  if (!bar || !elevation) return;
-  if (metricCache.id !== tk.id) metricCache = { id: tk.id, m: metrics(tk) };
-  const m = metricCache.m;
-  const hasEle = !!heights?.elevation?.length;
-  const kinds = ['ele', ...['speed', 'hr', 'cad', 'pow'].filter((k) => m[k]?.length)];
-  let on = chartWant().filter((k) => kinds.includes(k) && (k !== 'ele' || hasEle));
-  if (!on.length) on = [hasEle ? 'ele' : kinds.find((k) => k !== 'ele') ?? 'ele'];
-  bar.hidden = kinds.length < 2;
-  bar.innerHTML = kinds.map((k) => `<button type="button" class="chip" data-chart="${k}" aria-pressed="${on.includes(k)}">
-      <span class="msr">${CHARTS[k].icon}</span> ${esc(k === 'cad' ? cadName(tk) : CHARTS[k].name)}</button>`).join('');
-  const len = cumulative(trackCoords(tk)).at(-1);
-  if (on.length === 1 && on[0] === 'ele') {
-    chartScale = heights?.length ? heights.length / len : 1;
-    if (hasEle) elevation.show(heights);
-    return;
+  if (!elevation) return;
+  if (metricCache.tk !== tk) metricCache = { tk, m: metrics(tk), line: lineOf(tk) };
+  const { m, line } = metricCache;
+  if (!line) { if (heights?.elevation?.length) elevation.show(heights); else $('.elevation', content).hidden = true; return; }
+  const len = line.cum.at(-1), pace = paceOf(tk);
+  // Tempo: zu Fuß als Zeit je km – die Kurve bleibt die Geschwindigkeit, oben ist schneller
+  const kmh = (x) => fmtTempo(pace, x / 3.6);
+  const list = [];
+  if (heights?.elevation?.length) {
+    // Das Höhenprofil misst selbst: auf die Kilometer der Strecke umgerechnet
+    const k = heights.length / len || 1, ft = imperial() ? 1 / M_PER_FOOT : 1;
+    list.push({ key: 'ele', name: CHARTS.ele.name, icon: CHARTS.ele.icon, color: GREEN, smooth: false, unit: t(`common.units.${imperial() ? 'ft' : 'm'}`),
+      points: heights.elevation.map(([km, h]) => [km / k, h * ft]),
+      chips: [['north_east', fmtHeight(heights.ascent), t('elevation.chips.ascent')], ['south_east', fmtHeight(heights.descent), t('elevation.chips.descent')],
+        ['vertical_align_top', fmtHeight(heights.maxEle), t('elevation.chips.highest')], ['vertical_align_bottom', fmtHeight(heights.minEle), t('elevation.chips.lowest')]] });
   }
-  // Höhe zusammen mit anderen: auf die Kilometer der Strecke umgerechnet (das Höhenprofil misst selbst)
+  const chips = (mean, max, min) => [['Ø', mean, t('wege.charts.mean')], ['vertical_align_top', max, t('wege.charts.max')], ['vertical_align_bottom', min, t('wege.charts.min')]];
+  if (m.speed?.length) {
+    const mv = moving(tk);
+    list.push({ ...CHARTS.speed, key: 'speed', unit: speedUnit(), points: m.speed, format: kmh, trim: true,
+      axis: (x) => (pace ? (x > 0.5 ? fmtSpan(pace.per / (x / 3.6)) : '') : String(Math.round(speedOf(x / 3.6)))),
+      chips: chips(mv ? tempo(tk, tk.length / mv) : '–', tk.top ? tempo(tk, tk.top) : kmh(m.quick), kmh(m.slow)) });
+  }
+  for (const key of ['hr', 'cad', 'pow']) {
+    if (!m[key]?.length) continue;
+    const c = CHARTS[key], v = m[key].map((p) => p[1]), text = (x) => `${Math.round(x)} ${c.unit}`;
+    list.push({ ...c, key, name: key === 'cad' ? cadName(tk) : c.name, points: m[key], chips: chips(text(avg(v)), text(Math.max(...v)), text(Math.min(...v))) });
+  }
+  const want = chartWant(), some = list.some((x) => want.includes(x.key));
   chartScale = 1;
-  const k = heights?.length ? heights.length / len : 1;
-  const mean = (pts) => Math.round(pts.reduce((a, [, v]) => a + v, 0) / pts.length * 10) / 10;
-  const list = on.map((kind) => {
-    if (kind === 'ele') return { name: t('wege.charts.ele'), unit: 'm', icon: 'landscape', color: 'light-dark(hsl(142 62% 36%), hsl(142 55% 52%))', points: heights.elevation.map(([km, h]) => [km / k, h]), smooth: false };
-    const c = CHARTS[kind];
-    return { ...c, name: kind === 'cad' ? cadName(tk) : c.name, points: m[kind], mean: mean(m[kind]) };
+  elevation.showTrack({
+    title: t('wege.charts.title'), icon: 'show_chart', length: len,
+    series: list.map((x, i) => ({ ...x, hidden: some ? !want.includes(x.key) : i > 0 })),
+    note: (km) => t('wege.charts.after', { time: fmtLong(timeAt(line, km * 1000)) }),
+    // Was es bei dieser Tour nicht gibt, bleibt gemerkt, wie es war
+    onToggle: (keys) => local.set('wmap.chart', Object.keys(CHARTS).filter((k) => (list.some((x) => x.key === k) ? keys.includes(k) : want.includes(k)))),
   });
-  if (list.length === 1) {
-    const [one] = list, vals = one.points.map(([, v]) => v);
-    elevation.showMetric({ ...one, length: len, chips: [['functions', one.mean, t('wege.charts.mean')], ['vertical_align_top', Math.max(...vals), t('wege.charts.max')]] });
-    return;
-  }
-  elevation.showMany(list, len);
 }
 
-/** Runden zu 1, 2 oder 5 km – schnellste grün, langsamste rot; antippen zeigt sie auf der Karte */
+/* Spalten der Rundentabelle – welche man sieht, ist gemerkt (wmap.lapcols) */
+const LAP_COLS = ['time', 'sum', 'pace', 'kmh', 'hr', 'hrMax', 'up', 'down', 'cad'];
+const lapCols = (tk) => { const v = local.get('wmap.lapcols'); return Array.isArray(v) ? v : paceOf(tk) ? ['time', 'pace', 'kmh', 'hr', 'up'] : ['time', 'kmh', 'hr', 'up']; };
+/** → { Spalte: [Überschrift, (Runde) → Zelle, gibt es Werte?] } */
+function lapCells(tk, r, byTime) {
+  const pace = paceOf(tk) ?? footPace(), has = (k) => r.list.some((l) => l[k] != null);
+  // Mit Pausen nur, wo eine war – sonst stünde zweimal fast dasselbe da
+  const both = (l, f) => pair(f(l.time, l.speed), l.total - l.time > PAUSE_MIN ? f(l.total, l.speedTotal) : null);
+  return {
+    time: byTime ? [t('wege.stats.length'), (l) => fmtDistance(l.dist), true] : [t('wege.laps.head.time'), (l) => both(l, (s) => fmtSpan(s)), true],
+    sum: [t('wege.laps.head.sum'), (l) => pair(fmtSpan(l.sum), l.sumTotal - l.sum > PAUSE_MIN ? fmtSpan(l.sumTotal) : null), true],
+    pace: [paceName(pace), (l) => both(l, (_, v) => (v ? fmtSpan(pace.per / v) : '–')), true],
+    kmh: [speedUnit(), (l) => both(l, (_, v) => (v ? num1(speedOf(v)) : '–')), true],
+    hr: [t('wege.stats.avg_hr'), (l) => l.hr ?? '–', has('hr')],
+    hrMax: [t('wege.stats.max_hr'), (l) => l.hrMax ?? '–', has('hrMax')],
+    up: [t('wege.stats.up'), (l) => (l.up == null ? '–' : fmtHeight(l.up)), has('up')],
+    down: [t('wege.stats.down'), (l) => (l.down == null ? '–' : fmtHeight(l.down)), has('down')],
+    cad: [cadName(tk), (l) => l.cad ?? '–', has('cad')],
+  };
+}
+
+/** Runden je Strecke, je Zeit oder die der Uhr – schnellste grün, langsamste rot; antippen zeigt sie auf der Karte */
 function paintLaps(tk) {
   const box = $('.weg-laps', content);
   if (!box) return;
-  const size = lapSize(tk);
-  const r = laps(tk, size, heights);
-  box.hidden = !r || r.list.length < 2;
+  const size = lapSize(tk), sizes = lapSizes(tk);
+  const line = lineOf(tk);
+  box.hidden = !line || line.cum.at(-1) < Math.min(...sizes.dist) * 1.05;
   if (box.hidden) return;
-  const hasHr = r.list.some((l) => l.hr), hasUp = r.list.some((l) => l.up !== null);
-  const badge = (l) => (l.n === r.fastest ? `<span class="lap-badge fast"><span class="msr">bolt</span> ${t('wege.laps.fastest')}</span>`
-    : l.n === r.slowest ? `<span class="lap-badge slow"><span class="msr">hourglass_bottom</span> ${t('wege.laps.slowest')}</span>` : '');
+  const chips = (list) => `<div class="chip-row" role="group">${list.map((x) => `<button type="button" class="chip" data-lap-size="${x}" aria-pressed="${x === size}">${esc(lapText(x))}</button>`).join('')}</div>`;
+  const cells = lapCells(tk, laps(tk, size, heights) ?? { list: [] }, /^t/.test(size)), on = lapCols(tk);
   box.innerHTML = `<div class="laps-head">
       <h3><span class="msr">flag</span> ${t('wege.laps.title')}</h3>
-      <div class="chip-row" role="group" aria-label="${t('wege.laps.size')}">${lapSizes(tk).map((x) => `
-        <button type="button" class="chip" data-lap-size="${x}" aria-pressed="${x === size}">${x === 'watch' ? t('wege.laps.watch') : x < 1000 ? t('wege.unit.m', { v: x }) : t('wege.unit.km', { v: x / 1000 })}</button>`).join('')}</div>
+      <button type="button" class="laps-pick" popovertarget="lap-sizes" title="${t('wege.laps.size')}">${size === 'watch' ? t('wege.laps.of_watch') : t('wege.laps.per', { v: esc(lapText(size)) })} <span class="msr">expand_more</span></button>
+      <button type="button" class="laps-pick" popovertarget="lap-cols"><span class="msr">tune</span> ${t('wege.laps.columns')}</button>
+      <div class="weg-pop" id="lap-sizes" popover>
+        <h4>${t('wege.laps.by_dist')}</h4>${chips(sizes.dist)}
+        <h4>${t('wege.laps.by_time')}</h4>${chips(sizes.time)}
+        ${sizes.watch ? `<h4>${t('wege.laps.of_watch')}</h4>${chips(['watch'])}` : ''}
+      </div>
+      <div class="weg-pop" id="lap-cols" popover>
+        <h4>${t('wege.laps.columns')}</h4>
+        ${LAP_COLS.filter((k) => cells[k][2]).map((k) => `<label><input type="checkbox" data-lap-col="${k}" ${on.includes(k) ? 'checked' : ''}> ${esc(cells[k][0])}</label>`).join('')}
+        <p class="muted">${t('wege.laps.units', { units: esc(t(`settings.look.units.options.${imperial() ? 'imperial' : 'metric'}`)) })} <a href="./settings.html">${t('wege.laps.units_change')}</a></p>
+      </div>
     </div>
-    <table class="laps-table">
-      <thead><tr><th>${t('wege.laps.head.lap')}</th><th>${t('wege.laps.head.time')}</th><th>${t('wege.laps.head.pace')}</th>${hasHr ? `<th>${t('wege.stats.avg_hr')}</th>` : ''}${hasUp ? `<th>${t('wege.stats.up')}</th>` : ''}</tr></thead>
+    <div class="laps-body"></div>`;
+  paintLapTable(tk);
+}
+function paintLapTable(tk) {
+  const box = $('.weg-laps .laps-body', content), size = lapSize(tk);
+  const r = laps(tk, size, heights);
+  if (!r || r.list.length < 2) { box.innerHTML = `<p class="muted">${t('wege.laps.too_long')}</p>`; return; }
+  const byTime = /^t/.test(size), cells = lapCells(tk, r, byTime), on = lapCols(tk);
+  const cols = LAP_COLS.filter((k) => on.includes(k) && cells[k][2]).map((k) => [k, ...cells[k]]);
+  const mark = (l) => (l.n === r.fastest ? ` <span class="msr" title="${t('wege.laps.fastest')}">bolt</span>` : l.n === r.slowest ? ` <span class="msr" title="${t('wege.laps.slowest')}">hourglass_bottom</span>` : '');
+  // Kürzer als die anderen (die letzte) bzw. Runden der Uhr: wie lang sie ist
+  const short = (l) => (size === 'watch' || (!byTime && l.dist < size - 1) ? ` <small>${fmtDistance(l.dist)}</small>` : byTime && l.total < Number(size.slice(1)) - 1 ? ` <small>${fmtSpan(l.total)}</small>` : '');
+  box.innerHTML = `<div class="laps-scroll"><table class="laps-table">
+      <thead><tr><th>${t('wege.laps.head.lap')}</th>${cols.map(([, name]) => `<th>${esc(name)}</th>`).join('')}</tr></thead>
       <tbody>${r.list.map((l) => `
         <tr data-lap="${l.n}" tabindex="0" class="${l.n === r.fastest ? 'fast' : l.n === r.slowest ? 'slow' : ''}">
-          <td>${l.n}${size === 'watch' || l.dist < size - 1 ? ` <small>${fmtDistance(l.dist)}</small>` : ''}</td>
-          <td>${clock(l.time)}</td>
-          <td>${tempo(tk, l.speed)}${badge(l)}</td>
-          ${hasHr ? `<td>${l.hr ?? '–'}</td>` : ''}${hasUp ? `<td>${t('wege.unit.m', { v: l.up ?? '–' })}</td>` : ''}
+          <td>${l.n}${mark(l)}${short(l)}</td>${cols.map(([k, , cell]) => `<td data-col="${k}">${cell(l)}</td>`).join('')}
         </tr>`).join('')}</tbody>
-    </table>`;
+    </table></div>
+    <p class="laps-note">${r.pauses ? `${t('wege.laps.note_pauses')}<br>` : ''}${r.fastest ? t('wege.laps.note_marks', { fast: '<span class="msr fast">bolt</span>', slow: '<span class="msr slow">hourglass_bottom</span>' }) : ''}</p>`;
 }
+
+/** Aufklappendes (Runden, Spalten, Mehr) an seinen Knopf stellen – darunter, sonst darüber, nie aus dem Bild */
+content.addEventListener('toggle', (e) => {
+  const pop = e.target;
+  if (!pop.matches?.('.weg-pop') || e.newState !== 'open') return;
+  const b = $(`[popovertarget="${pop.id}"]`, content)?.getBoundingClientRect();
+  if (!b) return;
+  const w = pop.offsetWidth, h = pop.offsetHeight, gap = 6;
+  const below = b.bottom + gap + h <= innerHeight - gap;
+  pop.style.left = `${Math.max(gap, Math.min(b.right - w, innerWidth - w - gap))}px`;
+  pop.style.top = `${Math.max(gap, below ? b.bottom + gap : b.top - gap - h)}px`;
+}, true);
+content.addEventListener('change', (e) => {
+  const col = e.target.dataset?.lapCol;
+  if (!col || !selected) return;
+  const on = [...content.querySelectorAll('[data-lap-col]:checked')].map((x) => x.dataset.lapCol);
+  // Spalten, die es bei dieser Tour nicht gibt, bleiben gemerkt
+  const shown = new Set([...content.querySelectorAll('[data-lap-col]')].map((x) => x.dataset.lapCol));
+  local.set('wmap.lapcols', LAP_COLS.filter((k) => (shown.has(k) ? on.includes(k) : lapCols(selected).includes(k))));
+  paintLapTable(selected);
+});
 
 /** Runde auf der Karte hervorheben (null: aus) */
 let lapShown = null;
@@ -1275,38 +1378,11 @@ function showLap(line) {
   if (line) map.fitBounds(bbox(line), { padding: page.padding(), maxZoom: 16, duration: 600 });
 }
 
-/** Reihe im Diagramm zu- oder abschalten (Höhe, Tempo, Puls …) – im Blatt und im Vollbild */
-function pickChart(e) {
-  const chart = e.target.closest('[data-chart]')?.dataset.chart;
-  if (!chart || !selected || !('start' in selected)) return false;
-  // Die gezeigten Reihen (nicht die gemerkten, die es bei diesem Weg nicht gibt) – dazu oder weg, eine bleibt
-  const shown = [...e.target.closest('.weg-chart-tabs').querySelectorAll('[aria-pressed="true"]')].map((b) => b.dataset.chart);
-  const next = shown.includes(chart) ? shown.filter((k) => k !== chart) : [...shown, chart];
-  local.set('wmap.chart', next.length ? next : shown);
-  paintCharts(selected);
-  return true;
-}
-
 content.addEventListener('click', (e) => {
   const tk = selected;
   if (!tk || !('start' in tk)) return;
-  // Diagramm ins Vollbild (Knopf der Bibliothek, das Diagramm steckt in ihrem <dialog>): Die Umschalter
-  // ziehen mit um und beim Schließen wieder zurück vor das Diagramm
-  if (e.target.closest('.dg_fsbtn') && elevation?.fullscreen) {
-    const dlg = $('dialog.dg_fs:open'), bar = $('.weg-chart-tabs', content);
-    if (dlg && bar) {
-      dlg.prepend(bar);
-      if (!dlg.dataset.wmap) {
-        dlg.dataset.wmap = '1';
-        dlg.addEventListener('click', pickChart);
-        dlg.addEventListener('close', () => { const b = $('.weg-chart-tabs', dlg); if (b) ($('.elevation', content) ?? content.lastChild)?.before(b); });
-      }
-    }
-    return;
-  }
-  if (pickChart(e)) return;
   const size = e.target.closest('[data-lap-size]')?.dataset.lapSize;
-  if (size) { local.set('wmap.lapsize', size === 'watch' ? size : Number(size)); showLap(null); paintLaps(tk); return; }
+  if (size) { local.set('wmap.lapsize', /^\d/.test(size) ? Number(size) : size); showLap(null); paintLaps(tk); return; }
   const row = e.target.closest('tr[data-lap]');
   if (row) {
     const on = !row.classList.contains('shown');
@@ -1321,22 +1397,41 @@ content.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.matches('tr[data-lap]')) e.target.click();
 });
 
+/** Strecke je Punkt: bei Wegen ohne die Lücken – so wie in Diagramm und Tabelle */
+const cumOf = (item, coords) => ('start' in item && !item.stub && lineOf(item)?.cum) || cumulative(coords);
+/** Höhen entlang; mit Lücken je Stück geholt und aneinandergehängt */
+async function heightsOf(item, coords) {
+  if (!('start' in item) || !item.gaps?.length) return heightsAlong(coords);
+  const parts = await Promise.all(trackGeometry(item).coordinates.map((c) => heightsAlong(c)));
+  const out = { elevation: [], ascent: 0, descent: 0 };
+  let km = 0;
+  for (const h of parts.filter((x) => x.elevation.length)) {
+    out.elevation.push(...h.elevation.map(([x, y]) => [km + x, y]));
+    out.ascent += h.ascent;
+    out.descent += h.descent;
+    out.minEle = Math.min(out.minEle ?? Infinity, h.minEle);
+    out.maxEle = Math.max(out.maxEle ?? -Infinity, h.maxEle);
+    km = out.elevation.at(-1)[0];
+  }
+  return out;
+}
+
 /** Höhenprofil unter den Zahlen; `done(h)` bekommt die Höhen (oder null) */
 async function showElevation(coords, item, done) {
+  const cum = cumOf(item, coords);
   elevation = new ElevationProfile($('.elevation', content), {
-    onHover(kmv) {
-      const cum = cumulative(coords);
-      showHover(map, kmv === null ? null : pointAt(coords, cum, kmv * 1000 / chartScale));
-    },
+    onHover(km) { showHover(map, km === null ? null : pointAt(coords, cum, km * 1000 / chartScale)); },
   });
+  // Tempo, Puls … gibt es sofort, die Höhe kommt nach
+  if ('start' in item && !item.stub) paintCharts(item);
   try {
-    const h = await heightsAlong(coords);
+    const h = await heightsOf(item, coords);
     if (selected !== item) return;
-    heights = { ...h, length: h.elevation.at(-1)?.[0] * 1000 || cumulative(coords).at(-1) };
+    heights = { ...h, length: h.elevation.at(-1)?.[0] * 1000 || cum.at(-1) };
     done(h);
     // Touren: gleich das Höhenprofil; Wege wählen es über paintCharts
     if (!('start' in item)) {
-      chartScale = heights.length / (cumulative(coords).at(-1) || 1);
+      chartScale = heights.length / (cum.at(-1) || 1);
       if (h.elevation.length) elevation.show(heights);
     }
   } catch { done(null); }
@@ -1366,6 +1461,14 @@ content.addEventListener('click', async (e) => {
   if (!act || !tk) return;
   if (act === 'car') { sendToCar({ type: 'tour', id: tk.id }, toast); return; }
   if (act === 'same') { openCompare($('.weg-same', content).dataset.ids.split(','), { push: true, focus: tk.id, same: tk.id }); return; }
+  e.target.closest('[popover]')?.hidePopover?.();
+  if (act === 'look') {
+    const box = $('.weg-look', content);
+    box.hidden = false;
+    box.open = lookOpen = true;
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
   if (act === 'compare') { picking = new Set([tk.id]); showList({ push: true }); toast(t('wege.pick.more')); return; }
   if (tk.stub && act !== 'delete') { toast(t('wege.track.need_folder')); return; }
   if (act === 'edit') { startEdit(tk); return; }
@@ -1490,7 +1593,7 @@ async function openSharedTrack(code) {
     devLog('Tour gezeigt:', `${folderPaint.took} · anzeigen ${secs(performance.now() - folderPaint.before)}`);
     folderPaint = null;
   }
-  showElevation(trackCoords(tk), tk, (h) => { $('.st-up', content).textContent = h ? t('wege.unit.m', { v: h.ascent }) : '–'; paintCharts(tk); paintLaps(tk); });
+  showElevation(trackCoords(tk), tk, (h) => { $('.st-up', content).textContent = h ? fmtHeight(h.ascent) : '–'; paintCharts(tk); paintLaps(tk); });
 }
 
 /** Geteilte Aufzeichnung speichern – gibt es sie schon, dorthin */
@@ -1608,7 +1711,7 @@ function kmMarks(item) {
   const empty = { type: 'FeatureCollection', features: [] };
   if (!item || item.legs) return empty;
   const c = 'start' in item ? trackCoords(item) : coordsOf(item.shape);
-  const cum = cumulative(c), total = cum.at(-1) ?? 0;
+  const cum = cumOf(item, c), total = cum.at(-1) ?? 0;
   const step = total > 100000 ? 10000 : total > 30000 ? 5000 : 1000;
   const features = [];
   for (let m = step, n = 0; m < total - step * 0.3; m += step, n += 1) {
@@ -1632,7 +1735,7 @@ async function paintMap() {
     })) }
     // Aufgezeichnet: in der Farbe der Art bzw. der eigenen, je älter, desto blasser – nur was eingeblendet ist
     : { type: 'FeatureCollection', features: [...onMap()].sort((a, b) => a.start - b.start).map((tk) => ({
-      type: 'Feature', properties: { id: tk.id, color: colorOf(tk), opacity: ageOpacity(tk) }, geometry: { type: 'LineString', coordinates: trackCoords(tk) },
+      type: 'Feature', properties: { id: tk.id, color: colorOf(tk), opacity: ageOpacity(tk) }, geometry: trackGeometry(tk),
     })) };
   if (!map.getSource('wege')) {
     map.addSource('wege', { type: 'geojson', data: fc });
@@ -1670,7 +1773,8 @@ async function paintMap() {
     // Antippen mit Spielraum: Linien sind nur 2–4 px dünn – erst genau, dann immer weiter um den Punkt, am Handy
     // bis 24 px um den Finger, mit der Maus bis 8 px
     map.on('click', (e) => {
-      if (comparing) return;
+      // Beim Zuschneiden gehört ein Tipp auf die Karte den Punkten der Tour
+      if (comparing || editing) return;
       const reach = matchMedia('(pointer: coarse)').matches ? [0, 8, 16, 24] : [0, 4, 8];
       const layers = ['wege-dot', 'wege-line'].filter((id) => map.getLayer(id));
       if (map.queryRenderedFeatures(e.point, { layers: ['wege-cluster'] }).length) return;   // geht auf (oben)
@@ -1693,7 +1797,7 @@ async function paintMap() {
     map.on('mouseleave', 'wege-line', () => { map.getCanvas().style.cursor = ''; hover(null); });
     map.on('mousemove', 'weg-sel', (e) => {
       if (!selected || !elevation) return;
-      const c = 'start' in selected ? trackCoords(selected) : coordsOf(selected.shape), cum = cumulative(c);
+      const c = 'start' in selected ? trackCoords(selected) : coordsOf(selected.shape), cum = cumOf(selected, c);
       const p = nearestOnLine(c, cum, e.lngLat.toArray());
       showHover(map, p.point);
       elevation.showAt(p.along / 1000 * chartScale);
@@ -1757,7 +1861,7 @@ async function paintMap() {
     map.getSource('weg-sel').setData({ type: 'FeatureCollection', features: selected.legs.filter((l) => l.coords?.length > 1).map((l) => ({
       type: 'Feature', properties: { color: l.walk ? '#868e96' : (l.color ?? '#1a73e8') }, geometry: { type: 'LineString', coordinates: l.coords },
     })) });
-    map.setPaintProperty('weg-sel', 'line-gradient', undefined);
+    noGradient();
     map.setPaintProperty('weg-sel', 'line-color', ['get', 'color']);
     const c = connCoords(selected);
     for (const [p, cls, icon] of [[c[0], 'start', 'trip_origin'], [c.at(-1), 'dest', 'sports_score']]) {
@@ -1770,8 +1874,7 @@ async function paintMap() {
     const c = isTrack ? trackCoords(selected) : coordsOf(selected.shape);
     map.getSource('weg-sel').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } });
     const grad = isTrack ? paintLegend(selected) : null;
-    map.setPaintProperty('weg-sel', 'line-gradient', grad ?? undefined);
-    if (!grad) map.setPaintProperty('weg-sel', 'line-color', isTrack ? colorOf(selected) : groupOf(selected).color);
+    paintLine(selected, grad, isTrack ? colorOf(selected) : groupOf(selected).color);
     for (const [p, cls, icon] of [[c[0], 'start', 'trip_origin'], [c.at(-1), 'dest', 'sports_score']]) {
       if (!p) continue;
       const el = Object.assign(document.createElement('div'), { className: `wp-marker ${cls}`, innerHTML: `<span class="msr">${icon}</span>` });
@@ -1779,9 +1882,9 @@ async function paintMap() {
     }
   } else if (comparing) {
     map.getSource('weg-sel').setData({ type: 'FeatureCollection', features: comparing.map((tk) => ({
-      type: 'Feature', properties: { id: tk.id, color: tk.id === compareFocus ? colorOf(tk) : CMP_GREY }, geometry: { type: 'LineString', coordinates: trackCoords(tk) },
+      type: 'Feature', properties: { id: tk.id, color: tk.id === compareFocus ? colorOf(tk) : CMP_GREY }, geometry: trackGeometry(tk),
     })) });
-    map.setPaintProperty('weg-sel', 'line-gradient', undefined);
+    noGradient();
     compareHover(null);
   } else {
     map.getSource('weg-sel').setData({ type: 'FeatureCollection', features: [] });
@@ -1791,6 +1894,7 @@ async function paintMap() {
 }
 
 function hover(id) {
+  if (editing) id = null;
   if (map.getLayer('wege-hover')) map.setFilter('wege-hover', ['==', ['get', 'id'], id ?? '']);
   content.querySelectorAll('tr.hover').forEach((r) => r.classList.remove('hover'));
   if (id) content.querySelector(`tr[data-id="${CSS.escape(id)}"], tr[data-tour="${CSS.escape(id)}"], tr[data-conn="${CSS.escape(id)}"]`)?.classList.add('hover');
