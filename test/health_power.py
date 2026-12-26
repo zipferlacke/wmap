@@ -37,7 +37,7 @@ const done = arguments[arguments.length - 1];
   return { got: !!saved, n: pow.length, of: saved?.times.length ?? 0, mean: pow.length ? Math.round(pow.reduce((a, b) => a + b, 0) / pow.length) : 0, none: none === null, asked: !!window.__asked?.start };
 })().then(done, (e) => done('FEHLER ' + e + ' ' + e.stack));
 """
-VIEW = "return { tabs: [...document.querySelectorAll('.weg-chart-tabs .chip')].map((c) => c.innerText.replace(/^\\S+\\s+/, '').trim() + (c.getAttribute('aria-pressed') === 'true' ? ' *' : '')), stat: [...document.querySelectorAll('#panel strong, .weg strong')].map((x) => x.parentElement.innerText.replace(/\\s+/g, ' ').trim()).find((x) => /Leistung/.test(x)) ?? null, title: document.querySelector('.elevation')?.innerText.replace(/\\s+/g, ' ').trim().slice(0, 120) ?? null }"
+VIEW = "return { tabs: [...document.querySelectorAll('.elevation .dg_item')].map((c) => c.innerText.replace(/^\\S+\\s+/, '').trim() + (c.getAttribute('aria-pressed') === 'true' ? ' *' : '')), stat: [...document.querySelectorAll('#panel strong, .weg strong')].map((x) => x.parentElement.innerText.replace(/\\s+/g, ' ').trim()).find((x) => /Leistung/.test(x)) ?? null, title: document.querySelector('.elevation')?.innerText.replace(/\\s+/g, ' ').trim().slice(0, 400) ?? null }"
 
 with Browser(width=420, height=900) as b:
     b.d.script.add_preload_script(PRELOAD)
@@ -50,10 +50,10 @@ with Browser(width=420, height=900) as b:
     with_pow = b.js(VIEW)
     print('mit Leistung:', json.dumps(with_pow, ensure_ascii=False))
     # Die Chips schalten an und aus, die Leistung ist von selbst schon an: alles andere aus, dann steht sie allein
-    b.js("[...document.querySelectorAll('.weg-chart-tabs .chip')].find((c) => c.dataset.chart === 'pow' && c.getAttribute('aria-pressed') !== 'true')?.click()")
+    b.js("[...document.querySelectorAll('.elevation .dg_item')].find((c) => c.dataset.key === 'pow' && c.getAttribute('aria-pressed') !== 'true')?.click()")
     time.sleep(1)
     for _ in range(3):
-        b.js("document.querySelector('.weg-chart-tabs .chip[aria-pressed=true]:not([data-chart=pow])')?.click()")
+        b.js("document.querySelector('.elevation .dg_item[aria-pressed=true]:not([data-key=pow])')?.click()")
         time.sleep(.8)
     chosen = b.js(VIEW)
     print('Diagramm Leistung:', json.dumps(chosen, ensure_ascii=False))

@@ -10,10 +10,14 @@
     "changelog": [
         {
             "version": "3.2.1",
-            "date": "2026-12-26",
+            "date": "2026-12-27",
             "appVersion": "2.3.1",
             "changes": [
-                "Fix: Ordner-Abgleich blieb hängen, wenn das Gerät bei einer Datei nicht antwortete – Trennen und Ordner ändern gehen jetzt auch dann, und WMap nennt die Datei"
+                "Fix: Ordner-Abgleich blieb hängen, wenn das Gerät bei einer Datei nicht antwortete – Trennen und Ordner ändern gehen jetzt auch dann, und WMap nennt die Datei",
+                "Aufgezeichnete Touren aufgeräumt: Zeit, Tempo und Runden zeigen den Wert in Bewegung und klein dahinter den mit Pausen, unten stehen nur noch vier Knöpfe, der Rest liegt unter „Mehr“",
+                "Runden auch je 10 km, nach Zeit (5 Minuten bis 1 Stunde) und mit wählbaren Spalten",
+                "Zuschneiden neu: Enden abschneiden, Stücke aus der Mitte herausschneiden und GPS-Ausreißer entfernen, alles zusammen, auf den Punkt genau und einzeln zurücknehmbar",
+                "Fix: Der Tooltip im Diagramm zeigte nicht immer alle Kurven und blieb nach dem Tippen stehen"
             ]
         },
         {

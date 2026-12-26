@@ -1692,9 +1692,11 @@
       "hr": "Puls",
       "cad": "Frequenz",
       "pow": "Leistung",
-      "label": "Diagramm",
       "mean": "Durchschnitt",
-      "max": "Höchstwert"
+      "max": "Höchstwert",
+      "title": "Verlauf",
+      "min": "Tiefstwert",
+      "after": "nach {time}"
     },
     "track": {
       "fetching": "Hole die Tour aus dem Ordner …",
@@ -1737,7 +1739,8 @@
       "watt": "{v} W",
       "avg_pow": "Ø Leistung",
       "time": "Dauer",
-      "down": "Abstieg"
+      "down": "Abstieg",
+      "moving_pauses": "in Bewegung / mit Pausen"
     },
     "look": {
       "title": "Art, Farbe und Anzeige",
@@ -1771,7 +1774,10 @@
       "as_plan": "Als Planung öffnen",
       "share_title": "Die Aufzeichnung als Link teilen – mit Zeiten, Tempo und auf Wunsch Puls &amp; Co.",
       "share": "Teilen",
-      "compare_title": "Mit anderen Aufzeichnungen vergleichen – in der Liste ankreuzen"
+      "compare_title": "Mit anderen Aufzeichnungen vergleichen – in der Liste ankreuzen",
+      "more": "Mehr",
+      "compare": "Mit anderer Tour vergleichen",
+      "download_as": "Herunterladen (GPX, FIT)"
     },
     "laps": {
       "fastest": "schnellste",
@@ -1782,8 +1788,18 @@
       "head": {
         "lap": "Runde",
         "time": "Zeit",
-        "pace": "Tempo"
-      }
+        "sum": "Gesamtzeit"
+      },
+      "per": "je {v}",
+      "of_watch": "Runden der Uhr",
+      "columns": "Spalten",
+      "by_dist": "Nach Strecke",
+      "by_time": "Nach Zeit",
+      "units": "Einheiten: {units}.",
+      "units_change": "In den Einstellungen ändern",
+      "too_long": "Die Tour ist kürzer als zwei dieser Runden – wähle eine kleinere Einteilung.",
+      "note_pauses": "Klein hinter dem Schrägstrich: mit Pausen. Ohne Pause in der Runde steht nur ein Wert.",
+      "note_marks": "{fast} schnellste Runde, {slow} langsamste Runde – gerechnet in Bewegung."
     },
     "file_default": "weg",
     "delete": {
@@ -1832,31 +1848,22 @@
       "flat": "Flach (unter 3 %)",
       "up": "Bergauf",
       "steep": "Steil (ab 12 %)",
-      "down": "Bergab"
+      "down": "Bergab",
+      "on_map": "Farbe der Linie auf der Karte"
     },
     "edit": {
       "button": "Zuschneiden",
-      "button_title": "Anfang und Ende abschneiden, teilen, verbinden",
+      "button_title": "Enden abschneiden, ein Stück aus der Mitte herausschneiden, Ausreißer entfernen",
       "title": "Zuschneiden",
       "from": "Anfang",
       "to": "Ende",
-      "split": "Am Griff teilen",
-      "join": "Mit Weg verbinden",
-      "smooth": "Sprünge glätten",
+      "join": "Andere Tour anhängen",
       "apply": "Übernehmen",
       "instead": "statt {v}",
-      "duration": "Dauer",
-      "mean": "Ø in Bewegung",
-      "hint": "Zieh die Griffe an die Stelle, ab der bzw. bis zu der der Weg gelten soll.",
-      "cut_note": "Das Graue fällt weg",
-      "split_note": "Jedes Stück wird eine eigene Tour",
-      "smoothed": "{n} Sprünge entfernt",
-      "smooth_none": "Keine GPS-Sprünge gefunden",
-      "joined": "Verbunden mit {names}",
-      "join_title": "Mit welchem Weg verbinden?",
-      "join_text": "Aus beiden wird ein Weg. Der andere steht danach nicht mehr einzeln in der Liste.",
-      "join_none": "Kein Weg am selben Tag davor oder danach",
-      "join_failed": "Dieser Weg lässt sich nicht verbinden – er überschneidet sich zeitlich oder ist nicht erreichbar",
+      "join_title": "Welche Tour anhängen?",
+      "join_text": "Aus beiden wird eine Tour. Die andere steht danach nicht mehr einzeln in der Liste.",
+      "join_none": "Keine Tour am selben Tag davor oder danach",
+      "join_failed": "Diese Tour lässt sich nicht anhängen – sie überschneidet sich zeitlich oder ist nicht erreichbar",
       "too_short": "Zu kurz – es müssen mindestens 200 m bleiben",
       "no_times": "Ohne Zeiten in der Aufzeichnung geht das nicht",
       "part_name": "{name} – Teil {n}",
@@ -1866,7 +1873,75 @@
       "restore": "Original wiederherstellen",
       "restore_title": "Original wiederherstellen?",
       "restore_text": "Der Weg sieht wieder aus wie vor dem Zuschneiden. Abgeteilte Stücke verschwinden, verbundene Wege stehen wieder einzeln da.",
-      "restored": "Original wiederhergestellt"
+      "restored": "Original wiederhergestellt",
+      "hole_from": "Von",
+      "hole_to": "Bis",
+      "tabs": {
+        "ends": "Enden",
+        "mid": "Mitte",
+        "out": "Ausreißer"
+      },
+      "point": "Punkt {n}",
+      "step_back": "Einen GPS-Punkt zurück",
+      "step_on": "Einen GPS-Punkt weiter",
+      "step_hint": "‹ und › springen genau einen GPS-Punkt. Tippe auf den Wert, um Strecke, Zeit oder Uhrzeit einzugeben.",
+      "mid_hint": "Schneide ein Stück aus der Mitte heraus, zum Beispiel die Busfahrt zwischendurch. Strecke und Zeit davon zählen dann nicht mehr mit.",
+      "hole_first": "Stück herausschneiden",
+      "hole_more": "Noch ein Stück herausschneiden",
+      "unchanged": "noch nichts geändert",
+      "out": {
+        "at": "bei {v}",
+        "sure": "{m} daneben und zurück, in {s} s",
+        "unsure": "{m} daneben – unsicher, könnte ein kurzer Abstecher sein",
+        "show": "Auf der Karte zeigen",
+        "found": "Mögliche Ausreißer: {n}",
+        "none": "Keine Ausreißer gefunden",
+        "hint": "Nur was angehakt ist, wird entfernt. Alle anderen Punkte bleiben, wie sie sind.",
+        "gone": "fällt weg",
+        "after": "so verläuft die Linie danach",
+        "own": "Selbst einen Punkt entfernen",
+        "own_hint": "Zoome in die Karte und tippe den Punkt an.",
+        "own_undo": "Letzten zurückholen ({n})",
+        "remove": "Punkt entfernen"
+      },
+      "changes": {
+        "title": "Deine Änderungen",
+        "from": "Anfang ab {v}",
+        "to": "Ende bei {v}",
+        "hole": "{a} bis {b} raus",
+        "out": "Ausreißer bei {v}",
+        "outs": "{n} Ausreißer entfernt",
+        "hand": "Punkt bei {v} entfernt",
+        "hands": "{n} Punkte selbst entfernt",
+        "join": "Angehängt: {name}"
+      },
+      "join_hint": "Macht aus zwei Aufzeichnungen eine, zum Beispiel wenn du unterwegs neu gestartet hast.",
+      "enter": {
+        "title": "{name}: wo genau?",
+        "text": "Trag ein, was du weißt. Die anderen Felder rechnen mit; es gilt der nächste GPS-Punkt.",
+        "dist": "Strecke ab Start",
+        "time": "Zeit ab Start",
+        "clock": "Uhrzeit",
+        "point": "GPS-Punkt",
+        "of": "von {n}",
+        "done": "Fertig"
+      },
+      "discard": {
+        "title": "Änderungen verwerfen?",
+        "text": "Die Tour bleibt dann, wie sie war.",
+        "stay": "Weiter bearbeiten",
+        "yes": "Verwerfen"
+      },
+      "ask": {
+        "title": "Änderungen übernehmen",
+        "rest": "Was passiert mit dem Abgeschnittenen?",
+        "drop": "Wegwerfen",
+        "keep": "Als eigene Touren behalten",
+        "mid": "Und der Schnitt in der Mitte?",
+        "one": "Eine Tour lassen",
+        "two": "{n} Touren daraus machen",
+        "save": "Speichern"
+      }
     }
   },
   "entdecken": {

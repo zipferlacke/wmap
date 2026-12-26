@@ -1078,31 +1078,32 @@ Die ersten zwei:
   - Aufgezeichnet: im Kopf zwischen ← und ✕ das Symbol der Art und der
     **Name als Feld** (antippen und ändern, Enter oder Verlassen speichert;
     geteilte und geöffnete nur lesen – `header()` in `js/ui/map-page.js`),
-    Datum und Uhrzeit, Zeit in Bewegung, Strecke, Ø und max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und
-    Leistung (aus GPX oder Health Connect) – Zeit, Strecke und Tempo groß
-    in einer Zeile, der Rest kompakt in zwei Spalten; die Linie ist gefärbt:
-    **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist), Puls, Höhe
-    oder einfarbig, gemerkt in `wmap.trackColor`; die Legende nennt Werte (`js/data/track-color.js`).
-    **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): zwei Griffe unter dem Verlauf; das Graue fällt weg,
-    oder „Am Griff teilen“ macht eigene Touren daraus (das längste Stück bleibt diese Tour). „Mit Weg verbinden“ hängt einen
-    vom selben Tag an, „Sprünge glätten“ entfernt GPS-Ausreißer. Vorschau bis „Übernehmen“. Der alte Verlauf bleibt auf
-    dem Gerät (`original`), „Original wiederherstellen“ holt ihn samt geteilter und verbundener Wege zurück.
-    **Diagramm**: von Anfang an alles in einem – Höhe, Tempo, Puls, Schritt- bzw.
-    Trittfrequenz, Leistung, nur, was gemessen wurde; jeder Chip schaltet
-    seine Reihe dazu oder weg (eine bleibt, gemerkt in `wmap.chart`). Mehrere
-    liegen übereinander, jede mit eigener Skala: die erste links, die zweite
-    rechts in ihrer Farbe, ab der dritten nur im Tooltip; oben je Reihe ihr
-    Durchschnitt (`showMany` in `js/ui/elevation.js`). Zeiger im Diagramm
-    und auf der Linie zeigen dieselbe Stelle. Der **Tooltip** steht außerhalb
-    – über oder unter dem Diagramm, wo mehr Platz ist, sonst daneben (alle
-    Diagramme; `tooltip_outside` der Diagramm-Bibliothek ab 1.8.0). Der Knopf rechts im Kopf
-    öffnet es im **Vollbild** (auch in der Route und im Tourenplaner; die
-    Umschalter ziehen mit, zoomen geht nur dort – `js/ui/elevation.js`).
-    **Runden** – die der Uhr („Uhr“, wenn die Tour welche hat: aus der
-    FIT-Datei, `marks`) oder zu 1, 2 oder 5 km (gemerkt; Rudern und Paddeln 500 m, 1, 2 km):
-    Zeit, Tempo (zu Fuß als min/km, Rudern je 500 m, Schwimmen je 100 m),
-    Ø Puls, Anstieg; die schnellste grün, die langsamste rot, eine Runde
-    antippen hebt sie auf der Karte hervor (`js/data/track-stats.js`).
+    darunter die **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist),
+    Puls, Höhe oder einfarbig, gemerkt in `wmap.trackColor`, mit Anfangs- und Endwert (`js/data/track-color.js`),
+    Datum und Uhrzeit, die Zeit in Bewegung und klein dahinter die mit Pausen, Strecke, Ø min/km und Ø km/h ebenso
+    („5:33 / 6:38“), max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und Leistung (aus GPX oder Health Connect).
+    Unten vier Knöpfe (Navigieren, Teilen, Zuschneiden, Mehr), alles Weitere unter „Mehr“.
+    **Pause** heißt überall: langsamer als 0,5 m/s oder zwei Minuten ohne Punkt (`isMoving` in `js/data/track-stats.js`).
+    **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): drei Reiter am selben Arbeitsstand. *Enden* schneidet
+    Anfang und Ende ab, *Mitte* ein oder mehrere Stücke heraus, *Ausreißer* schlägt GPS-Sprünge vor (nur unmögliche sind
+    angehakt), eigene Punkte tippt man auf der Karte an. Eine Stelle ist immer ein GPS-Punkt: Griff ziehen, ‹ › genau einen
+    Punkt weiter, oder Strecke, Zeit, Uhrzeit oder Punkt eintragen. „Deine Änderungen“ zählt alles auf, jede lässt sich einzeln
+    zurücknehmen; beim Übernehmen fragt WMap, ob Abgeschnittenes eigene Touren werden und ob ein Schnitt in der Mitte die
+    Tour teilt. Bleibt es eine Tour, merkt sie sich die **Lücke** (`gaps`: Nummer des ersten Punkts danach) – deren Strecke
+    und Zeit zählen nirgends mit, über sie geht keine Linie; in der GPX-Datei beginnt dort ein neuer Abschnitt, im geteilten
+    Link geht sie mit (nicht in der FIT-Datei). „Andere Tour anhängen“ nimmt eine vom selben Tag dazu. Der alte Verlauf bleibt
+    auf dem Gerät (`original`), „Original wiederherstellen“ holt ihn samt geteilter und angehängter Touren zurück.
+    **Verlauf**: von Anfang an alles in einem Diagramm – Höhe, Tempo, Puls, Schritt- bzw. Trittfrequenz, Leistung, nur, was
+    gemessen wurde. Die farbigen Chips darüber sind Legende und Schalter (auch im Vollbild; eine Kurve bleibt, gemerkt in
+    `wmap.chart`), darunter je Kurve eine Zeile mit Ø, Höchst- und Tiefstwert, bei der Höhe An- und Abstieg (`showTrack` in
+    `js/ui/elevation.js`). Jede Kurve hat ihre eigene Skala: die erste sichtbare links, die zweite rechts, die weiteren nur im
+    Tooltip. Tempo zu Fuß als min/km, sonst km/h. Der Tooltip nennt immer alle sichtbaren Kurven, steht außerhalb des
+    Diagramms und geht beim Tippen daneben weg (Diagramm-Bibliothek ab 1.10.0). Zeiger im Diagramm und auf der Linie zeigen
+    dieselbe Stelle; der Knopf rechts im Kopf öffnet das Diagramm im **Vollbild**, zoomen geht nur dort.
+    **Runden** je 1, 2, 5, 10 km (bzw. Meilen; Rudern ab 500 m, Schwimmen ab 100 m), je 5 min bis 1 h oder die der Uhr
+    (FIT-Datei, `marks`), gemerkt in `wmap.lapsize`; die Spalten wählt man (`wmap.lapcols`): Zeit, Gesamtzeit, min/km, km/h,
+    Ø/max. Puls, An-/Abstieg, Frequenz. Auch hier steht vorn der Wert in Bewegung und klein dahinter der mit Pausen; die
+    schnellste (Blitz) und die langsamste (Sanduhr) gelten in Bewegung. Eine Runde antippen hebt sie auf der Karte hervor.
     Die Frequenz heißt je Art Schritt-, Tritt-, Schlag- bzw. Zugfrequenz.
     (Zepp liefert über Health Connect fürs Rudern nur Puls und Strecke:
     als Frequenz kommen ein paar Werte aus den letzten Sekunden, alle 0,

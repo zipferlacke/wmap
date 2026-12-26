@@ -305,6 +305,14 @@
     .dg_chip { padding: 2px 9px; }
     .dg_chip .msr { font-size: 1rem; }
     .dg_fsbtn { margin-left: auto; }
+    /* Aufgezeichnete Tour (showTrack): Chips zum Umschalten darüber, die Werte je Kurve darunter – so hoch, wie es braucht */
+    &.elev-track {
+        &:not(.dg_fs > *) { height: auto; .dg_plot { flex: none; height: 12rem; } }
+        .dg_title { display: flex; align-items: center; gap: .35rem; font-size: var(--fs-400); .msr { color: var(--route); } }
+        .dg_tools { flex: none; margin-left: auto; }
+        .dg_item .msr, .dg_row_icon .msr { font-size: 1.1rem; }
+        .dg_chip_label .msr { font-size: .95rem; }
+    }
     .elev-mountain {
         color: var(--elev);
         font-size: 1.5rem;
@@ -318,9 +326,8 @@
     --dg-text: var(--clr-neutral-900);
     box-sizing: border-box;
     padding: max(.5rem, env(safe-area-inset-top)) max(.5rem, env(safe-area-inset-right)) max(.5rem, env(safe-area-inset-bottom)) max(.5rem, env(safe-area-inset-left));
-
-    /* Umschalter aus „Meine Touren“ (Höhe, Tempo, Puls …) über dem Diagramm */
-    > .chip-row { flex-shrink: 0; margin: 0; padding: .25rem .5rem; }
+    .dg_item .msr, .dg_row_icon .msr { font-size: 1.1rem; }
+    .dg_chip_label .msr { font-size: .95rem; }
 }
 
 .steps {

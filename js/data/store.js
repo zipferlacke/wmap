@@ -24,7 +24,7 @@ const SHARED = new Set([
   'wmap.health.sync', 'wmap.health.auto', 'wmap.health.gone', 'wmap.health.asked', 'wmap.history',
   // Einstellungen, die der Ordner zwischen Geräten abgleicht (data/folder.js SETTINGS)
   'wmap.theme', 'wmap.nav.zoom', 'wmap.nav.3d', 'wmap.voice', 'wmap.muted', 'wmap.offline', 'wmap.datasaver',
-  'wmap.contribute', 'wmap.osm.anon', 'wmap.routePrefs', 'wmap.profile', 'wmap.myname', 'wmap.lapsize', 'wmap.chart',
+  'wmap.contribute', 'wmap.osm.anon', 'wmap.routePrefs', 'wmap.profile', 'wmap.myname', 'wmap.lapsize', 'wmap.lapcols', 'wmap.chart',
   'wmap.tankerkoenig', 'wmap.units', 'wmap.clock',
 ]);
 const AT = 'wmap~at';

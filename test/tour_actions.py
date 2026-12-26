@@ -42,9 +42,9 @@ with Browser(width=1300, height=900) as b:
     b.open('wege.html', wait=3)
     call(b, MAKE)
     b.open('wege.html?id=act1', wait=5)
-    actions = b.js("return [...document.querySelectorAll('.weg-actions .button')].map((x) => x.innerText.trim().replace(/^\\S+\\s+/, ''))")
+    actions = b.js("return ['.weg-actions > .button', '.weg-more button'].map((s) => [...document.querySelectorAll(s)].map((x) => x.textContent.trim().replace(/^\\S+\\s+/, '')))")
     print('Knöpfe:', actions)
-    checks = {'1. Knöpfe: Navigieren, Als Planung öffnen, Zuschneiden, Teilen, Herunterladen, Vergleichen, Löschen': actions == ['Navigieren', 'Als Planung öffnen', 'Zuschneiden', 'Teilen', 'Herunterladen', 'Vergleichen', 'Löschen']}
+    checks = {'1. vier Knöpfe, der Rest unter „Mehr“': actions == [['Navigieren', 'Teilen', 'Zuschneiden', 'Mehr'], ['Art, Farbe und Anzeige', 'Als Planung öffnen', 'Mit anderer Tour vergleichen', 'Herunterladen (GPX, FIT)', 'Löschen']]}
 
     # ── 2. Teilen ──
     # Herunterladen: Auswahl GPX oder FIT
@@ -61,7 +61,7 @@ with Browser(width=1300, height=900) as b:
     _, bare = link(b, uncheck='hr')
     call(b, "const { tracks } = await import('./js/data/tracks.js'); await tracks.removeQuiet('act1'); return 1;")     # beim Empfänger gibt es sie nicht
     b.d.get(url); time.sleep(5)
-    got = b.js("return { note: document.querySelector('.weg-note')?.innerText.trim(), charts: [...document.querySelectorAll('.weg-chart-tabs .chip')].map((c) => c.innerText.trim().replace(/^\\S+\\s+/, '')), stats: [...document.querySelectorAll('.weg-stats div')].map((d) => d.innerText.replace(/\\s+/g, ' ')), buttons: [...document.querySelectorAll('.weg-actions .button')].map((x) => x.innerText.trim().replace(/^\\S+\\s+/, '')), look: document.querySelector('.weg-look').hidden, line: window.__wmap.map.getSource('weg-sel').serialize().data.geometry?.coordinates.length }")
+    got = b.js("return { note: document.querySelector('.weg-note')?.innerText.trim(), charts: [...document.querySelectorAll('.elevation .dg_item')].map((c) => c.innerText.trim().replace(/^\\S+\\s+/, '')), stats: [...document.querySelectorAll('.weg-stats div')].map((d) => d.innerText.replace(/\\s+/g, ' ')), buttons: [...document.querySelectorAll('.weg-actions .button')].map((x) => x.innerText.trim().replace(/^\\S+\\s+/, '')), look: document.querySelector('.weg-look').hidden, line: window.__wmap.map.getSource('weg-sel').serialize().data.geometry?.coordinates.length }")
     print('geöffnet:', json.dumps(got, ensure_ascii=False))
     b.shot('tour-geteilt')
     checks['2. geöffnet: Aufzeichnung mit Tempo und Puls, noch nicht gespeichert'] = 'noch nicht gespeichert' in got['note'] and 'Tempo' in got['charts'] and 'Puls' in got['charts'] and any('Ø Puls' in s for s in got['stats']) and got['buttons'] == ['Bei mir speichern', 'Herunterladen'] and got['look'] and got['line'] > 50
@@ -74,7 +74,7 @@ with Browser(width=1300, height=900) as b:
     print('gespeichert:', kept, 'noch einmal:', again)
     checks['3. „Bei mir speichern“: einmal unter Aufgezeichnete Touren, mit Puls'] = len(kept) == 1 and kept[0][0] == 'Feierabendrunde' and kept[0][2] and kept[0][4] and again == 1
     b.d.get(bare[0]['url']); time.sleep(5)
-    nohr = b.js("return [...document.querySelectorAll('.weg-chart-tabs .chip')].map((c) => c.innerText.trim().replace(/^\\S+\\s+/, ''))")
+    nohr = b.js("return [...document.querySelectorAll('.elevation .dg_item')].map((c) => c.innerText.trim().replace(/^\\S+\\s+/, ''))")
     print('ohne Puls geteilt:', nohr)
     checks['2. ohne Haken bei Puls: der Link enthält ihn nicht'] = 'Puls' not in nohr and 'Tempo' in nohr
 

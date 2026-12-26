@@ -107,7 +107,7 @@ export function gain(keep, file) {
   return { add, differ, shape, marks, points, any: add.length > 0 || differ.length > 0 || shape || marks };
 }
 
-const MEASURED = ['start', 'end', 'length', 'moving', 'top', 'shape', 'times', 'bbox'];
+const MEASURED = ['start', 'end', 'length', 'moving', 'top', 'shape', 'times', 'gaps', 'bbox'];
 
 /**
  * Den Weg `keep` (ganz, keine Karteikarte) um die Datei `file` ergänzen. Name, Art, Farbe, Kennung und
@@ -124,7 +124,7 @@ export function enrich(keep, file, { shape = false, values = false } = {}) {
     return values && g.differ.length ? withValuesFrom(out, file) : out;
   }
   let out = { ...keep };
-  for (const k of VALUES) delete out[k];
+  for (const k of [...VALUES, 'gaps']) delete out[k];
   for (const k of MEASURED) if (file[k] !== undefined) out[k] = file[k];
   for (const k of VALUES) {
     // Die eigenen Werte der Datei liegen schon auf ihren Punkten; die von hier werden nach der Uhrzeit übertragen
