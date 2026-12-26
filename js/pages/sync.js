@@ -48,7 +48,7 @@ const status = (icon, text, cls = '') => `<p class="sync-status ${cls}"><span cl
 /** „Gleiche ab … 40 von 96 (42 %) · noch etwa 1 Min.“ */
 function progressText(p) {
   // Was gerade geschieht: erst die Liste des Ordners, dann (einmalig) der Umzug, dann Datei für Datei
-  const what = p?.what === 'lift' ? t('sync.progress.lift') : t('sync.progress.sync');
+  const what = p?.what === 'lift' ? t('sync.progress.lift') : p?.what === 'fill' ? t('sync.progress.fill') : t('sync.progress.sync');
   if (!p?.n) return p?.what === 'list' ? t('sync.progress.list') : t('sync.progress.what', { what });
   const pct = Math.floor((p.i / p.n) * 100);
   const took = Date.now() - p.since;
@@ -140,9 +140,9 @@ async function folderHtml() {
     ${brokenHtml(i)}
     <div class="sync-actions">
       <button type="button" class="button${again ? ' primary' : ''}" data-act="sync" ${busy ? 'disabled' : ''}><span class="msr">sync</span> ${again ? t('sync.folder.allow_sync') : t('sync.folder.sync_now')}</button>
-      <button type="button" class="button" data-act="change" ${busy ? 'disabled' : ''}><span class="msr">drive_file_move</span> ${t('sync.folder.change')}</button>
+      <button type="button" class="button" data-act="change" ${connecting ? 'disabled' : ''}><span class="msr">drive_file_move</span> ${t('sync.folder.change')}</button>
       ${exportButton}
-      <button type="button" class="button" data-act="disconnect"><span class="msr">link_off</span> ${t('sync.folder.disconnect.button')}</button>
+      <button type="button" class="button" data-act="disconnect" ${connecting ? 'disabled' : ''}><span class="msr">link_off</span> ${t('sync.folder.disconnect.button')}</button>
     </div>
     ${autoSelect('folder-auto', folder.auto, t('sync.folder.auto_hint'))}
     <label class="settings-select">
@@ -245,20 +245,27 @@ async function duplicatesHtml() {
   </section>`;
 }
 
-let painting = null;
+let painting = null, again = false;
 async function render() {
-  // Mehrere Anlässe kurz nacheinander: einmal zeichnen
-  painting ??= (async () => {
+  // Mehrere Anlässe kurz nacheinander: einmal zeichnen. Kommt einer mitten im Zeichnen, danach noch einmal – sonst
+  // bliebe „Gleiche ab …“ stehen, obwohl der Abgleich inzwischen fertig ist
+  if (painting) { again = true; return painting; }
+  painting = (async () => {
     await null;
+    again = false;
     root.innerHTML = `${await folderHtml()}${await healthHtml()}${await duplicatesHtml()}
       <p class="settings-hint sync-note"><span class="msr">lock</span> ${t('sync.note')}</p>`;
-  })().finally(() => { painting = null; });
+  })().finally(() => { painting = null; if (again) { again = false; render(); } });
   return painting;
 }
 
 const importText = (r) => (r.imported ? `${t('sync.import.taken', { n: r.imported })}${r.skipped ? t('sync.import.skipped', { n: r.skipped }) : ''}` : r.skipped ? t('sync.import.all_there') : t('sync.import.none'));
 
 /* ── Knöpfe ───────────────────────────────────────────────────────────────── */
+
+/** Touren, die nur im Ordner liegen, waren nicht zu holen: trotzdem? */
+const askMissing = async (n) => await ask({ icon: 'warning', title: t('sync.folder.missing.title'), text: t('sync.folder.missing.text', { n }),
+  buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('sync.folder.missing.button'), primary: true }] }) === 'yes';
 
 root.addEventListener('click', async (e) => {
   const act = e.target.closest('button[data-act]')?.dataset.act;
@@ -271,7 +278,7 @@ root.addEventListener('click', async (e) => {
     }
     connecting = true; render();
     try {
-      const r = await folder.connect();
+      const r = await folder.connect({ onMissing: askMissing });
       if (r?.needsPermission) toast(t('sync.toast.no_permission'));
       else if (r) toast(t('sync.toast.connected', { result: syncSummary(r) }));
     } catch (err) { if (err.name !== 'AbortError') toast(t('sync.toast.connect_failed', { error: err.message })); }
@@ -295,9 +302,11 @@ root.addEventListener('click', async (e) => {
     const v = await ask({ icon: 'link_off', title: t('sync.folder.disconnect.title'), text: t('sync.folder.disconnect.text'),
       buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('sync.folder.disconnect.button'), primary: true }] });
     if (v !== 'yes') return;
-    await folder.disconnect();
-    toast(t('sync.folder.disconnect.done'));
-    render();
+    connecting = true; render();
+    try {
+      if (await folder.disconnect({ onMissing: askMissing })) toast(t('sync.folder.disconnect.done'));
+    } catch (err) { toast(t('sync.error.message', { error: err.message })); }
+    connecting = false; render();
   }
   if (act === 'import') {
     importing = true; render();

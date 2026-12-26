@@ -1636,6 +1636,18 @@ und ohne Server.
   Balken, in der Übersicht „Gleiche ab …“ auf der Kachel. Alle 2 s wird der
   Stand gespeichert (`pending`) und schon Übernommenes gemeldet (Meine
   Touren zeigt es sofort).
+- **Antwortet das Gerät nicht** (eine Datei im Cloud-Ordner, die der Anbieter
+  nicht herausgibt; eine Antwort, die im Hintergrund verloren geht), wartet
+  WMap nicht endlos (`LIMIT` in `js/data/folder.js`): 30 s je Datei, 2 min für
+  die Liste. Die übrigen Dateien laufen weiter, die Seite nennt die stumme;
+  nach drei stummen hintereinander gilt der ganze Ordner als stumm. **Trennen**
+  und **Ordner ändern** beenden einen laufenden Abgleich, warten je Datei
+  höchstens 10 s und fragen nach, wenn Touren nicht zu holen waren. Nachrichten
+  des Service Workers an die Seite bestätigt sie (`ack`); ohne Bestätigung
+  schickt er sie noch einmal (`js/core/tauri.js`). Test: `folder_silent.py`.
+  Sind `Lesezeichen.json` oder `settings.json` auch beim zweiten Mal nicht zu
+  lesen, schreibt dieses Gerät seinen Stand hinein – so steht immer ein
+  gültiger drin.
 - **Im Service Worker** (`js/sw/sync.js`, angemeldet als Modul `sw-app.js`):
   Ordner-Abgleich, Health Connect, Import von Dateien und ZIP laufen dort –
   ein **Seitenwechsel bricht sie nicht ab**. Die Seiten geben nur Aufträge

@@ -1218,13 +1218,20 @@
         "unreachable": "The folder can’t be reached right now",
         "file_missing": "The file for this track is missing from the folder",
         "file_unreadable": "The file in the folder couldn’t be read",
-        "move_needs_app": "Moving needs the new app"
+        "move_needs_app": "Moving needs the new app",
+        "no_answer": "The folder isn’t responding",
+        "no_answer_file": "No response from the folder for: {file}"
       },
       "step": {
         "load_setting": "Load setting",
         "check_folder": "Check folder",
         "read_file": "Read file",
         "evaluate": "evaluate"
+      },
+      "missing": {
+        "title": "Not everything could be fetched",
+        "text": "Tours that exist only in the folder and couldn’t be fetched: {n}. The files stay in the folder; in the app you’ll only see their name, distance and time until you connect the folder again.",
+        "button": "Continue anyway"
       }
     },
     "progress": {
@@ -1237,7 +1244,8 @@
         "seconds": " · about {n} s left",
         "minutes": " · about {n} min left"
       },
-      "state": "{what} … {i} of {n} ({pct} %){rest}"
+      "state": "{what} … {i} of {n} ({pct} %){rest}",
+      "fill": "Fetching tours from the folder"
     },
     "error": {
       "no_page": "No WMap page open",
@@ -4951,6 +4959,9 @@
       "deny": "Don’t send"
     },
     "changes": {
+      "3.2.1": [
+        "Fix: Folder sync got stuck when the device didn’t respond for a file – disconnecting and changing the folder now work anyway, and WMap names the file"
+      ],
       "3.2.0": [
         "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
         "Addresses appear instantly when you press on a house – straight from the map, without waiting",

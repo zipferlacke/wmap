@@ -34,6 +34,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Ein Ereignis darf den Service Worker nur begrenzt wach halten – länger halten ihn die Seiten mit „sync:alive“
 const EVENT_MAX_MS = 4 * 60000;
 const ALIVE_MS = 25000;
+const HEALTH_WAIT_MS = 90000;
 
 const jobs = new Set();
 function track(p) {
@@ -78,7 +79,8 @@ const prepare = () => Promise.all([loadTexts(), localReady(), tauri.ready()]);
 const healthHere = () => tauri.here && /Android/i.test(navigator.userAgent);
 
 async function auto(periodic) {
-  await autoHealthSync({ periodic }).catch(() => null);
+  // Antwortet Health Connect nicht, kommt der Ordner trotzdem dran
+  await Promise.race([autoHealthSync({ periodic }).catch(() => null), sleep(HEALTH_WAIT_MS)]);
   return autoFolderSync({ periodic }).catch(() => null);
 }
 
@@ -94,7 +96,7 @@ const HANDLERS = {
   'sync:soon': () => track(syncSoon()),
   'sync:health': ({ quiet }) => track(syncHealth({ quiet, onProgress: (i, n) => dispatchEvent(new CustomEvent('wmap:health-progress', { detail: { i, n } })) })),
   'sync:disconnect': ({ opts }) => track(folder.disconnect(opts ?? {})),
-  'sync:fill': () => track(folder.fillAll()),
+  'sync:fill': ({ opts }) => track(folder.fillAll(opts ?? {})),
   'sync:import': ({ files }) => track(importFiles(files.map(fileLike))),
   'sync:import-slot': ({ name }) => track(importSlot(name)),
   'sync:restore-zip': ({ file }) => track(restoreZip(file)),

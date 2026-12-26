@@ -1218,13 +1218,20 @@
         "unreachable": "Der Ordner ist gerade nicht erreichbar",
         "file_missing": "Die Datei zu diesem Weg fehlt im Ordner",
         "file_unreadable": "Die Datei im Ordner ließ sich nicht lesen",
-        "move_needs_app": "Verschieben braucht die neue App"
+        "move_needs_app": "Verschieben braucht die neue App",
+        "no_answer": "Der Ordner antwortet nicht",
+        "no_answer_file": "Keine Antwort vom Ordner bei: {file}"
       },
       "step": {
         "load_setting": "Einstellung laden",
         "check_folder": "Ordner prüfen",
         "read_file": "Datei lesen",
         "evaluate": "auswerten"
+      },
+      "missing": {
+        "title": "Nicht alles ließ sich holen",
+        "text": "Touren, die nur im Ordner liegen und nicht zu holen waren: {n}. Die Dateien bleiben im Ordner; in der App siehst du davon nur Name, Strecke und Zeit, bis du den Ordner wieder verbindest.",
+        "button": "Trotzdem weiter"
       }
     },
     "progress": {
@@ -1237,7 +1244,8 @@
         "seconds": " · noch etwa {n} s",
         "minutes": " · noch etwa {n} Min."
       },
-      "state": "{what} … {i} von {n} ({pct} %){rest}"
+      "state": "{what} … {i} von {n} ({pct} %){rest}",
+      "fill": "Hole Touren aus dem Ordner"
     },
     "error": {
       "no_page": "Keine Seite von WMap offen",
