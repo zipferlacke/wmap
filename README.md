@@ -208,7 +208,7 @@ zur zuvor besuchten Seite zu gehen.
   davon. Kostet beim normalen Suchen nichts.
 - **Reicht das Tageslicht?** (`js/core/daylight.js`, `js/core/sun.js`, gerechnet auf dem Gerät): Zu Fuß und mit dem Rad steht
   unter der Route, wenn man erst nach Sonnenuntergang ankommt, der Weg länger ist als der Tag oder es schon dunkel ist. In der
-  Navigation kommt der Hinweis einmal, 45 Minuten vor Sonnenuntergang. Der Tourenplaner zeigt bei Eintagestouren, bis wann man
+  Navigation kommt der Hinweis einmal, 45 Minuten vor Sonnenuntergang. „Tour starten“ zeigt bei Eintagestouren, bis wann man
   heute losgehen muss.
 - **Sperrungen & Baustellen** abseits der Autobahn (`bEnd/roads.php`, `js/services/roads.js`): offene Daten der
   Straßenverwaltungen, kostenlos und ohne Schlüssel – Baden-Württemberg, Schleswig-Holstein, Niedersachsen
@@ -1234,11 +1234,11 @@ Die ersten zwei:
   Wegtypen und Untergrund; **Farbe der Linie** nach Steigung, Höhe, Untergrund, Wegtyp oder einfarbig, gemerkt in
   `wmap.planColor` und auch im Planer (`js/ui/ways.js`). Wegtyp und Untergrund kommen aus Valhalla `trace_attributes`
   (`wayInfo`). „Unterwegs als“ ändert hier nur die Dauer und die Vorauswahl beim Starten (`goAs`), nicht die Planung.
-  Knöpfe: Starten, Bearbeiten, Teilen, Mehr (Veröffentlichen, GPX, Kopie, Beschreibung, Löschen), mit Android Auto
-  verbunden dazu „Ans Auto“.
+  Knöpfe: Starten, Bearbeiten, Teilen, Mehr (Veröffentlichen, GPX, Kopie, Beschreibung, Löschen).
 - **Starten** (`js/ui/start-tour.js`, auch bei aufgezeichneten Touren und in Entdecken): womit man unterwegs ist, bei
   anderer Art „Genau wie geplant“ (Wege der geplanten Art) oder „Neu berechnen“ (gleiche Punkte, Wege der gewählten Art),
-  und ob aufgezeichnet wird – gespeichert wird in der gewählten Art. Weiter mit
+  und ob aufgezeichnet wird – gespeichert wird in der gewählten Art. Darunter bei Eintagestouren, bis wann man heute los
+  muss, um im Hellen anzukommen, und mit Android Auto verbunden „Ans Auto senden“. Weiter mit
   `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
   einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), „Fertig“ zur Übersicht der Tour.
@@ -1259,7 +1259,8 @@ Die ersten zwei:
   Originalverlauf; erst wenn man Punkte verschiebt, wird neu gerechnet.
 - **Hintergrund:** andere Touren liegen farbig unter der Planung. Ausgewählt werden sie im Dialog „Tour auswählen“
   (`js/ui/tour-pick.js`): geplante, aufgezeichnete, Entdecken (bekannte Wege und Touren von anderen) oder GPX-Dateien, mit
-  Suche; dort auch „Zum Bearbeiten“, dann wird sie zur eigenen Strecke. Bekannte Wege liegen so da, wie sie in
+  Suche. Je Zeile zwei Schalter: in den Hintergrund (beliebig viele) und zum Bearbeiten (eine, sie wird zur eigenen
+  Strecke) – zusammen und über alle Reiter hinweg. Bekannte Wege liegen so da, wie sie in
   OpenStreetMap erfasst sind, Lücken bleiben Lücken. Jede lässt sich ausblenden, übernehmen und entfernen. Sie werden mit
   der Tour gespeichert; im geteilten Link stehen nur die bekannten Wege, nie eigene Aufzeichnungen.
   - **Selbst planen:** Punkte nah an einem Hintergrund rasten auf ihm ein
@@ -2263,7 +2264,7 @@ Aufzeichnung.
 - **Route:** in der Routenplanung „Ans Auto“ neben „Starten“, gleich groß (nur bei Auto-Profilen) – dieselben Punkte,
   gewählt ist im Auto die Alternative, die der am Handy gewählten am nächsten kommt (Länge und Fahrzeit;
   gerechnet wird im Auto neu, ab dessen Standort, wenn die Route bei „Mein Standort“ begann).
-- **Tour:** in „Meine Touren“ die Kachel „Ans Auto“ und derselbe Knopf im Start-Dialog. Fürs Auto geplant: die ganze Tour,
+- **Tour:** in „Meine Touren“ → Starten → „Ans Auto senden“. Fürs Auto geplant: die ganze Tour,
   im Auto wie aus „Meine Touren“ dort. Sonst (Wandern, Rad): ihr Startpunkt – das Auto fährt dorthin.
 - Läuft WMap im Auto schon, übernimmt es sofort; sonst wartet das Gesendete bis zu 15 Minuten, bis WMap im Auto
   geöffnet wird. Im Auto: `shared` in `js/car/car.js`.

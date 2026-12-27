@@ -2328,10 +2328,10 @@
       "away": "à {d}",
       "used": "déjà ajouté",
       "empty": "Rien trouvé",
-      "none": "Coche les parcours voulus.",
-      "chosen": "{n} sélectionné(s). Un seul peut être chargé pour modification.",
       "edit": "Modifier",
-      "background": "En arrière-plan"
+      "background": "En arrière-plan",
+      "how": "{bg} en arrière-plan, autant que tu veux · {edit} à modifier, un seul. La sélection reste quand tu changes d’onglet.",
+      "apply": "Valider"
     },
     "start": {
       "title": "Démarrer le parcours",
@@ -5141,7 +5141,8 @@
         "Au départ, choisis ton mode de déplacement : une randonnée peut aussi se faire et s’enregistrer à vélo",
         "Planificateur simplifié : il demande par quoi commencer et place des parcours planifiés, enregistrés, connus ou des fichiers GPX en arrière-plan ou les ouvre pour modification ; les outils sont sur la carte",
         "Découvrir : lieux en chemin avec photos, dans la liste et sur la carte",
-        "« Envoyer à la voiture » est aussi grand que « Démarrer », avec une tuile pour les parcours (connecté à Android Auto) ; l’aperçu tient sur un écran de téléphone"
+        "« Envoyer à la voiture » est aussi grand que « Démarrer », aussi au départ d’un parcours (connecté à Android Auto) ; l’aperçu tient sur un écran de téléphone",
+        "Choix des parcours : autant que tu veux en arrière-plan et en même temps un à modifier, dans tous les onglets. L’heure limite pour rentrer de jour s’affiche maintenant au départ"
       ],
       "3.2.0": [
         "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",

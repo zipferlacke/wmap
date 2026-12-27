@@ -473,7 +473,7 @@ async function takeKnown(route, button) {
       });
     } catch (err) { toast(t('entdecken.known.load_failed', { error: err.message })); return; } finally { button.disabled = false; button.innerHTML = html; }
   }
-  if (start) startTour({ id: tour.id, kind: 'tour', name: tour.name, profile: tour.profile, length: tour.stats?.length ?? 0, ascent: tour.stats?.ascent, descent: tour.stats?.descent, start: tour.points[0] });
+  if (start) startTour({ id: tour.id, kind: 'tour', name: tour.name, profile: tour.profile, length: tour.stats?.length ?? 0, ascent: tour.stats?.ascent, descent: tour.stats?.descent, start: tour.points[0], coords: coordsOf(tour.shape) });
   else toast(t('entdecken.preview.saved'), { action: { label: t('common.view'), run: () => { location.href = `./wege.html?tour=${encodeURIComponent(tour.id)}`; } } });
 }
 

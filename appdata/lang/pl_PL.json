@@ -2439,10 +2439,10 @@
       "away": "{d} stąd",
       "used": "już dodana",
       "empty": "Nic nie znaleziono",
-      "none": "Zaznacz trasy.",
-      "chosen": "Wybrano: {n}. Do edycji można wczytać tylko jedną.",
       "edit": "Do edycji",
-      "background": "Do tła"
+      "background": "Do tła",
+      "how": "{bg} do tła, dowolnie wiele · {edit} do edycji, jedna. Wybór zostaje po zmianie karty.",
+      "apply": "Zastosuj"
     },
     "start": {
       "title": "Rozpocznij trasę",
@@ -5223,7 +5223,8 @@
         "Start trasy: wybierz, jak się poruszasz – wędrówkę można też przejechać i nagrać jako trasę rowerową",
         "Uporządkowany planer: pyta, od czego zacząć, i umieszcza zaplanowane, nagrane i znane trasy lub pliki GPX w tle albo wczytuje je do edycji; narzędzia są teraz na mapie",
         "Odkrywaj: miejsca po drodze ze zdjęciami, na liście i na mapie",
-        "„Wyślij do auta” jest teraz tak duże jak „Start”, a trasy mają na to kafelek (po połączeniu z Android Auto); przegląd mieści się na jednym ekranie telefonu"
+        "„Wyślij do auta” jest teraz tak duże jak „Start”, także przy starcie trasy (po połączeniu z Android Auto); przegląd mieści się na jednym ekranie telefonu",
+        "Wybór tras: dowolnie wiele w tle i jednocześnie jedna do edycji, ze wszystkich kart. Do kiedy będzie jasno, widać teraz przy starcie trasy"
       ],
       "3.2.0": [
         "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",

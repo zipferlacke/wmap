@@ -30,7 +30,7 @@
 import { createMap, showHover } from '../map/map.js';
 import { heightsAlong, tourTime, wayInfo } from '../services/routing.js';
 import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
-import { startTour, tourToCar, TOUR_PROFILES } from '../ui/start-tour.js';
+import { startTour, TOUR_PROFILES } from '../ui/start-tour.js';
 import { ElevationProfile, GREEN } from '../ui/elevation.js';
 import { tracks, trackCoords, trackGpx, sameTrack, trackAsTour, trackGeometry, elapsed, hasValues, PROFILE_GROUP } from '../data/tracks.js';
 import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, trackShow, paceOf, footPace, cadName, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
@@ -51,7 +51,6 @@ import { linkTarget } from '../core/map-links.js';
 import { folder } from '../data/folder.js';
 import { autoSync } from '../data/auto-sync.js';
 import { mapPage } from '../ui/map-page.js';
-import { carLink } from '../data/car-link.js';
 import { cumulative, pointAt, nearestOnLine, simplifyTo, distance, fmtDistance, fmtDuration, fmtTime, fmtSpan, fmtTempo, fmtSpeed, speedUnit, esc, bbox, clockFormat } from '../core/geo.js';
 import { imperial, speedOf, M_PER_FOOT, M_PER_MILE } from '../core/units.js';
 import { connections, places, DEFAULT_LIST, PLACE_KINDS } from '../data/saved.js';
@@ -1130,7 +1129,6 @@ function paintTrack(tk, note = '') {
       <button type="button" class="button primary" data-do="keep"><span class="msr">bookmark_add</span> ${t('wege.actions.keep')}</button>
       <button type="button" class="button" data-do="gpx" title="${t('wege.actions.download_title')}"><span class="msr">download</span> ${t('wege.actions.download')}</button>` : `
       <a class="button primary" data-do="start" href="./index.html?track=${encodeURIComponent(tk.id)}&start"><span class="msr">navigation</span> ${t('wege.actions.navigate')}</a>
-      ${carTile()}
       <button type="button" class="button" data-do="share" title="${t('wege.actions.share_title')}"><span class="msr">share</span> ${t('wege.actions.share')}</button>
       <button type="button" class="button" data-do="edit" title="${t('wege.edit.button_title')}"><span class="msr">content_cut</span> ${t('wege.edit.button')}</button>
       <button type="button" class="button" popovertarget="weg-more"><span class="msr">more_horiz</span> ${t('wege.actions.more')}</button>
@@ -1462,7 +1460,6 @@ content.addEventListener('click', async (e) => {
   const act = e.target.closest('[data-do]')?.dataset.do;
   const tk = selected;
   if (!act || !tk) return;
-  if (act === 'car') { tourToCar(startInfo(tk)); return; }
   if (act === 'start') { e.preventDefault(); startTour(startInfo(tk)); return; }
   if (act === 'text') { e.target.closest('[popover]')?.hidePopover?.(); editText(tk); return; }
   if (act === 'copy') {
@@ -1670,7 +1667,6 @@ function selectTour(id, { push = false } = {}) {
     <p class="muted plan-when">${tk.fixed ? `${t('wege.planned.fixed')} · ` : ''}${t('wege.planned.updated', { date: tk.updated ? LONG.format(tk.updated) : '–' })}</p>
     <div class="weg-actions tiles">
       <a class="button primary" data-do="start" href="./index.html?tour=${encodeURIComponent(tk.id)}&start"><span class="msr">navigation</span> ${t('tour.start.short')}</a>
-      ${carTile()}
       <a class="button" href="./tour.html?id=${encodeURIComponent(tk.id)}"><span class="msr">edit_road</span> ${t('wege.planned.edit')}</a>
       <button type="button" class="button" data-do="share"><span class="msr">share</span> ${t('wege.actions.share')}</button>
       <button type="button" class="button" popovertarget="weg-more"><span class="msr">more_horiz</span> ${t('wege.actions.more')}</button>
@@ -1705,8 +1701,6 @@ const PLAN_KEY = 'wmap.planColor';
 const wayCache = new Map();
 let plan = null;                         // gezeigte geplante Tour: { tk, info (wayInfo), coords }
 const planMode = () => { const m = local.get(PLAN_KEY, 'grade'); return m in PLAN_COLORS ? m : 'grade'; };
-/** Mit Android Auto verbunden: eigene Kachel */
-const carTile = () => (carLink.connected ? `<button type="button" class="button" data-do="car" title="${t('tour.start.car')}"><span class="msr">directions_car</span> ${t('route.sheet.car')}</button>` : '');
 
 /** Kacheln, Farbe der Linie, Diagramm – neu, sobald Höhen oder Wegtypen da sind → Farbverlauf für die Karte */
 function paintPlan() {
@@ -1741,12 +1735,12 @@ content.addEventListener('change', (e) => {
   tours.save({ ...plan.tk });
   paintPlan();
 });
-/** Angaben für den Start-Dialog und „Ans Auto“ */
+/** Angaben für den Start-Dialog */
 function startInfo(tk) {
   const isTrack = 'start' in tk, c = isTrack ? trackCoords(tk) : coordsOf(tk.shape);
   const as = isTrack ? trackAsTour(tk, heights) : tk;
   return { id: tk.id, kind: isTrack ? 'track' : 'tour', name: tk.name || t(isTrack ? 'wege.default_way' : 'wege.default_tour'), profile: as.profile, as: tk.goAs ?? as.profile,
-    length: tk.length ?? tk.stats?.length ?? cumulative(c).at(-1) ?? 0, ascent: tk.stats?.ascent ?? heights?.ascent, descent: tk.stats?.descent ?? heights?.descent, start: c[0] ?? tk.points?.[0] };
+    length: tk.length ?? tk.stats?.length ?? cumulative(c).at(-1) ?? 0, ascent: tk.stats?.ascent ?? heights?.ascent, descent: tk.stats?.descent ?? heights?.descent, start: c[0] ?? tk.points?.[0], coords: c, days: tk.stages?.length ? tk.stages.length + 1 : 1 };
 }
 /** Beschreibung ändern */
 async function editText(tk) {

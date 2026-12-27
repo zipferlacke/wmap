@@ -35,8 +35,7 @@ import { share, pageUrl, myName } from '../ui/share.js';
 import { shortLink, resolveShort, collabLink, collabUrl, collabGet, collabPut, collabState, COLLAB_OPEN } from '../data/short-link.js';
 import { mergeTours, resolve as resolveMerge } from '../data/tour-merge.js';
 import * as geocode from '../services/geocode.js';
-import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtClock, fmtDistance, fmtDuration, esc } from '../core/geo.js';
-import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
+import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtDistance, fmtDuration, esc } from '../core/geo.js';
 import { pickTour } from '../ui/tour-pick.js';
 import { waysHtml, groundBands, planColors, PLAN_COLORS } from '../ui/ways.js';
 import { tracks, trackGeometry } from '../data/tracks.js';
@@ -617,18 +616,21 @@ function paintBackgrounds() {
     ${readOnly ? '' : `<button type="button" class="button bg-add" data-bg="add"><span class="msr">add</span> ${t('tour.bg.add')}</button>`}`;
 }
 
-/** Auswählen und in den Hintergrund legen – oder eine als Strecke zum Bearbeiten laden */
+/** Auswählen: beliebig viele in den Hintergrund, dazu höchstens eine als Strecke zum Bearbeiten */
 async function addTours() {
-  const v = await pickTour({ map, kind: KIND_OF[tour.profile] ?? 'hike', exclude: new Set([...tour.backgrounds.map(keyOf), ...(tour.id ? [`tour:${tour.id}`] : [])]) });
+  const v = await pickTour({ map, kind: KIND_OF[tour.profile] ?? 'hike', used: new Set(tour.backgrounds.map(keyOf)), self: tour.id ? `tour:${tour.id}` : null });
   if (!v) return;
   if (readOnly) adopt();
-  if (v.edit) { await editFrom(v.items[0]); return; }
-  bgOpen = tour.points.length > 0 || bgOpen;
-  v.items.forEach((def, i) => {
-    if (tour.backgrounds.some((x) => keyOf(x) === keyOf(def))) return;
-    tour.backgrounds.push(def);
-    loadBackground(def, { fit: i === 0 && !tour.points.length });
-  });
+  // Erst die Strecke, dann der Hintergrund: Mit Strecke bleibt der Kartenausschnitt bei ihr
+  if (v.edit) await editFrom(v.edit);
+  const fresh = v.items.filter((def) => !tour.backgrounds.some((x) => keyOf(x) === keyOf(def)));
+  if (fresh.length) {
+    bgOpen = tour.points.length > 0 || bgOpen;
+    fresh.forEach((def, i) => {
+      tour.backgrounds.push(def);
+      loadBackground(def, { fit: i === 0 && !tour.points.length });
+    });
+  }
   scheduleSave();
 }
 
@@ -935,13 +937,6 @@ function paintStats() {
   $('.st-time').textContent = route ? fmtDuration(route.time) : '–';
   $('.st-up').textContent = route ? t('tour.unit.m', { v: route.ascent }) : '–';
   $('.st-down').textContent = route ? t('tour.unit.m', { v: route.descent }) : '–';
-  // Bis wann muss man heute los? Mehrtägige Touren (Etappen) ohne
-  const box = $('.tour-light');
-  const one = route && !tour.stages?.length;
-  const by = one ? lastStart(route.coords, route.time) : null;
-  const dark = one && !by ? daylight(route.coords, route.time) : null;
-  box.hidden = !by && !dark;
-  box.innerHTML = by ? `<span class="msr">wb_twilight</span> <span>${esc(t('daylight.start_by', { latest: fmtClock(by.latest), set: fmtClock(by.set) }))}</span>` : daylightHtml(dark);
 }
 
 /* Wegtypen und Untergrund: Balken, Streifen im Höhendiagramm und Farbe der Linie (ui/ways.js) */
