@@ -1213,3 +1213,11 @@ dialog.collab-pick .confirm-actions button:nth-child(2) .msr { color: #e8590c; }
     display: flex; flex-wrap: wrap; column-gap: .7rem; row-gap: .1rem; color: var(--clr-neutral-900);
     span { white-space: nowrap; }
 }
+
+/* Noch nicht eingelesene Touren (data/incoming.js): schon da, aber blasser */
+.wege-table tr.incoming {
+    .msr, .w-num, small { color: var(--muted); }
+    strong { font-weight: 500; }
+    &.busy .w-icon .msr { animation: incoming-busy 1s ease-in-out infinite alternate; }
+}
+@keyframes incoming-busy { to { opacity: .25; } }

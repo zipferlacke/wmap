@@ -1,8 +1,16 @@
 # WMap 3.2.2
 
-Désormais, tu vois avant la mise à jour ce qu’apporte une nouvelle version : en bref dans l’annonce et en détail sur une page comme celle-ci.
+Désormais, tu vois avant la mise à jour ce qu’apporte une nouvelle version : en bref dans l’annonce et en détail sur une page comme celle-ci. Et beaucoup de nouveaux parcours à la fois apparaissent aussitôt dans ta liste.
 
 ## Nouveautés
+
+### Beaucoup de nouveaux parcours, visibles aussitôt
+
+Les nouveaux parcours du dossier et de Health Connect apparaissent aussitôt dans la liste, même 150 d’un coup. Ils sont lus en arrière-plan, et bien plus vite.
+
+Touche un parcours que WMap n’a pas encore lu : il charge aussitôt celui-là et l’affiche. Avec beaucoup de nouveaux fichiers, WMap demande tout de suite s’il doit tous les ajouter, au lieu de tout lire d’abord. Avec Health Connect, les tracés arrivent d’abord, puis le pouls et la cadence.
+
+![Beaucoup de nouveaux parcours, visibles aussitôt](viele-touren.webp)
 
 ### Voir les nouveautés avant la mise à jour
 
@@ -16,8 +24,9 @@ Comme avant, une annonce s’ouvre dès qu’une nouvelle version est disponible
 
 D’abord les nouveautés, la plus importante en tête, puis les corrections.
 
-Les corrections sont numérotées : tu les retrouves facilement sur la page détaillée.
+Les corrections sont numérotées : tu les retrouves facilement sur la page détaillée. Sur ordinateur, la page détaillée affiche à gauche un sommaire qui te mène directement à chaque point.
 
 ## Corrections
 
 - **Fix 1:** « Plus tard » fonctionne tout de suite : l’annonce d’une nouvelle version s’affichait jusqu’à trois fois de suite.
+- **Fix 2:** Les fichiers GPX dont le parcours n’a pas de nom ne pouvaient pas être lus.

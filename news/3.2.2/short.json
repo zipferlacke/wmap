@@ -2,6 +2,26 @@
   "new": [
     {
       "title": {
+        "de": "Viele neue Touren sofort da",
+        "da": "Mange nye ture med det samme",
+        "en": "Many new tours, there right away",
+        "fr": "Beaucoup de nouveaux parcours, visibles aussitôt",
+        "nb": "Mange nye turer med en gang",
+        "pl": "Wiele nowych tras od razu na liście",
+        "sv": "Många nya turer direkt i listan"
+      },
+      "text": {
+        "de": "Neue Touren aus dem Ordner und aus Health Connect stehen sofort in der Liste, auch 150 auf einmal. Eingelesen werden sie im Hintergrund, und zwar deutlich schneller.",
+        "da": "Nye ture fra mappen og fra Health Connect står med det samme på listen, også 150 på én gang. De indlæses i baggrunden, og meget hurtigere.",
+        "en": "New tours from the folder and from Health Connect appear in the list right away, even 150 at once. They are read in the background, and much faster.",
+        "fr": "Les nouveaux parcours du dossier et de Health Connect apparaissent aussitôt dans la liste, même 150 d’un coup. Ils sont lus en arrière-plan, et bien plus vite.",
+        "nb": "Nye turer fra mappen og fra Health Connect står i listen med en gang, også 150 på én gang. De leses inn i bakgrunnen, og mye raskere.",
+        "pl": "Nowe trasy z folderu i z Health Connect pojawiają się na liście od razu, nawet 150 naraz. Wczytują się w tle, i to znacznie szybciej.",
+        "sv": "Nya turer från mappen och från Health Connect finns i listan direkt, även 150 på en gång. De läses in i bakgrunden, och mycket snabbare."
+      }
+    },
+    {
+      "title": {
         "de": "Vor dem Aktualisieren sehen, was neu ist",
         "da": "Se nyhederne, før du opdaterer",
         "en": "See what’s new before you update",
@@ -50,6 +70,15 @@
       "nb": "«Senere» virker nå med en gang: Varselet om en ny versjon kom før opptil tre ganger på rad.",
       "pl": "„Później” działa teraz od razu: powiadomienie o nowej wersji pojawiało się nawet trzy razy z rzędu.",
       "sv": "”Senare” gäller nu direkt: meddelandet om en ny version kom tidigare upp till tre gånger i rad."
+    },
+    {
+      "de": "GPX-Dateien, in denen die Tour keinen Namen hat, ließen sich nicht einlesen.",
+      "da": "GPX-filer, hvor turen ikke har noget navn, kunne ikke indlæses.",
+      "en": "GPX files in which the tour has no name could not be read.",
+      "fr": "Les fichiers GPX dont le parcours n’a pas de nom ne pouvaient pas être lus.",
+      "nb": "GPX-filer der turen ikke har noe navn, kunne ikke leses inn.",
+      "pl": "Plików GPX, w których trasa nie ma nazwy, nie można było wczytać.",
+      "sv": "GPX-filer där turen saknar namn gick inte att läsa in."
     }
   ]
 }

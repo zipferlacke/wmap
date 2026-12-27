@@ -42,6 +42,22 @@
             a { padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 2rem; text-decoration: none; }
             a[aria-current] { border-color: var(--blue); font-weight: 600; } }
         .wait { color: var(--muted); }
+        h2, h3, li { scroll-margin-top: calc(4.5rem + env(safe-area-inset-top)); }
+        /* Inhalt der Version: nur in breiten Fenstern, links neben dem Text */
+        aside { display: none; }
+        @media (min-width: 64rem) {
+            .page { display: grid; grid-template-columns: 17rem minmax(0, 42rem); column-gap: 3rem; justify-content: center; }
+            nav { grid-column: 2; width: 100%; }
+            aside:not(:empty) {
+                display: block; position: sticky; top: 3.8rem; align-self: start; max-height: calc(100vh - 3.8rem); overflow-y: auto;
+                padding: 1.8rem .5rem 2rem 0; font-size: .92rem; line-height: 1.4;
+                strong { display: block; margin: 1.2rem 0 .3rem; padding-left: .8rem; }
+                strong:first-child { margin-top: 0; }
+                a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: .3rem .5rem .3rem .8rem; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; }
+                a:hover { color: var(--text); }
+                a[aria-current] { border-color: var(--blue); color: var(--blue); }
+            }
+        }
     </style>
 </head>
 <body>
@@ -49,17 +65,20 @@
         <a href="../index.html" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></a>
         <strong></strong>
     </header>
-    <main><p class="wait">…</p></main>
-    <nav></nav>
+    <div class="page">
+        <aside></aside>
+        <main><p class="wait">…</p></main>
+        <nav></nav>
+    </div>
     <script type="module">
         const WORDS = {
-            de: ['Neues in WMap', 'Zurück', 'Gerade nicht zu laden. Bitte prüfe deine Internetverbindung.', 'Versionen'],
-            en: ['What’s new in WMap', 'Back', 'Could not load this right now. Please check your connection.', 'Versions'],
-            fr: ['Nouveautés de WMap', 'Retour', 'Impossible de charger pour le moment. Vérifie ta connexion.', 'Versions'],
-            da: ['Nyt i WMap', 'Tilbage', 'Kan ikke hentes lige nu. Tjek din forbindelse.', 'Versioner'],
-            nb: ['Nytt i WMap', 'Tilbake', 'Kan ikke lastes akkurat nå. Sjekk forbindelsen.', 'Versjoner'],
-            pl: ['Nowości w WMap', 'Wstecz', 'Nie można teraz wczytać. Sprawdź połączenie.', 'Wersje'],
-            sv: ['Nytt i WMap', 'Tillbaka', 'Går inte att ladda just nu. Kontrollera anslutningen.', 'Versioner'],
+            de: ['Neues in WMap', 'Zurück', 'Gerade nicht zu laden. Bitte prüfe deine Internetverbindung.', 'Versionen', 'Inhalt'],
+            en: ['What’s new in WMap', 'Back', 'Could not load this right now. Please check your connection.', 'Versions', 'Contents'],
+            fr: ['Nouveautés de WMap', 'Retour', 'Impossible de charger pour le moment. Vérifie ta connexion.', 'Versions', 'Sommaire'],
+            da: ['Nyt i WMap', 'Tilbage', 'Kan ikke hentes lige nu. Tjek din forbindelse.', 'Versioner', 'Indhold'],
+            nb: ['Nytt i WMap', 'Tilbake', 'Kan ikke lastes akkurat nå. Sjekk forbindelsen.', 'Versjoner', 'Innhold'],
+            pl: ['Nowości w WMap', 'Wstecz', 'Nie można teraz wczytać. Sprawdź połączenie.', 'Wersje', 'Spis treści'],
+            sv: ['Nytt i WMap', 'Tillbaka', 'Går inte att ladda just nu. Kontrollera anslutningen.', 'Versioner', 'Innehåll'],
         };
         const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -91,7 +110,7 @@
         const query = new URLSearchParams(location.search);
         const lang = [query.get('lang'), own, ...navigator.languages].filter(Boolean)
             .map((x) => x.replaceAll('"', '').slice(0, 2).toLowerCase().replace(/^n[no]$/, 'nb')).find((x) => Object.hasOwn(WORDS, x)) ?? 'en';
-        const [title, back, failed, versions] = WORDS[lang];
+        const [title, back, failed, versions, contents] = WORDS[lang];
         document.documentElement.lang = lang;
         document.querySelector('header strong').textContent = title;
         document.querySelector('nav').setAttribute('aria-label', versions);
@@ -111,6 +130,36 @@
         main.innerHTML = text ? markdown(text, `./${version}/`) : `<p class="wait">${failed}</p>`;
         const date = log.find((v) => v.version === version)?.date;
         if (text && date) main.querySelector('h1')?.insertAdjacentHTML('afterend', `<time datetime="${esc(date)}">${new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(new Date(date))}</time>`);
+        // Inhalt am Rand: Neuerungen und Fixes der Version. Die Sprungmarke ersetzt die Adresse, damit der Pfeil weiter in die App führt
+        const aside = document.querySelector('aside');
+        aside.setAttribute('aria-label', contents);
+        const marks = [];
+        let n = 0;
+        for (const el of text ? main.querySelectorAll('h2, h3, li') : []) {
+            if (el.matches('h2')) { aside.append(Object.assign(document.createElement('strong'), { textContent: el.textContent })); continue; }
+            if (el.matches('li') && !/^Fix \d+:/.test(el.textContent)) continue;
+            el.id = el.matches('li') ? /^Fix (\d+)/.exec(el.textContent)[0].toLowerCase().replace(' ', '-') : `neu-${++n}`;
+            const a = Object.assign(document.createElement('a'), { href: `#${el.id}`, textContent: el.textContent, title: el.textContent });
+            aside.append(a);
+            marks.push({ el, a });
+        }
+        const jump = (el) => el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        aside.addEventListener('click', (e) => {
+            const a = e.target.closest('a');
+            if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            history.replaceState(history.state, '', a.hash);
+            jump(document.getElementById(a.hash.slice(1)));
+        });
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        // Hervorgehoben ist, was gerade oben steht; am Ende der Seite das Letzte
+        const follow = () => {
+            const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 0;
+            const now = end ? marks.at(-1) : marks.findLast(({ el }) => el.getBoundingClientRect().top < 120);
+            for (const m of marks) if (m === now) m.a.setAttribute('aria-current', 'true'); else m.a.removeAttribute('aria-current');
+        };
+        addEventListener('scroll', follow, { passive: true });
+        follow();
         // Andere Version: ersetzt diese im Verlauf, damit der Pfeil weiter in die App führt
         const nav = document.querySelector('nav');
         nav.innerHTML = log.map((v) => `<a href="?v=${esc(v.version)}&amp;lang=${lang}"${v.version === version ? ' aria-current="page"' : ''}>${esc(v.version)}</a>`).join('');

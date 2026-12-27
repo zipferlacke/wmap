@@ -1558,6 +1558,16 @@ und ohne Server.
   lässt, sieht sie auf der Seite mit „Aufräumen …“. So räumt WMap keinen
   Ordner ungefragt leer, der noch anderes enthält. Die Plugins listen dafür
   alle Dateien (`list { all }`).
+- **Viele neue Touren: sofort zu sehen** (`js/data/incoming.js`). Aus der Liste des Ordners (Dateiname, Datum) stehen
+  neue Dateien gleich unter „Aufgezeichnete Touren“, bevor eine davon gelesen ist – ebenso Trainings aus Health Connect,
+  deren Liste Name, Zeit und Art nennt. Eingelesen wird danach im Service Worker, eine nach der anderen; Puls und
+  Frequenz aus Health Connect zuletzt. Tippt man vorher auf eine, holt die Seite genau diese (`folder.peek`,
+  `peekHealth`) und wechselt von selbst auf die fertige. Ab zehn neuen Dateien fragt WMap sofort („Alle übernehmen“,
+  `wmap:folder-many`); die Antwort gilt für den laufenden Abgleich (`folder.decideNow`), so wird jede Datei nur einmal
+  gelesen. „Meine Touren“ sieht beim Öffnen auch kurz nach dem letzten Abgleich nach, ob etwas Neues daliegt.
+- **GPX lesen** (`parseGpx`): Die Punkte kommen direkt aus dem Text (`readPoints`), nur der Rest geht durch den
+  XML-Leser. Der ist im Browser der `DOMParser`, den es im Service Worker nicht gibt – dort `js/core/xml.js`. Ungewöhnlich
+  aufgebaute Dateien (Präfixe, CDATA) liest weiter ganz der XML-Leser. FIT liest `js/data/fit.js` direkt aus den Bytes.
 - **Neue Dateien: erst fragen.** Eine Datei ohne WMap-Kennung, die kein Gerät
   kennt (Export der Uhr, Garmin, Komoot …), fasst der Abgleich nicht an – sie
   steht in `inbox`, und die Seite fragt beim Start (`js/ui/folder-inbox.js`)
@@ -2636,6 +2646,7 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   | `de.md`, `en.md` … und Bilder | ausführlich, von Hand geschrieben: `news/index.html?v=<Version>&lang=<Sprache>` zeigt das Markdown als Seite; der Verweis darauf steht in der App über der kurzen Fassung |
   | `short.json` | kurz, erzeugt von `version.py` (Titel, erster Absatz, Fixes): im Hinweis auf das Update und unter „Was es in WMap gibt“ |
 
+  In breiten Fenstern steht links der Inhalt der Version (Neuerungen und Fixes, mit Sprungmarken `#neu-1`, `#fix-1`).
   Die Seite bindet nichts von der App ein, damit sie auch aus einer älteren Fassung heraus passt, und geht auch direkt im
   Browser. Alles kommt vom Server und ist so schon vor dem Update zu lesen. Fehlt eine Sprache, gilt Englisch. `version.py`
   prüft, ob jede Sprache und jedes Bild da ist und die Sprachen zusammenpassen, und schreibt die deutsche

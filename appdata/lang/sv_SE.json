@@ -1403,6 +1403,10 @@
         },
         "move": "Till ”Unbekannte Dateien”",
         "keep": "Låt ligga"
+      },
+      "many": {
+        "text": "{n} nya turer ligger i mappen och finns redan i listan. WMap läser in dem i bakgrunden.",
+        "each": "Välj en och en"
       }
     }
   },
@@ -1944,6 +1948,14 @@
         "two": "Gör {n} turer",
         "save": "Spara"
       }
+    },
+    "incoming": {
+      "reading": "läses in",
+      "waiting": "väntar på ditt beslut",
+      "sum": " · {n} läses in",
+      "note": "WMap läser in den här turen.",
+      "take": "Lägg till",
+      "failed": "”{name}” går inte att öppna just nu: {error}"
     }
   },
   "entdecken": {

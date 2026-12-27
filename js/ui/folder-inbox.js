@@ -28,13 +28,14 @@
  * Von selbst kommt die Frage einmal je Sitzung; `offerInbox(list, true)` fragt immer.
  */
 import { ask, toast } from './dialogs.js';
-import { askFiles, askNewFiles } from './import-ask.js';
+import { askFiles, askNew, askNewFiles } from './import-ask.js';
 import { offerDuplicates } from './duplicates-ask.js';
 import { folder, syncSummary } from '../data/folder.js';
 import { t } from '../core/i18n.js';
 
 const LATER = 'wmap.folder.inbox.later';
 let asking = false;
+let each = false;                        // bei der frühen Frage „Auswählen“ getippt
 
 const byPath = (files) => Object.fromEntries([...files].map(([x, v]) => [x.path, v]));
 
@@ -48,6 +49,7 @@ export async function offerInbox(list, force = false) {
     const done = [];
     if (fresh.length) {
       const decided = await askNewFiles(fresh, {
+        each,
         auto: !force,
         title: t('sync.inbox.fresh.title', { n: fresh.length }),
         text: t('sync.inbox.fresh.text', { n: fresh.length, also: merges.length ? t('sync.inbox.fresh.also', { n: merges.length }) : '' }),
@@ -75,9 +77,26 @@ export async function offerInbox(list, force = false) {
     await offerDuplicates();
   } catch (err) {
     toast(err.message || t('sync.inbox.failed'));
-  } finally { asking = false; }
+  } finally { asking = false; each = false; }
 }
 
+/**
+ * Viele neue Dateien auf einmal: gleich fragen, während WMap sie noch liest. „Alle übernehmen“ gilt sofort für den
+ * laufenden Abgleich. „Auswählen“ braucht den Inhalt – die Frage dazu kommt, wenn gelesen ist (offerInbox)
+ */
+async function offerMany(n) {
+  if (asking || sessionStorage.getItem(LATER)) return;
+  asking = true;
+  try {
+    const how = await askNew({ auto: true, each: t('sync.inbox.many.each'), title: t('sync.inbox.fresh.title', { n }), text: t('sync.inbox.many.text', { n }) });
+    if (how === 'take' || how === 'skip') folder.decideNow({ fresh: how }).then((out) => { if (out?.inbox?.length) offerInbox(out.inbox); }).catch((err) => toast(err.message || t('sync.inbox.failed')));
+    else if (how === 'each') each = true;
+    else sessionStorage.setItem(LATER, '1');
+  } finally { asking = false; }
+  // Inzwischen fertig gelesen und nicht entschieden: jetzt die ausführliche Frage
+  if (!folder.busy) folder.info().then((i) => offerInbox(i.inbox)).catch(() => null);
+}
+addEventListener('wmap:folder-many', (e) => offerMany(e.detail?.n));
 addEventListener('wmap:folder-inbox', (e) => offerInbox(e.detail?.inbox));
 
 const OTHERS_LATER = 'wmap.folder.others.later';

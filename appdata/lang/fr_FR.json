@@ -1403,6 +1403,10 @@
         },
         "move": "Vers « Unbekannte Dateien »",
         "keep": "Les laisser"
+      },
+      "many": {
+        "text": "{n} nouveaux parcours sont dans le dossier et déjà dans la liste. WMap les lit en arrière-plan.",
+        "each": "Choisir un par un"
       }
     }
   },
@@ -1944,6 +1948,14 @@
         "two": "En faire {n} parcours",
         "save": "Enregistrer"
       }
+    },
+    "incoming": {
+      "reading": "en cours de lecture",
+      "waiting": "attend ta décision",
+      "sum": " · {n} en cours de lecture",
+      "note": "WMap est en train de lire ce parcours.",
+      "take": "Ajouter",
+      "failed": "Impossible d’ouvrir « {name} » pour le moment : {error}"
     }
   },
   "entdecken": {

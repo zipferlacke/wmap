@@ -49,6 +49,7 @@ import { shortLink, resolveShort, collabState } from '../data/short-link.js';
 import { openLinkText } from '../ui/open-link.js';
 import { linkTarget } from '../core/map-links.js';
 import { folder } from '../data/folder.js';
+import { incoming } from '../data/incoming.js';
 import { autoSync } from '../data/auto-sync.js';
 import { mapPage } from '../ui/map-page.js';
 import { carLink } from '../data/car-link.js';
@@ -57,7 +58,7 @@ import { imperial, speedOf, M_PER_FOOT, M_PER_MILE } from '../core/units.js';
 import { connections, places, DEFAULT_LIST, PLACE_KINDS } from '../data/saved.js';
 import { packJson, unpackJson } from '../data/store.js';
 import { legBadge, changesText, transitLegsHtml } from '../ui/transit-legs.js';
-import { healthAvailable, refreshHealthValues, appName } from '../services/health.js';
+import { healthAvailable, refreshHealthValues, peekHealth, appName } from '../services/health.js';
 import { paintCompare } from './wege-compare.js';
 import { openEdit } from './wege-edit.js';
 import { undoEdit } from '../data/track-edit.js';
@@ -95,6 +96,7 @@ const tabOf = (p) => (p.get('tab') === 'bahn' || p.has('conn') ? 'bahn' : p.get(
   : p.get('tab') === 'orte' || p.has('liste') ? 'orte' : 'wege');
 let tab = tabOf(params);
 let all = [];                      // aufgezeichnete Wege
+let coming = [];                   // noch nicht eingelesene (data/incoming.js) – stehen schon in der Liste
 const COLLAB_BLUE = '#1a73e8';
 /** Chip „Geteilt / Eingeladen von … · noch 28 Tage“ an gemeinsam geplanten Touren */
 const collabChip = (c) => { const st = collabState(c); return `<span class="collab-chip${st.gone ? ' gone' : ''}"><span class="msr">${st.icon}</span>${esc(st.text)}</span>`; };
@@ -261,7 +263,7 @@ function showList({ push = false } = {}) {
   content.innerHTML = `
     <nav class="tours-tabs ent-tabs" role="tablist">
       <a role="tab" href="?tab=geplant" data-tab="geplant" aria-selected="${isPlan}"><span class="msr">route</span> ${t('wege.tabs.planned')} <small>${planned.length}</small></a>
-      <a role="tab" href="./wege.html" data-tab="wege" aria-selected="${tab === 'wege'}"><span class="msr">timeline</span> ${t('wege.tabs.recorded')} <small>${all.length}</small></a>
+      <a role="tab" href="./wege.html" data-tab="wege" aria-selected="${tab === 'wege'}"><span class="msr">timeline</span> ${t('wege.tabs.recorded')} <small>${all.length + coming.length}</small></a>
       <a role="tab" href="?tab=bahn" data-tab="bahn" aria-selected="${isBahn}"><span class="msr">directions_transit</span> ${t('wege.tabs.transit')} <small>${conns.length}</small></a>
       <a role="tab" href="?tab=orte" data-tab="orte" aria-selected="${isOrte}"><span class="msr">bookmarks</span> ${t('wege.tabs.places')} <small>${ownPlaces.length}</small></a>
     </nav>
@@ -280,7 +282,7 @@ function showList({ push = false } = {}) {
       <input type="search" placeholder="${isOrte ? t('wege.search.places') : isBahn ? t('wege.search.transit') : isPlan ? t('wege.search.planned') : t('wege.search.recorded')}" value="${esc(query[tab])}" aria-label="${t('wege.search.label')}">
     </form>
     <button type="button" class="wege-open-link" data-list="open-typed" hidden><span class="msr">link</span><span>${t('wege.search.open_link')}</span><span class="msr">chevron_right</span></button>
-    ${(isOrte ? (ownPlaces.length || sharedList ? [1] : []) : isBahn ? conns : isPlan ? planned : all).length ? '' : empty}
+    ${(isOrte ? (ownPlaces.length || sharedList ? [1] : []) : isBahn ? conns : isPlan ? planned : [...all, ...coming]).length ? '' : empty}
     ${isBahn || isOrte ? '' : `<a class="wege-sync-hint wege-dup-hint" href="./sync.html#doppelt" hidden>
       <span class="msr">content_copy</span><span></span><span class="msr">chevron_right</span>
     </a>`}
@@ -454,7 +456,17 @@ function paintGroups() {
     const head = $('.wege-head-box', content);
     if (head) head.innerHTML = viewHead();
     const byYear = new Map();
-    for (const tk of list) { const y = yearOf(tk); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(tk); }
+    // Noch nicht eingelesen: mit Namen und Datum schon dabei, solange nicht nach Art, Tag oder Zeitraum gefiltert ist
+    const words = norm(query.wege).trim();
+    const wait = filtered() ? [] : coming.filter((x) => !words || norm(`${x.name} ${LONG.format(x.start)}`).includes(words));
+    const rowWait = (x) => `
+          <tr data-incoming="${esc(x.key)}" tabindex="0" class="incoming">
+            <td class="w-icon"><span class="msr">${x.read ? 'inbox' : x.from === 'health' ? 'monitor_heart' : 'draft'}</span></td>
+            <td class="w-name"><strong>${esc(x.name)}</strong><small>${esc(DATE.format(x.start))} · ${x.read ? t('wege.incoming.waiting') : t('wege.incoming.reading')}</small></td>
+            <td class="w-num">${x.length ? fmtDistance(x.length) : ''}</td><td class="w-eye"></td>
+          </tr>`;
+    if (wait.length && view.sort === 'date') for (const x of [...list, ...wait].sort((a, b) => (b.start - a.start) * -view.dir)) { const y = yearOf(x); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(x); }
+    else for (const tk of list) { const y = yearOf(tk); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(tk); }
     const mark = (icon, title) => `<span class="msr w-mark" title="${title}">${icon}</span>`;
     const tagLine = (tk) => (tagsOf(tk).length ? `<span class="w-tags">${tagsOf(tk).map((x) => `<i>${esc(x)}</i>`).join('')}</span>` : '');
     const rowOf = (tk) => `
@@ -471,22 +483,23 @@ function paintGroups() {
     // Nicht nach Datum: eine Liste, oben die Summe
     if (view.sort !== 'date') {
       const sum = list.reduce((a, tk) => a + tk.length, 0), time = list.reduce((a, tk) => a + moving(tk), 0);
-      box.innerHTML = list.length ? `<p class="muted wege-sum">${t('wege.recorded.sum', { n: list.length, km: km(sum), time: fmtTime(time) })}</p>
+      box.innerHTML = (wait.length ? `<table class="wege-table"><tbody>${wait.map(rowWait).join('')}</tbody></table>` : '') + (list.length ? `<p class="muted wege-sum">${t('wege.recorded.sum', { n: list.length, km: km(sum), time: fmtTime(time) })}</p>
         <table class="wege-table"><tbody>${list.map(rowOf).join('')}</tbody></table>`
-        : all.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : '';
+        : all.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : '');
       paintPicking();
       paintMap();
       return;
     }
-    box.innerHTML = [...byYear].map(([y, ts]) => {
+    box.innerHTML = [...byYear].map(([y, rows]) => {
+      const ts = rows.filter((x) => !x.key), waits = rows.length - ts.length;
       const sum = ts.reduce((a, tk) => a + tk.length, 0), time = ts.reduce((a, tk) => a + moving(tk), 0);
       const shown = ts.filter((tk) => shownOnMap(tk)).length;
-      return `<details class="wege-year${shown ? '' : ' off-map'}" ${shown || searching ? 'open' : ''}>
+      return `<details class="wege-year${shown || waits ? '' : ' off-map'}" ${shown || waits || searching ? 'open' : ''}>
         <summary><button type="button" class="year-eye" data-year="${y}" aria-pressed="${shown > 0}"
             title="${shown ? t('wege.recorded.year_hide', { y }) : t('wege.recorded.year_show', { y })}"><span class="msr">${shown ? 'visibility' : 'visibility_off'}</span></button>
           <strong>${y}</strong>
-          <small>${t('wege.recorded.sum', { n: ts.length, km: km(sum), time: fmtTime(time) })}${shown && shown < ts.length ? t('wege.recorded.shown', { n: shown }) : ''}</small></summary>
-        <table class="wege-table"><tbody>${ts.map(rowOf).join('')}</tbody></table>
+          <small>${t('wege.recorded.sum', { n: ts.length, km: km(sum), time: fmtTime(time) })}${shown && shown < ts.length ? t('wege.recorded.shown', { n: shown }) : ''}${waits ? t('wege.incoming.sum', { n: waits }) : ''}</small></summary>
+        <table class="wege-table"><tbody>${rows.map((x) => (x.key ? rowWait(x) : rowOf(x))).join('')}</tbody></table>
       </details>`;
     }).join('') + (all.length && !list.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : '');
     paintPicking();
@@ -570,6 +583,8 @@ content.addEventListener('click', (e) => {
     paintPicking();
     return;
   }
+  const early = e.target.closest('tr[data-incoming]');
+  if (early) { openIncoming(early.dataset.incoming); return; }
   if (row) { select(row.dataset.id, { push: true }); return; }
   const trow = e.target.closest('tr[data-tour]');
   if (trow) { selectTour(trow.dataset.tour, { push: true }); return; }
@@ -595,6 +610,7 @@ content.addEventListener('click', (e) => {
 });
 content.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
+  if (e.target.matches('tr[data-incoming]')) openIncoming(e.target.dataset.incoming);
   if (e.target.matches('tr[data-id]')) select(e.target.dataset.id, { push: true });
   if (e.target.matches('tr[data-tour]')) selectTour(e.target.dataset.tour, { push: true });
   if (e.target.matches('tr[data-conn]')) selectConn(e.target.dataset.conn, { push: true });
@@ -885,6 +901,42 @@ async function select(id, { push = false } = {}) {
   }
 }
 
+/**
+ * Angetippt, bevor WMap sie eingelesen hat: genau diese Tour jetzt holen – Datei aus dem Ordner bzw. Strecke aus Health
+ * Connect – und zeigen. Ist sie inzwischen übernommen, gleich die richtige.
+ */
+async function openIncoming(key) {
+  const x = coming.find((r) => r.key === key);
+  if (!x) return;
+  const row = content.querySelector(`tr[data-incoming="${CSS.escape(key)}"]`);
+  row?.classList.add('busy');
+  try {
+    const tk = { ...await (x.from === 'health' ? peekHealth(x.session) : folder.peek(x.path)), incoming: x };
+    if (!row?.isConnected && selected) return;
+    const done = (await tracks.all()).find((o) => sameTrack(o, tk));
+    if (done) { await load(); select(done.id, { push: true }); return; }
+    if (!tk.name) tk.name = x.name;
+    stopEdit();
+    selected = tk;
+    heights = null; elevation = null; chartScale = 1;
+    showLap(null);
+    history.pushState({ wege: 1, incoming: key }, '', './wege.html');
+    document.title = t('wege.window_title', { name: tk.name });
+    trackHeader(tk);
+    paintTrack(tk);
+    content.scrollTop = 0;
+    paintCharts(tk);
+    paintLaps(tk);
+    showElevation(trackCoords(tk), tk, () => { paintCharts(tk); paintLaps(tk); });
+  } catch (err) { toast(t('wege.incoming.failed', { name: x.name, error: err.message })); } finally { row?.classList.remove('busy'); }
+}
+/** Die gezeigte Tour ist inzwischen eingelesen: auf die richtige wechseln, ohne dass sich die Ansicht sonst ändert */
+function settleIncoming() {
+  const done = selected?.incoming && all.find((o) => sameTrack(o, selected));
+  if (done) { history.replaceState({ wege: 1, id: done.id }, '', `./wege.html?id=${encodeURIComponent(done.id)}`); select(done.id); }
+  return !!done;
+}
+
 /* Zeitmessung beim Holen aus dem Ordner – nur fürs Protokoll der Debug-Fassung (core/devlog.js): jeder Schritt,
    bevor er beginnt, und am Ende die Dauer jedes Schritts. In der Ansicht steht davon nichts. */
 let folderPaint = null;
@@ -1080,7 +1132,7 @@ function paintTrack(tk, note = '') {
     <p class="weg-when">${LONG.format(tk.start)}, ${t('wege.track.time', { from: TIME.format(tk.start), to: TIME.format(tk.end) })}${sport && !originOf(tk).includes(sportName(sport)) ? ` · ${esc(sportName(sport))}` : ''}
       <br><span class="muted">${esc(originOf(tk))}${tk.kind === 'health' ? t('wege.track.from_health') : ''}</span>
       ${tk.from || tk.to ? `<br><span class="muted">${esc([tk.from, tk.to].filter(Boolean).map((x) => x.split(',')[0]).join(' → '))}</span>` : ''}</p>
-    ${tk.imported || tk.shared ? '' : `<div class="chip-row weg-tags" role="group" aria-label="${t('wege.tags.label')}"><span class="msr">sell</span>
+    ${tk.imported || tk.shared || tk.incoming ? '' : `<div class="chip-row weg-tags" role="group" aria-label="${t('wege.tags.label')}"><span class="msr">sell</span>
       ${tagsOf(tk).map((x) => `<button type="button" class="chip" data-tag-del="${esc(x)}" aria-pressed="true" title="${t('wege.tags.remove')}">${esc(x)} <span class="msr">close</span></button>`).join('')}
       <button type="button" class="chip" data-tag-add><span class="msr">add</span> ${t('wege.tags.add')}</button></div>`}
     <div class="weg-same" hidden></div>
@@ -1124,7 +1176,9 @@ function paintTrack(tk, note = '') {
         ${folderOn ? `<button type="button" class="chip" data-flag="pin" aria-pressed="${!!tk.pin}" title="${t('wege.look.pin_title')}"><span class="msr">offline_pin</span> ${t('wege.row.pinned')}</button>` : ''}
       </div>
     </details>
-    <div class="weg-actions${tk.shared || tk.imported ? '' : ' tiles'}">${tk.imported ? `
+    <div class="weg-actions${tk.shared || tk.imported || tk.incoming ? '' : ' tiles'}">${tk.incoming ? (tk.incoming.read ? `
+      <button type="button" class="button primary" data-do="take"><span class="msr">download_done</span> ${t('wege.incoming.take')}</button>` : `
+      <p class="muted"><span class="msr spin">progress_activity</span> ${t('wege.incoming.note')}</p>`) : tk.imported ? `
       <button type="button" class="button primary" data-do="keep"><span class="msr">directions_walk</span> ${t('wege.actions.save_track')}</button>
       <button type="button" class="button" data-do="plan" title="${t('wege.actions.plan_title')}"><span class="msr">edit_road</span> ${t('wege.actions.open_plan')}</button>` : tk.shared ? `
       <button type="button" class="button primary" data-do="keep"><span class="msr">bookmark_add</span> ${t('wege.actions.keep')}</button>
@@ -1462,6 +1516,7 @@ content.addEventListener('click', async (e) => {
   const act = e.target.closest('[data-do]')?.dataset.do;
   const tk = selected;
   if (!act || !tk) return;
+  if (act === 'take') { e.target.closest('button').disabled = true; folder.sync({ decide: { news: { [tk.incoming.path]: 'take' } } }).catch((err) => toast(err.message)); return; }
   if (act === 'car') { tourToCar(startInfo(tk)); return; }
   if (act === 'start') { e.preventDefault(); startTour(startInfo(tk)); return; }
   if (act === 'text') { e.target.closest('[popover]')?.hidePopover?.(); editText(tk); return; }
@@ -1992,6 +2047,7 @@ function hover(id) {
 
 async function load() {
   try { all = await tracks.all(); } catch { all = []; }
+  coming = await incoming.all();
   planned = tours.all();
   conns = connections.all();
   folderOn = !!(await folder.info().catch(() => null))?.connected;
@@ -2030,9 +2086,13 @@ async function openShort() {
 }
 
 /* Aus dem Ordner kam etwas dazu oder ging weg */
-addEventListener('wmap:folder', async () => {
+addEventListener('wmap:folder', async (e) => {
+  // Zwischenstand beim Einlesen: gebündelt nachziehen, die Liste springt dabei nicht nach oben
+  if (e.detail?.partial) { listSoon(); return; }
   await load();
+  if (settleIncoming()) return;
   const list = tab === 'bahn' ? conns : tab === 'geplant' ? planned : all;
+  if (selected?.incoming) return;
   if (selected) { if (!list.some((tk) => tk.id === selected.id)) showList(); } else showList();
   autoNames();
 });
@@ -2045,9 +2105,10 @@ addEventListener('wmap:folder', async () => {
 let freshList = null;
 let listStale = false;                            // kam etwas, während ein Weg offen war → beim Zurück nachziehen
 function listSoon() {
-  clearTimeout(freshList);
-  freshList = setTimeout(async () => {
+  // Nicht jedes Mal neu warten: Beim Einlesen kommt ständig etwas, die Liste stünde sonst bis zum Ende still
+  freshList ??= setTimeout(async () => {
     freshList = null;
+    if (selected?.incoming) { await load(); if (settleIncoming()) return; }
     if (selected || comparing) { listStale = true; return; }
     const before = all.length;
     await load();
@@ -2059,6 +2120,7 @@ function listSoon() {
   }, 800);
 }
 addEventListener('wmap:data', (e) => { if (['track', 'tour'].includes(e.detail?.kind)) listSoon(); });
+addEventListener('wmap:incoming', listSoon);
 addEventListener('wmap:health', (e) => { if (e.detail?.added) listSoon(); });
 
 /*
@@ -2081,7 +2143,7 @@ if (params.get('liste')) await openSharedList(params.get('liste'));
 await openShort();
 route();
 fitView();
-autoSync();
+autoSync({ look: true });
 autoNames();
 // Lesezeichen geändert (auch aus dem Ordner): Orte neu
 addEventListener('wmap:saved', () => { if (tab === 'orte' && !selected) paintGroups(); });

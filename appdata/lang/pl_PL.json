@@ -1487,6 +1487,10 @@
         },
         "move": "Do „Unbekannte Dateien”",
         "keep": "Zostaw"
+      },
+      "many": {
+        "text": "Nowe trasy w folderze ({n}) są już na liście. WMap wczytuje je w tle.",
+        "each": "Wybierz pojedynczo"
       }
     }
   },
@@ -2048,6 +2052,14 @@
         "two": "Utwórz trasy: {n}",
         "save": "Zapisz"
       }
+    },
+    "incoming": {
+      "reading": "wczytywanie",
+      "waiting": "czeka na Twoją decyzję",
+      "sum": " · wczytywane: {n}",
+      "note": "WMap właśnie wczytuje tę trasę.",
+      "take": "Dodaj",
+      "failed": "Nie można teraz otworzyć „{name}”: {error}"
     }
   },
   "entdecken": {

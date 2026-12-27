@@ -1403,6 +1403,10 @@
         },
         "move": "To “Unknown files”",
         "keep": "Leave them"
+      },
+      "many": {
+        "text": "{n} new tours are in the folder and already in the list. WMap reads them in the background.",
+        "each": "Choose individually"
       }
     }
   },
@@ -1944,6 +1948,14 @@
         "two": "Make {n} tours",
         "save": "Save"
       }
+    },
+    "incoming": {
+      "reading": "being read in",
+      "waiting": "waiting for your decision",
+      "sum": " · {n} being read in",
+      "note": "WMap is reading in this tour.",
+      "take": "Add to WMap",
+      "failed": "“{name}” can’t be opened right now: {error}"
     }
   },
   "entdecken": {

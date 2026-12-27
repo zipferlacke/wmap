@@ -1406,6 +1406,10 @@
         },
         "move": "Til «Ukjente filer»",
         "keep": "La ligge"
+      },
+      "many": {
+        "text": "{n} nye turer ligger i mappen og står allerede i listen. WMap leser dem inn i bakgrunnen.",
+        "each": "Velg enkeltvis"
       }
     }
   },
@@ -1947,6 +1951,14 @@
         "two": "Lag {n} turer",
         "save": "Lagre"
       }
+    },
+    "incoming": {
+      "reading": "leses inn",
+      "waiting": "venter på din avgjørelse",
+      "sum": " · {n} leses inn",
+      "note": "WMap leser inn denne turen.",
+      "take": "Ta med",
+      "failed": "«{name}» kan ikke åpnes akkurat nå: {error}"
     }
   },
   "entdecken": {

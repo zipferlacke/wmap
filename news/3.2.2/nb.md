@@ -1,8 +1,16 @@
 # WMap 3.2.2
 
-Fra nå av ser du hva en ny versjon inneholder før du oppdaterer: kort i varselet og utførlig på en side som denne.
+Fra nå av ser du hva en ny versjon inneholder før du oppdaterer: kort i varselet og utførlig på en side som denne. Og mange nye turer på én gang står nå i listen din med en gang.
 
 ## Nyheter
+
+### Mange nye turer med en gang
+
+Nye turer fra mappen og fra Health Connect står i listen med en gang, også 150 på én gang. De leses inn i bakgrunnen, og mye raskere.
+
+Trykk på en tur WMap ikke har lest inn ennå, så hentes akkurat den og vises. Ved mange nye filer spør WMap med en gang om alle skal tas med, i stedet for å lese alt først. Fra Health Connect kommer rutene først, puls og frekvens følger etterpå.
+
+![Mange nye turer med en gang](viele-touren.webp)
 
 ### Se hva som er nytt før du oppdaterer
 
@@ -16,8 +24,9 @@ Som før åpnes et varsel så snart det finnes en ny versjon. Det nye er listen 
 
 Først nyhetene med det viktigste øverst, deretter feilrettingene.
 
-Feilrettingene er nummerert, så du lett finner dem igjen på den utførlige siden.
+Feilrettingene er nummerert, så du lett finner dem igjen på den utførlige siden. På datamaskinen har den utførlige siden en oversikt til venstre som tar deg rett til hvert punkt.
 
 ## Feilrettinger
 
 - **Fix 1:** «Senere» virker nå med en gang: Varselet om en ny versjon kom før opptil tre ganger på rad.
+- **Fix 2:** GPX-filer der turen ikke har noe navn, kunne ikke leses inn.

@@ -1403,6 +1403,10 @@
         },
         "move": "Til „Unbekannte Dateien“",
         "keep": "Lad dem ligge"
+      },
+      "many": {
+        "text": "{n} nye ture ligger i mappen og står allerede på listen. WMap indlæser dem i baggrunden.",
+        "each": "Vælg enkeltvis"
       }
     }
   },
@@ -1944,6 +1948,14 @@
         "two": "Lav {n} ture",
         "save": "Gem"
       }
+    },
+    "incoming": {
+      "reading": "indlæses",
+      "waiting": "venter på din beslutning",
+      "sum": " · {n} indlæses",
+      "note": "WMap er ved at indlæse denne tur.",
+      "take": "Overtag",
+      "failed": "“{name}” kan ikke åbnes lige nu: {error}"
     }
   },
   "entdecken": {

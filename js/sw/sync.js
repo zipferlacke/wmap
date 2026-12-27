@@ -6,7 +6,8 @@
  *   sync:state           { busy, progress, health } – läuft gerade etwas?
  *   sync:alive           wach halten, solange etwas läuft (sonst legt der Browser ihn nach kurzer Ruhe schlafen)
  *   sync:folder { opts } folder.sync(opts) – auch mit Entscheidung über neue Dateien (`decide`)
- *   sync:auto { periodic }  beim Öffnen einer Seite bzw. alle 30 Minuten: erst Health Connect, dann der Ordner
+ *   sync:decide { decide }   Entscheidung über neue Dateien, während noch gelesen wird
+ *   sync:auto { periodic, look }  beim Öffnen einer Seite bzw. alle 30 Minuten: erst Health Connect, dann der Ordner
  *   sync:soon            nach einer Änderung (kurz gewartet, dann abgleichen)
  *   sync:health { quiet }   Health Connect von Hand (Fortschritt als „wmap:health-progress“)
  *   sync:disconnect, sync:fill, sync:import { files }, sync:import-slot, sync:restore-zip { file }
@@ -25,7 +26,7 @@ import { folder, autoFolderSync, syncSoon, importFiles, importSlot, restoreZip }
 import { syncHealth, autoHealthSync, healthSyncing } from '../services/health.js';
 import { FALLBACK, setTexts } from '../core/i18n-text.js';
 
-const FORWARD = ['wmap:folder', 'wmap:folder-progress', 'wmap:folder-inbox', 'wmap:folder-others', 'wmap:health',
+const FORWARD = ['wmap:folder', 'wmap:folder-progress', 'wmap:folder-inbox', 'wmap:folder-others', 'wmap:folder-many', 'wmap:incoming', 'wmap:health',
   'wmap:health-progress', 'wmap:saved', 'wmap:storage-full', 'wmap:data'];
 const plain = (v) => { try { return v === undefined ? null : JSON.parse(JSON.stringify(v)); } catch { return null; } };
 for (const name of FORWARD) self.addEventListener(name, (e) => tellPages({ type: 'event', name, detail: plain(e.detail) }));
@@ -78,10 +79,10 @@ loadTexts().catch(() => {});
 const prepare = () => Promise.all([loadTexts(), localReady(), tauri.ready()]);
 const healthHere = () => tauri.here && /Android/i.test(navigator.userAgent);
 
-async function auto(periodic) {
+async function auto(periodic, look) {
   // Antwortet Health Connect nicht, kommt der Ordner trotzdem dran
   await Promise.race([autoHealthSync({ periodic }).catch(() => null), sleep(HEALTH_WAIT_MS)]);
-  return autoFolderSync({ periodic }).catch(() => null);
+  return autoFolderSync({ periodic, look }).catch(() => null);
 }
 
 /** File aus der Seite → wie <input type=file> (webkitRelativePath geht beim Übergeben verloren) */
@@ -92,7 +93,8 @@ const HANDLERS = {
   'sync:state': () => ({ busy: folder.busy, progress: folder.progress, health: healthSyncing() }),
   'sync:alive': () => true,
   'sync:folder': ({ opts }) => track(folder.sync(opts ?? {})),
-  'sync:auto': ({ periodic }) => track(auto(!!periodic)),
+  'sync:decide': ({ decide }) => track(folder.decideNow(decide)),
+  'sync:auto': ({ periodic, look }) => track(auto(!!periodic, !!look)),
   'sync:soon': () => track(syncSoon()),
   'sync:health': ({ quiet }) => track(syncHealth({ quiet, onProgress: (i, n) => dispatchEvent(new CustomEvent('wmap:health-progress', { detail: { i, n } })) })),
   'sync:disconnect': ({ opts }) => track(folder.disconnect(opts ?? {})),

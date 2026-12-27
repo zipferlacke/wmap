@@ -1403,6 +1403,10 @@
         },
         "move": "Nach „Unbekannte Dateien“",
         "keep": "Liegen lassen"
+      },
+      "many": {
+        "text": "{n} neue Touren liegen im Ordner und stehen schon in der Liste. WMap liest sie im Hintergrund ein.",
+        "each": "Einzeln auswählen"
       }
     }
   },
@@ -1944,6 +1948,14 @@
         "two": "{n} Touren daraus machen",
         "save": "Speichern"
       }
+    },
+    "incoming": {
+      "reading": "wird eingelesen",
+      "waiting": "wartet auf deine Entscheidung",
+      "sum": " · {n} werden eingelesen",
+      "note": "WMap liest diese Tour gerade ein.",
+      "take": "Übernehmen",
+      "failed": "„{name}“ lässt sich gerade nicht öffnen: {error}"
     }
   },
   "entdecken": {
