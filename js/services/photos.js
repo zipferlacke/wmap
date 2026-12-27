@@ -14,7 +14,7 @@ const cache = new Map();
 async function query(params, signal) {
   const q = new URLSearchParams({
     action: 'query', format: 'json', formatversion: '2', origin: '*', prop: 'imageinfo|coordinates', colimit: 'max', iiprop: 'url|extmetadata|mime|size',
-    iiextmetadatafilter: 'Artist|LicenseShortName|LicenseUrl|ImageDescription', iiextmetadatalanguage: 'de', iiurlwidth: '640', ...params,
+    iiextmetadatafilter: 'Artist|LicenseShortName|LicenseUrl|ImageDescription', iiextmetadatalanguage: 'de', iiurlwidth: '500', ...params,
   }).toString();
   if (!cache.has(q)) {
     used('commons');

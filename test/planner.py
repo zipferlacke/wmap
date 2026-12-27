@@ -40,6 +40,7 @@ with Browser(width=1200, height=850) as b:
     print('Punkt 2 ist jetzt Start und Ziel:', near(after[0], before) and near(after[1], before), b.js(PTS))
     # Suche: erst Vorschau, nichts angehängt
     n0 = len(b.js(PTS))
+    b.js("document.querySelector('#find-open').click()")
     inp = b.css('#tour-search')
     inp.send_keys('Gänseliesel Göttingen')
     b.wait("return document.querySelector('.tour-search-results button')", 20)

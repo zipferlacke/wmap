@@ -39,6 +39,13 @@ function valueAt(points, x) {
   return x1 === x0 ? y0 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
 }
 
+/** Steigung in % an der Stelle km – über rund 100 m gemessen */
+function slopeAt(ele, km) {
+  const a = valueAt(ele, Math.max(ele[0][0], km - 0.05)), b = valueAt(ele, Math.min(ele.at(-1)[0], km + 0.05));
+  const d = (Math.min(ele.at(-1)[0], km + 0.05) - Math.max(ele[0][0], km - 0.05)) * 1000;
+  return a === null || b === null || d < 20 ? null : ((b - a) / d) * 100;
+}
+
 function thin(points) {
   if (points.length <= MAX_POINTS) return points;
   const step = points.length / MAX_POINTS;
@@ -143,13 +150,13 @@ export class ElevationProfile {
   #config(cfg, mark) {
     this.#k = 1;
     this.#toggled = null;
-    this.#host.classList.remove('elev-track');
+    this.#host.classList.remove('elev-track', 'elev-plan');
     // Zoomen nur im Vollbild – im Blatt nähme es dem Finger das Scrollen
     // Tooltip außerhalb (über/unter dem Diagramm, sonst daneben) – Kurve und Werte zugleich sichtbar
     this.#diagram.setConfig({ ...cfg, zoom: 'fullscreen', tooltip_outside: true, tooltip_around: this.#around });
     const el = Object.assign(document.createElement('span'), { className: 'msr elev-mountain', textContent: mark.icon, title: mark.title });
     if (mark.color) el.style.color = mark.color;
-    this.#host.querySelector('.dg_tools')?.prepend(el);
+    this.#host.querySelector(cfg.title ? '.dg_title' : '.dg_tools')?.prepend(el);
   }
 
   #on(name, cb) {
@@ -205,8 +212,12 @@ export class ElevationProfile {
     this.#host.querySelector('.dg_title')?.prepend(Object.assign(document.createElement('span'), { className: 'msr', textContent: icon }));
   }
 
-  /** Route anzeigen; ohne Höhendaten verschwindet das Profil. */
-  show(route) {
+  /**
+   * Route anzeigen; ohne Höhendaten verschwindet das Profil.
+   * `title`: Überschrift – An- und Abstieg stehen dann schon in Kacheln darüber, im Diagramm nur Höchst- und Tiefstwert.
+   * `bands`: Untergrund und Wegtyp entlang der Strecke (ui/ways.js groundBands) – Streifen unten, dazu im Tooltip
+   */
+  show(route, { bands = [], title = '' } = {}) {
     this.#xLabels = null;
     this.#mark = null;
     this.#emph = null;
@@ -222,20 +233,23 @@ export class ElevationProfile {
 
     this.#config({
       card: false,
+      title,
       legend: { hidden: true },
-      x_axis: { type: 'value', unit: t('common.units.km'), decimals: route.length < 5000 ? 1 : 0 },
+      x_axis: { type: 'value', unit: t('common.units.km'), decimals: route.length < 5000 ? 1 : 0, tooltip_decimals: 2 },
       y_axes: [{ unit: t('common.units.m'), min, max, split_number: 3 }],
       chips: [
-        chip('north_east', route.ascent, t('elevation.chips.ascent')),
-        chip('south_east', route.descent, t('elevation.chips.descent')),
+        ...(title ? [] : [chip('north_east', route.ascent, t('elevation.chips.ascent')), chip('south_east', route.descent, t('elevation.chips.descent'))]),
         chip('vertical_align_top', route.maxEle, t('elevation.chips.highest')),
         chip('vertical_align_bottom', route.minEle, t('elevation.chips.lowest')),
       ],
+      bands,
+      tooltip_rows: bands.length ? (x) => { const g = slopeAt(route.elevation, x); return g === null ? [] : [{ name: t('elevation.slope'), text: `${Math.round(g)} %`, color: '#e8590c' }]; } : undefined,
       series: [{
         key: 'hoehe', name: t('elevation.height'), data: this.#points,
         color: GREEN, fill: 'gradient', smooth: false, decimals: 0, unit: t('common.units.m'),
       }],
-    }, { icon: 'landscape', title: t('elevation.title') });
+    }, { icon: 'landscape', title: title || t('elevation.title') });
+    this.#host.classList.toggle('elev-plan', !!title);
   }
 
   /**

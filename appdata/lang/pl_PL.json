@@ -1737,11 +1737,14 @@
       "fixed": "stały przebieg",
       "ascent": "↗ {v} m",
       "updated": "Ostatnia zmiana: {date}",
-      "start": "Rozpocznij trasę",
-      "car_title": "Wyślij do WMap w Android Auto – tam przegląd z „Start”",
-      "car": "Do samochodu",
-      "open": "Otwórz w planerze",
-      "gpx": "GPX"
+      "profile": "Wysokość i nawierzchnia",
+      "edit": "Edytuj",
+      "publish": "Opublikuj",
+      "download": "Pobierz (GPX)",
+      "copy": "Edytuj kopię",
+      "copy_name": "{name} (kopia)",
+      "text": "Zmień opis",
+      "planned_as": "Zaplanowano jako: {profile}"
     },
     "default_tour": "Trasa",
     "default_way": "Trasa",
@@ -1840,7 +1843,6 @@
       "max_hr": "maks. tętno",
       "watt": "{v} W",
       "avg_pow": "Śr. moc",
-      "time": "Czas",
       "down": "Zejście",
       "moving_pauses": "w ruchu / z przerwami"
     },
@@ -2166,7 +2168,13 @@
       "start": "Start",
       "save": "Zapisz",
       "saved": "Zapisano w „Zaplanowane”",
-      "saved_already": "Już jest w „Zaplanowane”"
+      "saved_already": "Już jest w „Zaplanowane”",
+      "planner": "W planerze"
+    },
+    "places": {
+      "title": "Miejsca po drodze",
+      "at": "przy {km}",
+      "source": "Zdjęcia: Wikimedia Commons, Wikipedia i strony miejsc. Dotknij zdjęcia, aby zobaczyć źródło i licencję."
     }
   },
   "tour": {
@@ -2193,7 +2201,6 @@
       "reverse": "Odwróć",
       "roundtrip": "Powrót na start",
       "clear": "Usuń wszystkie punkty",
-      "discover": "Odkrywaj trasy",
       "rounds": "Zaproponuj pętlę"
     },
     "stats": {
@@ -2203,8 +2210,7 @@
       "down": "Zejście"
     },
     "profile": {
-      "title": "Poruszam się",
-      "label": "Rodzaj trasy"
+      "title": "Poruszam się"
     },
     "stages": {
       "button": "Etapy – podziel na dzienne trasy"
@@ -2214,9 +2220,8 @@
       "placeholder": "O czym jest ta trasa? Postoje, parking, wskazówki …"
     },
     "more": {
-      "share": "Udostępnij",
-      "gpx": "GPX",
-      "publish": "Opublikuj"
+      "publish": "Opublikuj",
+      "share_plan": "Udostępnij, planujcie razem"
     },
     "toast": {
       "bad_link": "Link jest niepełny lub uszkodzony",
@@ -2274,20 +2279,18 @@
         "failed": "Nie udało się przejąć ({error})"
       },
       "remove": "Usuń z tła",
-      "title": "Tło",
-      "hint": "Ustaw punkty samodzielnie – na tle trasa biegnie dokładnie szlakiem, obok jest wyznaczana. Albo przejmij cały przebieg.",
-      "add": "Dodaj szlak lub trasę",
+      "title": "W tle",
+      "add": "Dodaj trasę",
       "hide": "Ukryj",
       "show": "Pokaż",
-      "fresh": "Zaplanuj od nowa",
       "search": {
-        "placeholder": "Znany szlak lub własna trasa …",
-        "label": "Szukaj szlaku lub trasy",
         "busy": "Szukanie znanych szlaków …",
         "failed": "Szlaki chwilowo niedostępne ({error})"
       },
-      "fresh_toast": "Ustaw swoje punkty – tło zostaje",
-      "own_tour_length": "Własna trasa · {length}"
+      "empty": "Podłóż inne trasy pod plan. Pobliskie punkty przyciągają się do nich.",
+      "legend": "{eye} pokaż lub ukryj · {take} użyj jako trasy · {gone} usuń. Pobliskie punkty się przyciągają.",
+      "recorded": "nagrana trasa",
+      "shared": "udostępniona trasa lub plik"
     },
     "status": {
       "computing": "Wyznaczanie trasy …",
@@ -2299,7 +2302,9 @@
     "ways": {
       "loading": "Ustalanie rodzajów dróg …",
       "types": "Rodzaje dróg",
-      "surfaces": "Nawierzchnie"
+      "surfaces": "Nawierzchnia",
+      "surface": "Nawierzchnia",
+      "type": "Droga"
     },
     "default_name": {
       "date": "Trasa z dnia {date}",
@@ -2365,7 +2370,6 @@
       "login_reason": "Aby opublikować",
       "done": "Opublikowano – widoczne w „Odkrywaj”"
     },
-    "delete_confirm": "Na pewno usunąć „{name}”?",
     "rounds": {
       "title": "Zaproponuj pętlę",
       "from_point": "Start i meta w pierwszym punkcie.",
@@ -2391,6 +2395,68 @@
         "w": "Na zachód",
         "nw": "Na północny zachód"
       }
+    },
+    "color": {
+      "menu": "Koloruj linię",
+      "grade": "Nachylenie",
+      "ele": "Wysokość",
+      "surface": "Nawierzchnia",
+      "way": "Typ drogi",
+      "plain": "Jednolity"
+    },
+    "done": "Gotowe",
+    "done_title": "Zapisz i przejdź do przeglądu trasy",
+    "begin": {
+      "title": "Od czego zaczynasz?",
+      "pick": {
+        "title": "Od istniejącej trasy",
+        "text": "Jako szablon w tle lub do edycji"
+      },
+      "tap": {
+        "title": "Zacznij od zera",
+        "text": "Dotknij mapy, aby ustawić start",
+        "toast": "Dotknij mapy – tam zacznie się trasa"
+      },
+      "rounds": {
+        "title": "Zaproponuj pętlę",
+        "text": "Podaj długość, WMap znajdzie pasujące pętle"
+      },
+      "search": {
+        "title": "Szukaj miejsca",
+        "text": "i zacznij tam"
+      }
+    },
+    "pick": {
+      "title": "Wybierz trasę",
+      "tabs": {
+        "tour": "Planowane",
+        "track": "Nagrane",
+        "find": "Odkrywaj",
+        "file": "Plik"
+      },
+      "search": "Szukaj tras",
+      "file": "Otwórz plik GPX",
+      "away": "{d} stąd",
+      "used": "już dodana",
+      "empty": "Nic nie znaleziono",
+      "none": "Zaznacz trasy.",
+      "chosen": "Wybrano: {n}. Do edycji można wczytać tylko jedną.",
+      "edit": "Do edycji",
+      "background": "Do tła"
+    },
+    "start": {
+      "title": "Rozpocznij trasę",
+      "short": "Start",
+      "way": "Trasa",
+      "plan": "Dokładnie jak w planie",
+      "plan_text": "{length}, około {time}",
+      "new": "Oblicz ponownie dla: {profile}",
+      "new_text": "Te same punkty, odpowiednie drogi między nimi",
+      "record": "Nagraj trasę",
+      "record_text": "Zapisana jako „{profile}”",
+      "go": "Ruszamy",
+      "car": "Wyślij do auta",
+      "car_label": "Start: {name}"
     }
   },
   "osm": {
@@ -3619,7 +3685,8 @@
       "share": "Udostępnij trasę",
       "save": "Zapisz jako trasę",
       "send_car": "Wyślij do samochodu",
-      "start": "Start"
+      "start": "Start",
+      "car": "Do auta"
     }
   },
   "nav": {
@@ -5020,7 +5087,8 @@
       "lowest": "Najniższy punkt"
     },
     "height": "Wysokość",
-    "title": "Profil wysokości"
+    "title": "Profil wysokości",
+    "slope": "Nachylenie"
   },
   "layers_menu": {
     "own_source": {
@@ -5150,7 +5218,12 @@
         "Uporządkowane nagrane trasy: czas, tempo i okrążenia pokazują wartość w ruchu, a małym drukiem z przerwami; tylko cztery przyciski, reszta pod „Więcej”",
         "Okrążenia także co 10 km, według czasu (od 5 minut do 1 godziny) i z wybieranymi kolumnami",
         "Nowe przycinanie: końce, fragmenty ze środka i błędne punkty GPS – wszystko razem, co do punktu i z cofaniem każdej zmiany",
-        "Poprawka: dymek na wykresie nie zawsze pokazywał wszystkie krzywe i nie znikał po dotknięciu"
+        "Poprawka: dymek na wykresie nie zawsze pokazywał wszystkie krzywe i nie znikał po dotknięciu",
+        "Nowy przegląd zaplanowanych tras: dystans, czas, podejścia i zejścia, nawierzchnia na profilu wysokości i typy dróg; linię można pokolorować według nachylenia, wysokości, nawierzchni lub typu drogi",
+        "Start trasy: wybierz, jak się poruszasz – wędrówkę można też przejechać i nagrać jako trasę rowerową",
+        "Uporządkowany planer: pyta, od czego zacząć, i umieszcza zaplanowane, nagrane i znane trasy lub pliki GPX w tle albo wczytuje je do edycji; narzędzia są teraz na mapie",
+        "Odkrywaj: miejsca po drodze ze zdjęciami, na liście i na mapie",
+        "„Wyślij do auta” jest teraz tak duże jak „Start”, a trasy mają na to kafelek (po połączeniu z Android Auto); przegląd mieści się na jednym ekranie telefonu"
       ],
       "3.2.0": [
         "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",

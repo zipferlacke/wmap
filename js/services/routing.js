@@ -421,6 +421,10 @@ export function joinSegments(parts, profile) {
   };
 }
 
+/** Tempo einer Tour in m/s; ohne Angabe die Wanderformel (Strecke und Höhenmeter) */
+const TOUR_PACE = { road: 7, tour: 4.5, gravel: 5, mtb: 4, drive: 16 };
+export const tourTime = (profile, meters, ascent = 0, descent = 0) => (TOUR_PACE[profile] ? meters / TOUR_PACE[profile] : hikingTime(meters, ascent, descent));
+
 export function hikingTime(meters, ascent, descent) {
   const horizontal = meters / 1000 / 4;
   const vertical = ascent / 300 + descent / 500;
@@ -443,25 +447,33 @@ const SURFACE = {
   compacted: t('services.routing.surface.compacted'), dirt: t('services.routing.surface.dirt'), gravel: t('services.routing.surface.gravel'), path: t('services.routing.surface.path'), impassable: t('services.routing.surface.impassable'),
 };
 
+/** Farben für Karte, Balken und Diagramm – nach dem Schlüssel, nicht nach dem übersetzten Namen */
+const SURFACE_COLOR = { paved_smooth: '#495057', paved: '#868e96', paved_rough: '#adb5bd', compacted: '#c9a36b', dirt: '#8b5e34', gravel: '#e0a92e', path: '#40c057', impassable: '#e03131' };
+const WAY_COLOR = { cycleway: '#1c7ed6', footway: '#74c0fc', path: '#2f9e44', mountain_path: '#5c3d1e', track: '#a9791b', steps: '#868e96', ferry: '#15aabf',
+  motorway: '#c92a2a', primary: '#f76707', residential: '#fab005', minor: '#b7bfc7' };
+const NO_SURFACE = '#dee2e6';
+
 /** Unbefestigte Beläge, mit den Namen aus wayInfo */
 export const UNPAVED = new Set(['compacted', 'dirt', 'gravel', 'path', 'impassable'].map((k) => SURFACE[k]));
 
+/** Art des Wegs als Schlüssel (services.routing.way.*) */
 function wayType(e) {
-  if (e.use === 'cycleway') return t('services.routing.way.cycleway');
-  if (e.use === 'footway' || e.use === 'sidewalk' || e.use === 'pedestrian') return t('services.routing.way.footway');
-  if (e.use === 'path' || e.use === 'mountain_bike') return (e.sac_scale ?? 0) >= 2 ? t('services.routing.way.mountain_path') : t('services.routing.way.path');
-  if (e.use === 'track') return t('services.routing.way.track');
-  if (e.use === 'steps') return t('services.routing.way.steps');
-  if (e.use === 'ferry') return t('services.routing.way.ferry');
-  if (['motorway', 'trunk'].includes(e.road_class)) return t('services.routing.way.motorway');
-  if (['primary', 'secondary'].includes(e.road_class)) return t('services.routing.way.primary');
-  if (e.use === 'living_street' || e.road_class === 'residential') return t('services.routing.way.residential');
-  return t('services.routing.way.minor');
+  if (e.use === 'cycleway') return 'cycleway';
+  if (e.use === 'footway' || e.use === 'sidewalk' || e.use === 'pedestrian') return 'footway';
+  if (e.use === 'path' || e.use === 'mountain_bike') return (e.sac_scale ?? 0) >= 2 ? 'mountain_path' : 'path';
+  if (e.use === 'track') return 'track';
+  if (e.use === 'steps') return 'steps';
+  if (e.use === 'ferry') return 'ferry';
+  if (['motorway', 'trunk'].includes(e.road_class)) return 'motorway';
+  if (['primary', 'secondary'].includes(e.road_class)) return 'primary';
+  if (e.use === 'living_street' || e.road_class === 'residential') return 'residential';
+  return 'minor';
 }
 
 /**
  * Anteile von Belag und Wegtyp entlang einer Linie – wie bei Komoot.
- * → { surfaces: [[name, meter], …], ways: [[name, meter], …] } absteigend
+ * → { surfaces: [[name, meter, farbe], …], ways: [[name, meter, farbe], …] } absteigend,
+ *     parts: [{ to (Anteil der Strecke, 0 … 1), surface: [name, farbe], way: [name, farbe] }, …] der Reihe nach
  */
 export async function wayInfo(coords, profile, { signal } = {}) {
   const payload = {
@@ -473,16 +485,21 @@ export async function wayInfo(coords, profile, { signal } = {}) {
     filters: { attributes: ['edge.surface', 'edge.use', 'edge.road_class', 'edge.length', 'edge.sac_scale'], action: 'include' },
   };
   const data = await request(payload, signal, 'trace_attributes');
-  const surfaces = new Map(), ways = new Map();
+  const surfaces = new Map(), ways = new Map(), parts = [];
+  const add = (map, [name, color], m) => { const x = map.get(name) ?? [name, 0, color]; x[1] += m; map.set(name, x); };
+  let sum = 0;
   for (const e of data.edges ?? []) {
-    const m = (e.length ?? 0) * 1000;
-    const s = SURFACE[e.surface] ?? t('services.routing.surface.unknown');
-    surfaces.set(s, (surfaces.get(s) ?? 0) + m);
-    const w = wayType(e);
-    ways.set(w, (ways.get(w) ?? 0) + m);
+    const m = (e.length ?? 0) * 1000, k = wayType(e);
+    const surface = SURFACE[e.surface] ? [SURFACE[e.surface], SURFACE_COLOR[e.surface]] : [t('services.routing.surface.unknown'), NO_SURFACE];
+    const way = [t(`services.routing.way.${k}`), WAY_COLOR[k] ?? NO_SURFACE];
+    add(surfaces, surface, m);
+    add(ways, way, m);
+    sum += m;
+    const last = parts.at(-1);
+    if (last && last.surface[0] === surface[0] && last.way[0] === way[0]) last.to = sum; else parts.push({ to: sum, surface, way });
   }
-  const sorted = (map) => [...map.entries()].sort((a, b) => b[1] - a[1]);
-  return { surfaces: sorted(surfaces), ways: sorted(ways) };
+  const sorted = (map) => [...map.values()].sort((a, b) => b[1] - a[1]);
+  return { surfaces: sorted(surfaces), ways: sorted(ways), parts: parts.map((p) => ({ ...p, to: p.to / (sum || 1) })) };
 }
 
 /**
