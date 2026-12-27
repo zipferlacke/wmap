@@ -2328,10 +2328,10 @@
       "away": "{d} entfernt",
       "used": "schon dabei",
       "empty": "Nichts gefunden",
-      "none": "Hake Touren an.",
-      "chosen": "{n} ausgewählt. Zum Bearbeiten lädt WMap genau eine.",
       "edit": "Zum Bearbeiten",
-      "background": "In den Hintergrund"
+      "background": "In den Hintergrund",
+      "how": "{bg} in den Hintergrund, beliebig viele · {edit} zum Bearbeiten, eine. Die Auswahl bleibt beim Wechsel der Reiter.",
+      "apply": "Übernehmen"
     },
     "start": {
       "title": "Tour starten",

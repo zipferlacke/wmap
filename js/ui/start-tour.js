@@ -1,9 +1,10 @@
 /**
  * Tour starten (Meine Touren, geplant wie aufgezeichnet): vorher wählen, womit man unterwegs ist, ob es genau die
  * geplante Strecke sein soll oder eine passend neu berechnete, und ob aufgezeichnet wird. So lässt sich eine
- * Wanderung auch mit dem Rad fahren und als Radtour speichern.
+ * Wanderung auch mit dem Rad fahren und als Radtour speichern. Dazu, bis wann man heute los muss, um im Hellen
+ * anzukommen (core/daylight.js).
  *
- *   startTour({ id, kind: 'tour' | 'track', name, profile, as, length, ascent, descent, start: [lon, lat] })
+ *   startTour({ id, kind: 'tour' | 'track', name, profile, as, length, ascent, descent, start: [lon, lat], coords, days })
  *   tourToCar(…)     Mit Android Auto verbunden: eine Autotour geht als Tour ans Auto, sonst ihr Startpunkt
  *
  * Weiter geht es auf der Karte: index.html?tour=ID&start&as=…&way=plan|new&rec=1|0 (app.js, app/nav.js).
@@ -13,7 +14,8 @@ import { local } from '../data/store.js';
 import { carLink, sendToCar } from '../data/car-link.js';
 import { tourTime } from '../services/routing.js';
 import { ask, toast } from './dialogs.js';
-import { esc, fmtDistance, fmtDuration } from '../core/geo.js';
+import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
+import { esc, fmtClock, fmtDistance, fmtDuration } from '../core/geo.js';
 import { settled } from '../core/back.js';
 import { t } from '../core/i18n.js';
 
@@ -39,7 +41,8 @@ export async function startTour(o) {
         <label><input type="radio" name="way" value="new"><span><strong data-go="new-title"></strong><small>${t('tour.start.new_text')}</small></span></label></fieldset>
       <label class="go-rec"><span class="msr">radio_button_checked</span><span><strong>${t('tour.start.record')}</strong><small data-go="rec"></small></span>
         <input type="checkbox" name="rec" ${local.get(RECORD, true) ? 'checked' : ''}></label>
-      ${carLink.connected ? `<button type="button" class="button go-car"><span class="msr">directions_car</span> ${t('tour.start.car')} <span class="msr">send</span></button>` : ''}`,
+      <p class="tour-light" hidden></p>
+      ${carLink.connected ? `<button type="button" class="button go-car"><span class="msr to-car">directions_car</span> ${t('tour.start.car')}</button>` : ''}`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'go', label: t('tour.start.go'), icon: 'navigation', primary: true }],
     read: (dlg) => ({ way: dlg.querySelector('[name="way"]:checked').value, rec: dlg.querySelector('[name="rec"]').checked }),
     setup: (dlg, done) => {
@@ -48,6 +51,12 @@ export async function startTour(o) {
         const set = (k, text) => { dlg.querySelector(`[data-go="${k}"]`).textContent = text; };
         set('plan', t('tour.start.plan_text', { length: fmtDistance(o.length), time: time(as) }));
         set('new-title', t('tour.start.new', { profile: PROFILES[as].label }));
+        // Bis wann muss man los, damit es hell bleibt – oder wird es dunkel? Im Auto und bei Mehrtagestouren egal
+        const light = dlg.querySelector('.tour-light'), sec = tourTime(as, o.length, o.ascent ?? 0, o.descent ?? 0);
+        const day = o.coords?.length > 1 && (o.days ?? 1) < 2 && PROFILES[as].costing !== 'auto';
+        const by = day ? lastStart(o.coords, sec) : null, dark = day && !by ? daylight(o.coords, sec) : null;
+        light.hidden = !by && !dark;
+        light.innerHTML = by ? `<span class="msr">wb_twilight</span> <span>${esc(t('daylight.start_by', { latest: fmtClock(by.latest), set: fmtClock(by.set) }))}</span>` : daylightHtml(dark);
         set('rec', t('tour.start.record_text', { profile: PROFILES[as].label }));
         // Neu berechnen lohnt nur, wenn die Art andere Wege nimmt
         dlg.querySelector('.go-way').hidden = !other();

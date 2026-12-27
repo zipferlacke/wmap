@@ -364,7 +364,7 @@
         flex: 1; height: 3rem; justify-content: center; gap: .3rem; border: 2px solid var(--route); border-radius: 999px;
         background: color-mix(in srgb, var(--route) 10%, var(--surface)); color: var(--route); font-weight: 600; white-space: nowrap;
         &[hidden] { display: none; }
-        .msr { color: inherit; } .msr:last-child { font-size: 1.1rem; }
+        .msr { color: inherit; }
     }
     &:has(.send-car:not([hidden])) .start-nav { font-size: var(--fs-300); }
     .start-nav {
@@ -374,4 +374,10 @@
         font-weight: 600;
         border-radius: 999px;
     }
+}
+
+/* Auto mit kleinem Sendepfeil im Symbol: „Ans Auto“ (Routenplanung, Tour starten) */
+.msr.to-car {
+    position: relative; margin-right: .45rem; font-size: 1.4rem;
+    &::after { content: "send"; position: absolute; top: -.35em; right: -.85em; font-size: .56em; font-variation-settings: "FILL" 1; line-height: 1; }
 }

@@ -1,8 +1,10 @@
 /**
  * Tour auswählen (Tourenplaner): geplante, aufgezeichnete, bekannte Wege samt Touren von anderen, oder eine Datei –
- * mit Suche. Danach: in den Hintergrund legen oder als Strecke zum Bearbeiten laden.
+ * mit Suche. Je Zeile zwei Schalter: in den Hintergrund (beliebig viele) und zum Bearbeiten (genau eine). Die Auswahl
+ * gilt über alle Reiter hinweg und steht unten als Chips.
  *
- *   pickTour({ map, kind, exclude: Set('typ:id') })  → { items: [def], edit } oder null
+ *   pickTour({ map, kind, used: Set('typ:id'), self })  → { items: [def], edit: def | null } oder null
+ *     used: liegt schon im Hintergrund · self: die Tour, die gerade offen ist – sie fehlt in der Liste
  *     def: { type: 'tour' | 'track' | 'way' | 'shape', id, name, kind? (way), shape? (shape) } – wie tour.backgrounds
  */
 import { ask, toast } from './dialogs.js';
@@ -37,9 +39,10 @@ function readGpx(text, fallback) {
   return { name: doc.querySelector('trk > name, rte > name, metadata > name')?.textContent?.trim() || fallback, coords };
 }
 
-export async function pickTour({ map, kind = 'hike', exclude = new Set() }) {
+export async function pickTour({ map, kind = 'hike', used = new Set(), self = null }) {
   let tab = tours.all().some((x) => x.shape) ? 'tour' : 'find', q = '', ctl = null, timer = null;
-  const picked = new Map();                                 // 'typ:id' → def
+  const picked = new Map();                                 // 'typ:id' → def, in den Hintergrund
+  let edit = null;                                          // def, zum Bearbeiten
   let rows = [], files = [];
   const all = await tracks.all().catch(() => []);
   const center = () => map.getCenter().toArray();
@@ -49,7 +52,7 @@ export async function pickTour({ map, kind = 'hike', exclude = new Set() }) {
   const match = (name) => (name ?? '').toLocaleLowerCase(locale).includes(q.toLocaleLowerCase(locale));
 
   const own = () => (tab === 'tour'
-    ? tours.all().filter((x) => x.shape && match(x.name)).map((x) => ({ def: { type: 'tour', id: x.id, name: x.name }, icon: PROFILES[x.profile]?.icon ?? 'route', color: '#1a73e8', shape: x.shape, d: near(x.shape), sub: x.stats?.length ? fmtDistance(x.stats.length) : '' }))
+    ? tours.all().filter((x) => x.shape && `tour:${x.id}` !== self && match(x.name)).map((x) => ({ def: { type: 'tour', id: x.id, name: x.name }, icon: PROFILES[x.profile]?.icon ?? 'route', color: '#1a73e8', shape: x.shape, d: near(x.shape), sub: x.stats?.length ? fmtDistance(x.stats.length) : '' }))
       .sort((a, b) => a.d - b.d)
     : all.filter((x) => x.shape && match(x.name)).sort((a, b) => b.start - a.start).map((x) => ({ def: { type: 'track', id: x.id, name: x.name || t('wege.default_way') }, icon: sportIcon(sportOf(x)), color: colorOf(x), shape: x.shape, d: near(x.shape), sub: `${fmtDistance(x.length)} · ${DAY.format(x.start)}` }))
   ).slice(0, MAX);
@@ -72,24 +75,44 @@ export async function pickTour({ map, kind = 'hike', exclude = new Set() }) {
       <div class="tour-search"><span class="msr">search</span><input type="search" name="q" placeholder="${t('tour.pick.search')}" aria-label="${t('tour.pick.search')}" autocomplete="off"></div>
       <div class="chip-row pick-kinds" role="group">${Object.entries(KINDS).map(([k, x]) => `<button type="button" class="chip" data-pick-kind="${k}"><span class="msr">${x.icon}</span> ${esc(x.label)}</button>`).join('')}</div>
       <div class="pick-list"></div>
-      <p class="muted pick-how"></p>`,
-    buttons: [{ value: 'edit', label: t('tour.pick.edit'), icon: 'edit_road' }, { value: 'bg', label: t('tour.pick.background'), icon: 'layers', primary: true }],
-    read: () => 'bg',
+      <div class="pick-chosen chip-row" hidden></div>
+      <p class="muted pick-how">${t('tour.pick.how', { bg: '<span class="msr">layers</span>', edit: '<span class="msr">edit_road</span>' })}</p>`,
+    buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('tour.pick.apply'), primary: true }],
     setup: (dlg) => {
       const $ = (s) => dlg.querySelector(s), list = $('.pick-list');
       const key = (d) => `${d.type}:${d.id}`;
+      const isEdit = (k) => !!edit && key(edit) === k;
+      /** Unten: was gewählt ist, aus allen Reitern – antippen nimmt es wieder heraus */
       const foot = () => {
-        const n = picked.size;
-        $('.pick-how').textContent = n ? t('tour.pick.chosen', { n }) : t('tour.pick.none');
-        dlg.querySelector('.dialog_submit').disabled = !n;
-        // Bearbeiten lässt sich nur eine
-        dlg.querySelector('.dialog_close').disabled = n !== 1;
+        const chip = (def, icon, what) => `<button type="button" class="chip ${what}" data-drop="${esc(key(def))}" title="${t(`tour.pick.${what}`)}"><span class="msr">${icon}</span> ${esc(def.name)} <span class="msr">close</span></button>`;
+        const box = $('.pick-chosen');
+        box.innerHTML = (edit ? chip(edit, 'edit_road', 'edit') : '') + [...picked.values()].map((d) => chip(d, 'layers', 'background')).join('');
+        box.hidden = !edit && !picked.size;
+        dlg.querySelector('.dialog_submit').disabled = box.hidden;
       };
       const row = (x) => {
-        const k = key(x.def), used = exclude.has(k);
-        return `<label class="pick-row"><span class="msr" style="color:${x.color}">${x.icon}</span>${x.symbol ? `<img class="wmt-symbol" src="${esc(x.symbol)}" alt="" loading="lazy">` : sketch(x.shape, x.color)}
-          <span><strong>${esc(x.def.name)}</strong><small>${esc([x.sub, used ? t('tour.pick.used') : away(x.d)].filter(Boolean).join(' · '))}</small></span>
-          <input type="checkbox" data-pick="${esc(k)}" ${picked.has(k) ? 'checked' : ''} ${used ? 'disabled' : ''}></label>`;
+        const k = key(x.def), there = used.has(k);
+        const toggle = (act, icon, on, off = false) => `<button type="button" class="pick-toggle ${act}" data-pick="${act}" aria-pressed="${on}" title="${t(`tour.pick.${act}`)}" ${off ? 'disabled' : ''}><span class="msr">${icon}</span></button>`;
+        return `<div class="pick-row" data-key="${esc(k)}"><span class="msr" style="color:${x.color}">${x.icon}</span>${x.symbol ? `<img class="wmt-symbol" src="${esc(x.symbol)}" alt="" loading="lazy">` : sketch(x.shape, x.color)}
+          <span><strong>${esc(x.def.name)}</strong><small>${esc([x.sub, there ? t('tour.pick.used') : away(x.d)].filter(Boolean).join(' · '))}</small></span>
+          ${toggle('background', 'layers', picked.has(k) || there, there)}${toggle('edit', 'edit_road', isEdit(k))}</div>`;
+      };
+      /** Schalter der sichtbaren Zeilen nachziehen, ohne die Liste neu zu bauen */
+      const sync = () => {
+        for (const el of list.querySelectorAll('.pick-row')) {
+          const k = el.dataset.key;
+          el.querySelector('.background').setAttribute('aria-pressed', String(picked.has(k) || used.has(k)));
+          el.querySelector('.edit').setAttribute('aria-pressed', String(isEdit(k)));
+        }
+        foot();
+      };
+      /** Eine Tour ist entweder Hintergrund oder Strecke */
+      const choose = (k, act) => {
+        const def = rows.find((x) => key(x.def) === k)?.def;
+        if (!def) return;
+        if (act === 'edit') { edit = isEdit(k) ? null : def; picked.delete(k); }
+        else if (!used.has(k)) { if (picked.has(k)) picked.delete(k); else { picked.set(k, def); if (isEdit(k)) edit = null; } }
+        sync();
       };
       const show = (note = '') => { list.innerHTML = rows.map(row).join('') || `<p class="muted">${note || t('tour.pick.empty')}</p>`; };
       const paint = () => {
@@ -114,6 +137,10 @@ export async function pickTour({ map, kind = 'hike', exclude = new Set() }) {
         const b = e.target.closest('[data-pick-tab]'), k = e.target.closest('[data-pick-kind]');
         if (b) { tab = b.dataset.pickTab; paint(); }
         if (k) { kind = k.dataset.pickKind; paint(); }
+        const drop = e.target.closest('[data-drop]')?.dataset.drop, line = e.target.closest('.pick-row');
+        if (drop) { if (isEdit(drop)) edit = null; picked.delete(drop); sync(); }
+        // Auf die Zeile selbst getippt: in den Hintergrund
+        if (line) choose(line.dataset.key, e.target.closest('[data-pick]')?.dataset.pick ?? 'background');
       });
       dlg.addEventListener('input', (e) => {
         if (e.target.name !== 'q') return;
@@ -123,12 +150,6 @@ export async function pickTour({ map, kind = 'hike', exclude = new Set() }) {
       });
       dlg.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.name === 'q') e.preventDefault(); });
       dlg.addEventListener('change', async (e) => {
-        const k = e.target.dataset?.pick;
-        if (k) {
-          if (e.target.checked) picked.set(k, rows.find((x) => key(x.def) === k).def); else picked.delete(k);
-          foot();
-          return;
-        }
         if (e.target.type !== 'file') return;
         for (const f of e.target.files) {
           try {
@@ -144,5 +165,5 @@ export async function pickTour({ map, kind = 'hike', exclude = new Set() }) {
     },
   });
   ctl?.abort();
-  return (v === 'bg' || v === 'edit') && picked.size ? { items: [...picked.values()], edit: v === 'edit' } : null;
+  return v === 'ok' && (edit || picked.size) ? { items: [...picked.values()], edit } : null;
 }

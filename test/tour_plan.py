@@ -1,6 +1,6 @@
 """Geplante Tour und Planer (pages/wege.js, pages/tour.js, ui/start-tour.js, ui/tour-pick.js, ui/ways.js), Dienste nachgestellt.
 1. Übersicht der Tour: vier Zahlen, Untergrund im Diagramm und als Linienfarbe, Wegtypen, „Unterwegs als“ ändert nur die Dauer, vier Knöpfe und „Mehr“.
-2. Starten: andere Art, wie geplant oder neu berechnet, aufzeichnen; mit Android Auto verbunden „Ans Auto“ als Kachel und im Dialog.
+2. Starten: andere Art, wie geplant oder neu berechnet, aufzeichnen; mit Android Auto verbunden „Ans Auto“ nur im Dialog, dort auch, bis wann es hell ist.
 3. Planer: leere Tour fragt, womit man anfängt; Tour auswählen (suchen, Hintergrund, bearbeiten); Hintergrund aus- und einblenden, entfernen; „Fertig“."""
 import sys
 import time
@@ -52,10 +52,13 @@ with Browser(412, 915, page=True) as b:
     hike = text('.plan-tiles div:nth-child(2) strong')
     b.js("const s = document.querySelector('[data-plan-as]'); s.value = 'tour'; s.dispatchEvent(new Event('change', { bubbles: true }))")
     ok('Unterwegs als Tourenrad: kürzere Dauer, die Planung bleibt', text('.plan-tiles div:nth-child(2) strong') == '30 min' != hike and 'Wandern' in text('.plan-as') and b.js("return JSON.parse(localStorage.getItem('wmap.tours'))[0].profile") == 'hike', [hike, text('.plan-tiles')])
-    ok('Knöpfe: vier und das Auto, der Rest unter „Mehr“', b.js("return [document.querySelectorAll('.weg-actions > .button').length, [...document.querySelectorAll('.weg-more [data-do]')].map((x) => x.dataset.do).join(' ')]") == [5, 'publish gpx copy text delete'])
+    ok('Knöpfe: nur vier, der Rest unter „Mehr“', b.js("return [document.querySelectorAll('.weg-actions > .button').length, [...document.querySelectorAll('.weg-more [data-do]')].map((x) => x.dataset.do).join(' ')]") == [4, 'publish gpx copy text delete'])
     # ── 2. Starten ──
     click('[data-do=start]', .6)
     ok('Start-Dialog kennt die gewählte Art, fragt nach der Strecke', b.js("return document.querySelector('.tour-go [data-as=tour]').getAttribute('aria-pressed') === 'true' && !document.querySelector('.go-way').hidden"))
+    ok('Tageslicht steht beim Starten', not b.js("return document.querySelector('.tour-go .tour-light').hidden") and len(text('.tour-go .tour-light')) > 15, text('.tour-go .tour-light'))
+    click('.tour-go [data-as=drive]')
+    ok('im Auto kein Hinweis', b.js("return document.querySelector('.tour-go .tour-light').hidden"))
     click('.tour-go [data-as=walk]')
     ok('gleiche Wege: keine Frage nach der Strecke', b.js("return document.querySelector('.go-way').hidden"))
     click('.go-car', .6)
@@ -68,6 +71,7 @@ with Browser(412, 915, page=True) as b:
     ok('Los: Karte bekommt Art, Strecke und Aufzeichnung', all(x in q for x in ('tour=a1', 'as=tour', 'way=new', 'rec=1')), q)
     # ── 3. Planer ──
     b.open('tour.html', 4)
+    ok('Planer ohne Tageslicht', b.js("return !document.querySelector('.tour-light')"))
     ok('leere Tour fragt, womit', b.js("return !document.querySelector('.tour-begin').hidden && getComputedStyle(document.querySelector('.tour-stats')).display === 'none'"))
     click('[data-begin=pick]', .8)
     rows = lambda: b.js("return [...document.querySelectorAll('.pick-row strong')].map((x) => x.textContent)")
@@ -75,14 +79,24 @@ with Browser(412, 915, page=True) as b:
     b.js("const q = document.querySelector('.tour-pick [name=q]'); q.value = 'see'; q.dispatchEvent(new Event('input', { bubbles: true }))")
     time.sleep(.4)
     ok('Suche', rows() == ['Seerunde'], rows())
-    b.js("document.querySelector('.pick-row input').click()")
+    click('.pick-row')
     b.js("const q = document.querySelector('.tour-pick [name=q]'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true }))")
+    time.sleep(.3)
+    b.js("[...document.querySelectorAll('.pick-row')].find((x) => /Waldrunde/.test(x.textContent)).querySelector('.edit').click()")
     click('[data-pick-tab=track]')
-    b.js("document.querySelector('.pick-row input').click()")
-    ok('zwei gewählt: nur in den Hintergrund', b.js("const d = document.querySelector('.tour-pick'); return [d.querySelector('.dialog_submit').disabled, d.querySelector('.dialog_close').disabled]") == [False, True])
-    click('.tour-pick .dialog_submit', 1.5)
+    chosen = lambda: b.js("return [...document.querySelectorAll('.pick-chosen .chip')].map((x) => (x.classList.contains('edit') ? 'edit ' : 'bg ') + x.childNodes[1].textContent.trim())")
+    click('.pick-row .edit')
+    ok('nur eine zum Bearbeiten, aus einem anderen Reiter ersetzt sie', chosen() == ['edit Gestern', 'bg Seerunde'], chosen())
+    click('.pick-row .background')
+    ok('dieselbe ist entweder Hintergrund oder Strecke', chosen() == ['bg Seerunde', 'bg Gestern'], chosen())
+    click('[data-pick-tab=tour]')
+    b.js("[...document.querySelectorAll('.pick-row')].find((x) => /Waldrunde/.test(x.textContent)).querySelector('.edit').click()")
+    ok('drei Touren aus zwei Reitern zugleich', chosen() == ['edit Waldrunde', 'bg Seerunde', 'bg Gestern'], chosen())
+    ok('Schalter ganz im Bild', b.js("return Math.max(...[...document.querySelectorAll('.pick-toggle')].map((x) => x.getBoundingClientRect().right)) <= innerWidth - 8"))
+    b.shot('tour-auswahl')
+    click('.tour-pick .dialog_submit', 2)
     shown = lambda: b.js("const d = window.__wmap.map.getSource('backgrounds').serialize().data; return new Set(d.features.map((f) => f.properties.g)).size")
-    ok('beide liegen im Hintergrund', text('#bg-open b') == '2' and shown() == 2, [text('#bg-open b'), shown()])
+    ok('eine ist die Strecke, zwei liegen im Hintergrund', 'km' in text('.st-length') and b.js("return document.querySelector('#tour-name').value") == 'Waldrunde' and text('#bg-open b') == '2' and shown() == 2, [text('.st-length'), text('#bg-open b'), shown()])
     click('[data-bg=eye]')
     ok('eine ausgeblendet', shown() == 1, shown())
     click('[data-bg=remove]')

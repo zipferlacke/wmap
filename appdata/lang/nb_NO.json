@@ -2331,10 +2331,10 @@
       "away": "{d} unna",
       "used": "allerede lagt til",
       "empty": "Ingenting funnet",
-      "none": "Huk av turer.",
-      "chosen": "{n} valgt. Bare én kan lastes for redigering.",
       "edit": "Rediger",
-      "background": "I bakgrunnen"
+      "background": "I bakgrunnen",
+      "how": "{bg} i bakgrunnen, så mange du vil · {edit} til redigering, én. Valget beholdes når du bytter fane.",
+      "apply": "Bruk"
     },
     "start": {
       "title": "Start tur",
@@ -5012,7 +5012,8 @@
         "Start av tur: velg hvordan du er på vei – en fottur kan også sykles og tas opp som sykkeltur",
         "Ryddigere turplanlegger: den spør hvordan du vil begynne, og legger planlagte, registrerte og kjente turer eller GPX-filer i bakgrunnen eller laster dem for redigering; verktøyene ligger nå på kartet",
         "Oppdag: steder langs veien med bilder, i listen og på kartet",
-        "«Send til bilen» er nå like stor som «Start», og turer har en flis for det (koblet til Android Auto); oversikten får plass på én telefonskjerm"
+        "«Send til bilen» er nå like stor som «Start», også når du starter en tur (koblet til Android Auto); oversikten får plass på én telefonskjerm",
+        "Velg turer: så mange du vil i bakgrunnen og samtidig én til redigering, på tvers av alle faner. Hvor lenge det er lyst, vises nå når du starter turen"
       ],
       "3.2.0": [
         "Søk etter buss- og toglinjer, for eksempel «Göttingen Bus 154», «Darmstadt Bus L» eller «Praha Tram 22»: Kartet hopper dit med en gang, øverst bytter du retning og velger et reisemål eller en rute hvis linjen har flere; under står de neste avgangene fra holdeplassen din, også de neste dagene. Trykk på en avgang for å se hele turen",

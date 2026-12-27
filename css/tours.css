@@ -539,6 +539,7 @@ body.wege-page { overflow: hidden; }
         label { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: .8rem; cursor: pointer; &:has(:checked) { border-color: var(--route); background: color-mix(in srgb, var(--route) 8%, transparent); } } }
     label span:not(.msr) { flex: 1; display: grid; strong { font-size: var(--fs-300); } small { color: var(--muted); font-size: var(--fs-100); } }
     .go-rec { display: flex; align-items: center; gap: .6rem; margin: .7rem 0 0; cursor: pointer; .msr { color: #e03131; } input { width: 1.2rem; height: 1.2rem; } }
+    .tour-light { margin: .7rem 0 0; }
     .go-car { width: 100%; justify-content: center; margin-top: .7rem; border: 2px solid var(--route); background: color-mix(in srgb, var(--route) 10%, transparent); color: var(--route); font-weight: 600; .msr { color: inherit; } }
 }
 /* Aufklappendes am Knopf: Runden, Spalten, Mehr (wege.js stellt es daneben) */
@@ -885,15 +886,26 @@ body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { dis
     .pick-kinds { margin-bottom: .4rem; &[hidden] { display: none; } .chip[aria-pressed="true"] { background: var(--route); border-color: var(--route); color: #fff; .msr { color: #fff; } } }
     .pick-list { height: min(22rem, 42dvh); overflow-y: auto; }
     .pick-row {
-        display: flex; align-items: center; gap: .55rem; margin: 0; padding: .4rem .2rem; border-top: 1px solid var(--line); cursor: pointer;
-        &:has(:checked) { background: color-mix(in srgb, var(--route) 9%, transparent); }
+        display: flex; align-items: center; gap: .45rem; padding: .35rem .2rem; border-top: 1px solid var(--line); cursor: pointer;
+        &:has([aria-pressed="true"]:not(:disabled)) { background: color-mix(in srgb, var(--route) 7%, transparent); }
         > span:not(.msr, .pick-sketch) { flex: 1; min-width: 0; display: grid; strong { overflow: hidden; font-size: var(--fs-200); text-overflow: ellipsis; white-space: nowrap; } small { color: var(--muted); font-size: var(--fs-100); } }
-        input { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
         .wmt-symbol { width: 2rem; flex-shrink: 0; }
+    }
+    .pick-toggle {
+        display: grid; place-items: center; width: 2.3rem; height: 2.1rem; flex-shrink: 0; padding: 0; border: 1px solid var(--line); border-radius: .6rem; background: none; color: var(--muted); cursor: pointer;
+        .msr { font-size: 1.2rem; }
+        &:hover { background: var(--surface-2); }
+        &[aria-pressed="true"] { border-color: #9c36b5; background: #9c36b5; color: #fff; &.edit { border-color: var(--route); background: var(--route); } }
+        &:disabled { opacity: .45; cursor: default; }
+    }
+    /* Gewählt, über alle Reiter hinweg */
+    .pick-chosen {
+        flex-wrap: wrap; gap: .3rem; max-height: 5.2rem; margin-top: .5rem; overflow: hidden auto; &[hidden] { display: none; }
+        .chip { max-width: 14rem; padding: .25rem .55rem; overflow: hidden; border-color: #9c36b5; background: none; color: inherit; font-size: var(--fs-100); .msr { color: #9c36b5; font-size: 1rem; } &.edit { border-color: var(--route); .msr { color: var(--route); } } }
     }
     .pick-sketch { width: 2.75rem; height: 1.9rem; flex-shrink: 0; }
     .pick-file { margin: .8rem auto; cursor: pointer; }
-    .pick-how { margin: .4rem 0 0; font-size: var(--fs-100); }
+    .pick-how { margin: .4rem 0 0; font-size: var(--fs-100); .msr { font-size: 1rem; vertical-align: -.2em; } }
     .confirm-actions .button { padding-inline: .8rem; font-size: var(--fs-200); }
 }
 
