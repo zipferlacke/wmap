@@ -2090,7 +2090,8 @@
       "reverse": "Reverse",
       "roundtrip": "Back to start",
       "clear": "Delete all points",
-      "rounds": "Suggest a loop"
+      "rounds": "Suggest a loop",
+      "redo": "Redo"
     },
     "stats": {
       "length": "Distance",
@@ -2186,7 +2187,8 @@
     },
     "status": {
       "computing": "Calculating route …",
-      "original": "Original route – change it by moving or adding points"
+      "original": "The route is taken over exactly as it is. If you move or add points, it is recalculated.",
+      "original_title": "Original route"
     },
     "unit": {
       "m": "{v} m"
@@ -5114,7 +5116,8 @@
         "Tour planner tidied up: it asks how you want to start and puts planned, recorded and known tours or GPX files in the background or loads them for editing; the tools are now on the map",
         "Discover: places along the way with photos, in the list and on the map",
         "“Send to car” is now as large as “Start”, plus a button in every tour’s overview (when connected to Android Auto); the overview fits on one phone screen",
-        "Choosing tours: put as many as you like in the background and pick one to edit at the same time, across all tabs. How long daylight lasts is now shown when you start the tour"
+        "Choosing tours: put as many as you like in the background and pick one to edit at the same time, across all tabs. How long daylight lasts is now shown when you start the tour",
+        "Tour planner: “Redo” next to “Undo”. Mountain bike and gravel now have a bicycle icon"
       ],
       "3.2.0": [
         "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",

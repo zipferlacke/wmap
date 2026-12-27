@@ -45,7 +45,7 @@
                 <!-- Leere Tour: womit anfangen? -->
                 <section class="tour-begin edit-only" hidden>
                     <h2 data-i18n="tour.begin.title">Womit fängst du an?</h2>
-                    <button type="button" class="begin-card main" data-begin="pick"><span class="msr">layers</span>
+                    <button type="button" class="begin-card main" data-begin="pick"><span class="msr bg-tour">conversion_path</span>
                         <span><strong data-i18n="tour.begin.pick.title">Mit einer bestehenden Tour</strong><small data-i18n="tour.begin.pick.text">Als Vorlage im Hintergrund oder direkt zum Bearbeiten</small></span><span class="msr">chevron_right</span></button>
                     <button type="button" class="begin-card" data-begin="tap"><span class="msr">touch_app</span>
                         <span><strong data-i18n="tour.begin.tap.title">Leer anfangen</strong><small data-i18n="tour.begin.tap.text">Tippe auf die Karte, um den Start zu setzen</small></span><span class="msr">chevron_right</span></button>
@@ -64,12 +64,15 @@
                 </header>
                 <p class="tour-status" hidden></p>
 
-                <label class="tour-profile edit-only">
+                <div class="tour-as edit-only"><label class="tour-profile">
                     <span class="tour-profile-pick">
                         <span class="msr" aria-hidden="true">hiking</span>
                         <select class="tour-profiles" aria-label="Unterwegs als" data-i18n-aria-label="tour.profile.title"></select>
                     </span>
                 </label>
+                    <!-- Nur bei festem Verlauf: was das heißt -->
+                    <button type="button" class="button fixed-info" data-shape="round no-background" popovertarget="fixed-info" title="Originalverlauf" data-i18n-title="tour.status.original_title" hidden><span class="msr">info</span></button>
+                    <div id="fixed-info" class="weg-pop" popover><strong data-i18n="tour.status.original_title">Originalverlauf</strong><p data-i18n="tour.status.original">Die Strecke ist genau so übernommen. Verschiebst du Punkte oder fügst welche hinzu, wird sie neu berechnet.</p></div></div>
                 <!-- Hintergrund: andere Touren unter der Planung, eine schmale Zeile -->
                 <div class="tour-original" role="group" aria-label="Im Hintergrund" data-i18n-aria-label="tour.bg.title" hidden></div>
 
@@ -86,10 +89,11 @@
         </div>
     </main>
 
-    <!-- Werkzeuge auf der Karte: die drei häufigsten, alles Weitere unter „Mehr“ -->
+    <!-- Werkzeuge auf der Karte: die häufigsten, alles Weitere unter „Mehr“ -->
     <nav class="tour-mapbar">
         <button type="button" id="undo" class="edit-only" disabled title="Rückgängig" data-i18n-title="tour.tools.undo"><span class="msr">undo</span></button>
-        <button type="button" id="bg-open" class="edit-only" title="Im Hintergrund" data-i18n-title="tour.bg.title"><span class="msr">layers</span><b hidden></b></button>
+        <button type="button" id="redo" class="edit-only" disabled title="Wiederholen" data-i18n-title="tour.tools.redo"><span class="msr">redo</span></button>
+        <button type="button" id="bg-open" class="edit-only" title="Im Hintergrund" data-i18n-title="tour.bg.title"><span class="msr bg-tour">conversion_path</span><b hidden></b></button>
         <button type="button" id="find-open" class="edit-only" popovertarget="tour-finder" title="Ort suchen" data-i18n-title="tour.search.label"><span class="msr">search</span></button>
         <button type="button" id="more-open" popovertarget="tour-more" title="Mehr" data-i18n-title="wege.actions.more"><span class="msr">more_horiz</span></button>
     </nav>

@@ -2090,7 +2090,8 @@
       "reverse": "Vend om",
       "roundtrip": "Tilbage til start",
       "clear": "Slet alle punkter",
-      "rounds": "Foreslå en rundtur"
+      "rounds": "Foreslå en rundtur",
+      "redo": "Gentag"
     },
     "stats": {
       "length": "Distance",
@@ -2186,7 +2187,8 @@
     },
     "status": {
       "computing": "Ruten beregnes …",
-      "original": "Oprindeligt forløb – ændr det ved at flytte eller tilføje punkter"
+      "original": "Ruten er overtaget præcis, som den er. Flytter eller tilføjer du punkter, beregnes den på ny.",
+      "original_title": "Oprindelig rute"
     },
     "unit": {
       "m": "{v} m"
@@ -5067,7 +5069,8 @@
         "Turplanlæggeren er ryddet op: den spørger, hvordan du vil begynde, og lægger planlagte, optagede og kendte ture eller GPX-filer i baggrunden eller indlæser dem til redigering; værktøjerne ligger nu på kortet",
         "Opdag: steder undervejs med billeder, på listen og på kortet",
         "„Send til bilen“ er nu lige så stor som „Start“, og der er en knap i oversigten for hver tur (forbundet med Android Auto); oversigten passer på én telefonskærm",
-        "Vælg ture: så mange du vil i baggrunden og samtidig én til redigering, på tværs af alle faner. Hvor længe det er lyst, vises nu, når du starter turen"
+        "Vælg ture: så mange du vil i baggrunden og samtidig én til redigering, på tværs af alle faner. Hvor længe det er lyst, vises nu, når du starter turen",
+        "Turplanlægger: “Gentag” ved siden af “Fortryd”. Mountainbike og gravel har nu en cykel som symbol"
       ],
       "3.2.0": [
         "Søg efter bus- og toglinjer, for eksempel „Göttingen Bus 154“, „Darmstadt Bus L“ eller „Prag Tram 22“: Kortet springer derhen med det samme, øverst skifter du retning og vælger en destination eller rute, hvis linjen har flere; nedenunder står de næste afgange ved dit stop, også de følgende dage. Tryk på en afgang for at se hele turen",

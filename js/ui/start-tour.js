@@ -35,7 +35,7 @@ export async function startTour(o) {
     icon: 'navigation', title: t('tour.start.title'), className: 'tour-go',
     text: `${o.name} · ${fmtDistance(o.length)}`,
     html: `<h4>${t('tour.profile.title')}</h4>
-      <div class="chip-row" role="group">${TOUR_PROFILES.map((p) => `<button type="button" class="chip" data-as="${p}" aria-pressed="${p === as}"><span class="msr">${PROFILES[p].icon}</span> ${esc(PROFILES[p].label)}</button>`).join('')}</div>
+      <div class="chip-row" role="group">${TOUR_PROFILES.map((p) => `<button type="button" class="chip" data-as="${p}" aria-pressed="${p === as}"><span class="msr" data-mark="${PROFILES[p].mark ?? ''}">${PROFILES[p].icon}</span> ${esc(PROFILES[p].label)}</button>`).join('')}</div>
       <fieldset class="go-way"><legend>${t('tour.start.way')}</legend>
         <label><input type="radio" name="way" value="plan" checked><span><strong>${t('tour.start.plan')}</strong><small data-go="plan"></small></span></label>
         <label><input type="radio" name="way" value="new"><span><strong data-go="new-title"></strong><small>${t('tour.start.new_text')}</small></span></label></fieldset>

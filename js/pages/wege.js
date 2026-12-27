@@ -442,7 +442,7 @@ function paintGroups() {
           <small>${t('wege.planned.sum', { n: ts.length, km: km(sum) })}</small></summary>
         <table class="wege-table"><tbody>${ts.map((tk) => `
           <tr data-tour="${esc(tk.id)}" tabindex="0">
-            <td class="w-icon"><span class="msr" style="color:${tk.collab ? COLLAB_BLUE : g.color}">${PROFILES[tk.profile]?.icon ?? g.icon}</span></td>
+            <td class="w-icon"><span class="msr" data-mark="${PROFILES[tk.profile]?.mark ?? ''}" style="color:${tk.collab ? COLLAB_BLUE : g.color}">${PROFILES[tk.profile]?.icon ?? g.icon}</span></td>
             <td class="w-name"><strong>${esc(tk.name || t('wege.default_tour'))}</strong>${tk.collab ? collabChip(tk.collab) : ''}<small>${esc([PROFILES[tk.profile]?.label, tk.fixed ? t('wege.planned.fixed') : '', tk.updated ? SHORT.format(tk.updated) : ''].filter(Boolean).join(' · '))}</small></td>
             <td class="w-num">${tk.stats?.length ? fmtDistance(tk.stats.length) : '–'}<small>${tk.stats?.ascent ? t('wege.planned.ascent', { v: tk.stats.ascent }) : ''}</small></td>
           </tr>`).join('')}</tbody></table>
@@ -1718,6 +1718,7 @@ function paintPlan() {
     [up == null ? '…' : fmtHeight(up), t('wege.stats.up')], [down == null ? '…' : fmtHeight(down), t('wege.stats.down')],
   ].map(([v, name]) => `<div><strong>${esc(v)}</strong><small>${esc(name)}</small></div>`).join('');
   $('.tour-profile-pick .msr', content).textContent = PROFILES[as]?.icon ?? 'route';
+  $('.tour-profile-pick .msr', content).dataset.mark = PROFILES[as]?.mark ?? '';
   const note = $('.plan-as', content);
   note.textContent = as === tk.profile ? '' : t('wege.planned.planned_as', { profile: PROFILES[tk.profile]?.label ?? '' });
   const c = planColors(planMode(), { coords, heights, info });

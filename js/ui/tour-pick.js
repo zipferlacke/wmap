@@ -70,13 +70,13 @@ export async function pickTour({ map, kind = 'hike', used = new Set(), self = nu
   }
 
   const v = await ask({
-    icon: 'layers', title: t('tour.pick.title'), className: 'tour-pick',
+    icon: 'conversion_path', title: t('tour.pick.title'), className: 'tour-pick',
     html: `<div class="edit-tabs" role="tablist">${Object.keys(TABS).map((k) => `<button type="button" role="tab" data-pick-tab="${k}"><span class="msr">${TABS[k]}</span> ${t(`tour.pick.tabs.${k}`)}</button>`).join('')}</div>
       <div class="tour-search"><span class="msr">search</span><input type="search" name="q" placeholder="${t('tour.pick.search')}" aria-label="${t('tour.pick.search')}" autocomplete="off"></div>
       <div class="chip-row pick-kinds" role="group">${Object.entries(KINDS).map(([k, x]) => `<button type="button" class="chip" data-pick-kind="${k}"><span class="msr">${x.icon}</span> ${esc(x.label)}</button>`).join('')}</div>
       <div class="pick-list"></div>
       <div class="pick-chosen chip-row" hidden></div>
-      <p class="muted pick-how">${t('tour.pick.how', { bg: '<span class="msr">layers</span>', edit: '<span class="msr">edit_road</span>' })}</p>`,
+      <p class="muted pick-how">${t('tour.pick.how', { bg: '<span class="msr bg-tour">conversion_path</span>', edit: '<span class="msr">edit_road</span>' })}</p>`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('tour.pick.apply'), primary: true }],
     setup: (dlg) => {
       const $ = (s) => dlg.querySelector(s), list = $('.pick-list');
@@ -84,18 +84,18 @@ export async function pickTour({ map, kind = 'hike', used = new Set(), self = nu
       const isEdit = (k) => !!edit && key(edit) === k;
       /** Unten: was gewählt ist, aus allen Reitern – antippen nimmt es wieder heraus */
       const foot = () => {
-        const chip = (def, icon, what) => `<button type="button" class="chip ${what}" data-drop="${esc(key(def))}" title="${t(`tour.pick.${what}`)}"><span class="msr">${icon}</span> ${esc(def.name)} <span class="msr">close</span></button>`;
+        const chip = (def, icon, what) => `<button type="button" class="chip ${what}" data-drop="${esc(key(def))}" title="${t(`tour.pick.${what}`)}"><span class="msr ${what === 'background' ? 'bg-tour' : ''}">${icon}</span> ${esc(def.name)} <span class="msr">close</span></button>`;
         const box = $('.pick-chosen');
-        box.innerHTML = (edit ? chip(edit, 'edit_road', 'edit') : '') + [...picked.values()].map((d) => chip(d, 'layers', 'background')).join('');
+        box.innerHTML = (edit ? chip(edit, 'edit_road', 'edit') : '') + [...picked.values()].map((d) => chip(d, 'conversion_path', 'background')).join('');
         box.hidden = !edit && !picked.size;
         dlg.querySelector('.dialog_submit').disabled = box.hidden;
       };
       const row = (x) => {
         const k = key(x.def), there = used.has(k);
-        const toggle = (act, icon, on, off = false) => `<button type="button" class="pick-toggle ${act}" data-pick="${act}" aria-pressed="${on}" title="${t(`tour.pick.${act}`)}" ${off ? 'disabled' : ''}><span class="msr">${icon}</span></button>`;
+        const toggle = (act, icon, on, off = false) => `<button type="button" class="pick-toggle ${act}" data-pick="${act}" aria-pressed="${on}" title="${t(`tour.pick.${act}`)}" ${off ? 'disabled' : ''}><span class="msr ${act === 'background' ? 'bg-tour' : ''}">${icon}</span></button>`;
         return `<div class="pick-row" data-key="${esc(k)}"><span class="msr" style="color:${x.color}">${x.icon}</span>${x.symbol ? `<img class="wmt-symbol" src="${esc(x.symbol)}" alt="" loading="lazy">` : sketch(x.shape, x.color)}
           <span><strong>${esc(x.def.name)}</strong><small>${esc([x.sub, there ? t('tour.pick.used') : away(x.d)].filter(Boolean).join(' · '))}</small></span>
-          ${toggle('background', 'layers', picked.has(k) || there, there)}${toggle('edit', 'edit_road', isEdit(k))}</div>`;
+          ${toggle('background', 'conversion_path', picked.has(k) || there, there)}${toggle('edit', 'edit_road', isEdit(k))}</div>`;
       };
       /** Schalter der sichtbaren Zeilen nachziehen, ohne die Liste neu zu bauen */
       const sync = () => {

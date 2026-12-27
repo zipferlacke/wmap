@@ -381,3 +381,13 @@
     position: relative; margin-right: .45rem; font-size: 1.4rem;
     &::after { content: "send"; position: absolute; top: -.35em; right: -.85em; font-size: .56em; font-variation-settings: "FILL" 1; line-height: 1; }
 }
+/* Kleines Zeichen am Symbol: Mountainbike mit Berg, Gravel mit Schotter (PROFILES[…].mark) */
+.msr[data-mark]:not([data-mark=""]) {
+    position: relative; margin-right: .4em;
+    &::after { content: attr(data-mark); position: absolute; top: -.25em; right: -.8em; font-size: .62em; line-height: 1; }
+}
+/* Eine Tour über einer blassen: „Im Hintergrund“ */
+.msr.bg-tour {
+    position: relative; left: -.12em; top: -.1em;
+    &::before { content: "conversion_path"; position: absolute; top: .22em; left: .3em; opacity: .4; }
+}

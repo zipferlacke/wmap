@@ -211,6 +211,15 @@ help.addEventListener('toggle', (e) => {
   help.style.left = wide ? `${Math.round(Math.min(b.left, innerWidth - help.offsetWidth - 12))}px` : '';
 });
 
+/* (i) neben der Art: was „Originalverlauf“ heißt */
+$('#fixed-info').addEventListener('toggle', (e) => { if (e.newState === 'open') placeAt($('#fixed-info'), $('.fixed-info')); });
+/** Aufklappen unter (oder über) einem Knopf im Blatt */
+function placeAt(pop, button) {
+  const r = button.getBoundingClientRect(), below = r.bottom + 6 + pop.offsetHeight < innerHeight;
+  pop.style.left = `${Math.max(6, Math.min(r.left, innerWidth - pop.offsetWidth - 6))}px`;
+  pop.style.top = `${below ? r.bottom + 6 : Math.max(6, r.top - pop.offsetHeight - 6)}px`;
+}
+
 /* Leere Tour: womit anfangen? */
 $('.tour-begin').addEventListener('click', (e) => {
   const how = e.target.closest('[data-begin]')?.dataset.begin;
@@ -250,6 +259,7 @@ function paintProfiles() {
   const select = $('.tour-profiles');
   select.innerHTML = TOUR_PROFILES.map((id) => `<option value="${id}" ${id === tour.profile ? 'selected' : ''}>${esc(PROFILES[id].label)}</option>`).join('');
   $('.tour-profile-pick .msr').textContent = PROFILES[tour.profile]?.icon ?? 'route';
+  $('.tour-profile-pick .msr').dataset.mark = PROFILES[tour.profile]?.mark ?? '';
 }
 paintProfiles();
 $('.tour-profiles').addEventListener('change', (e) => {
@@ -265,28 +275,36 @@ $('.tour-profiles').addEventListener('change', (e) => {
    Punkte setzen
    ══════════════════════════════════════════════════════════════════════════ */
 
-const undoStack = [];
+const undoStack = [], redoStack = [];
+const state = () => Object.assign(tour.points.map((p) => p.slice()), { fixed: !!tour.fixed, shape: tour.shape });
+/** Stand für „Rückgängig“ merken – was danach kam, lässt sich dann nicht mehr wiederholen */
+function remember() {
+  undoStack.push(state());
+  if (undoStack.length > 50) undoStack.shift();
+  redoStack.length = 0;
+}
+/** Einen Schritt zurück bzw. wieder vor */
+function step(from, to) {
+  const s = from.pop();
+  if (!s) return;
+  to.push(state());
+  tour.points = [...s];
+  tour.shape = s.shape ?? tour.shape;
+  tour.fixed = s.fixed && !!tour.shape;
+  recompute();
+}
 let rounds = null;                      // Rundenvorschlag (tour-rounds.js), unten eingerichtet
 
 function change(fn) {
-  const prev = tour.points.map((p) => p.slice());
-  prev.fixed = !!tour.fixed;
-  undoStack.push(prev);
-  if (undoStack.length > 50) undoStack.shift();
+  remember();
   fn();
   // Wer Punkte ändert, plant selbst – der feste Verlauf wird neu gerechnet
   if (tour.fixed) { tour.fixed = false; toast(t('tour.toast.own_change')); }
   recompute();
 }
 
-$('#undo').addEventListener('click', () => {
-  const prev = undoStack.pop();
-  if (!prev) return;
-  tour.points = prev;
-  if (prev.shape) tour.shape = prev.shape;
-  tour.fixed = prev.fixed && !!tour.shape;
-  recompute();
-});
+$('#undo').addEventListener('click', () => step(undoStack, redoStack));
+$('#redo').addEventListener('click', () => step(redoStack, undoStack));
 $('#reverse').addEventListener('click', () => change(() => tour.points.reverse()));
 $('#roundtrip').addEventListener('click', () => {
   if (tour.points.length < 2) return;
@@ -324,6 +342,8 @@ function renderMarkers() {
     return m;
   });
   $('#undo').disabled = !undoStack.length;
+  $('#redo').disabled = !redoStack.length;
+  $('.fixed-info').hidden = !(tour.fixed && tour.shape && n > 1);
   paintBegin();
   const hint = $('.tour-hint');
   hint.hidden = readOnly || n >= 2 || rounds?.busy || !$('.tour-begin').hidden;
@@ -601,7 +621,7 @@ function paintBackgrounds() {
   paintBegin();
   const row = $('.tour-original');
   row.hidden = !bgs.length && (readOnly || !tour.points.length);
-  row.innerHTML = `<span class="msr">layers</span>${bgs.map((g, i) => `
+  row.innerHTML = `<span class="msr bg-tour">conversion_path</span>${bgs.map((g, i) => `
     <button type="button" class="chip ${g.on ? '' : 'off'}" data-bg="menu" data-i="${i}" aria-haspopup="menu" title="${esc(g.error || bgName(g))}">
       ${g.error ? '<span class="msr">error</span>' : g.loading ? '<span class="msr spin">progress_activity</span>' : `<i style="background:${g.color}"></i>`}<span>${esc(bgName(g))}</span></button>`).join('')}
     ${readOnly ? '' : `<button type="button" class="chip" data-bg="add" title="${t('tour.bg.add')}"><span class="msr">add</span>${bgs.length ? '' : `<span>${t('tour.bg.first')}</span>`}</button>`}`;
@@ -654,13 +674,6 @@ async function editFrom(def) {
     }
   } catch (err) { status(null); toast(t('tour.bg.take.failed', { error: err.message })); }
   paintBackgrounds();
-}
-/** Stand für „Rückgängig“ merken */
-function remember() {
-  const prev = tour.points.map((p) => p.slice());
-  prev.fixed = !!tour.fixed;
-  prev.shape = tour.shape;
-  undoStack.push(prev);
 }
 function named(def) {
   if (tour.name) return;
@@ -793,9 +806,7 @@ function bgMenu(g, chip, at) {
     + (g.loading || g.error ? '' : item('take', 'edit_road', t('tour.bg.take.menu')))
     + (readOnly ? '' : item('remove', 'close', t('tour.bg.drop'), 'danger'));
   pop.showPopover();
-  const r = chip.getBoundingClientRect(), below = r.bottom + 6 + pop.offsetHeight < innerHeight;
-  pop.style.left = `${Math.max(6, Math.min(r.left, innerWidth - pop.offsetWidth - 6))}px`;
-  pop.style.top = `${below ? r.bottom + 6 : Math.max(6, r.top - pop.offsetHeight - 6)}px`;
+  placeAt(pop, chip);
 }
 const setOn = (g, on) => { g.on = on; if (on) delete g.def.off; else g.def.off = true; };
 async function onBackground(e) {
@@ -853,10 +864,7 @@ rounds = setupRounds({
   map, box: $('.tour-rounds', sheet), button: $('#rounds'), getTour: () => tour, timeFor, padding: viewPadding, toast,
   onChange: () => renderMarkers(),
   onTake(r) {
-    const prev = tour.points.map((p) => p.slice());
-    prev.fixed = !!tour.fixed;
-    prev.shape = tour.shape;
-    undoStack.push(prev);
+    remember();
     tour.points = simplifyTo(r.coords, 12);
     tour.shape = shapeOf(r.coords.length > 1500 ? simplifyTo(r.coords, 1500) : r.coords);
     tour.fixed = true;
@@ -933,7 +941,7 @@ async function fixedRoute(my, fit = false) {
   if (fit) fitRoute();
   paintStats();
   routeChanged();
-  status(t('tour.status.original'), false);
+  status(null);
   scheduleSave();
   try {
     const h = await heightsAlong(coords);
