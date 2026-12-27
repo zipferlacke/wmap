@@ -105,7 +105,7 @@ with Browser(412, 915, page=True) as b:
     ok('am Chip ausgeblendet', shown() == 1 and b.js("return document.querySelectorAll('.tour-original .off').length") == 1, shown())
     click('#bg-open')
     b.shot('tour-hintergrund-karte')
-    ok('Liste am Knopf auf der Karte, ganz im Bild', b.js("const p = document.querySelector('#tour-bg'), r = p.getBoundingClientRect(); return p.matches(':popover-open') && r.right <= innerWidth && r.left > 40 && p.scrollWidth <= p.clientWidth"))
+    ok('Liste am Knopf auf der Karte, ganz im Bild', b.js("const p = document.querySelector('#tour-bg'), r = p.getBoundingClientRect(); return p.matches(':popover-open') && r.right <= innerWidth && r.top >= document.querySelector('.tour-mapbar').getBoundingClientRect().bottom && p.scrollWidth <= p.clientWidth"))
     click('#tour-bg [data-bg=all]')
     ok('alle ausgeblendet', shown() == 0, shown())
     click('#tour-bg [data-bg=all]')

@@ -1243,7 +1243,7 @@ Die ersten zwei:
   `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
   einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), „Fertig“ zur Übersicht der Tour.
-  Auf der Karte vier Werkzeuge: Rückgängig, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
+  Auf der Karte oben quer eine Leiste mit vier Werkzeugen: Rückgängig, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
   vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt Zahlen, „Unterwegs als“,
   Höhendiagramm, Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
   mit einem Rundenvorschlag oder mit einem Ort. Ebenen-Knopf wie auf der Hauptkarte; Straßennamen eine Zoomstufe früher.

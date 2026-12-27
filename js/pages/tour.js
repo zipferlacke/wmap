@@ -153,10 +153,10 @@ new ResizeObserver(() => {
 /** Freier Kartenausschnitt neben bzw. über dem Panel */
 function viewPadding() {
   const r = sheet.open && !panel.collapsed ? sheet.getBoundingClientRect() : null;
-  if (!r) return { top: 60, bottom: 60, left: 40, right: 64 };
-  if (!mobile()) return { top: 40, bottom: 40, left: r.width + 84, right: 64 };
+  if (!r) return { top: 76, bottom: 60, left: 40, right: 64 };
+  if (!mobile()) return { top: 76, bottom: 40, left: r.width + 40, right: 64 };
   const h = map.getContainer().clientHeight;
-  return { top: 60, bottom: Math.min(r.height + 20, h - 160), left: 64, right: 64 };
+  return { top: 76, bottom: Math.min(r.height + 20, h - 170), left: 36, right: 64 };
 }
 
 function fitRoute() {
@@ -182,17 +182,17 @@ function paintTitle() {
 }
 paintTitle();
 
-/* Auf der Karte: „Mehr“, Suche – neben die Knopfleiste gestellt */
+/* Auf der Karte: „Mehr“, Suche – unter ihren Knopf in der Leiste oben gestellt */
 const more = $('#tour-more'), finder = $('#tour-finder'), help = $('#tour-help');
-function besideBar(pop, button) {
+function underBar(pop, button) {
   const b = $('.tour-mapbar').getBoundingClientRect(), own = button.getBoundingClientRect();
-  pop.style.left = `${Math.min(b.right + 8, innerWidth - pop.offsetWidth - 6)}px`;
-  pop.style.top = `${Math.max(6, Math.min(own.top, innerHeight - pop.offsetHeight - 6))}px`;
+  pop.style.left = `${Math.max(6, Math.min(own.left, innerWidth - pop.offsetWidth - 6))}px`;
+  pop.style.top = `${Math.max(6, Math.min(b.bottom + 6, innerHeight - pop.offsetHeight - 6))}px`;
 }
 for (const pop of [more, finder]) {
   pop.addEventListener('toggle', (e) => {
     if (e.newState !== 'open') return;
-    besideBar(pop, $(`[popovertarget="${pop.id}"]`));
+    underBar(pop, $(`[popovertarget="${pop.id}"]`));
     if (pop === finder) $('#tour-search').focus();
   });
 }
@@ -205,13 +205,13 @@ more.addEventListener('click', (e) => {
   if (act === 'help') help.showPopover();
 });
 
-/* Anleitung: auf dem Rechner neben der Leiste, auf dem Handy volle Breite */
+/* Anleitung: auf dem Rechner unter der Leiste, auf dem Handy volle Breite */
 help.addEventListener('toggle', (e) => {
   if (e.newState !== 'open') return;
   const b = $('.tour-mapbar').getBoundingClientRect();
   const wide = matchMedia('(min-width: 701px)').matches;
-  help.style.top = `${Math.round(wide ? b.top : 12)}px`;
-  help.style.left = wide ? `${Math.round(Math.min(b.right + 8, innerWidth - help.offsetWidth - 12))}px` : '';
+  help.style.top = `${Math.round(wide ? b.bottom + 6 : 12)}px`;
+  help.style.left = wide ? `${Math.round(Math.min(b.left, innerWidth - help.offsetWidth - 12))}px` : '';
 });
 
 /* Leere Tour: womit anfangen? */
@@ -783,7 +783,7 @@ async function takeBackground(g) {
 
 /** Karte: Liste am Knopf – liegt noch nichts darunter, gleich auswählen */
 $('#bg-open').addEventListener('click', () => { if (!bgs.length) addTours(); });
-$('#tour-bg').addEventListener('toggle', (e) => { if (e.newState === 'open') { paintBackgrounds(); besideBar($('#tour-bg'), $('#bg-open')); } });
+$('#tour-bg').addEventListener('toggle', (e) => { if (e.newState === 'open') { paintBackgrounds(); underBar($('#tour-bg'), $('#bg-open')); } });
 let closed = [null, 0];                  // zuletzt geschlossenes Chip-Menü: noch einmal tippen lässt es zu
 $('#tour-bg-one').addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') closed = [bgOne, e.timeStamp]; });
 /** Chip: kleines Menü für diese Tour */
