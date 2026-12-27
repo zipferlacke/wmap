@@ -17,6 +17,9 @@ Ziele:
                                 wuefl-libs nur das Genutzte
     sw-app.js                   Stand – Prüfsumme über den Service Worker und was er einbindet. Ändert sich nur
                                 eine eingebundene Datei, startet Chromium den neuen Service Worker sonst nicht
+    news/<Version>/short.json   Kurzfassung für die App, aus news/<Version>/<Sprache>.md (Titel, erster Absatz, Fixes); geprüft wird, ob
+                                alle Sprachen da sind und zusammenpassen
+    appdata/messages.json       `changes` je Version, daraus auf Deutsch
     appdata/lang/languages.json welche Sprachen es gibt (eine Datei je Sprache im selben Ordner)
     src-tauri/tauri.conf.json   Version der App (Android: versionCode daraus)
     src-tauri/Cargo.toml        Version des Rust-Pakets
@@ -46,6 +49,70 @@ def target_version():
     if not log or not re.fullmatch(r'\d+\.\d+\.\d+', str(log[0].get('version', ''))):
         sys.exit('messages.json: oberster Changelog-Eintrag ohne gültige Version (x.y.z)')
     return log[0]['version']
+
+
+NEWS = 'news'
+
+
+def read_page(path):
+    """news/<Version>/<Sprache>.md → Neuerungen [(Titel, erster Absatz)], Fixes [Text], Nummern der Fixes, Bilder"""
+    md = path.read_text(encoding='utf-8')
+    new = [(m[1].strip(), ' '.join(m[2].split())) for m in re.finditer(r'^### (.+)\n+((?:(?![#!]|- ).+\n?)*)', md, re.M)]
+    fixes = re.findall(r'^- \*\*Fix (\d+):\*\* (.+)$', md, re.M)
+    return new, [x[1].strip() for x in fixes], [int(x[0]) for x in fixes], re.findall(r'!\[[^\]]*\]\(([^):]+)\)', md)
+
+
+def write_news(check):
+    """Neuerungen je Version: news/<Version>/<Sprache>.md, ausführlich mit Bildern. Daraus entsteht news/<Version>/short.json, die
+    Kurzfassung in allen Sprachen: je Neuerung der Titel und der erste Absatz, dazu die Fixes. Fehlt etwas oder passen die Sprachen
+    nicht zusammen, bricht es ab. Die deutsche Kurzfassung kommt nach messages.json (`changes`, `news: true`) – für GitHub-Release,
+    offline und Versionen, die die Dateien nicht kennen"""
+    path = ROOT / 'appdata/messages.json'
+    text = path.read_text(encoding='utf-8')
+    data = json.loads(text)
+    langs = sorted({f.stem[:2] for f in (ROOT / 'appdata/lang').glob('*_*.json')})
+    langs = ['de'] + [x for x in langs if x != 'de']
+    wrong, short, changed = [], {}, []
+    for entry in data['changelog']:
+        v = entry['version']
+        folder = ROOT / NEWS / v
+        if not folder.is_dir():
+            continue
+        missing = [f'{NEWS}/{v}/{code}.md fehlt' for code in langs if not (folder / f'{code}.md').is_file()]
+        if missing:
+            wrong += missing
+            continue
+        pages = {code: read_page(folder / f'{code}.md') for code in langs}
+        de = pages['de']
+        for code, (new, fixes, numbers, images) in pages.items():
+            name = f'{NEWS}/{v}/{code}.md'
+            wrong += [f'{name}: „{title}“ ohne Text' for title, first in new if not first]
+            if not new and not fixes:
+                wrong.append(f'{name}: weder Neuerungen (###) noch Fixes')
+            if len(new) != len(de[0]) or len(fixes) != len(de[1]) or images != de[3]:
+                wrong.append(f'{name}: andere Zahl an Neuerungen oder Fixes oder andere Bilder als in de.md')
+            if numbers != list(range(1, len(fixes) + 1)):
+                wrong.append(f'{name}: Fixes sind nicht ab 1 durchnummeriert: {numbers}')
+            wrong += [f'{NEWS}/{v}/{img} fehlt ({code}.md)' for img in images if not (folder / img).is_file()]
+        if wrong:
+            continue
+        short[folder / 'short.json'] = {
+            'new': [{'title': {c: pages[c][0][i][0] for c in langs}, 'text': {c: pages[c][0][i][1] for c in langs}} for i in range(len(de[0]))],
+            'fix': [{c: pages[c][1][i] for c in langs} for i in range(len(de[1]))],
+        }
+        entry['news'] = True
+        entry['changes'] = [f'{title}: {first}' for title, first in de[0]] + [f'Fix {i}: {x}' for i, x in enumerate(de[1], 1)]
+    if wrong:
+        sys.exit('\n'.join(wrong))
+    out = {file: json.dumps(x, ensure_ascii=False, indent=2) + '\n' for file, x in short.items()}
+    out[path] = json.dumps(data, ensure_ascii=False, indent=4) + ('\n' if text.endswith('\n') else '')
+    for file, new in out.items():
+        if file.is_file() and file.read_text(encoding='utf-8') == new:
+            continue
+        changed.append(str(file.relative_to(ROOT)))
+        if not check:
+            file.write_text(new, encoding='utf-8')
+    return f"{', '.join(changed)}: Neuerungen aus {NEWS}/ übernommen" if changed else None
 
 
 # Datei, Muster (Gruppe 1 = davor, Gruppe 2 = Version, Gruppe 3 = danach)
@@ -289,6 +356,9 @@ def main():
         off.append(f'{rel}: {m.group(2)} → {version}')
         if not check:
             path.write_text(text[:m.start(2)] + version + text[m.end(2):], encoding='utf-8')
+    news = write_news(check)
+    if news:
+        off.append(news)
     langs = write_languages(check)
     if langs:
         off.append(langs)

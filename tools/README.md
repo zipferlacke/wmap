@@ -140,3 +140,16 @@ tools/android-auto.sh id3      # wie ein Auto: id3, mercedes, golf, klein (tools
   grep CarApp`. Gilt bis zum Neustart des Handys.
 - Mit zwei adb-Verbindungen zum selben Handy braucht jeder eigene adb-Befehl
   `ANDROID_SERIAL=<Seriennummer>`.
+
+## Wireframes
+
+`tools/wireframe/` zeichnet Entwürfe zum Abnehmen, bevor eine Oberfläche gebaut wird: ganze Handybildschirme mit
+angedeuteter Karte und dem Blatt darunter, nebeneinander in einem Bild, ohne Handyrahmen und Statusleiste.
+
+```bash
+python3 tools/wireframe/tour.py Ordner   # Vorlage: Seite einer Tour; kopieren und anpassen
+```
+
+Die Bausteine (Karte, Linien, Kacheln, Chips, Diagramm, Tabelle, Knopfleiste) stehen in `wireframe.py`. Bereiche, die es
+in der App schon gibt, nimmt `ausschnitt()` aus einem Bild der App, statt sie nachzuzeichnen. Braucht `playwright` und
+Chrome oder Chromium.

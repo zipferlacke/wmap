@@ -1,14 +1,15 @@
 /**
  * Sicherung & Synchronisation (sync.html) – Kachel in der Übersicht:
  *
- *   Ordner          ohne Ordner: synchronisieren (verbinden), einmal
+ *   Ordner          noch nichts verbunden: Ordner auf dem Gerät oder Cloud
+ *                   (ui/cloud-connect.js, data/cloud.js) verbinden, einmal
  *                   importieren, als ZIP exportieren; mit Ordner: welcher,
  *                   jetzt abgleichen, ändern, exportieren, trennen; automatisch:
  *                   aus, beim Öffnen, beim Öffnen und alle 30 Minuten; „In der
  *                   App behalten“ (letzte 30/90/365 Tage oder alles – Älteres
  *                   liegt nur im Ordner, in der App die Karteikarte); letzter
  *                   Abgleich, Fehler, Ordnerstruktur erklärt (data/folder.js) –
- *                   ohne Ordner-Zugriff (Firefox, Safari): nur importieren
+ *                   ohne Ordner-Zugriff (Firefox, Safari): Cloud, importieren
  *                   und exportieren
  *   Health Connect  Trainings holen (Fortschritt am Knopf, am Ende nur eine
  *                   Meldung), automatisch wie oben, Freigaben (nur Android-App)
@@ -24,6 +25,7 @@ import { folder, zipBackup, restoreZip, importFolder, syncSummary } from '../dat
 import { healthAvailable, healthStatus, healthSync, syncHealth, healthSyncing, appName } from '../services/health.js';
 import { showPermissions } from '../ui/permissions.js';
 import { autoSync } from '../data/auto-sync.js';
+import { connectCloud } from '../ui/cloud-connect.js';
 import { offerInbox, offerOthers } from '../ui/folder-inbox.js';
 import { findDuplicates, removeDuplicates, valueKinds } from '../data/duplicates.js';
 import { locale, t } from '../core/i18n.js';
@@ -94,26 +96,24 @@ function brokenHtml(i) {
     ${reveal}</div>`;
 }
 
+/** Noch nichts verbunden: Ordner auf dem Gerät oder Cloud */
+const whereRow = (act, icon, title, text, off = false) => `<button type="button" data-act="${act}" ${off ? 'disabled' : ''}>
+    <span class="msr">${icon}</span><span><strong>${title}</strong><small>${text}</small></span><span class="msr">chevron_right</span></button>`;
+const whereHtml = () => `<div class="sync-where">
+    ${whereRow('connect', 'folder', t('sync.where.local.title'), folder.supported ? t('sync.where.local.text') : t('sync.where.local.unsupported'), !folder.supported)}
+    ${whereRow('cloud', 'cloud', t('sync.where.cloud.title'), t('sync.where.cloud.text'))}
+  </div>`;
+
 async function folderHtml() {
-  if (!folder.supported) {
-    return `<section>
-      <h3><span class="msr">folder</span> ${t('sync.folder.title')}</h3>
-      ${status('folder_off', t('sync.folder.unsupported'), 'warn')}
-      <div class="sync-actions">${importButton()}${exportButton}</div>
-      ${zipLink}
-      ${TREE}
-    </section>`;
-  }
   const i = await folder.info().catch((err) => ({ connected: false, error: { message: err.message } }));
   if (!i.connected) {
     return `<section>
-      <h3><span class="msr">folder</span> ${t('sync.folder.title')}</h3>
+      <h3><span class="msr">sync</span> ${t('sync.where.title')}</h3>
       ${connecting ? status('sync', t('sync.folder.connecting'), 'busy')
         : importing ? status('sync', t('sync.folder.importing'), 'busy')
-          : status('folder', t('sync.folder.none'))}
+          : whereHtml()}
       ${i.error ? status('error', t('sync.error.message', { error: esc(i.error.message) }), 'error') : ''}
       <div class="sync-actions">
-        <button type="button" class="button primary" data-act="connect" ${connecting ? 'disabled' : ''}><span class="msr">sync</span> ${t('sync.folder.connect')}</button>
         ${importButton()}
         ${exportButton}
       </div>
@@ -127,8 +127,8 @@ async function folderHtml() {
   const shelf = { total: list.length, cards: list.filter((x) => x.stub).length };
   const p = folder.progress;
   return `<section>
-    <h3><span class="msr">folder_open</span> ${t('sync.folder.title')}</h3>
-    ${status('folder_open', t('sync.folder.connected', { name: esc(i.name) }))}
+    <h3><span class="msr">${i.cloud ? 'cloud' : 'folder_open'}</span> ${i.cloud ? t('sync.where.cloud.title') : t('sync.folder.title')}</h3>
+    ${status(i.cloud ? 'cloud_done' : 'folder_open', t('sync.folder.connected', { name: esc(i.name) }))}
     ${busy ? `<div class="folder-progress">${status('sync', progressText(p), 'busy')}${progressBar(p)}</div>`
       : again ? status('folder_managed', t('sync.folder.permission'), 'warn')
         : i.pending ? status('sync_problem', t('sync.folder.pending'), 'warn')
@@ -141,6 +141,7 @@ async function folderHtml() {
     <div class="sync-actions">
       <button type="button" class="button${again ? ' primary' : ''}" data-act="sync" ${busy ? 'disabled' : ''}><span class="msr">sync</span> ${again ? t('sync.folder.allow_sync') : t('sync.folder.sync_now')}</button>
       <button type="button" class="button" data-act="change" ${connecting ? 'disabled' : ''}><span class="msr">drive_file_move</span> ${t('sync.folder.change')}</button>
+      ${i.cloud ? `<button type="button" class="button" data-act="login" ${connecting ? 'disabled' : ''}><span class="msr">key</span> ${t('sync.cloud.login')}</button>` : ''}
       ${exportButton}
       <button type="button" class="button" data-act="disconnect" ${connecting ? 'disabled' : ''}><span class="msr">link_off</span> ${t('sync.folder.disconnect.button')}</button>
     </div>
@@ -253,8 +254,9 @@ async function render() {
   painting = (async () => {
     await null;
     again = false;
+    const cloud = (await folder.info().catch(() => null))?.cloud;
     root.innerHTML = `${await folderHtml()}${await healthHtml()}${await duplicatesHtml()}
-      <p class="settings-hint sync-note"><span class="msr">lock</span> ${t('sync.note')}</p>`;
+      <p class="settings-hint sync-note"><span class="msr">lock</span> ${cloud ? t('sync.note_cloud') : t('sync.note')}</p>`;
   })().finally(() => { painting = null; if (again) { again = false; render(); } });
   return painting;
 }
@@ -270,15 +272,19 @@ const askMissing = async (n) => await ask({ icon: 'warning', title: t('sync.fold
 root.addEventListener('click', async (e) => {
   const act = e.target.closest('button[data-act]')?.dataset.act;
   if (!act) return;
-  if (act === 'connect' || act === 'change') {
+  if (['connect', 'cloud', 'login', 'change'].includes(act)) {
+    let where = act === 'connect' ? 'local' : 'cloud';
     if (act === 'change') {
-      const v = await ask({ icon: 'drive_file_move', title: t('sync.folder.change_ask.title'), text: t('sync.folder.change_ask.text'),
-        buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('sync.folder.change_ask.button'), primary: true }] });
-      if (v !== 'yes') return;
+      where = await ask({ icon: 'drive_file_move', title: t('sync.folder.change_ask.title'), text: t('sync.folder.change_ask.text'), className: 'stacked',
+        buttons: [...(folder.supported ? [{ value: 'local', label: t('sync.where.local.title'), icon: 'folder' }] : []), { value: 'cloud', label: t('sync.where.cloud.title'), icon: 'cloud' }, { value: 'no', label: t('common.cancel') }] });
+      if (where !== 'local' && where !== 'cloud') return;
     }
+    const now = act === 'login' || (act === 'change' && where === 'cloud') ? (await folder.info()).cloud : null;
+    const cloud = where === 'cloud' ? await connectCloud(now) : null;
+    if (where === 'cloud' && !cloud) return;
     connecting = true; render();
     try {
-      const r = await folder.connect({ onMissing: askMissing });
+      const r = await folder.connect({ onMissing: askMissing, cloud });
       if (r?.needsPermission) toast(t('sync.toast.no_permission'));
       else if (r) toast(t('sync.toast.connected', { result: syncSummary(r) }));
     } catch (err) { if (err.name !== 'AbortError') toast(t('sync.toast.connect_failed', { error: err.message })); }

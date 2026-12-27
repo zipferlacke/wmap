@@ -100,16 +100,19 @@
  *   App       Tauri-Plugin „folder“ (src-tauri/plugins/folder): Android über
  *             den Speicherzugriff des Systems, am Rechner ein Ordnerdialog –
  *             das WebView der App kennt die API von Chrome nicht
- * Ohne beides bleiben Einlesen, Teilen und die ZIP-Sicherung (pages/sync.js).
+ *   Cloud     Nextcloud, HiDrive und andere über WebDAV (data/cloud.js) – überall, auch in Firefox und Safari
+ * Verbunden ist je Gerät immer nur eines davon.
  */
 import { store } from './db.js';
 import { tracks, trackGpx, parseGpx, sameTrack, backup, restore, bulk, stubOf, fromFile, unstub, hasValues } from './tracks.js';
 import { merge, offers, picksFor, combine, dataOf, withoutData } from './duplicates.js';
 import { parseFit, trackFit } from './fit.js';
+import { incoming, guessFile } from './incoming.js';
 import { makeZip, readZip } from './zip.js';
 import { tours, toGpx, coordsOf, shapeOf, local } from './store.js';
 import { simplifyTo, distance } from '../core/geo.js';
 import { connections, mergePlaces, mergeSaved } from './saved.js';
+import { cloudBackend, forgetCloud } from './cloud.js';
 import { devLog } from '../core/devlog.js';
 import { tauri } from '../core/tauri.js';
 import { parseXml } from '../core/xml.js';
@@ -151,7 +154,7 @@ const nativeHere = () => tauri.here;
 const browserHere = typeof window !== 'undefined' ? 'showDirectoryPicker' in window : typeof FileSystemDirectoryHandle !== 'undefined';
 
 let supportedSet = null;  // von Hand gesetzt (Tests)
-let conf = null;          // { id, native?, handle?, name, index: { pfad: { id, kind, at, hash, rev } }, last, result, error, pending }
+let conf = null;          // { id, native? | handle? | cloud?, name, index: { pfad: { id, kind, at, hash, rev } }, last, result, error, pending }
 let syncing = null;
 let running = null;       // die Verbindung (conf), mit der gerade abgeglichen wird; `stopped`: soll aufhören
 let filling = false;      // holt gerade Karteikarten ganz in die App (vor dem Trennen oder Wechseln)
@@ -160,6 +163,8 @@ let syncTracks = null;    // alle Wege, einmal je Abgleich geladen (Doppelte erk
 let testBackend = null;   // nur für Tests: ein Ordner im Speicher
 const VIEW_FILE = 'Kartenausschnitt.json';
 const MANIFEST = 'Inhalt.json';
+const ASK_EARLY = 10;     // ab so vielen neuen Dateien gleich fragen, nicht erst nach dem Lesen
+const LOOK_EVERY_MS = 20000;   // „Meine Touren“ geöffnet: so oft wenigstens die Liste des Ordners ansehen
 const READ_AHEAD = 4;     // so viele Dateien werden zugleich gelesen
 const VIEW_EVERY_MS = 2 * 60 * 1000;
 const MISSING_WAIT_MS = 60 * 60 * 1000;   // von Hand gelöscht: so lange warten, ob die Datei wiederkommt (Cloud-Ordner)
@@ -179,7 +184,7 @@ async function load() {
   }
   // Eintrag ohne Ordner-Zugriff (z. B. aus einer Android-Sicherung wiederhergestellt –
   // den Zugriff selbst stellt niemand wieder her): gilt als nicht verbunden
-  if (conf && !conf.native && typeof conf.handle?.entries !== 'function') {
+  if (conf && !conf.native && !conf.cloud && typeof conf.handle?.entries !== 'function') {
     conf = null;
     await kv.remove(KEY).catch(() => {});
   }
@@ -304,12 +309,12 @@ function handleBackend(root) {
   };
 }
 
-const backendOf = (c) => testBackend ?? (c.native ? nativeBackend : handleBackend(c.handle));
+const backendOf = (c) => testBackend ?? (c.cloud ? cloudBackend(c.cloud) : c.native ? nativeBackend : handleBackend(c.handle));
 
 /* ── Verbinden, Stand ─────────────────────────────────────────────────────── */
 
 export const folder = {
-  /** Geht hier ein Ordner? (App immer, Browser nur Chrome/Edge) */
+  /** Geht hier ein Ordner auf dem Gerät? (App immer, Browser nur Chrome/Edge) – eine Cloud geht überall */
   get supported() { return supportedSet ?? (nativeHere() || browserHere); },
   set supported(v) { supportedSet = v; },
 
@@ -337,19 +342,35 @@ export const folder = {
     if (!c) return { connected: false };
     const permission = await backendOf(c).permission(false).catch(() => 'gone');
     if (permission === 'gone') { await this.disconnect({ keepStubs: true }); return { connected: false }; }
-    return { connected: true, name: c.name, permission, last: c.last ?? null, result: c.result ?? null, error: c.error ?? null, pending: !!c.pending, inbox: c.inbox ?? [], broken: c.broken ?? {}, others: c.others ?? [], sweep: c.sweep ?? null, native: !!c.native };
+    return { connected: true, name: c.name, permission, last: c.last ?? null, result: c.result ?? null, error: c.error ?? null, pending: !!c.pending, inbox: c.inbox ?? [], broken: c.broken ?? {}, others: c.others ?? [], sweep: c.sweep ?? null, native: !!c.native, cloud: c.cloud ?? null };
   },
 
   /**
    * Ordner auswählen (braucht einen Klick) und gleich abgleichen. Beim Wechseln kommt erst in die App, was nur im
-   * alten lag; `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem weiter? (sonst AbortError)
+   * alten lag; `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem weiter? (sonst AbortError).
+   * `cloud`: statt eines Ordners auf dem Gerät dieser Zugang (cloud.js, eingegeben in ui/cloud-connect.js)
    */
-  async connect({ onMissing = null } = {}) {
+  async connect({ onMissing = null, cloud = null } = {}) {
     const leave = async () => {
       if (!await load()) return;
       const n = await this.fillAll({ stop: true });
       if (n && onMissing && !await onMissing(n)) throw Object.assign(new Error('abgebrochen'), { name: 'AbortError' });
     };
+    if (cloud) {
+      const old = (await load())?.cloud;
+      const same = old && ['type', 'root', 'path'].every((k) => old[k] === cloud[k]);
+      // Nur das Passwort neu: derselbe Ordner, alles Gemerkte gilt weiter
+      if (same) Object.assign(conf, { cloud, error: null });
+      else {
+        await leave();
+        if (nativeHere()) await call('disconnect').catch(() => {});
+        await forgetCloud();
+        conf = { id: KEY, cloud, name: [cloud.name, cloud.path].filter(Boolean).join(' › '), index: {}, last: null, result: null, error: null };
+      }
+      await persist();
+      if (!same) local.set(DELETED, []);
+      return this.sync({ interactive: true });
+    }
     if (nativeHere()) {
       // Das Plugin gibt den alten Ordner mit der Auswahl frei – darum vorher
       await leave();
@@ -421,11 +442,37 @@ export const folder = {
     if (sw) { await sw('sync:disconnect', { opts: { keepStubs: true } }); conf = null; return true; }
     if (running) running.stopped = true;
     if (conf?.native || nativeHere()) await call('disconnect').catch(() => {});
+    if (conf?.cloud) await forgetCloud();
     conf = null;
     await kv.remove(KEY);
+    await incoming.set('folder', []);
     local.set(DELETED, []);
     dispatchEvent(new CustomEvent('wmap:folder', { detail: { disconnected: true } }));
     return true;
+  },
+
+  /**
+   * Entscheidung über neue Dateien, während noch gelesen wird (viele auf einmal, „wmap:folder-many“) – gilt für den
+   * laufenden Abgleich; läuft keiner, für einen neuen
+   */
+  async decideNow(decide) {
+    const sw = await viaSw();
+    if (sw) return sw('sync:decide', { decide });
+    if (!running) return this.sync({ decide });
+    running.decide = { ...running.decide, ...decide };
+    await persist(running);
+    return syncing;
+  },
+
+  /** Eine neue Datei ansehen, bevor sie eingelesen ist → Weg wie aus parseGpx; wirft, wenn sie nicht zu lesen ist */
+  async peek(path) {
+    const c = await load();
+    if (!c) throw new Error(t('sync.folder.error.not_connected'));
+    const be = backendOf(c);
+    if (await be.permission(false).catch(() => 'gone') !== 'granted') throw new Error(t('sync.folder.error.unreachable'));
+    const [w] = parseGpx(await textOfFile(be, path));
+    if (!w) throw new Error(t('sync.folder.error.file_unreadable'));
+    return w;
   },
 
   /**
@@ -554,9 +601,15 @@ async function run(interactive, decide = null) {
     }
     const watch = clocked(be);
     devLog('Abgleich beginnt');
-    const out = await syncAll(c, watch.be, decide);
+    // Ein anderes Gerät hat dazwischen geschrieben (Cloud): mit dessen Stand noch einmal
+    const out = await syncAll(c, watch.be, decide).catch((err) => {
+      if (err?.code !== 'changed' || c.stopped) throw err;
+      devLog('Abgleich: in der Cloud geändert, noch einmal');
+      return syncAll(c, watch.be, decide);
+    });
     if (c.stopped) return null;
     c.decide = null;
+    c.looked = Date.now();
     out.times = watch.done();
     devLog('Abgleich fertig:', syncSummary(out), '·', syncTimes(out));
     c.last = Date.now();
@@ -610,7 +663,7 @@ async function syncAll(c, be, decide = null) {
 
   // Alte Ordnung: Gemerkt.json → Bus & Bahn/ und Lesezeichen.json
   const legacy = at(`${base}Gemerkt.json`);
-  if (legacy) mergeSaved(await be.read(legacy.path).catch(() => null));
+  if (legacy) mergeSaved(await be.read(legacy.path).catch((err) => { if (be.strict) throw err; return null; }));
 
   // Nur die Ordnung: Geplante Touren/, Aufgezeichnete Touren/, Bus & Bahn/ (und die Ordner bis 1.0)
   const inPlace = (path) => !path.startsWith(BROKEN_DIR) && (TOUR_FILE.test(path) || CONN_DIR.test(path));
@@ -623,7 +676,7 @@ async function syncAll(c, be, decide = null) {
   const manPath = `${base}${MANIFEST}`;
   let manText = null, manifest = {}, brokenThere = {};
   if (at(manPath)) {
-    manText = await be.read(manPath).catch(() => null);
+    manText = await be.read(manPath).catch((err) => { if (be.strict) throw err; return null; });
     try { const m = JSON.parse(manText); manifest = m.files ?? {}; brokenThere = m.broken ?? {}; } catch { manifest = {}; }
   }
   // Unbekannte Dateien: nach 30 Tagen weg (seit wann, steht im Verzeichnis und hier)
@@ -664,13 +717,17 @@ async function syncAll(c, be, decide = null) {
   const seen = new Set();
   const used = new Set([...files, ...listed.filter((f) => f.path.startsWith(BROKEN_DIR))].map((f) => f.path.toLowerCase()));
   const out = { imported: 0, written: 0, removed: 0, moved: 0, merged: 0, skipped: 0, inbox: [], broken, others: [] };
+  const kept = new Map();     // Inhalt geparkter Dateien, falls die Entscheidung noch in diesem Lauf kommt (höchstens rund 40 MB)
+  let keptSize = 0;
+  const exact = new Set();    // in diesem Lauf aus dem Weg geschrieben: Datei und Weg stimmen sicher überein
   const waiting = {};         // neu entdeckt, noch nicht entschieden: Pfad → { at, item }
   // Entscheidung: neue Dateien (fresh, je Datei news) und Dateien zu vorhandenen Touren (merge, je Datei merges) –
   // `files`/`rest` gelten für beide (so fragte WMap bis 2.3.1). Gemerkt in c.decide, bis ein Abgleich durch ist
-  const chosen = c.decide ?? null;
+  // Kann noch während des Lesens kommen (folder.decideNow)
+  const chosen = () => c.decide ?? null;
   const choiceFor = (path, kind = 'new') => (kind === 'merge'
-    ? chosen?.merges?.[path] ?? chosen?.files?.[path] ?? chosen?.merge ?? chosen?.rest
-    : chosen?.news?.[path] ?? chosen?.files?.[path] ?? chosen?.fresh ?? chosen?.rest) ?? null;
+    ? chosen()?.merges?.[path] ?? chosen()?.files?.[path] ?? chosen()?.merge ?? chosen()?.rest
+    : chosen()?.news?.[path] ?? chosen()?.files?.[path] ?? chosen()?.fresh ?? chosen()?.rest) ?? null;
   const first = new Map();    // ID → erste Datei dazu { path, ours }
   const blocked = new Set();  // nicht lesbare, unbekannte Dateien (Pfad ohne „ (2)“)
   syncTracks = [...locals.values()].filter((e) => e.kind === 'track').map((e) => e.item);
@@ -725,6 +782,7 @@ async function syncAll(c, be, decide = null) {
     const modified = await be.write(target, text);
     if (path && target !== path) { await be.remove(path); out.moved += 1; }
     next[target] = { id: entry.item.id, kind: entry.kind, at: modified, hash: hash(text), rev: rev(entry.item), ours: true };
+    if (entry.kind === 'track') exact.add(target);
     return target;
   };
 
@@ -766,6 +824,21 @@ async function syncAll(c, be, decide = null) {
     reading.delete(path);
     return text;
   };
+
+  /*
+   * Sofort zeigen, was neu ist: Name und Datum aus der Liste des Ordners, noch ohne eine Datei zu öffnen
+   * (data/incoming.js). Sind es viele, fragt die Seite gleich jetzt („Alle übernehmen“) – dann genügt ein Durchgang,
+   * statt alles erst für die Frage und danach noch einmal zu lesen (folder.decideNow).
+   */
+  const keyOf = (path) => `folder:${path}`;
+  const isNew = (f) => TOUR_FILE.test(f.path) && !TOUR_DIR.test(f.path) && !index[f.path] && !twinOf(f) && !locals.has(entryIn(f)?.id) && !deleted.has(entryIn(f)?.id);
+  const fresh = files.filter(isNew);
+  await incoming.set('folder', fresh.filter((f) => parked(f)?.item?.kind !== 'merge' && parked(f)?.item?.kind !== 'tour').map((f) => {
+    const w = parked(f)?.item;
+    return { key: keyOf(f.path), path: f.path, ...guessFile(f.path, f.lastModified), ...(w ? { name: w.name || guessFile(f.path).name, start: w.start, length: w.length, read: true } : {}) };
+  }));
+  const unknown = fresh.filter((f) => !parked(f) && !entryIn(f));
+  if (unknown.length >= ASK_EARLY && !chosen()) dispatchEvent(new CustomEvent('wmap:folder-many', { detail: { n: unknown.length } }));
 
   /** Karteikarte + Datei im Ordner → der ganze Weg (null: Datei fehlt oder ist nicht lesbar) */
   const fullFrom = async (stub, path) => {
@@ -827,7 +900,12 @@ async function syncAll(c, be, decide = null) {
   const take = async (f, text, what) => {
     const fit = isFit(f.path), name = f.path.slice(f.path.lastIndexOf('/') + 1);
     let choice = choiceFor(f.path);
-    const park = (item) => { out.inbox.push(item); waiting[f.path] = { at: f.lastModified, item }; };
+    const park = (item) => {
+      out.inbox.push(item);
+      waiting[f.path] = { at: f.lastModified, item };
+      if (keptSize + text.length < 20e6) { kept.set(f.path, text); keptSize += text.length; }
+      incoming.note(keyOf(f.path), item.kind === 'new' ? { name: item.name || guessFile(f.path).name, start: item.start, length: item.length, read: true } : null);
+    };
     let go = choice && choice !== 'later' && choice !== 'skip';
     // „Nicht importieren“: nach „Unbekannte Dateien/“ – dort löscht WMap sie nach 30 Tagen
     const skip = async () => { await toBroken(f); out.skipped += 1; };
@@ -853,7 +931,7 @@ async function syncAll(c, be, decide = null) {
       if (!go) { park({ path: f.path, file: name, name: t.name, start: t.start, length: t.length, kind: 'new', has: dataOf(t), look: { sport: t.sport ?? null, profile: t.profile ?? null } }); return; }
       // Abgewählte Messwerte (Haken aus „Auswählen“) kommen nicht mit
       const less = typeof choice === 'object' && Object.values(choice).includes(false) ? choice : null;
-      const got = await importFile({ ...f, text, path: `Aufgezeichnete Touren/${name}` }, null, null, less);
+      const got = await importFile({ ...f, text, parsed: t, path: `Aufgezeichnete Touren/${name}` }, null, null, less);
       const entry = got && await entryOf(got.id);
       if (!entry) return;
       seen.add(got.id);
@@ -906,7 +984,12 @@ async function syncAll(c, be, decide = null) {
     else blocked.add(plain(f.path));
   };
 
+  // Eingelesen, übernommen oder keine Tour: Die Vorab-Zeile geht – außer sie wartet noch auf eine Entscheidung
+  const settle = (f) => { if (waiting[f.path]?.item?.kind !== 'new') incoming.note(keyOf(f.path), null); };
+  let current = null;
   for (const f of files) {
+    if (current) settle(current);
+    current = f;
     await step();
     const w = parked(f);
     if (w) { out.inbox.push(w.item); waiting[f.path] = w; continue; }
@@ -1025,6 +1108,20 @@ async function syncAll(c, be, decide = null) {
     } else next[f.path] = { id, kind: mine.kind, at: f.lastModified, hash: h, rev: r, ours };
   }
 
+  if (current) settle(current);
+  // Die Entscheidung kam, während noch gelesen wurde: was bis dahin geparkt war, jetzt übernehmen
+  for (const f of files) {
+    const w = waiting[f.path];
+    if (!w || !choiceFor(f.path, w.item.kind)) continue;
+    const text = kept.get(f.path) ?? await read(f.path).finally(() => reading.delete(f.path));
+    if (text === null) continue;
+    delete waiting[f.path];
+    out.inbox = out.inbox.filter((x) => x.path !== f.path);
+    await take(f, text, kindOf(f.path, text));
+    settle(f);
+    await step();
+  }
+
   /*
    * Dieselbe Aufzeichnung unter zwei Kennungen: dasselbe Training aus Health
    * Connect oder gleicher Start und gleiche Länge (sameTrack) – etwa weil die
@@ -1115,7 +1212,7 @@ async function syncAll(c, be, decide = null) {
   }
   if (legacy) await be.remove(legacy.path);
 
-  await shelve(next, be, out);
+  await shelve(next, be, out, exact);
 
   // Verzeichnis für alle Geräte: was jetzt im Ordner liegt. Was ein anderes
   // Gerät eingetragen hat und hier noch nicht angekommen ist (nicht in der
@@ -1154,7 +1251,7 @@ async function syncAll(c, be, decide = null) {
  * wieder ganz da sein sollen (offline verfügbar, Einstellung geändert),
  * kommen aus dem Ordner zurück.
  */
-async function shelve(next, be, out) {
+async function shelve(next, be, out, exact = new Set()) {
   const keep = folder.keep;
   const limit = keep === 'all' ? -Infinity : Date.now() - Number(keep) * DAY_MS;
   // Die WMap-Datei des Wegs – sonst die FIT-Datei, die für ihn steht
@@ -1170,7 +1267,7 @@ async function shelve(next, be, out) {
       if (next[path].fit) {
         // FIT lässt sich nicht neu schreiben: Karteikarte nur, wenn die Datei alle Messdaten des Wegs hat
         if (!next[path].data || next[path].data !== dataKey(t)) continue;
-      } else {
+      } else if (!exact.has(path)) {
         // Die Datei muss genau diesen Stand haben – sonst bliebe nichts Ganzes übrig.
         // Eine Datei aus einer älteren WMap (ohne alle Angaben) wird dafür erst neu geschrieben
         const text = trackGpx(t);
@@ -1330,6 +1427,7 @@ function snapshot() {
 async function readOrNew(be, path) {
   for (let tries = 0; ; tries += 1) {
     try { return await be.read(path); } catch (err) {
+      if (tries && be.strict) throw err;
       if (tries || err?.noAnswer) { devLog('Ordner: nicht lesbar, schreibe neu:', path); return null; }
     }
     await new Promise((r) => { setTimeout(r, 2000); });
@@ -1350,7 +1448,10 @@ const writeAnyway = (be, path, text) => be.write(path, text).then(() => true, (e
 async function syncSettings(c, be, file, path) {
   const mine = snapshot();
   let theirs = null;
-  if (file) { try { theirs = JSON.parse(await readOrNew(be, path)); } catch { /* kaputt: neu schreiben */ } }
+  if (file) {
+    const text = await readOrNew(be, path);
+    try { theirs = JSON.parse(text); } catch { /* kaputt: neu schreiben */ }
+  }
   const their = theirs?.values && typeof theirs.values === 'object' ? theirs.values : null;
   let base = null;
   try { base = c.settingsSnap ? JSON.parse(c.settingsSnap) : null; } catch { base = null; }
@@ -1532,7 +1633,7 @@ async function importFile(f, id, before = null, less = null) {
       tours.put(tour);
       return { id: tour.id, kind: 'tour', rev: tour.updated };
     }
-    const [read] = parseGpx(f.text);
+    const [read] = f.parsed ? [f.parsed] : parseGpx(f.text);
     if (!read) return null;
     const t = withoutData(read, less);
     // Fremde Datei (ohne Kennung) zu einem Weg, den es schon gibt: bleibt der Weg.
@@ -1771,14 +1872,23 @@ export function syncTimes(r) {
  * jedem Wechsel neu an. Eigene Änderungen gehen ohnehin gleich in den Ordner
  * (wmap:data), ein abgebrochener Abgleich wird sofort fertig gemacht.
  */
-export async function autoFolderSync({ periodic = false } = {}) {
+/** Liegt etwas im Ordner, was dieses Gerät nicht kennt? Nur die Liste, keine Datei */
+async function somethingNew() {
+  const c = await load();
+  if (!c || Date.now() - Math.max(c.looked ?? 0, c.last ?? 0) < LOOK_EVERY_MS) return false;
+  c.looked = Date.now();
+  const list = await backendOf(c).list().catch(() => []);
+  return list.some((f) => TOUR_FILE.test(f.path) && !f.path.startsWith(BROKEN_DIR) && !c.index?.[f.path] && !c.waiting?.[f.path]);
+}
+
+export async function autoFolderSync({ periodic = false, look = false } = {}) {
   const mode = folder.auto;
-  if (!folder.supported || (periodic && mode !== 'every30')) return null;
+  if (periodic && mode !== 'every30') return null;
   const i = await folder.info().catch(() => null);
   if (!i?.connected || i.permission !== 'granted') return null;
   const aborted = i.pending && !i.error;
   // Abgebrochen (Seite gewechselt): immer fertig machen, auch wenn „Aus“ gewählt ist
   if (mode === 'off' && !aborted) return null;
-  if (!periodic && !aborted && Date.now() - Math.max(i.last ?? 0, i.error?.at ?? 0) < AUTO_EVERY_MS) return null;
+  if (!periodic && !aborted && Date.now() - Math.max(i.last ?? 0, i.error?.at ?? 0) < AUTO_EVERY_MS && !(look && await somethingNew().catch(() => false))) return null;
   return folder.sync().catch(() => null);
 }

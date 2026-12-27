@@ -96,6 +96,20 @@
         &.warn > .msr { color: #e8590c; }
         &.error { color: light-dark(#c92a2a, #ff8787); > .msr { color: inherit; } }
     }
+    /* Noch nichts verbunden: wo sollen die Touren liegen? */
+    .sync-where {
+        display: grid; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden;
+        button {
+            display: flex; align-items: center; gap: .65rem; width: 100%; padding: .55rem .7rem; border: 0;
+            background: none; color: inherit; font: inherit; font-size: var(--fs-300); text-align: left; cursor: pointer;
+            & + button { border-top: 1px solid var(--line); }
+            &:hover { background: var(--surface-2); }
+            &:disabled { opacity: .6; cursor: default; background: none; .msr:last-child { visibility: hidden; } }
+            > span:not(.msr) { flex: 1; min-width: 0; display: grid; }
+            small { color: var(--muted); font-size: var(--fs-200); }
+            .msr { color: var(--muted); font-size: 1.25rem; &:first-child { color: var(--route); } }
+        }
+    }
     .sync-actions { display: flex; flex-wrap: wrap; gap: .5rem; .button { cursor: pointer; } }
     .sync-tree {
         font-size: var(--fs-200);
@@ -160,3 +174,44 @@
     .settings-hint a { color: var(--route); }
 }
 .dash-head > a.button { flex: none; }
+
+/* Cloud verbinden und Ordner darin auswählen (ui/cloud-connect.js) */
+.userDialog.confirm:is(.cloud-connect, .cloud-pick) {
+    .cloud-problem { color: light-dark(#c92a2a, #ff8787); font-size: var(--fs-200); }
+}
+.userDialog.confirm.cloud-connect {
+    .cloud-form { display: grid; gap: .55rem; }
+    .cloud-field {
+        display: grid; gap: .2rem; font-size: var(--fs-200);
+        > span:first-child { color: var(--muted); }
+        &[hidden] { display: none; }
+        input, select {
+            width: 100%; min-width: 0; height: 2.35rem; padding: 0 .65rem; border: 1px solid var(--line); border-radius: .6rem;
+            background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-300); text-align: left;
+        }
+    }
+    .cloud-with {
+        display: flex; gap: .4rem;
+        .button { flex: none; width: 2.35rem; height: 2.35rem; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); background-color: var(--surface); }
+    }
+    .cloud-hint { display: flex; gap: .35rem; margin: 0; font-size: var(--fs-100); .msr { flex: none; font-size: 1rem; } &[hidden] { display: none; } }
+}
+.userDialog.confirm.cloud-pick {
+    .cloud-path {
+        display: flex; flex-wrap: wrap; align-items: center; font-size: var(--fs-200);
+        button { padding: .15rem .25rem; border: 0; background: none; color: var(--route); font: inherit; cursor: pointer; &[aria-current] { color: inherit; font-weight: 600; } }
+        .msr { color: var(--muted); font-size: 1rem; }
+    }
+    .cloud-entries {
+        height: min(17rem, 42dvh); overflow-y: auto; border: 1px solid var(--line); border-radius: .7rem;
+        p { margin: 0; padding: .7rem; font-size: var(--fs-200); }
+        button {
+            display: flex; align-items: center; gap: .55rem; width: 100%; padding: .5rem .7rem; border: 0; border-bottom: 1px solid var(--line);
+            background: none; color: inherit; font: inherit; font-size: var(--fs-300); text-align: left; cursor: pointer;
+            &:hover { background: var(--surface-2); }
+            > span:not(.msr) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .msr { color: var(--muted); font-size: 1.2rem; &:first-child { color: var(--route); } }
+        }
+    }
+    .cloud-new { width: auto; justify-self: start; align-self: flex-start; border: 1px solid var(--line); background-color: var(--surface); }
+}

@@ -100,13 +100,27 @@ with Browser(width=420, height=900) as b:
 
     # 5. Kopf eines Wegs
     b.open('wege.html?id=cmp1', wait=4)
-    head = b.js("const t = document.querySelector('.wege-bar .uD-title'); return [t.querySelector('.panel-title-icon')?.textContent, t.querySelector('.panel-title-input')?.value, !!document.querySelector('.weg-name'), [...document.querySelectorAll('.weg-stats small')].slice(0, 2).map((x) => x.innerText)]")
+    head = b.js("const t = document.querySelector('.wege-bar .uD-title'); return [t.querySelector('.panel-title-icon')?.textContent, t.querySelector('.panel-title-input')?.value, !!document.querySelector('.weg-name'), [...document.querySelectorAll('.weg-stats > div > small')].slice(0, 2).map((x) => x.innerText)]")
     b.js("const i = document.querySelector('.panel-title-input'); i.value = 'Morgenlauf'; i.dispatchEvent(new Event('change'))")
     time.sleep(1)
     saved = b.d.execute_async_script("const done = arguments[0]; import('./js/data/tracks.js').then((m) => m.tracks.get('cmp1')).then((t) => done(t.name))")
     print('Kopf:', head, 'gespeichert:', saved)
-    checks['5. Kopf: Symbol Laufen, Name als Feld, kein Feld darunter; Zeit vor Strecke'] = head == ['directions_run', 'Lauf 1', False, ['in Bewegung', 'Strecke']]
+    checks['5. Kopf: Symbol Laufen, Name als Feld, kein Feld darunter; Strecke vor Tempo'] = head == ['directions_run', 'Lauf 1', False, ['Strecke', 'Ø min/km']]
+    rest = b.js("const m = window.__wmap.map; return [m.getPaintProperty('wege-line', 'line-color'), m.getPaintProperty('wege-casing', 'line-opacity'), m.getLayoutProperty('wege-line', 'visibility')]")
+    checks['5. Karte: neben der gewählten Tour sind alle anderen blassgrau'] = rest == ['#9aa0a6', 0, 'visible']
     checks['5. Name im Kopf geändert und gespeichert'] = saved == 'Morgenlauf'
+
+    # 5b. Schritte & Co.: ganze Zahl aus Frequenz mal Zeit, Pausen zählen nicht
+    stat = b.d.execute_async_script("""const done = arguments[0]; import('./js/data/track-look.js').then(async ({ cadStat }) => {
+      const { buildTrack } = await import('./js/data/tracks.js');
+      const T = Array.from({ length: 61 }, (_, i) => i * 10 + (i > 30 ? 600 : 0));   // 10 min, dazwischen 10 min Pause
+      const st = (sport, v) => { const r = cadStat({ sport, times: T, cad: T.map(() => v) }); return r && [r.kind, r.value]; };
+      done([st('running', 170), st('running', 85), st('walking', 110), st('rowing', 24), st('swimming_open_water', 30), st('biking', 80), st('skiing', 50), st('running', 0),
+        // Aus einer echten Aufzeichnung: 10 min mit 160 Schritten je Minute
+        cadStat({ ...buildTrack(Array.from({ length: 121 }, (_, i) => [9.9 + i * 0.0002, 51.5, 1.79e12 + i * 5000, 0, 160]), { kind: 'rec', profile: 'foot', keepAll: true }), sport: 'running' })?.value]);
+    })""")
+    print('Schritte:', stat)
+    checks['5b. Schritte (auch je Bein gezählt), Schläge, Züge gesamt; Rad im Schnitt; Ski und ohne Werte nichts'] = stat == [['step', 1672], ['step', 1672], ['step', 1082], ['stroke', 236], ['swim', 295], ['pedal', 80], None, None, 1600]
 
     # 6. Neben die Linie getippt
     b.open('wege.html', wait=5)
@@ -144,7 +158,7 @@ with Browser(width=420, height=900) as b:
     checks['7. Entwicklung: Gesamtzeit zuerst'] = tiles['trend'][0][0] == 'Gesamtzeit' and tiles['trend'][1] == 'Gesamtzeit'
     lines = b.d.execute_async_script("const done = arguments[0]; window.__wmap.map.getSource('weg-sel').getData().then((d) => done(Object.fromEntries(d.features.map((f) => [f.properties.id, f.properties.color]))))")
     print('Karte:', lines)
-    checks['7. Karte: der aktuelle in seiner Farbe, die anderen grau'] = lines.get('cmp1') == lines.get('cmp2') == '#868e96' and lines.get('cmp3') not in (None, '#868e96')
+    checks['7. Karte: der aktuelle blau, die anderen grau, alle nicht verglichenen weg'] = lines.get('cmp1') == lines.get('cmp2') == '#868e96' and lines.get('cmp3') == '#1a73e8' and b.js("return window.__wmap.map.getLayoutProperty('wege-line', 'visibility')") == 'none'
     b.shot('gleiche_strecke')
     # Aktuell: über die Auswahl einen anderen wählen
     PICK = "const s = document.querySelector(arguments[0]); s.closest('sp-picker').querySelector('.sp_trigger').click(); return !!document.querySelector('.sp_popover.sp_open')"

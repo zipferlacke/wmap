@@ -1179,11 +1179,8 @@
         "tidy": "Ryd op …"
       },
       "title": "Mappe",
-      "unsupported": "Vedvarende synkronisering fungerer i <strong>WMap-appen</strong> (Android, Linux, macOS, Windows) og i Chrome eller Edge. Her kan du importere én gang eller eksportere alt som ZIP.",
       "connecting": "Forbinder mappen …",
       "importing": "Importerer …",
-      "none": "Ingen mappe synkroniseret. Vælg en mappe, som dit synkroniseringsprogram holder opdateret (Nextcloud, Proton Drive, Google Drive, Syncthing …) – så har alle dine enheder de samme ture, ruter, forbindelser, bogmærker og indstillinger.",
-      "connect": "Synkronisér mappe",
       "connected": "Synkroniseret med <strong>{name}</strong>",
       "permission": "Browseren har igen brug for din tilladelse til mappen.",
       "pending": "Den seneste afstemning blev afbrudt – den fortsætter, næste gang du åbner en side.",
@@ -1403,8 +1400,71 @@
         },
         "move": "Til „Unbekannte Dateien“",
         "keep": "Lad dem ligge"
+      },
+      "many": {
+        "text": "{n} nye ture ligger i mappen og står allerede på listen. WMap indlæser dem i baggrunden.",
+        "each": "Vælg enkeltvis"
       }
-    }
+    },
+    "where": {
+      "title": "Hvor ligger dine ture?",
+      "local": {
+        "title": "Mappe på denne enhed",
+        "text": "Også en, som dit synkroniseringsprogram holder ajour (Syncthing, Google Drev …)",
+        "unsupported": "Virker i WMap-appen og i Chrome eller Edge, ikke i denne browser"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · virker også i browseren"
+      }
+    },
+    "cloud": {
+      "other": "Anden WebDAV-tjeneste",
+      "title": "Forbind cloud",
+      "login": "Loginoplysninger",
+      "provider": "Udbyder",
+      "server": "Adresse",
+      "user": "Brugernavn",
+      "password": "Adgangskode eller app-adgangskode",
+      "show_password": "Vis adgangskode",
+      "app_password": "Til Nextcloud er en app-adgangskode bedst: opret den dér under Indstillinger → Sikkerhed. Med totrinslogin er det den eneste mulighed.",
+      "folder": "Mappe",
+      "privacy": "Adgangskoden gemmes kun på denne enhed. Forespørgslerne går inklusive adgangskoden via WMap-serveren, som kun sender dem videre og intet beholder.",
+      "connect": "Forbind",
+      "checking": "Forbinder …",
+      "fill_in": "Udfyld alle felter",
+      "pick": {
+        "title": "Vælg mappe",
+        "take": "Brug denne mappe",
+        "create": "Ny mappe",
+        "create_button": "Opret",
+        "loading": "Læser mapperne …",
+        "empty": "Ingen undermapper"
+      },
+      "error": {
+        "bad_request": "Forespørgslen til WMap-serveren mislykkedes",
+        "https": "Adressen skal begynde med https://",
+        "address": "WMap kan ikke bruge denne adresse",
+        "private": "Denne adresse findes kun i et privat netværk. WMap-serveren kan ikke nå den.",
+        "not_found_server": "Denne adresse findes ikke",
+        "offline": "Clouden kan ikke nås lige nu",
+        "denied": "Clouden afviser brugernavn eller adgangskode",
+        "readonly": "Du må ikke gemme i denne mappe",
+        "missing": "Det findes ikke (længere) i clouden",
+        "no_parent": "Mappen mangler i clouden",
+        "exists": "Det findes allerede i clouden",
+        "changed": "En anden enhed ændrer det samme. WMap prøver igen ved næste synkronisering.",
+        "locked": "Filen er låst i clouden lige nu",
+        "full": "Clouden er fuld",
+        "large": "Filen er større end 30 MB",
+        "maintenance": "Clouden er under vedligeholdelse",
+        "too_many": "For mange forespørgsler, vent et minut",
+        "too_many_folders": "Mappen har mere end 400 undermapper. Brug en kun til WMap.",
+        "status": "Clouden svarer med en fejl ({status})",
+        "answer": "Der svarer ingen WebDAV-cloud på denne adresse"
+      }
+    },
+    "note_cloud": "Dine ture ligger på dine enheder og i din cloud. WMap-serveren sender dem kun videre og gemmer intet. Slettede filer ligger der 30 dage endnu i mappen “.wmap/Papierkorb”."
   },
   "wege": {
     "page_title": "Mine ture – WMap",
@@ -1742,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Ø effekt",
       "down": "Fald",
-      "moving_pauses": "i bevægelse / med pauser"
+      "moving_pauses": "i bevægelse / med pauser",
+      "sum": {
+        "step": "Skridt",
+        "stroke": "Tag",
+        "swim": "Svømmetag"
+      },
+      "run_down": "Nedkørsel"
     },
     "look": {
       "title": "Type, farve og visning",
@@ -1847,10 +1913,6 @@
       "grade": "Stigning",
       "plain": "Ensfarvet",
       "bpm": "{v} bpm",
-      "flat": "Fladt (under 3 %)",
-      "up": "Opad",
-      "steep": "Stejlt (fra 12 %)",
-      "down": "Nedad",
       "on_map": "Linjens farve på kortet"
     },
     "edit": {
@@ -1944,6 +2006,14 @@
         "two": "Lav {n} ture",
         "save": "Gem"
       }
+    },
+    "incoming": {
+      "reading": "indlæses",
+      "waiting": "venter på din beslutning",
+      "sum": " · {n} indlæses",
+      "note": "WMap er ved at indlæse denne tur.",
+      "take": "Overtag",
+      "failed": "“{name}” kan ikke åbnes lige nu: {error}"
     }
   },
   "entdecken": {
@@ -5028,19 +5098,23 @@
     "changelog": {
       "all": "Hvad der er i WMap",
       "one": "Nyt i WMap {version}",
-      "since": "Nyt siden version {version}"
+      "since": "Nyt siden version {version}",
+      "new": "Nyheder",
+      "fixed": "Fejlrettelser",
+      "page": "Udførligt med billeder"
     },
     "update": {
       "button": "Opdater",
       "forced_title": "Opdatering nødvendig",
       "title": "Ny version tilgængelig",
       "forced_text": "Denne version af WMap ({version}) fungerer ikke længere – opdater venligst, det tager kun et øjeblik.",
-      "text": "WMap {version} er klar. Opdatere nu? Bagefter kan du se, hvad der er nyt.",
-      "loading": "WMap {version} indlæses. Bagefter kan du se, hvad der er nyt.",
+      "text": "WMap {version} er klar. Opdater nu?",
+      "loading": "WMap {version} hentes.",
       "moment": "Et øjeblik …",
       "percent": "{pct} %",
       "failed": "Indlæsningen mislykkedes. Din version forbliver, som den er.",
-      "unavailable": "Opdateringen er ikke tilgængelig endnu: den er ikke komplet på serveren. Din version forbliver, som den er – prøv igen senere."
+      "unavailable": "Opdateringen er ikke tilgængelig endnu: den er ikke komplet på serveren. Din version forbliver, som den er – prøv igen senere.",
+      "more": "og {n} mere"
     },
     "app": {
       "title": "Ny version af WMap-appen",
@@ -5056,65 +5130,6 @@
       "text": "For at kunne se, hvor mange der bruger WMap, og hvilke tjenester der bruges, sender WMap én gang om dagen en anonym meddelelse til WMap-serveren: at appen var åben i dag, og hvor ofte den spurgte hver tjeneste. Uden ID, uden position, uden søgeord. Du kan ændre det når som helst under <strong>Indstillinger → Data</strong>.",
       "allow": "Tillad",
       "deny": "Send ikke"
-    },
-    "changes": {
-      "3.2.1": [
-        "Rettet: Mappesynkroniseringen hang, når enheden ikke svarede for en fil – nu kan du alligevel afbryde og skifte mappe, og WMap nævner filen",
-        "Optagede ture er ryddet op: tid, tempo og omgange viser værdien i bevægelse og med småt den med pauser; kun fire knapper, resten ligger under „Mere“",
-        "Omgange også pr. 10 km, efter tid (5 minutter til 1 time) og med valgfrie kolonner",
-        "Ny beskæring: klip enderne, skær stykker ud af midten og fjern GPS-udsving – samlet, præcist på punktet og med enkeltvis fortrydelse",
-        "Rettelse: diagrammets tooltip viste ikke altid alle kurver og blev stående efter tryk",
-        "Planlagte ture har fået en ny oversigt: distance, tid, stigning og fald, underlag i højdeprofilen og vejtyper; linjen kan farves efter stigning, højde, underlag eller vejtype",
-        "Start af tur: vælg, hvordan du er på vej – en vandretur kan også køres og optages som cykeltur",
-        "Turplanlæggeren er ryddet op: den spørger, hvordan du vil begynde, og lægger planlagte, optagede og kendte ture eller GPX-filer i baggrunden eller indlæser dem til redigering; værktøjerne ligger nu på kortet",
-        "Opdag: steder undervejs med billeder, på listen og på kortet",
-        "„Send til bilen“ er nu lige så stor som „Start“, og der er en knap i oversigten for hver tur (forbundet med Android Auto); oversigten passer på én telefonskærm",
-        "Vælg ture: så mange du vil i baggrunden og samtidig én til redigering, på tværs af alle faner. Hvor længe det er lyst, vises nu, når du starter turen",
-        "Turplanlægger: “Gentag” ved siden af “Fortryd”. Mountainbike og gravel har nu en cykel som symbol"
-      ],
-      "3.2.0": [
-        "Søg efter bus- og toglinjer, for eksempel „Göttingen Bus 154“, „Darmstadt Bus L“ eller „Prag Tram 22“: Kortet springer derhen med det samme, øverst skifter du retning og vælger en destination eller rute, hvis linjen har flere; nedenunder står de næste afgange ved dit stop, også de følgende dage. Tryk på en afgang for at se hele turen",
-        "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",
-        "Åbningstider med dato for de næste syv dage, også på helligdage, i det meste af Europa, USA og Canada. Mangler tiderne for en helligdag, står det der",
-        "Afgange, ture og forbindelser med kollektiv trafik findes nu også i det meste af Europa, USA og mange andre lande (via Transitous)",
-        "Ladestandere: filter „fra 50 kW“; effekt og ledige ladepunkter også langs ruten og i bilen; fra tankstationer direkte til ladestandere",
-        "Vejspærringer og vejarbejde uden for motorvejen: som kortlag og langs ruten med „Kør udenom“ – store dele af Tyskland, Nederlandene, Belgien, Luxembourg, Frankrig, Finland og Litauen",
-        "Til fods og på cykel: besked, hvis du først er fremme efter solnedgang; turplanlæggeren viser, hvornår du senest skal af sted",
-        "Android Auto: de første bogmærker står nu direkte i søgningen og fører til ruten med ét tryk, også hvis kortet i bilen er genindlæst undervejs",
-        "Brændstofpriser på tankstationen nu også i Frankrig og Østrig",
-        "Mine ture: filteret viser igen „Alle typer“, og spor uden type („GPX“) kan filtreres",
-        "Beskær optagede ture: skær start og slut fra, del, forbind to ture og fjern GPS-spring; originalen kan gendannes",
-        "En turs linje kan farves efter fart, stigning, puls eller højde, med rigtige værdier i forklaringen",
-        "Opdag viser varighed, stigning, højdeprofil, ubefæstet andel, parkering og stop ved starten, og om du har gået ruten før – med „Start“ og „Gem“",
-        "Turplanlægger: „Foreslå en rundtur“ finder tre rundture i den ønskede længde, til fods, på cykel eller i bil",
-        "Brændstofpriser nu også i Spanien, Italien, Slovenien, Island og Mexico, uden tilmelding",
-        "Menukort direkte i appen: Menukortet står ved siden af webstedet på stedet og åbner i sit eget panel med søgning og afsnit, så bredt du vil på computeren",
-        "Frie fotos af seværdigheder, pladser og vandreruter, med navn og licens",
-        "Restauranter, butikker, hoteller og museer viser billeder fra deres eget websted, store og til at bladre i; oversigten nævner alle datakilder med licens",
-        "Steder er mere overskuelige: Rute, Del og Gem står der med det samme, resten findes bag pilen. Mangler åbningstider eller menukortet (som link), kan du tilføje eller foreslå dem med det samme",
-        "Ret åbningstider i en egen dialog, også for enkelte helligdage, ferie og ændringer med kort varsel – hvert år eller kun denne gang. Stedet viser sådanne dage op til to måneder frem",
-        "Menukort som PDF (eksperimentelt): WMap læser retterne med afsnit og søgning, originalen står ved siden af, og du ser, hvor gammelt kortet er. Store menukort åbner også i appen; ved flere afdelinger kommer det rigtige først. Er kortet kun et billede, genkender WMap teksten på din enhed",
-        "Rettelse: I diagrammet for en tur stod værdiboksen det forkerte sted efter rulning, og hele siden kunne skubbes sidelæns",
-        "Rettet: Opdateringen stoppede nogle gange med en indlæsningsfejl, selvom den nye version var klar"
-      ],
-      "3.1.1": [
-        "Kun Tyskland: bus og tog fra tre kilder – afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW; falder én ud, tager den næste over",
-        "Kun Tyskland: ladestandere med ledige pladser – effekt pr. stik og „x af y ledige“",
-        "Enheder og tidsformat: kilometer eller miles, 24 eller 12 timer – i velkomsten og under Indstillinger → Udseende, forvalgt efter din enheds land",
-        "Android Auto: menuer og meddelelser på appens sprog – med den næste opdatering af appen",
-        "Målestok nederst til højre på kortet, synlig når du zoomer",
-        "Langt tryk på et hus: adressen står som titel i stedet for „Punkt på kortet“",
-        "Rettelse: kortet åbner igen dér, hvor du sidst flyttede det – også med en mappe til flere enheder",
-        "Rettelse: ture, der er slettet i mappen, skrives ikke længere tilbage af en anden enhed",
-        "Rettelse: velkomstteksten manglede ved første start",
-        "Rettelse: efter en opdatering manglede der nogle gange tekster (f.eks. i indstillingerne), eller kortet forblev tomt. En opdatering tages nu først i brug, når alle filer er hentet fuldstændigt og passer sammen"
-      ],
-      "3.1.0": [
-        "WMap findes nu på tysk, engelsk, fransk, polsk, svensk, norsk og dansk – fra starten på din enheds sprog. Sprog og farveskema vælger du direkte i velkomstvinduet",
-        "Bedre søgning: svarer søgetjenesten ikke, søger WMap videre via andre servere. Også ruter og køreplaner skifter selv, når en server svigter",
-        "Anonym brugsstatistik: én gang om dagen, uden ID, position eller søgeord – kan slås fra under Indstillinger → Data",
-        "Søgning, ruter og køreplaner kan nu selv skifte mellem flere servere, når en svigter"
-      ]
     }
   },
   "record": {

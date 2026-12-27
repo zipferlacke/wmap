@@ -1,0 +1,84 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Aufzeichnen mit ausgeschaltetem Bildschirm",
+        "da": "Optag med slukket skærm",
+        "en": "Record with the screen off",
+        "fr": "Enregistrer écran éteint",
+        "nb": "Registrer med skjermen av",
+        "pl": "Nagrywanie przy wyłączonym ekranie",
+        "sv": "Spela in med släckt skärm"
+      },
+      "text": {
+        "de": "In der Android-App läuft die Aufzeichnung weiter, wenn der Bildschirm aus ist oder du eine andere App benutzt.",
+        "da": "I Android-appen fortsætter optagelsen, når skærmen er slukket, eller du bruger en anden app.",
+        "en": "In the Android app, recording continues when the screen is off or you are using another app.",
+        "fr": "Dans l’application Android, l’enregistrement continue quand l’écran est éteint ou que tu utilises une autre application.",
+        "nb": "I Android-appen fortsetter registreringen når skjermen er av eller du bruker en annen app.",
+        "pl": "W aplikacji na Androida nagrywanie trwa, gdy ekran jest wyłączony lub korzystasz z innej aplikacji.",
+        "sv": "I Android-appen fortsätter inspelningen när skärmen är släckt eller när du använder en annan app."
+      }
+    },
+    {
+      "title": {
+        "de": "Ans Auto senden",
+        "da": "Send til bilen",
+        "en": "Send to car",
+        "fr": "Envoyer à la voiture",
+        "nb": "Send til bilen",
+        "pl": "Wyślij do samochodu",
+        "sv": "Skicka till bilen"
+      },
+      "text": {
+        "de": "Ist dein Handy mit Android Auto verbunden, schickst du Orte, Routen und geplante Autotouren direkt ans Auto.",
+        "da": "Er din telefon forbundet med Android Auto, sender du steder, ruter og planlagte bilture direkte til bilen.",
+        "en": "If your phone is connected to Android Auto, you can send places, routes and planned car tours straight to the car.",
+        "fr": "Si ton téléphone est connecté à Android Auto, tu envoies lieux, itinéraires et parcours prévus en voiture directement à la voiture.",
+        "nb": "Er telefonen koblet til Android Auto, sender du steder, ruter og planlagte bilturer rett til bilen.",
+        "pl": "Gdy telefon jest połączony z Android Auto, miejsca, trasy i zaplanowane przejazdy samochodem wyślesz prosto do auta.",
+        "sv": "Är mobilen ansluten till Android Auto skickar du platser, rutter och planerade bilturer direkt till bilen."
+      }
+    },
+    {
+      "title": {
+        "de": "Abbiegehinweise im Kombiinstrument",
+        "da": "Svingvejledning i instrumentbrættet",
+        "en": "Turn directions in the instrument cluster",
+        "fr": "Guidage sur le combiné d’instruments",
+        "nb": "Svingvarsler i instrumentpanelet",
+        "pl": "Wskazówki na zestawie wskaźników",
+        "sv": "Svänganvisningar i instrumentpanelen"
+      },
+      "text": {
+        "de": "Abbiegehinweise gehen auch ans Kombiinstrument oder Head-up-Display, wenn dein Auto sie dort zeigt.",
+        "da": "Svingvejledningen sendes også til instrumentbrættet eller head-up-displayet, hvis din bil viser den der.",
+        "en": "Turn directions also go to the instrument cluster or head-up display if your car shows them there.",
+        "fr": "Les indications de direction vont aussi au combiné d’instruments ou à l’affichage tête haute si ta voiture les y montre.",
+        "nb": "Svingvarslene sendes også til instrumentpanelet eller head-up-skjermen hvis bilen din viser dem der.",
+        "pl": "Wskazówki skrętu trafiają też na zestaw wskaźników lub wyświetlacz head-up, jeśli Twój samochód je tam pokazuje.",
+        "sv": "Svänganvisningar skickas även till instrumentpanelen eller head-up-displayen, om din bil visar dem där."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "Hast du eine geplante Tour verlassen, führte die Navigation den schnellsten Weg zum Ziel. Jetzt geht es so schnell wie möglich zurück auf die geplante Strecke.",
+      "da": "Forlod du en planlagt tur, førte navigationen dig den hurtigste vej til målet. Nu går det så hurtigt som muligt tilbage til den planlagte rute.",
+      "en": "If you left a planned tour, navigation took the fastest way to the destination. Now it leads back to the planned route as quickly as possible.",
+      "fr": "Si tu quittais un parcours prévu, la navigation prenait le chemin le plus rapide vers la destination. Elle te ramène maintenant au plus vite sur l’itinéraire prévu.",
+      "nb": "Forlot du en planlagt tur, førte navigasjonen deg raskeste vei til målet. Nå går det så fort som mulig tilbake til den planlagte ruten.",
+      "pl": "Po zjechaniu z zaplanowanej trasy nawigacja prowadziła najszybszą drogą do celu. Teraz prowadzi jak najszybciej z powrotem na zaplanowaną trasę.",
+      "sv": "Om du lämnade en planerad tur ledde navigeringen snabbaste vägen till målet. Nu leder den så snabbt som möjligt tillbaka till den planerade rutten."
+    },
+    {
+      "de": "In der Pause einer Aufzeichnung lief die Zeit weiter.",
+      "da": "Tiden løb videre, når en optagelse var sat på pause.",
+      "en": "While a recording was paused, the time kept running.",
+      "fr": "Pendant la pause d’un enregistrement, le temps continuait de tourner.",
+      "nb": "Tiden gikk videre mens registreringen sto på pause.",
+      "pl": "W czasie pauzy w nagrywaniu czas nadal płynął.",
+      "sv": "Tiden gick vidare när en inspelning var pausad."
+    }
+  ]
+}

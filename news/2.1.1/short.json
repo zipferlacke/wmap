@@ -1,0 +1,25 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Rückfragen von unten",
+        "da": "Bekræftelser nedefra",
+        "en": "Prompts from the bottom",
+        "fr": "Questions par le bas",
+        "nb": "Bekreftelser nedenfra",
+        "pl": "Pytania od dołu",
+        "sv": "Frågor nerifrån"
+      },
+      "text": {
+        "de": "Am Handy kommen Rückfragen jetzt von unten und lassen sich am Griff ziehen.",
+        "da": "På telefonen kommer bekræftelser nu nedefra og kan trækkes i håndtaget.",
+        "en": "On the phone, prompts now come up from the bottom and can be dragged by the handle.",
+        "fr": "Sur le téléphone, les demandes de confirmation arrivent désormais par le bas et se tirent avec la poignée.",
+        "nb": "På telefonen kommer bekreftelser nå nedenfra og kan dras i håndtaket.",
+        "pl": "Na telefonie okna z pytaniami wysuwają się teraz od dołu i można je przeciągać za uchwyt.",
+        "sv": "I mobilen kommer frågor från appen nu nerifrån och kan dras i handtaget."
+      }
+    }
+  ],
+  "fix": []
+}

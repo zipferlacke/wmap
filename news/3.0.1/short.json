@@ -1,0 +1,84 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Frühere Abfahrten und Verbindungen",
+        "da": "Tidligere afgange og forbindelser",
+        "en": "Earlier departures and connections",
+        "fr": "Départs et trajets plus tôt",
+        "nb": "Tidligere avganger og forbindelser",
+        "pl": "Wcześniejsze odjazdy i połączenia",
+        "sv": "Tidigare avgångar och förbindelser"
+      },
+      "text": {
+        "de": "An der Haltestelle und in der Verbindungssuche kannst du jetzt auch zurückblättern.",
+        "da": "Ved stoppestedet og i søgningen efter forbindelser kan du nu også bladre tilbage.",
+        "en": "At the stop and in the connection search you can now page back too.",
+        "fr": "À l’arrêt et dans la recherche de correspondances, tu peux désormais aussi revenir en arrière.",
+        "nb": "På holdeplassen og i søket etter forbindelser kan du nå også bla bakover.",
+        "pl": "Na przystanku i w wyszukiwarce połączeń możesz teraz przeglądać także wstecz.",
+        "sv": "Vid hållplatsen och i reseplaneraren kan du nu även bläddra bakåt."
+      }
+    },
+    {
+      "title": {
+        "de": "Nach Linien suchen",
+        "da": "Søg efter linjer",
+        "en": "Search for lines",
+        "fr": "Chercher des lignes",
+        "nb": "Søk etter linjer",
+        "pl": "Wyszukiwanie linii",
+        "sv": "Sök efter linjer"
+      },
+      "text": {
+        "de": "Gib „Bus 11“, „Göttingen Linie 9“ oder „S3“ ein, und WMap zeigt dir die Linie vor Ort.",
+        "da": "Skriv “Bus 11”, “Göttingen Linie 9” eller “S3”, så viser WMap dig linjen på stedet.",
+        "en": "Enter “Bus 11”, “Göttingen Linie 9” or “S3”, and WMap shows you the local line.",
+        "fr": "Saisis « Bus 11 », « Göttingen Linie 9 » ou « S3 », et WMap te montre la ligne du coin.",
+        "nb": "Skriv «Bus 11», «Göttingen Linie 9» eller «S3», så viser WMap deg linjen på stedet.",
+        "pl": "Wpisz „Bus 11”, „Göttingen Linie 9” lub „S3”, a WMap pokaże tę linię w okolicy.",
+        "sv": "Skriv ”Bus 11”, ”Göttingen Linie 9” eller ”S3” så visar WMap linjen på platsen."
+      }
+    },
+    {
+      "title": {
+        "de": "Aktualisieren mit Ladebalken",
+        "da": "Opdatering med statusbjælke",
+        "en": "Updating with a progress bar",
+        "fr": "Mise à jour avec progression",
+        "nb": "Oppdatering med fremdriftslinje",
+        "pl": "Aktualizacja z paskiem postępu",
+        "sv": "Uppdatering med förloppsindikator"
+      },
+      "text": {
+        "de": "Nach „Aktualisieren“ siehst du den Fortschritt in Prozent.",
+        "da": "Efter “Opdatér” ser du fremskridtet i procent.",
+        "en": "After “Update” you see the progress in per cent.",
+        "fr": "Après « Mettre à jour », tu vois l’avancement en pour cent.",
+        "nb": "Etter «Oppdater» ser du fremdriften i prosent.",
+        "pl": "Po dotknięciu „Aktualizuj” widać postęp w procentach.",
+        "sv": "Efter ”Uppdatera” ser du förloppet i procent."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "Auf der geneigten Karte sah man Geschäfte hinter Gebäuden durch die Wände.",
+      "da": "På det vippede kort kunne man se butikker bag bygninger gennem væggene.",
+      "en": "On the tilted map, shops behind buildings could be seen through the walls.",
+      "fr": "Sur la carte inclinée, on voyait à travers les murs les commerces situés derrière les bâtiments.",
+      "nb": "På det vippede kartet kunne man se butikker bak bygninger gjennom veggene.",
+      "pl": "Na przechylonej mapie sklepy za budynkami prześwitywały przez ściany.",
+      "sv": "På den lutade kartan syntes butiker bakom byggnader genom väggarna."
+    },
+    {
+      "de": "War die Suche nicht erreichbar, kam nur „Failed to fetch“. Beim Ändern von Start oder Ziel findet WMap dann Namen aus der geladenen Karte.",
+      "da": "Når søgningen ikke kunne nås, kom der kun “Failed to fetch”. Ændrer du start eller mål, finder WMap nu navne fra det indlæste kort.",
+      "en": "If the search couldn’t be reached, you only got “Failed to fetch”. When you change start or destination, WMap now finds names from the loaded map.",
+      "fr": "Quand la recherche était injoignable, seul « Failed to fetch » s’affichait. Si tu changes le départ ou la destination, WMap trouve alors des noms dans la carte chargée.",
+      "nb": "Når søket ikke var tilgjengelig, kom det bare «Failed to fetch». Endrer du start eller mål, finner WMap nå navn fra det innlastede kartet.",
+      "pl": "Gdy wyszukiwarka była niedostępna, pojawiało się tylko „Failed to fetch”. Przy zmianie startu lub celu WMap bierze wtedy nazwy z wczytanej mapy.",
+      "sv": "Om sökningen inte gick att nå visades bara ”Failed to fetch”. När du ändrar start eller mål hittar WMap då namn från den laddade kartan."
+    }
+  ]
+}

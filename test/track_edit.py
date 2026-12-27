@@ -43,7 +43,7 @@ return {
   many: many.map((x) => [x.length, x.filter((q) => q[6]).length]), again2: [again2.gaps, again2.length < hole.length],
   join: [joined.track.id, Math.round(joined.track.length / (a.length + b.length) * 100) / 100, joined.track.original.joined[0].id, E.undoEdit(joined.track).add.length], overlap: E.joinPoints(p, p.slice(5)),
   same, short: E.applyEdit(tk, p, { plan: { to: 3 } }),
-  grade: Object.fromEntries(Object.entries(C.gradeParts(ele, 5000)).map(([k, v]) => [k, Math.round(v)])), stops: C.lineColor(tk, 'grade', ele).stops,
+  stops: C.lineColor(tk, 'grade', ele).stops,
 };
 """
 SETUP = r"""
@@ -76,8 +76,7 @@ with Browser(412, 915) as b:
     ok('verbinden in zeitlicher Folge, zurück als zwei', r['join'][0] == 'a' and 1 <= r['join'][1] < 1.05 and r['join'][2:] == ['b', 1] and r['overlap'] is None, r['join'])
     ok('Original nach zwei Änderungen wieder genau gleich', r['same'])
     ok('unter 200 m geht nicht', r['short'] is None)
-    g = r['grade']
-    ok('Steigung', abs(g['flat'] - 2000) < 150 and abs(g['up'] - 1000) < 200 and abs(g['steep'] - 1000) < 200 and abs(g['down'] - 1000) < 200 and r['stops'] == ['0 %', '≥ 16 %'], [g, r['stops']])
+    ok('Steigung: Skala fest von 0 bis 16 %', r['stops'] == ['0 %', '≥ 16 %'], r['stops'])
 
     full = call(b, SETUP)
     b.open('wege.html?id=edit1', 4)

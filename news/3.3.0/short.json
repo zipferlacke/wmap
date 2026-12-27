@@ -1,0 +1,124 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Touren mit deiner Cloud abgleichen",
+        "da": "Synkroniser ture med din cloud",
+        "en": "Sync tours with your cloud",
+        "fr": "Synchroniser les parcours avec ton cloud",
+        "nb": "Synkroniser turer med skyen din",
+        "pl": "Synchronizacja tras z chmurą",
+        "sv": "Synka turer med ditt moln"
+      },
+      "text": {
+        "de": "WMap gleicht deine Touren jetzt direkt mit Nextcloud, IONOS HiDrive oder einem anderen WebDAV-Dienst ab, auch im Browser und ohne Sync-Programm.",
+        "da": "WMap synkroniserer nu dine ture direkte med Nextcloud, IONOS HiDrive eller en anden WebDAV-tjeneste, også i browseren og uden synkroniseringsprogram.",
+        "en": "WMap now syncs your tours directly with Nextcloud, IONOS HiDrive or another WebDAV service, also in the browser and without a sync app.",
+        "fr": "WMap synchronise maintenant tes parcours directement avec Nextcloud, IONOS HiDrive ou un autre service WebDAV, même dans le navigateur et sans logiciel de synchronisation.",
+        "nb": "WMap synkroniserer nå turene dine direkte med Nextcloud, IONOS HiDrive eller en annen WebDAV-tjeneste, også i nettleseren og uten synkroniseringsprogram.",
+        "pl": "WMap synchronizuje teraz trasy bezpośrednio z Nextcloud, IONOS HiDrive lub inną usługą WebDAV, także w przeglądarce i bez programu do synchronizacji.",
+        "sv": "WMap synkar nu dina turer direkt med Nextcloud, IONOS HiDrive eller en annan WebDAV-tjänst, även i webbläsaren och utan synkprogram."
+      }
+    },
+    {
+      "title": {
+        "de": "Tourseite kompakter",
+        "da": "Mere kompakt turside",
+        "en": "More compact tour page",
+        "fr": "Page du parcours plus compacte",
+        "nb": "Mer kompakt turside",
+        "pl": "Bardziej zwarta strona trasy",
+        "sv": "Kompaktare tursida"
+      },
+      "text": {
+        "de": "Datum, Farbe der Linie und alle Werte stehen jetzt eng beieinander, danach folgt gleich der Verlauf. Alle anderen Touren auf der Karte sind nur noch blassgrau.",
+        "da": "Dato, linjens farve og alle værdier står nu tæt sammen, og kurverne følger lige efter. Alle andre ture på kortet er kun blegt grå.",
+        "en": "Date, line colour and all figures now sit close together, with the charts right after them. All other tours on the map are just pale grey.",
+        "fr": "La date, la couleur du tracé et toutes les valeurs sont maintenant regroupées, suivies aussitôt des courbes. Les autres parcours de la carte sont en gris pâle.",
+        "nb": "Dato, linjens farge og alle verdier står nå tett sammen, og kurvene følger rett etter. Alle andre turer på kartet er bare blekt grå.",
+        "pl": "Data, kolor linii i wszystkie wartości są teraz blisko siebie, a zaraz pod nimi wykres. Pozostałe trasy na mapie są tylko bladoszare.",
+        "sv": "Datum, linjens färg och alla värden står nu tätt ihop, och direkt efter kommer kurvorna. Alla andra turer på kartan är bara blekt grå."
+      }
+    },
+    {
+      "title": {
+        "de": "Viele neue Touren sofort da",
+        "da": "Mange nye ture med det samme",
+        "en": "Many new tours, there right away",
+        "fr": "Beaucoup de nouveaux parcours, visibles aussitôt",
+        "nb": "Mange nye turer med en gang",
+        "pl": "Wiele nowych tras od razu na liście",
+        "sv": "Många nya turer direkt i listan"
+      },
+      "text": {
+        "de": "Neue Touren aus dem Ordner und aus Health Connect stehen sofort in der Liste, auch 150 auf einmal. Eingelesen werden sie im Hintergrund, und zwar deutlich schneller.",
+        "da": "Nye ture fra mappen og fra Health Connect står med det samme på listen, også 150 på én gang. De indlæses i baggrunden, og meget hurtigere.",
+        "en": "New tours from the folder and from Health Connect appear in the list right away, even 150 at once. They are read in the background, and much faster.",
+        "fr": "Les nouveaux parcours du dossier et de Health Connect apparaissent aussitôt dans la liste, même 150 d’un coup. Ils sont lus en arrière-plan, et bien plus vite.",
+        "nb": "Nye turer fra mappen og fra Health Connect står i listen med en gang, også 150 på én gang. De leses inn i bakgrunnen, og mye raskere.",
+        "pl": "Nowe trasy z folderu i z Health Connect pojawiają się na liście od razu, nawet 150 naraz. Wczytują się w tle, i to znacznie szybciej.",
+        "sv": "Nya turer från mappen och från Health Connect finns i listan direkt, även 150 på en gång. De läses in i bakgrunden, och mycket snabbare."
+      }
+    },
+    {
+      "title": {
+        "de": "Vor dem Aktualisieren sehen, was neu ist",
+        "da": "Se nyhederne, før du opdaterer",
+        "en": "See what’s new before you update",
+        "fr": "Voir les nouveautés avant la mise à jour",
+        "nb": "Se hva som er nytt før du oppdaterer",
+        "pl": "Zobacz nowości przed aktualizacją",
+        "sv": "Se vad som är nytt innan du uppdaterar"
+      },
+      "text": {
+        "de": "Der Hinweis auf eine neue Version nennt gleich die wichtigsten Neuerungen in deiner Sprache. Nach dem Aktualisieren siehst du alle, auf Wunsch ausführlich mit Bildern.",
+        "da": "Beskeden om en ny version nævner de vigtigste nyheder på dit sprog. Efter opdateringen ser du dem alle, udførligt med billeder, hvis du vil.",
+        "en": "The notice about a new version names the most important changes in your language. After updating you see all of them, in detail with pictures if you like.",
+        "fr": "L’annonce d’une nouvelle version indique les principales nouveautés dans ta langue. Après la mise à jour, tu les vois toutes, en détail avec images si tu veux.",
+        "nb": "Varselet om en ny versjon nevner de viktigste nyhetene på ditt språk. Etter oppdateringen ser du alle, utførlig med bilder hvis du vil.",
+        "pl": "Powiadomienie o nowej wersji podaje najważniejsze nowości w Twoim języku. Po aktualizacji zobaczysz wszystkie, a jeśli chcesz, dokładnie ze zdjęciami.",
+        "sv": "Meddelandet om en ny version tar upp de viktigaste nyheterna på ditt språk. Efter uppdateringen ser du alla, utförligt med bilder om du vill."
+      }
+    },
+    {
+      "title": {
+        "de": "Neuigkeiten übersichtlicher",
+        "da": "Mere overskuelige nyheder",
+        "en": "Clearer release notes",
+        "fr": "Notes de version plus claires",
+        "nb": "Mer oversiktlige nyheter",
+        "pl": "Czytelniejsze nowości",
+        "sv": "Tydligare nyheter"
+      },
+      "text": {
+        "de": "Erst die Neuerungen, das Wichtigste zuerst, danach die Fehlerbehebungen.",
+        "da": "Først nyhederne med det vigtigste øverst, derefter fejlrettelserne.",
+        "en": "New features first, most important at the top, then the fixes.",
+        "fr": "D’abord les nouveautés, la plus importante en tête, puis les corrections.",
+        "nb": "Først nyhetene med det viktigste øverst, deretter feilrettingene.",
+        "pl": "Najpierw nowości, od najważniejszej, potem poprawki.",
+        "sv": "Först nyheterna med det viktigaste överst, sedan rättningarna."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "„Später“ gilt jetzt sofort: Der Hinweis auf eine neue Version kam bisher bis zu dreimal hintereinander.",
+      "da": "“Senere” virker nu med det samme: Beskeden om en ny version kom før op til tre gange i træk.",
+      "en": "“Later” now works right away: the notice about a new version used to appear up to three times in a row.",
+      "fr": "« Plus tard » fonctionne tout de suite : l’annonce d’une nouvelle version s’affichait jusqu’à trois fois de suite.",
+      "nb": "«Senere» virker nå med en gang: Varselet om en ny versjon kom før opptil tre ganger på rad.",
+      "pl": "„Później” działa teraz od razu: powiadomienie o nowej wersji pojawiało się nawet trzy razy z rzędu.",
+      "sv": "”Senare” gäller nu direkt: meddelandet om en ny version kom tidigare upp till tre gånger i rad."
+    },
+    {
+      "de": "GPX-Dateien, in denen die Tour keinen Namen hat, ließen sich nicht einlesen.",
+      "da": "GPX-filer, hvor turen ikke har noget navn, kunne ikke indlæses.",
+      "en": "GPX files in which the tour has no name could not be read.",
+      "fr": "Les fichiers GPX dont le parcours n’a pas de nom ne pouvaient pas être lus.",
+      "nb": "GPX-filer der turen ikke har noe navn, kunne ikke leses inn.",
+      "pl": "Plików GPX, w których trasa nie ma nazwy, nie można było wczytać.",
+      "sv": "GPX-filer där turen saknar namn gick inte att läsa in."
+    }
+  ]
+}

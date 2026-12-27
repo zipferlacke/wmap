@@ -131,6 +131,30 @@ export function cadName(track) {
 }
 
 /**
+ * Kennzahl aus der Frequenz: zu Fuß die Schritte, beim Rudern und Paddeln die Schläge, beim Schwimmen die Züge – die
+ * ganze Zahl, aus Frequenz mal Zeit gerechnet; beim Rad der Schnitt. Andere Arten: null.
+ * Garmin zählt zu Fuß je Bein: So niedrige Werte gibt es sonst nicht, dann doppelt.
+ * → { kind: 'step' | 'stroke' | 'swim' | 'pedal', value, sum } | null
+ */
+export function cadStat(track) {
+  const s = sportOf(track), cad = track.cad;
+  const kind = WATER.has(s) ? 'stroke' : SWIM.has(s) ? 'swim' : s === 'biking' || (!s && group(track) === 'bike') ? 'pedal'
+    : ['walking', 'hiking', 'running', 'snowshoeing'].includes(s) || (!s && group(track) === 'foot') ? 'step' : null;
+  const used = (cad ?? []).filter((v) => v > 0);
+  if (!kind || !used.length) return null;
+  const mean = used.reduce((a, b) => a + b, 0) / used.length;
+  if (kind === 'pedal') return { kind, value: Math.round(mean), sum: false };
+  let sum = 0;
+  // Größere Lücken sind Pausen
+  for (let i = 1; i < cad.length; i += 1) {
+    const sec = track.times[i] - track.times[i - 1];
+    if (cad[i] > 0 && sec > 0 && sec <= 60) sum += (cad[i] * sec) / 60;
+  }
+  if (kind === 'step' && mean < (s === 'running' ? 120 : 70)) sum *= 2;
+  return sum >= 1 ? { kind, value: Math.round(sum), sum: true } : null;
+}
+
+/**
  * Rundenlängen, die sich für eine Tour anbieten: { watch, dist: [Meter], time: ['t' + Sekunden] } – nach Strecke in
  * der eingestellten Einheit (je 1, 2, 5, 10 km bzw. mi; Rudern und Schwimmen kürzer), nach Zeit 5 min bis 1 h.
  */

@@ -1179,11 +1179,8 @@
         "tidy": "Ranger …"
       },
       "title": "Dossier",
-      "unsupported": "La synchronisation permanente fonctionne dans l'<strong>application WMap</strong> (Android, Linux, macOS, Windows) et dans Chrome ou Edge. Ici, tu peux importer une fois ou tout exporter en ZIP.",
       "connecting": "Connexion au dossier …",
       "importing": "Importation …",
-      "none": "Aucun dossier synchronisé. Prends un dossier que ton programme de synchronisation gère (Nextcloud, Proton Drive, Google Drive, Syncthing …) – ainsi tous tes appareils ont les mêmes parcours, trajets, liaisons, favoris et réglages.",
-      "connect": "Synchroniser un dossier",
       "connected": "Synchronisé avec <strong>{name}</strong>",
       "permission": "Le navigateur a de nouveau besoin de ton autorisation pour le dossier.",
       "pending": "La dernière synchronisation a été interrompue – elle reprend à la prochaine ouverture d'une page.",
@@ -1403,8 +1400,71 @@
         },
         "move": "Vers « Unbekannte Dateien »",
         "keep": "Les laisser"
+      },
+      "many": {
+        "text": "{n} nouveaux parcours sont dans le dossier et déjà dans la liste. WMap les lit en arrière-plan.",
+        "each": "Choisir un par un"
       }
-    }
+    },
+    "where": {
+      "title": "Où sont tes parcours ?",
+      "local": {
+        "title": "Dossier sur cet appareil",
+        "text": "Aussi un dossier géré par ton logiciel de synchronisation (Syncthing, Google Drive…)",
+        "unsupported": "Possible dans l’app WMap et dans Chrome ou Edge, pas dans ce navigateur"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · aussi dans le navigateur"
+      }
+    },
+    "cloud": {
+      "other": "Autre service WebDAV",
+      "title": "Connecter un cloud",
+      "login": "Identifiants",
+      "provider": "Fournisseur",
+      "server": "Adresse",
+      "user": "Nom d’utilisateur",
+      "password": "Mot de passe ou mot de passe d’application",
+      "show_password": "Afficher le mot de passe",
+      "app_password": "Pour Nextcloud, le mieux est un mot de passe d’application : à créer là-bas sous Paramètres → Sécurité. Avec la double authentification, c’est la seule possibilité.",
+      "folder": "Dossier",
+      "privacy": "Le mot de passe n’est enregistré que sur cet appareil. Les requêtes, mot de passe compris, passent par le serveur WMap, qui les transmet sans rien garder.",
+      "connect": "Connecter",
+      "checking": "Connexion…",
+      "fill_in": "Remplis tous les champs",
+      "pick": {
+        "title": "Choisir un dossier",
+        "take": "Prendre ce dossier",
+        "create": "Nouveau dossier",
+        "create_button": "Créer",
+        "loading": "Lecture des dossiers…",
+        "empty": "Aucun sous-dossier"
+      },
+      "error": {
+        "bad_request": "La requête au serveur WMap a échoué",
+        "https": "L’adresse doit commencer par https://",
+        "address": "WMap ne peut pas utiliser cette adresse",
+        "private": "Cette adresse n’existe que dans un réseau privé. Le serveur WMap ne peut pas l’atteindre.",
+        "not_found_server": "Cette adresse n’existe pas",
+        "offline": "Le cloud est injoignable pour le moment",
+        "denied": "Le cloud refuse le nom d’utilisateur ou le mot de passe",
+        "readonly": "Tu n’as pas le droit d’enregistrer dans ce dossier",
+        "missing": "Cela n’existe pas ou plus dans le cloud",
+        "no_parent": "Le dossier manque dans le cloud",
+        "exists": "Cela existe déjà dans le cloud",
+        "changed": "Un autre appareil modifie la même chose. WMap réessaiera à la prochaine synchronisation.",
+        "locked": "Le fichier est verrouillé dans le cloud",
+        "full": "Le cloud est plein",
+        "large": "Le fichier dépasse 30 Mo",
+        "maintenance": "Le cloud est en maintenance",
+        "too_many": "Trop de requêtes, attends une minute",
+        "too_many_folders": "Le dossier contient plus de 400 sous-dossiers. Prends-en un réservé à WMap.",
+        "status": "Le cloud répond par une erreur ({status})",
+        "answer": "Aucun cloud WebDAV ne répond à cette adresse"
+      }
+    },
+    "note_cloud": "Tes parcours sont sur tes appareils et dans ton cloud. Le serveur WMap ne fait que les transmettre et n’enregistre rien. Les fichiers supprimés y restent 30 jours dans le dossier « .wmap/Papierkorb »."
   },
   "wege": {
     "page_title": "Mes parcours – WMap",
@@ -1742,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Puissance moy.",
       "down": "Descente",
-      "moving_pauses": "en mouvement / avec pauses"
+      "moving_pauses": "en mouvement / avec pauses",
+      "sum": {
+        "step": "Pas",
+        "stroke": "Coups",
+        "swim": "Mouvements"
+      },
+      "run_down": "Descente"
     },
     "look": {
       "title": "Type, couleur et affichage",
@@ -1847,10 +1913,6 @@
       "grade": "Pente",
       "plain": "Uni",
       "bpm": "{v} bpm",
-      "flat": "Plat (moins de 3 %)",
-      "up": "Montée",
-      "steep": "Raide (dès 12 %)",
-      "down": "Descente",
       "on_map": "Couleur du tracé sur la carte"
     },
     "edit": {
@@ -1944,6 +2006,14 @@
         "two": "En faire {n} parcours",
         "save": "Enregistrer"
       }
+    },
+    "incoming": {
+      "reading": "en cours de lecture",
+      "waiting": "attend ta décision",
+      "sum": " · {n} en cours de lecture",
+      "note": "WMap est en train de lire ce parcours.",
+      "take": "Ajouter",
+      "failed": "Impossible d’ouvrir « {name} » pour le moment : {error}"
     }
   },
   "entdecken": {
@@ -5104,19 +5174,23 @@
     "changelog": {
       "all": "Ce que propose WMap",
       "one": "Nouveautés de WMap {version}",
-      "since": "Nouveautés depuis la version {version}"
+      "since": "Nouveautés depuis la version {version}",
+      "new": "Nouveautés",
+      "fixed": "Corrections",
+      "page": "En détail avec images"
     },
     "update": {
       "button": "Mettre à jour",
       "forced_title": "Mise à jour nécessaire",
       "title": "Nouvelle version disponible",
       "forced_text": "Cette version de WMap ({version}) ne fonctionne plus ainsi – mets-la à jour, ça ne prend qu’un instant.",
-      "text": "WMap {version} est disponible. Mettre à jour maintenant ? Tu verras ensuite les nouveautés.",
-      "loading": "Chargement de WMap {version}. Tu verras ensuite les nouveautés.",
+      "text": "WMap {version} est disponible. Mettre à jour maintenant ?",
+      "loading": "WMap {version} se charge.",
       "moment": "Un instant …",
       "percent": "{pct} %",
       "failed": "Le chargement a échoué. Ta version reste telle quelle.",
-      "unavailable": "Mise à jour pas encore disponible : elle n’est pas encore complète sur le serveur. Ta version reste telle quelle – réessaie plus tard."
+      "unavailable": "Mise à jour pas encore disponible : elle n’est pas encore complète sur le serveur. Ta version reste telle quelle – réessaie plus tard.",
+      "more": "et {n} de plus"
     },
     "app": {
       "title": "Nouvelle version de l’appli WMap",
@@ -5132,65 +5206,6 @@
       "text": "Pour savoir combien de personnes utilisent WMap et quels services sont sollicités, WMap envoie une fois par jour un message anonyme au serveur WMap : que l’app a été ouverte aujourd’hui et combien de fois elle a interrogé chaque service. Sans identifiant, sans position, sans termes de recherche. Tu peux changer cela à tout moment dans <strong>Réglages → Données</strong>.",
       "allow": "Autoriser",
       "deny": "Ne pas envoyer"
-    },
-    "changes": {
-      "3.2.1": [
-        "Correction : la synchronisation du dossier se bloquait quand l’appareil ne répondait pas pour un fichier – déconnecter et changer de dossier fonctionnent maintenant quand même, et WMap indique le fichier",
-        "Parcours enregistrés simplifiés : durée, allure et tours affichent la valeur en mouvement et, en petit, celle avec pauses ; quatre boutons seulement, le reste sous « Plus »",
-        "Tours aussi tous les 10 km, par durée (5 minutes à 1 heure) et avec colonnes au choix",
-        "Nouvelle découpe : extrémités, morceaux au milieu et points GPS aberrants, le tout ensemble, au point près et annulable étape par étape",
-        "Correction : l’infobulle du graphique n’affichait pas toujours toutes les courbes et restait ouverte",
-        "Nouvel aperçu des parcours planifiés : distance, durée, montée et descente, revêtement dans le profil et types de voies ; tracé coloré selon pente, altitude, revêtement ou type de voie",
-        "Au départ, choisis ton mode de déplacement : une randonnée peut aussi se faire et s’enregistrer à vélo",
-        "Planificateur simplifié : il demande par quoi commencer et place des parcours planifiés, enregistrés, connus ou des fichiers GPX en arrière-plan ou les ouvre pour modification ; les outils sont sur la carte",
-        "Découvrir : lieux en chemin avec photos, dans la liste et sur la carte",
-        "« Envoyer à la voiture » est aussi grand que « Démarrer », avec un bouton dans l’aperçu de chaque parcours (connecté à Android Auto) ; l’aperçu tient sur un écran de téléphone",
-        "Choix des parcours : autant que tu veux en arrière-plan et en même temps un à modifier, dans tous les onglets. L’heure limite pour rentrer de jour s’affiche maintenant au départ",
-        "Planificateur : « Rétablir » à côté d’« Annuler ». VTT et gravel ont maintenant un vélo comme symbole"
-      ],
-      "3.2.0": [
-        "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
-        "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
-        "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
-        "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",
-        "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service",
-        "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie",
-        "À pied et à vélo : un avertissement si vous arrivez après le coucher du soleil ; le planificateur indique l’heure limite de départ",
-        "Android Auto : vos premiers favoris sont directement dans la recherche et mènent à l’itinéraire en un geste, même si la carte a été rechargée entre-temps",
-        "Prix des carburants en station désormais aussi en France et en Autriche",
-        "Mes tours : le filtre affiche de nouveau « Tous les types », et les traces sans type (« GPX ») peuvent être filtrées",
-        "Découper les sorties enregistrées : couper le début et la fin, diviser, relier deux traces et supprimer les sauts GPS ; l’original peut être rétabli",
-        "Le tracé d’une sortie peut être coloré selon la vitesse, la pente, le pouls ou l’altitude, avec de vraies valeurs en légende",
-        "Découvrir affiche avant le départ la durée, le dénivelé, le profil, la part non revêtue, le parking et l’arrêt proches et si vous avez déjà parcouru l’itinéraire – avec « Démarrer » et « Enregistrer »",
-        "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture",
-        "Prix des carburants désormais aussi en Espagne, Italie, Slovénie, Islande et au Mexique, sans inscription",
-        "Cartes des restaurants dans l’app : la carte se trouve à côté de « Site web » et s’ouvre dans son propre panneau avec recherche et rubriques, aussi large que vous voulez sur ordinateur",
-        "Photos libres des curiosités, places et sentiers, avec auteur et licence",
-        "Restaurants, commerces, hôtels et musées affichent les photos de leur site, en grand et à faire défiler ; l’aperçu cite toutes les sources avec leur licence",
-        "Les lieux sont plus clairs : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve derrière la flèche. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
-        "Modifier les horaires dans une fenêtre dédiée, y compris pour certains jours fériés, les congés et les changements de dernière minute – chaque année ou cette fois seulement. Le lieu affiche ces jours jusqu’à deux mois à l’avance",
-        "Cartes en PDF (expérimental) : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier. Si la carte n’est qu’une image, WMap reconnaît le texte sur ton appareil",
-        "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté",
-        "Correction : « Mettre à jour » échouait parfois au chargement alors que la nouvelle version était prête"
-      ],
-      "3.1.1": [
-        "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
-        "Allemagne uniquement : bornes de recharge avec disponibilité – puissance par prise et « x sur y libres »",
-        "Unités et format de l’heure : kilomètres ou miles, 24 ou 12 heures – dans l’accueil et dans Réglages → Apparence, préréglés selon le pays de votre appareil",
-        "Android Auto : menus et messages dans la langue de l’application – avec la prochaine mise à jour de l’application",
-        "Échelle en bas à droite de la carte, visible pendant le zoom",
-        "Appui long sur une maison : l’adresse s’affiche en titre au lieu de « Point sur la carte »",
-        "Correctif : la carte s’ouvre de nouveau là où vous l’avez déplacée en dernier – même avec un dossier partagé entre plusieurs appareils",
-        "Correctif : les parcours supprimés dans le dossier ne sont plus réécrits par un autre appareil",
-        "Correctif : le texte de bienvenue manquait au premier démarrage",
-        "Correctif : après une mise à jour, certains textes manquaient parfois (par ex. dans les paramètres) ou la carte restait vide. Une mise à jour n’est désormais appliquée que lorsque tous les fichiers sont chargés complets et cohérents"
-      ],
-      "3.1.0": [
-        "WMap est désormais disponible en allemand, anglais, français, polonais, suédois, norvégien et danois – dès le départ dans la langue de ton appareil. Langue et thème de couleurs se choisissent directement dans l’accueil",
-        "Meilleure recherche : si le service de recherche ne répond pas, WMap continue via d’autres serveurs. Itinéraires et horaires changent aussi d’eux-mêmes quand un serveur tombe en panne",
-        "Statistiques d’utilisation anonymes : une fois par jour, sans identifiant, position ni termes de recherche – désactivables dans Réglages → Données",
-        "La recherche, les itinéraires et les horaires peuvent désormais passer d’eux-mêmes d’un serveur à l’autre quand l’un tombe en panne"
-      ]
     }
   },
   "record": {

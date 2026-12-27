@@ -1239,11 +1239,8 @@
         "tidy": "Posprzątaj …"
       },
       "title": "Folder",
-      "unsupported": "Stała synchronizacja działa w <strong>aplikacji WMap</strong> (Android, Linux, macOS, Windows) oraz w Chrome i Edge. Tutaj możesz raz zaimportować lub wyeksportować wszystko jako ZIP.",
       "connecting": "Łączę folder …",
       "importing": "Importuję …",
-      "none": "Żaden folder nie jest synchronizowany. Wybierz folder, który synchronizuje twój program do synchronizacji (Nextcloud, Proton Drive, Dysk Google, Syncthing …) – wtedy wszystkie twoje urządzenia będą miały te same trasy, drogi, połączenia, zakładki i ustawienia.",
-      "connect": "Synchronizuj folder",
       "connected": "Synchronizacja z: <strong>{name}</strong>",
       "permission": "Przeglądarka znowu potrzebuje twojej zgody na dostęp do folderu.",
       "pending": "Ostatnia synchronizacja została przerwana – będzie kontynuowana przy następnym otwarciu strony.",
@@ -1487,8 +1484,71 @@
         },
         "move": "Do „Unbekannte Dateien”",
         "keep": "Zostaw"
+      },
+      "many": {
+        "text": "Nowe trasy w folderze ({n}) są już na liście. WMap wczytuje je w tle.",
+        "each": "Wybierz pojedynczo"
       }
-    }
+    },
+    "where": {
+      "title": "Gdzie są twoje trasy?",
+      "local": {
+        "title": "Folder na tym urządzeniu",
+        "text": "Także taki, który synchronizuje twój program (Syncthing, Dysk Google …)",
+        "unsupported": "Działa w aplikacji WMap oraz w Chrome i Edge, nie w tej przeglądarce"
+      },
+      "cloud": {
+        "title": "Chmura",
+        "text": "Nextcloud, HiDrive, WebDAV · działa też w przeglądarce"
+      }
+    },
+    "cloud": {
+      "other": "Inna usługa WebDAV",
+      "title": "Połącz chmurę",
+      "login": "Dane logowania",
+      "provider": "Dostawca",
+      "server": "Adres",
+      "user": "Nazwa użytkownika",
+      "password": "Hasło lub hasło aplikacji",
+      "show_password": "Pokaż hasło",
+      "app_password": "W Nextcloud najlepiej użyć hasła aplikacji: utworzysz je tam w Ustawienia → Bezpieczeństwo. Przy logowaniu dwuetapowym działa tylko ono.",
+      "folder": "Folder",
+      "privacy": "Hasło jest zapisywane tylko na tym urządzeniu. Zapytania wraz z hasłem przechodzą przez serwer WMap, który tylko je przekazuje i niczego nie zachowuje.",
+      "connect": "Połącz",
+      "checking": "Łączenie …",
+      "fill_in": "Wypełnij wszystkie pola",
+      "pick": {
+        "title": "Wybierz folder",
+        "take": "Użyj tego folderu",
+        "create": "Nowy folder",
+        "create_button": "Utwórz",
+        "loading": "Wczytywanie folderów …",
+        "empty": "Brak podfolderów"
+      },
+      "error": {
+        "bad_request": "Zapytanie do serwera WMap nie powiodło się",
+        "https": "Adres musi zaczynać się od https://",
+        "address": "WMap nie może użyć tego adresu",
+        "private": "Ten adres istnieje tylko w sieci prywatnej. Serwer WMap nie może się z nim połączyć.",
+        "not_found_server": "Ten adres nie istnieje",
+        "offline": "Chmura jest teraz nieosiągalna",
+        "denied": "Chmura odrzuca nazwę użytkownika lub hasło",
+        "readonly": "Nie możesz zapisywać w tym folderze",
+        "missing": "Tego nie ma (już) w chmurze",
+        "no_parent": "W chmurze brakuje folderu",
+        "exists": "To już jest w chmurze",
+        "changed": "Inne urządzenie zmienia właśnie to samo. WMap spróbuje ponownie przy następnej synchronizacji.",
+        "locked": "Plik jest teraz zablokowany w chmurze",
+        "full": "Chmura jest pełna",
+        "large": "Plik jest większy niż 30 MB",
+        "maintenance": "Trwają prace konserwacyjne w chmurze",
+        "too_many": "Za dużo zapytań, odczekaj minutę",
+        "too_many_folders": "Folder ma ponad 400 podfolderów. Wybierz osobny tylko dla WMap.",
+        "status": "Chmura odpowiada błędem ({status})",
+        "answer": "Pod tym adresem nie odpowiada chmura WebDAV"
+      }
+    },
+    "note_cloud": "Twoje trasy są na twoich urządzeniach i w twojej chmurze. Serwer WMap tylko je przekazuje i niczego nie zapisuje. Usunięte pliki leżą tam jeszcze 30 dni w folderze „.wmap/Papierkorb”."
   },
   "wege": {
     "page_title": "Moje trasy – WMap",
@@ -1844,7 +1904,13 @@
       "watt": "{v} W",
       "avg_pow": "Śr. moc",
       "down": "Zejście",
-      "moving_pauses": "w ruchu / z przerwami"
+      "moving_pauses": "w ruchu / z przerwami",
+      "sum": {
+        "step": "Kroki",
+        "stroke": "Pociągnięcia",
+        "swim": "Ruchy"
+      },
+      "run_down": "Zjazd"
     },
     "look": {
       "title": "Rodzaj, kolor i wyświetlanie",
@@ -1951,10 +2017,6 @@
       "grade": "Nachylenie",
       "plain": "Jednolity",
       "bpm": "{v} bpm",
-      "flat": "Płasko (poniżej 3 %)",
-      "up": "Pod górę",
-      "steep": "Stromo (od 12 %)",
-      "down": "W dół",
       "on_map": "Kolor linii na mapie"
     },
     "edit": {
@@ -2048,6 +2110,14 @@
         "two": "Utwórz trasy: {n}",
         "save": "Zapisz"
       }
+    },
+    "incoming": {
+      "reading": "wczytywanie",
+      "waiting": "czeka na Twoją decyzję",
+      "sum": " · wczytywane: {n}",
+      "note": "WMap właśnie wczytuje tę trasę.",
+      "take": "Dodaj",
+      "failed": "Nie można teraz otworzyć „{name}”: {error}"
     }
   },
   "entdecken": {
@@ -5186,19 +5256,23 @@
     "changelog": {
       "all": "Co jest w WMap",
       "one": "Nowości w WMap {version}",
-      "since": "Nowości od wersji {version}"
+      "since": "Nowości od wersji {version}",
+      "new": "Nowości",
+      "fixed": "Poprawki",
+      "page": "Szczegóły ze zdjęciami"
     },
     "update": {
       "button": "Aktualizuj",
       "forced_title": "Wymagana aktualizacja",
       "title": "Dostępna nowa wersja",
       "forced_text": "Ta wersja WMap ({version}) już tak nie działa – zaktualizuj ją, to potrwa tylko chwilę.",
-      "text": "WMap {version} jest już dostępna. Zaktualizować teraz? Potem zobaczysz, co nowego.",
-      "loading": "Pobieranie WMap {version}. Potem zobaczysz, co nowego.",
+      "text": "WMap {version} jest dostępny. Zaktualizować teraz?",
+      "loading": "WMap {version} jest pobierany.",
       "moment": "Chwileczkę …",
       "percent": "{pct} %",
       "failed": "Nie udało się pobrać. Twoja wersja pozostaje bez zmian.",
-      "unavailable": "Aktualizacja nie jest jeszcze dostępna: na serwerze nie jest jeszcze kompletna. Twoja wersja zostaje bez zmian – spróbuj ponownie później."
+      "unavailable": "Aktualizacja nie jest jeszcze dostępna: na serwerze nie jest jeszcze kompletna. Twoja wersja zostaje bez zmian – spróbuj ponownie później.",
+      "more": "i jeszcze {n}"
     },
     "app": {
       "title": "Nowa wersja aplikacji WMap",
@@ -5214,65 +5288,6 @@
       "text": "Aby było widać, ile osób korzysta z WMap i które serwisy są potrzebne, WMap raz dziennie wysyła anonimowy komunikat do serwera WMap: że aplikacja była dziś otwarta i jak często pytała każdy serwis. Bez identyfikatora, bez lokalizacji, bez wyszukiwanych haseł. Możesz to zmienić w każdej chwili w <strong>Ustawienia → Dane</strong>.",
       "allow": "Zezwól",
       "deny": "Nie wysyłaj"
-    },
-    "changes": {
-      "3.2.1": [
-        "Poprawka: synchronizacja folderu zawieszała się, gdy urządzenie nie odpowiadało dla jakiegoś pliku – odłączanie i zmiana folderu działają teraz mimo to, a WMap podaje nazwę pliku",
-        "Uporządkowane nagrane trasy: czas, tempo i okrążenia pokazują wartość w ruchu, a małym drukiem z przerwami; tylko cztery przyciski, reszta pod „Więcej”",
-        "Okrążenia także co 10 km, według czasu (od 5 minut do 1 godziny) i z wybieranymi kolumnami",
-        "Nowe przycinanie: końce, fragmenty ze środka i błędne punkty GPS – wszystko razem, co do punktu i z cofaniem każdej zmiany",
-        "Poprawka: dymek na wykresie nie zawsze pokazywał wszystkie krzywe i nie znikał po dotknięciu",
-        "Nowy przegląd zaplanowanych tras: dystans, czas, podejścia i zejścia, nawierzchnia na profilu wysokości i typy dróg; linię można pokolorować według nachylenia, wysokości, nawierzchni lub typu drogi",
-        "Start trasy: wybierz, jak się poruszasz – wędrówkę można też przejechać i nagrać jako trasę rowerową",
-        "Uporządkowany planer: pyta, od czego zacząć, i umieszcza zaplanowane, nagrane i znane trasy lub pliki GPX w tle albo wczytuje je do edycji; narzędzia są teraz na mapie",
-        "Odkrywaj: miejsca po drodze ze zdjęciami, na liście i na mapie",
-        "„Wyślij do auta” jest teraz tak duże jak „Start”, a w przeglądzie każdej trasy jest przycisk (po połączeniu z Android Auto); przegląd mieści się na jednym ekranie telefonu",
-        "Wybór tras: dowolnie wiele w tle i jednocześnie jedna do edycji, ze wszystkich kart. Do kiedy będzie jasno, widać teraz przy starcie trasy",
-        "Planer tras: „Ponów” obok „Cofnij”. Rower górski i gravel mają teraz symbol roweru"
-      ],
-      "3.2.0": [
-        "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",
-        "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
-        "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
-        "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
-        "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek",
-        "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Objedź” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa",
-        "Pieszo i na rowerze: informacja, gdy dotrzesz po zachodzie słońca; planer tras pokazuje, do kiedy najpóźniej wyruszyć",
-        "Android Auto: pierwsze zakładki są teraz od razu w wyszukiwaniu i jednym dotknięciem prowadzą do trasy, także gdy mapa w aucie wczytała się ponownie",
-        "Ceny paliw na stacji teraz także we Francji i Austrii",
-        "Moje trasy: filtr znów pokazuje „Wszystkie rodzaje”, a ślady bez rodzaju („GPX”) można filtrować",
-        "Przycinanie nagranych tras: usuń początek i koniec, podziel, połącz dwie trasy i usuń skoki GPS; oryginał można przywrócić",
-        "Linię trasy można pokolorować według tempa, nachylenia, tętna lub wysokości, z prawdziwymi wartościami w legendzie",
-        "Odkrywaj pokazuje czas, podejście, profil wysokości, udział dróg nieutwardzonych, parking i przystanek przy starcie oraz czy trasa była już przebyta – z „Start” i „Zapisz”",
-        "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem",
-        "Ceny paliw także w Hiszpanii, Włoszech, Słowenii, Islandii i Meksyku, bez rejestracji",
-        "Menu restauracji w aplikacji: menu znajduje się przy miejscu obok strony internetowej i otwiera się w osobnym panelu z wyszukiwaniem i działami, na komputerze dowolnie szerokim",
-        "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją",
-        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony, duże i do przeglądania; przegląd wymienia wszystkie źródła danych z licencjami",
-        "Miejsca są czytelniejsze: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta kryje się za strzałką. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
-        "Zmiana godzin otwarcia w osobnym oknie, także dla poszczególnych świąt, urlopu i nagłych zmian – co roku lub tylko tym razem. Miejsce pokazuje takie dni do dwóch miesięcy naprzód",
-        "Menu w PDF (eksperymentalnie): WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze. Jeśli menu jest tylko obrazem, WMap rozpoznaje tekst na twoim urządzeniu",
-        "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki",
-        "Poprawka: aktualizacja czasem kończyła się błędem wczytywania, chociaż nowa wersja była już gotowa"
-      ],
-      "3.1.1": [
-        "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
-        "Tylko Niemcy: stacje ładowania z zajętością – moc każdego złącza i „x z y wolnych”",
-        "Jednostki i format czasu: kilometry lub mile, 24 lub 12 godzin – na ekranie powitalnym i w Ustawienia → Wygląd, domyślnie według kraju urządzenia",
-        "Android Auto: menu i komunikaty w języku aplikacji – wraz z następną aktualizacją aplikacji",
-        "Podziałka w prawym dolnym rogu mapy, widoczna podczas powiększania",
-        "Długie naciśnięcie domu: w tytule jest adres zamiast „Punkt na mapie”",
-        "Poprawka: mapa znów otwiera się tam, gdzie ją ostatnio przesunięto – także z folderem dla kilku urządzeń",
-        "Poprawka: trasy usunięte w folderze nie są już zapisywane z powrotem przez inne urządzenie",
-        "Poprawka: przy pierwszym uruchomieniu brakowało tekstu powitalnego",
-        "Poprawka: po aktualizacji czasem brakowało tekstów (np. w ustawieniach) albo mapa pozostawała pusta. Aktualizacja jest teraz stosowana dopiero wtedy, gdy wszystkie pliki zostały pobrane w całości i do siebie pasują"
-      ],
-      "3.1.0": [
-        "WMap jest teraz dostępna po niemiecku, angielsku, francusku, polsku, szwedzku, norwesku i duńsku – od początku w języku twojego urządzenia. Język i schemat kolorów wybierzesz od razu na ekranie powitalnym",
-        "Lepsze wyszukiwanie: gdy usługa wyszukiwania nie odpowiada, WMap szuka dalej przez inne serwery. Trasy i rozkłady jazdy też same przełączają się, gdy serwer zawiedzie",
-        "Anonimowe statystyki użycia: raz dziennie, bez identyfikatora, lokalizacji i wyszukiwanych haseł – do wyłączenia w Ustawienia → Dane",
-        "Wyszukiwanie, trasy i rozkłady jazdy mogą teraz same przełączać się między kilkoma serwerami, gdy jeden zawiedzie"
-      ]
     }
   },
   "record": {

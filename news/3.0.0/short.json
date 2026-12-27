@@ -1,0 +1,193 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Neue Karte",
+        "da": "Nyt kort",
+        "en": "New map",
+        "fr": "Nouvelle carte",
+        "nb": "Nytt kart",
+        "pl": "Nowa mapa",
+        "sv": "Ny karta"
+      },
+      "text": {
+        "de": "Orte haben neue Symbole, und nah heran siehst du Hausnummern. Häuser in 3D laden schneller, die geneigte Karte läuft ruhiger.",
+        "da": "Steder har nye symboler, og tæt på kan du se husnumre. Huse i 3D indlæses hurtigere, og det vippede kort kører mere roligt.",
+        "en": "Places have new symbols, and up close you see house numbers. 3D buildings load faster, and the tilted map runs more smoothly.",
+        "fr": "Les lieux ont de nouveaux symboles, et de près tu vois les numéros des maisons. Les bâtiments en 3D se chargent plus vite, la carte inclinée est plus fluide.",
+        "nb": "Steder har nye symboler, og tett på ser du husnumre. Hus i 3D lastes raskere, og det vippede kartet går roligere.",
+        "pl": "Miejsca mają nowe symbole, a z bliska widać numery domów. Budynki 3D wczytują się szybciej, a przechylona mapa działa płynniej.",
+        "sv": "Platser har nya symboler, och nära inpå ser du husnummer. Hus i 3D laddas snabbare och den lutade kartan rör sig lugnare."
+      }
+    },
+    {
+      "title": {
+        "de": "Trainings vergleichen",
+        "da": "Sammenlign træningspas",
+        "en": "Compare workouts",
+        "fr": "Comparer les entraînements",
+        "nb": "Sammenlign treningsøkter",
+        "pl": "Porównywanie treningów",
+        "sv": "Jämför träningspass"
+      },
+      "text": {
+        "de": "Sieh in „Meine Touren“, wie du dich steigerst. Läufst du dieselbe Strecke öfter, schlägt WMap den Vergleich selbst vor.",
+        "da": "Se i “Mine ture”, hvordan du bliver bedre. Løber du den samme strækning flere gange, foreslår WMap selv sammenligningen.",
+        "en": "See in “My tours” how you improve. If you run the same route often, WMap suggests the comparison itself.",
+        "fr": "Regarde dans « Mes parcours » comment tu progresses. Si tu cours souvent le même itinéraire, WMap propose lui-même la comparaison.",
+        "nb": "Se i «Mine turer» hvordan du blir bedre. Løper du den samme strekningen flere ganger, foreslår WMap sammenligningen selv.",
+        "pl": "Zobacz w „Moje trasy”, jak robisz postępy. Jeśli często pokonujesz tę samą trasę, WMap zaproponuje porównanie.",
+        "sv": "Se i ”Mina turer” hur du utvecklas. Tar du samma sträcka ofta föreslår WMap själv en jämförelse."
+      }
+    },
+    {
+      "title": {
+        "de": "Meine Touren sortieren und filtern",
+        "da": "Sortér og filtrér Mine ture",
+        "en": "Sort and filter “My tours”",
+        "fr": "Trier et filtrer tes parcours",
+        "nb": "Sorter og filtrer Mine turer",
+        "pl": "Sortowanie i filtrowanie w Moich trasach",
+        "sv": "Sortera och filtrera Mina turer"
+      },
+      "text": {
+        "de": "Filtere nach Art, Tag und Zeitraum, vergib Tags und wähle mehrere Touren durch langes Tippen aus.",
+        "da": "Filtrér efter type, dag og periode, giv ture tags, og vælg flere ture med et langt tryk.",
+        "en": "Filter by type, tag and period, add tags and select several tours with a long press.",
+        "fr": "Filtre par type, étiquette et période, ajoute des étiquettes et sélectionne plusieurs parcours par un appui long.",
+        "nb": "Filtrer etter type, dag og tidsrom, gi turer tagger, og velg flere turer med et langt trykk.",
+        "pl": "Filtruj według rodzaju, dnia i okresu, dodawaj tagi i zaznaczaj kilka tras długim dotknięciem.",
+        "sv": "Filtrera efter typ, dag och period, sätt taggar och välj flera turer med ett långt tryck."
+      }
+    },
+    {
+      "title": {
+        "de": "Touren gemeinsam planen",
+        "da": "Planlæg ture sammen",
+        "en": "Plan tours together",
+        "fr": "Planifier à plusieurs",
+        "nb": "Planlegg turer sammen",
+        "pl": "Wspólne planowanie tras",
+        "sv": "Planera turer tillsammans"
+      },
+      "text": {
+        "de": "Tippe auf „Teilen“ und dann auf „Gemeinsam planen“: Wer den Link hat, plant mit, und alle sehen die Änderungen.",
+        "da": "Tryk på “Del” og derefter på “Planlæg sammen”: Alle med linket kan planlægge med, og alle ser ændringerne.",
+        "en": "Tap “Share” and then “Plan together”: anyone with the link plans along, and everyone sees the changes.",
+        "fr": "Touche « Partager » puis « Planifier ensemble » : celui qui a le lien planifie avec toi, et tout le monde voit les modifications.",
+        "nb": "Trykk på «Del» og deretter på «Planlegg sammen»: Alle med lenken kan planlegge med, og alle ser endringene.",
+        "pl": "Dotknij „Udostępnij”, a potem „Planuj razem”: każda osoba z linkiem może planować i wszyscy widzą zmiany.",
+        "sv": "Tryck på ”Dela” och sedan ”Planera tillsammans”: alla som har länken kan vara med och planera, och alla ser ändringarna."
+      }
+    },
+    {
+      "title": {
+        "de": "Aufzeichnen mit ruhiger Karte",
+        "da": "Optag med et roligt kort",
+        "en": "Record with a calm map",
+        "fr": "Enregistrer avec une carte calme",
+        "nb": "Registrer med et rolig kart",
+        "pl": "Nagrywanie ze spokojną mapą",
+        "sv": "Spela in med lugn karta"
+      },
+      "text": {
+        "de": "Die Karte folgt dir, ohne ständig umzuspringen.",
+        "da": "Kortet følger dig uden hele tiden at hoppe.",
+        "en": "The map follows you without constantly jumping around.",
+        "fr": "La carte te suit sans sauter sans cesse.",
+        "nb": "Kartet følger deg uten å hoppe hele tiden.",
+        "pl": "Mapa podąża za Tobą i nie przeskakuje bez przerwy.",
+        "sv": "Kartan följer dig utan att hela tiden hoppa runt."
+      }
+    },
+    {
+      "title": {
+        "de": "Orte mit mehr Angaben",
+        "da": "Steder med flere oplysninger",
+        "en": "Places with more details",
+        "fr": "Des lieux mieux renseignés",
+        "nb": "Steder med flere opplysninger",
+        "pl": "Więcej informacji o miejscach",
+        "sv": "Platser med fler uppgifter"
+      },
+      "text": {
+        "de": "Öffnungszeiten mit Saison stehen als Wochentabelle da, die Ausstattung als kleine Schilder.",
+        "da": "Åbningstider med sæson står som en ugetabel, og faciliteterne som små mærker.",
+        "en": "Opening hours with seasons appear as a weekly table, facilities as small labels.",
+        "fr": "Les horaires avec saisons apparaissent en tableau hebdomadaire, les équipements sous forme de petites étiquettes.",
+        "nb": "Åpningstider med sesong vises som en uketabell, og fasilitetene som små merker.",
+        "pl": "Godziny otwarcia z sezonami widać w tabeli tygodniowej, a wyposażenie jako małe etykiety.",
+        "sv": "Öppettider med säsonger visas som veckotabell, utrustningen som små etiketter."
+      }
+    },
+    {
+      "title": {
+        "de": "Suche versteht Koordinaten und Links",
+        "da": "Søgningen forstår koordinater og links",
+        "en": "Search understands coordinates and links",
+        "fr": "Coordonnées et liens dans la recherche",
+        "nb": "Søket forstår koordinater og lenker",
+        "pl": "Wyszukiwarka rozumie współrzędne i linki",
+        "sv": "Sökningen förstår koordinater och länkar"
+      },
+      "text": {
+        "de": "Füge Koordinaten in jedem Format oder Links aus anderen Karten einfach in die Suche ein.",
+        "da": "Indsæt bare koordinater i et hvilket som helst format eller links fra andre kort i søgningen.",
+        "en": "Just paste coordinates in any format or links from other maps into the search.",
+        "fr": "Colle simplement dans la recherche des coordonnées dans n’importe quel format ou des liens d’autres cartes.",
+        "nb": "Lim bare inn koordinater i et hvilket som helst format eller lenker fra andre kart i søket.",
+        "pl": "Wklej do wyszukiwarki współrzędne w dowolnym formacie lub linki z innych map.",
+        "sv": "Klistra in koordinater i valfritt format eller länkar från andra kartor direkt i sökningen."
+      }
+    },
+    {
+      "title": {
+        "de": "Verbundener Ordner und Health Connect",
+        "da": "Forbundet mappe og Health Connect",
+        "en": "Connected folder and Health Connect",
+        "fr": "Dossier connecté et Health Connect",
+        "nb": "Tilkoblet mappe og Health Connect",
+        "pl": "Połączony folder i Health Connect",
+        "sv": "Ansluten mapp och Health Connect"
+      },
+      "text": {
+        "de": "Der Abgleich läuft im Hintergrund, und neue Touren erscheinen sofort.",
+        "da": "Synkroniseringen kører i baggrunden, og nye ture vises med det samme.",
+        "en": "Sync runs in the background, and new tours appear straight away.",
+        "fr": "La synchronisation tourne en arrière-plan, et les nouveaux parcours apparaissent aussitôt.",
+        "nb": "Synkroniseringen går i bakgrunnen, og nye turer vises med en gang.",
+        "pl": "Synchronizacja działa w tle, a nowe trasy pojawiają się od razu.",
+        "sv": "Synkningen sker i bakgrunden och nya turer visas direkt."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "Der Standort blieb unterwegs hängen, zum Beispiel im Zug oder im Tunnel.",
+      "da": "Positionen hang fast undervejs, for eksempel i toget eller i en tunnel.",
+      "en": "Your location got stuck on the way, for example on a train or in a tunnel.",
+      "fr": "La position restait bloquée en route, par exemple dans le train ou dans un tunnel.",
+      "nb": "Posisjonen ble hengende underveis, for eksempel på toget eller i en tunnel.",
+      "pl": "Pozycja zawieszała się w drodze, na przykład w pociągu lub w tunelu.",
+      "sv": "Positionen fastnade under resan, till exempel på tåget eller i en tunnel."
+    },
+    {
+      "de": "Nach einem Start ohne Netz fehlten auf der Karte Straßen und Namen.",
+      "da": "Efter en start uden net manglede der veje og navne på kortet.",
+      "en": "After starting without a connection, roads and names were missing from the map.",
+      "fr": "Après un démarrage sans réseau, des rues et des noms manquaient sur la carte.",
+      "nb": "Etter oppstart uten nett manglet det veier og navn på kartet.",
+      "pl": "Po uruchomieniu bez sieci na mapie brakowało ulic i nazw.",
+      "sv": "Efter en start utan nät saknades gator och namn på kartan."
+    },
+    {
+      "de": "Karten belegten doppelt Speicher. Sie liegen jetzt nur noch einmal auf dem Gerät.",
+      "da": "Kort optog dobbelt så meget plads. Nu ligger de kun én gang på enheden.",
+      "en": "Maps took up twice the storage. They are now kept only once on the device.",
+      "fr": "Les cartes occupaient deux fois la mémoire. Elles ne sont plus qu’une fois sur l’appareil.",
+      "nb": "Kart tok dobbelt så mye plass. Nå ligger de bare én gang på enheten.",
+      "pl": "Mapy zajmowały dwa razy więcej pamięci. Teraz są na urządzeniu tylko raz.",
+      "sv": "Kartor tog dubbelt så mycket lagringsutrymme. Nu finns de bara en gång på enheten."
+    }
+  ]
+}
