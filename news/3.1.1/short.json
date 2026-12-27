@@ -1,0 +1,162 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Maßeinheiten und Uhrzeit",
+        "da": "Måleenheder og klokkeslæt",
+        "en": "Units and time format",
+        "fr": "Unités et format de l’heure",
+        "nb": "Måleenheter og klokkeslett",
+        "pl": "Jednostki miary i format godziny",
+        "sv": "Enheter och tidsformat"
+      },
+      "text": {
+        "de": "Wähle Kilometer oder Meilen und 24 oder 12 Stunden, gleich in der Begrüßung oder unter Einstellungen → Darstellung.",
+        "da": "Vælg kilometer eller miles og 24 eller 12 timer, direkte i velkomsten eller under Indstillinger → Udseende.",
+        "en": "Choose kilometres or miles and 24 or 12 hours, right in the welcome screen or under Settings → Appearance.",
+        "fr": "Choisis kilomètres ou miles et 24 ou 12 heures, dès l’accueil ou sous Réglages → Apparence.",
+        "nb": "Velg kilometer eller miles og 24 eller 12 timer, rett i velkomsten eller under Innstillinger → Utseende.",
+        "pl": "Wybierz kilometry lub mile oraz zegar 24- lub 12-godzinny, już na ekranie powitalnym lub w Ustawienia → Wygląd.",
+        "sv": "Välj kilometer eller miles och 24 eller 12 timmar, redan i välkomstrutan eller under Inställningar → Utseende."
+      }
+    },
+    {
+      "title": {
+        "de": "Bus & Bahn aus drei Quellen",
+        "da": "Bus og tog fra tre kilder",
+        "en": "Bus and train from three sources",
+        "fr": "Bus et train de trois sources",
+        "nb": "Buss og tog fra tre kilder",
+        "pl": "Autobus i pociąg z trzech źródeł",
+        "sv": "Buss och tåg från tre källor"
+      },
+      "text": {
+        "de": "Nur in Deutschland: Abfahrten, Fahrtverlauf und Verbindungen kommen von der NVBW, dem RMV (Hessen) und der EFA-BW.",
+        "da": "Kun i Tyskland: Afgange, turens forløb og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW.",
+        "en": "Germany only: departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW.",
+        "fr": "En Allemagne uniquement : départs, détail du trajet et correspondances viennent de la NVBW, du RMV (Hesse) et de l’EFA-BW.",
+        "nb": "Bare i Tyskland: Avganger, reiseforløp og forbindelser kommer fra NVBW, RMV (Hessen) og EFA-BW.",
+        "pl": "Tylko w Niemczech: odjazdy, przebieg kursów i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW.",
+        "sv": "Endast i Tyskland: avgångar, turernas förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW."
+      }
+    },
+    {
+      "title": {
+        "de": "Ladesäulen mit Belegung",
+        "da": "Ladestandere med belægning",
+        "en": "Charging stations with availability",
+        "fr": "Bornes avec disponibilité",
+        "nb": "Ladestasjoner med belegg",
+        "pl": "Ładowarki z informacją o zajętości",
+        "sv": "Laddstationer med lediga platser"
+      },
+      "text": {
+        "de": "Nur in Deutschland: Je Stecker siehst du die Leistung und „x von y frei“.",
+        "da": "Kun i Tyskland: For hvert stik ser du effekten og “x af y ledige”.",
+        "en": "Germany only: for each connector you see the power and “x of y free”.",
+        "fr": "En Allemagne uniquement : pour chaque prise, tu vois la puissance et « x sur y libres ».",
+        "nb": "Bare i Tyskland: For hver kontakt ser du effekten og «x av y ledige».",
+        "pl": "Tylko w Niemczech: dla każdego złącza widać moc i „x z y wolne”.",
+        "sv": "Endast i Tyskland: för varje kontakt ser du effekten och ”x av y lediga”."
+      }
+    },
+    {
+      "title": {
+        "de": "Maßstab auf der Karte",
+        "da": "Målestok på kortet",
+        "en": "Scale bar on the map",
+        "fr": "Échelle sur la carte",
+        "nb": "Målestokk på kartet",
+        "pl": "Podziałka na mapie",
+        "sv": "Skala på kartan"
+      },
+      "text": {
+        "de": "Beim Zoomen erscheint unten rechts der Maßstab und verschwindet danach wieder.",
+        "da": "Når du zoomer, vises målestokken nederst til højre og forsvinder igen bagefter.",
+        "en": "When you zoom, the scale bar appears at the bottom right and then disappears again.",
+        "fr": "Quand tu zoomes, l’échelle apparaît en bas à droite puis disparaît.",
+        "nb": "Når du zoomer, vises målestokken nederst til høyre og forsvinner igjen etterpå.",
+        "pl": "Przy przybliżaniu w prawym dolnym rogu pojawia się podziałka, a potem znika.",
+        "sv": "När du zoomar visas skalan längst ned till höger och försvinner sedan igen."
+      }
+    },
+    {
+      "title": {
+        "de": "Adresse statt „Punkt auf der Karte“",
+        "da": "Adresse i stedet for “Punkt på kortet”",
+        "en": "Address instead of “Point on the map”",
+        "fr": "L’adresse au lieu d’un point",
+        "nb": "Adresse i stedet for «Punkt på kartet»",
+        "pl": "Adres zamiast „Punkt na mapie”",
+        "sv": "Adress i stället för ”Punkt på kartan”"
+      },
+      "text": {
+        "de": "Drückst du lange auf ein Haus, steht seine Adresse im Titel.",
+        "da": "Trykker du længe på et hus, står adressen i titlen.",
+        "en": "If you long-press on a house, its address is shown in the title.",
+        "fr": "Si tu appuies longuement sur une maison, son adresse figure en titre au lieu de « Point sur la carte ».",
+        "nb": "Trykker du lenge på et hus, står adressen i tittelen.",
+        "pl": "Po długim przytrzymaniu budynku w tytule widać jego adres.",
+        "sv": "Trycker du länge på ett hus står adressen i rubriken."
+      }
+    },
+    {
+      "title": {
+        "de": "Android Auto in deiner Sprache",
+        "da": "Android Auto på dit sprog",
+        "en": "Android Auto in your language",
+        "fr": "Android Auto dans ta langue",
+        "nb": "Android Auto på språket ditt",
+        "pl": "Android Auto w Twoim języku",
+        "sv": "Android Auto på ditt språk"
+      },
+      "text": {
+        "de": "Menüs und Meldungen im Auto erscheinen in der Sprache, die du in der App gewählt hast. Dafür brauchst du das nächste Update der App.",
+        "da": "Menuer og meddelelser i bilen vises på det sprog, du har valgt i appen. Du skal have den næste opdatering af appen.",
+        "en": "Menus and messages in the car appear in the language you chose in the app. You need the next app update for this.",
+        "fr": "Les menus et messages dans la voiture apparaissent dans la langue choisie dans l’application. Il te faut la prochaine mise à jour de l’application.",
+        "nb": "Menyer og meldinger i bilen vises på språket du har valgt i appen. Du må ha den neste oppdateringen av appen.",
+        "pl": "Menu i komunikaty w samochodzie są w języku wybranym w aplikacji. Potrzebna jest następna aktualizacja aplikacji.",
+        "sv": "Menyer och meddelanden i bilen visas på det språk du har valt i appen. Du behöver nästa uppdatering av appen."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "Nach einem Update fehlten manchmal Texte, oder die Karte blieb leer. Ein Update wird jetzt erst übernommen, wenn alle Dateien vollständig geladen sind.",
+      "da": "Efter en opdatering manglede der nogle gange tekster, eller kortet forblev tomt. En opdatering tages nu først i brug, når alle filer er hentet fuldstændigt.",
+      "en": "After an update, some texts were sometimes missing or the map stayed blank. An update is now only applied once all files have loaded completely.",
+      "fr": "Après une mise à jour, des textes manquaient parfois ou la carte restait vide. Une mise à jour n’est désormais appliquée qu’une fois tous les fichiers entièrement chargés.",
+      "nb": "Etter en oppdatering manglet det noen ganger tekster, eller kartet forble tomt. En oppdatering tas nå først i bruk når alle filene er lastet ned fullstendig.",
+      "pl": "Po aktualizacji czasem brakowało tekstów albo mapa była pusta. Aktualizacja jest teraz stosowana dopiero po pełnym pobraniu wszystkich plików.",
+      "sv": "Efter en uppdatering saknades ibland texter eller så förblev kartan tom. En uppdatering används nu först när alla filer har laddats helt."
+    },
+    {
+      "de": "Die Karte öffnete nicht immer dort, wo du sie zuletzt bewegt hast, vor allem mit einem Ordner für mehrere Geräte.",
+      "da": "Kortet åbnede ikke altid dér, hvor du sidst havde flyttet det, især med en mappe til flere enheder.",
+      "en": "The map didn’t always open where you last moved it, especially with a folder for several devices.",
+      "fr": "La carte ne s’ouvrait pas toujours là où tu l’avais déplacée en dernier, surtout avec un dossier pour plusieurs appareils.",
+      "nb": "Kartet åpnet ikke alltid der du sist hadde flyttet det, særlig med en mappe for flere enheter.",
+      "pl": "Mapa nie zawsze otwierała się w miejscu, w którym ostatnio była przesuwana, zwłaszcza przy folderze dla kilku urządzeń.",
+      "sv": "Kartan öppnades inte alltid där du senast flyttade den, särskilt med en mapp för flera enheter."
+    },
+    {
+      "de": "Im Ordner gelöschte Touren schrieb ein anderes Gerät wieder zurück.",
+      "da": "Ture, der var slettet i mappen, blev skrevet tilbage af en anden enhed.",
+      "en": "Another device wrote back tours that had been deleted in the folder.",
+      "fr": "Un autre appareil réécrivait les parcours supprimés dans le dossier.",
+      "nb": "Turer som var slettet i mappen, ble skrevet tilbake av en annen enhet.",
+      "pl": "Trasy usunięte w folderze były zapisywane z powrotem przez inne urządzenie.",
+      "sv": "Turer som raderats i mappen skrevs tillbaka av en annan enhet."
+    },
+    {
+      "de": "Der Willkommenstext beim ersten Start fehlte.",
+      "da": "Velkomstteksten manglede ved første start.",
+      "en": "The welcome text was missing on first start.",
+      "fr": "Le texte de bienvenue manquait au premier démarrage.",
+      "nb": "Velkomstteksten manglet ved første start.",
+      "pl": "Przy pierwszym uruchomieniu brakowało tekstu powitalnego.",
+      "sv": "Välkomsttexten saknades vid första starten."
+    }
+  ]
+}

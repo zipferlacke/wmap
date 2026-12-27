@@ -207,12 +207,26 @@ html.pip-mode {
         display: grid; gap: .3rem;
         h3 { display: flex; align-items: baseline; gap: .5rem; margin: 0; font-size: var(--fs-400); }
         h3 small { color: var(--muted); font-size: var(--fs-200); font-weight: 400; }
-        ul { display: grid; gap: .3rem; margin: 0; padding-left: 1.2rem; font-size: var(--fs-300); }
+        h4 { margin: .35rem 0 0; color: var(--muted); font-size: var(--fs-200); font-weight: 600; }
+        ul { display: grid; gap: .45rem; margin: 0; padding-left: 1.2rem; font-size: var(--fs-200); }
+        .news-fixes { padding-left: 0; list-style: none; }
+        li strong { display: block; font-size: var(--fs-300); }
+        .news-more { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.2rem; color: var(--route); font-size: var(--fs-200); font-weight: 600; .msr { font-size: 1.15rem; } }
     }
     .news-release + .news-release { padding-top: .6rem; border-top: 1px solid var(--line); }
 }
 
 /* Update (js/ui/news.js): Stand beim Laden bzw. Sichern */
+/* Im Hinweis nur die wichtigsten Überschriften, darunter die Zahl der übrigen */
+#update-dialog .update-news { display: grid; gap: .35rem; margin: 0; padding-left: 1.2rem; font-weight: 600; }
+#update-dialog .update-more {
+    font-size: var(--fs-200);
+    summary { width: fit-content; color: var(--route); cursor: pointer; }
+    ul { display: grid; gap: .3rem; margin: .35rem 0 0; padding-left: 1.2rem; }
+}
+#update-dialog .update-details { margin: 0; color: var(--muted); font-size: var(--fs-200); }
+/* Links breit „Aktualisieren“, rechts daneben schmal „Später“ */
+#update-dialog .confirm-actions { display: flex; gap: .5rem; button { flex: none; justify-content: center; &.primary { flex: 1; } } }
 #update-dialog .update-status { margin: 0; font-size: var(--fs-200); color: var(--muted); }
 
 /* Health Connect: Überblick vor dem Übernehmen (pages/wege.js) */

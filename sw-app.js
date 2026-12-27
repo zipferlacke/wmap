@@ -5,6 +5,7 @@
  *   App (eigene Dateien, libs/)      erst Speicher, sonst Netz – je Fassung ein Cache „wmap-app-<Version>-<Hashwert>“
  *   appdata/messages.json            erst Netz (sagt, ob es Neues gibt), ohne
  *                                    Netz der Cache mit „X-WMap-Offline: 1“
+ *   news/                            ebenso: Neuerungen, auch die einer Version, die noch nicht geladen ist
  *   Kacheln, Schriften, Symbole      erst Cache, sonst Netz – die Adressen
  *                                    enthalten die Version, ändern sich also nie
  *   Suche, Routing, Overpass, bEnd/  nur Netz
@@ -45,7 +46,7 @@
 // Prüfsumme über diese Datei und alles, was sie einbindet (appdata/version.py). Sie muss sich hier ändern, sobald sich
 // etwas davon ändert: Ist nur eine eingebundene Datei neu, startet Chromium den neuen Service Worker nicht
 // („ServiceWorker cannot be started“)
-// Stand: 6885ecf280
+// Stand: da0bb7d564
 import './js/sw/sync.js';
 
 const APP_PREFIX = 'wmap-app-';
@@ -348,7 +349,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(immutable(url) ? cacheFirst(req) : networkFirst(req, TILES));
   } else if (url.origin === self.location.origin) {
     if (url.pathname.includes('/bEnd/')) return;                     // Server-API: nur Netz
-    if (/\/appdata\/messages\.(json|php)$/.test(url.pathname)) e.respondWith(versionFile(req));
+    if (/\/(appdata\/messages\.(json|php)$|news\/)/.test(url.pathname)) e.respondWith(versionFile(req));
     else e.respondWith(DEV ? devFirst(req) : appFirst(req));
     if (req.mode === 'navigate') e.waitUntil(lookLater());
   }
@@ -395,7 +396,7 @@ async function devFirst(req) {
   return active ? networkFirst(req, cacheOf(active)) : fetch(req);
 }
 
-/** messages.json bzw. messages.php (dieselbe Datei, zählt den Abruf): immer frisch vom Server; ohne Netz die gespeicherte – markiert */
+/** messages.json bzw. messages.php (dieselbe Datei, zählt den Abruf) und die Neuerungen (news/): immer frisch vom Server; ohne Netz die gespeicherte – markiert */
 async function versionFile(req) {
   const cache = await appCache();
   try {
@@ -403,7 +404,7 @@ async function versionFile(req) {
     if (res.ok) cache?.put(req, res.clone()).catch(() => {});
     return res;
   } catch (err) {
-    const hit = await cache?.match(req, { ignoreSearch: true }) ?? await cache?.match('appdata/messages.json');
+    const hit = await cache?.match(req, { ignoreSearch: true }) ?? (req.url.includes('/news/') ? null : await cache?.match('appdata/messages.json'));
     if (!hit) throw err;
     const headers = new Headers(hit.headers);
     headers.set('X-WMap-Offline', '1');

@@ -22,6 +22,7 @@
  * fragt der Import für den Rest nicht mehr und zählt sie nur.
  */
 import { tracks, buildTrack, guessProfile, sameTrack, defaultName, healthGone, healthTrackId, bulk } from '../data/tracks.js';
+import { incoming } from '../data/incoming.js';
 import { local, inSw } from '../data/store.js';
 import { tauri } from '../core/tauri.js';
 import { t } from '../core/i18n-text.js';
@@ -162,6 +163,7 @@ export async function importHealth(sessions, { onProgress, ask: askFirst = true 
   let ask = askFirst;
   for (const [i, s] of sessions.entries()) {
     onProgress?.(i, sessions.length);
+    if (i) incoming.note(`health:${sessions[i - 1].id}`, null);
     if (noRoute(s)) continue;
     if (seen.has(s.id)) { out.known += 1; continue; }
     if (s.route === 'consent' && !ask) { out.denied += 1; continue; }
@@ -181,7 +183,7 @@ export async function importHealth(sessions, { onProgress, ask: askFirst = true 
     if (!profile) t = guessProfile(t);
     // Kennung aus dem Training, nicht gewürfelt: überall dieselbe (tracks.js healthTrackId)
     t = { ...t, id: healthTrackId(t.start, s.id), name: s.title || nameFor(s.type, t), source: { health: s.id, app: s.app, type: s.type } };
-    t = await withValues(t, s.end);
+    // Puls & Co. kommen danach (fillHealthValues): Der Weg soll zuerst da sein
     // Derselbe Weg ist schon da (z. B. aus dem Ordner, von der alten App): nicht
     // doppelt – aber merken, dass er aus Health Connect kommt, damit er beim
     // nächsten Abruf als bekannt gilt und nicht wieder geholt wird. Auch einer,
@@ -216,6 +218,16 @@ export async function fillHealthTypes(sessions) {
     n += 1;
   }
   return n;
+}
+
+/** Ein Training ansehen, bevor es übernommen ist (Zeile aus data/incoming.js) → Weg; wirft, wenn es keine Strecke gibt */
+export async function peekHealth(s) {
+  const { points } = await call('route', { id: s.id });
+  const profile = PROFILE[s.type] ?? null;
+  let t = buildTrack(points.map(([lon, lat, , ms]) => [lon, lat, ms]), { kind: 'health', profile: profile ?? 'foot', name: '' });
+  if (!t) throw new Error('leer');
+  if (!profile) t = guessProfile(t);
+  return withValues({ ...t, id: healthTrackId(t.start, s.id), name: s.title || nameFor(s.type, t), source: { health: s.id, app: s.app, type: s.type } }, s.end);
 }
 
 /* ── Messwerte: Puls, Frequenz, Leistung je Punkt des Wegs ────────────────── */
@@ -308,7 +320,7 @@ let remoteBusy = false;
 export const healthSyncing = () => !!running || remoteBusy;
 if (!inSw) {
   addEventListener('wmap:health-progress', (e) => { if (e.detail?.remote) remoteBusy = true; });
-  addEventListener('wmap:health', (e) => { if (e.detail?.remote) remoteBusy = false; });
+  addEventListener('wmap:health', (e) => { if (e.detail?.remote && !e.detail.partial) remoteBusy = false; });
 }
 
 /** Seite: den Abgleich dem Service Worker geben (js/sw/sync.js) – ohne ihn hier */
@@ -329,8 +341,12 @@ async function runSync({ quiet = false, onProgress } = {}) {
     const { sessions } = await call('sessions', { days: 3650 });
     const known = await knownHealthIds();
     const fresh = sessions.filter((s) => !noRoute(s) && !known.has(s.id)).sort((a, b) => b.start - a.start);
-    const r = await importHealth(fresh, { onProgress, ask: !quiet });
+    // Alle sofort zeigen, die Strecken folgen eine nach der anderen. Was erst eine Freigabe braucht, nur auf Knopfdruck
+    const rows = fresh.filter((s) => !quiet || s.route !== 'consent');
+    await incoming.set('health', rows.map((s) => ({ key: `health:${s.id}`, name: s.title || typeName(s.type), start: s.start, end: s.end, sport: s.type, session: { id: s.id, type: s.type, title: s.title ?? null, app: s.app, start: s.start, end: s.end } })));
+    const r = await importHealth(fresh, { onProgress, ask: !quiet }).finally(() => incoming.set('health', []));
     await fillHealthTypes(sessions);
+    if (r.added) dispatchEvent(new CustomEvent('wmap:health', { detail: { ...r, partial: true } }));
     const values = await fillHealthValues();
     local.set(LAST, { at: Date.now(), added: r.added, denied: r.denied, error: null });
     dispatchEvent(new CustomEvent('wmap:health', { detail: r }));

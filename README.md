@@ -1078,10 +1078,13 @@ Die ersten zwei:
   - Aufgezeichnet: im Kopf zwischen ← und ✕ das Symbol der Art und der
     **Name als Feld** (antippen und ändern, Enter oder Verlassen speichert;
     geteilte und geöffnete nur lesen – `header()` in `js/ui/map-page.js`),
-    darunter die **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist),
+    darunter Datum, Uhrzeit, Art, Herkunft und Tags, die **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %),
     Puls, Höhe oder einfarbig, gemerkt in `wmap.trackColor`, mit Anfangs- und Endwert (`js/data/track-color.js`),
-    Datum und Uhrzeit, die Zeit in Bewegung und klein dahinter die mit Pausen, Strecke, Ø min/km und Ø km/h ebenso
-    („5:33 / 6:38“), max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und Leistung (aus GPX oder Health Connect).
+    die Zeit in Bewegung und klein dahinter die mit Pausen. In schmalen **Kacheln**: Strecke, Ø min/km und Ø km/h ebenso
+    („5:33 / 6:38“), max. km/h, Anstieg, Ø/max. Puls, Leistung (aus GPX oder Health Connect) und je nach Art die
+    Schritte (zu Fuß), Schläge (Rudern, Paddeln) oder Züge (Schwimmen) insgesamt – aus Frequenz mal Zeit gerechnet,
+    `cadStat` in `js/data/track-look.js` –, beim Rad die Ø Trittfrequenz, bei Ski und Snowboard die Abfahrt.
+    Danach Verlauf, Runden und „Mit n Touren vergleichen“. Auf der Karte sind alle anderen Touren blassgrau.
     Unten vier Knöpfe (Navigieren, Teilen, Zuschneiden, Mehr), alles Weitere unter „Mehr“.
     **Pause** heißt überall: langsamer als 0,5 m/s oder zwei Minuten ohne Punkt (`isMoving` in `js/data/track-stats.js`).
     **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): drei Reiter am selben Arbeitsstand. *Enden* schneidet
@@ -1168,9 +1171,9 @@ Die ersten zwei:
     kräftig, die anderen blass; ein Wechsel ist ein neuer Eintrag im Verlauf,
     Zurück führt zur vorigen. Auf der Karte auch **Doppelklick** auf eine
     andere Linie (am Handy: erster Tipp hebt hervor, zweiter wechselt).
-    **Keine Farbe je Tour:** auf der Karte die aktuelle in der Farbe ihrer
-    Art, die anderen grau, die unter der Maus dunkelgrau; im Verlauf gehört
-    die Farbe der Größe.
+    **Keine Farbe je Tour:** auf der Karte die aktuelle blau, die anderen
+    grau, die angetippte bzw. unter der Maus orange, alle nicht verglichenen
+    gar nicht; im Verlauf gehört die Farbe der Größe.
     **Kacheln** zur aktuellen:
     zum vorigen Mal, zu den letzten 5, zum Durchschnitt, zum besten bzw.
     schlechtesten (umschaltbar, gemerkt) – groß der Wert, darunter in einer
@@ -1508,13 +1511,14 @@ unten in Meine Touren verweisen dorthin). Zwei Teile, je mit letztem
 Abgleich, Fehler (rot, auch auf der Kachel) und **Automatisch**: aus / beim
 Öffnen von WMap / beim Öffnen und alle 30 Minuten (`js/data/auto-sync.js`).
 
-**Knöpfe der Ordner-Kachel:**
+**Knöpfe der Kachel für Ordner und Cloud:**
 
 | Zustand | Knöpfe |
 |---|---|
-| kein Ordner | **Ordner synchronisieren** · Aus Ordner importieren · Exportieren (ZIP) |
+| nichts verbunden | „Wo liegen deine Touren?“: **Ordner auf diesem Gerät** oder **Cloud** · Aus Ordner importieren · Exportieren (ZIP) |
 | Ordner verbunden | Jetzt abgleichen · Ordner ändern · Exportieren (ZIP) · Trennen – dazu „Synchronisiert mit *Name*“ |
-| Firefox, Safari | Aus Ordner importieren · Exportieren (ZIP) |
+| Cloud verbunden | dieselben, dazu Zugangsdaten (neues Passwort: alles Gemerkte gilt weiter) |
+| Firefox, Safari | wie oben, „Ordner auf diesem Gerät“ ist gesperrt |
 
 Darunter „Export als ZIP wieder einspielen: ZIP wählen“ (nicht bei
 verbundenem Ordner – der hat ja schon alles).
@@ -1558,6 +1562,16 @@ und ohne Server.
   lässt, sieht sie auf der Seite mit „Aufräumen …“. So räumt WMap keinen
   Ordner ungefragt leer, der noch anderes enthält. Die Plugins listen dafür
   alle Dateien (`list { all }`).
+- **Viele neue Touren: sofort zu sehen** (`js/data/incoming.js`). Aus der Liste des Ordners (Dateiname, Datum) stehen
+  neue Dateien gleich unter „Aufgezeichnete Touren“, bevor eine davon gelesen ist – ebenso Trainings aus Health Connect,
+  deren Liste Name, Zeit und Art nennt. Eingelesen wird danach im Service Worker, eine nach der anderen; Puls und
+  Frequenz aus Health Connect zuletzt. Tippt man vorher auf eine, holt die Seite genau diese (`folder.peek`,
+  `peekHealth`) und wechselt von selbst auf die fertige. Ab zehn neuen Dateien fragt WMap sofort („Alle übernehmen“,
+  `wmap:folder-many`); die Antwort gilt für den laufenden Abgleich (`folder.decideNow`), so wird jede Datei nur einmal
+  gelesen. „Meine Touren“ sieht beim Öffnen auch kurz nach dem letzten Abgleich nach, ob etwas Neues daliegt.
+- **GPX lesen** (`parseGpx`): Die Punkte kommen direkt aus dem Text (`readPoints`), nur der Rest geht durch den
+  XML-Leser. Der ist im Browser der `DOMParser`, den es im Service Worker nicht gibt – dort `js/core/xml.js`. Ungewöhnlich
+  aufgebaute Dateien (Präfixe, CDATA) liest weiter ganz der XML-Leser. FIT liest `js/data/fit.js` direkt aus den Bytes.
 - **Neue Dateien: erst fragen.** Eine Datei ohne WMap-Kennung, die kein Gerät
   kennt (Export der Uhr, Garmin, Komoot …), fasst der Abgleich nicht an – sie
   steht in `inbox`, und die Seite fragt beim Start (`js/ui/folder-inbox.js`)
@@ -1779,13 +1793,32 @@ und ohne Server.
     Ordnerdialog. Die App liest und schreibt nur in diesem Ordner.
   - **Chrome und Edge** (File System Access API); der Browser fragt nach
     einem Neustart ggf. erneut („Erlauben und abgleichen“).
-  - **Firefox, Safari:** kein fester Ordner – nur importieren und
-    exportieren.
+  - **Firefox, Safari:** kein fester Ordner – nur eine Cloud,
+    importieren und exportieren.
 - **Aus Ordner importieren** (`importFolder`): liest einen Ordner einmal ein,
   ohne ihn zu verbinden – in der App über das Plugin (eigener Platz
   `import`, danach wieder freigegeben), im Browser über die Ordnerauswahl.
   Liegt eine `wmap-sicherung.json` darin (ausgepackter Export), kommt alles
   daraus, sonst die GPX-Dateien (Doppelte werden erkannt).
+
+### Cloud (Nextcloud, HiDrive, WebDAV)
+
+Statt eines Ordners auf dem Gerät: Der Ordner liegt in der Cloud, WMap gleicht ihn selbst ab – mit denselben Dateien
+und denselben Regeln wie oben, auch in Firefox und Safari. Je Gerät ist entweder ein Ordner oder eine Cloud verbunden.
+
+- **Verbinden** (`js/ui/cloud-connect.js`): Anbieter, Adresse, Nutzername, Passwort, Ordner. Bei Nextcloud genügt die
+  Adresse aus dem Browser, den WebDAV-Pfad ergänzt WMap; bei HiDrive steht sie fest. Den Ordner sucht man in der Cloud
+  aus oder legt ihn an. Ganz oben geht nicht, sonst räumte WMap in der ganzen Cloud auf.
+- **Zugang** (`js/data/cloud.js`): dieselbe Schnittstelle wie die Ordner in `data/folder.js`. Bei Nextcloud ändert sich
+  mit jeder Datei das ETag aller Ordner darüber, Unverändertes sieht WMap darum höchstens einmal je Stunde an.
+- **Nichts geht verloren:** Fehlt beim Auflisten ein Unterordner, bricht der Abgleich ab, statt Dateien für gelöscht zu
+  halten. Überschrieben wird nur die Fassung, die aufgelistet wurde; war ein anderes Gerät schneller, läuft der Abgleich
+  noch einmal mit dessen Stand. Gelöschtes kommt nach `.wmap/Papierkorb/` und geht nach 30 Tagen.
+- **Server** (`bEnd/webdav.php`): Browser dürfen eine Cloud nicht direkt ansprechen (CORS), darum reicht der WMap-Server
+  die Anfragen durch, auch für die App. Er speichert und protokolliert weder Zugangsdaten noch Dateien. Nur https auf
+  dem normalen Port, keine Ziele im privaten Netz (ein NAS nur mit öffentlicher Adresse), höchstens 30 MB je Datei,
+  1500 Anfragen und acht abgelehnte Anmeldungen je Minute und Absender.
+- Das Passwort steht in der Datenbank dieses Geräts, nicht im Export (ZIP) und nicht in `settings.json`.
 
 ### Health Connect (Android-App)
 
@@ -2153,7 +2186,10 @@ Was die Karte betrifft (Datensparmodus), gilt beim nächsten Öffnen der Karte.
   nächsten Start wieder). Nach „Aktualisieren“ gehen die Knöpfe weg, es zeigt
   Ladebalken und Prozent (der Service Worker meldet „update-progress“; lädt er
   schon im Hintergrund, steht der Balken gleich dort), danach lädt die Seite
-  neu und zeigt alles Neue seit der zuletzt gesehenen Version. Ausgelassene
+  neu und zeigt, was neu ist: alle Versionen seit der zuletzt gesehenen. Im Hinweis selbst stehen nur die drei
+  wichtigsten Überschriften (reihum aus jeder Version die oberste) und „und n weitere“ zum Aufklappen für die übrigen
+  Neuerungen und Fixes, vom Server geholt, in der Sprache der App.
+  Gefragt wird je Seite nur einmal, auch wenn Karte, Leiste und Menü zugleich nachsehen. Ausgelassene
   Versionen werden übersprungen. Während Navigation oder Aufzeichnung fragt es
   nicht; scheitert das Laden, bleibt alles, wie es ist, und die Knöpfe kommen
   wieder. Von selbst neu lädt die Seite nur bei einer neuen Fassung derselben
@@ -2214,6 +2250,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
 | Geplante Touren | localStorage `wmap.tours` | nur per Ordner, GPX, Link, Veröffentlichen |
 | Eigene Ebenen, Plugins, Zugangsdaten | IndexedDB / layers | nur „Als Plugin“ |
 | Verbundener Ordner | IndexedDB / kv | nein |
+| Zugang zur Cloud (Adresse, Nutzername, Passwort) | IndexedDB / kv | bei jedem Abgleich über den WMap-Server zur Cloud, dort nicht gespeichert |
 | Aktive Erweiterungen | IndexedDB / kv „extensions“ | nein (der Code kommt vom Anbieter) |
 | Gemerkte Verbindungen, Zuhause/Arbeit, Lesezeichen mit Listen | localStorage `wmap.saved` | nur per Ordner (`Bus & Bahn/`, `Lesezeichen.json`) oder geteilte Liste |
 | Einstellungen (Auswahl) | localStorage `wmap.*` | nur per Ordner (`settings.json`) |
@@ -2540,6 +2577,7 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
 
 ## Entwicklung
 
+- **Regeln** für Features und Release-Texte: [`docs/regeln/`](docs/regeln/README.md).
 - Kein Build-Schritt: ES-Module direkt im Browser, UI-Bausteine aus
   `libs/wuefl-libs` (Verweis aufs Nachbarprojekt, nicht in Git).
 - **Ordner in `js/`** – nach Art gruppiert:
@@ -2625,7 +2663,24 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   | `minAppVersion` | kleinste Version der **App selbst** (Tauri-Teil: Rust, Kotlin, Plugins, Rechte). Ist die installierte App älter: gesperrt mit „WMap-App aktualisieren“ – sichern (in den Ordner bzw. als ZIP), dann Play Store bzw. wuefl.de. Im Browser gilt es nicht (`src-tauri/README.md`) |
   | `changelog[].appVersion` | die **App** (Tauri-Teil), die zu dieser Version gehört – steht an jedem Eintrag, es gilt die des neuesten. Ist die installierte App älter: Hinweis „Neue Version der WMap-App“ mit Link zum Play Store bzw. zu wuefl.de („Später“ geht) – und die neue Oberfläche kommt so lange nicht: Der Service Worker fragt vor dem Laden die offene Seite nach der App-Version und lädt sie in einer älteren App nicht (`sw-app.js` `appTooOld`). Die neue App muss deshalb vor der Web-App zu haben sein |
 
-  **Neue Version:** oben im `changelog` eintragen, dann
+  **Neuerungen** stehen je Version (ab 2.1.0) in `news/<Version>/`, in allen Sprachen und zwei Fassungen. Regeln und
+  Vorlagen: [`docs/regeln/release-text.md`](docs/regeln/release-text.md).
+
+  | Datei | Fassung |
+  |---|---|
+  | `de.md`, `en.md` … und Bilder | ausführlich, von Hand geschrieben: `news/index.html?v=<Version>&lang=<Sprache>` zeigt das Markdown als Seite; der Verweis darauf steht in der App über der kurzen Fassung |
+  | `short.json` | kurz, erzeugt von `version.py` (Titel, erster Absatz, Fixes): im Hinweis auf das Update nur die drei wichtigsten Titel, nach dem Update und unter „Was es in WMap gibt“ alles |
+
+  In breiten Fenstern steht links der Inhalt der Version (Neuerungen und Fixes, mit Sprungmarken `#neu-1`, `#fix-1`).
+  Die Seite bindet nichts von der App ein, damit sie auch aus einer älteren Fassung heraus passt, und geht auch direkt im
+  Browser. Alles kommt vom Server und ist so schon vor dem Update zu lesen. Fehlt eine Sprache, gilt Englisch. `version.py`
+  prüft, ob jede Sprache und jedes Bild da ist und die Sprachen zusammenpassen, und schreibt die deutsche
+  Kurzfassung (`changes`) nach `messages.json` – für den GitHub-Release und ohne Netz. Fassungen bis 3.2.1 können das nicht: 3.1.1 bis
+  3.2.1 gibt `appdata/messages.php` dieselben Überschriften als Nachricht mit „Jetzt aktualisieren“, übersprungene Versionen mitgezählt
+  (alle Sprachen, CSS zeigt die eingestellte). Bis 3.1.0 kommt der alte Hinweis ohne Neuerungen, sie stehen gleich nach dem Update.
+  Beim Hochladen müssen die `.md` in `news/` mit.
+
+  **Neue Version:** oben im `changelog` eintragen (ohne `changes`), dazu den Ordner `news/<Version>/`, dann
   `python3 appdata/version.py` – trägt die Nummer in `js/core/config.js`,
   `src-tauri/tauri.conf.json`, `Cargo.toml` und `Cargo.lock` ein und
   schreibt `appdata/sw-files.json` (Version, Hashwert, Prüfwerte) und den Stand in `sw-app.js` neu

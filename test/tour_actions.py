@@ -44,7 +44,7 @@ with Browser(width=1300, height=900) as b:
     b.open('wege.html?id=act1', wait=5)
     actions = b.js("return ['.weg-actions > .button', '.weg-more button'].map((s) => [...document.querySelectorAll(s)].map((x) => x.textContent.trim().replace(/^\\S+\\s+/, '')))")
     print('Knöpfe:', actions)
-    checks = {'1. vier Knöpfe, der Rest unter „Mehr“': actions == [['Navigieren', 'Teilen', 'Zuschneiden', 'Mehr'], ['Art, Farbe und Anzeige', 'Als Planung öffnen', 'Mit anderer Tour vergleichen', 'Herunterladen (GPX, FIT)', 'Löschen']]}
+    checks = {'1. fünf Knöpfe, der Rest unter „Mehr“': actions == [['Navigieren', 'Teilen', 'Zuschneiden', 'Ans Auto', 'Mehr'], ['Art, Farbe und Anzeige', 'Als Planung öffnen', 'Mit anderer Tour vergleichen', 'Herunterladen (GPX, FIT)', 'Löschen']]}
 
     # ── 2. Teilen ──
     # Herunterladen: Auswahl GPX oder FIT
@@ -73,7 +73,7 @@ with Browser(width=1300, height=900) as b:
     again = call(b, "const { tracks } = await import('./js/data/tracks.js'); return (await tracks.all()).length;")
     print('gespeichert:', kept, 'noch einmal:', again)
     checks['3. „Bei mir speichern“: einmal unter Aufgezeichnete Touren, mit Puls'] = len(kept) == 1 and kept[0][0] == 'Feierabendrunde' and kept[0][2] and kept[0][4] and again == 1
-    b.d.get(bare[0]['url']); time.sleep(5)
+    b.d.get(bare[0]['url']); b.wait("return document.querySelectorAll('.elevation .dg_item').length > 1", 25)
     nohr = b.js("return [...document.querySelectorAll('.elevation .dg_item')].map((c) => c.innerText.trim().replace(/^\\S+\\s+/, ''))")
     print('ohne Puls geteilt:', nohr)
     checks['2. ohne Haken bei Puls: der Link enthält ihn nicht'] = 'Puls' not in nohr and 'Tempo' in nohr

@@ -199,7 +199,7 @@ with Browser(width=420, height=900) as b:
         and r['secondReads'] < 40 and r['count'] == 60 and r['done'] and r['pendingAfter'] is False \
         and r['busyText'] and '%' in r['busyText'] and not r['backupSection'] and r['idle'] == [False, True] \
         and r['withFolder'] == ['Jetzt abgleichen', 'Ordner ändern', 'Exportieren (ZIP)', 'Trennen'] \
-        and r['without'] == ['Ordner synchronisieren', 'Aus Ordner importieren', 'Exportieren (ZIP)']
+        and r['without'] == ['Aus Ordner importieren', 'Exportieren (ZIP)']
     print('Abgleich stimmt:', ok)
     if not ok:
         b.errors.append(('abgleich', 'Ergebnis falsch'))

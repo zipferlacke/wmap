@@ -1179,11 +1179,8 @@
         "tidy": "Tidy up …"
       },
       "title": "Folder",
-      "unsupported": "Permanent syncing works in the <strong>WMap app</strong> (Android, Linux, macOS, Windows) and in Chrome or Edge. Here you can import once or export everything as a ZIP.",
       "connecting": "Connecting folder …",
       "importing": "Importing …",
-      "none": "No folder synced. Choose a folder that your sync program keeps in step (Nextcloud, Proton Drive, Google Drive, Syncthing …) – then all your devices have the same tours, tracks, connections, bookmarks and settings.",
-      "connect": "Sync a folder",
       "connected": "Synced with <strong>{name}</strong>",
       "permission": "The browser needs your permission for the folder again.",
       "pending": "The last sync was interrupted – it will continue the next time a page is opened.",
@@ -1403,8 +1400,71 @@
         },
         "move": "To “Unknown files”",
         "keep": "Leave them"
+      },
+      "many": {
+        "text": "{n} new tours are in the folder and already in the list. WMap reads them in the background.",
+        "each": "Choose individually"
       }
-    }
+    },
+    "where": {
+      "title": "Where are your tours kept?",
+      "local": {
+        "title": "Folder on this device",
+        "text": "Including one that your sync app keeps up to date (Syncthing, Google Drive …)",
+        "unsupported": "Works in the WMap app and in Chrome or Edge, not in this browser"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · also works in the browser"
+      }
+    },
+    "cloud": {
+      "other": "Other WebDAV service",
+      "title": "Connect cloud",
+      "login": "Login details",
+      "provider": "Provider",
+      "server": "Address",
+      "user": "User name",
+      "password": "Password or app password",
+      "show_password": "Show password",
+      "app_password": "For Nextcloud, an app password is best: create one there under Settings → Security. With two-factor login it is the only way.",
+      "folder": "Folder",
+      "privacy": "The password is saved only on this device. Requests, including the password, go through the WMap server, which only passes them on and keeps nothing.",
+      "connect": "Connect",
+      "checking": "Connecting …",
+      "fill_in": "Please fill in all fields",
+      "pick": {
+        "title": "Choose folder",
+        "take": "Use this folder",
+        "create": "New folder",
+        "create_button": "Create",
+        "loading": "Reading folders …",
+        "empty": "No subfolders"
+      },
+      "error": {
+        "bad_request": "The request to the WMap server failed",
+        "https": "The address must start with https://",
+        "address": "WMap can’t use this address",
+        "private": "This address only exists in a private network. The WMap server can’t reach it.",
+        "not_found_server": "This address does not exist",
+        "offline": "The cloud can’t be reached right now",
+        "denied": "The cloud rejected the user name or password",
+        "readonly": "You are not allowed to save in this folder",
+        "missing": "This does not exist in the cloud (any more)",
+        "no_parent": "The folder is missing in the cloud",
+        "exists": "This already exists in the cloud",
+        "changed": "Another device is changing the same thing. WMap will try again at the next sync.",
+        "locked": "The file is currently locked in the cloud",
+        "full": "The cloud is full",
+        "large": "The file is larger than 30 MB",
+        "maintenance": "The cloud is under maintenance",
+        "too_many": "Too many requests, please wait a minute",
+        "too_many_folders": "The folder has more than 400 subfolders. Use one just for WMap.",
+        "status": "The cloud answered with an error ({status})",
+        "answer": "There is no WebDAV cloud at this address"
+      }
+    },
+    "note_cloud": "Your tours are on your devices and in your cloud. The WMap server only passes them on during sync and stores nothing. Deleted files stay there for 30 days in the folder “.wmap/Papierkorb”."
   },
   "wege": {
     "page_title": "My tours – WMap",
@@ -1742,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Avg. power",
       "down": "Descent",
-      "moving_pauses": "moving / with breaks"
+      "moving_pauses": "moving / with breaks",
+      "sum": {
+        "step": "Steps",
+        "stroke": "Strokes",
+        "swim": "Strokes"
+      },
+      "run_down": "Downhill"
     },
     "look": {
       "title": "Type, colour and display",
@@ -1847,10 +1913,6 @@
       "grade": "Gradient",
       "plain": "Plain",
       "bpm": "{v} bpm",
-      "flat": "Flat (under 3 %)",
-      "up": "Uphill",
-      "steep": "Steep (12 % and up)",
-      "down": "Downhill",
       "on_map": "Line colour on the map"
     },
     "edit": {
@@ -1944,6 +2006,14 @@
         "two": "Make {n} tours",
         "save": "Save"
       }
+    },
+    "incoming": {
+      "reading": "being read in",
+      "waiting": "waiting for your decision",
+      "sum": " · {n} being read in",
+      "note": "WMap is reading in this tour.",
+      "take": "Add to WMap",
+      "failed": "“{name}” can’t be opened right now: {error}"
     }
   },
   "entdecken": {
@@ -5075,19 +5145,24 @@
     "changelog": {
       "all": "What’s in WMap",
       "one": "New in WMap {version}",
-      "since": "New since version {version}"
+      "since": "New since version {version}",
+      "new": "New",
+      "fixed": "Fixes",
+      "page": "In detail with pictures"
     },
     "update": {
       "button": "Update",
       "forced_title": "Update required",
       "title": "New version available",
       "forced_text": "This version of WMap ({version}) no longer works as it is – please update, it only takes a moment.",
-      "text": "WMap {version} is here. Update now? Afterwards you’ll see what’s new.",
-      "loading": "Loading WMap {version}. Afterwards you’ll see what’s new.",
+      "text": "WMap {version} is here. Update now?",
+      "loading": "WMap {version} is loading.",
       "moment": "One moment …",
       "percent": "{pct}%",
       "failed": "Loading didn’t work. Your version stays as it is.",
-      "unavailable": "Update not available yet: it is not complete on the server. Your version stays as it is – please try again later."
+      "unavailable": "Update not available yet: it is not complete on the server. Your version stays as it is – please try again later.",
+      "more": "and {n} more",
+      "details": "In detail with pictures after updating"
     },
     "app": {
       "title": "New version of the WMap app",
@@ -5103,65 +5178,6 @@
       "text": "To show how many people use WMap and which services are needed how often, WMap sends an anonymous message to the WMap server once a day: that the app was open today and how often it asked each service. No ID, no location, no search terms. You can change this at any time under <strong>Settings → Data</strong>.",
       "allow": "Allow",
       "deny": "Don’t send"
-    },
-    "changes": {
-      "3.2.1": [
-        "Fix: Folder sync got stuck when the device didn’t respond for a file – disconnecting and changing the folder now work anyway, and WMap names the file",
-        "Recorded tours tidied up: time, pace and laps show the moving value with the value including breaks in small print, and only four buttons remain – the rest is under “More”",
-        "Laps also every 10 km, by time (5 minutes to 1 hour) and with columns you choose",
-        "New trimming: cut the ends, remove sections from the middle and delete GPS outliers – all together, to the exact point, each step reversible",
-        "Fix: the chart tooltip did not always show all curves and stayed open after tapping",
-        "Planned tours have a new overview: distance, time, ascent and descent, the surface in the elevation chart and way types; colour the line by gradient, elevation, surface or way type",
-        "Starting a tour: choose how you travel – a hike can also be ridden and recorded as a bike tour",
-        "Tour planner tidied up: it asks how you want to start and puts planned, recorded and known tours or GPX files in the background or loads them for editing; the tools are now on the map",
-        "Discover: places along the way with photos, in the list and on the map",
-        "“Send to car” is now as large as “Start”, plus a button in every tour’s overview (when connected to Android Auto); the overview fits on one phone screen",
-        "Choosing tours: put as many as you like in the background and pick one to edit at the same time, across all tabs. How long daylight lasts is now shown when you start the tour",
-        "Tour planner: “Redo” next to “Undo”. Mountain bike and gravel now have a bicycle icon"
-      ],
-      "3.2.0": [
-        "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
-        "Addresses appear instantly when you press on a house – straight from the map, without waiting",
-        "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
-        "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)",
-        "Charging stations: “50 kW and up” filter; power and free charge points now also along the route and in the car; one tap from petrol stations to charging stations",
-        "Road closures and roadworks off the motorway: as a map layer and along your route with “Avoid” – for large parts of Germany, the Netherlands, Belgium, Luxembourg, France, Finland and Lithuania",
-        "Walking and cycling: a note if you would arrive after sunset; the tour planner shows when to start at the latest",
-        "Android Auto: your first bookmarks are now right in the search and lead to the route with one tap, even if the map in the car reloaded in between",
-        "Fuel prices at petrol stations now also in France and Austria",
-        "My tours: the filter shows “All types” again, and tracks without a type (“GPX”) can be filtered",
-        "Trim recorded tours: cut off the start and end, split, join two tracks and remove GPS jumps; the original can be restored",
-        "Colour a tour’s line by speed, gradient, heart rate or elevation, with real values in the legend",
-        "Discover now shows duration, ascent, elevation profile, unpaved share, parking and stop near the start and whether you have walked the route before – with “Start” and “Save”",
-        "Tour planner: “Suggest a loop” finds three round trips of the length you want, on foot, by bike or car",
-        "Fuel prices now also in Spain, Italy, Slovenia, Iceland and Mexico, no sign-up needed",
-        "Menus right in the app: “Menu” sits next to “Website” on the place and opens its own panel with search and sections, as wide as you like on a computer",
-        "Free photos of sights, squares and hiking trails, with author and licence",
-        "Restaurants, shops, hotels and museums show photos from their own website, full size to flick through; the overview lists all data sources with licences",
-        "Places are clearer: Route, Share and Save are right there, everything else is behind the arrow. If opening hours or the menu (as a link) are missing, you can add or suggest them right there",
-        "Change opening hours in their own dialog, including single holidays, time off and short-notice changes – every year or just this time. The place shows such days up to two months ahead",
-        "Menus as PDF (experimental): WMap reads the dishes with sections and search, with the original alongside, and shows how old the menu is. Large menus open in the app too, and with several branches the right one comes first. If the menu is only an image, WMap recognises the text on your device",
-        "Fix: In a tour’s chart the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways",
-        "Fix: “Update” sometimes stopped with “Loading didn’t work”, although the new version was ready"
-      ],
-      "3.1.1": [
-        "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",
-        "Germany only: charging stations with availability – power per connector and “x of y free”",
-        "Units and time format: kilometres or miles, 24-hour or 12-hour – in the welcome dialog and under Settings → Appearance, preset to match your device’s country",
-        "Android Auto: menus and messages in the app’s language – with the next update of the app",
-        "Scale bar at the bottom right of the map, visible while zooming",
-        "Long-press on a house: the address is shown as the title instead of “Point on the map”",
-        "Fix: the map opens again where you last moved it – also with a folder shared between several devices",
-        "Fix: tours deleted in the folder are no longer written back by another device",
-        "Fix: the welcome text was missing on first start",
-        "Fix: after an update, some texts were sometimes missing (e.g. in the settings) or the map stayed blank. An update is now only applied once all files have been loaded completely and match"
-      ],
-      "3.1.0": [
-        "WMap is now available in German, English, French, Polish, Swedish, Norwegian and Danish – right from the start in your device’s language. Language and colour scheme can be chosen straight in the welcome screen",
-        "Better search: if the search service doesn’t answer, WMap keeps searching via other servers. Routes and timetables also switch on their own when a server fails",
-        "Anonymous usage statistics: once a day, without ID, location or search terms – can be switched off under Settings → Data",
-        "Search, routes and timetables can now switch between several servers on their own when one fails"
-      ]
     }
   },
   "record": {

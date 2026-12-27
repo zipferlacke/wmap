@@ -511,10 +511,36 @@ export function defaultName(profile, when = Date.now(), word = null) {
 
 /* ── GPX ──────────────────────────────────────────────────────────────────── */
 
+const POINT = /<(trkpt|rtept)\b([^>]*?)(?:\/>|>([\s\S]*?)<\/\1\s*>)/g;
+const lonOf = /\blon\s*=\s*["']([^"']*)/, latOf = /\blat\s*=\s*["']([^"']*)/, timeOf = /<time>([^<]*)</;
+const hrOf = /<(?:[\w.-]+:)?hr>([^<]*)</, cadOf = /<(?:[\w.-]+:)?cad>([^<]*)</, powOf = /<(?:[\w.-]+:)?power>([^<]*)</;
+/**
+ * Punkte gleich aus dem Text lesen: Eine Stunde Aufzeichnung hat Tausende, und der XML-Leser legt für jeden mehrere
+ * Objekte an – das war fast die ganze Zeit beim Einlesen. → { rest: Text ohne die Punkte (Kopf, Name, Art …),
+ * points: je <trk>/<rte> [[lon, lat, ms|NaN, Puls, Frequenz, Leistung], …] }, null bei ungewöhnlichem Aufbau
+ */
+function readPoints(text) {
+  if (/<[\w.-]+:(?:trk|rte|trkpt|rtept)\b/.test(text) || text.includes('<![CDATA[')) return null;
+  const plain = text.includes('<!--') ? text.replace(/<!--[\s\S]*?-->/g, '') : text;
+  const starts = [...plain.matchAll(/<(?:trk|rte)(?=[\s>])/g)].map((m) => m.index);
+  const points = starts.map(() => []);
+  const val = (re, body) => (body ? Number(re.exec(body)?.[1]) || 0 : 0);
+  let k = 0;
+  const rest = plain.replace(POINT, (all, _name, attrs, body, at) => {
+    while (k + 1 < starts.length && starts[k + 1] < at) k += 1;
+    if (!starts.length || starts[k] > at) return '';
+    const lon = lonOf.exec(attrs), lat = latOf.exec(attrs);
+    points[k].push([+(lon?.[1] ?? 0), +(lat?.[1] ?? 0), Date.parse(body ? timeOf.exec(body)?.[1]?.trim() ?? '' : ''), val(hrOf, body), val(cadOf, body), val(powOf, body)]);
+    return '';
+  });
+  return { rest, points };
+}
+
 /** GPX-Datei → Wege (Tracks mit Zeit; Routen ohne Zeit gehen auch). Ohne `profile` gilt der
  *  Typ aus der Datei (<type>) – oder er wird am Tempo erkannt. */
-export function parseGpx(text, profile = null) {
-  const doc = parseXml(text);
+export function parseGpx(text, profile = null, fast = true) {
+  const quick = fast ? readPoints(text) : null;
+  const doc = parseXml(quick ? quick.rest : text);
   if (doc.querySelector('parsererror')) throw new Error(t('import.error.no_gpx'));
   const out = [];
   const fileName = doc.querySelector('metadata > name')?.textContent?.trim();
@@ -524,11 +550,15 @@ export function parseGpx(text, profile = null) {
   const own = [...(doc.querySelector('metadata > extensions')?.children ?? [])].find((e) => e.localName === 'track');
   const num = (k) => (own?.hasAttribute(k) && Number.isFinite(Number(own.getAttribute(k))) ? Number(own.getAttribute(k)) : null);
   const description = doc.querySelector('metadata > desc')?.textContent?.trim() ?? '';
-  for (const trk of doc.querySelectorAll('trk, rte')) {
-    const pts = [...trk.querySelectorAll('trkpt, rtept')];
+  for (const [nr, trk] of [...doc.querySelectorAll('trk, rte')].entries()) {
+    const pts = quick ? quick.points[nr] ?? [] : [...trk.querySelectorAll('trkpt, rtept')];
     if (pts.length < 2) continue;
     let fake = Date.parse(doc.querySelector('metadata > time')?.textContent ?? '') || Date.now();
-    const points = pts.map((p) => {
+    const points = quick ? pts.map((p) => {
+      fake += 1000;
+      if (!Number.isFinite(p[2])) p[2] = fake;
+      return p;
+    }).filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y)) : pts.map((p) => {
       const at = Date.parse(p.querySelector('time')?.textContent ?? '');
       fake += 1000;
       // Puls, Frequenz, Leistung aus Garmin-/Strava-Erweiterungen (gpxtpx:hr, ns3:cad, power …)
@@ -540,8 +570,9 @@ export function parseGpx(text, profile = null) {
     const type = trk.querySelector(':scope > type')?.textContent?.trim();
     // Von WMap geschrieben und noch mit denselben Punkten: so lassen, wie sie sind
     const keepAll = !!own && num('points') === points.length;
-    const t = buildTrack(points, { kind: 'gpx', profile: profile ?? (PROFILE_GROUP[type] ? type : 'foot'), name, keepAll });
-    let one = t && (profile || PROFILE_GROUP[type] ? t : guessProfile(t));
+    // Nicht `t` nennen: Das verdeckte die Texte, und Dateien ohne Namen ließen sich nicht einlesen
+    const built = buildTrack(points, { kind: 'gpx', profile: profile ?? (PROFILE_GROUP[type] ? type : 'foot'), name, keepAll });
+    let one = built && (profile || PROFILE_GROUP[type] ? built : guessProfile(built));
     if (!one) continue;
     // Fremde Datei, die ihre Art nennt (Garmin: running, cycling …): gilt als Art des Wegs
     const sport = SPORT_WORDS[String(type ?? '').toLowerCase()];

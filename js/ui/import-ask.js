@@ -50,13 +50,13 @@ export async function askAll({ title, text, later = t('common.cancel'), icon = '
 }
 
 /** Ordner: „250 neue Dateien … Übernehmen?“ → 'take' | 'each' | 'skip' | null (später) */
-export async function askNew({ title, text, later = t('common.later'), icon = 'drive_folder_upload', auto = false }) {
+export async function askNew({ title, text, later = t('common.later'), icon = 'drive_folder_upload', auto = false, each = null }) {
   const how = await ask({
     auto, icon, title, className: 'import-ask stacked',
     text: t('import.ask.new.text', { text }),
     buttons: [
       { value: 'take', label: t('import.ask.new.take'), icon: 'done_all', primary: true },
-      { value: 'each', label: t('import.ask.new.each'), icon: 'checklist' },
+      { value: 'each', label: each || t('import.ask.new.each'), icon: 'checklist' },
       { value: 'skip', label: t('import.ask.skip'), icon: 'block' },
       { value: 'no', label: later },
     ],
@@ -74,7 +74,8 @@ const km = (m) => { if (imperial()) return fmtDistance(m); const d = m < 9950 ? 
  * Haken { hr, cad, pow, marks }: was false ist, bleibt weg
  */
 export async function askNewFiles(items, opts = {}) {
-  const how = await askNew(opts);
+  // `each`: schon vorher „Auswählen“ getippt (ui/folder-inbox.js offerMany)
+  const how = opts.each ? 'each' : await askNew(opts);
   if (!how) return null;
   const out = { rest: how, files: new Map() };
   if (how !== 'each') return out;

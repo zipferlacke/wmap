@@ -12,16 +12,17 @@ import { offerDuplicates } from '../ui/duplicates-ask.js';
 import { autoHealthSync } from '../services/health.js';
 
 let started = false;
-export function autoSync() {
+/** `look`: auch kurz nach dem letzten Abgleich nachsehen, ob im Ordner etwas Neues liegt (Meine Touren) */
+export function autoSync({ look = false } = {}) {
   if (started) return;
   started = true;
   const run = async (periodic) => {
     // Gleicht der Service Worker ab (js/sw/sync.js), läuft es dort – ein Seitenwechsel bricht es nicht ab
     const { swSync, swCall } = await import('../core/sw-link.js');
-    if (await swSync()) await swCall('sync:auto', { periodic }).catch(() => null);
+    if (await swSync()) await swCall('sync:auto', { periodic, look: look && !periodic }).catch(() => null);
     else {
       await autoHealthSync({ periodic }).catch(() => null);
-      await autoFolderSync({ periodic }).catch(() => null);
+      await autoFolderSync({ periodic, look: look && !periodic }).catch(() => null);
     }
     // Lief gerade kein Abgleich (höchstens alle 5 Minuten): an noch offene neue Dateien erinnern
     if (!periodic) await folder.info().then((i) => offerInbox(i.inbox)).catch(() => null);

@@ -1179,11 +1179,8 @@
         "tidy": "Aufräumen …"
       },
       "title": "Ordner",
-      "unsupported": "Dauerhaft synchronisieren geht in der <strong>WMap-App</strong> (Android, Linux, macOS, Windows) und in Chrome bzw. Edge. Hier kannst du einmal importieren oder alles als ZIP exportieren.",
       "connecting": "Ordner wird verbunden …",
       "importing": "Importiere …",
-      "none": "Kein Ordner synchronisiert. Nimm einen Ordner, den dein Sync-Programm abgleicht (Nextcloud, Proton Drive, Google Drive, Syncthing …) – dann haben alle deine Geräte dieselben Touren, Wege, Verbindungen, Lesezeichen und Einstellungen.",
-      "connect": "Ordner synchronisieren",
       "connected": "Synchronisiert mit <strong>{name}</strong>",
       "permission": "Der Browser braucht wieder deine Erlaubnis für den Ordner.",
       "pending": "Der letzte Abgleich wurde unterbrochen – er läuft beim nächsten Öffnen einer Seite weiter.",
@@ -1403,8 +1400,71 @@
         },
         "move": "Nach „Unbekannte Dateien“",
         "keep": "Liegen lassen"
+      },
+      "many": {
+        "text": "{n} neue Touren liegen im Ordner und stehen schon in der Liste. WMap liest sie im Hintergrund ein.",
+        "each": "Einzeln auswählen"
       }
-    }
+    },
+    "where": {
+      "title": "Wo liegen deine Touren?",
+      "local": {
+        "title": "Ordner auf diesem Gerät",
+        "text": "Auch einer, den dein Sync-Programm abgleicht (Syncthing, Google Drive …)",
+        "unsupported": "Geht in der WMap-App und in Chrome oder Edge, nicht in diesem Browser"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · geht auch im Browser"
+      }
+    },
+    "cloud": {
+      "other": "Anderer WebDAV-Dienst",
+      "title": "Cloud verbinden",
+      "login": "Zugangsdaten",
+      "provider": "Anbieter",
+      "server": "Adresse",
+      "user": "Nutzername",
+      "password": "Passwort oder App-Passwort",
+      "show_password": "Passwort zeigen",
+      "app_password": "Bei Nextcloud am besten ein App-Passwort: dort unter Einstellungen → Sicherheit. Mit Anmeldung in zwei Schritten geht nur das.",
+      "folder": "Ordner",
+      "privacy": "Gespeichert wird das Passwort nur auf diesem Gerät. Die Anfragen laufen samt Passwort über den WMap-Server, der sie nur durchreicht und nichts davon behält.",
+      "connect": "Verbinden",
+      "checking": "Verbinde …",
+      "fill_in": "Bitte alle Felder ausfüllen",
+      "pick": {
+        "title": "Ordner auswählen",
+        "take": "Diesen Ordner nehmen",
+        "create": "Neuer Ordner",
+        "create_button": "Anlegen",
+        "loading": "Lese die Ordner …",
+        "empty": "Keine Unterordner"
+      },
+      "error": {
+        "bad_request": "Die Anfrage an den WMap-Server ging nicht",
+        "https": "Die Adresse muss mit https:// beginnen",
+        "address": "Mit dieser Adresse kommt WMap nicht zurecht",
+        "private": "Diese Adresse gibt es nur im eigenen Netz. Der WMap-Server erreicht sie nicht.",
+        "not_found_server": "Diese Adresse gibt es nicht",
+        "offline": "Die Cloud ist gerade nicht erreichbar",
+        "denied": "Die Cloud nimmt Nutzername oder Passwort nicht an",
+        "readonly": "In diesem Ordner darfst du nichts speichern",
+        "missing": "Das gibt es in der Cloud nicht (mehr)",
+        "no_parent": "Der Ordner fehlt in der Cloud",
+        "exists": "Das gibt es in der Cloud schon",
+        "changed": "Ein anderes Gerät ändert gerade dasselbe. WMap versucht es beim nächsten Abgleich wieder.",
+        "locked": "Die Datei ist in der Cloud gerade gesperrt",
+        "full": "Die Cloud ist voll",
+        "large": "Die Datei ist größer als 30 MB",
+        "maintenance": "Die Cloud wird gerade gewartet",
+        "too_many": "Zu viele Anfragen, bitte eine Minute warten",
+        "too_many_folders": "In dem Ordner sind mehr als 400 Unterordner. Nimm einen nur für WMap.",
+        "status": "Die Cloud antwortet mit einem Fehler ({status})",
+        "answer": "Unter dieser Adresse antwortet keine WebDAV-Cloud"
+      }
+    },
+    "note_cloud": "Deine Touren liegen auf deinen Geräten und in deiner Cloud. Der WMap-Server reicht sie beim Abgleich nur durch und speichert nichts. Gelöschte Dateien liegen dort noch 30 Tage im Ordner „.wmap/Papierkorb“."
   },
   "wege": {
     "page_title": "Meine Touren – WMap",
@@ -1742,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Ø Leistung",
       "down": "Abstieg",
-      "moving_pauses": "in Bewegung / mit Pausen"
+      "moving_pauses": "in Bewegung / mit Pausen",
+      "sum": {
+        "step": "Schritte",
+        "stroke": "Schläge",
+        "swim": "Züge"
+      },
+      "run_down": "Abfahrt"
     },
     "look": {
       "title": "Art, Farbe und Anzeige",
@@ -1847,10 +1913,6 @@
       "grade": "Steigung",
       "plain": "Einfarbig",
       "bpm": "{v} bpm",
-      "flat": "Flach (unter 3 %)",
-      "up": "Bergauf",
-      "steep": "Steil (ab 12 %)",
-      "down": "Bergab",
       "on_map": "Farbe der Linie auf der Karte"
     },
     "edit": {
@@ -1944,6 +2006,14 @@
         "two": "{n} Touren daraus machen",
         "save": "Speichern"
       }
+    },
+    "incoming": {
+      "reading": "wird eingelesen",
+      "waiting": "wartet auf deine Entscheidung",
+      "sum": " · {n} werden eingelesen",
+      "note": "WMap liest diese Tour gerade ein.",
+      "take": "Übernehmen",
+      "failed": "„{name}“ lässt sich gerade nicht öffnen: {error}"
     }
   },
   "entdecken": {
@@ -5001,19 +5071,24 @@
     "changelog": {
       "all": "Was es in WMap gibt",
       "one": "Neu in WMap {version}",
-      "since": "Neu seit Version {version}"
+      "since": "Neu seit Version {version}",
+      "new": "Neuerungen",
+      "fixed": "Behobene Fehler",
+      "page": "Ausführlich mit Bildern"
     },
     "update": {
       "button": "Aktualisieren",
       "forced_title": "Update nötig",
       "title": "Neue Version verfügbar",
       "forced_text": "Diese Version von WMap ({version}) funktioniert so nicht mehr – bitte aktualisieren, das dauert nur einen Moment.",
-      "text": "WMap {version} ist da. Jetzt aktualisieren? Danach siehst du, was neu ist.",
-      "loading": "WMap {version} wird geladen. Danach siehst du, was neu ist.",
+      "text": "WMap {version} ist da. Jetzt aktualisieren?",
+      "loading": "WMap {version} wird geladen.",
       "moment": "Einen Moment …",
       "percent": "{pct} %",
       "failed": "Das Laden hat nicht geklappt. Deine Version bleibt, wie sie ist.",
-      "unavailable": "Update noch nicht verfügbar: Auf dem Server ist es noch nicht vollständig. Deine Version bleibt, wie sie ist – bitte später noch einmal versuchen."
+      "unavailable": "Update noch nicht verfügbar: Auf dem Server ist es noch nicht vollständig. Deine Version bleibt, wie sie ist – bitte später noch einmal versuchen.",
+      "more": "und {n} weitere",
+      "details": "Ausführlich mit Bildern nach dem Aktualisieren"
     },
     "app": {
       "title": "Neue Version der WMap-App",

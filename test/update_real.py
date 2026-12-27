@@ -9,6 +9,8 @@ Fassung darf sich so nicht installieren (sw-app.js download: Prüfwerte); danach
 
 Die Fassungen liegen in ~/Dokumente/dev/web/wmap-updatetest (neben dem Projekt, vom PHP-Container ausgeliefert).
 """
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -44,6 +46,15 @@ def put(ref):
     else:
         subprocess.run(f'cd {REPO} && git archive {ref} | tar -x -C {T}', shell=True, check=True)
     subprocess.run(f'rsync -aL --exclude .git {REPO}/libs/wuefl-libs/ {T}/libs/wuefl-libs/', shell=True, check=True)
+    # wuefl-libs ist immer die heutige: Prüfwerte einer alten Fassung anpassen, sonst installiert sie sich nicht
+    # (früher stand in der Datei nur eine Liste ohne Prüfwerte)
+    path = T / 'appdata/sw-files.json'
+    listed = json.loads(path.read_text(encoding='utf-8'))
+    if ref != 'WORK' and isinstance(listed, dict) and isinstance(listed.get('files'), dict):
+        for f, old in listed['files'].items():
+            if old and f.startswith('libs/wuefl-libs/') and (T / f).is_file():
+                listed['files'][f] = hashlib.sha256((T / f).read_bytes()).hexdigest()[:len(old)]
+        path.write_text(json.dumps(listed), encoding='utf-8')
 
 
 def put_half():
@@ -82,7 +93,7 @@ def update(b):
     print('Dialog:', b.js("return [...document.querySelectorAll('dialog[open] .uD-title')].map((d) => d.textContent.trim())"))
     b.js("""window.__vorher = 1; window.__log = [];
       navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.type === 'update-unavailable') window.__log.push(e.data.why); });
-      [...document.querySelectorAll('dialog[open] button')].find((x) => /Aktualisieren/.test(x.textContent))?.click()""")
+      [...document.querySelectorAll('dialog[open] button')].find((x) => /aktualisieren/i.test(x.textContent))?.click()""")
     seen = []
     for _ in range(60):
         try:
@@ -103,6 +114,12 @@ put(FROM)
 with Browser(420, 900) as b:
     b.open('index.html', 8)
     b.js("localStorage.setItem('wmap.seen', JSON.stringify({ version: '3.0.0', messages: [] })); localStorage.setItem('wmap.stats.asked', '1')")
+    # Wie bei echten Nutzern: Die alte Fassung ist fertig installiert, bevor die neue kommt
+    for _ in range(60):
+        if version(b)[0]:
+            break
+        time.sleep(1)
+    print('installiert:', version(b))
     b.open('index.html', 8)
     before = state(b, f'{FROM}:')
     half = True

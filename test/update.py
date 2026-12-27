@@ -1,5 +1,5 @@
 """Updates (sw-app.js, js/ui/news.js): Service Worker lädt die Version vorab (cache first, über 127.0.0.1 statt localhost),
-neue Version: Aktualisieren und Später, erst nach dem Klick Ladebalken ohne Knöpfe (nicht unterwegs, Scheitern bringt die Knöpfe zurück), minVersion zwingend, auch unterwegs,
+neue Version: Neuerungen schon im Hinweis, Aktualisieren und Später (einmal genügt), erst nach dem Klick Ladebalken ohne Knöpfe (nicht unterwegs, Scheitern bringt die Knöpfe zurück), minVersion zwingend, auch unterwegs,
 minAppVersion sperrt die App (sichern, Download-Seite), appVersion: ältere App bekommt den Hinweis statt des Web-Updates, Aktualisieren springt zur neuesten und zeigt alles Neue seit der gesehenen Version."""
 import json
 import sys
@@ -39,6 +39,17 @@ const escape = () => dialog()?.dispatchEvent(new Event('cancel', { cancelable: t
   await checkUpdates({ changelog: [{ version: '9.9.9' }] });
   await wait(200);
   out.askedAgain = !!dialog()?.open;
+  sessionStorage.removeItem('wmap.update.later');
+  // Karte, Leiste und Menü fragen gleichzeitig: trotzdem nur ein Hinweis, „Später“ gilt für alle (bis 3.2.1 kam er dreimal)
+  const log = [{ version: '9.9.9', changes: ['Neues Ding', 'Zweites', 'Fix: Altes Ding', 'Fix: Noch eins', 'Fix: Letztes'] }];
+  for (let i = 0; i < 3; i += 1) checkUpdates({ changelog: log });
+  await wait(500);
+  out.news = [...dialog().querySelectorAll('.update-news li')].map(text);
+  out.newsMore = [...dialog().querySelectorAll('.update-more summary, .update-more li')].map(text);
+  click('later');
+  let again = 0;
+  for (let i = 0; i < 15; i += 1) { await wait(100); if (dialog()?.open) again += 1; }
+  out.laterOnce = again;
   sessionStorage.removeItem('wmap.update.later');
   // Aktualisieren: Knöpfe weg, Balken mit Fortschritt, nicht wegzuklicken
   checkUpdates({ changelog: [{ version: '9.9.9' }] });
@@ -126,6 +137,7 @@ with Browser(width=420, height=900) as b:
     ok = isinstance(r, dict) \
         and r['normal'] == {'title': 'system_update Neue Version verfügbar', 'buttons': ['Später', 'system_update Aktualisieren'], 'bar': False, 'updates': 0} \
         and not r['afterLater'] and not r['askedAgain'] \
+        and r['news'] == ['Neues Ding', 'Zweites', 'Altes Ding'] and r['newsMore'] == ['und 2 weitere', 'Noch eins', 'Letztes'] and r['laterOnce'] <= 3 \
         and r['loading']['buttons'] == [] and r['loading']['bar'] and r['loading']['updates'] == 1 and 'wird geladen' in r['loading']['text'] \
         and r['progress'] == {'now': '25', 'width': '25%', 'text': '25 %'} and r['stays'] \
         and r['failed']['buttons'] == ['Später', 'system_update Aktualisieren'] and not r['failed']['bar'] and 'nicht geklappt' in r['failed']['status'] and 'Testgrund' in r['failed']['status'] and r['navSkips'] \
