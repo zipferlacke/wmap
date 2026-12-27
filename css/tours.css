@@ -826,7 +826,7 @@ body.stage-mode #map canvas { cursor: crosshair; }
     }
 }
 .tour-bg {
-    width: min(20rem, calc(100vw - 4.5rem)); padding: .4rem .5rem;
+    width: min(20rem, calc(100vw - 1rem)); padding: .4rem .5rem;
     ul { list-style: none; margin: 0; padding: 0; }
     li { display: flex; align-items: center; gap: .15rem; padding: .15rem .2rem; border-bottom: 1px solid var(--line); &.off > :is(i, span) { opacity: .45; } }
     li > i { flex-shrink: 0; width: 1.1rem; height: .35rem; margin-right: .35rem; border-radius: 999px; }
@@ -872,17 +872,19 @@ body.stage-mode #map canvas { cursor: crosshair; }
 .tour-panel.empty :is(.tour-stats, .tour-profile, .tour-desc) { display: none; }
 /* Werkzeuge auf der Karte: links oben, am Rechner neben dem Blatt (pages/tour.js) */
 .tour-mapbar {
-    position: fixed; top: calc(.75rem + var(--safe-top, 0px)); left: var(--bar-left, .5rem); z-index: 5; display: grid; gap: .45rem;
+    position: fixed; top: calc(.75rem + var(--safe-top, 0px)); left: var(--bar-left, .5rem); z-index: 5;
+    display: flex; gap: .1rem; padding: .2rem; border-radius: .9rem; background: var(--surface); box-shadow: var(--shadow);
     button {
-        position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 0; border-radius: .8rem; background: var(--surface); color: inherit; box-shadow: var(--shadow); cursor: pointer;
+        position: relative; display: grid; place-items: center; width: 2.8rem; height: 2.4rem; padding: 0; border: 0; border-radius: .7rem; background: none; color: inherit; cursor: pointer;
+        &:hover:not(:disabled) { background: var(--surface-2); }
         &:disabled { color: var(--muted); .msr { opacity: .45; } }
         &[aria-pressed="true"] { color: var(--route); }
-        b { position: absolute; top: -.3rem; right: -.3rem; min-width: 1.15rem; padding: 0 .25rem; box-sizing: border-box; border-radius: 999px; background: var(--route); color: #fff; font-size: .7rem; line-height: 1.15rem; &[hidden] { display: none; } }
+        b { position: absolute; top: .05rem; right: .15rem; min-width: 1.05rem; padding: 0 .2rem; box-sizing: border-box; border-radius: 999px; background: var(--route); color: #fff; font-size: .65rem; line-height: 1.05rem; &[hidden] { display: none; } }
     }
 }
 body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { display: none; }
-.tour-page .tour-hint { @media (max-width: 700px) { translate: 1.6rem 0; width: max-content; max-width: calc(100vw - 7.5rem); white-space: normal; text-align: center; } }
-.tour-finder { width: min(24rem, calc(100vw - 5rem)); }
+.tour-page .tour-hint { @media (max-width: 700px) { translate: -1.6rem 0; width: max-content; max-width: calc(100vw - 5rem); white-space: normal; text-align: center; } }
+.tour-finder { width: min(24rem, calc(100vw - 1rem)); }
 .tour-done { padding: .35rem .9rem; border-radius: 999px; background: var(--route); color: #fff; font-size: var(--fs-200); font-weight: 600; }
 .tour-panel .tour-bar :is(.uD-bar-right, .uD-bar-left) { flex-shrink: 0; }
 .tour-panel .tour-bar .uD-bar-btn:has(.tour-done) { width: auto; min-width: max-content; padding: 0; border-radius: 999px; }
@@ -951,7 +953,8 @@ body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { dis
         font: 700 .7rem/1.05rem system-ui, sans-serif; text-align: center;
     }
 }
-.tour-page .tour-hint { top: calc(.75rem + var(--safe-top)); }
+/* Unter der Werkzeugleiste */
+.tour-page .tour-hint { top: calc(4.1rem + var(--safe-top)); }
 @media (min-width: 701px) { .tour-page .tour-hint { left: calc(50% + 12rem); } }
 
 /* Meine Touren → Bus & Bahn: gemerkte Verbindungen */

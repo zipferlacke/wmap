@@ -1,6 +1,6 @@
 {
 "version": "3.2.1",
-"build": "32cd57a921",
+"build": "17c9b61bf4",
 "files": {
 "./": "9fa318ca593c",
 "appdata/manifest.json": "cedeec05da74",
@@ -38,7 +38,7 @@
 "css/maplibre_custom.css": "5f8208673cba",
 "css/plugins.css": "f76e81840689",
 "css/side-panel.css": "3133829f4ddc",
-"css/tours.css": "e3ac84525e9c",
+"css/tours.css": "03e298d0e616",
 "dashboard.html": "dbe8e4d1e98a",
 "deleteKonto.html": "239811ea5a98",
 "ebenen.html": "6b85cc83fa06",
@@ -172,7 +172,7 @@
 "js/pages/sync.js": "5b8c91a82062",
 "js/pages/tour-publish.js": "dbde08006f88",
 "js/pages/tour-rounds.js": "c7e7bcee9539",
-"js/pages/tour.js": "3c8cd55c807a",
+"js/pages/tour.js": "fed4754cabf8",
 "js/pages/wege-compare.js": "d8dedcb7629e",
 "js/pages/wege-edit.js": "0e3073ee78a7",
 "js/pages/wege.js": "f7d2250861d6",
