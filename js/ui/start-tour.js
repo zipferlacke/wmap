@@ -11,7 +11,7 @@
  */
 import { PROFILES } from '../core/config.js';
 import { local } from '../data/store.js';
-import { carLink, sendToCar } from '../data/car-link.js';
+import { sendToCar } from '../data/car-link.js';
 import { tourTime } from '../services/routing.js';
 import { ask, toast } from './dialogs.js';
 import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
@@ -41,11 +41,10 @@ export async function startTour(o) {
         <label><input type="radio" name="way" value="new"><span><strong data-go="new-title"></strong><small>${t('tour.start.new_text')}</small></span></label></fieldset>
       <label class="go-rec"><span class="msr">radio_button_checked</span><span><strong>${t('tour.start.record')}</strong><small data-go="rec"></small></span>
         <input type="checkbox" name="rec" ${local.get(RECORD, true) ? 'checked' : ''}></label>
-      <p class="tour-light" hidden></p>
-      ${carLink.connected ? `<button type="button" class="button go-car"><span class="msr to-car">directions_car</span> ${t('tour.start.car')}</button>` : ''}`,
+      <p class="tour-light" hidden></p>`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'go', label: t('tour.start.go'), icon: 'navigation', primary: true }],
     read: (dlg) => ({ way: dlg.querySelector('[name="way"]:checked').value, rec: dlg.querySelector('[name="rec"]').checked }),
-    setup: (dlg, done) => {
+    setup: (dlg) => {
       const paint = () => {
         dlg.querySelectorAll('[data-as]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.as === as)));
         const set = (k, text) => { dlg.querySelector(`[data-go="${k}"]`).textContent = text; };
@@ -65,12 +64,10 @@ export async function startTour(o) {
       dlg.addEventListener('click', (e) => {
         const p = e.target.closest('[data-as]')?.dataset.as;
         if (p) { as = p; paint(); }
-        if (e.target.closest('.go-car')) done('car');
       });
       paint();
     },
   });
-  if (v === 'car') { tourToCar({ ...o, profile: o.profile }); return; }
   if (!v || typeof v !== 'object') return;
   local.set(RECORD, v.rec);
   // Erst den Verlaufseintrag des Dialogs weg – sein stilles Zurück bräche den Seitenwechsel ab

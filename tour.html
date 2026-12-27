@@ -56,9 +56,6 @@
                 </section>
                 <div class="tour-rounds" hidden></div>
 
-                <!-- Hintergrund: andere Touren unter der Planung (Knopf auf der Karte) -->
-                <div class="tour-original" hidden></div>
-
                 <header class="tour-stats">
                     <div><strong class="st-length">–</strong><small data-i18n="tour.stats.length">Strecke</small></div>
                     <div><strong class="st-time">–</strong><small data-i18n="tour.stats.time">Dauer ca.</small></div>
@@ -73,6 +70,8 @@
                         <select class="tour-profiles" aria-label="Unterwegs als" data-i18n-aria-label="tour.profile.title"></select>
                     </span>
                 </label>
+                <!-- Hintergrund: andere Touren unter der Planung, eine schmale Zeile -->
+                <div class="tour-original" role="group" aria-label="Im Hintergrund" data-i18n-aria-label="tour.bg.title" hidden></div>
 
                 <div class="elevation"></div>
                 <div class="tour-ways"></div>
@@ -104,6 +103,9 @@
         <button type="button" class="tour-help-btn edit-only" data-tour="help"><span class="msr">info</span> <span data-i18n="tour.help.button">Anleitung: so planst du eine Tour</span></button>
         <button type="button" id="clear" class="edit-only danger"><span class="msr">delete_sweep</span> <span data-i18n="tour.tools.clear">Alle Punkte löschen</span></button>
     </div>
+    <!-- Hintergrund: Liste am Knopf auf der Karte, Menü einer Tour am Chip im Blatt -->
+    <div id="tour-bg" class="weg-pop tour-bg" popover></div>
+    <div id="tour-bg-one" class="weg-pop weg-more" popover></div>
     <div id="tour-finder" class="weg-pop tour-finder" popover>
         <form class="tour-search" autocomplete="off">
             <span class="msr">search</span>

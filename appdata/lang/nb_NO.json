@@ -2168,7 +2168,8 @@
         "title": "Bruk hele forløpet",
         "button": "Bruk slik",
         "busy": "Tas i bruk …",
-        "failed": "Kunne ikke brukes ({error})"
+        "failed": "Kunne ikke brukes ({error})",
+        "menu": "Rediger som rute"
       },
       "remove": "Fjern fra bakgrunnen",
       "title": "I bakgrunnen",
@@ -2179,10 +2180,12 @@
         "busy": "Søker etter kjente veier …",
         "failed": "Veiene kan ikke hentes akkurat nå ({error})"
       },
-      "empty": "Legg andre turer under planen din. Punkter nær dem fester seg til dem.",
-      "legend": "{eye} vis eller skjul · {take} bruk som rute · {gone} fjern. Punkter i nærheten fester seg.",
       "recorded": "registrert tur",
-      "shared": "delt tur eller fil"
+      "shared": "delt tur eller fil",
+      "first": "Tur i bakgrunnen",
+      "hide_all": "Skjul alle",
+      "show_all": "Vis alle",
+      "drop": "Fjern"
     },
     "status": {
       "computing": "Beregner rute …",
@@ -5012,7 +5015,7 @@
         "Start av tur: velg hvordan du er på vei – en fottur kan også sykles og tas opp som sykkeltur",
         "Ryddigere turplanlegger: den spør hvordan du vil begynne, og legger planlagte, registrerte og kjente turer eller GPX-filer i bakgrunnen eller laster dem for redigering; verktøyene ligger nå på kartet",
         "Oppdag: steder langs veien med bilder, i listen og på kartet",
-        "«Send til bilen» er nå like stor som «Start», også når du starter en tur (koblet til Android Auto); oversikten får plass på én telefonskjerm",
+        "«Send til bilen» er nå like stor som «Start», og det er en knapp i oversikten for hver tur (koblet til Android Auto); oversikten får plass på én telefonskjerm",
         "Velg turer: så mange du vil i bakgrunnen og samtidig én til redigering, på tvers av alle faner. Hvor lenge det er lyst, vises nå når du starter turen"
       ],
       "3.2.0": [

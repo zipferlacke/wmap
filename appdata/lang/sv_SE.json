@@ -2165,7 +2165,8 @@
         "title": "Ta över hela sträckningen",
         "button": "Ta över så här",
         "busy": "Tar över …",
-        "failed": "Gick inte att ta över ({error})"
+        "failed": "Gick inte att ta över ({error})",
+        "menu": "Redigera som rutt"
       },
       "remove": "Ta bort från bakgrunden",
       "title": "I bakgrunden",
@@ -2176,10 +2177,12 @@
         "busy": "Söker kända vägar …",
         "failed": "Vägar kan inte hämtas just nu ({error})"
       },
-      "empty": "Lägg andra turer under din planering. Punkter nära dem fäster på dem.",
-      "legend": "{eye} visa eller dölj · {take} använd som rutt · {gone} ta bort. Punkter i närheten fäster.",
       "recorded": "inspelad tur",
-      "shared": "delad tur eller fil"
+      "shared": "delad tur eller fil",
+      "first": "Tur i bakgrunden",
+      "hide_all": "Dölj alla",
+      "show_all": "Visa alla",
+      "drop": "Ta bort"
     },
     "status": {
       "computing": "Beräknar rutt …",
@@ -5041,7 +5044,7 @@
         "Starta tur: välj hur du tar dig fram – en vandring kan också cyklas och spelas in som cykeltur",
         "Städad turplanerare: den frågar hur du vill börja och lägger planerade, inspelade och kända turer eller GPX-filer i bakgrunden eller laddar dem för redigering; verktygen ligger nu på kartan",
         "Upptäck: platser längs vägen med foton, i listan och på kartan",
-        "”Skicka till bilen” är nu lika stor som ”Starta”, även när du startar en tur (ansluten till Android Auto); översikten får plats på en telefonskärm",
+        "”Skicka till bilen” är nu lika stor som ”Starta”, och det finns en knapp i översikten för varje tur (ansluten till Android Auto); översikten får plats på en telefonskärm",
         "Välj turer: hur många som helst i bakgrunden och samtidigt en för redigering, över alla flikar. Hur länge det är ljust visas nu när du startar turen"
       ],
       "3.2.0": [

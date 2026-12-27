@@ -2165,7 +2165,8 @@
         "title": "Ganzen Verlauf übernehmen",
         "button": "So übernehmen",
         "busy": "Wird übernommen …",
-        "failed": "Ließ sich nicht übernehmen ({error})"
+        "failed": "Ließ sich nicht übernehmen ({error})",
+        "menu": "Als Strecke bearbeiten"
       },
       "remove": "Aus dem Hintergrund nehmen",
       "title": "Im Hintergrund",
@@ -2176,10 +2177,12 @@
         "busy": "Bekannte Wege werden gesucht …",
         "failed": "Wege gerade nicht abrufbar ({error})"
       },
-      "empty": "Lege andere Touren unter deine Planung. Punkte nahe daran rasten auf ihnen ein.",
-      "legend": "{eye} ein- und ausblenden · {take} als Strecke übernehmen · {gone} entfernen. Punkte nahe daran rasten ein.",
       "recorded": "aufgezeichnete Tour",
-      "shared": "geteilte Tour oder Datei"
+      "shared": "geteilte Tour oder Datei",
+      "first": "Tour in den Hintergrund",
+      "hide_all": "Alle ausblenden",
+      "show_all": "Alle einblenden",
+      "drop": "Entfernen"
     },
     "status": {
       "computing": "Route wird berechnet …",
