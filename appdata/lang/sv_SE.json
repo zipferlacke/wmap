@@ -5004,19 +5004,23 @@
     "changelog": {
       "all": "Vad som finns i WMap",
       "one": "Nytt i WMap {version}",
-      "since": "Nytt sedan version {version}"
+      "since": "Nytt sedan version {version}",
+      "new": "Nyheter",
+      "fixed": "Rättningar",
+      "page": "Utförligt med bilder"
     },
     "update": {
       "button": "Uppdatera",
       "forced_title": "Uppdatering krävs",
       "title": "Ny version tillgänglig",
       "forced_text": "Den här versionen av WMap ({version}) fungerar inte längre – uppdatera, det tar bara ett ögonblick.",
-      "text": "WMap {version} är här. Uppdatera nu? Sedan ser du vad som är nytt.",
-      "loading": "WMap {version} laddas. Sedan ser du vad som är nytt.",
+      "text": "WMap {version} är här. Uppdatera nu?",
+      "loading": "WMap {version} laddas.",
       "moment": "Ett ögonblick …",
       "percent": "{pct} %",
       "failed": "Det gick inte att ladda. Din version förblir som den är.",
-      "unavailable": "Uppdateringen är inte tillgänglig än: den är inte komplett på servern. Din version förblir som den är – försök igen senare."
+      "unavailable": "Uppdateringen är inte tillgänglig än: den är inte komplett på servern. Din version förblir som den är – försök igen senare.",
+      "done": "Uppdaterat till WMap {version}"
     },
     "app": {
       "title": "Ny version av WMap-appen",
@@ -5032,63 +5036,6 @@
       "text": "För att se hur många som använder WMap och vilka tjänster som behövs skickar WMap en gång om dagen ett anonymt meddelande till WMap-servern: att appen var öppen i dag och hur ofta den frågade varje tjänst. Utan ID, utan plats, utan sökord. Du kan ändra det när som helst under <strong>Inställningar → Data</strong>.",
       "allow": "Tillåt",
       "deny": "Skicka inte"
-    },
-    "changes": {
-      "3.2.1": [
-        "Tydligare turplanerare: Verktygen ligger i en list högst upp på kartan, nu med ”Gör om”. En tom tur frågar hur du vill börja.",
-        "Andra turer i bakgrunden: Lägg hur många planerade, inspelade eller kända turer och GPX-filer du vill under din plan och välj samtidigt en att redigera.",
-        "Ny översikt för planerade turer: Sträcka, tid, stigning och fall direkt i översikten, plus vägtyper och underlag i höjddiagrammet. Linjen kan färgas efter lutning, höjd, underlag eller vägtyp.",
-        "Starta turen som du vill: Välj först hur du tar dig fram: en vandring går också att cykla. Där står också när du senast måste ge dig av för att hinna fram i dagsljus.",
-        "Beskär turer: Klipp ändarna, ta bort bitar ur mitten och radera GPS-avvikelser, allt på punkten exakt och går att ångra var för sig.",
-        "Tydligare inspelade turer: Tid, tempo och varv visar värdet i rörelse och i liten text det med pauser. Varv finns också per 10 km eller efter tid, med kolumner du väljer.",
-        "Upptäck med foton: Platser längs vägen visas med bild i listan och på kartan.",
-        "Skicka till bilen: Ansluten till Android Auto: knappen är nu lika stor som ”Starta” och finns också i översikten för varje tur.",
-        "Rättelse: Mappsynkroniseringen hängde sig när enheten inte svarade för en fil. Nu går det ändå att koppla från och byta mapp, och WMap anger filen.",
-        "Rättelse: Rutan i diagrammet visade inte alltid alla kurvor och låg kvar efter ett tryck."
-      ],
-      "3.2.0": [
-        "Sök buss- och tåglinjer, till exempel ”Göttingen Bus 154”, ”Darmstadt Bus L” eller ”Prag Tram 22”: Kartan hoppar dit direkt, högst upp byter du riktning och väljer mål eller väg om linjen har flera; under står nästa avgångar från din hållplats, även de följande dagarna. Tryck på en avgång för att se hela resan",
-        "Adresser visas direkt när du trycker på ett hus – rakt från kartan, utan väntetid",
-        "Öppettider med datum för de kommande sju dagarna, även på helgdagar, i större delen av Europa, USA och Kanada. Saknas tiderna för en helgdag står det där",
-        "Avgångar, turer och resor med kollektivtrafik finns nu även i större delen av Europa, USA och många andra länder (via Transitous)",
-        "Laddstationer: filter ”från 50 kW”; effekt och lediga laddpunkter även längs rutten och i bilen; från bensinstationer direkt till laddstationer",
-        "Avstängda vägar och vägarbeten utanför motorvägen: som kartlager och längs rutten med ”Kör förbi” – stora delar av Tyskland, Nederländerna, Belgien, Luxemburg, Frankrike, Finland och Litauen",
-        "Till fots och på cykel: besked om du kommer fram efter solnedgången; turplaneraren visar när du senast måste starta",
-        "Android Auto: de första bokmärkena finns nu direkt i sökningen och leder till rutten med ett tryck, även om kartan i bilen har laddats om",
-        "Bränslepriser på macken nu även i Frankrike och Österrike",
-        "Mina turer: filtret visar åter ”Alla typer”, och spår utan typ (”GPX”) går att filtrera",
-        "Beskär inspelade turer: ta bort början och slut, dela, foga ihop två turer och ta bort GPS-hopp; originalet går att återställa",
-        "En turs linje kan färgas efter fart, lutning, puls eller höjd, med riktiga värden i förklaringen",
-        "Upptäck visar tid, stigning, höjdprofil, andel obelagt, parkering och hållplats vid starten och om du har gått leden förut – med ”Starta” och ”Spara”",
-        "Turplaneraren: ”Föreslå en rundtur” hittar tre rundturer med önskad längd, till fots, med cykel eller bil",
-        "Bränslepriser nu även i Spanien, Italien, Slovenien, Island och Mexiko, utan registrering",
-        "Menyer direkt i appen: Menyn finns bredvid webbplatsen på platsen och öppnas i en egen panel med sökning och avsnitt, så bred du vill på datorn",
-        "Fria foton av sevärdheter, torg och vandringsleder, med namn och licens",
-        "Restauranger, butiker, hotell och museer visar bilder från sin egen webbplats, stora och att bläddra i; översikten nämner alla datakällor med licens",
-        "Platser är tydligare: Rutt, Dela och Spara syns direkt, resten finns bakom pilen. Saknas öppettider eller menyn (som länk) kan du lägga till eller föreslå dem direkt där",
-        "Ändra öppettider i en egen dialogruta, även för enskilda helgdagar, semester och ändringar med kort varsel – varje år eller bara den här gången. Platsen visar sådana dagar upp till två månader framåt",
-        "Menyer som PDF (experimentellt): WMap läser ut rätterna med avsnitt och sökning, originalet finns bredvid, och du ser hur gammal menyn är. Även stora menyer öppnas i appen; vid flera filialer kommer rätt meny först. Är menyn bara en bild känner WMap igen texten på din enhet",
-        "Rättning: I diagrammet för en tur hamnade värderutan fel efter rullning, och hela sidan gick att skjuta i sidled",
-        "Åtgärdat: Uppdateringen avbröts ibland med ett laddningsfel, trots att den nya versionen var klar"
-      ],
-      "3.1.1": [
-        "Endast Tyskland: buss och tåg från tre källor – avgångar, resans förlopp och förbindelser kommer från NVBW, RMV (Hessen) och EFA-BW; faller en bort tar nästa över",
-        "Endast Tyskland: laddstationer med lediga platser – effekt per kontakt och ”x av y lediga”",
-        "Enheter och tidsformat: kilometer eller miles, 24 eller 12 timmar – i välkomstrutan och under Inställningar → Utseende, förvalt efter din enhets land",
-        "Android Auto: menyer och meddelanden på appens språk – med nästa uppdatering av appen",
-        "Skala längst ned till höger på kartan, synlig när du zoomar",
-        "Långt tryck på ett hus: adressen står som rubrik i stället för ”Punkt på kartan”",
-        "Rättelse: kartan öppnas åter där du senast flyttade den – även med en mapp för flera enheter",
-        "Rättelse: turer som raderats i mappen skrivs inte längre tillbaka av en annan enhet",
-        "Rättelse: välkomsttexten saknades vid första starten",
-        "Fix: efter en uppdatering saknades ibland texter (t.ex. i inställningarna) eller så förblev kartan tom. En uppdatering används nu först när alla filer har laddats helt och stämmer"
-      ],
-      "3.1.0": [
-        "WMap finns nu på tyska, engelska, franska, polska, svenska, norska och danska – från början på din enhets språk. Språk och färgschema väljer du direkt i välkomstrutan",
-        "Bättre sökning: om söktjänsten inte svarar söker WMap vidare via andra servrar. Även rutter och tidtabeller byter själva när en server går ner",
-        "Anonym användningsstatistik: en gång om dagen, utan ID, plats eller sökord – kan stängas av under Inställningar → Data",
-        "Sökning, rutter och tidtabeller kan nu själva byta mellan flera servrar när en går ner"
-      ]
     }
   },
   "record": {

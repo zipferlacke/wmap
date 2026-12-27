@@ -1,0 +1,231 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "FIT-Dateien öffnen",
+        "da": "Åbn FIT-filer",
+        "en": "Open FIT files",
+        "fr": "Ouvrir des fichiers FIT",
+        "nb": "Åpne FIT-filer",
+        "pl": "Otwieranie plików FIT",
+        "sv": "Öppna FIT-filer"
+      },
+      "text": {
+        "de": "WMap liest FIT-Dateien von Garmin, Zepp und anderen, mit Puls, Frequenz und den Runden der Uhr.",
+        "da": "WMap læser FIT-filer fra Garmin, Zepp og andre, med puls, frekvens og urets omgange.",
+        "en": "WMap reads FIT files from Garmin, Zepp and others, with heart rate, cadence and the watch’s laps.",
+        "fr": "WMap lit les fichiers FIT de Garmin, Zepp et d’autres, avec le pouls, la cadence et les tours de la montre.",
+        "nb": "WMap leser FIT-filer fra Garmin, Zepp og andre, med puls, frekvens og klokkens runder.",
+        "pl": "WMap czyta pliki FIT z urządzeń Garmin, Zepp i innych, z tętnem, kadencją i okrążeniami z zegarka.",
+        "sv": "WMap läser FIT-filer från Garmin, Zepp och andra, med puls, kadens och klockans varv."
+      }
+    },
+    {
+      "title": {
+        "de": "Erst ansehen, dann speichern",
+        "da": "Se først, gem bagefter",
+        "en": "Look first, then save",
+        "fr": "D’abord voir, puis enregistrer",
+        "nb": "Se først, lagre etterpå",
+        "pl": "Najpierw podgląd, potem zapis",
+        "sv": "Titta först, spara sedan"
+      },
+      "text": {
+        "de": "Öffnest du eine Datei, siehst du die Tour zuerst nur an. Danach speicherst du sie als aufgezeichnete oder geplante Tour.",
+        "da": "Når du åbner en fil, ser du først kun turen. Derefter gemmer du den som optaget eller planlagt tur.",
+        "en": "When you open a file, you first just view the tour. Then you save it as a recorded or planned tour.",
+        "fr": "Quand tu ouvres un fichier, tu ne fais d’abord que regarder le parcours. Ensuite tu l’enregistres comme parcours enregistré ou prévu.",
+        "nb": "Når du åpner en fil, ser du først bare turen. Deretter lagrer du den som registrert eller planlagt tur.",
+        "pl": "Po otwarciu pliku najpierw tylko oglądasz trasę. Potem zapisujesz ją jako nagraną lub zaplanowaną.",
+        "sv": "Öppnar du en fil får du först bara titta på turen. Sedan sparar du den som inspelad eller planerad tur."
+      }
+    },
+    {
+      "title": {
+        "de": "Mehrere Dateien auf einmal",
+        "da": "Flere filer på én gang",
+        "en": "Several files at once",
+        "fr": "Plusieurs fichiers à la fois",
+        "nb": "Flere filer på én gang",
+        "pl": "Wiele plików naraz",
+        "sv": "Flera filer på en gång"
+      },
+      "text": {
+        "de": "Wähle mehrere GPX- und FIT-Dateien aus oder ziehe sie auf „Meine Touren“: WMap fragt nur einmal für alle.",
+        "da": "Vælg flere GPX- og FIT-filer, eller træk dem ind på “Mine ture”: WMap spørger kun én gang for dem alle.",
+        "en": "Select several GPX and FIT files or drag them onto “My tours”: WMap asks only once for all of them.",
+        "fr": "Sélectionne plusieurs fichiers GPX et FIT ou fais-les glisser sur « Mes parcours » : WMap ne demande qu’une fois pour tous.",
+        "nb": "Velg flere GPX- og FIT-filer, eller dra dem inn på «Mine turer»: WMap spør bare én gang for alle.",
+        "pl": "Wybierz kilka plików GPX i FIT lub przeciągnij je na „Moje trasy”: WMap zapyta tylko raz o wszystkie.",
+        "sv": "Välj flera GPX- och FIT-filer eller dra dem till ”Mina turer”: WMap frågar bara en gång för alla."
+      }
+    },
+    {
+      "title": {
+        "de": "Verbundener Ordner einfacher",
+        "da": "Enklere forbundet mappe",
+        "en": "A simpler connected folder",
+        "fr": "Dossier connecté plus simple",
+        "nb": "Enklere tilkoblet mappe",
+        "pl": "Prostszy połączony folder",
+        "sv": "Enklare ansluten mapp"
+      },
+      "text": {
+        "de": "Lege GPX- und FIT-Dateien einfach irgendwo in den Ordner. WMap fragt, was damit geschehen soll, und sortiert sie nach Jahr und Monat.",
+        "da": "Læg bare GPX- og FIT-filer et sted i mappen. WMap spørger, hvad der skal ske med dem, og sorterer dem efter år og måned.",
+        "en": "Just put GPX and FIT files anywhere in the folder. WMap asks what to do with them and sorts them by year and month.",
+        "fr": "Dépose les fichiers GPX et FIT n’importe où dans le dossier. WMap demande quoi en faire et les classe par année et par mois.",
+        "nb": "Legg bare GPX- og FIT-filer hvor som helst i mappen. WMap spør hva som skal skje med dem, og sorterer dem etter år og måned.",
+        "pl": "Wrzuć pliki GPX i FIT w dowolne miejsce w folderze. WMap zapyta, co z nimi zrobić, i uporządkuje je według lat i miesięcy.",
+        "sv": "Lägg GPX- och FIT-filer var som helst i mappen. WMap frågar vad som ska göras med dem och sorterar dem efter år och månad."
+      }
+    },
+    {
+      "title": {
+        "de": "Touren teilen",
+        "da": "Del ture",
+        "en": "Share tours",
+        "fr": "Partager des parcours",
+        "nb": "Del turer",
+        "pl": "Udostępnianie tras",
+        "sv": "Dela turer"
+      },
+      "text": {
+        "de": "Teile eine Tour als kurzen Link oder als Datei.",
+        "da": "Del en tur som et kort link eller som en fil.",
+        "en": "Share a tour as a short link or as a file.",
+        "fr": "Partage un parcours par un lien court ou sous forme de fichier.",
+        "nb": "Del en tur som en kort lenke eller som en fil.",
+        "pl": "Udostępnij trasę jako krótki link lub jako plik.",
+        "sv": "Dela en tur som kort länk eller som fil."
+      }
+    },
+    {
+      "title": {
+        "de": "Runden und Diagramme",
+        "da": "Omgange og diagrammer",
+        "en": "Laps and charts",
+        "fr": "Tours et graphiques",
+        "nb": "Runder og diagrammer",
+        "pl": "Okrążenia i wykresy",
+        "sv": "Varv och diagram"
+      },
+      "text": {
+        "de": "„Meine Touren“ zeigt die Runden deiner Uhr, und Diagramme öffnest du im Vollbild.",
+        "da": "“Mine ture” viser omgangene fra dit ur, og diagrammer kan du åbne i fuld skærm.",
+        "en": "“My tours” shows your watch’s laps, and you can open charts full screen.",
+        "fr": "« Mes parcours » affiche les tours de ta montre, et les graphiques s’ouvrent en plein écran.",
+        "nb": "«Mine turer» viser rundene fra klokka di, og diagrammer kan du åpne i fullskjerm.",
+        "pl": "„Moje trasy” pokazują okrążenia z zegarka, a wykresy otworzysz na pełnym ekranie.",
+        "sv": "”Mina turer” visar klockans varv, och diagram kan öppnas i helskärm."
+      }
+    },
+    {
+      "title": {
+        "de": "Mehr Überblick beim Navigieren",
+        "da": "Bedre overblik under navigationen",
+        "en": "A better overview while navigating",
+        "fr": "Meilleure vue en naviguant",
+        "nb": "Bedre oversikt under navigasjon",
+        "pl": "Więcej widać podczas nawigacji",
+        "sv": "Bättre överblick vid navigering"
+      },
+      "text": {
+        "de": "Die Karte zoomt nicht mehr ganz so stark heran und zeigt auf freier Strecke mehr.",
+        "da": "Kortet zoomer ikke længere helt så tæt ind og viser mere på fri strækning.",
+        "en": "The map no longer zooms in quite so far and shows more on open stretches.",
+        "fr": "La carte ne zoome plus autant et montre davantage sur les tronçons dégagés.",
+        "nb": "Kartet zoomer ikke lenger like tett inn og viser mer på åpne strekninger.",
+        "pl": "Mapa nie przybliża się już tak mocno i na prostych odcinkach pokazuje więcej.",
+        "sv": "Kartan zoomar inte längre in lika mycket och visar mer på fria sträckor."
+      }
+    },
+    {
+      "title": {
+        "de": "Weniger Berechtigungen",
+        "da": "Færre tilladelser",
+        "en": "Fewer permissions",
+        "fr": "Moins d’autorisations",
+        "nb": "Færre tillatelser",
+        "pl": "Mniej uprawnień",
+        "sv": "Färre behörigheter"
+      },
+      "text": {
+        "de": "Health Connect braucht mit der neuen App keinen Zugriff mehr auf die Geschwindigkeit.",
+        "da": "Med den nye app behøver Health Connect ikke længere adgang til hastigheden.",
+        "en": "With the new app, Health Connect no longer needs access to speed.",
+        "fr": "Avec la nouvelle application, Health Connect n’a plus besoin d’accéder à la vitesse.",
+        "nb": "Med den nye appen trenger Health Connect ikke lenger tilgang til hastigheten.",
+        "pl": "W nowej aplikacji Health Connect nie potrzebuje już dostępu do prędkości.",
+        "sv": "Med den nya appen behöver Health Connect inte längre åtkomst till hastighet."
+      }
+    },
+    {
+      "title": {
+        "de": "Android Auto: Fahrt-Protokoll",
+        "da": "Android Auto: turlog",
+        "en": "Android Auto: journey log",
+        "fr": "Android Auto : journal du trajet",
+        "nb": "Android Auto: turlogg",
+        "pl": "Android Auto: dziennik jazdy",
+        "sv": "Android Auto: körlogg"
+      },
+      "text": {
+        "de": "Hängt die Karte im Auto, kannst du mit der neuen App in den Einstellungen ein Protokoll einschalten.",
+        "da": "Hænger kortet i bilen, kan du med den nye app slå en log til i indstillingerne.",
+        "en": "If the map freezes in the car, you can switch on a log in the settings with the new app.",
+        "fr": "Si la carte se fige dans la voiture, tu peux activer un journal dans les réglages avec la nouvelle application.",
+        "nb": "Henger kartet i bilen, kan du med den nye appen slå på en logg i innstillingene.",
+        "pl": "Jeśli mapa w samochodzie się zacina, w nowej aplikacji możesz włączyć dziennik w ustawieniach.",
+        "sv": "Om kartan hänger sig i bilen kan du med den nya appen slå på en logg i inställningarna."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "Aufzeichnen bei ausgeschaltetem Bildschirm verlor die Strecke. Dafür brauchst du die neue App.",
+      "da": "Ved optagelse med slukket skærm gik ruten tabt. Du skal have den nye app.",
+      "en": "Recording with the screen off lost the track. You need the new app for this.",
+      "fr": "L’enregistrement écran éteint perdait le tracé. Il te faut la nouvelle application.",
+      "nb": "Ved registrering med skjermen av gikk ruten tapt. Du må ha den nye appen.",
+      "pl": "Przy nagrywaniu z wyłączonym ekranem przepadał przebieg trasy. Potrzebna jest nowa aplikacja.",
+      "sv": "Inspelning med släckt skärm tappade sträckan. Du behöver den nya appen."
+    },
+    {
+      "de": "Karten-Links aus anderen Apps öffneten am Handy nur WMap, aber nicht den Ort. Dafür brauchst du die neue App.",
+      "da": "Kortlinks fra andre apps åbnede på telefonen kun WMap, men ikke stedet. Du skal have den nye app.",
+      "en": "Map links from other apps only opened WMap on the phone, not the place. You need the new app for this.",
+      "fr": "Sur le téléphone, les liens de carte d’autres applications ouvraient seulement WMap, pas le lieu. Il te faut la nouvelle application.",
+      "nb": "Kartlenker fra andre apper åpnet bare WMap på telefonen, men ikke stedet. Du må ha den nye appen.",
+      "pl": "Linki do map z innych aplikacji otwierały na telefonie tylko WMap, bez miejsca. Potrzebna jest nowa aplikacja.",
+      "sv": "Kartlänkar från andra appar öppnade bara WMap i mobilen, inte platsen. Du behöver den nya appen."
+    },
+    {
+      "de": "„Gleiche ab …“ blieb nach dem Abgleich mit dem Ordner stehen.",
+      "da": "“Synkroniserer …” blev stående efter synkroniseringen med mappen.",
+      "en": "“Syncing …” stayed on screen after syncing with the folder.",
+      "fr": "« Synchronisation … » restait affiché après la synchronisation avec le dossier.",
+      "nb": "«Synkroniserer …» ble stående etter synkroniseringen med mappen.",
+      "pl": "Napis „Synchronizuję …” zostawał po synchronizacji z folderem.",
+      "sv": "”Synkar …” stod kvar efter synkningen med mappen."
+    },
+    {
+      "de": "Einstellungen im Ordner überschrieben sich zwischen mehreren Geräten.",
+      "da": "Indstillinger i mappen overskrev hinanden mellem flere enheder.",
+      "en": "Settings in the folder overwrote each other between several devices.",
+      "fr": "Les réglages du dossier s’écrasaient entre plusieurs appareils.",
+      "nb": "Innstillinger i mappen overskrev hverandre mellom flere enheter.",
+      "pl": "Ustawienia w folderze nadpisywały się nawzajem między kilkoma urządzeniami.",
+      "sv": "Inställningarna i mappen skrev över varandra mellan flera enheter."
+    },
+    {
+      "de": "Der Hinweis im Diagramm war im dunklen Design schlecht lesbar.",
+      "da": "Infoboksen i diagrammet var svær at læse i mørkt tema.",
+      "en": "The note in the chart was hard to read in the dark design.",
+      "fr": "L’indication dans le graphique était peu lisible avec le thème sombre.",
+      "nb": "Infoboksen i diagrammet var vanskelig å lese i mørkt tema.",
+      "pl": "Dymek na wykresie był słabo czytelny w ciemnym motywie.",
+      "sv": "Rutan i diagrammet var svårläst i mörkt tema."
+    }
+  ]
+}

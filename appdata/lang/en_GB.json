@@ -5075,19 +5075,23 @@
     "changelog": {
       "all": "What’s in WMap",
       "one": "New in WMap {version}",
-      "since": "New since version {version}"
+      "since": "New since version {version}",
+      "new": "New",
+      "fixed": "Fixes",
+      "page": "In detail with pictures"
     },
     "update": {
       "button": "Update",
       "forced_title": "Update required",
       "title": "New version available",
       "forced_text": "This version of WMap ({version}) no longer works as it is – please update, it only takes a moment.",
-      "text": "WMap {version} is here. Update now? Afterwards you’ll see what’s new.",
-      "loading": "Loading WMap {version}. Afterwards you’ll see what’s new.",
+      "text": "WMap {version} is here. Update now?",
+      "loading": "WMap {version} is loading.",
       "moment": "One moment …",
       "percent": "{pct}%",
       "failed": "Loading didn’t work. Your version stays as it is.",
-      "unavailable": "Update not available yet: it is not complete on the server. Your version stays as it is – please try again later."
+      "unavailable": "Update not available yet: it is not complete on the server. Your version stays as it is – please try again later.",
+      "done": "Updated to WMap {version}"
     },
     "app": {
       "title": "New version of the WMap app",
@@ -5103,63 +5107,6 @@
       "text": "To show how many people use WMap and which services are needed how often, WMap sends an anonymous message to the WMap server once a day: that the app was open today and how often it asked each service. No ID, no location, no search terms. You can change this at any time under <strong>Settings → Data</strong>.",
       "allow": "Allow",
       "deny": "Don’t send"
-    },
-    "changes": {
-      "3.2.1": [
-        "Tidier tour planner: The tools sit in a bar at the top of the map, now with “Redo”. An empty tour asks how you want to start.",
-        "Other tours in the background: Put as many planned, recorded or known tours and GPX files under your plan as you like, and pick one to edit at the same time.",
-        "New overview for planned tours: Distance, time, ascent and descent at a glance, plus way types and the surface in the elevation chart. Colour the line by gradient, elevation, surface or way type.",
-        "Start a tour your way: Choose how you travel first: a hike also works as a bike tour. It also shows by when you need to leave to arrive in daylight.",
-        "Trim tours: Cut the ends, remove sections from the middle and delete GPS outliers, all together, to the exact point, each step reversible.",
-        "Clearer recorded tours: Time, pace and laps show the moving value with the value including breaks in small print. Laps are also available every 10 km or by time, with columns you choose.",
-        "Discover with photos: Places along the way appear with a picture in the list and on the map.",
-        "Send to car: When connected to Android Auto, the button is now as large as “Start” and also appears in every tour’s overview.",
-        "Fix: Folder sync got stuck when the device didn’t respond for a file. Disconnecting and changing the folder now work anyway, and WMap names the file.",
-        "Fix: The chart tooltip did not always show all curves and stayed open after tapping."
-      ],
-      "3.2.0": [
-        "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
-        "Addresses appear instantly when you press on a house – straight from the map, without waiting",
-        "Opening hours with dates for the next seven days, including public holidays, for most of Europe, the US and Canada. If holiday hours are missing, it says so",
-        "Departures, trip details and public transport connections now also work in most of Europe, the US and many other countries (via Transitous)",
-        "Charging stations: “50 kW and up” filter; power and free charge points now also along the route and in the car; one tap from petrol stations to charging stations",
-        "Road closures and roadworks off the motorway: as a map layer and along your route with “Avoid” – for large parts of Germany, the Netherlands, Belgium, Luxembourg, France, Finland and Lithuania",
-        "Walking and cycling: a note if you would arrive after sunset; the tour planner shows when to start at the latest",
-        "Android Auto: your first bookmarks are now right in the search and lead to the route with one tap, even if the map in the car reloaded in between",
-        "Fuel prices at petrol stations now also in France and Austria",
-        "My tours: the filter shows “All types” again, and tracks without a type (“GPX”) can be filtered",
-        "Trim recorded tours: cut off the start and end, split, join two tracks and remove GPS jumps; the original can be restored",
-        "Colour a tour’s line by speed, gradient, heart rate or elevation, with real values in the legend",
-        "Discover now shows duration, ascent, elevation profile, unpaved share, parking and stop near the start and whether you have walked the route before – with “Start” and “Save”",
-        "Tour planner: “Suggest a loop” finds three round trips of the length you want, on foot, by bike or car",
-        "Fuel prices now also in Spain, Italy, Slovenia, Iceland and Mexico, no sign-up needed",
-        "Menus right in the app: “Menu” sits next to “Website” on the place and opens its own panel with search and sections, as wide as you like on a computer",
-        "Free photos of sights, squares and hiking trails, with author and licence",
-        "Restaurants, shops, hotels and museums show photos from their own website, full size to flick through; the overview lists all data sources with licences",
-        "Places are clearer: Route, Share and Save are right there, everything else is behind the arrow. If opening hours or the menu (as a link) are missing, you can add or suggest them right there",
-        "Change opening hours in their own dialog, including single holidays, time off and short-notice changes – every year or just this time. The place shows such days up to two months ahead",
-        "Menus as PDF (experimental): WMap reads the dishes with sections and search, with the original alongside, and shows how old the menu is. Large menus open in the app too, and with several branches the right one comes first. If the menu is only an image, WMap recognises the text on your device",
-        "Fix: In a tour’s chart the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways",
-        "Fix: “Update” sometimes stopped with “Loading didn’t work”, although the new version was ready"
-      ],
-      "3.1.1": [
-        "Germany only: public transport from three sources – departures, journey details and connections come from NVBW, RMV (Hesse) and EFA-BW; if one fails, the next takes over",
-        "Germany only: charging stations with availability – power per connector and “x of y free”",
-        "Units and time format: kilometres or miles, 24-hour or 12-hour – in the welcome dialog and under Settings → Appearance, preset to match your device’s country",
-        "Android Auto: menus and messages in the app’s language – with the next update of the app",
-        "Scale bar at the bottom right of the map, visible while zooming",
-        "Long-press on a house: the address is shown as the title instead of “Point on the map”",
-        "Fix: the map opens again where you last moved it – also with a folder shared between several devices",
-        "Fix: tours deleted in the folder are no longer written back by another device",
-        "Fix: the welcome text was missing on first start",
-        "Fix: after an update, some texts were sometimes missing (e.g. in the settings) or the map stayed blank. An update is now only applied once all files have been loaded completely and match"
-      ],
-      "3.1.0": [
-        "WMap is now available in German, English, French, Polish, Swedish, Norwegian and Danish – right from the start in your device’s language. Language and colour scheme can be chosen straight in the welcome screen",
-        "Better search: if the search service doesn’t answer, WMap keeps searching via other servers. Routes and timetables also switch on their own when a server fails",
-        "Anonymous usage statistics: once a day, without ID, location or search terms – can be switched off under Settings → Data",
-        "Search, routes and timetables can now switch between several servers on their own when one fails"
-      ]
     }
   },
   "record": {

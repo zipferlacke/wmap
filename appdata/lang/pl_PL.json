@@ -5186,19 +5186,23 @@
     "changelog": {
       "all": "Co jest w WMap",
       "one": "Nowości w WMap {version}",
-      "since": "Nowości od wersji {version}"
+      "since": "Nowości od wersji {version}",
+      "new": "Nowości",
+      "fixed": "Poprawki",
+      "page": "Szczegóły ze zdjęciami"
     },
     "update": {
       "button": "Aktualizuj",
       "forced_title": "Wymagana aktualizacja",
       "title": "Dostępna nowa wersja",
       "forced_text": "Ta wersja WMap ({version}) już tak nie działa – zaktualizuj ją, to potrwa tylko chwilę.",
-      "text": "WMap {version} jest już dostępna. Zaktualizować teraz? Potem zobaczysz, co nowego.",
-      "loading": "Pobieranie WMap {version}. Potem zobaczysz, co nowego.",
+      "text": "WMap {version} jest dostępny. Zaktualizować teraz?",
+      "loading": "WMap {version} jest pobierany.",
       "moment": "Chwileczkę …",
       "percent": "{pct} %",
       "failed": "Nie udało się pobrać. Twoja wersja pozostaje bez zmian.",
-      "unavailable": "Aktualizacja nie jest jeszcze dostępna: na serwerze nie jest jeszcze kompletna. Twoja wersja zostaje bez zmian – spróbuj ponownie później."
+      "unavailable": "Aktualizacja nie jest jeszcze dostępna: na serwerze nie jest jeszcze kompletna. Twoja wersja zostaje bez zmian – spróbuj ponownie później.",
+      "done": "Zaktualizowano do WMap {version}"
     },
     "app": {
       "title": "Nowa wersja aplikacji WMap",
@@ -5214,63 +5218,6 @@
       "text": "Aby było widać, ile osób korzysta z WMap i które serwisy są potrzebne, WMap raz dziennie wysyła anonimowy komunikat do serwera WMap: że aplikacja była dziś otwarta i jak często pytała każdy serwis. Bez identyfikatora, bez lokalizacji, bez wyszukiwanych haseł. Możesz to zmienić w każdej chwili w <strong>Ustawienia → Dane</strong>.",
       "allow": "Zezwól",
       "deny": "Nie wysyłaj"
-    },
-    "changes": {
-      "3.2.1": [
-        "Uporządkowany planer tras: Narzędzia są na pasku u góry mapy, teraz także „Ponów”. Pusta trasa pyta, od czego chcesz zacząć.",
-        "Inne trasy w tle: Umieść pod swoim planem dowolnie wiele tras zaplanowanych, nagranych lub znanych oraz plików GPX i wybierz jednocześnie jedną do edycji.",
-        "Nowy przegląd zaplanowanych tras: Dystans, czas, podejście i zejście na jeden rzut oka, do tego typy dróg i nawierzchnia na wykresie wysokości. Linię można pokolorować według nachylenia, wysokości, nawierzchni lub typu drogi.",
-        "Rozpocznij trasę po swojemu: Najpierw wybierz, jak się poruszasz: pieszą wędrówkę można też przejechać rowerem. Zobaczysz tam również, do kiedy wyruszyć, by dotrzeć za dnia.",
-        "Przycinanie tras: Odetnij końce, usuń fragmenty ze środka i skasuj błędne punkty GPS, wszystko naraz, co do punktu i z możliwością cofnięcia każdego kroku.",
-        "Czytelniejsze nagrane trasy: Czas, tempo i okrążenia pokazują wartość w ruchu, a mniejszym drukiem tę z przerwami. Okrążenia są też co 10 km lub według czasu, z wybranymi kolumnami.",
-        "Odkrywanie ze zdjęciami: Miejsca przy trasie są pokazane ze zdjęciem na liście i na mapie.",
-        "Wyślij do samochodu: Po połączeniu z Android Auto przycisk jest tak duży jak „Start” i jest też w przeglądzie każdej trasy.",
-        "Poprawka: Synchronizacja folderu zawieszała się, gdy urządzenie nie odpowiadało przy jakimś pliku. Teraz można mimo to odłączyć lub zmienić folder, a WMap podaje nazwę pliku.",
-        "Poprawka: Dymek na wykresie nie zawsze pokazywał wszystkie krzywe i zostawał otwarty po dotknięciu."
-      ],
-      "3.2.0": [
-        "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",
-        "Adres pojawia się od razu po naciśnięciu domu – prosto z mapy, bez czekania",
-        "Godziny otwarcia z datami na najbliższe siedem dni, także w święta, w prawie całej Europie, USA i Kanadzie. Jeśli brakuje godzin świątecznych, jest o tym informacja",
-        "Odjazdy, przebieg kursów i połączenia komunikacją publiczną są teraz także w prawie całej Europie, USA i wielu innych krajach (przez Transitous)",
-        "Stacje ładowania: filtr „od 50 kW”; moc i wolne punkty także wzdłuż trasy i w samochodzie; ze stacji paliw prosto do ładowarek",
-        "Zamknięcia dróg i roboty poza autostradą: jako warstwa mapy i na trasie z opcją „Objedź” – duża część Niemiec, Holandia, Belgia, Luksemburg, Francja, Finlandia i Litwa",
-        "Pieszo i na rowerze: informacja, gdy dotrzesz po zachodzie słońca; planer tras pokazuje, do kiedy najpóźniej wyruszyć",
-        "Android Auto: pierwsze zakładki są teraz od razu w wyszukiwaniu i jednym dotknięciem prowadzą do trasy, także gdy mapa w aucie wczytała się ponownie",
-        "Ceny paliw na stacji teraz także we Francji i Austrii",
-        "Moje trasy: filtr znów pokazuje „Wszystkie rodzaje”, a ślady bez rodzaju („GPX”) można filtrować",
-        "Przycinanie nagranych tras: usuń początek i koniec, podziel, połącz dwie trasy i usuń skoki GPS; oryginał można przywrócić",
-        "Linię trasy można pokolorować według tempa, nachylenia, tętna lub wysokości, z prawdziwymi wartościami w legendzie",
-        "Odkrywaj pokazuje czas, podejście, profil wysokości, udział dróg nieutwardzonych, parking i przystanek przy starcie oraz czy trasa była już przebyta – z „Start” i „Zapisz”",
-        "Planer tras: „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości, pieszo, rowerem lub samochodem",
-        "Ceny paliw także w Hiszpanii, Włoszech, Słowenii, Islandii i Meksyku, bez rejestracji",
-        "Menu restauracji w aplikacji: menu znajduje się przy miejscu obok strony internetowej i otwiera się w osobnym panelu z wyszukiwaniem i działami, na komputerze dowolnie szerokim",
-        "Wolne zdjęcia atrakcji, placów i szlaków, z autorem i licencją",
-        "Restauracje, sklepy, hotele i muzea pokazują zdjęcia z własnej strony, duże i do przeglądania; przegląd wymienia wszystkie źródła danych z licencjami",
-        "Miejsca są czytelniejsze: Trasa, Udostępnij i Zapamiętaj są od razu widoczne, reszta kryje się za strzałką. Jeśli brakuje godzin otwarcia lub menu (jako link), możesz je od razu dodać lub zaproponować",
-        "Zmiana godzin otwarcia w osobnym oknie, także dla poszczególnych świąt, urlopu i nagłych zmian – co roku lub tylko tym razem. Miejsce pokazuje takie dni do dwóch miesięcy naprzód",
-        "Menu w PDF (eksperymentalnie): WMap odczytuje dania z podziałem na działy i wyszukiwaniem, obok jest oryginał, widać też, z kiedy jest menu. Duże menu również otwierają się w aplikacji, a przy kilku lokalach właściwe jest pierwsze. Jeśli menu jest tylko obrazem, WMap rozpoznaje tekst na twoim urządzeniu",
-        "Poprawka: na wykresie trasy dymek z wartościami po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki",
-        "Poprawka: aktualizacja czasem kończyła się błędem wczytywania, chociaż nowa wersja była już gotowa"
-      ],
-      "3.1.1": [
-        "Tylko Niemcy: komunikacja z trzech źródeł – odjazdy, przebieg kursu i połączenia pochodzą z NVBW, RMV (Hesja) i EFA-BW; gdy jedno zawiedzie, przejmuje następne",
-        "Tylko Niemcy: stacje ładowania z zajętością – moc każdego złącza i „x z y wolnych”",
-        "Jednostki i format czasu: kilometry lub mile, 24 lub 12 godzin – na ekranie powitalnym i w Ustawienia → Wygląd, domyślnie według kraju urządzenia",
-        "Android Auto: menu i komunikaty w języku aplikacji – wraz z następną aktualizacją aplikacji",
-        "Podziałka w prawym dolnym rogu mapy, widoczna podczas powiększania",
-        "Długie naciśnięcie domu: w tytule jest adres zamiast „Punkt na mapie”",
-        "Poprawka: mapa znów otwiera się tam, gdzie ją ostatnio przesunięto – także z folderem dla kilku urządzeń",
-        "Poprawka: trasy usunięte w folderze nie są już zapisywane z powrotem przez inne urządzenie",
-        "Poprawka: przy pierwszym uruchomieniu brakowało tekstu powitalnego",
-        "Poprawka: po aktualizacji czasem brakowało tekstów (np. w ustawieniach) albo mapa pozostawała pusta. Aktualizacja jest teraz stosowana dopiero wtedy, gdy wszystkie pliki zostały pobrane w całości i do siebie pasują"
-      ],
-      "3.1.0": [
-        "WMap jest teraz dostępna po niemiecku, angielsku, francusku, polsku, szwedzku, norwesku i duńsku – od początku w języku twojego urządzenia. Język i schemat kolorów wybierzesz od razu na ekranie powitalnym",
-        "Lepsze wyszukiwanie: gdy usługa wyszukiwania nie odpowiada, WMap szuka dalej przez inne serwery. Trasy i rozkłady jazdy też same przełączają się, gdy serwer zawiedzie",
-        "Anonimowe statystyki użycia: raz dziennie, bez identyfikatora, lokalizacji i wyszukiwanych haseł – do wyłączenia w Ustawienia → Dane",
-        "Wyszukiwanie, trasy i rozkłady jazdy mogą teraz same przełączać się między kilkoma serwerami, gdy jeden zawiedzie"
-      ]
     }
   },
   "record": {

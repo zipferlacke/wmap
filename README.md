@@ -2153,7 +2153,9 @@ Was die Karte betrifft (Datensparmodus), gilt beim nächsten Öffnen der Karte.
   nächsten Start wieder). Nach „Aktualisieren“ gehen die Knöpfe weg, es zeigt
   Ladebalken und Prozent (der Service Worker meldet „update-progress“; lädt er
   schon im Hintergrund, steht der Balken gleich dort), danach lädt die Seite
-  neu und zeigt alles Neue seit der zuletzt gesehenen Version. Ausgelassene
+  neu und meldet kurz die neue Version. Was neu ist, steht schon im Hinweis
+  selbst: alle Versionen seit der laufenden, vom Server geholt, in der Sprache der App.
+  Gefragt wird je Seite nur einmal, auch wenn Karte, Leiste und Menü zugleich nachsehen. Ausgelassene
   Versionen werden übersprungen. Während Navigation oder Aufzeichnung fragt es
   nicht; scheitert das Laden, bleibt alles, wie es ist, und die Knöpfe kommen
   wieder. Von selbst neu lädt die Seite nur bei einer neuen Fassung derselben
@@ -2626,7 +2628,22 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   | `minAppVersion` | kleinste Version der **App selbst** (Tauri-Teil: Rust, Kotlin, Plugins, Rechte). Ist die installierte App älter: gesperrt mit „WMap-App aktualisieren“ – sichern (in den Ordner bzw. als ZIP), dann Play Store bzw. wuefl.de. Im Browser gilt es nicht (`src-tauri/README.md`) |
   | `changelog[].appVersion` | die **App** (Tauri-Teil), die zu dieser Version gehört – steht an jedem Eintrag, es gilt die des neuesten. Ist die installierte App älter: Hinweis „Neue Version der WMap-App“ mit Link zum Play Store bzw. zu wuefl.de („Später“ geht) – und die neue Oberfläche kommt so lange nicht: Der Service Worker fragt vor dem Laden die offene Seite nach der App-Version und lädt sie in einer älteren App nicht (`sw-app.js` `appTooOld`). Die neue App muss deshalb vor der Web-App zu haben sein |
 
-  **Neue Version:** oben im `changelog` eintragen, dann
+  **Neuerungen** stehen je Version (ab 2.1.0) in `news/<Version>/`, in allen Sprachen und zwei Fassungen. Regeln und
+  Vorlagen: [`docs/regeln/release-text.md`](docs/regeln/release-text.md).
+
+  | Datei | Fassung |
+  |---|---|
+  | `de.md`, `en.md` … und Bilder | ausführlich, von Hand geschrieben: `news/index.html?v=<Version>&lang=<Sprache>` zeigt das Markdown als Seite; der Verweis darauf steht in der App über der kurzen Fassung |
+  | `short.json` | kurz, erzeugt von `version.py` (Titel, erster Absatz, Fixes): im Hinweis auf das Update und unter „Was es in WMap gibt“ |
+
+  Die Seite bindet nichts von der App ein, damit sie auch aus einer älteren Fassung heraus passt, und geht auch direkt im
+  Browser. Alles kommt vom Server und ist so schon vor dem Update zu lesen. Fehlt eine Sprache, gilt Englisch. `version.py`
+  prüft, ob jede Sprache und jedes Bild da ist und die Sprachen zusammenpassen, und schreibt die deutsche
+  Kurzfassung (`changes`) nach `messages.json` – für den GitHub-Release und ohne Netz. Fassungen bis 3.2.1 können das nicht: Ihnen
+  gibt `appdata/messages.php` die Neuerungen als Nachricht mit „Jetzt aktualisieren“ (alle Sprachen, CSS zeigt die eingestellte).
+  Beim Hochladen müssen die `.md` in `news/` mit.
+
+  **Neue Version:** oben im `changelog` eintragen (ohne `changes`), dazu den Ordner `news/<Version>/`, dann
   `python3 appdata/version.py` – trägt die Nummer in `js/core/config.js`,
   `src-tauri/tauri.conf.json`, `Cargo.toml` und `Cargo.lock` ein und
   schreibt `appdata/sw-files.json` (Version, Hashwert, Prüfwerte) und den Stand in `sw-app.js` neu

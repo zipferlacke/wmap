@@ -1,0 +1,278 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "WMap in Android Auto",
+        "da": "WMap i Android Auto",
+        "en": "WMap in Android Auto",
+        "fr": "WMap dans Android Auto",
+        "nb": "WMap i Android Auto",
+        "pl": "WMap w Android Auto",
+        "sv": "WMap i Android Auto"
+      },
+      "text": {
+        "de": "Suche, Route, „Meine Touren“ und Orte in der Nähe gibt es jetzt auch auf dem Bildschirm im Auto, dazu die Navigation mit Ansagen.",
+        "da": "Søgning, rute, “Mine ture” og steder i nærheden findes nu også på skærmen i bilen, sammen med navigation med talevejledning.",
+        "en": "Search, routes, “My tours” and places nearby are now on the car’s screen too, along with navigation with voice guidance.",
+        "fr": "La recherche, les itinéraires, « Mes parcours » et les lieux à proximité sont aussi sur l’écran de la voiture, avec le guidage vocal.",
+        "nb": "Søk, rute, «Mine turer» og steder i nærheten finnes nå også på skjermen i bilen, sammen med navigasjon med talemeldinger.",
+        "pl": "Wyszukiwanie, trasa, „Moje trasy” i miejsca w pobliżu są teraz także na ekranie w samochodzie, razem z nawigacją głosową.",
+        "sv": "Sökning, rutt, ”Mina turer” och platser i närheten finns nu även på bilens skärm, liksom navigering med röstanvisningar."
+      }
+    },
+    {
+      "title": {
+        "de": "Ziel ist der Parkplatz",
+        "da": "Målet er parkeringspladsen",
+        "en": "Your destination is the car park",
+        "fr": "La destination est le parking",
+        "nb": "Målet er parkeringsplassen",
+        "pl": "Cel to parking",
+        "sv": "Målet är parkeringen"
+      },
+      "text": {
+        "de": "Fährst du mit dem Auto zu einem Geschäft oder Lokal, endet die Fahrt am Parkplatz direkt davor.",
+        "da": "Kører du i bil til en butik eller restaurant, slutter turen på parkeringspladsen lige foran.",
+        "en": "If you drive to a shop, café or restaurant, the trip ends at the car park right in front of it.",
+        "fr": "Si tu vas en voiture dans un commerce, un café ou un restaurant, le trajet s’arrête au parking juste devant.",
+        "nb": "Kjører du bil til en butikk eller et serveringssted, slutter turen på parkeringsplassen rett foran.",
+        "pl": "Gdy jedziesz samochodem do sklepu lub lokalu, trasa kończy się na parkingu tuż przed nim.",
+        "sv": "Kör du bil till en butik eller restaurang slutar resan vid parkeringen precis framför."
+      }
+    },
+    {
+      "title": {
+        "de": "Einfacher mitmachen",
+        "da": "Lettere at bidrage",
+        "en": "Easier contributing",
+        "fr": "Contribuer plus facilement",
+        "nb": "Enklere å bidra",
+        "pl": "Łatwiejsze współtworzenie",
+        "sv": "Enklare att bidra"
+      },
+      "text": {
+        "de": "Kurze Fragen zu Orten kommen beim Navigieren oder am Ende der Fahrt. Welche du möchtest, stellst du in den Einstellungen unter „Unterwegs“ ein.",
+        "da": "Korte spørgsmål om steder kommer under navigationen eller når turen slutter. Hvilke du vil have, vælger du i indstillingerne under “På farten”.",
+        "en": "Quick questions about places come up while navigating or at the end of the trip. You choose which ones in the settings under “On the move”.",
+        "fr": "De brèves questions sur des lieux arrivent pendant la navigation ou à la fin du trajet. Tu choisis lesquelles dans les réglages, sous « En route ».",
+        "nb": "Korte spørsmål om steder kommer mens du navigerer eller når turen er slutt. Hvilke du vil ha, velger du i innstillingene under «På veien».",
+        "pl": "Krótkie pytania o miejsca pojawiają się podczas nawigacji lub na końcu jazdy. Które mają się pojawiać, ustawisz w ustawieniach w „W drodze”.",
+        "sv": "Korta frågor om platser kommer under navigeringen eller när resan är slut. Vilka du vill ha väljer du i inställningarna under ”På väg”."
+      }
+    },
+    {
+      "title": {
+        "de": "Aufgezeichnete Touren vielseitiger",
+        "da": "Flere muligheder med optagede ture",
+        "en": "More from recorded tours",
+        "fr": "Parcours enregistrés plus riches",
+        "nb": "Flere muligheter med registrerte turer",
+        "pl": "Więcej możliwości nagranych tras",
+        "sv": "Mångsidigare inspelade turer"
+      },
+      "text": {
+        "de": "Touren haben die Farbe ihrer Sportart oder eine eigene, ältere erscheinen blasser. Jahre und einzelne Touren lassen sich ausblenden.",
+        "da": "Ture har farven fra deres sportsgren eller en egen farve, og ældre ture vises blegere. År og enkelte ture kan skjules.",
+        "en": "Tours have the colour of their sport or one of your own, and older ones look paler. You can hide years and individual tours.",
+        "fr": "Les parcours ont la couleur de leur sport ou la tienne, les anciens sont plus pâles. Tu peux masquer des années ou des parcours isolés.",
+        "nb": "Turer har fargen til sporten sin eller en egen farge, og eldre turer vises blekere. År og enkeltturer kan skjules.",
+        "pl": "Trasy mają kolor swojej dyscypliny lub własny, starsze są bledsze. Lata i pojedyncze trasy można ukryć.",
+        "sv": "Turer har färgen för sin sport eller en egen, äldre visas blekare. År och enskilda turer kan döljas."
+      }
+    },
+    {
+      "title": {
+        "de": "Aufzeichnen beim Navigieren",
+        "da": "Optag, mens du navigerer",
+        "en": "Record while navigating",
+        "fr": "Enregistrer pendant la navigation",
+        "nb": "Registrer mens du navigerer",
+        "pl": "Nagrywanie podczas nawigacji",
+        "sv": "Spela in medan du navigerar"
+      },
+      "text": {
+        "de": "Beim Start einer Tour fragt WMap, ob sie aufgezeichnet werden soll. In der Navigation gibt es dafür einen Knopf mit Pause und Beenden.",
+        "da": "Når du starter en tur, spørger WMap, om den skal optages. I navigationen er der en knap til det med pause og afslut.",
+        "en": "When you start a tour, WMap asks whether to record it. Navigation has a button for this, with pause and finish.",
+        "fr": "Au démarrage d’un parcours, WMap demande s’il faut l’enregistrer. La navigation a un bouton pour cela, avec pause et fin.",
+        "nb": "Når du starter en tur, spør WMap om den skal registreres. I navigasjonen er det en egen knapp for det, med pause og avslutt.",
+        "pl": "Przy starcie trasy WMap pyta, czy ją nagrywać. W nawigacji służy do tego przycisk z pauzą i zakończeniem.",
+        "sv": "När du startar en tur frågar WMap om den ska spelas in. I navigeringen finns en knapp för det, med paus och avsluta."
+      }
+    },
+    {
+      "title": {
+        "de": "GPX-Dateien öffnen",
+        "da": "Åbn GPX-filer",
+        "en": "Open GPX files",
+        "fr": "Ouvrir des fichiers GPX",
+        "nb": "Åpne GPX-filer",
+        "pl": "Otwieranie plików GPX",
+        "sv": "Öppna GPX-filer"
+      },
+      "text": {
+        "de": "Öffne GPX-Dateien mit WMap als aufgezeichnete oder geplante Tour, am Rechner auch durch Hineinziehen.",
+        "da": "Åbn GPX-filer med WMap som optaget eller planlagt tur, på computeren også ved at trække dem ind.",
+        "en": "Open GPX files with WMap as a recorded or planned tour, on a computer also by dragging them in.",
+        "fr": "Ouvre des fichiers GPX avec WMap comme parcours enregistré ou prévu, sur ordinateur aussi en les faisant glisser.",
+        "nb": "Åpne GPX-filer med WMap som registrert eller planlagt tur, på datamaskinen også ved å dra dem inn.",
+        "pl": "Otwieraj pliki GPX w WMap jako trasę nagraną lub zaplanowaną, na komputerze także przez przeciągnięcie.",
+        "sv": "Öppna GPX-filer med WMap som inspelad eller planerad tur, på datorn även genom att dra in dem."
+      }
+    },
+    {
+      "title": {
+        "de": "Alles für unterwegs unter „Offline“",
+        "da": "Alt til turen under “Offline”",
+        "en": "Everything for on the move under “Offline”",
+        "fr": "Tout pour la route sous « Hors ligne »",
+        "nb": "Alt til turen under «Frakoblet»",
+        "pl": "Wszystko na drogę w „Offline”",
+        "sv": "Allt för vägen under ”Offline”"
+      },
+      "text": {
+        "de": "Die neue Seite in der Übersicht zeigt, was ohne Netz auf deinem Gerät liegt: Karten, Touren und die Karten der Navigation.",
+        "da": "Den nye side i oversigten viser, hvad der ligger på din enhed uden net: kort, ture og kortene til navigationen.",
+        "en": "The new page in the overview shows what is on your device without a connection: maps, tours and the navigation maps.",
+        "fr": "La nouvelle page dans l’aperçu montre ce qui est sur ton appareil sans réseau : cartes, parcours et cartes de navigation.",
+        "nb": "Den nye siden i oversikten viser hva som ligger på enheten din uten nett: kart, turer og kartene til navigasjonen.",
+        "pl": "Nowa strona w przeglądzie pokazuje, co jest na urządzeniu bez sieci: mapy, trasy i mapy nawigacji.",
+        "sv": "Den nya sidan i översikten visar vad som finns på din enhet utan nät: kartor, turer och navigeringens kartor."
+      }
+    },
+    {
+      "title": {
+        "de": "Links und Schnellzugriffe",
+        "da": "Links og genveje",
+        "en": "Links and shortcuts",
+        "fr": "Liens et raccourcis",
+        "nb": "Lenker og snarveier",
+        "pl": "Linki i skróty",
+        "sv": "Länkar och genvägar"
+      },
+      "text": {
+        "de": "Geteilte Orte, Routen und Touren öffnen sich direkt in der Android-App und zeigen in Messengern Logo und Beschreibung.",
+        "da": "Delte steder, ruter og ture åbner direkte i Android-appen og viser logo og beskrivelse i beskedapps.",
+        "en": "Shared places, routes and tours open directly in the Android app and show a logo and description in messengers.",
+        "fr": "Les lieux, itinéraires et parcours partagés s’ouvrent directement dans l’application Android et affichent logo et description dans les messageries.",
+        "nb": "Delte steder, ruter og turer åpnes rett i Android-appen og viser logo og beskrivelse i meldingsapper.",
+        "pl": "Udostępnione miejsca i trasy otwierają się od razu w aplikacji na Androida, a w komunikatorach pokazują logo i opis.",
+        "sv": "Delade platser, rutter och turer öppnas direkt i Android-appen och visar logotyp och beskrivning i chattappar."
+      }
+    },
+    {
+      "title": {
+        "de": "Treffer mit Nummer und breitere Routen",
+        "da": "Resultater med nummer og bredere ruter",
+        "en": "Numbered results and wider routes",
+        "fr": "Résultats numérotés et tracés plus larges",
+        "nb": "Treff med nummer og bredere ruter",
+        "pl": "Numery wyników i szersze trasy",
+        "sv": "Numrerade träffar och bredare rutter"
+      },
+      "text": {
+        "de": "In jeder Trefferliste steht eine Nummer am Namen, dieselbe findest du auf der Karte. Routen und Alternativen sind besser zu erkennen.",
+        "da": "I alle resultatlister står der et nummer ved navnet, og det samme finder du på kortet. Ruter og alternativer er lettere at se.",
+        "en": "In every list of results there is a number next to the name, and you find the same one on the map. Routes and alternatives are easier to see.",
+        "fr": "Dans chaque liste de résultats, un numéro figure près du nom, et tu retrouves le même sur la carte. Les itinéraires et leurs variantes se voient mieux.",
+        "nb": "I alle trefflister står det et nummer ved navnet, og det samme finner du på kartet. Ruter og alternativer er lettere å se.",
+        "pl": "Na każdej liście wyników przy nazwie jest numer, ten sam znajdziesz na mapie. Trasy i alternatywy lepiej widać.",
+        "sv": "I varje träfflista står ett nummer vid namnet, och samma nummer hittar du på kartan. Rutter och alternativ syns bättre."
+      }
+    },
+    {
+      "title": {
+        "de": "Ruhigeres GPS und weniger Akku",
+        "da": "Roligere GPS og mindre batteriforbrug",
+        "en": "Steadier GPS and less battery use",
+        "fr": "GPS plus stable et moins de batterie",
+        "nb": "Roligere GPS og mindre batteribruk",
+        "pl": "Spokojniejszy GPS i mniej baterii",
+        "sv": "Stabilare GPS och mindre batteri"
+      },
+      "text": {
+        "de": "Der Standort springt beim Navigieren weniger, und WMap braucht insgesamt weniger Energie.",
+        "da": "Positionen hopper mindre under navigationen, og WMap bruger generelt mindre strøm.",
+        "en": "Your location jumps less while navigating, and WMap uses less power overall.",
+        "fr": "La position saute moins pendant la navigation, et WMap consomme moins d’énergie dans l’ensemble.",
+        "nb": "Posisjonen hopper mindre under navigasjon, og WMap bruker totalt sett mindre strøm.",
+        "pl": "Pozycja mniej skacze podczas nawigacji, a WMap zużywa ogólnie mniej energii.",
+        "sv": "Positionen hoppar mindre under navigering, och WMap drar mindre ström överlag."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "In der Android-App meldete die Navigation kein GPS, obwohl es da war, und Ansagen fehlten.",
+      "da": "I Android-appen meldte navigationen, at der ikke var GPS, selvom der var, og talevejledningen manglede.",
+      "en": "In the Android app, navigation reported no GPS although there was a signal, and voice announcements were missing.",
+      "fr": "Dans l’application Android, la navigation signalait l’absence de GPS alors qu’il était là, et des annonces manquaient.",
+      "nb": "I Android-appen meldte navigasjonen at det ikke var GPS selv om det var det, og talemeldingene manglet.",
+      "pl": "W aplikacji na Androida nawigacja zgłaszała brak GPS, choć sygnał był, i brakowało komunikatów głosowych.",
+      "sv": "I Android-appen meddelade navigeringen att GPS saknades fast den fanns, och röstanvisningar uteblev."
+    },
+    {
+      "de": "Die Android-App reagierte nach einiger Zeit nicht mehr („Webseite nicht verfügbar“).",
+      "da": "Android-appen holdt efter et stykke tid op med at reagere (“Websiden er ikke tilgængelig”).",
+      "en": "After a while, the Android app stopped responding (“Web page not available”).",
+      "fr": "Après un moment, l’application Android ne répondait plus (« Page Web non disponible »).",
+      "nb": "Android-appen sluttet etter en stund å svare («Nettsiden er ikke tilgjengelig»).",
+      "pl": "Aplikacja na Androida po pewnym czasie przestawała reagować („Strona internetowa niedostępna”).",
+      "sv": "Android-appen slutade svara efter en stund (”Webbsidan är inte tillgänglig”)."
+    },
+    {
+      "de": "Im Stand wanderte der Standort, und das Tempo war nicht 0.",
+      "da": "Når du stod stille, flyttede positionen sig, og farten var ikke 0.",
+      "en": "While standing still, your location drifted and the speed was not 0.",
+      "fr": "À l’arrêt, la position dérivait et la vitesse n’était pas à 0.",
+      "nb": "Når du sto stille, vandret posisjonen, og farten var ikke 0.",
+      "pl": "Podczas postoju pozycja wędrowała, a prędkość nie wynosiła 0.",
+      "sv": "När du stod stilla vandrade positionen, och farten var inte 0."
+    },
+    {
+      "de": "Die Suche nach Kategorien und Orten entlang der Route kam in den Apps nicht oder nur langsam.",
+      "da": "Søgningen efter kategorier og steder langs ruten kom ikke eller kun langsomt frem i appene.",
+      "en": "Searching for categories and places along the route returned nothing or was slow in the apps.",
+      "fr": "La recherche par catégorie et de lieux le long de l’itinéraire ne donnait rien ou seulement lentement dans les applications.",
+      "nb": "Søket etter kategorier og steder langs ruten kom ikke opp i appene, eller bare sakte.",
+      "pl": "Wyszukiwanie kategorii i miejsc wzdłuż trasy w aplikacjach nie dawało wyników lub trwało długo.",
+      "sv": "Sökning efter kategorier och platser längs rutten gav inga träffar i apparna eller var långsam."
+    },
+    {
+      "de": "Auf einem Gerät gelöschte Touren kamen über den Ordner von anderen Geräten zurück.",
+      "da": "Ture, der var slettet på én enhed, kom tilbage fra andre enheder via mappen.",
+      "en": "Tours deleted on one device came back from other devices through the folder.",
+      "fr": "Des parcours supprimés sur un appareil revenaient d’autres appareils par le dossier.",
+      "nb": "Turer som var slettet på én enhet, kom tilbake fra andre enheter via mappen.",
+      "pl": "Trasy usunięte na jednym urządzeniu wracały przez folder z innych urządzeń.",
+      "sv": "Turer som raderats på en enhet kom tillbaka från andra enheter via mappen."
+    },
+    {
+      "de": "Der Abgleich mit dem Ordner legte Touren aus Health Connect mehrfach an und begann bei jedem Seitenwechsel neu.",
+      "da": "Synkroniseringen med mappen oprettede ture fra Health Connect flere gange og begyndte forfra, hver gang du skiftede side.",
+      "en": "Folder sync created tours from Health Connect several times and started again on every page change.",
+      "fr": "La synchronisation du dossier créait plusieurs fois les parcours de Health Connect et recommençait à chaque changement de page.",
+      "nb": "Synkroniseringen med mappen opprettet turer fra Health Connect flere ganger og startet på nytt hver gang du byttet side.",
+      "pl": "Synchronizacja z folderem dodawała trasy z Health Connect po kilka razy i zaczynała się od nowa przy każdej zmianie strony.",
+      "sv": "Synkningen med mappen lade in turer från Health Connect flera gånger och började om vid varje sidbyte."
+    },
+    {
+      "de": "Die Karte war nach dem Start manchmal nur klein in der Ecke.",
+      "da": "Efter start var kortet nogle gange kun lille oppe i et hjørne.",
+      "en": "After starting, the map was sometimes only small in the corner.",
+      "fr": "Après le démarrage, la carte restait parfois toute petite dans un coin.",
+      "nb": "Etter oppstart var kartet noen ganger bare lite oppe i et hjørne.",
+      "pl": "Po uruchomieniu mapa bywała mała i schowana w rogu.",
+      "sv": "Efter start var kartan ibland bara liten i ett hörn."
+    },
+    {
+      "de": "Kleinere Darstellungsfehler bei Knöpfen in der Navigation, langen Antworten und geteilten Touren.",
+      "da": "Mindre visningsfejl ved knapper i navigationen, lange svar og delte ture.",
+      "en": "Minor display errors with buttons in navigation, long answers and shared tours.",
+      "fr": "Petits défauts d’affichage des boutons dans la navigation, des longues réponses et des parcours partagés.",
+      "nb": "Mindre visningsfeil ved knapper i navigasjonen, lange svar og delte turer.",
+      "pl": "Drobne błędy wyświetlania przy przyciskach w nawigacji, długich odpowiedziach i udostępnionych trasach.",
+      "sv": "Mindre visningsfel för knappar i navigeringen, långa svar och delade turer."
+    }
+  ]
+}

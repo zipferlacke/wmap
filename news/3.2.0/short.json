@@ -1,0 +1,244 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Speisekarten in der App",
+        "da": "Menukort i appen",
+        "en": "Menus in the app",
+        "fr": "Menus dans l’application",
+        "nb": "Menyer i appen",
+        "pl": "Menu w aplikacji",
+        "sv": "Menyer i appen"
+      },
+      "text": {
+        "de": "„Speisekarte“ steht am Ort neben „Website“ und öffnet die Gerichte in einer eigenen Leiste, mit Suche und Abschnitten.",
+        "da": "“Menukort” står på stedet ved siden af “Websted” og åbner retterne i et eget panel med søgning og afsnit.",
+        "en": "“Menu” sits next to “Website” on the place and opens the dishes in their own panel, with search and sections.",
+        "fr": "« Carte » se trouve sur le lieu à côté de « Site web » et ouvre les plats dans leur propre panneau, avec recherche et rubriques.",
+        "nb": "«Meny» står på stedet ved siden av «Nettsted» og åpner rettene i et eget panel med søk og avsnitt.",
+        "pl": "„Menu” jest przy miejscu obok „Strona internetowa” i otwiera dania w osobnym panelu, z wyszukiwaniem i działami.",
+        "sv": "”Meny” står på platsen bredvid ”Webbplats” och öppnar rätterna i en egen panel med sökning och avsnitt."
+      }
+    },
+    {
+      "title": {
+        "de": "Bus- und Bahnlinien suchen",
+        "da": "Søg efter bus- og toglinjer",
+        "en": "Search bus and train lines",
+        "fr": "Chercher bus et trains",
+        "nb": "Søk etter buss- og toglinjer",
+        "pl": "Wyszukiwanie linii autobusowych i kolejowych",
+        "sv": "Sök buss- och tåglinjer"
+      },
+      "text": {
+        "de": "Suche zum Beispiel „Göttingen Bus 154“ oder „Prag Tram 22“: Du siehst den Verlauf auf der Karte und die nächsten Abfahrten an deinem Halt.",
+        "da": "Søg for eksempel efter “Göttingen Bus 154” eller “Prag Tram 22”: Du ser forløbet på kortet og de næste afgange ved dit stop.",
+        "en": "Search for “Göttingen Bus 154” or “Prag Tram 22”, for example: you see the route on the map and the next departures from your stop.",
+        "fr": "Cherche par exemple « Göttingen Bus 154 » ou « Prag Tram 22 » : tu vois le tracé sur la carte et les prochains départs à ton arrêt.",
+        "nb": "Søk for eksempel etter «Göttingen Bus 154» eller «Prag Tram 22»: Du ser traseen på kartet og de neste avgangene fra holdeplassen din.",
+        "pl": "Wyszukaj na przykład „Göttingen Bus 154” lub „Prag Tram 22”: zobaczysz przebieg na mapie i najbliższe odjazdy z Twojego przystanku.",
+        "sv": "Sök till exempel ”Göttingen Bus 154” eller ”Prag Tram 22”: du ser sträckningen på kartan och nästa avgångar från din hållplats."
+      }
+    },
+    {
+      "title": {
+        "de": "Bus & Bahn in vielen Ländern",
+        "da": "Bus og tog i mange lande",
+        "en": "Bus and train in many countries",
+        "fr": "Bus et train dans plusieurs pays",
+        "nb": "Buss og tog i mange land",
+        "pl": "Autobus i pociąg w wielu krajach",
+        "sv": "Buss och tåg i många länder"
+      },
+      "text": {
+        "de": "Abfahrten, Fahrtverlauf und Verbindungen gibt es jetzt auch in fast ganz Europa, den USA und vielen anderen Ländern.",
+        "da": "Afgange, turens forløb og forbindelser findes nu også i næsten hele Europa, USA og mange andre lande.",
+        "en": "Departures, trip details and connections are now available in most of Europe, the US and many other countries too.",
+        "fr": "Départs, parcours des courses et correspondances existent désormais aussi dans presque toute l’Europe, aux États-Unis et dans bien d’autres pays.",
+        "nb": "Avganger, reiseforløp og forbindelser finnes nå også i nesten hele Europa, USA og mange andre land.",
+        "pl": "Odjazdy, przebieg kursów i połączenia są teraz także w prawie całej Europie, w USA i w wielu innych krajach.",
+        "sv": "Avgångar, turernas förlopp och förbindelser finns nu även i nästan hela Europa, USA och många andra länder."
+      }
+    },
+    {
+      "title": {
+        "de": "Fotos und Bilder zu Orten",
+        "da": "Fotos og billeder af steder",
+        "en": "Photos and pictures of places",
+        "fr": "Photos et images des lieux",
+        "nb": "Bilder av steder",
+        "pl": "Zdjęcia miejsc",
+        "sv": "Foton och bilder till platser"
+      },
+      "text": {
+        "de": "Sehenswürdigkeiten, Plätze und Wanderwege zeigen freie Fotos, Restaurants, Geschäfte, Hotels und Museen Bilder von ihrer eigenen Website.",
+        "da": "Seværdigheder, pladser og vandreruter viser frie fotos, mens restauranter, butikker, hoteller og museer viser billeder fra deres eget websted.",
+        "en": "Sights, squares and hiking trails show free photos; restaurants, shops, hotels and museums show pictures from their own website.",
+        "fr": "Curiosités, places et sentiers montrent des photos libres ; restaurants, commerces, hôtels et musées des images de leur propre site.",
+        "nb": "Severdigheter, plasser og turstier viser frie bilder, mens restauranter, butikker, hoteller og museer viser bilder fra eget nettsted.",
+        "pl": "Atrakcje, place i szlaki pokazują wolne zdjęcia, a restauracje, sklepy, hotele i muzea zdjęcia z własnych stron internetowych.",
+        "sv": "Sevärdheter, torg och vandringsleder visar fria foton, medan restauranger, butiker, hotell och museer visar bilder från sin egen webbplats."
+      }
+    },
+    {
+      "title": {
+        "de": "Öffnungszeiten mit Feiertagen",
+        "da": "Åbningstider med helligdage",
+        "en": "Opening hours with public holidays",
+        "fr": "Horaires avec jours fériés",
+        "nb": "Åpningstider med helligdager",
+        "pl": "Godziny otwarcia w święta",
+        "sv": "Öppettider med helgdagar"
+      },
+      "text": {
+        "de": "Du siehst die nächsten sieben Tage mit Datum, auch an Feiertagen, in fast ganz Europa, den USA und Kanada.",
+        "da": "Du ser de næste syv dage med dato, også på helligdage, i næsten hele Europa, USA og Canada.",
+        "en": "You see the next seven days with dates, including public holidays, in most of Europe, the US and Canada.",
+        "fr": "Tu vois les sept prochains jours avec la date, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada.",
+        "nb": "Du ser de neste sju dagene med dato, også på helligdager, i nesten hele Europa, USA og Canada.",
+        "pl": "Widać najbliższe siedem dni z datami, także w święta, w prawie całej Europie, USA i Kanadzie.",
+        "sv": "Du ser de kommande sju dagarna med datum, även helgdagar, i nästan hela Europa, USA och Kanada."
+      }
+    },
+    {
+      "title": {
+        "de": "Orte übersichtlicher",
+        "da": "Mere overskuelige steder",
+        "en": "Clearer places",
+        "fr": "Des lieux plus clairs",
+        "nb": "Mer oversiktlige steder",
+        "pl": "Czytelniejsze miejsca",
+        "sv": "Tydligare platser"
+      },
+      "text": {
+        "de": "Route, Teilen und Merken stehen direkt da, alles Weitere liegt hinter dem Pfeil.",
+        "da": "Rute, Del og Gem står der med det samme, alt andet ligger bag pilen.",
+        "en": "Route, Share and Save are right there, everything else is behind the arrow.",
+        "fr": "Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve derrière la flèche.",
+        "nb": "Rute, Del og Lagre står der med en gang, alt annet ligger bak pilen.",
+        "pl": "Trasa, Udostępnij i Zapamiętaj są od razu widoczne, a reszta kryje się pod strzałką.",
+        "sv": "Rutt, Dela och Spara syns direkt, allt annat finns bakom pilen."
+      }
+    },
+    {
+      "title": {
+        "de": "Spritpreise und Ladesäulen",
+        "da": "Brændstofpriser og ladestandere",
+        "en": "Fuel prices and charging stations",
+        "fr": "Carburants et bornes",
+        "nb": "Drivstoffpriser og ladestasjoner",
+        "pl": "Ceny paliw i ładowarki",
+        "sv": "Bränslepriser och laddstationer"
+      },
+      "text": {
+        "de": "Spritpreise gibt es jetzt auch in Frankreich, Österreich, Spanien, Italien, Slowenien, Island und Mexiko. Ladesäulen lassen sich „ab 50 kW“ filtern.",
+        "da": "Brændstofpriser findes nu også i Frankrig, Østrig, Spanien, Italien, Slovenien, Island og Mexico. Ladestandere kan filtreres “fra 50 kW”.",
+        "en": "Fuel prices are now also available in France, Austria, Spain, Italy, Slovenia, Iceland and Mexico. Charging stations can be filtered by “50 kW and up”.",
+        "fr": "Les prix des carburants existent aussi en France, en Autriche, en Espagne, en Italie, en Slovénie, en Islande et au Mexique. Les bornes se filtrent « dès 50 kW ».",
+        "nb": "Drivstoffpriser finnes nå også i Frankrike, Østerrike, Spania, Italia, Slovenia, Island og Mexico. Ladestasjoner kan filtreres «fra 50 kW».",
+        "pl": "Ceny paliw są teraz także we Francji, Austrii, Hiszpanii, Włoszech, Słowenii, na Islandii i w Meksyku. Ładowarki można filtrować „od 50 kW”.",
+        "sv": "Bränslepriser finns nu även i Frankrike, Österrike, Spanien, Italien, Slovenien, Island och Mexiko. Laddstationer går att filtrera på ”från 50 kW”."
+      }
+    },
+    {
+      "title": {
+        "de": "Sperrungen und Baustellen",
+        "da": "Spærringer og vejarbejde",
+        "en": "Road closures and roadworks",
+        "fr": "Routes barrées et travaux",
+        "nb": "Stengninger og veiarbeid",
+        "pl": "Zamknięcia i roboty drogowe",
+        "sv": "Avstängningar och vägarbeten"
+      },
+      "text": {
+        "de": "Gesperrte Straßen abseits der Autobahn siehst du als Ebene auf der Karte und auf deiner Route, dort mit „Umfahren“.",
+        "da": "Spærrede veje uden for motorvejen ser du som et lag på kortet og på din rute, dér med “Kør udenom”.",
+        "en": "You see closed roads off the motorway as a map layer and on your route, there with “Avoid”.",
+        "fr": "Les routes barrées hors autoroute apparaissent comme couche sur la carte et sur ton itinéraire, avec « Contourner ».",
+        "nb": "Stengte veier utenfor motorveien ser du som et lag på kartet og på ruten din, der med «Kjør utenom».",
+        "pl": "Zamknięte drogi poza autostradami widać jako warstwę na mapie i na Twojej trasie, tam z przyciskiem „Objedź”.",
+        "sv": "Avstängda vägar utanför motorvägen ser du som ett lager på kartan och längs din rutt, där med ”Kör förbi”."
+      }
+    },
+    {
+      "title": {
+        "de": "Wege entdecken und Runden vorschlagen",
+        "da": "Udforsk stier og få foreslået rundture",
+        "en": "Discover paths and suggest loops",
+        "fr": "Chemins et boucles à découvrir",
+        "nb": "Oppdag stier og få foreslått rundturer",
+        "pl": "Odkrywanie szlaków i propozycje pętli",
+        "sv": "Upptäck leder och få förslag på rundturer"
+      },
+      "text": {
+        "de": "„Entdecken“ zeigt schon vor dem Losgehen Dauer, Anstieg und Höhenprofil. „Runde vorschlagen“ findet drei Rundtouren in deiner Wunschlänge.",
+        "da": "“Udforsk” viser varighed, stigning og højdeprofil, allerede før du går. “Foreslå en rundtur” finder tre rundture i den længde, du ønsker.",
+        "en": "“Discover” shows duration, ascent and elevation profile before you set off. “Suggest a loop” finds three round trips of the length you want.",
+        "fr": "« Découvrir » montre avant le départ la durée, la montée et le profil. « Proposer une boucle » trouve trois boucles de la longueur voulue.",
+        "nb": "«Oppdag» viser varighet, stigning og høydeprofil allerede før du går. «Foreslå en rundtur» finner tre rundturer i lengden du ønsker.",
+        "pl": "„Odkrywaj” pokazuje czas, podejście i profil wysokości jeszcze przed wyjściem. „Zaproponuj pętlę” znajduje trzy pętle o wybranej długości.",
+        "sv": "”Upptäck” visar tid, stigning och höjdprofil redan före start. ”Föreslå en rundtur” hittar tre rundturer med önskad längd."
+      }
+    },
+    {
+      "title": {
+        "de": "Aufgezeichnete Touren zuschneiden und einfärben",
+        "da": "Beskær og farv optagede ture",
+        "en": "Trim and colour recorded tours",
+        "fr": "Découper et colorer les parcours",
+        "nb": "Beskjær og fargelegg registrerte turer",
+        "pl": "Przycinanie i kolorowanie nagranych tras",
+        "sv": "Beskär och färglägg inspelade turer"
+      },
+      "text": {
+        "de": "Schneide Anfang und Ende ab, teile oder verbinde Wege und entferne GPS-Sprünge. Die Linie färbst du nach Tempo, Steigung, Puls oder Höhe.",
+        "da": "Skær start og slut af, del eller forbind ture, og fjern GPS-spring. Linjen kan du farve efter fart, stigning, puls eller højde.",
+        "en": "Cut off the start and end, split or join tracks and remove GPS jumps. Colour the line by speed, gradient, heart rate or elevation.",
+        "fr": "Coupe le début et la fin, divise ou relie des traces et supprime les sauts GPS. Colore la ligne selon la vitesse, la pente, le pouls ou l’altitude.",
+        "nb": "Kutt start og slutt, del eller slå sammen turer, og fjern GPS-hopp. Linjen kan du fargelegge etter fart, stigning, puls eller høyde.",
+        "pl": "Odetnij początek i koniec, dziel lub łącz ślady i usuwaj przeskoki GPS. Linię pokolorujesz według tempa, nachylenia, tętna lub wysokości.",
+        "sv": "Klipp bort början och slut, dela eller foga ihop spår och ta bort GPS-hopp. Linjen kan färgas efter fart, lutning, puls eller höjd."
+      }
+    },
+    {
+      "title": {
+        "de": "Android Auto: Lesezeichen in der Suche",
+        "da": "Android Auto: bogmærker i søgningen",
+        "en": "Android Auto: bookmarks in search",
+        "fr": "Android Auto : favoris",
+        "nb": "Android Auto: bokmerker i søket",
+        "pl": "Android Auto: zakładki w wyszukiwarce",
+        "sv": "Android Auto: bokmärken i sökningen"
+      },
+      "text": {
+        "de": "Deine ersten Lesezeichen stehen im Auto direkt in der Suche und führen mit einem Tipp zur Route.",
+        "da": "Dine første bogmærker står direkte i søgningen i bilen og fører til ruten med ét tryk.",
+        "en": "Your first bookmarks are right in the search in the car and take you to the route with one tap.",
+        "fr": "Tes premiers favoris sont directement dans la recherche de la voiture et mènent à l’itinéraire en un geste.",
+        "nb": "De første bokmerkene dine står rett i søket i bilen og fører til ruten med ett trykk.",
+        "pl": "Twoje pierwsze zakładki są w samochodzie od razu w wyszukiwarce i jednym dotknięciem prowadzą do trasy.",
+        "sv": "Dina första bokmärken finns direkt i bilens sökning och leder till rutten med ett tryck."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben.",
+      "da": "I en turs diagram stod infoboksen det forkerte sted efter rulning, og hele siden kunne skubbes sidelæns.",
+      "en": "In a tour’s chart, the tooltip was in the wrong place after scrolling, and the whole page could be pushed sideways.",
+      "fr": "Dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté.",
+      "nb": "I diagrammet for en tur sto infoboksen på feil sted etter rulling, og hele siden kunne skyves sidelengs.",
+      "pl": "Na wykresie trasy dymek po przewinięciu był w złym miejscu, a całą stronę dało się przesuwać na boki.",
+      "sv": "I diagrammet för en tur hamnade värderutan fel efter rullning, och hela sidan gick att skjuta i sidled."
+    },
+    {
+      "de": "„Aktualisieren“ brach manchmal mit „Das Laden hat nicht geklappt“ ab, obwohl die neue Version bereitlag.",
+      "da": "“Opdatér” stoppede nogle gange med en indlæsningsfejl, selvom den nye version lå klar.",
+      "en": "“Update” sometimes stopped with “Loading didn’t work”, although the new version was ready.",
+      "fr": "« Mettre à jour » s’arrêtait parfois sur une erreur de chargement alors que la nouvelle version était prête.",
+      "nb": "«Oppdater» stoppet noen ganger med en lastefeil, selv om den nye versjonen lå klar.",
+      "pl": "„Aktualizuj” czasem kończyło się komunikatem „Nie udało się pobrać”, choć nowa wersja była gotowa.",
+      "sv": "”Uppdatera” avbröts ibland med ”Det gick inte att ladda”, trots att den nya versionen var klar."
+    }
+  ]
+}

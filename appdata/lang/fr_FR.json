@@ -5104,19 +5104,23 @@
     "changelog": {
       "all": "Ce que propose WMap",
       "one": "Nouveautés de WMap {version}",
-      "since": "Nouveautés depuis la version {version}"
+      "since": "Nouveautés depuis la version {version}",
+      "new": "Nouveautés",
+      "fixed": "Corrections",
+      "page": "En détail avec images"
     },
     "update": {
       "button": "Mettre à jour",
       "forced_title": "Mise à jour nécessaire",
       "title": "Nouvelle version disponible",
       "forced_text": "Cette version de WMap ({version}) ne fonctionne plus ainsi – mets-la à jour, ça ne prend qu’un instant.",
-      "text": "WMap {version} est disponible. Mettre à jour maintenant ? Tu verras ensuite les nouveautés.",
-      "loading": "Chargement de WMap {version}. Tu verras ensuite les nouveautés.",
+      "text": "WMap {version} est disponible. Mettre à jour maintenant ?",
+      "loading": "WMap {version} se charge.",
       "moment": "Un instant …",
       "percent": "{pct} %",
       "failed": "Le chargement a échoué. Ta version reste telle quelle.",
-      "unavailable": "Mise à jour pas encore disponible : elle n’est pas encore complète sur le serveur. Ta version reste telle quelle – réessaie plus tard."
+      "unavailable": "Mise à jour pas encore disponible : elle n’est pas encore complète sur le serveur. Ta version reste telle quelle – réessaie plus tard.",
+      "done": "Mis à jour vers WMap {version}"
     },
     "app": {
       "title": "Nouvelle version de l’appli WMap",
@@ -5132,63 +5136,6 @@
       "text": "Pour savoir combien de personnes utilisent WMap et quels services sont sollicités, WMap envoie une fois par jour un message anonyme au serveur WMap : que l’app a été ouverte aujourd’hui et combien de fois elle a interrogé chaque service. Sans identifiant, sans position, sans termes de recherche. Tu peux changer cela à tout moment dans <strong>Réglages → Données</strong>.",
       "allow": "Autoriser",
       "deny": "Ne pas envoyer"
-    },
-    "changes": {
-      "3.2.1": [
-        "Planificateur plus clair : Les outils sont dans une barre en haut de la carte, avec « Rétablir » en plus. Un parcours vide te demande par quoi commencer.",
-        "D’autres parcours en arrière-plan : Place autant de parcours prévus, enregistrés ou connus et de fichiers GPX que tu veux sous ta planification, et choisis-en un à modifier.",
-        "Nouvel aperçu des parcours prévus : Distance, durée, montée et descente en un coup d’œil, avec les types de chemins et le revêtement dans le profil. La ligne se colore selon la pente, l’altitude, le revêtement ou le type de chemin.",
-        "Démarre comme tu veux : Choisis d’abord ton mode de déplacement : une randonnée peut aussi se faire à vélo. Tu y vois aussi l’heure limite de départ pour arriver de jour.",
-        "Découper les parcours : Coupe les extrémités, retire des morceaux au milieu et supprime les points GPS aberrants, le tout au point près et annulable un par un.",
-        "Parcours enregistrés plus lisibles : Temps, allure et tours affichent la valeur en mouvement et, en petit, celle avec pauses. Les tours existent aussi tous les 10 km ou selon le temps, avec les colonnes de ton choix.",
-        "Découvrir avec photos : Les lieux au bord du chemin apparaissent avec une photo dans la liste et sur la carte.",
-        "Envoyer à la voiture : Connecté à Android Auto : le bouton est aussi grand que « Démarrer » et figure aussi dans l’aperçu de chaque parcours.",
-        "Correction : La synchronisation du dossier restait bloquée quand l’appareil ne répondait pas pour un fichier. Déconnecter ou changer de dossier marche maintenant quand même, et WMap indique le fichier.",
-        "Correction : L’infobulle du graphique n’affichait pas toujours toutes les courbes et restait ouverte après un appui."
-      ],
-      "3.2.0": [
-        "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
-        "L’adresse s’affiche immédiatement quand tu appuies sur une maison – directement depuis la carte, sans attente",
-        "Horaires d’ouverture datés pour les sept prochains jours, jours fériés compris, dans presque toute l’Europe, aux États-Unis et au Canada. S’ils manquent pour un jour férié, c’est indiqué",
-        "Départs, parcours et itinéraires en transports en commun désormais aussi dans presque toute l’Europe, aux États-Unis et dans de nombreux autres pays (via Transitous)",
-        "Bornes de recharge : filtre « dès 50 kW » ; puissance et points libres aussi le long de l’itinéraire et en voiture ; un accès direct depuis les stations-service",
-        "Routes barrées et travaux hors autoroute : sur la carte et le long de l’itinéraire avec « Contourner » – une grande partie de l’Allemagne, Pays-Bas, Belgique, Luxembourg, France, Finlande et Lituanie",
-        "À pied et à vélo : un avertissement si vous arrivez après le coucher du soleil ; le planificateur indique l’heure limite de départ",
-        "Android Auto : vos premiers favoris sont directement dans la recherche et mènent à l’itinéraire en un geste, même si la carte a été rechargée entre-temps",
-        "Prix des carburants en station désormais aussi en France et en Autriche",
-        "Mes tours : le filtre affiche de nouveau « Tous les types », et les traces sans type (« GPX ») peuvent être filtrées",
-        "Découper les sorties enregistrées : couper le début et la fin, diviser, relier deux traces et supprimer les sauts GPS ; l’original peut être rétabli",
-        "Le tracé d’une sortie peut être coloré selon la vitesse, la pente, le pouls ou l’altitude, avec de vraies valeurs en légende",
-        "Découvrir affiche avant le départ la durée, le dénivelé, le profil, la part non revêtue, le parking et l’arrêt proches et si vous avez déjà parcouru l’itinéraire – avec « Démarrer » et « Enregistrer »",
-        "Planificateur : « Proposer une boucle » trouve trois boucles de la longueur voulue, à pied, à vélo ou en voiture",
-        "Prix des carburants désormais aussi en Espagne, Italie, Slovénie, Islande et au Mexique, sans inscription",
-        "Cartes des restaurants dans l’app : la carte se trouve à côté de « Site web » et s’ouvre dans son propre panneau avec recherche et rubriques, aussi large que vous voulez sur ordinateur",
-        "Photos libres des curiosités, places et sentiers, avec auteur et licence",
-        "Restaurants, commerces, hôtels et musées affichent les photos de leur site, en grand et à faire défiler ; l’aperçu cite toutes les sources avec leur licence",
-        "Les lieux sont plus clairs : Itinéraire, Partager et Enregistrer sont visibles d’emblée, le reste se trouve derrière la flèche. S’il manque les horaires ou la carte (sous forme de lien), vous pouvez les ajouter ou les proposer sur place",
-        "Modifier les horaires dans une fenêtre dédiée, y compris pour certains jours fériés, les congés et les changements de dernière minute – chaque année ou cette fois seulement. Le lieu affiche ces jours jusqu’à deux mois à l’avance",
-        "Cartes en PDF (expérimental) : WMap en extrait les plats avec rubriques et recherche, l’original reste à côté, et la date de la carte est indiquée. Les grandes cartes s’ouvrent aussi dans l’application ; s’il y a plusieurs établissements, la bonne carte vient en premier. Si la carte n’est qu’une image, WMap reconnaît le texte sur ton appareil",
-        "Correction : dans le graphique d’un parcours, l’infobulle était mal placée après un défilement et toute la page pouvait glisser sur le côté",
-        "Correction : « Mettre à jour » échouait parfois au chargement alors que la nouvelle version était prête"
-      ],
-      "3.1.1": [
-        "Allemagne uniquement : bus et train depuis trois sources – départs, détail du trajet et correspondances proviennent de la NVBW, du RMV (Hesse) et de l’EFA-BW ; si l’une est en panne, la suivante prend le relais",
-        "Allemagne uniquement : bornes de recharge avec disponibilité – puissance par prise et « x sur y libres »",
-        "Unités et format de l’heure : kilomètres ou miles, 24 ou 12 heures – dans l’accueil et dans Réglages → Apparence, préréglés selon le pays de votre appareil",
-        "Android Auto : menus et messages dans la langue de l’application – avec la prochaine mise à jour de l’application",
-        "Échelle en bas à droite de la carte, visible pendant le zoom",
-        "Appui long sur une maison : l’adresse s’affiche en titre au lieu de « Point sur la carte »",
-        "Correctif : la carte s’ouvre de nouveau là où vous l’avez déplacée en dernier – même avec un dossier partagé entre plusieurs appareils",
-        "Correctif : les parcours supprimés dans le dossier ne sont plus réécrits par un autre appareil",
-        "Correctif : le texte de bienvenue manquait au premier démarrage",
-        "Correctif : après une mise à jour, certains textes manquaient parfois (par ex. dans les paramètres) ou la carte restait vide. Une mise à jour n’est désormais appliquée que lorsque tous les fichiers sont chargés complets et cohérents"
-      ],
-      "3.1.0": [
-        "WMap est désormais disponible en allemand, anglais, français, polonais, suédois, norvégien et danois – dès le départ dans la langue de ton appareil. Langue et thème de couleurs se choisissent directement dans l’accueil",
-        "Meilleure recherche : si le service de recherche ne répond pas, WMap continue via d’autres serveurs. Itinéraires et horaires changent aussi d’eux-mêmes quand un serveur tombe en panne",
-        "Statistiques d’utilisation anonymes : une fois par jour, sans identifiant, position ni termes de recherche – désactivables dans Réglages → Données",
-        "La recherche, les itinéraires et les horaires peuvent désormais passer d’eux-mêmes d’un serveur à l’autre quand l’un tombe en panne"
-      ]
     }
   },
   "record": {

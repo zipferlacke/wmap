@@ -9,7 +9,7 @@ OUT=src-tauri/web
 rm -rf "$OUT"
 mkdir -p "$OUT/appdata" "$OUT/libs"
 cp ./*.html sw.js sw-app.js "$OUT/"
-cp -r css js "$OUT/"
+cp -r css js news "$OUT/"
 cp -rL libs/wuefl-libs libs/maplibre-gl libs/echarts libs/earcut "$OUT/libs/"
 rm -rf "$OUT/libs/wuefl-libs/.git"
 cp appdata/manifest.json appdata/messages.json appdata/logo.svg appdata/logo.png appdata/wmap-*.png "$OUT/appdata/"

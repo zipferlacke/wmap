@@ -1,0 +1,55 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Vor dem Aktualisieren sehen, was neu ist",
+        "da": "Se nyhederne, før du opdaterer",
+        "en": "See what’s new before you update",
+        "fr": "Voir les nouveautés avant la mise à jour",
+        "nb": "Se hva som er nytt før du oppdaterer",
+        "pl": "Zobacz nowości przed aktualizacją",
+        "sv": "Se vad som är nytt innan du uppdaterar"
+      },
+      "text": {
+        "de": "Der Hinweis auf eine neue Version nennt gleich die Neuerungen in deiner Sprache. Eine eigene Seite beschreibt sie ausführlich mit Bildern.",
+        "da": "Beskeden om en ny version nævner nyhederne på dit sprog. En egen side beskriver dem udførligt med billeder.",
+        "en": "The notice about a new version lists what is new in your language. A separate page describes it in detail with pictures.",
+        "fr": "L’annonce d’une nouvelle version indique les nouveautés dans ta langue. Une page dédiée les décrit en détail, avec des images.",
+        "nb": "Varselet om en ny versjon nevner nyhetene på ditt språk. En egen side beskriver dem utførlig med bilder.",
+        "pl": "Powiadomienie o nowej wersji podaje nowości w Twoim języku. Osobna strona opisuje je dokładnie ze zdjęciami.",
+        "sv": "Meddelandet om en ny version tar upp nyheterna på ditt språk. En egen sida beskriver dem utförligt med bilder."
+      }
+    },
+    {
+      "title": {
+        "de": "Neuigkeiten übersichtlicher",
+        "da": "Mere overskuelige nyheder",
+        "en": "Clearer release notes",
+        "fr": "Notes de version plus claires",
+        "nb": "Mer oversiktlige nyheter",
+        "pl": "Czytelniejsze nowości",
+        "sv": "Tydligare nyheter"
+      },
+      "text": {
+        "de": "Erst die Neuerungen, das Wichtigste zuerst, danach die Fehlerbehebungen.",
+        "da": "Først nyhederne med det vigtigste øverst, derefter fejlrettelserne.",
+        "en": "New features first, most important at the top, then the fixes.",
+        "fr": "D’abord les nouveautés, la plus importante en tête, puis les corrections.",
+        "nb": "Først nyhetene med det viktigste øverst, deretter feilrettingene.",
+        "pl": "Najpierw nowości, od najważniejszej, potem poprawki.",
+        "sv": "Först nyheterna med det viktigaste överst, sedan rättningarna."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "„Später“ gilt jetzt sofort: Der Hinweis auf eine neue Version kam bisher bis zu dreimal hintereinander.",
+      "da": "“Senere” virker nu med det samme: Beskeden om en ny version kom før op til tre gange i træk.",
+      "en": "“Later” now works right away: the notice about a new version used to appear up to three times in a row.",
+      "fr": "« Plus tard » fonctionne tout de suite : l’annonce d’une nouvelle version s’affichait jusqu’à trois fois de suite.",
+      "nb": "«Senere» virker nå med en gang: Varselet om en ny versjon kom før opptil tre ganger på rad.",
+      "pl": "„Później” działa teraz od razu: powiadomienie o nowej wersji pojawiało się nawet trzy razy z rzędu.",
+      "sv": "”Senare” gäller nu direkt: meddelandet om en ny version kom tidigare upp till tre gånger i rad."
+    }
+  ]
+}

@@ -22,8 +22,8 @@ Ein Feature kommt erst auf `main`, wenn alles davon erledigt ist. Was nicht zutr
 
 - [ ] Alle Texte in `appdata/lang/`, in **allen** Sprachen.
 - [ ] Der Abschnitt in der `README.md` stimmt noch.
-- [ ] Eintrag in `appdata/news/<Version>.json` nach [release-text.md](release-text.md), in allen Sprachen, bei größeren
-      Neuerungen mit Blocktext und Bild.
+- [ ] Abschnitt in `news/<Version>/<Sprache>.md` nach [release-text.md](release-text.md), in allen Sprachen, bei größeren
+      Neuerungen ausführlich und mit Bild.
 
 ## 4. Prüfen
 

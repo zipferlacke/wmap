@@ -9,6 +9,17 @@
     "messages": [],
     "changelog": [
         {
+            "version": "3.2.2",
+            "date": "2026-12-27",
+            "appVersion": "2.3.1",
+            "changes": [
+                "Vor dem Aktualisieren sehen, was neu ist: Der Hinweis auf eine neue Version nennt gleich die Neuerungen in deiner Sprache. Eine eigene Seite beschreibt sie ausführlich mit Bildern.",
+                "Neuigkeiten übersichtlicher: Erst die Neuerungen, das Wichtigste zuerst, danach die Fehlerbehebungen.",
+                "Fix 1: „Später“ gilt jetzt sofort: Der Hinweis auf eine neue Version kam bisher bis zu dreimal hintereinander."
+            ],
+            "news": true
+        },
+        {
             "version": "3.2.1",
             "date": "2026-12-27",
             "appVersion": "2.3.1",
@@ -21,164 +32,162 @@
                 "Aufgezeichnete Touren übersichtlicher: Zeit, Tempo und Runden zeigen den Wert in Bewegung und klein dahinter den mit Pausen. Runden gibt es auch je 10 km oder nach Zeit, mit Spalten deiner Wahl.",
                 "Entdecken mit Fotos: Orte am Weg stehen mit Bild in der Liste und auf der Karte.",
                 "Ans Auto senden: Mit Android Auto verbunden: Der Knopf ist jetzt so groß wie „Starten“ und steht auch in der Übersicht jeder Tour.",
-                "Fix: Der Ordner-Abgleich blieb hängen, wenn das Gerät bei einer Datei nicht antwortete. Trennen und Ordner ändern gehen jetzt auch dann, und WMap nennt die Datei.",
-                "Fix: Der Tooltip im Diagramm zeigte nicht immer alle Kurven und blieb nach dem Tippen stehen."
-            ]
+                "Fix 1: Der Ordner-Abgleich blieb hängen, wenn das Gerät bei einer Datei nicht antwortete. Trennen und Ordner ändern gehen jetzt auch dann, und WMap nennt die Datei.",
+                "Fix 2: Der Tooltip im Diagramm zeigte nicht immer alle Kurven und blieb nach dem Tippen stehen."
+            ],
+            "news": true
         },
         {
             "version": "3.2.0",
             "date": "2026-12-24",
             "appVersion": "2.3.1",
             "changes": [
-                "Bus- und Bahnlinien suchen, zum Beispiel „Göttingen Bus 154“, „Darmstadt Bus L“ oder „Prag Tram 22“: Die Karte springt gleich hin, oben schaltest du die Richtung um und wählst, wenn die Linie verschiedene Ziele oder Wege hat, einen davon; darunter stehen die nächsten Abfahrten an deinem Halt, auch die der folgenden Tage. Eine Abfahrt angetippt zeigt die ganze Fahrt",
-                "Lange auf ein Haus gedrückt: Die Adresse steht sofort da, direkt aus der Karte und ohne Wartezeit",
-                "Öffnungszeiten mit Datum für die nächsten sieben Tage, auch an Feiertagen, in fast ganz Europa, den USA und Kanada. Fehlt die Angabe zum Feiertag, steht das dabei",
-                "Abfahrten, Fahrtverlauf und Verbindungen mit Bus & Bahn gibt es jetzt auch in fast ganz Europa, den USA und vielen anderen Ländern (über Transitous)",
-                "Ladesäulen: Filter „ab 50 kW“, Leistung und freie Ladepunkte auch entlang der Route und im Auto; von den Tankstellen geht es direkt zu den Ladesäulen. „E-Tankstelle“ und „Schnelllader“ werden gefunden",
-                "Straßensperrungen und Baustellen abseits der Autobahn: als Ebene auf der Karte und auf der Route mit „Umfahren“ – für große Teile Deutschlands, die Niederlande, Belgien, Luxemburg, Frankreich, Finnland und Litauen",
-                "Zu Fuß und mit dem Rad: Hinweis, wenn du erst nach Sonnenuntergang ankommst; der Tourenplaner zeigt, bis wann du losgehen musst",
-                "Android Auto: Die ersten Lesezeichen stehen jetzt direkt in der Suche und führen mit einem Tipp zur Route; das klappt auch, wenn die Karte im Auto zwischendurch neu geladen wurde",
-                "Spritpreise an der Tankstelle jetzt auch in Frankreich und Österreich",
-                "Meine Touren: Der Filter zeigt wieder „Alle Arten“ an, und Wege ohne Art („GPX“) lassen sich einzeln filtern",
-                "Aufgezeichnete Touren zuschneiden: Anfang und Ende abschneiden, teilen, zwei Wege verbinden und GPS-Sprünge entfernen; das Original lässt sich wiederherstellen",
-                "Die Linie einer Tour lässt sich nach Tempo, Steigung, Puls oder Höhe einfärben, mit echten Werten in der Legende",
-                "Entdecken zeigt vor dem Losgehen Dauer, Anstieg, Höhenprofil, unbefestigten Anteil, Parkplatz und Haltestelle am Start und ob du den Weg schon gegangen bist – mit „Starten“ und „Merken“",
-                "Tourenplaner: „Runde vorschlagen“ findet drei Rundtouren in der gewünschten Länge, zu Fuß, mit dem Rad oder Auto",
-                "Spritpreise jetzt auch in Spanien, Italien, Slowenien, Island und Mexiko, ohne Anmeldung",
-                "Speisekarten direkt in der App: „Speisekarte“ steht am Ort neben „Website“ und öffnet eine eigene Leiste mit Suche und Abschnitten, am Rechner beliebig breit",
-                "Freie Fotos zu Sehenswürdigkeiten, Plätzen und Wanderwegen, mit Name und Lizenz",
-                "Restaurants, Geschäfte, Hotels und Museen zeigen Bilder von ihrer eigenen Website, groß zum Durchblättern; die Übersicht nennt alle Datenquellen mit Lizenz",
-                "Orte übersichtlicher: Route, Teilen und Merken stehen direkt da, alles Weitere hinter dem Pfeil. Fehlen Öffnungszeiten oder die Speisekarte (als Link), kannst du sie gleich dort eintragen oder vorschlagen",
-                "Öffnungszeiten ändern in einem eigenen Dialog, auch für einzelne Feiertage, Urlaub und kurzfristige Änderungen – jedes Jahr oder nur dieses Mal. Der Ort zeigt solche Tage bis zwei Monate im Voraus",
-                "Speisekarten als PDF (experimentell): WMap liest die Gerichte mit Abschnitten und Suche heraus, das Original steht daneben; ist die Karte nur ein Bild, erkennt WMap den Text auf deinem Gerät. Dazu steht, von wann die Karte ist. Auch große Karten öffnen in der App, bei mehreren Filialen die passende zuerst",
-                "Fix: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben",
-                "Fix: „Aktualisieren“ brach manchmal mit „Das Laden hat nicht geklappt“ ab, obwohl die neue Version bereitlag"
-            ]
+                "Speisekarten in der App: „Speisekarte“ steht am Ort neben „Website“ und öffnet die Gerichte in einer eigenen Leiste, mit Suche und Abschnitten.",
+                "Bus- und Bahnlinien suchen: Suche zum Beispiel „Göttingen Bus 154“ oder „Prag Tram 22“: Du siehst den Verlauf auf der Karte und die nächsten Abfahrten an deinem Halt.",
+                "Bus & Bahn in vielen Ländern: Abfahrten, Fahrtverlauf und Verbindungen gibt es jetzt auch in fast ganz Europa, den USA und vielen anderen Ländern.",
+                "Fotos und Bilder zu Orten: Sehenswürdigkeiten, Plätze und Wanderwege zeigen freie Fotos, Restaurants, Geschäfte, Hotels und Museen Bilder von ihrer eigenen Website.",
+                "Öffnungszeiten mit Feiertagen: Du siehst die nächsten sieben Tage mit Datum, auch an Feiertagen, in fast ganz Europa, den USA und Kanada.",
+                "Orte übersichtlicher: Route, Teilen und Merken stehen direkt da, alles Weitere liegt hinter dem Pfeil.",
+                "Spritpreise und Ladesäulen: Spritpreise gibt es jetzt auch in Frankreich, Österreich, Spanien, Italien, Slowenien, Island und Mexiko. Ladesäulen lassen sich „ab 50 kW“ filtern.",
+                "Sperrungen und Baustellen: Gesperrte Straßen abseits der Autobahn siehst du als Ebene auf der Karte und auf deiner Route, dort mit „Umfahren“.",
+                "Wege entdecken und Runden vorschlagen: „Entdecken“ zeigt schon vor dem Losgehen Dauer, Anstieg und Höhenprofil. „Runde vorschlagen“ findet drei Rundtouren in deiner Wunschlänge.",
+                "Aufgezeichnete Touren zuschneiden und einfärben: Schneide Anfang und Ende ab, teile oder verbinde Wege und entferne GPS-Sprünge. Die Linie färbst du nach Tempo, Steigung, Puls oder Höhe.",
+                "Android Auto: Lesezeichen in der Suche: Deine ersten Lesezeichen stehen im Auto direkt in der Suche und führen mit einem Tipp zur Route.",
+                "Fix 1: Im Diagramm einer Tour stand der Tooltip nach dem Scrollen an der falschen Stelle, und die ganze Seite ließ sich seitlich schieben.",
+                "Fix 2: „Aktualisieren“ brach manchmal mit „Das Laden hat nicht geklappt“ ab, obwohl die neue Version bereitlag."
+            ],
+            "news": true
         },
         {
             "version": "3.1.1",
             "date": "2026-11-12",
             "appVersion": "2.3.1",
             "changes": [
-                "Nur Deutschland: Bus & Bahn aus drei Quellen – Abfahrten, Fahrtverlauf und Verbindungen kommen von der NVBW, dem RMV (Hessen) und der EFA-BW; fällt eine aus, übernimmt die nächste",
-                "Nur Deutschland: Ladesäulen mit Belegung – je Stecker die Leistung und „x von y frei“",
-                "Maßeinheiten und Uhrzeit: Kilometer oder Meilen, 24 oder 12 Stunden – in der Begrüßung und unter Einstellungen → Darstellung, voreingestellt nach dem Land deines Geräts",
-                "Android Auto: Menüs und Meldungen in der Sprache der App – mit dem nächsten Update der App",
-                "Maßstab unten rechts auf der Karte, sichtbar beim Zoomen",
-                "Lange auf ein Haus gedrückt: Die Adresse steht im Titel statt „Punkt auf der Karte“",
-                "Fix: Die Karte öffnet wieder dort, wo du sie zuletzt bewegt hast – auch mit einem Ordner für mehrere Geräte",
-                "Fix: Im Ordner gelöschte Touren schreibt ein anderes Gerät nicht mehr zurück",
-                "Fix: Der Willkommenstext beim ersten Start fehlte",
-                "Fix: Nach einem Update fehlten manchmal Texte (etwa in den Einstellungen) oder die Karte blieb leer. Ein Update wird jetzt erst übernommen, wenn alle Dateien vollständig und passend geladen sind"
-            ]
+                "Maßeinheiten und Uhrzeit: Wähle Kilometer oder Meilen und 24 oder 12 Stunden, gleich in der Begrüßung oder unter Einstellungen → Darstellung.",
+                "Bus & Bahn aus drei Quellen: Nur in Deutschland: Abfahrten, Fahrtverlauf und Verbindungen kommen von der NVBW, dem RMV (Hessen) und der EFA-BW.",
+                "Ladesäulen mit Belegung: Nur in Deutschland: Je Stecker siehst du die Leistung und „x von y frei“.",
+                "Maßstab auf der Karte: Beim Zoomen erscheint unten rechts der Maßstab und verschwindet danach wieder.",
+                "Adresse statt „Punkt auf der Karte“: Drückst du lange auf ein Haus, steht seine Adresse im Titel.",
+                "Android Auto in deiner Sprache: Menüs und Meldungen im Auto erscheinen in der Sprache, die du in der App gewählt hast. Dafür brauchst du das nächste Update der App.",
+                "Fix 1: Nach einem Update fehlten manchmal Texte, oder die Karte blieb leer. Ein Update wird jetzt erst übernommen, wenn alle Dateien vollständig geladen sind.",
+                "Fix 2: Die Karte öffnete nicht immer dort, wo du sie zuletzt bewegt hast, vor allem mit einem Ordner für mehrere Geräte.",
+                "Fix 3: Im Ordner gelöschte Touren schrieb ein anderes Gerät wieder zurück.",
+                "Fix 4: Der Willkommenstext beim ersten Start fehlte."
+            ],
+            "news": true
         },
         {
             "version": "3.1.0",
             "date": "2026-11-03",
             "appVersion": "2.3.1",
             "changes": [
-                "WMap gibt es jetzt auf Deutsch, Englisch, Französisch, Polnisch, Schwedisch, Norwegisch und Dänisch – von Anfang an in der Sprache deines Geräts. Sprache und Farbschema lassen sich gleich in der Begrüßung wählen",
-                "Bessere Suche: Antwortet der Suchdienst nicht, sucht WMap über weitere Server weiter. Auch Routen und Fahrplan wechseln selbst, wenn ein Server ausfällt",
-                "Anonyme Nutzungsstatistik: einmal am Tag, ohne Kennung, Ort oder Suchbegriffe – abschaltbar unter Einstellungen → Daten",
-                "Suche, Routen und Fahrplan können künftig selbst zwischen mehreren Servern wechseln, wenn einer ausfällt"
-            ]
+                "Sieben Sprachen: WMap gibt es auf Deutsch, Englisch, Französisch, Polnisch, Schwedisch, Norwegisch und Dänisch, von Anfang an in der Sprache deines Geräts.",
+                "Suche, Routen und Fahrplan zuverlässiger: Antwortet ein Server nicht, wechselt WMap von selbst zu einem anderen.",
+                "Anonyme Nutzungsstatistik: WMap zählt einmal am Tag anonym mit: ohne Kennung, ohne Ort und ohne Suchbegriffe."
+            ],
+            "news": true
         },
         {
             "version": "3.0.1",
             "date": "2026-11-02",
             "appVersion": "2.3.1",
             "changes": [
-                "Bessere ÖPNV-Routen: Frühere Abfahrten an der Haltestelle und frühere Verbindungen lassen sich jetzt auch anzeigen",
-                "Nach Bus- und Bahnlinien kann nun direkt gesucht werden, z. B. „Bus 11“, „Göttingen Linie 9“ oder „S3“ – gefunden wird die Linie vor Ort",
-                "Nach „Aktualisieren“ siehst du jetzt einen Ladebalken mit Fortschritt, statt dass die Knöpfe einfach stehen bleiben",
-                "Fix: Geneigte Karte – Geschäfte hinter Gebäuden sieht man nicht mehr durch die Wände",
-                "Fix: Ist die Suche gerade nicht erreichbar, kommt kein „Failed to fetch“ mehr – beim Ändern von Start oder Ziel findet WMap dann Namen aus der geladenen Karte"
-            ]
+                "Frühere Abfahrten und Verbindungen: An der Haltestelle und in der Verbindungssuche kannst du jetzt auch zurückblättern.",
+                "Nach Linien suchen: Gib „Bus 11“, „Göttingen Linie 9“ oder „S3“ ein, und WMap zeigt dir die Linie vor Ort.",
+                "Aktualisieren mit Ladebalken: Nach „Aktualisieren“ siehst du den Fortschritt in Prozent.",
+                "Fix 1: Auf der geneigten Karte sah man Geschäfte hinter Gebäuden durch die Wände.",
+                "Fix 2: War die Suche nicht erreichbar, kam nur „Failed to fetch“. Beim Ändern von Start oder Ziel findet WMap dann Namen aus der geladenen Karte."
+            ],
+            "news": true
         },
         {
             "version": "3.0.0",
             "date": "2026-10-30",
             "appVersion": "2.3.1",
             "changes": [
-                "Karte: neue Symbole für Orte, nah heran mit Hausnummern. 3D-Häuser schneller und sparsamer, Gelände genauer und mit Relief, die geneigte Karte läuft ruhiger. Neu in den Einstellungen ganz unten: „Schärfe der Karte“",
-                "Meine Touren: Trainings vergleichen und sehen, wie du dich steigerst – läufst du dieselbe Strecke öfter, schlägt WMap das selbst vor. Welche Touren im Vergleich sind, wählst du oben, auch mit Suche",
-                "Meine Touren: sortieren und filtern (Art, Tag, Zeitraum), Tags vergeben, mehrere Touren per langem Tippen auswählen. Touren mit Datei- oder App-Namen heißen jetzt nach Art, Gegend und Tageszeit",
-                "Touren gemeinsam planen: Teilen → „Gemeinsam planen“ – wer den Link hat, plant mit, Änderungen sehen alle. Kurze Links liegen jetzt verschlüsselt auf dem Server",
-                "Aufzeichnen: Die Karte folgt dir, ohne ständig umzuspringen – „Mitführen“ holt sie zurück, „Zum Start“ führt zurück zum Anfang",
-                "Orte: Öffnungszeiten mit Saison als Wochentabelle, Ausstattung als Chips, teilen als Karten-Link (geo:), den jede Karten-App öffnet",
-                "Suche: versteht Koordinaten in jedem Format und Links aus anderen Karten. In der Nähe: private Parkplätze und gerade Geschlossenes erst auf Wunsch",
-                "Verbundener Ordner und Health Connect: Abgleich im Hintergrund, neue Touren erscheinen sofort. Für neue Dateien im Ordner gibt es eine eigene Frage – alle übernehmen, auswählen oder nicht importieren",
-                "Fix: Standort blieb unterwegs hängen (Zug, Tunnel); Karte ohne Straßen und Namen nach einem Start ohne Netz; weniger Speicher, Kartenkacheln liegen nur noch einmal auf dem Gerät"
-            ]
+                "Neue Karte: Orte haben neue Symbole, und nah heran siehst du Hausnummern. Häuser in 3D laden schneller, die geneigte Karte läuft ruhiger.",
+                "Trainings vergleichen: Sieh in „Meine Touren“, wie du dich steigerst. Läufst du dieselbe Strecke öfter, schlägt WMap den Vergleich selbst vor.",
+                "Meine Touren sortieren und filtern: Filtere nach Art, Tag und Zeitraum, vergib Tags und wähle mehrere Touren durch langes Tippen aus.",
+                "Touren gemeinsam planen: Tippe auf „Teilen“ und dann auf „Gemeinsam planen“: Wer den Link hat, plant mit, und alle sehen die Änderungen.",
+                "Aufzeichnen mit ruhiger Karte: Die Karte folgt dir, ohne ständig umzuspringen.",
+                "Orte mit mehr Angaben: Öffnungszeiten mit Saison stehen als Wochentabelle da, die Ausstattung als kleine Schilder.",
+                "Suche versteht Koordinaten und Links: Füge Koordinaten in jedem Format oder Links aus anderen Karten einfach in die Suche ein.",
+                "Verbundener Ordner und Health Connect: Der Abgleich läuft im Hintergrund, und neue Touren erscheinen sofort.",
+                "Fix 1: Der Standort blieb unterwegs hängen, zum Beispiel im Zug oder im Tunnel.",
+                "Fix 2: Nach einem Start ohne Netz fehlten auf der Karte Straßen und Namen.",
+                "Fix 3: Karten belegten doppelt Speicher. Sie liegen jetzt nur noch einmal auf dem Gerät."
+            ],
+            "news": true
         },
         {
             "version": "2.3.1",
             "date": "2026-10-09",
             "appVersion": "2.3.1",
             "changes": [
-                "FIT-Dateien öffnen (Garmin, Zepp …): mit Puls, Frequenz und den Runden der Uhr. Mit der neuen App auch über „Öffnen mit“ und „Teilen“",
-                "Datei öffnen heißt erst ansehen: Danach speicherst du sie als aufgezeichnete oder geplante Tour. Gibt es die Tour schon, wählst du mit Haken, was aus der Datei kommt (Strecke, Puls, Frequenz, Runden)",
-                "Mehrere Dateien wählen oder auf „Meine Touren“ ziehen (GPX und FIT): eine Frage für alle – überall die genaueren Daten übernehmen oder selbst einstellen. Dieselbe Frage kommt beim Start, wenn es Touren doppelt gibt",
-                "Verbundener Ordner: Die Daten liegen jetzt direkt im gewählten Ordner, nicht mehr im Unterordner „WMap“ – der Umzug läuft beim ersten Abgleich von selbst",
-                "Verbundener Ordner: GPX- und FIT-Dateien legst du einfach hinein, egal wohin. WMap fragt, was damit geschehen soll, und sortiert sie nach Jahr und Monat; FIT bleibt FIT. Was keine Tour ist oder sich nicht lesen lässt, kommt nach „Unbekannte Dateien“ und wird nach 30 Tagen gelöscht – bei anderen Dateien fragt WMap vorher einmal",
-                "Tour teilen: als Link, 30 Tage online mit kurzem Link (liegt so lange auf dem WMap-Server), als Datei senden oder herunterladen (GPX oder FIT). Export als ZIP wahlweise mit Aufzeichnungen als GPX oder FIT",
-                "Meine Touren: Runden der Uhr werden angezeigt, Diagramme können im Vollbild geöffnet werden; Tempo auf der Karte jetzt langsam grün, schnell rot",
-                "Navigation: Die Karte zoomt nah nicht mehr ganz so stark heran und zeigt auf freier Strecke mehr",
-                "Health Connect: Die Berechtigung für Geschwindigkeit entfällt (neue App)",
-                "Android Auto: Hängt die Karte im Auto, lässt sich in den Einstellungen ein Fahrt-Protokoll einschalten (neue App) – die Datei liegt danach unter Download/WMap",
-                "Fix: Aufzeichnen bei ausgeschaltetem Bildschirm verlor die Strecke; geo:-Links öffneten am Handy nur die App (beides mit der neuen App)",
-                "Fix: „Gleiche ab …“ blieb nach dem Abgleich mit dem Ordner stehen; Einstellungen im Ordner überschreiben sich zwischen Geräten nicht mehr; Diagramm-Hinweis im dunklen Design lesbar"
-            ]
+                "FIT-Dateien öffnen: WMap liest FIT-Dateien von Garmin, Zepp und anderen, mit Puls, Frequenz und den Runden der Uhr.",
+                "Erst ansehen, dann speichern: Öffnest du eine Datei, siehst du die Tour zuerst nur an. Danach speicherst du sie als aufgezeichnete oder geplante Tour.",
+                "Mehrere Dateien auf einmal: Wähle mehrere GPX- und FIT-Dateien aus oder ziehe sie auf „Meine Touren“: WMap fragt nur einmal für alle.",
+                "Verbundener Ordner einfacher: Lege GPX- und FIT-Dateien einfach irgendwo in den Ordner. WMap fragt, was damit geschehen soll, und sortiert sie nach Jahr und Monat.",
+                "Touren teilen: Teile eine Tour als kurzen Link oder als Datei.",
+                "Runden und Diagramme: „Meine Touren“ zeigt die Runden deiner Uhr, und Diagramme öffnest du im Vollbild.",
+                "Mehr Überblick beim Navigieren: Die Karte zoomt nicht mehr ganz so stark heran und zeigt auf freier Strecke mehr.",
+                "Weniger Berechtigungen: Health Connect braucht mit der neuen App keinen Zugriff mehr auf die Geschwindigkeit.",
+                "Android Auto: Fahrt-Protokoll: Hängt die Karte im Auto, kannst du mit der neuen App in den Einstellungen ein Protokoll einschalten.",
+                "Fix 1: Aufzeichnen bei ausgeschaltetem Bildschirm verlor die Strecke. Dafür brauchst du die neue App.",
+                "Fix 2: Karten-Links aus anderen Apps öffneten am Handy nur WMap, aber nicht den Ort. Dafür brauchst du die neue App.",
+                "Fix 3: „Gleiche ab …“ blieb nach dem Abgleich mit dem Ordner stehen.",
+                "Fix 4: Einstellungen im Ordner überschrieben sich zwischen mehreren Geräten.",
+                "Fix 5: Der Hinweis im Diagramm war im dunklen Design schlecht lesbar."
+            ],
+            "news": true
         },
         {
             "version": "2.2.0",
             "date": "2026-10-03",
             "appVersion": "2.2.0",
             "changes": [
-                "Aufzeichnungen überarbeitet: Sie laufen in der Android-App weiter, wenn der Bildschirm aus ist – eine Benachrichtigung zeigt Zeit und Strecke, aufgeklappt mit Pause und Beenden (dafür braucht es die neue App aus dem Store)",
-                "Android Auto: In der Handy-App neue Option „Ans Auto senden“, wenn ein Auto verbunden ist – bei Routen, Orten und geplanten Touren fürs Auto",
-                "Android Auto: Abbiegehinweise gehen auch ans Kombiinstrument bzw. Head-up-Display, wenn das Auto sie dort zeigt",
-                "Fix: Geplante Tour verlassen – die Navigation führt so schnell wie möglich zurück auf die geplante Strecke"
-            ]
+                "Aufzeichnen mit ausgeschaltetem Bildschirm: In der Android-App läuft die Aufzeichnung weiter, wenn der Bildschirm aus ist oder du eine andere App benutzt.",
+                "Ans Auto senden: Ist dein Handy mit Android Auto verbunden, schickst du Orte, Routen und geplante Autotouren direkt ans Auto.",
+                "Abbiegehinweise im Kombiinstrument: Abbiegehinweise gehen auch ans Kombiinstrument oder Head-up-Display, wenn dein Auto sie dort zeigt.",
+                "Fix 1: Hast du eine geplante Tour verlassen, führte die Navigation den schnellsten Weg zum Ziel. Jetzt geht es so schnell wie möglich zurück auf die geplante Strecke.",
+                "Fix 2: In der Pause einer Aufzeichnung lief die Zeit weiter."
+            ],
+            "news": true
         },
         {
             "version": "2.1.1",
             "date": "2026-10-03",
             "appVersion": "2.1.0",
             "changes": [
-                "App-Dialoge wurden an die neue Bibliothek angepasst, für einfacheren Code."
-            ]
+                "Rückfragen von unten: Am Handy kommen Rückfragen jetzt von unten und lassen sich am Griff ziehen."
+            ],
+            "news": true
         },
         {
             "version": "2.1.0",
             "date": "2026-10-02",
             "appVersion": "2.1.0",
             "changes": [
-                "Android Auto Unterstützung: Karte mit Suche, Route, Meine Touren und Orten in der Nähe (Parkplätze, Tankstellen …), Orte antippen, Navigation mit Ansagen und kurzen Fragen zum Mitmachen",
-                "Mitmachen wurde neugestaltet: kurze Fragen kommen beim Navigieren bzw. am Ende einer beendeten Navigation, einzeln einstellbar in den Einstellungen unter „Unterwegs“.",
-                "Editieren von Orten/Punkten auf der Karte wurde vereinfacht: Dialoge wurden auf die jeweilige Art zugeschnitten.",
-                "GPX-Dateien können mit WMap geöffnet werden – als aufgezeichnete Tour oder als geplante Tour",
-                "Shortcuts in den Apps für Android und Linux eingeführt: Route planen, Aufzeichnen, Meine Touren",
-                "Geteilte Orte, Routen und Touren öffnen sich direkt in der Android-App; Links zeigen in Messengern Logo und Beschreibung",
-                "Bild-in-Bild-Modus neu gestaltet: nur Karte mit Standort, Pfeil und Entfernung",
-                "GPS verbraucht weniger Energie und springt in der Navigation weniger herum.",
-                "Mit dem Auto zu einem Geschäft oder Lokal: Die Fahrt endet am Parkplatz direkt davor",
-                "Der letzte Kartenausschnitt kommt über den Ordner mit auf deine anderen Geräte",
-                "Aufgezeichnete Touren: Farbe nach Sportart oder eigene Farbe, ältere blasser; Jahre und einzelne Touren auf der Karte ausblenden; GPX per Drag & Drop; Touren erneut navigieren, als Planung öffnen und samt Puls & Co. teilen",
-                "Beim Start einer Tour fragt WMap, ob sie aufgezeichnet werden soll; in der Navigation gibt es einen Knopf für Aufzeichnen, Pause und Beenden",
-                "Mit verbundenem Ordner liegen ältere Touren nur noch dort – in der App bleiben der letzte Monat und was du als „offline verfügbar“ markierst (einstellbar)",
-                "Doppelte Touren (etwa von Uhr und Handy) lassen sich unter „Sicherung & Synchronisation“ zusammenführen – du wählst, wessen Strecke und wessen Gesundheitsdaten bleiben",
-                "Neue Seite „Offline“ in der Übersicht: alles, was ohne Netz auf dem Gerät liegt – Karten-Gebiete, Touren, Karten der Navigation",
-                "Allgemeine Performance- und Akku-Optimierungen",
-                "Fix: Navigation in der Android-App – GPS nicht verfügbar trotz GPS, fehlende Ansagen",
-                "Fix: GPS wandert im Stand und das Tempo bei der Navigation war nicht 0",
-                "Fix: Kategoriesuche und Orte entlang der Route kamen in den Apps nicht oder nur langsam",
-                "Fix: Auf einem Gerät gelöschte Touren kamen über den Ordner-Abgleich von anderen Geräten zurück",
-                "Fix: Der Ordner-Abgleich legte Touren aus Health Connect mehrfach an und lief bei jedem Seitenwechsel neu an – Doppelte im Ordner werden jetzt aufgeräumt",
-                "Fix: Die Android-App reagierte nach einiger Zeit nicht mehr („Webseite nicht verfügbar“)",
-                "Fix: Die Karte war ab und zu nach dem Start nur klein in der Ecke",
-                "Fix: Kleinere Darstellungsfehler (Knöpfe in der Navigation, lange Antworten, geteilte Touren)"
-            ]
+                "WMap in Android Auto: Suche, Route, „Meine Touren“ und Orte in der Nähe gibt es jetzt auch auf dem Bildschirm im Auto, dazu die Navigation mit Ansagen.",
+                "Ziel ist der Parkplatz: Fährst du mit dem Auto zu einem Geschäft oder Lokal, endet die Fahrt am Parkplatz direkt davor.",
+                "Einfacher mitmachen: Kurze Fragen zu Orten kommen beim Navigieren oder am Ende der Fahrt. Welche du möchtest, stellst du in den Einstellungen unter „Unterwegs“ ein.",
+                "Aufgezeichnete Touren vielseitiger: Touren haben die Farbe ihrer Sportart oder eine eigene, ältere erscheinen blasser. Jahre und einzelne Touren lassen sich ausblenden.",
+                "Aufzeichnen beim Navigieren: Beim Start einer Tour fragt WMap, ob sie aufgezeichnet werden soll. In der Navigation gibt es dafür einen Knopf mit Pause und Beenden.",
+                "GPX-Dateien öffnen: Öffne GPX-Dateien mit WMap als aufgezeichnete oder geplante Tour, am Rechner auch durch Hineinziehen.",
+                "Alles für unterwegs unter „Offline“: Die neue Seite in der Übersicht zeigt, was ohne Netz auf deinem Gerät liegt: Karten, Touren und die Karten der Navigation.",
+                "Links und Schnellzugriffe: Geteilte Orte, Routen und Touren öffnen sich direkt in der Android-App und zeigen in Messengern Logo und Beschreibung.",
+                "Treffer mit Nummer und breitere Routen: In jeder Trefferliste steht eine Nummer am Namen, dieselbe findest du auf der Karte. Routen und Alternativen sind besser zu erkennen.",
+                "Ruhigeres GPS und weniger Akku: Der Standort springt beim Navigieren weniger, und WMap braucht insgesamt weniger Energie.",
+                "Fix 1: In der Android-App meldete die Navigation kein GPS, obwohl es da war, und Ansagen fehlten.",
+                "Fix 2: Die Android-App reagierte nach einiger Zeit nicht mehr („Webseite nicht verfügbar“).",
+                "Fix 3: Im Stand wanderte der Standort, und das Tempo war nicht 0.",
+                "Fix 4: Die Suche nach Kategorien und Orten entlang der Route kam in den Apps nicht oder nur langsam.",
+                "Fix 5: Auf einem Gerät gelöschte Touren kamen über den Ordner von anderen Geräten zurück.",
+                "Fix 6: Der Abgleich mit dem Ordner legte Touren aus Health Connect mehrfach an und begann bei jedem Seitenwechsel neu.",
+                "Fix 7: Die Karte war nach dem Start manchmal nur klein in der Ecke.",
+                "Fix 8: Kleinere Darstellungsfehler bei Knöpfen in der Navigation, langen Antworten und geteilten Touren."
+            ],
+            "news": true
         },
         {
             "version": "2.0.1",

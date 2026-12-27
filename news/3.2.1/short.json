@@ -1,0 +1,184 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Tourenplaner aufgeräumt",
+        "da": "Ryddeligere turplanlægger",
+        "en": "Tidier tour planner",
+        "fr": "Planificateur plus clair",
+        "nb": "Ryddigere turplanlegger",
+        "pl": "Uporządkowany planer tras",
+        "sv": "Tydligare turplanerare"
+      },
+      "text": {
+        "de": "Die Werkzeuge liegen als Leiste oben auf der Karte, neu mit „Wiederholen“. Eine leere Tour fragt dich, womit du anfangen willst.",
+        "da": "Værktøjerne ligger i en linje øverst på kortet, nu med “Gentag”. En tom tur spørger, hvordan du vil begynde.",
+        "en": "The tools sit in a bar at the top of the map, now with “Redo”. An empty tour asks how you want to start.",
+        "fr": "Les outils sont dans une barre en haut de la carte, avec « Rétablir » en plus. Un parcours vide te demande par quoi commencer.",
+        "nb": "Verktøyene ligger i en linje øverst på kartet, nå med «Gjør om». En tom tur spør hvordan du vil begynne.",
+        "pl": "Narzędzia są na pasku u góry mapy, teraz także „Ponów”. Pusta trasa pyta, od czego chcesz zacząć.",
+        "sv": "Verktygen ligger i en list högst upp på kartan, nu med ”Gör om”. En tom tur frågar hur du vill börja."
+      }
+    },
+    {
+      "title": {
+        "de": "Andere Touren im Hintergrund",
+        "da": "Andre ture i baggrunden",
+        "en": "Other tours in the background",
+        "fr": "D’autres parcours en arrière-plan",
+        "nb": "Andre turer i bakgrunnen",
+        "pl": "Inne trasy w tle",
+        "sv": "Andra turer i bakgrunden"
+      },
+      "text": {
+        "de": "Lege beliebig viele geplante, aufgezeichnete oder bekannte Touren und GPX-Dateien unter deine Planung und wähle zugleich eine zum Bearbeiten.",
+        "da": "Læg så mange planlagte, optagede eller kendte ture og GPX-filer, du vil, under din plan, og vælg samtidig én til redigering.",
+        "en": "Put as many planned, recorded or known tours and GPX files under your plan as you like, and pick one to edit at the same time.",
+        "fr": "Place autant de parcours prévus, enregistrés ou connus et de fichiers GPX que tu veux sous ta planification, et choisis-en un à modifier.",
+        "nb": "Legg så mange planlagte, registrerte eller kjente turer og GPX-filer du vil under planen, og velg samtidig én til redigering.",
+        "pl": "Umieść pod swoim planem dowolnie wiele tras zaplanowanych, nagranych lub znanych oraz plików GPX i wybierz jednocześnie jedną do edycji.",
+        "sv": "Lägg hur många planerade, inspelade eller kända turer och GPX-filer du vill under din plan och välj samtidigt en att redigera."
+      }
+    },
+    {
+      "title": {
+        "de": "Neue Übersicht für geplante Touren",
+        "da": "Ny oversigt over planlagte ture",
+        "en": "New overview for planned tours",
+        "fr": "Nouvel aperçu des parcours prévus",
+        "nb": "Ny oversikt for planlagte turer",
+        "pl": "Nowy przegląd zaplanowanych tras",
+        "sv": "Ny översikt för planerade turer"
+      },
+      "text": {
+        "de": "Strecke, Dauer, Anstieg und Abstieg auf einen Blick, dazu Wegtypen und der Untergrund im Höhendiagramm. Die Linie lässt sich nach Steigung, Höhe, Untergrund oder Wegtyp färben.",
+        "da": "Afstand, tid, stigning og fald på ét blik samt vejtyper og underlag i højdediagrammet. Linjen kan farves efter hældning, højde, underlag eller vejtype.",
+        "en": "Distance, time, ascent and descent at a glance, plus way types and the surface in the elevation chart. Colour the line by gradient, elevation, surface or way type.",
+        "fr": "Distance, durée, montée et descente en un coup d’œil, avec les types de chemins et le revêtement dans le profil. La ligne se colore selon la pente, l’altitude, le revêtement ou le type de chemin.",
+        "nb": "Distanse, tid, stigning og fall med ett blikk, pluss veityper og underlag i høydediagrammet. Linjen kan farges etter helling, høyde, underlag eller veitype.",
+        "pl": "Dystans, czas, podejście i zejście na jeden rzut oka, do tego typy dróg i nawierzchnia na wykresie wysokości. Linię można pokolorować według nachylenia, wysokości, nawierzchni lub typu drogi.",
+        "sv": "Sträcka, tid, stigning och fall direkt i översikten, plus vägtyper och underlag i höjddiagrammet. Linjen kan färgas efter lutning, höjd, underlag eller vägtyp."
+      }
+    },
+    {
+      "title": {
+        "de": "Tour starten, wie du willst",
+        "da": "Start turen, som du vil",
+        "en": "Start a tour your way",
+        "fr": "Démarre comme tu veux",
+        "nb": "Start turen slik du vil",
+        "pl": "Rozpocznij trasę po swojemu",
+        "sv": "Starta turen som du vill"
+      },
+      "text": {
+        "de": "Wähle vorher, womit du unterwegs bist: Eine Wanderung geht auch als Radtour. Dort steht jetzt auch, bis wann du los musst, um im Hellen anzukommen.",
+        "da": "Vælg først, hvordan du er på vej: En vandretur kan også køres på cykel. Her står også, hvornår du senest skal afsted for at nå frem i dagslys.",
+        "en": "Choose how you travel first: a hike also works as a bike tour. It also shows by when you need to leave to arrive in daylight.",
+        "fr": "Choisis d’abord ton mode de déplacement : une randonnée peut aussi se faire à vélo. Tu y vois aussi l’heure limite de départ pour arriver de jour.",
+        "nb": "Velg først hvordan du skal reise: En fottur kan også sykles. Der står det også når du senest må dra for å komme fram i dagslys.",
+        "pl": "Najpierw wybierz, jak się poruszasz: pieszą wędrówkę można też przejechać rowerem. Zobaczysz tam również, do kiedy wyruszyć, by dotrzeć za dnia.",
+        "sv": "Välj först hur du tar dig fram: en vandring går också att cykla. Där står också när du senast måste ge dig av för att hinna fram i dagsljus."
+      }
+    },
+    {
+      "title": {
+        "de": "Touren zuschneiden",
+        "da": "Beskær ture",
+        "en": "Trim tours",
+        "fr": "Découper les parcours",
+        "nb": "Beskjær turer",
+        "pl": "Przycinanie tras",
+        "sv": "Beskär turer"
+      },
+      "text": {
+        "de": "Enden abschneiden, Stücke aus der Mitte entfernen und GPS-Ausreißer löschen, alles zusammen, auf den Punkt genau und einzeln zurücknehmbar.",
+        "da": "Skær enderne af, fjern stykker fra midten, og slet GPS-udsving, alt sammen på punktet nøjagtigt og hver for sig til at fortryde.",
+        "en": "Cut the ends, remove sections from the middle and delete GPS outliers, all together, to the exact point, each step reversible.",
+        "fr": "Coupe les extrémités, retire des morceaux au milieu et supprime les points GPS aberrants, le tout au point près et annulable un par un.",
+        "nb": "Kutt endene, fjern biter fra midten og slett GPS-avvik, alt på punktet nøyaktig og hver for seg til å angre.",
+        "pl": "Odetnij końce, usuń fragmenty ze środka i skasuj błędne punkty GPS, wszystko naraz, co do punktu i z możliwością cofnięcia każdego kroku.",
+        "sv": "Klipp ändarna, ta bort bitar ur mitten och radera GPS-avvikelser, allt på punkten exakt och går att ångra var för sig."
+      }
+    },
+    {
+      "title": {
+        "de": "Aufgezeichnete Touren übersichtlicher",
+        "da": "Mere overskuelige optagede ture",
+        "en": "Clearer recorded tours",
+        "fr": "Parcours enregistrés plus lisibles",
+        "nb": "Mer oversiktlige registrerte turer",
+        "pl": "Czytelniejsze nagrane trasy",
+        "sv": "Tydligare inspelade turer"
+      },
+      "text": {
+        "de": "Zeit, Tempo und Runden zeigen den Wert in Bewegung und klein dahinter den mit Pausen. Runden gibt es auch je 10 km oder nach Zeit, mit Spalten deiner Wahl.",
+        "da": "Tid, tempo og omgange viser værdien i bevægelse og med småt den med pauser. Omgange fås også pr. 10 km eller efter tid med kolonner efter eget valg.",
+        "en": "Time, pace and laps show the moving value with the value including breaks in small print. Laps are also available every 10 km or by time, with columns you choose.",
+        "fr": "Temps, allure et tours affichent la valeur en mouvement et, en petit, celle avec pauses. Les tours existent aussi tous les 10 km ou selon le temps, avec les colonnes de ton choix.",
+        "nb": "Tid, tempo og runder viser verdien i bevegelse og med liten skrift den med pauser. Runder finnes også per 10 km eller etter tid, med kolonner du velger.",
+        "pl": "Czas, tempo i okrążenia pokazują wartość w ruchu, a mniejszym drukiem tę z przerwami. Okrążenia są też co 10 km lub według czasu, z wybranymi kolumnami.",
+        "sv": "Tid, tempo och varv visar värdet i rörelse och i liten text det med pauser. Varv finns också per 10 km eller efter tid, med kolumner du väljer."
+      }
+    },
+    {
+      "title": {
+        "de": "Entdecken mit Fotos",
+        "da": "Udforsk med fotos",
+        "en": "Discover with photos",
+        "fr": "Découvrir avec photos",
+        "nb": "Oppdag med bilder",
+        "pl": "Odkrywanie ze zdjęciami",
+        "sv": "Upptäck med foton"
+      },
+      "text": {
+        "de": "Orte am Weg stehen mit Bild in der Liste und auf der Karte.",
+        "da": "Steder langs vejen vises med billede på listen og på kortet.",
+        "en": "Places along the way appear with a picture in the list and on the map.",
+        "fr": "Les lieux au bord du chemin apparaissent avec une photo dans la liste et sur la carte.",
+        "nb": "Steder langs veien vises med bilde i listen og på kartet.",
+        "pl": "Miejsca przy trasie są pokazane ze zdjęciem na liście i na mapie.",
+        "sv": "Platser längs vägen visas med bild i listan och på kartan."
+      }
+    },
+    {
+      "title": {
+        "de": "Ans Auto senden",
+        "da": "Send til bilen",
+        "en": "Send to car",
+        "fr": "Envoyer à la voiture",
+        "nb": "Send til bilen",
+        "pl": "Wyślij do samochodu",
+        "sv": "Skicka till bilen"
+      },
+      "text": {
+        "de": "Mit Android Auto verbunden: Der Knopf ist jetzt so groß wie „Starten“ und steht auch in der Übersicht jeder Tour.",
+        "da": "Forbundet med Android Auto: Knappen er nu lige så stor som “Start” og findes også i oversigten for hver tur.",
+        "en": "When connected to Android Auto, the button is now as large as “Start” and also appears in every tour’s overview.",
+        "fr": "Connecté à Android Auto : le bouton est aussi grand que « Démarrer » et figure aussi dans l’aperçu de chaque parcours.",
+        "nb": "Koblet til Android Auto: Knappen er nå like stor som «Start» og finnes også i oversikten for hver tur.",
+        "pl": "Po połączeniu z Android Auto przycisk jest tak duży jak „Start” i jest też w przeglądzie każdej trasy.",
+        "sv": "Ansluten till Android Auto: knappen är nu lika stor som ”Starta” och finns också i översikten för varje tur."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "Der Ordner-Abgleich blieb hängen, wenn das Gerät bei einer Datei nicht antwortete. Trennen und Ordner ändern gehen jetzt auch dann, und WMap nennt die Datei.",
+      "da": "Mappesynkroniseringen hang, når enheden ikke svarede for en fil. Nu kan mappen stadig frakobles og skiftes, og WMap nævner filen.",
+      "en": "Folder sync got stuck when the device didn’t respond for a file. Disconnecting and changing the folder now work anyway, and WMap names the file.",
+      "fr": "La synchronisation du dossier restait bloquée quand l’appareil ne répondait pas pour un fichier. Déconnecter ou changer de dossier marche maintenant quand même, et WMap indique le fichier.",
+      "nb": "Mappesynkroniseringen hang når enheten ikke svarte for en fil. Nå kan du likevel koble fra og bytte mappe, og WMap oppgir filen.",
+      "pl": "Synchronizacja folderu zawieszała się, gdy urządzenie nie odpowiadało przy jakimś pliku. Teraz można mimo to odłączyć lub zmienić folder, a WMap podaje nazwę pliku.",
+      "sv": "Mappsynkroniseringen hängde sig när enheten inte svarade för en fil. Nu går det ändå att koppla från och byta mapp, och WMap anger filen."
+    },
+    {
+      "de": "Der Tooltip im Diagramm zeigte nicht immer alle Kurven und blieb nach dem Tippen stehen.",
+      "da": "Diagrammets infoboks viste ikke altid alle kurver og blev stående efter et tryk.",
+      "en": "The chart tooltip did not always show all curves and stayed open after tapping.",
+      "fr": "L’infobulle du graphique n’affichait pas toujours toutes les courbes et restait ouverte après un appui.",
+      "nb": "Infoboksen i diagrammet viste ikke alltid alle kurver og ble stående etter et trykk.",
+      "pl": "Dymek na wykresie nie zawsze pokazywał wszystkie krzywe i zostawał otwarty po dotknięciu.",
+      "sv": "Rutan i diagrammet visade inte alltid alla kurvor och låg kvar efter ett tryck."
+    }
+  ]
+}

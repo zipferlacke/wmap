@@ -5001,19 +5001,23 @@
     "changelog": {
       "all": "Was es in WMap gibt",
       "one": "Neu in WMap {version}",
-      "since": "Neu seit Version {version}"
+      "since": "Neu seit Version {version}",
+      "new": "Neuerungen",
+      "fixed": "Behobene Fehler",
+      "page": "Ausführlich mit Bildern"
     },
     "update": {
       "button": "Aktualisieren",
       "forced_title": "Update nötig",
       "title": "Neue Version verfügbar",
       "forced_text": "Diese Version von WMap ({version}) funktioniert so nicht mehr – bitte aktualisieren, das dauert nur einen Moment.",
-      "text": "WMap {version} ist da. Jetzt aktualisieren? Danach siehst du, was neu ist.",
-      "loading": "WMap {version} wird geladen. Danach siehst du, was neu ist.",
+      "text": "WMap {version} ist da. Jetzt aktualisieren?",
+      "loading": "WMap {version} wird geladen.",
       "moment": "Einen Moment …",
       "percent": "{pct} %",
       "failed": "Das Laden hat nicht geklappt. Deine Version bleibt, wie sie ist.",
-      "unavailable": "Update noch nicht verfügbar: Auf dem Server ist es noch nicht vollständig. Deine Version bleibt, wie sie ist – bitte später noch einmal versuchen."
+      "unavailable": "Update noch nicht verfügbar: Auf dem Server ist es noch nicht vollständig. Deine Version bleibt, wie sie ist – bitte später noch einmal versuchen.",
+      "done": "Aktualisiert auf WMap {version}"
     },
     "app": {
       "title": "Neue Version der WMap-App",
