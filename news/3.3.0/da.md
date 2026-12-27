@@ -1,6 +1,6 @@
 # WMap 3.3.0
 
-WMap synkroniserer nu også dine ture direkte med din cloud. Fra nu af kan du se det vigtigste i en ny version, før du opdaterer. Bagefter viser WMap alt det nye, udførligt på en side som denne. Og mange nye ture på én gang står nu med det samme på din liste.
+WMap synkroniserer nu også dine ture direkte med din cloud. Siden for en tur er mere kompakt. Fra nu af kan du se det vigtigste i en ny version, før du opdaterer. Bagefter viser WMap alt det nye, udførligt på en side som denne. Og mange nye ture på én gang står nu med det samme på din liste.
 
 ## Nyheder
 
@@ -11,6 +11,14 @@ WMap synkroniserer nu dine ture direkte med Nextcloud, IONOS HiDrive eller en an
 Under “Sikkerhedskopi og synkronisering” vælger du “Cloud”, skriver adresse, brugernavn og adgangskode og vælger en mappe eller opretter en. Forbinder du den samme mappe på hver enhed, har du de samme ture, bogmærker og indstillinger overalt. Slettede filer ligger der 30 dage endnu i en papirkurv. Forespørgslerne går via WMap-serveren, som ikke gemmer noget af det. En cloud, der kun kan nås på hjemmenetværket, virker derfor ikke. Mappen på enheden er stadig en mulighed, som den var.
 
 ![Synkroniser ture med din cloud](cloud.webp)
+
+### Mere kompakt turside
+
+Dato, linjens farve og alle værdier står nu tæt sammen, og kurverne følger lige efter. Alle andre ture på kortet er kun blegt grå.
+
+Øverst står dato, sportsgren, kilde og tags, derunder smalle felter med alle værdier. I stedet for skridtfrekvensen ser du ved gang og løb det samlede antal skridt, ved roning og padling tagene og ved svømning svømmetagene. WMap beregner dem ud fra frekvensen, så dit ur kan afvige lidt. Ved ski og snowboard står nedkørslen i højdemeter. “Sammenlign med 4 ture” findes nu under omgangene. I en sammenligning viser kortet kun de sammenlignede ture: din i blåt, den du trykker på i orange, resten i gråt.
+
+![Mere kompakt turside](tourseite.webp)
 
 ### Mange nye ture med det samme
 

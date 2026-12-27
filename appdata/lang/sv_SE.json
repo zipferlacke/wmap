@@ -1802,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Ø effekt",
       "down": "Nedför",
-      "moving_pauses": "i rörelse / med pauser"
+      "moving_pauses": "i rörelse / med pauser",
+      "sum": {
+        "step": "Steg",
+        "stroke": "Tag",
+        "swim": "Simtag"
+      },
+      "run_down": "Utför"
     },
     "look": {
       "title": "Typ, färg och visning",
@@ -1907,10 +1913,6 @@
       "grade": "Lutning",
       "plain": "Enfärgad",
       "bpm": "{v} bpm",
-      "flat": "Plant (under 3 %)",
-      "up": "Uppför",
-      "steep": "Brant (från 12 %)",
-      "down": "Nedför",
       "on_map": "Linjens färg på kartan"
     },
     "edit": {

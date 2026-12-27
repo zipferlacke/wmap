@@ -1,6 +1,6 @@
 # WMap 3.3.0
 
-WMap synchronizuje teraz trasy także bezpośrednio z twoją chmurą. Od teraz jeszcze przed aktualizacją zobaczysz, co najważniejszego przynosi nowa wersja. Potem WMap pokaże wszystkie nowości, dokładnie na stronie takiej jak ta. Do tego wiele nowych tras naraz pojawia się na liście od razu.
+WMap synchronizuje teraz trasy także bezpośrednio z twoją chmurą. Strona trasy jest bardziej zwarta. Od teraz jeszcze przed aktualizacją zobaczysz, co najważniejszego przynosi nowa wersja. Potem WMap pokaże wszystkie nowości, dokładnie na stronie takiej jak ta. Do tego wiele nowych tras naraz pojawia się na liście od razu.
 
 ## Nowości
 
@@ -11,6 +11,14 @@ WMap synchronizuje teraz trasy bezpośrednio z Nextcloud, IONOS HiDrive lub inn�
 W sekcji „Kopia zapasowa i synchronizacja” wybierz „Chmura”, podaj adres, nazwę użytkownika i hasło, a potem wybierz folder albo utwórz nowy. Gdy na każdym urządzeniu połączysz ten sam folder, wszędzie masz te same trasy, zakładki i ustawienia. Usunięte pliki leżą tam jeszcze 30 dni w koszu. Zapytania przechodzą przez serwer WMap, który niczego z nich nie zapisuje. Dlatego chmura dostępna tylko w sieci domowej nie zadziała. Folder na urządzeniu nadal jest możliwy, tak jak wcześniej.
 
 ![Synchronizacja tras z chmurą](cloud.webp)
+
+### Bardziej zwarta strona trasy
+
+Data, kolor linii i wszystkie wartości są teraz blisko siebie, a zaraz pod nimi wykres. Pozostałe trasy na mapie są tylko bladoszare.
+
+Na górze są data, sport, źródło i tagi, a pod nimi wąskie kafelki ze wszystkimi wartościami. Zamiast tempa kroków przy chodzeniu i bieganiu widzisz łączną liczbę kroków, przy wiosłowaniu pociągnięcia, a przy pływaniu ruchy. WMap oblicza je z tempa, więc zegarek może podać nieco inną liczbę. Przy nartach i snowboardzie widać zjazd w metrach. „Porównaj z 4 trasy” znajdziesz teraz pod okrążeniami. W porównaniu mapa pokazuje tylko porównywane trasy: twoją na niebiesko, dotkniętą na pomarańczowo, pozostałe na szaro.
+
+![Bardziej zwarta strona trasy](tourseite.webp)
 
 ### Wiele nowych tras od razu na liście
 

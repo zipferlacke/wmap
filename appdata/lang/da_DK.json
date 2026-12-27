@@ -1802,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Ø effekt",
       "down": "Fald",
-      "moving_pauses": "i bevægelse / med pauser"
+      "moving_pauses": "i bevægelse / med pauser",
+      "sum": {
+        "step": "Skridt",
+        "stroke": "Tag",
+        "swim": "Svømmetag"
+      },
+      "run_down": "Nedkørsel"
     },
     "look": {
       "title": "Type, farve og visning",
@@ -1907,10 +1913,6 @@
       "grade": "Stigning",
       "plain": "Ensfarvet",
       "bpm": "{v} bpm",
-      "flat": "Fladt (under 3 %)",
-      "up": "Opad",
-      "steep": "Stejlt (fra 12 %)",
-      "down": "Nedad",
       "on_map": "Linjens farve på kortet"
     },
     "edit": {

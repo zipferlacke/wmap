@@ -1802,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Avg. power",
       "down": "Descent",
-      "moving_pauses": "moving / with breaks"
+      "moving_pauses": "moving / with breaks",
+      "sum": {
+        "step": "Steps",
+        "stroke": "Strokes",
+        "swim": "Strokes"
+      },
+      "run_down": "Downhill"
     },
     "look": {
       "title": "Type, colour and display",
@@ -1907,10 +1913,6 @@
       "grade": "Gradient",
       "plain": "Plain",
       "bpm": "{v} bpm",
-      "flat": "Flat (under 3 %)",
-      "up": "Uphill",
-      "steep": "Steep (12 % and up)",
-      "down": "Downhill",
       "on_map": "Line colour on the map"
     },
     "edit": {

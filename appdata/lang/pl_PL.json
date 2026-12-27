@@ -1904,7 +1904,13 @@
       "watt": "{v} W",
       "avg_pow": "Śr. moc",
       "down": "Zejście",
-      "moving_pauses": "w ruchu / z przerwami"
+      "moving_pauses": "w ruchu / z przerwami",
+      "sum": {
+        "step": "Kroki",
+        "stroke": "Pociągnięcia",
+        "swim": "Ruchy"
+      },
+      "run_down": "Zjazd"
     },
     "look": {
       "title": "Rodzaj, kolor i wyświetlanie",
@@ -2011,10 +2017,6 @@
       "grade": "Nachylenie",
       "plain": "Jednolity",
       "bpm": "{v} bpm",
-      "flat": "Płasko (poniżej 3 %)",
-      "up": "Pod górę",
-      "steep": "Stromo (od 12 %)",
-      "down": "W dół",
       "on_map": "Kolor linii na mapie"
     },
     "edit": {

@@ -1,6 +1,6 @@
 # WMap 3.3.0
 
-Deine Touren gleicht WMap jetzt auch direkt mit deiner Cloud ab. Ab jetzt siehst du schon vor dem Aktualisieren, was eine neue Version Wichtiges bringt. Danach zeigt WMap alles Neue, ausführlich auf einer eigenen Seite wie dieser. Außerdem sind viele neue Touren auf einmal sofort in deiner Liste.
+Deine Touren gleicht WMap jetzt auch direkt mit deiner Cloud ab. Die Seite einer Tour ist kompakter. Ab jetzt siehst du schon vor dem Aktualisieren, was eine neue Version Wichtiges bringt. Danach zeigt WMap alles Neue, ausführlich auf einer eigenen Seite wie dieser. Außerdem sind viele neue Touren auf einmal sofort in deiner Liste.
 
 ## Neuerungen
 
@@ -11,6 +11,14 @@ WMap gleicht deine Touren jetzt direkt mit Nextcloud, IONOS HiDrive oder einem a
 Unter „Sicherung & Synchronisation“ wählst du „Cloud“, gibst Adresse, Nutzername und Passwort ein und suchst einen Ordner aus oder legst einen an. Verbindest du auf jedem Gerät denselben Ordner, hast du überall dieselben Touren, Lesezeichen und Einstellungen. Gelöschte Dateien liegen dort noch 30 Tage in einem Papierkorb. Die Anfragen laufen über den WMap-Server, der nichts davon speichert. Eine Cloud, die nur im Heimnetz erreichbar ist, geht deshalb nicht. Der Ordner auf dem Gerät bleibt als Alternative, wie er war.
 
 ![Touren mit deiner Cloud abgleichen](cloud.webp)
+
+### Tourseite kompakter
+
+Datum, Farbe der Linie und alle Werte stehen jetzt eng beieinander, danach folgt gleich der Verlauf. Alle anderen Touren auf der Karte sind nur noch blassgrau.
+
+Oben stehen Datum, Sportart, Herkunft und Tags, darunter schmale Kacheln mit allen Werten. Statt der Schrittfrequenz siehst du dort beim Gehen und Laufen die Schritte insgesamt, beim Rudern und Paddeln die Schläge, beim Schwimmen die Züge. WMap rechnet sie aus der Frequenz aus, deine Uhr kann leicht abweichen. Bei Ski und Snowboard steht dort die Abfahrt in Höhenmetern. „Mit 4 Touren vergleichen“ findest du jetzt unter den Runden. Im Vergleich zeigt die Karte nur noch die verglichenen Touren: deine blau, die angetippte orange, die übrigen grau.
+
+![Tourseite kompakter](tourseite.webp)
 
 ### Viele neue Touren sofort da
 

@@ -33,7 +33,7 @@ import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/
 import { startTour, tourToCar, TOUR_PROFILES } from '../ui/start-tour.js';
 import { ElevationProfile, GREEN } from '../ui/elevation.js';
 import { tracks, trackCoords, trackGpx, sameTrack, trackAsTour, trackGeometry, elapsed, hasValues, PROFILE_GROUP } from '../data/tracks.js';
-import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, trackShow, paceOf, footPace, cadName, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
+import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, trackShow, paceOf, footPace, cadName, cadStat, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
 import { findDuplicates, choices, combine } from '../data/duplicates.js';
 import { askMerge } from '../ui/merge-ask.js';
 import { readFiles, fileOf } from '../data/import-files.js';
@@ -62,7 +62,7 @@ import { healthAvailable, refreshHealthValues, peekHealth, appName } from '../se
 import { paintCompare } from './wege-compare.js';
 import { openEdit } from './wege-edit.js';
 import { undoEdit } from '../data/track-edit.js';
-import { COLOR_MODES, colorModes, lineColor, gradeParts } from '../data/track-color.js';
+import { COLOR_MODES, colorModes, lineColor } from '../data/track-color.js';
 import { sameRoutes, SAME_LEVELS } from '../data/same-route.js';
 import { nameAll } from '../data/auto-name.js';
 import { locale, t } from '../core/i18n.js';
@@ -85,6 +85,8 @@ const yearOf = (tk) => new Date(tk.start).getFullYear();
 const DATE = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short' });
 const SHORT = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 const LONG = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+/** Kopf einer Tour: „So., 20.9.2026“ */
+const HEAD = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' });
 const TIME = new Intl.DateTimeFormat(locale, { ...clockFormat() });
 const km = fmtDistance;
 const moving = (tk) => tk.moving || (tk.end - tk.start) / 1000;
@@ -732,7 +734,8 @@ async function openCompare(ids, { push = false, replace = false, focus = null, s
 }
 
 /* Karte im Vergleich: der aktuelle Weg kräftig in seiner Farbe, die anderen schmal und grau, der unter der Maus dunkler */
-const CMP_GREY = '#868e96', CMP_HOT = '#343a40';
+// Vergleich: die eigene Tour blau, die angetippte orange, die übrigen grau. Neben einer gewählten Tour sind alle anderen blassgrau
+const CMP_GREY = '#868e96', CMP_HOT = '#f08c00', CMP_OWN = '#1a73e8', REST = '#9aa0a6';
 const SEL_WIDTH = ['interpolate', ['linear'], ['zoom'], 6, 3.5, 14, 7];
 const SEL_CASING = ['interpolate', ['linear'], ['zoom'], 6, 6, 14, 12];
 let compareHot = null;              // Weg, der gerade hervorgehoben ist
@@ -743,7 +746,7 @@ function compareHover(id) {
   const strong = ['any', hot, ['==', ['get', 'id'], compareFocus ?? '']];
   map.setPaintProperty('weg-sel', 'line-width', ['case', hot, 6, ['==', ['get', 'id'], compareFocus ?? ''], 6, 3]);
   map.setPaintProperty('weg-sel', 'line-color', ['case', hot, CMP_HOT, ['get', 'color']]);
-  map.setPaintProperty('weg-sel', 'line-opacity', ['case', strong, 1, 0.6]);
+  map.setPaintProperty('weg-sel', 'line-opacity', ['case', strong, 1, 0.8]);
   map.setPaintProperty('weg-sel-casing', 'line-width', ['case', strong, 10, 5]);
   // Die hervorgehobene obenauf
   map.setLayoutProperty('weg-sel', 'line-sort-key', ['case', hot, 2, ['==', ['get', 'id'], compareFocus ?? ''], 1, 0]);
@@ -884,7 +887,7 @@ async function select(id, { push = false } = {}) {
   }
   showElevation(trackCoords(tk), tk, (h) => {
     if (editing) return;
-    $('.st-up', content).textContent = h ? fmtHeight(h.ascent) : '–';
+    paintHeights(h);
     // Steigung und Höhe gibt es erst jetzt
     const grad = paintLegend(tk);
     if (map.getLayer('weg-sel')) paintLine(tk, grad);
@@ -1042,13 +1045,10 @@ function paintLegend(tk) {
   const want = local.get(COLOR_KEY, 'speed');
   const mode = modes.includes(want) ? want : modes[0];
   const c = lineColor(tk, mode, heights);
-  const parts = mode === 'grade' ? gradeParts(heights, tk.length) : null;
   box.hidden = modes.length < 2;
-  box.innerHTML = `<h3 class="track-color-title">${t('wege.color.on_map')}</h3><div class="chip-row" role="group" aria-label="${t('wege.color.label')}">${modes.map((k) => `
+  box.innerHTML = `<h3 class="track-color-title">${t('wege.color.label')}</h3><div class="chip-row" role="group" aria-label="${t('wege.color.label')}">${modes.map((k) => `
       <button type="button" class="chip" data-line-color="${k}" aria-pressed="${k === mode}" title="${esc(colorName(k))}"><span class="msr">${COLOR_MODES[k]}</span>${k === 'plain' ? '' : ` ${esc(colorName(k))}`}</button>`).join('')}</div>
-    ${c ? `<div class="track-legend"><i></i>${c.stops.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-    ${parts ? `<dl class="grade-parts">${[['flat', t('wege.color.flat')], ['up', t('wege.color.up'), parts.up ? ` · Ø ${Math.round(parts.upMean)} %` : ''], ['steep', t('wege.color.steep')], ['down', t('wege.color.down')]]
-    .map(([k, label, more = '']) => `<div><dt>${esc(label)}</dt><dd>${esc(fmtDistance(parts[k]))}${esc(more)}</dd></div>`).join('')}</dl>` : ''}`;
+    ${c ? `<div class="track-legend"><i></i>${c.stops.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}`;
   return c?.gradient ?? null;
 }
 content.addEventListener('click', (e) => {
@@ -1111,13 +1111,18 @@ const fmtLong = (sec) => { const s = Math.round(sec); return s >= 3600 ? `${fmtS
 /** „min/km“, „min/500 m“ */
 const paceName = (pace) => `${t('common.units.min')}${pace.unit}`;
 
+/** Höhenmeter in den Kacheln – sie kommen erst nach dem Zeichnen */
+function paintHeights(h) {
+  for (const [cls, k] of [['.st-up', 'ascent'], ['.st-down', 'descent']]) { const el = $(cls, content); if (el) el.textContent = h ? fmtHeight(h[k]) : '–'; }
+}
+
 /** Kopf, Zahlen, Aussehen und Knöpfe eines Wegs; `note`: Hinweis, solange bzw. weil die Punkte fehlen */
 function paintTrack(tk, note = '') {
   const mv = moving(tk), all_ = Math.max(mv, elapsed(tk)), paused = all_ - mv >= Math.max(PAUSE_MIN, 0.005 * all_);
   // Tempo in Bewegung, dahinter klein mit Pausen
   const v = mv ? tk.length / mv : 0, vAll = paused ? tk.length / all_ : v;
   const hr = (tk.hr ?? []).filter((x) => x > 0);
-  const pace = paceOf(tk);
+  const pace = paceOf(tk), beats = cadStat(tk), snow = ['skiing', 'snowboarding'].includes(sportOf(tk));
   const sport = sportOf(tk);
   // Art, die ohne eigene Wahl gälte (Health Connect bzw. Profil) – „Standard“ in der Auswahl
   const { sport: _own, ...plain } = tk;
@@ -1128,14 +1133,15 @@ function paintTrack(tk, note = '') {
   content.innerHTML = `
     ${tk.imported ? `<p class="muted weg-note"><span class="msr">upload_file</span> ${t('wege.track.opened')}</p>` : tk.shared ? `<p class="muted weg-note"><span class="msr">share</span> ${t('wege.track.shared')}</p>` : ''}
     ${note ? `<p class="muted weg-note weg-folder"><span class="msr">folder</span><span>${esc(note)}</span></p>` : ''}
+    <div class="weg-head">
+      <p class="weg-when">${HEAD.format(tk.start)} · ${t('wege.track.time', { from: TIME.format(tk.start), to: TIME.format(tk.end) })}</p>
+      <p class="muted">${esc([sport && !originOf(tk).includes(sportName(sport)) ? sportName(sport) : '', originOf(tk)].filter(Boolean).join(' · '))}${tk.kind === 'health' ? t('wege.track.from_health') : ''}
+        ${tk.from || tk.to ? `<br>${esc([tk.from, tk.to].filter(Boolean).map((x) => x.split(',')[0]).join(' → '))}` : ''}</p>
+      ${tk.imported || tk.shared || tk.incoming ? '' : `<div class="chip-row weg-tags" role="group" aria-label="${t('wege.tags.label')}">
+        ${tagsOf(tk).map((x) => `<button type="button" class="chip" data-tag-del="${esc(x)}" aria-pressed="true" title="${t('wege.tags.remove')}">${esc(x)} <span class="msr">close</span></button>`).join('')}
+        <button type="button" class="chip" data-tag-add><span class="msr">add</span> ${t('wege.tags.add')}</button></div>`}
+    </div>
     <section class="track-color" hidden></section>
-    <p class="weg-when">${LONG.format(tk.start)}, ${t('wege.track.time', { from: TIME.format(tk.start), to: TIME.format(tk.end) })}${sport && !originOf(tk).includes(sportName(sport)) ? ` · ${esc(sportName(sport))}` : ''}
-      <br><span class="muted">${esc(originOf(tk))}${tk.kind === 'health' ? t('wege.track.from_health') : ''}</span>
-      ${tk.from || tk.to ? `<br><span class="muted">${esc([tk.from, tk.to].filter(Boolean).map((x) => x.split(',')[0]).join(' → '))}</span>` : ''}</p>
-    ${tk.imported || tk.shared || tk.incoming ? '' : `<div class="chip-row weg-tags" role="group" aria-label="${t('wege.tags.label')}"><span class="msr">sell</span>
-      ${tagsOf(tk).map((x) => `<button type="button" class="chip" data-tag-del="${esc(x)}" aria-pressed="true" title="${t('wege.tags.remove')}">${esc(x)} <span class="msr">close</span></button>`).join('')}
-      <button type="button" class="chip" data-tag-add><span class="msr">add</span> ${t('wege.tags.add')}</button></div>`}
-    <div class="weg-same" hidden></div>
     <div class="weg-time" style="--part:${(mv / (all_ || 1) * 100).toFixed(1)}%">
       <p><strong>${fmtLong(mv)}</strong>${paused ? ` <span>/ ${fmtLong(all_)}</span>` : ''}</p>
       ${paused ? '<i aria-hidden="true"></i>' : ''}
@@ -1149,11 +1155,13 @@ function paintTrack(tk, note = '') {
       ${tk.stub ? '' : `<div><strong class="st-up">…</strong><small>${t('wege.stats.up')}</small></div>`}
       ${hr.length ? `<div><strong>${avg(hr)}</strong><small>${t('wege.stats.avg_hr')}</small></div>
         <div><strong>${top(hr)}</strong><small>${t('wege.stats.max_hr')}</small></div>` : ''}
-      ${avg(tk.cad) ? `<div><strong>${avg(tk.cad)}</strong><small>${t('wege.stats.avg', { name: esc(cadName(tk)) })}</small></div>` : ''}
+      ${beats ? `<div><strong>${beats.value.toLocaleString(locale)}</strong><small>${beats.sum ? t(`wege.stats.sum.${beats.kind}`) : t('wege.stats.avg', { name: esc(cadName(tk)) })}</small></div>` : ''}
+      ${snow && !tk.stub ? `<div><strong class="st-down">…</strong><small>${t('wege.stats.run_down')}</small></div>` : ''}
       ${avg(tk.pow) ? `<div><strong>${t('wege.stats.watt', { v: avg(tk.pow) })}</strong><small>${t('wege.stats.avg_pow')}</small></div>` : ''}
     </div>
     <div class="elevation"></div>
     <section class="weg-laps" hidden></section>
+    <div class="weg-same" hidden></div>
     <details class="weg-look" ${lookOpen && !tk.shared ? 'open' : 'hidden'}>
       <summary><span class="msr">palette</span><span class="weg-look-title">${t('wege.look.title')}</span>
         <small><i class="weg-look-dot" style="--c:${esc(color)}"></i>${esc([sportName(sport), shown ? '' : t('wege.look.hidden'), tk.pin ? t('wege.look.pinned') : ''].filter(Boolean).join(' · '))}</small>
@@ -1254,7 +1262,7 @@ async function saveLook(changes, { quiet = false } = {}) {
     metricCache = { id: null, m: {} };
     paintCharts(tk);
     paintLaps(tk);
-    showElevation(trackCoords(tk), tk, (h) => { $('.st-up', content).textContent = h ? fmtHeight(h.ascent) : '–'; paintCharts(tk); paintLaps(tk); });
+    showElevation(trackCoords(tk), tk, (h) => { paintHeights(h); paintCharts(tk); paintLaps(tk); });
   }
   if (keep) content.scrollTop = keep;
 }
@@ -1665,7 +1673,7 @@ async function openSharedTrack(code) {
     devLog('Tour gezeigt:', `${folderPaint.took} · anzeigen ${secs(performance.now() - folderPaint.before)}`);
     folderPaint = null;
   }
-  showElevation(trackCoords(tk), tk, (h) => { $('.st-up', content).textContent = h ? fmtHeight(h.ascent) : '–'; paintCharts(tk); paintLaps(tk); });
+  showElevation(trackCoords(tk), tk, (h) => { paintHeights(h); paintCharts(tk); paintLaps(tk); });
 }
 
 /** Geteilte Aufzeichnung speichern – gibt es sie schon, dorthin */
@@ -1989,8 +1997,11 @@ async function paintMap() {
   // Gewähltes obenauf (Wege nach Tempo gefärbt); der Rest tritt zurück
   // (Wege tragen ihre Deckkraft nach Alter mit, alles andere gilt als 1)
   const age = ['coalesce', ['get', 'opacity'], 1];
-  map.setPaintProperty('wege-line', 'line-opacity', ['*', age, selected || comparing ? 0.25 : 0.9]);
-  map.setPaintProperty('wege-casing', 'line-opacity', ['*', age, selected || comparing ? 0.3 : 0.8]);
+  map.setPaintProperty('wege-line', 'line-opacity', ['*', age, selected ? 0.5 : 0.9]);
+  map.setPaintProperty('wege-line', 'line-color', selected ? REST : ['get', 'color']);
+  map.setPaintProperty('wege-casing', 'line-opacity', selected ? 0 : ['*', age, 0.8]);
+  // Im Vergleich stören alle anderen nur
+  for (const id of ['wege-casing', 'wege-line', 'wege-hover']) map.setLayoutProperty(id, 'visibility', comparing ? 'none' : 'visible');
   map.setPaintProperty('wege-dot', 'circle-opacity', age);
   markers.forEach((m) => m.remove());
   markers = [];
@@ -2025,7 +2036,7 @@ async function paintMap() {
     }
   } else if (comparing) {
     map.getSource('weg-sel').setData({ type: 'FeatureCollection', features: comparing.map((tk) => ({
-      type: 'Feature', properties: { id: tk.id, color: tk.id === compareFocus ? colorOf(tk) : CMP_GREY }, geometry: trackGeometry(tk),
+      type: 'Feature', properties: { id: tk.id, color: tk.id === compareFocus ? CMP_OWN : CMP_GREY }, geometry: trackGeometry(tk),
     })) });
     noGradient();
     compareHover(null);

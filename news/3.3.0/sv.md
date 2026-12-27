@@ -1,6 +1,6 @@
 # WMap 3.3.0
 
-WMap synkar nu även dina turer direkt med ditt moln. Från och med nu ser du det viktigaste i en ny version innan du uppdaterar. Efteråt visar WMap allt nytt, utförligt på en sida som den här. Och många nya turer på en gång finns nu direkt i din lista.
+WMap synkar nu även dina turer direkt med ditt moln. Sidan för en tur är kompaktare. Från och med nu ser du det viktigaste i en ny version innan du uppdaterar. Efteråt visar WMap allt nytt, utförligt på en sida som den här. Och många nya turer på en gång finns nu direkt i din lista.
 
 ## Nyheter
 
@@ -11,6 +11,14 @@ WMap synkar nu dina turer direkt med Nextcloud, IONOS HiDrive eller en annan Web
 Under ”Säkerhetskopiering & synkronisering” väljer du ”Moln”, anger adress, användarnamn och lösenord och väljer en mapp eller skapar en. Ansluter du samma mapp på varje enhet har du samma turer, bokmärken och inställningar överallt. Raderade filer ligger kvar där i 30 dagar i en papperskorg. Förfrågningarna går via WMap-servern, som inte sparar något av det. Ett moln som bara går att nå i hemnätverket fungerar därför inte. Mappen på enheten finns kvar som alternativ, precis som förut.
 
 ![Synka turer med ditt moln](cloud.webp)
+
+### Kompaktare tursida
+
+Datum, linjens färg och alla värden står nu tätt ihop, och direkt efter kommer kurvorna. Alla andra turer på kartan är bara blekt grå.
+
+Överst står datum, sport, källa och taggar, under dem smala rutor med alla värden. I stället för stegfrekvensen ser du vid gång och löpning det totala antalet steg, vid rodd och paddling tagen och vid simning simtagen. WMap räknar ut dem från frekvensen, så din klocka kan skilja sig lite. För skidor och snowboard står utförsåkningen i höjdmeter. ”Jämför med 4 turer” finns nu under varven. I en jämförelse visar kartan bara de jämförda turerna: din i blått, den du trycker på i orange, resten i grått.
+
+![Kompaktare tursida](tourseite.webp)
 
 ### Många nya turer direkt i listan
 

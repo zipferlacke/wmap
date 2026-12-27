@@ -1078,10 +1078,13 @@ Die ersten zwei:
   - Aufgezeichnet: im Kopf zwischen ← und ✕ das Symbol der Art und der
     **Name als Feld** (antippen und ändern, Enter oder Verlassen speichert;
     geteilte und geöffnete nur lesen – `header()` in `js/ui/map-page.js`),
-    darunter die **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist),
+    darunter Datum, Uhrzeit, Art, Herkunft und Tags, die **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %),
     Puls, Höhe oder einfarbig, gemerkt in `wmap.trackColor`, mit Anfangs- und Endwert (`js/data/track-color.js`),
-    Datum und Uhrzeit, die Zeit in Bewegung und klein dahinter die mit Pausen, Strecke, Ø min/km und Ø km/h ebenso
-    („5:33 / 6:38“), max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und Leistung (aus GPX oder Health Connect).
+    die Zeit in Bewegung und klein dahinter die mit Pausen. In schmalen **Kacheln**: Strecke, Ø min/km und Ø km/h ebenso
+    („5:33 / 6:38“), max. km/h, Anstieg, Ø/max. Puls, Leistung (aus GPX oder Health Connect) und je nach Art die
+    Schritte (zu Fuß), Schläge (Rudern, Paddeln) oder Züge (Schwimmen) insgesamt – aus Frequenz mal Zeit gerechnet,
+    `cadStat` in `js/data/track-look.js` –, beim Rad die Ø Trittfrequenz, bei Ski und Snowboard die Abfahrt.
+    Danach Verlauf, Runden und „Mit n Touren vergleichen“. Auf der Karte sind alle anderen Touren blassgrau.
     Unten vier Knöpfe (Navigieren, Teilen, Zuschneiden, Mehr), alles Weitere unter „Mehr“.
     **Pause** heißt überall: langsamer als 0,5 m/s oder zwei Minuten ohne Punkt (`isMoving` in `js/data/track-stats.js`).
     **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): drei Reiter am selben Arbeitsstand. *Enden* schneidet
@@ -1168,9 +1171,9 @@ Die ersten zwei:
     kräftig, die anderen blass; ein Wechsel ist ein neuer Eintrag im Verlauf,
     Zurück führt zur vorigen. Auf der Karte auch **Doppelklick** auf eine
     andere Linie (am Handy: erster Tipp hebt hervor, zweiter wechselt).
-    **Keine Farbe je Tour:** auf der Karte die aktuelle in der Farbe ihrer
-    Art, die anderen grau, die unter der Maus dunkelgrau; im Verlauf gehört
-    die Farbe der Größe.
+    **Keine Farbe je Tour:** auf der Karte die aktuelle blau, die anderen
+    grau, die angetippte bzw. unter der Maus orange, alle nicht verglichenen
+    gar nicht; im Verlauf gehört die Farbe der Größe.
     **Kacheln** zur aktuellen:
     zum vorigen Mal, zu den letzten 5, zum Durchschnitt, zum besten bzw.
     schlechtesten (umschaltbar, gemerkt) – groß der Wert, darunter in einer

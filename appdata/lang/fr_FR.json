@@ -1802,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Puissance moy.",
       "down": "Descente",
-      "moving_pauses": "en mouvement / avec pauses"
+      "moving_pauses": "en mouvement / avec pauses",
+      "sum": {
+        "step": "Pas",
+        "stroke": "Coups",
+        "swim": "Mouvements"
+      },
+      "run_down": "Descente"
     },
     "look": {
       "title": "Type, couleur et affichage",
@@ -1907,10 +1913,6 @@
       "grade": "Pente",
       "plain": "Uni",
       "bpm": "{v} bpm",
-      "flat": "Plat (moins de 3 %)",
-      "up": "Montée",
-      "steep": "Raide (dès 12 %)",
-      "down": "Descente",
       "on_map": "Couleur du tracé sur la carte"
     },
     "edit": {

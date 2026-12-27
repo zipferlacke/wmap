@@ -482,34 +482,36 @@ body.wege-page { overflow: hidden; }
         &:focus { background: var(--surface-2); outline: 2px solid var(--route); outline-offset: -2px; }
     }
 }
-.weg-when { line-height: 1.5; .msr { vertical-align: -.25rem; } .muted { font-size: var(--fs-200); } }
+/* Kopf: wann, darunter links was und woher, rechts die Tags */
+.weg-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .6rem;
+    p { margin: 0; }
+    .weg-when { flex: 1 0 100%; }
+    .muted { font-size: var(--fs-200); }
+    .weg-tags { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; overflow: visible; .chip { padding: .15rem .5rem; font-size: var(--fs-100); } }
+}
+.weg-when { line-height: 1.4; .msr { vertical-align: -.25rem; } .muted { font-size: var(--fs-200); } }
 /* Dauer: groß in Bewegung, klein dahinter mit Pausen; der Balken zeigt den Anteil */
 .weg-time {
-    display: grid; gap: .3rem; padding: .5rem .75rem; border-radius: .7rem; background: color-mix(in srgb, var(--route) 9%, transparent);
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .6rem;
+    padding: .35rem .65rem .45rem; border-radius: .6rem; background: color-mix(in srgb, var(--route) 9%, transparent);
     p { margin: 0; font-variant-numeric: tabular-nums; }
-    strong { color: var(--route); font-size: var(--fs-600); line-height: 1.2; }
+    strong { color: var(--route); font-size: var(--fs-500); line-height: 1.2; }
     span, small { color: var(--muted); }
-    span { font-size: var(--fs-400); }
+    span { font-size: var(--fs-300); }
     small { font-size: var(--fs-100); }
-    i { height: .35rem; border-radius: 999px; background: linear-gradient(90deg, var(--route) var(--part), light-dark(#ced4da, #495057) 0); }
+    i { order: 1; flex: 1 0 100%; height: .28rem; border-radius: 999px; background: linear-gradient(90deg, var(--route) var(--part), light-dark(#ced4da, #495057) 0); }
 }
 .with-pauses { color: var(--muted); font-size: .82em; font-weight: 400; }
-/* Zahlen eines Wegs: die ersten drei (Strecke, Tempo) nebeneinander, der Rest kompakt in zwei
-   Spalten „Bezeichnung … Wert“ – statt gleich großer Kacheln je Kennzahl */
+/* Zahlen eines Wegs: schmale Kacheln, vier je Reihe; bleibt in der letzten eine übrig, füllen die übrigen sie auf */
 .weg-stats {
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: .1rem 1rem;
-    div {
-        grid-column: span 3; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline;
-        gap: .5rem; padding: .3rem 0; border-bottom: 1px solid var(--line); min-width: 0;
-    }
-    strong { font-size: var(--fs-300); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    small { color: var(--muted); font-size: var(--fs-200); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    strong small { font-size: .82em; }
-    div:nth-child(-n+3) {
-        grid-column: span 2; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; border: 0;
-        strong { font-size: clamp(var(--fs-300), 4.3vw, var(--fs-500)); }
-        > small { font-size: var(--fs-100); }
-    }
+    display: flex; flex-wrap: wrap; gap: .3rem;
+    div { flex: 1 1 calc(25% - .3rem); min-width: 0; box-sizing: border-box; padding: .3rem .45rem; border-radius: .55rem; background: var(--surface-2); line-height: 1.25; }
+    /* Fünf, sechs oder neun: drei je Reihe */
+    &:has(> :last-child:is(:nth-child(5), :nth-child(6), :nth-child(9))) div { flex-basis: calc(33.3% - .3rem); }
+    strong { display: block; font-size: clamp(var(--fs-200), 3.7vw, var(--fs-300)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    > div > small { display: block; color: var(--muted); font-size: var(--fs-100); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    strong small { font-size: .78em; }
 }
 .weg-actions {
     display: flex; flex-wrap: wrap; gap: .5rem;
@@ -567,25 +569,18 @@ body.wege-page { overflow: hidden; }
     }
 }
 .track-color {
-    display: grid; gap: .45rem;
+    display: grid; gap: .3rem;
     .track-color-title { margin: 0; color: var(--muted); font-size: var(--fs-200); font-weight: 600; }
     &[hidden] { display: none; }
 }
 /* Am Handy passen alle Farben nebeneinander */
 @media (max-width: 700px) { .track-color .chip-row { gap: .25rem; .chip { gap: .15rem; padding: .25rem .5rem; font-size: var(--fs-100); .msr { font-size: 1rem; } } } }
-/* Farbe der Linie mit echten Werten darunter: niedrig links, hoch rechts */
+/* Farbe der Linie mit echten Werten: niedrig links, hoch rechts */
 .track-legend {
-    display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 0; font-size: var(--fs-100); font-weight: 600; font-variant-numeric: tabular-nums;
-    i { grid-column: 1 / -1; height: .45rem; border-radius: 999px; background: linear-gradient(90deg, hsl(135 80% 40%), hsl(68 80% 44%), hsl(0 80% 48%)); }
-    span:last-of-type { text-align: right; }
+    display: flex; align-items: center; gap: .5rem; font-size: var(--fs-100); font-weight: 600; font-variant-numeric: tabular-nums;
+    i { order: 1; flex: 1; height: .4rem; border-radius: 999px; background: linear-gradient(90deg, hsl(135 80% 40%), hsl(68 80% 44%), hsl(0 80% 48%)); }
+    span:last-of-type { order: 2; }
 }
-.grade-parts {
-    margin: 0; font-size: var(--fs-200);
-    div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
-    dt { color: var(--muted); }
-    dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-}
-
 /* Weg zuschneiden – pages/wege-edit.js */
 .weg-edit {
     display: grid; gap: .6rem;

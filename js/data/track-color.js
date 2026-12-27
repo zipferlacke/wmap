@@ -1,7 +1,6 @@
 /**
  * Farbe entlang eines aufgezeichneten Wegs (pages/wege.js): Tempo, Steigung, Puls, Höhe oder einfarbig.
  *   lineColor(tk, mode, heights)   → { gradient, stops: [Text, Text] } für die Karte und die Legende (niedrig, hoch); null ohne Werte
- *   gradeParts(heights, meters)    → { flat, up, upMean, steep, down } in Metern
  *   colorModes(tk, heights)        → was es für den Weg gibt
  * Tempo und Puls ordnen sich zwischen dem niedrigsten und höchsten Zehntel ein, die Steigung immer zwischen 0 und 16 %.
  */
@@ -12,7 +11,7 @@ import { paceOf } from './track-look.js';
 import { t } from '../core/i18n.js';
 
 export const COLOR_MODES = { speed: 'speed', grade: 'trending_up', hr: 'favorite', ele: 'landscape', plain: 'horizontal_rule' };
-export const STEEP = 12, FLAT = 3, GRADE_MAX = 16;
+export const GRADE_MAX = 16;
 
 /** Steigung in % alle ~50 m, gemessen über ±60 m – einzelne Höhensprünge sind kein Hang → [[km, %], …] */
 export function grades(heights) {
@@ -27,19 +26,6 @@ export function grades(heights) {
     if (d > 20) out.push([e[i][0], ((e[k][1] - e[j][1]) / d) * 100]);
   }
   return out.length > 2 ? out : null;
-}
-
-export function gradeParts(heights, meters) {
-  const g = grades(heights);
-  if (!g) return null;
-  const k = meters / ((heights.elevation.at(-1)[0] - heights.elevation[0][0]) * 1000 || meters);
-  const r = { flat: 0, up: 0, steep: 0, down: 0 };
-  let sum = 0;
-  for (let i = 1; i < g.length; i += 1) {
-    const d = (g[i][0] - g[i - 1][0]) * 1000 * k, v = g[i][1];
-    if (Math.abs(v) >= STEEP) r.steep += d; else if (v >= FLAT) { r.up += d; sum += v * d; } else if (v <= -FLAT) r.down += d; else r.flat += d;
-  }
-  return { ...r, upMean: r.up ? sum / r.up : 0 };
 }
 
 export function colorModes(tk, heights) {

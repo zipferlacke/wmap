@@ -14,6 +14,7 @@
             "appVersion": "2.3.1",
             "changes": [
                 "Touren mit deiner Cloud abgleichen: WMap gleicht deine Touren jetzt direkt mit Nextcloud, IONOS HiDrive oder einem anderen WebDAV-Dienst ab, auch im Browser und ohne Sync-Programm.",
+                "Tourseite kompakter: Datum, Farbe der Linie und alle Werte stehen jetzt eng beieinander, danach folgt gleich der Verlauf. Alle anderen Touren auf der Karte sind nur noch blassgrau.",
                 "Viele neue Touren sofort da: Neue Touren aus dem Ordner und aus Health Connect stehen sofort in der Liste, auch 150 auf einmal. Eingelesen werden sie im Hintergrund, und zwar deutlich schneller.",
                 "Vor dem Aktualisieren sehen, was neu ist: Der Hinweis auf eine neue Version nennt gleich die wichtigsten Neuerungen in deiner Sprache. Nach dem Aktualisieren siehst du alle, auf Wunsch ausführlich mit Bildern.",
                 "Neuigkeiten übersichtlicher: Erst die Neuerungen, das Wichtigste zuerst, danach die Fehlerbehebungen.",

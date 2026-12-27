@@ -1802,7 +1802,13 @@
       "watt": "{v} W",
       "avg_pow": "Ø Leistung",
       "down": "Abstieg",
-      "moving_pauses": "in Bewegung / mit Pausen"
+      "moving_pauses": "in Bewegung / mit Pausen",
+      "sum": {
+        "step": "Schritte",
+        "stroke": "Schläge",
+        "swim": "Züge"
+      },
+      "run_down": "Abfahrt"
     },
     "look": {
       "title": "Art, Farbe und Anzeige",
@@ -1907,10 +1913,6 @@
       "grade": "Steigung",
       "plain": "Einfarbig",
       "bpm": "{v} bpm",
-      "flat": "Flach (unter 3 %)",
-      "up": "Bergauf",
-      "steep": "Steil (ab 12 %)",
-      "down": "Bergab",
       "on_map": "Farbe der Linie auf der Karte"
     },
     "edit": {

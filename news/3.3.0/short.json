@@ -22,6 +22,26 @@
     },
     {
       "title": {
+        "de": "Tourseite kompakter",
+        "da": "Mere kompakt turside",
+        "en": "More compact tour page",
+        "fr": "Page du parcours plus compacte",
+        "nb": "Mer kompakt turside",
+        "pl": "Bardziej zwarta strona trasy",
+        "sv": "Kompaktare tursida"
+      },
+      "text": {
+        "de": "Datum, Farbe der Linie und alle Werte stehen jetzt eng beieinander, danach folgt gleich der Verlauf. Alle anderen Touren auf der Karte sind nur noch blassgrau.",
+        "da": "Dato, linjens farve og alle værdier står nu tæt sammen, og kurverne følger lige efter. Alle andre ture på kortet er kun blegt grå.",
+        "en": "Date, line colour and all figures now sit close together, with the charts right after them. All other tours on the map are just pale grey.",
+        "fr": "La date, la couleur du tracé et toutes les valeurs sont maintenant regroupées, suivies aussitôt des courbes. Les autres parcours de la carte sont en gris pâle.",
+        "nb": "Dato, linjens farge og alle verdier står nå tett sammen, og kurvene følger rett etter. Alle andre turer på kartet er bare blekt grå.",
+        "pl": "Data, kolor linii i wszystkie wartości są teraz blisko siebie, a zaraz pod nimi wykres. Pozostałe trasy na mapie są tylko bladoszare.",
+        "sv": "Datum, linjens färg och alla värden står nu tätt ihop, och direkt efter kommer kurvorna. Alla andra turer på kartan är bara blekt grå."
+      }
+    },
+    {
+      "title": {
         "de": "Viele neue Touren sofort da",
         "da": "Mange nye ture med det samme",
         "en": "Many new tours, there right away",
