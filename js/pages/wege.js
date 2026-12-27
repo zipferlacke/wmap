@@ -30,7 +30,7 @@
 import { createMap, showHover } from '../map/map.js';
 import { heightsAlong, tourTime, wayInfo } from '../services/routing.js';
 import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
-import { startTour, TOUR_PROFILES } from '../ui/start-tour.js';
+import { startTour, tourToCar, TOUR_PROFILES } from '../ui/start-tour.js';
 import { ElevationProfile, GREEN } from '../ui/elevation.js';
 import { tracks, trackCoords, trackGpx, sameTrack, trackAsTour, trackGeometry, elapsed, hasValues, PROFILE_GROUP } from '../data/tracks.js';
 import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, trackShow, paceOf, footPace, cadName, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
@@ -51,6 +51,7 @@ import { linkTarget } from '../core/map-links.js';
 import { folder } from '../data/folder.js';
 import { autoSync } from '../data/auto-sync.js';
 import { mapPage } from '../ui/map-page.js';
+import { carLink } from '../data/car-link.js';
 import { cumulative, pointAt, nearestOnLine, simplifyTo, distance, fmtDistance, fmtDuration, fmtTime, fmtSpan, fmtTempo, fmtSpeed, speedUnit, esc, bbox, clockFormat } from '../core/geo.js';
 import { imperial, speedOf, M_PER_FOOT, M_PER_MILE } from '../core/units.js';
 import { connections, places, DEFAULT_LIST, PLACE_KINDS } from '../data/saved.js';
@@ -1131,6 +1132,7 @@ function paintTrack(tk, note = '') {
       <a class="button primary" data-do="start" href="./index.html?track=${encodeURIComponent(tk.id)}&start"><span class="msr">navigation</span> ${t('wege.actions.navigate')}</a>
       <button type="button" class="button" data-do="share" title="${t('wege.actions.share_title')}"><span class="msr">share</span> ${t('wege.actions.share')}</button>
       <button type="button" class="button" data-do="edit" title="${t('wege.edit.button_title')}"><span class="msr">content_cut</span> ${t('wege.edit.button')}</button>
+      ${carTile()}
       <button type="button" class="button" popovertarget="weg-more"><span class="msr">more_horiz</span> ${t('wege.actions.more')}</button>
       <div class="weg-pop weg-more" id="weg-more" popover>
         <button type="button" data-do="look"><span class="msr">palette</span> ${t('wege.look.title')}</button>
@@ -1460,6 +1462,7 @@ content.addEventListener('click', async (e) => {
   const act = e.target.closest('[data-do]')?.dataset.do;
   const tk = selected;
   if (!act || !tk) return;
+  if (act === 'car') { tourToCar(startInfo(tk)); return; }
   if (act === 'start') { e.preventDefault(); startTour(startInfo(tk)); return; }
   if (act === 'text') { e.target.closest('[popover]')?.hidePopover?.(); editText(tk); return; }
   if (act === 'copy') {
@@ -1668,6 +1671,7 @@ function selectTour(id, { push = false } = {}) {
     <div class="weg-actions tiles">
       <a class="button primary" data-do="start" href="./index.html?tour=${encodeURIComponent(tk.id)}&start"><span class="msr">navigation</span> ${t('tour.start.short')}</a>
       <a class="button" href="./tour.html?id=${encodeURIComponent(tk.id)}"><span class="msr">edit_road</span> ${t('wege.planned.edit')}</a>
+      ${carTile()}
       <button type="button" class="button" data-do="share"><span class="msr">share</span> ${t('wege.actions.share')}</button>
       <button type="button" class="button" popovertarget="weg-more"><span class="msr">more_horiz</span> ${t('wege.actions.more')}</button>
       <div class="weg-pop weg-more" id="weg-more" popover>
@@ -1735,7 +1739,10 @@ content.addEventListener('change', (e) => {
   tours.save({ ...plan.tk });
   paintPlan();
 });
-/** Angaben für den Start-Dialog */
+/** Mit Android Auto verbunden: fünfter Knopf unten */
+const carTile = () => `<button type="button" class="button" data-do="car" ${carLink.connected ? '' : 'hidden'} title="${t('tour.start.car')}"><span class="msr to-car">directions_car</span> ${t('route.sheet.car')}</button>`;
+carLink.onChange(() => { const b = $('[data-do="car"]', content); if (b) b.hidden = !carLink.connected; });
+/** Angaben für den Start-Dialog und „Ans Auto“ */
 function startInfo(tk) {
   const isTrack = 'start' in tk, c = isTrack ? trackCoords(tk) : coordsOf(tk.shape);
   const as = isTrack ? trackAsTour(tk, heights) : tk;

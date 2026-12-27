@@ -2165,7 +2165,8 @@
         "title": "Reprendre tout le tracé",
         "button": "Reprendre ainsi",
         "busy": "Reprise en cours …",
-        "failed": "Impossible à reprendre ({error})"
+        "failed": "Impossible à reprendre ({error})",
+        "menu": "Modifier comme itinéraire"
       },
       "remove": "Retirer de l'arrière-plan",
       "title": "En arrière-plan",
@@ -2176,10 +2177,12 @@
         "busy": "Recherche de sentiers connus …",
         "failed": "Sentiers injoignables pour le moment ({error})"
       },
-      "empty": "Place d’autres parcours sous ta planification. Les points proches s’y accrochent.",
-      "legend": "{eye} afficher ou masquer · {take} reprendre comme tracé · {gone} retirer. Les points proches s’y accrochent.",
       "recorded": "parcours enregistré",
-      "shared": "parcours partagé ou fichier"
+      "shared": "parcours partagé ou fichier",
+      "first": "Parcours en arrière-plan",
+      "hide_all": "Tout masquer",
+      "show_all": "Tout afficher",
+      "drop": "Retirer"
     },
     "status": {
       "computing": "Calcul de l'itinéraire …",
@@ -5141,7 +5144,7 @@
         "Au départ, choisis ton mode de déplacement : une randonnée peut aussi se faire et s’enregistrer à vélo",
         "Planificateur simplifié : il demande par quoi commencer et place des parcours planifiés, enregistrés, connus ou des fichiers GPX en arrière-plan ou les ouvre pour modification ; les outils sont sur la carte",
         "Découvrir : lieux en chemin avec photos, dans la liste et sur la carte",
-        "« Envoyer à la voiture » est aussi grand que « Démarrer », aussi au départ d’un parcours (connecté à Android Auto) ; l’aperçu tient sur un écran de téléphone",
+        "« Envoyer à la voiture » est aussi grand que « Démarrer », avec un bouton dans l’aperçu de chaque parcours (connecté à Android Auto) ; l’aperçu tient sur un écran de téléphone",
         "Choix des parcours : autant que tu veux en arrière-plan et en même temps un à modifier, dans tous les onglets. L’heure limite pour rentrer de jour s’affiche maintenant au départ"
       ],
       "3.2.0": [

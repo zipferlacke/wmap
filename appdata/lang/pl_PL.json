@@ -2276,7 +2276,8 @@
         "title": "Przejmij cały przebieg",
         "button": "Przejmij tak",
         "busy": "Przejmowanie …",
-        "failed": "Nie udało się przejąć ({error})"
+        "failed": "Nie udało się przejąć ({error})",
+        "menu": "Edytuj jako trasę"
       },
       "remove": "Usuń z tła",
       "title": "W tle",
@@ -2287,10 +2288,12 @@
         "busy": "Szukanie znanych szlaków …",
         "failed": "Szlaki chwilowo niedostępne ({error})"
       },
-      "empty": "Podłóż inne trasy pod plan. Pobliskie punkty przyciągają się do nich.",
-      "legend": "{eye} pokaż lub ukryj · {take} użyj jako trasy · {gone} usuń. Pobliskie punkty się przyciągają.",
       "recorded": "nagrana trasa",
-      "shared": "udostępniona trasa lub plik"
+      "shared": "udostępniona trasa lub plik",
+      "first": "Trasa do tła",
+      "hide_all": "Ukryj wszystkie",
+      "show_all": "Pokaż wszystkie",
+      "drop": "Usuń"
     },
     "status": {
       "computing": "Wyznaczanie trasy …",
@@ -5223,7 +5226,7 @@
         "Start trasy: wybierz, jak się poruszasz – wędrówkę można też przejechać i nagrać jako trasę rowerową",
         "Uporządkowany planer: pyta, od czego zacząć, i umieszcza zaplanowane, nagrane i znane trasy lub pliki GPX w tle albo wczytuje je do edycji; narzędzia są teraz na mapie",
         "Odkrywaj: miejsca po drodze ze zdjęciami, na liście i na mapie",
-        "„Wyślij do auta” jest teraz tak duże jak „Start”, także przy starcie trasy (po połączeniu z Android Auto); przegląd mieści się na jednym ekranie telefonu",
+        "„Wyślij do auta” jest teraz tak duże jak „Start”, a w przeglądzie każdej trasy jest przycisk (po połączeniu z Android Auto); przegląd mieści się na jednym ekranie telefonu",
         "Wybór tras: dowolnie wiele w tle i jednocześnie jedna do edycji, ze wszystkich kart. Do kiedy będzie jasno, widać teraz przy starcie trasy"
       ],
       "3.2.0": [

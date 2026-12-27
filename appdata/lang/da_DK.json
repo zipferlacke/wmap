@@ -2165,7 +2165,8 @@
         "title": "Overtag hele forløbet",
         "button": "Overtag sådan",
         "busy": "Overtager …",
-        "failed": "Kunne ikke overtages ({error})"
+        "failed": "Kunne ikke overtages ({error})",
+        "menu": "Rediger som rute"
       },
       "remove": "Fjern fra baggrunden",
       "title": "I baggrunden",
@@ -2176,10 +2177,12 @@
         "busy": "Søger efter kendte stier …",
         "failed": "Stier kan ikke hentes lige nu ({error})"
       },
-      "empty": "Læg andre ture under din planlægning. Punkter tæt på hæfter sig på dem.",
-      "legend": "{eye} vis eller skjul · {take} brug som rute · {gone} fjern. Punkter tæt på hæfter sig.",
       "recorded": "optaget tur",
-      "shared": "delt tur eller fil"
+      "shared": "delt tur eller fil",
+      "first": "Tur i baggrunden",
+      "hide_all": "Skjul alle",
+      "show_all": "Vis alle",
+      "drop": "Fjern"
     },
     "status": {
       "computing": "Ruten beregnes …",
@@ -5065,7 +5068,7 @@
         "Start af tur: vælg, hvordan du er på vej – en vandretur kan også køres og optages som cykeltur",
         "Turplanlæggeren er ryddet op: den spørger, hvordan du vil begynde, og lægger planlagte, optagede og kendte ture eller GPX-filer i baggrunden eller indlæser dem til redigering; værktøjerne ligger nu på kortet",
         "Opdag: steder undervejs med billeder, på listen og på kortet",
-        "„Send til bilen“ er nu lige så stor som „Start“, også når du starter en tur (forbundet med Android Auto); oversigten passer på én telefonskærm",
+        "„Send til bilen“ er nu lige så stor som „Start“, og der er en knap i oversigten for hver tur (forbundet med Android Auto); oversigten passer på én telefonskærm",
         "Vælg ture: så mange du vil i baggrunden og samtidig én til redigering, på tværs af alle faner. Hvor længe det er lyst, vises nu, når du starter turen"
       ],
       "3.2.0": [

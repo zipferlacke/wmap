@@ -184,12 +184,15 @@ paintTitle();
 
 /* Auf der Karte: „Mehr“, Suche – neben die Knopfleiste gestellt */
 const more = $('#tour-more'), finder = $('#tour-finder'), help = $('#tour-help');
+function besideBar(pop, button) {
+  const b = $('.tour-mapbar').getBoundingClientRect(), own = button.getBoundingClientRect();
+  pop.style.left = `${Math.min(b.right + 8, innerWidth - pop.offsetWidth - 6)}px`;
+  pop.style.top = `${Math.max(6, Math.min(own.top, innerHeight - pop.offsetHeight - 6))}px`;
+}
 for (const pop of [more, finder]) {
   pop.addEventListener('toggle', (e) => {
     if (e.newState !== 'open') return;
-    const b = $('.tour-mapbar').getBoundingClientRect(), own = $(`[popovertarget="${pop.id}"]`).getBoundingClientRect();
-    pop.style.left = `${Math.min(b.right + 8, innerWidth - pop.offsetWidth - 6)}px`;
-    pop.style.top = `${Math.max(6, Math.min(own.top, innerHeight - pop.offsetHeight - 6))}px`;
+    besideBar(pop, $(`[popovertarget="${pop.id}"]`));
     if (pop === finder) $('#tour-search').focus();
   });
 }
@@ -588,32 +591,38 @@ function drawBackgrounds() {
   }
 }
 
-let bgOpen = false;
-/** Knopf auf der Karte und – aufgeklappt – die Liste im Blatt: ein-/ausblenden, als Strecke übernehmen, entfernen */
+const bgName = (g) => g.def.name || (g.def.type === 'way' ? t('tour.bg.known_way') : t('tour.bg.own_tour'));
+let bgOne = null;                        // Tour, deren Menü am Chip offen ist
+/** Hintergrund zeigen: Zahl am Knopf auf der Karte, Chips im Blatt und – wenn offen – die Liste am Knopf */
 function paintBackgrounds() {
   const badge = $('#bg-open b');
   badge.textContent = bgs.length;
   badge.hidden = !bgs.length;
-  $('#bg-open').setAttribute('aria-pressed', String(bgOpen));
+  $('#bg-open').setAttribute('aria-pressed', String(bgs.some((g) => g.on)));
+  // Ohne Hintergrund öffnet der Knopf die Auswahl statt der Liste
+  if (bgs.length) $('#bg-open').setAttribute('popovertarget', 'tour-bg'); else $('#bg-open').removeAttribute('popovertarget');
   paintBegin();
-  const box = $('.tour-original');
-  // Vorlage geöffnet und noch keine Punkte: Liste gleich zeigen – „übernehmen“ ist dann der nächste Schritt
-  box.hidden = !bgOpen && !(bgs.length && !tour.points.length) && !(readOnly && bgs.length);
-  if (box.hidden) return;
+  const row = $('.tour-original');
+  row.hidden = !bgs.length && (readOnly || !tour.points.length);
+  row.innerHTML = `<span class="msr">layers</span>${bgs.map((g, i) => `
+    <button type="button" class="chip ${g.on ? '' : 'off'}" data-bg="menu" data-i="${i}" aria-haspopup="menu" title="${esc(g.error || bgName(g))}">
+      ${g.error ? '<span class="msr">error</span>' : g.loading ? '<span class="msr spin">progress_activity</span>' : `<i style="background:${g.color}"></i>`}<span>${esc(bgName(g))}</span></button>`).join('')}
+    ${readOnly ? '' : `<button type="button" class="chip" data-bg="add" title="${t('tour.bg.add')}"><span class="msr">add</span>${bgs.length ? '' : `<span>${t('tour.bg.first')}</span>`}</button>`}`;
+  const pop = $('#tour-bg');
+  if (!pop.matches(':popover-open')) return;
+  if (!bgs.length) { pop.hidePopover(); return; }
   const kinds = { tour: t('tour.bg.own_tour_small'), track: t('tour.bg.recorded'), shape: t('tour.bg.shared') };
-  const rows = bgs.map((g, i) => `
+  const any = bgs.some((g) => g.on);
+  pop.innerHTML = `<ul>${bgs.map((g, i) => `
     <li class="${g.on ? '' : 'off'}"><i style="background:${g.color}"></i>
-      <span><strong>${esc(g.def.name || (g.def.type === 'way' ? t('tour.bg.known_way') : t('tour.bg.own_tour')))}</strong>
+      <span><strong>${esc(bgName(g))}</strong>
         <small>${g.error ? esc(g.error) : g.loading ? t('tour.bg.loading') : kinds[g.def.type] ?? `${t('tour.bg.from_osm')}${g.sections.length > 1 ? `${t('tour.bg.pieces', { n: g.sections.length })}${g.track ? '' : t('tour.bg.joining')}` : ''}`}</small></span>
-      <button type="button" class="button" data-shape="round no-background" data-bg="eye" data-i="${i}" aria-pressed="${g.on}" title="${g.on ? t('tour.bg.hide') : t('tour.bg.show')}"><span class="msr">${g.on ? 'visibility' : 'visibility_off'}</span></button>
-      ${g.loading || g.error ? '' : `<button type="button" class="button" data-shape="round no-background" data-bg="take" data-i="${i}" title="${t('tour.bg.take.title')}"><span class="msr">edit_road</span></button>`}
-      ${readOnly ? '' : `<button type="button" class="button" data-shape="round no-background" data-bg="remove" data-i="${i}" title="${t('tour.bg.remove')}"><span class="msr">close</span></button>`}
-    </li>`).join('');
-  box.innerHTML = `
-    <div class="bg-head"><h3 class="plan-h"><span class="msr">layers</span> ${t('tour.bg.title')}</h3>
-      ${bgOpen ? `<button type="button" class="button" data-shape="round no-background" data-bg="close" title="${t('common.close')}"><span class="msr">close</span></button>` : ''}</div>
-    ${bgs.length ? `<ul class="bg-list">${rows}</ul><p class="muted">${t('tour.bg.legend', { eye: '<span class="msr">visibility</span>', take: '<span class="msr">edit_road</span>', gone: '<span class="msr">close</span>' })}</p>` : `<p class="muted">${t('tour.bg.empty')}</p>`}
-    ${readOnly ? '' : `<button type="button" class="button bg-add" data-bg="add"><span class="msr">add</span> ${t('tour.bg.add')}</button>`}`;
+      <button type="button" data-bg="eye" data-i="${i}" aria-pressed="${g.on}" title="${g.on ? t('tour.bg.hide') : t('tour.bg.show')}"><span class="msr">${g.on ? 'visibility' : 'visibility_off'}</span></button>
+      ${g.loading || g.error ? '' : `<button type="button" data-bg="take" data-i="${i}" title="${t('tour.bg.take.menu')}"><span class="msr">edit_road</span></button>`}
+      <button type="button" data-bg="remove" data-i="${i}" title="${t('tour.bg.remove')}"><span class="msr">close</span></button>
+    </li>`).join('')}</ul>
+    <div class="bg-foot"><button type="button" data-bg="all"><span class="msr">${any ? 'visibility_off' : 'visibility'}</span> ${any ? t('tour.bg.hide_all') : t('tour.bg.show_all')}</button>
+      <button type="button" data-bg="add"><span class="msr">add</span> ${t('tour.bg.add')}</button></div>`;
 }
 
 /** Auswählen: beliebig viele in den Hintergrund, dazu höchstens eine als Strecke zum Bearbeiten */
@@ -624,13 +633,10 @@ async function addTours() {
   // Erst die Strecke, dann der Hintergrund: Mit Strecke bleibt der Kartenausschnitt bei ihr
   if (v.edit) await editFrom(v.edit);
   const fresh = v.items.filter((def) => !tour.backgrounds.some((x) => keyOf(x) === keyOf(def)));
-  if (fresh.length) {
-    bgOpen = tour.points.length > 0 || bgOpen;
-    fresh.forEach((def, i) => {
-      tour.backgrounds.push(def);
-      loadBackground(def, { fit: i === 0 && !tour.points.length });
-    });
-  }
+  fresh.forEach((def, i) => {
+    tour.backgrounds.push(def);
+    loadBackground(def, { fit: i === 0 && !tour.points.length });
+  });
   scheduleSave();
 }
 
@@ -766,48 +772,61 @@ async function templatePart(a, b) {
 
 /* ── Knöpfe ───────────────────────────────────────────────────────────── */
 
-async function takeBackground(g, button) {
+async function takeBackground(g) {
   if (readOnly) adopt();
-  button.disabled = true;
-  button.innerHTML = '<span class="msr spin">progress_activity</span>';
+  status(t('tour.bg.take.busy'));
   try {
     await takeLine(g.track ?? (g.def.type === 'way' ? (await originalRoute(g.def.id, g.def.kind)).line : g.sections[0]), g.def);
-  } catch (err) { toast(t('tour.bg.take.failed', { error: err.message })); }
+  } catch (err) { status(null); toast(t('tour.bg.take.failed', { error: err.message })); }
   paintBackgrounds();
 }
 
-$('#bg-open').addEventListener('click', () => {
-  bgOpen = !bgOpen;
-  if (bgOpen && !bgs.length) { bgOpen = false; addTours(); return; }
-  if (bgOpen) panel.collapse(false);
-  paintBackgrounds();
-  if (bgOpen) $('.tour-original').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-});
-$('.tour-original').addEventListener('click', async (e) => {
+/** Karte: Liste am Knopf – liegt noch nichts darunter, gleich auswählen */
+$('#bg-open').addEventListener('click', () => { if (!bgs.length) addTours(); });
+$('#tour-bg').addEventListener('toggle', (e) => { if (e.newState === 'open') { paintBackgrounds(); besideBar($('#tour-bg'), $('#bg-open')); } });
+let closed = [null, 0];                  // zuletzt geschlossenes Chip-Menü: noch einmal tippen lässt es zu
+$('#tour-bg-one').addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') closed = [bgOne, e.timeStamp]; });
+/** Chip: kleines Menü für diese Tour */
+function bgMenu(g, chip, at) {
+  if (closed[0] === g && at - closed[1] < 350) { closed = [null, 0]; return; }
+  const pop = $('#tour-bg-one');
+  bgOne = g;
+  const item = (act, icon, label, cls = '') => `<button type="button" class="${cls}" data-bg="${act}"><span class="msr">${icon}</span> ${label}</button>`;
+  pop.innerHTML = item('eye', g.on ? 'visibility_off' : 'visibility', g.on ? t('tour.bg.hide') : t('tour.bg.show'))
+    + (g.loading || g.error ? '' : item('take', 'edit_road', t('tour.bg.take.menu')))
+    + (readOnly ? '' : item('remove', 'close', t('tour.bg.drop'), 'danger'));
+  pop.showPopover();
+  const r = chip.getBoundingClientRect(), below = r.bottom + 6 + pop.offsetHeight < innerHeight;
+  pop.style.left = `${Math.max(6, Math.min(r.left, innerWidth - pop.offsetWidth - 6))}px`;
+  pop.style.top = `${below ? r.bottom + 6 : Math.max(6, r.top - pop.offsetHeight - 6)}px`;
+}
+const setOn = (g, on) => { g.on = on; if (on) delete g.def.off; else g.def.off = true; };
+async function onBackground(e) {
   const b = e.target.closest('[data-bg]');
   const act = b?.dataset.bg;
   if (!act) return;
-  const g = bgs[Number(b.dataset.i)];
-  if (act === 'close') bgOpen = false;
-  if (act === 'eye' && g) {
-    g.on = !g.on;
-    if (g.on) delete g.def.off; else g.def.off = true;
+  const g = b.dataset.i === undefined ? bgOne : bgs[Number(b.dataset.i)];
+  if (act === 'menu') { bgMenu(g, b, e.timeStamp); return; }
+  $('#tour-bg-one').hidePopover();
+  if (act === 'add') { $('#tour-bg').hidePopover(); await addTours(); return; }
+  if (act === 'take' && g) { $('#tour-bg').hidePopover(); await takeBackground(g); return; }
+  if (act === 'eye' && g) setOn(g, !g.on);
+  if (act === 'all') { const on = !bgs.some((x) => x.on); bgs.forEach((x) => setOn(x, on)); }
+  if (act === 'eye' || act === 'all') {
     drawBackgrounds();
     if (!readOnly) scheduleSave();
   }
-  if (act === 'add') { await addTours(); return; }
-  if (act === 'remove' && g) {
+  if (act === 'remove' && bgs.includes(g)) {
     if (readOnly) adopt();
     bgs.splice(bgs.indexOf(g), 1);
-    if (!bgs.length) bgOpen = false;
     tour.backgrounds = tour.backgrounds.filter((x) => keyOf(x) !== keyOf(g.def));
     drawBackgrounds();
     scheduleSave();
     if (!tour.fixed && tour.points.length > 1) recompute();
   }
-  if (act === 'take' && g) { await takeBackground(g, b); return; }
   paintBackgrounds();
-});
+}
+for (const sel of ['.tour-original', '#tour-bg', '#tour-bg-one']) $(sel).addEventListener('click', onBackground);
 
 const startBackgrounds = () => {
   paintBackgrounds();

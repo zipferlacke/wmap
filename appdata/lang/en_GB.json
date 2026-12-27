@@ -2165,7 +2165,8 @@
         "title": "Adopt the whole route",
         "button": "Adopt as is",
         "busy": "Adopting …",
-        "failed": "Couldn’t be adopted ({error})"
+        "failed": "Couldn’t be adopted ({error})",
+        "menu": "Edit as route"
       },
       "remove": "Remove from background",
       "title": "In the background",
@@ -2176,10 +2177,12 @@
         "busy": "Searching for known trails …",
         "failed": "Trails currently unavailable ({error})"
       },
-      "empty": "Put other tours under your plan. Points close to them snap to them.",
-      "legend": "{eye} show or hide · {take} use as route · {gone} remove. Points close by snap to it.",
       "recorded": "recorded tour",
-      "shared": "shared tour or file"
+      "shared": "shared tour or file",
+      "first": "Tour to background",
+      "hide_all": "Hide all",
+      "show_all": "Show all",
+      "drop": "Remove"
     },
     "status": {
       "computing": "Calculating route …",
@@ -5112,7 +5115,7 @@
         "Starting a tour: choose how you travel – a hike can also be ridden and recorded as a bike tour",
         "Tour planner tidied up: it asks how you want to start and puts planned, recorded and known tours or GPX files in the background or loads them for editing; the tools are now on the map",
         "Discover: places along the way with photos, in the list and on the map",
-        "“Send to car” is now as large as “Start”, also when starting a tour (when connected to Android Auto); the overview fits on one phone screen",
+        "“Send to car” is now as large as “Start”, plus a button in every tour’s overview (when connected to Android Auto); the overview fits on one phone screen",
         "Choosing tours: put as many as you like in the background and pick one to edit at the same time, across all tabs. How long daylight lasts is now shown when you start the tour"
       ],
       "3.2.0": [

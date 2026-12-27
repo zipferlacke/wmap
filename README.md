@@ -1234,11 +1234,12 @@ Die ersten zwei:
   Wegtypen und Untergrund; **Farbe der Linie** nach Steigung, Höhe, Untergrund, Wegtyp oder einfarbig, gemerkt in
   `wmap.planColor` und auch im Planer (`js/ui/ways.js`). Wegtyp und Untergrund kommen aus Valhalla `trace_attributes`
   (`wayInfo`). „Unterwegs als“ ändert hier nur die Dauer und die Vorauswahl beim Starten (`goAs`), nicht die Planung.
-  Knöpfe: Starten, Bearbeiten, Teilen, Mehr (Veröffentlichen, GPX, Kopie, Beschreibung, Löschen).
+  Knöpfe: Starten, Bearbeiten, Teilen, Mehr (Veröffentlichen, GPX, Kopie, Beschreibung, Löschen), mit Android Auto
+  verbunden als fünfter „Ans Auto“.
 - **Starten** (`js/ui/start-tour.js`, auch bei aufgezeichneten Touren und in Entdecken): womit man unterwegs ist, bei
   anderer Art „Genau wie geplant“ (Wege der geplanten Art) oder „Neu berechnen“ (gleiche Punkte, Wege der gewählten Art),
   und ob aufgezeichnet wird – gespeichert wird in der gewählten Art. Darunter bei Eintagestouren, bis wann man heute los
-  muss, um im Hellen anzukommen, und mit Android Auto verbunden „Ans Auto senden“. Weiter mit
+  muss, um im Hellen anzukommen. Weiter mit
   `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
   einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), „Fertig“ zur Übersicht der Tour.
@@ -1261,7 +1262,9 @@ Die ersten zwei:
   (`js/ui/tour-pick.js`): geplante, aufgezeichnete, Entdecken (bekannte Wege und Touren von anderen) oder GPX-Dateien, mit
   Suche. Je Zeile zwei Schalter: in den Hintergrund (beliebig viele) und zum Bearbeiten (eine, sie wird zur eigenen
   Strecke) – zusammen und über alle Reiter hinweg. Bekannte Wege liegen so da, wie sie in
-  OpenStreetMap erfasst sind, Lücken bleiben Lücken. Jede lässt sich ausblenden, übernehmen und entfernen. Sie werden mit
+  OpenStreetMap erfasst sind, Lücken bleiben Lücken. Im Blatt stehen sie als schmale Zeile mit Chips unter
+  „Unterwegs als“ (antippen: ausblenden, als Strecke bearbeiten, entfernen); der Ebenen-Knopf auf der Karte öffnet dieselben
+  Möglichkeiten als Liste, dazu alle auf einmal ausblenden und eine Tour hinzufügen. Sie werden mit
   der Tour gespeichert; im geteilten Link stehen nur die bekannten Wege, nie eigene Aufzeichnungen.
   - **Selbst planen:** Punkte nah an einem Hintergrund rasten auf ihm ein
     (auch beim Ziehen). Liegen zwei Punkte nacheinander darauf, folgt die
@@ -2264,7 +2267,7 @@ Aufzeichnung.
 - **Route:** in der Routenplanung „Ans Auto“ neben „Starten“, gleich groß (nur bei Auto-Profilen) – dieselben Punkte,
   gewählt ist im Auto die Alternative, die der am Handy gewählten am nächsten kommt (Länge und Fahrzeit;
   gerechnet wird im Auto neu, ab dessen Standort, wenn die Route bei „Mein Standort“ begann).
-- **Tour:** in „Meine Touren“ → Starten → „Ans Auto senden“. Fürs Auto geplant: die ganze Tour,
+- **Tour:** in „Meine Touren“ der fünfte Knopf „Ans Auto“ unten in der Übersicht einer Tour. Fürs Auto geplant: die ganze Tour,
   im Auto wie aus „Meine Touren“ dort. Sonst (Wandern, Rad): ihr Startpunkt – das Auto fährt dorthin.
 - Läuft WMap im Auto schon, übernimmt es sofort; sonst wartet das Gesendete bis zu 15 Minuten, bis WMap im Auto
   geöffnet wird. Im Auto: `shared` in `js/car/car.js`.
