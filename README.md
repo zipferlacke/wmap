@@ -2540,6 +2540,7 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
 
 ## Entwicklung
 
+- **Regeln** für Features und Release-Texte: [`docs/regeln/`](docs/regeln/README.md).
 - Kein Build-Schritt: ES-Module direkt im Browser, UI-Bausteine aus
   `libs/wuefl-libs` (Verweis aufs Nachbarprojekt, nicht in Git).
 - **Ordner in `js/`** – nach Art gruppiert:
