@@ -5,7 +5,8 @@
  *   App (eigene Dateien, libs/)      erst Speicher, sonst Netz – je Fassung ein Cache „wmap-app-<Version>-<Hashwert>“
  *   appdata/messages.json            erst Netz (sagt, ob es Neues gibt), ohne
  *                                    Netz der Cache mit „X-WMap-Offline: 1“
- *   news/                            ebenso: Neuerungen, auch die einer Version, die noch nicht geladen ist
+ *   news/                            ebenso: Neuerungen, auch die einer Version, die noch nicht geladen ist. Die der
+ *                                    laufenden liegen für unterwegs bereit (keepNews)
  *   Kacheln, Schriften, Symbole      erst Cache, sonst Netz – die Adressen
  *                                    enthalten die Version, ändern sich also nie
  *   Suche, Routing, Overpass, bEnd/  nur Netz
@@ -46,7 +47,7 @@
 // Prüfsumme über diese Datei und alles, was sie einbindet (appdata/version.py). Sie muss sich hier ändern, sobald sich
 // etwas davon ändert: Ist nur eine eingebundene Datei neu, startet Chromium den neuen Service Worker nicht
 // („ServiceWorker cannot be started“)
-// Stand: da0bb7d564
+// Stand: 4bb473d043
 import './js/sw/sync.js';
 
 const APP_PREFIX = 'wmap-app-';
@@ -140,6 +141,7 @@ async function look() {
   const { active, next } = await state();
   if (same(active, want) || (DEV && active)) {
     if (next) { await setState({ active, next: null }); await caches.delete(cacheOf(next)); }
+    keepNews(want.version).catch(() => {});
     return { state: 'none', version: want.version };
   }
   if (same(next, want) && await caches.has(cacheOf(next))) return { state: 'ready', version: want.version };
@@ -410,6 +412,21 @@ async function versionFile(req) {
     headers.set('X-WMap-Offline', '1');
     return new Response(await hit.blob(), { status: 200, headers });
   }
+}
+
+/** Ausführliche Neuigkeiten der laufenden Fassung samt Bildern für ohne Netz ablegen, alle Sprachen, einmal je Fassung */
+async function keepNews(version) {
+  const cache = await appCache();
+  const dir = `news/${version}/`, short = `${dir}short.json`;
+  if (DEV || !cache || await cache.match(`${dir}fertig`)) return;
+  const load = async (f) => { const res = await fetch(f, { cache: 'no-cache' }); if (!res.ok) throw new Error(f); await cache.put(f, res.clone()); return res; };
+  const list = await (await load(short)).json();
+  await load('news/index.html');
+  const texts = await Promise.all(Object.keys(list.new[0]?.title ?? list.fix[0] ?? {}).map(async (l) => (await load(`${dir}${l}.md`)).text()));
+  const images = new Set(texts.flatMap((x) => [...x.matchAll(/!\[[^\]]*\]\(([\w.-]+)\)/g)].map((m) => m[1])));
+  for (const f of images) await load(dir + f);
+  // Bricht es vorher ab, kommt beim nächsten Mal alles noch einmal
+  await cache.put(`${dir}fertig`, new Response(''));
 }
 
 async function networkFirst(req, name) {

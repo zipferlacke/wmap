@@ -2678,7 +2678,8 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   Kurzfassung (`changes`) nach `messages.json` – für den GitHub-Release und ohne Netz. Fassungen bis 3.2.1 können das nicht: 3.1.1 bis
   3.2.1 gibt `appdata/messages.php` dieselben Überschriften als Nachricht mit „Jetzt aktualisieren“, übersprungene Versionen mitgezählt
   (alle Sprachen, CSS zeigt die eingestellte). Bis 3.1.0 kommt der alte Hinweis ohne Neuerungen, sie stehen gleich nach dem Update.
-  Beim Hochladen müssen die `.md` in `news/` mit.
+  Ohne Netz geht die Seite der laufenden Version samt Bildern: Der Service Worker legt sie einmal je Fassung ab (`sw-app.js`
+  `keepNews`). **Beim Hochladen müssen die `.md` in `news/` mit**, sonst meldet die Seite, dass der Text auf dem Server fehlt.
 
   **Neue Version:** oben im `changelog` eintragen (ohne `changes`), dazu den Ordner `news/<Version>/`, dann
   `python3 appdata/version.py` – trägt die Nummer in `js/core/config.js`,
