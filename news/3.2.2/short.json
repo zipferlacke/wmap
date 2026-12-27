@@ -31,13 +31,13 @@
         "sv": "Se vad som är nytt innan du uppdaterar"
       },
       "text": {
-        "de": "Der Hinweis auf eine neue Version nennt gleich die Neuerungen in deiner Sprache. Eine eigene Seite beschreibt sie ausführlich mit Bildern.",
-        "da": "Beskeden om en ny version nævner nyhederne på dit sprog. En egen side beskriver dem udførligt med billeder.",
-        "en": "The notice about a new version lists what is new in your language. A separate page describes it in detail with pictures.",
-        "fr": "L’annonce d’une nouvelle version indique les nouveautés dans ta langue. Une page dédiée les décrit en détail, avec des images.",
-        "nb": "Varselet om en ny versjon nevner nyhetene på ditt språk. En egen side beskriver dem utførlig med bilder.",
-        "pl": "Powiadomienie o nowej wersji podaje nowości w Twoim języku. Osobna strona opisuje je dokładnie ze zdjęciami.",
-        "sv": "Meddelandet om en ny version tar upp nyheterna på ditt språk. En egen sida beskriver dem utförligt med bilder."
+        "de": "Der Hinweis auf eine neue Version nennt gleich die wichtigsten Neuerungen in deiner Sprache. Nach dem Aktualisieren siehst du alle, auf Wunsch ausführlich mit Bildern.",
+        "da": "Beskeden om en ny version nævner de vigtigste nyheder på dit sprog. Efter opdateringen ser du dem alle, udførligt med billeder, hvis du vil.",
+        "en": "The notice about a new version names the most important changes in your language. After updating you see all of them, in detail with pictures if you like.",
+        "fr": "L’annonce d’une nouvelle version indique les principales nouveautés dans ta langue. Après la mise à jour, tu les vois toutes, en détail avec images si tu veux.",
+        "nb": "Varselet om en ny versjon nevner de viktigste nyhetene på ditt språk. Etter oppdateringen ser du alle, utførlig med bilder hvis du vil.",
+        "pl": "Powiadomienie o nowej wersji podaje najważniejsze nowości w Twoim języku. Po aktualizacji zobaczysz wszystkie, a jeśli chcesz, dokładnie ze zdjęciami.",
+        "sv": "Meddelandet om en ny version tar upp de viktigaste nyheterna på ditt språk. Efter uppdateringen ser du alla, utförligt med bilder om du vill."
       }
     },
     {

@@ -5029,7 +5029,7 @@
       "percent": "{pct} %",
       "failed": "Das Laden hat nicht geklappt. Deine Version bleibt, wie sie ist.",
       "unavailable": "Update noch nicht verfügbar: Auf dem Server ist es noch nicht vollständig. Deine Version bleibt, wie sie ist – bitte später noch einmal versuchen.",
-      "done": "Aktualisiert auf WMap {version}"
+      "more": "und {n} weitere"
     },
     "app": {
       "title": "Neue Version der WMap-App",

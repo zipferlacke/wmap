@@ -2,8 +2,8 @@
  * Was appdata/messages.json der App zu sagen hat:
  *
  *   welcome     beim allerersten Start: Willkommen (Absätze, HTML erlaubt)
- *   changelog   was neu ist: schon im Hinweis auf die neue Version, sonst nach dem Update – nach mehreren Sprüngen
- *               alle Versionen dazwischen; oberster Eintrag = neueste Version. Kurz aus
+ *   changelog   was neu ist: im Hinweis auf die neue Version nur die wichtigsten Überschriften, nach dem Update die
+ *               ganze Liste – nach mehreren Sprüngen alle Versionen dazwischen; oberster Eintrag = neueste Version. Kurz aus
  *               news/<Version>/short.json (alle Sprachen; fehlt eine: Englisch), oben der Verweis auf die
  *               ausführliche Seite mit Bildern: news/index.html?v=<Version>&lang=<Sprache>
  *   messages    Nachrichten an alle: { id, title, text, icon?, from?, until? }
@@ -55,7 +55,7 @@
 import { APP_VERSION } from '../core/config.js';
 import { appVersion } from '../core/native.js';
 import { local } from '../data/store.js';
-import { ask, toast, whenFree } from './dialogs.js';
+import { ask, whenFree } from './dialogs.js';
 import { esc } from '../core/geo.js';
 import { theme } from '../core/theme.js';
 import { CLOCK_KEY, UNITS_KEY, clockSystem, refreshUnits, unitSystem } from '../core/units.js';
@@ -120,15 +120,9 @@ export async function appNews({ dialogs = false } = {}) {
   const current = await runningVersion();
   // Karte, Leiste und Menü rufen das je einmal auf: Gefragt wird je Seite nur einmal, alle warten auf dieselbe Antwort
   if (!m.offline && navigator.onLine) await (asked ??= checkUpdates(m));
-  // Gerade aktualisiert: Was neu ist, stand schon im Hinweis vorher – dann genügt eine kurze Meldung. Sonst jetzt zeigen
-  const updated = session.get(UPDATED);
-  if (updated) {
+  // Gerade aktualisiert: Was neu ist, kommt auf jeder Seite, nicht nur beim normalen Start der Karte
+  if (session.get(UPDATED)) {
     session.set(UPDATED, null);
-    const seen = local.get(SEEN);
-    if (seen && updated === current && compareVersions(seen.version, current) < 0) {
-      local.set(SEEN, { ...seen, version: current });
-      toast(t('news.update.done', { version: current }));
-    }
     dialogs = true;
   }
   if (!dialogs) return;
@@ -265,6 +259,19 @@ async function releases(list) {
     </section>`).join('');
 }
 
+const TOP = 3;                         // so viele Überschriften stehen im Hinweis auf eine neue Version
+
+/** Kurz für den Hinweis: die wichtigsten Überschriften (reihum aus jeder Version die oberste, dann die nächste) und wie viele Neuerungen und Fixes es noch sind */
+async function headlines(list) {
+  const parts = await Promise.all(list.map(newsOf));
+  const all = [];
+  for (let i = 0; i < Math.max(0, ...parts.map((p) => p.new.length)); i++) all.push(...parts.filter((p) => p.new[i]).map((p) => p.new[i].title ?? p.new[i].text));
+  all.push(...parts.flatMap((p) => p.fix));
+  if (!all.length) return '';
+  const more = all.length - TOP;
+  return `<ul class="update-news">${all.slice(0, TOP).map((x) => `<li>${x}</li>`).join('')}${more > 0 ? `<li class="update-more">${t('news.update.more', { n: more })}</li>` : ''}</ul>`;
+}
+
 /**
  * Was neu ist. `since`: nur Versionen danach bis zu dieser App (nach einem
  * Update), sonst alle (z. B. aus der Übersicht).
@@ -337,7 +344,7 @@ async function underway() {
 async function uiUpdate(latest, { forced, current = APP_VERSION, log = [] }) {
   // Alles seit der laufenden Version – vom Server, also schon vor dem Update zu lesen
   const fresh = log.filter((v) => compareVersions(v.version, current) > 0 && (v.news || v.changes?.length));
-  const news = await releases(fresh).catch(() => '');
+  const news = await headlines(fresh).catch(() => '');
   await whenFree();
   // Inzwischen beantwortet (anderer Aufruf) oder unterwegs: nicht (noch einmal) fragen
   if (!forced && (session.get(LATER) === latest || await underway())) return null;
@@ -349,7 +356,7 @@ async function uiUpdate(latest, { forced, current = APP_VERSION, log = [] }) {
     html: `<p class="update-text">${forced ? t('news.update.forced_text', { version: esc(current) })
       : t('news.update.text', { version: esc(latest ?? '') })}</p>
       <div class="update-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
-      ${news ? `<div class="update-news" tabindex="0">${news}</div>` : ''}`,
+      ${news}`,
     buttons, closable: false,
     onPick: async (v, dlg) => {
       if (v === 'later') { session.set(LATER, latest); return true; }
@@ -369,7 +376,7 @@ async function uiUpdate(latest, { forced, current = APP_VERSION, log = [] }) {
         status(dlg, t('news.update.percent', { pct }));
       };
       navigator.serviceWorker?.addEventListener('message', onProgress);
-      const r = await applyUpdate(news ? latest : null);
+      const r = await applyUpdate();
       if (r) {
         navigator.serviceWorker?.removeEventListener('message', onProgress);
         actions.style.display = '';
@@ -385,11 +392,10 @@ async function uiUpdate(latest, { forced, current = APP_VERSION, log = [] }) {
 
 /**
  * Neueste Fassung laden, prüfen, umschalten und neu laden (core/updater.js, sw-app.js) → null, wenn neu geladen wird.
- * `shown`: Version, deren Neuerungen schon zu sehen waren (danach nur eine kurze Meldung).
  * Klappt es nicht (kein Netz, Upload unvollständig …): { state, why? } – die gespeicherte Fassung bleibt.
  */
-export async function applyUpdate(shown = null) {
-  session.set(UPDATED, shown ?? '1');
+export async function applyUpdate() {
+  session.set(UPDATED, '1');
   const up = window.wmapUpdater;
   const r = await up.update().catch((err) => ({ state: 'failed', why: err?.message }));
   if (r.state === 'ready') { await up.apply(); return null; }

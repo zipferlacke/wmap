@@ -5003,7 +5003,7 @@
       "percent": "{pct} %",
       "failed": "Innlastingen mislyktes. Versjonen din forblir som den er.",
       "unavailable": "Oppdateringen er ikke tilgjengelig ennå: den er ikke komplett på serveren. Versjonen din forblir som den er – prøv igjen senere.",
-      "done": "Oppdatert til WMap {version}"
+      "more": "og {n} til"
     },
     "app": {
       "title": "Ny versjon av WMap-appen",

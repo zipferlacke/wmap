@@ -14,7 +14,7 @@
             "appVersion": "2.3.1",
             "changes": [
                 "Viele neue Touren sofort da: Neue Touren aus dem Ordner und aus Health Connect stehen sofort in der Liste, auch 150 auf einmal. Eingelesen werden sie im Hintergrund, und zwar deutlich schneller.",
-                "Vor dem Aktualisieren sehen, was neu ist: Der Hinweis auf eine neue Version nennt gleich die Neuerungen in deiner Sprache. Eine eigene Seite beschreibt sie ausführlich mit Bildern.",
+                "Vor dem Aktualisieren sehen, was neu ist: Der Hinweis auf eine neue Version nennt gleich die wichtigsten Neuerungen in deiner Sprache. Nach dem Aktualisieren siehst du alle, auf Wunsch ausführlich mit Bildern.",
                 "Neuigkeiten übersichtlicher: Erst die Neuerungen, das Wichtigste zuerst, danach die Fehlerbehebungen.",
                 "Fix 1: „Später“ gilt jetzt sofort: Der Hinweis auf eine neue Version kam bisher bis zu dreimal hintereinander.",
                 "Fix 2: GPX-Dateien, in denen die Tour keinen Namen hat, ließen sich nicht einlesen."

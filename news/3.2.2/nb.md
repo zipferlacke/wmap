@@ -1,6 +1,6 @@
 # WMap 3.2.2
 
-Fra nå av ser du hva en ny versjon inneholder før du oppdaterer: kort i varselet og utførlig på en side som denne. Og mange nye turer på én gang står nå i listen din med en gang.
+Fra nå av ser du det viktigste i en ny versjon før du oppdaterer. Etterpå viser WMap alt som er nytt, utførlig på en side som denne. Og mange nye turer på én gang står nå i listen din med en gang.
 
 ## Nyheter
 
@@ -14,9 +14,9 @@ Trykk på en tur WMap ikke har lest inn ennå, så hentes akkurat den og vises. 
 
 ### Se hva som er nytt før du oppdaterer
 
-Varselet om en ny versjon nevner nyhetene på ditt språk. En egen side beskriver dem utførlig med bilder.
+Varselet om en ny versjon nevner de viktigste nyhetene på ditt språk. Etter oppdateringen ser du alle, utførlig med bilder hvis du vil.
 
-Som før åpnes et varsel så snart det finnes en ny versjon. Det nye er listen i det, også om du har hoppet over flere versjoner. «Utførlig med bilder» tar deg til siden om versjonen, og pilen øverst til venstre tar deg tilbake. Etter oppdateringen holder det med en kort melding.
+Som før åpnes et varsel så snart det finnes en ny versjon. Det nye er de tre viktigste overskriftene i det, også om du har hoppet over flere versjoner. Etter oppdateringen åpnes hele listen. Derfra tar «Utførlig med bilder» deg til siden om versjonen, og pilen øverst til venstre tar deg tilbake.
 
 ![Se hva som er nytt før du oppdaterer](hinweis.webp)
 

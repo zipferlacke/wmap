@@ -1,6 +1,6 @@
 # WMap 3.2.2
 
-Ab jetzt siehst du schon vor dem Aktualisieren, was eine neue Version bringt: kurz im Hinweis und ausführlich auf einer eigenen Seite wie dieser. Außerdem sind viele neue Touren auf einmal sofort in deiner Liste.
+Ab jetzt siehst du schon vor dem Aktualisieren, was eine neue Version Wichtiges bringt. Danach zeigt WMap alles Neue, ausführlich auf einer eigenen Seite wie dieser. Außerdem sind viele neue Touren auf einmal sofort in deiner Liste.
 
 ## Neuerungen
 
@@ -14,9 +14,9 @@ Tippst du auf eine Tour, die WMap noch nicht eingelesen hat, holt es genau diese
 
 ### Vor dem Aktualisieren sehen, was neu ist
 
-Der Hinweis auf eine neue Version nennt gleich die Neuerungen in deiner Sprache. Eine eigene Seite beschreibt sie ausführlich mit Bildern.
+Der Hinweis auf eine neue Version nennt gleich die wichtigsten Neuerungen in deiner Sprache. Nach dem Aktualisieren siehst du alle, auf Wunsch ausführlich mit Bildern.
 
-Sobald es eine neue Version gibt, öffnet sich wie bisher ein Hinweis. Neu ist die Liste darin, auch wenn du mehrere Versionen übersprungen hast. Über „Ausführlich mit Bildern“ kommst du auf die Seite zur Version, der Pfeil oben links führt zurück. Nach dem Aktualisieren genügt dann eine kurze Meldung.
+Sobald es eine neue Version gibt, öffnet sich wie bisher ein Hinweis. Neu sind die drei wichtigsten Überschriften darin, auch wenn du mehrere Versionen übersprungen hast. Nach dem Aktualisieren öffnet sich die ganze Liste. Über „Ausführlich mit Bildern“ kommst du von dort auf die Seite zur Version, der Pfeil oben links führt zurück.
 
 ![Vor dem Aktualisieren sehen, was neu ist](hinweis.webp)
 

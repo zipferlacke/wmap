@@ -2163,8 +2163,9 @@ Was die Karte betrifft (Datensparmodus), gilt beim nächsten Öffnen der Karte.
   nächsten Start wieder). Nach „Aktualisieren“ gehen die Knöpfe weg, es zeigt
   Ladebalken und Prozent (der Service Worker meldet „update-progress“; lädt er
   schon im Hintergrund, steht der Balken gleich dort), danach lädt die Seite
-  neu und meldet kurz die neue Version. Was neu ist, steht schon im Hinweis
-  selbst: alle Versionen seit der laufenden, vom Server geholt, in der Sprache der App.
+  neu und zeigt, was neu ist: alle Versionen seit der zuletzt gesehenen. Im Hinweis selbst stehen nur die drei
+  wichtigsten Überschriften (reihum aus jeder Version die oberste) und „und n weitere“ für die übrigen Neuerungen und
+  Fixes, vom Server geholt, in der Sprache der App.
   Gefragt wird je Seite nur einmal, auch wenn Karte, Leiste und Menü zugleich nachsehen. Ausgelassene
   Versionen werden übersprungen. Während Navigation oder Aufzeichnung fragt es
   nicht; scheitert das Laden, bleibt alles, wie es ist, und die Knöpfe kommen
@@ -2644,14 +2645,14 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   | Datei | Fassung |
   |---|---|
   | `de.md`, `en.md` … und Bilder | ausführlich, von Hand geschrieben: `news/index.html?v=<Version>&lang=<Sprache>` zeigt das Markdown als Seite; der Verweis darauf steht in der App über der kurzen Fassung |
-  | `short.json` | kurz, erzeugt von `version.py` (Titel, erster Absatz, Fixes): im Hinweis auf das Update und unter „Was es in WMap gibt“ |
+  | `short.json` | kurz, erzeugt von `version.py` (Titel, erster Absatz, Fixes): im Hinweis auf das Update nur die drei wichtigsten Titel, nach dem Update und unter „Was es in WMap gibt“ alles |
 
   In breiten Fenstern steht links der Inhalt der Version (Neuerungen und Fixes, mit Sprungmarken `#neu-1`, `#fix-1`).
   Die Seite bindet nichts von der App ein, damit sie auch aus einer älteren Fassung heraus passt, und geht auch direkt im
   Browser. Alles kommt vom Server und ist so schon vor dem Update zu lesen. Fehlt eine Sprache, gilt Englisch. `version.py`
   prüft, ob jede Sprache und jedes Bild da ist und die Sprachen zusammenpassen, und schreibt die deutsche
   Kurzfassung (`changes`) nach `messages.json` – für den GitHub-Release und ohne Netz. Fassungen bis 3.2.1 können das nicht: 3.1.1 bis
-  3.2.1 gibt `appdata/messages.php` die Neuerungen als Nachricht mit „Jetzt aktualisieren“, samt allen übersprungenen Versionen
+  3.2.1 gibt `appdata/messages.php` dieselben Überschriften als Nachricht mit „Jetzt aktualisieren“, übersprungene Versionen mitgezählt
   (alle Sprachen, CSS zeigt die eingestellte). Bis 3.1.0 kommt der alte Hinweis ohne Neuerungen, sie stehen gleich nach dem Update.
   Beim Hochladen müssen die `.md` in `news/` mit.
 

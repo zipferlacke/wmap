@@ -1,6 +1,6 @@
 # WMap 3.2.2
 
-From now on you can see what a new version brings before you update: briefly in the notice and in detail on a page like this one. And many new tours at once now appear in your list right away.
+From now on you can see the most important changes in a new version before you update. Afterwards WMap shows everything new, in detail on a page like this one. And many new tours at once now appear in your list right away.
 
 ## What’s new
 
@@ -14,9 +14,9 @@ Tap a tour WMap hasn’t read yet and it fetches exactly that one and shows it. 
 
 ### See what’s new before you update
 
-The notice about a new version lists what is new in your language. A separate page describes it in detail with pictures.
+The notice about a new version names the most important changes in your language. After updating you see all of them, in detail with pictures if you like.
 
-As before, a notice opens as soon as there is a new version. What’s new is the list inside it, even if you skipped several versions. “In detail with pictures” takes you to the page for that version, and the arrow at the top left takes you back. After updating, a short message is all you get.
+As before, a notice opens as soon as there is a new version. What’s new is that it shows the three most important headlines, even if you skipped several versions. After updating, the full list opens. From there, “In detail with pictures” takes you to the page for that version, and the arrow at the top left takes you back.
 
 ![See what’s new before you update](hinweis.webp)
 

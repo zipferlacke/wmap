@@ -1,6 +1,6 @@
 # WMap 3.2.2
 
-Od teraz jeszcze przed aktualizacją zobaczysz, co przynosi nowa wersja: krótko w powiadomieniu i dokładnie na stronie takiej jak ta. Do tego wiele nowych tras naraz pojawia się na liście od razu.
+Od teraz jeszcze przed aktualizacją zobaczysz, co najważniejszego przynosi nowa wersja. Potem WMap pokaże wszystkie nowości, dokładnie na stronie takiej jak ta. Do tego wiele nowych tras naraz pojawia się na liście od razu.
 
 ## Nowości
 
@@ -14,9 +14,9 @@ Dotknij trasy, której WMap jeszcze nie wczytał, a pobierze dokładnie ją i po
 
 ### Zobacz nowości przed aktualizacją
 
-Powiadomienie o nowej wersji podaje nowości w Twoim języku. Osobna strona opisuje je dokładnie ze zdjęciami.
+Powiadomienie o nowej wersji podaje najważniejsze nowości w Twoim języku. Po aktualizacji zobaczysz wszystkie, a jeśli chcesz, dokładnie ze zdjęciami.
 
-Tak jak dotąd, gdy pojawi się nowa wersja, otwiera się powiadomienie. Nowością jest lista w środku, także po pominięciu kilku wersji. „Szczegóły ze zdjęciami” prowadzi na stronę wersji, a strzałka w lewym górnym rogu z powrotem. Po aktualizacji wystarczy krótki komunikat.
+Tak jak dotąd, gdy pojawi się nowa wersja, otwiera się powiadomienie. Nowością są trzy najważniejsze nagłówki w środku, także po pominięciu kilku wersji. Po aktualizacji otwiera się cała lista. Stamtąd „Szczegóły ze zdjęciami” prowadzi na stronę wersji, a strzałka w lewym górnym rogu z powrotem.
 
 ![Zobacz nowości przed aktualizacją](hinweis.webp)
 

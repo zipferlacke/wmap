@@ -1,6 +1,6 @@
 # WMap 3.2.2
 
-Désormais, tu vois avant la mise à jour ce qu’apporte une nouvelle version : en bref dans l’annonce et en détail sur une page comme celle-ci. Et beaucoup de nouveaux parcours à la fois apparaissent aussitôt dans ta liste.
+Désormais, tu vois avant la mise à jour l’essentiel de ce qu’apporte une nouvelle version. Ensuite, WMap montre toutes les nouveautés, en détail sur une page comme celle-ci. Et beaucoup de nouveaux parcours à la fois apparaissent aussitôt dans ta liste.
 
 ## Nouveautés
 
@@ -14,9 +14,9 @@ Touche un parcours que WMap n’a pas encore lu : il charge aussitôt celui-là 
 
 ### Voir les nouveautés avant la mise à jour
 
-L’annonce d’une nouvelle version indique les nouveautés dans ta langue. Une page dédiée les décrit en détail, avec des images.
+L’annonce d’une nouvelle version indique les principales nouveautés dans ta langue. Après la mise à jour, tu les vois toutes, en détail avec images si tu veux.
 
-Comme avant, une annonce s’ouvre dès qu’une nouvelle version est disponible. La nouveauté, c’est la liste qu’elle contient, même si tu as sauté plusieurs versions. « En détail avec images » ouvre la page de la version, et la flèche en haut à gauche te ramène. Après la mise à jour, un court message suffit.
+Comme avant, une annonce s’ouvre dès qu’une nouvelle version est disponible. Ce qui est nouveau : elle contient les trois titres les plus importants, même si tu as sauté plusieurs versions. Après la mise à jour, la liste complète s’ouvre. De là, « En détail avec images » ouvre la page de la version, et la flèche en haut à gauche te ramène.
 
 ![Voir les nouveautés avant la mise à jour](hinweis.webp)
 
