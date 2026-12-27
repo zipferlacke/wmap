@@ -1,8 +1,16 @@
-# WMap 3.2.2
+# WMap 3.3.0
 
-Fra nu af kan du se det vigtigste i en ny version, før du opdaterer. Bagefter viser WMap alt det nye, udførligt på en side som denne. Og mange nye ture på én gang står nu med det samme på din liste.
+WMap synkroniserer nu også dine ture direkte med din cloud. Fra nu af kan du se det vigtigste i en ny version, før du opdaterer. Bagefter viser WMap alt det nye, udførligt på en side som denne. Og mange nye ture på én gang står nu med det samme på din liste.
 
 ## Nyheder
+
+### Synkroniser ture med din cloud
+
+WMap synkroniserer nu dine ture direkte med Nextcloud, IONOS HiDrive eller en anden WebDAV-tjeneste, også i browseren og uden synkroniseringsprogram.
+
+Under “Sikkerhedskopi og synkronisering” vælger du “Cloud”, skriver adresse, brugernavn og adgangskode og vælger en mappe eller opretter en. Forbinder du den samme mappe på hver enhed, har du de samme ture, bogmærker og indstillinger overalt. Slettede filer ligger der 30 dage endnu i en papirkurv. Forespørgslerne går via WMap-serveren, som ikke gemmer noget af det. En cloud, der kun kan nås på hjemmenetværket, virker derfor ikke. Mappen på enheden er stadig en mulighed, som den var.
+
+![Synkroniser ture med din cloud](cloud.webp)
 
 ### Mange nye ture med det samme
 

@@ -1179,11 +1179,8 @@
         "tidy": "Ryd op …"
       },
       "title": "Mappe",
-      "unsupported": "Vedvarende synkronisering fungerer i <strong>WMap-appen</strong> (Android, Linux, macOS, Windows) og i Chrome eller Edge. Her kan du importere én gang eller eksportere alt som ZIP.",
       "connecting": "Forbinder mappen …",
       "importing": "Importerer …",
-      "none": "Ingen mappe synkroniseret. Vælg en mappe, som dit synkroniseringsprogram holder opdateret (Nextcloud, Proton Drive, Google Drive, Syncthing …) – så har alle dine enheder de samme ture, ruter, forbindelser, bogmærker og indstillinger.",
-      "connect": "Synkronisér mappe",
       "connected": "Synkroniseret med <strong>{name}</strong>",
       "permission": "Browseren har igen brug for din tilladelse til mappen.",
       "pending": "Den seneste afstemning blev afbrudt – den fortsætter, næste gang du åbner en side.",
@@ -1408,7 +1405,66 @@
         "text": "{n} nye ture ligger i mappen og står allerede på listen. WMap indlæser dem i baggrunden.",
         "each": "Vælg enkeltvis"
       }
-    }
+    },
+    "where": {
+      "title": "Hvor ligger dine ture?",
+      "local": {
+        "title": "Mappe på denne enhed",
+        "text": "Også en, som dit synkroniseringsprogram holder ajour (Syncthing, Google Drev …)",
+        "unsupported": "Virker i WMap-appen og i Chrome eller Edge, ikke i denne browser"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · virker også i browseren"
+      }
+    },
+    "cloud": {
+      "other": "Anden WebDAV-tjeneste",
+      "title": "Forbind cloud",
+      "login": "Loginoplysninger",
+      "provider": "Udbyder",
+      "server": "Adresse",
+      "user": "Brugernavn",
+      "password": "Adgangskode eller app-adgangskode",
+      "show_password": "Vis adgangskode",
+      "app_password": "Til Nextcloud er en app-adgangskode bedst: opret den dér under Indstillinger → Sikkerhed. Med totrinslogin er det den eneste mulighed.",
+      "folder": "Mappe",
+      "privacy": "Adgangskoden gemmes kun på denne enhed. Forespørgslerne går inklusive adgangskoden via WMap-serveren, som kun sender dem videre og intet beholder.",
+      "connect": "Forbind",
+      "checking": "Forbinder …",
+      "fill_in": "Udfyld alle felter",
+      "pick": {
+        "title": "Vælg mappe",
+        "take": "Brug denne mappe",
+        "create": "Ny mappe",
+        "create_button": "Opret",
+        "loading": "Læser mapperne …",
+        "empty": "Ingen undermapper"
+      },
+      "error": {
+        "bad_request": "Forespørgslen til WMap-serveren mislykkedes",
+        "https": "Adressen skal begynde med https://",
+        "address": "WMap kan ikke bruge denne adresse",
+        "private": "Denne adresse findes kun i et privat netværk. WMap-serveren kan ikke nå den.",
+        "not_found_server": "Denne adresse findes ikke",
+        "offline": "Clouden kan ikke nås lige nu",
+        "denied": "Clouden afviser brugernavn eller adgangskode",
+        "readonly": "Du må ikke gemme i denne mappe",
+        "missing": "Det findes ikke (længere) i clouden",
+        "no_parent": "Mappen mangler i clouden",
+        "exists": "Det findes allerede i clouden",
+        "changed": "En anden enhed ændrer det samme. WMap prøver igen ved næste synkronisering.",
+        "locked": "Filen er låst i clouden lige nu",
+        "full": "Clouden er fuld",
+        "large": "Filen er større end 30 MB",
+        "maintenance": "Clouden er under vedligeholdelse",
+        "too_many": "For mange forespørgsler, vent et minut",
+        "too_many_folders": "Mappen har mere end 400 undermapper. Brug en kun til WMap.",
+        "status": "Clouden svarer med en fejl ({status})",
+        "answer": "Der svarer ingen WebDAV-cloud på denne adresse"
+      }
+    },
+    "note_cloud": "Dine ture ligger på dine enheder og i din cloud. WMap-serveren sender dem kun videre og gemmer intet. Slettede filer ligger der 30 dage endnu i mappen “.wmap/Papierkorb”."
   },
   "wege": {
     "page_title": "Mine ture – WMap",

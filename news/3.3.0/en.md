@@ -1,8 +1,16 @@
-# WMap 3.2.2
+# WMap 3.3.0
 
-From now on you can see the most important changes in a new version before you update. Afterwards WMap shows everything new, in detail on a page like this one. And many new tours at once now appear in your list right away.
+WMap now also syncs your tours directly with your cloud. From now on you can see the most important changes in a new version before you update. Afterwards WMap shows everything new, in detail on a page like this one. And many new tours at once now appear in your list right away.
 
 ## What’s new
+
+### Sync tours with your cloud
+
+WMap now syncs your tours directly with Nextcloud, IONOS HiDrive or another WebDAV service, also in the browser and without a sync app.
+
+Under “Backup & sync” choose “Cloud”, enter the address, user name and password, and pick a folder or create one. Connect the same folder on each device and you have the same tours, bookmarks and settings everywhere. Deleted files stay there in a trash folder for 30 days. Requests go through the WMap server, which stores none of it. A cloud that can only be reached in your home network therefore doesn’t work. The folder on your device remains as an alternative, just as before.
+
+![Sync tours with your cloud](cloud.webp)
 
 ### Many new tours, there right away
 

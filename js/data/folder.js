@@ -100,7 +100,8 @@
  *   App       Tauri-Plugin „folder“ (src-tauri/plugins/folder): Android über
  *             den Speicherzugriff des Systems, am Rechner ein Ordnerdialog –
  *             das WebView der App kennt die API von Chrome nicht
- * Ohne beides bleiben Einlesen, Teilen und die ZIP-Sicherung (pages/sync.js).
+ *   Cloud     Nextcloud, HiDrive und andere über WebDAV (data/cloud.js) – überall, auch in Firefox und Safari
+ * Verbunden ist je Gerät immer nur eines davon.
  */
 import { store } from './db.js';
 import { tracks, trackGpx, parseGpx, sameTrack, backup, restore, bulk, stubOf, fromFile, unstub, hasValues } from './tracks.js';
@@ -111,6 +112,7 @@ import { makeZip, readZip } from './zip.js';
 import { tours, toGpx, coordsOf, shapeOf, local } from './store.js';
 import { simplifyTo, distance } from '../core/geo.js';
 import { connections, mergePlaces, mergeSaved } from './saved.js';
+import { cloudBackend, forgetCloud } from './cloud.js';
 import { devLog } from '../core/devlog.js';
 import { tauri } from '../core/tauri.js';
 import { parseXml } from '../core/xml.js';
@@ -152,7 +154,7 @@ const nativeHere = () => tauri.here;
 const browserHere = typeof window !== 'undefined' ? 'showDirectoryPicker' in window : typeof FileSystemDirectoryHandle !== 'undefined';
 
 let supportedSet = null;  // von Hand gesetzt (Tests)
-let conf = null;          // { id, native?, handle?, name, index: { pfad: { id, kind, at, hash, rev } }, last, result, error, pending }
+let conf = null;          // { id, native? | handle? | cloud?, name, index: { pfad: { id, kind, at, hash, rev } }, last, result, error, pending }
 let syncing = null;
 let running = null;       // die Verbindung (conf), mit der gerade abgeglichen wird; `stopped`: soll aufhören
 let filling = false;      // holt gerade Karteikarten ganz in die App (vor dem Trennen oder Wechseln)
@@ -182,7 +184,7 @@ async function load() {
   }
   // Eintrag ohne Ordner-Zugriff (z. B. aus einer Android-Sicherung wiederhergestellt –
   // den Zugriff selbst stellt niemand wieder her): gilt als nicht verbunden
-  if (conf && !conf.native && typeof conf.handle?.entries !== 'function') {
+  if (conf && !conf.native && !conf.cloud && typeof conf.handle?.entries !== 'function') {
     conf = null;
     await kv.remove(KEY).catch(() => {});
   }
@@ -307,12 +309,12 @@ function handleBackend(root) {
   };
 }
 
-const backendOf = (c) => testBackend ?? (c.native ? nativeBackend : handleBackend(c.handle));
+const backendOf = (c) => testBackend ?? (c.cloud ? cloudBackend(c.cloud) : c.native ? nativeBackend : handleBackend(c.handle));
 
 /* ── Verbinden, Stand ─────────────────────────────────────────────────────── */
 
 export const folder = {
-  /** Geht hier ein Ordner? (App immer, Browser nur Chrome/Edge) */
+  /** Geht hier ein Ordner auf dem Gerät? (App immer, Browser nur Chrome/Edge) – eine Cloud geht überall */
   get supported() { return supportedSet ?? (nativeHere() || browserHere); },
   set supported(v) { supportedSet = v; },
 
@@ -340,19 +342,35 @@ export const folder = {
     if (!c) return { connected: false };
     const permission = await backendOf(c).permission(false).catch(() => 'gone');
     if (permission === 'gone') { await this.disconnect({ keepStubs: true }); return { connected: false }; }
-    return { connected: true, name: c.name, permission, last: c.last ?? null, result: c.result ?? null, error: c.error ?? null, pending: !!c.pending, inbox: c.inbox ?? [], broken: c.broken ?? {}, others: c.others ?? [], sweep: c.sweep ?? null, native: !!c.native };
+    return { connected: true, name: c.name, permission, last: c.last ?? null, result: c.result ?? null, error: c.error ?? null, pending: !!c.pending, inbox: c.inbox ?? [], broken: c.broken ?? {}, others: c.others ?? [], sweep: c.sweep ?? null, native: !!c.native, cloud: c.cloud ?? null };
   },
 
   /**
    * Ordner auswählen (braucht einen Klick) und gleich abgleichen. Beim Wechseln kommt erst in die App, was nur im
-   * alten lag; `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem weiter? (sonst AbortError)
+   * alten lag; `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem weiter? (sonst AbortError).
+   * `cloud`: statt eines Ordners auf dem Gerät dieser Zugang (cloud.js, eingegeben in ui/cloud-connect.js)
    */
-  async connect({ onMissing = null } = {}) {
+  async connect({ onMissing = null, cloud = null } = {}) {
     const leave = async () => {
       if (!await load()) return;
       const n = await this.fillAll({ stop: true });
       if (n && onMissing && !await onMissing(n)) throw Object.assign(new Error('abgebrochen'), { name: 'AbortError' });
     };
+    if (cloud) {
+      const old = (await load())?.cloud;
+      const same = old && ['type', 'root', 'path'].every((k) => old[k] === cloud[k]);
+      // Nur das Passwort neu: derselbe Ordner, alles Gemerkte gilt weiter
+      if (same) Object.assign(conf, { cloud, error: null });
+      else {
+        await leave();
+        if (nativeHere()) await call('disconnect').catch(() => {});
+        await forgetCloud();
+        conf = { id: KEY, cloud, name: [cloud.name, cloud.path].filter(Boolean).join(' › '), index: {}, last: null, result: null, error: null };
+      }
+      await persist();
+      if (!same) local.set(DELETED, []);
+      return this.sync({ interactive: true });
+    }
     if (nativeHere()) {
       // Das Plugin gibt den alten Ordner mit der Auswahl frei – darum vorher
       await leave();
@@ -424,6 +442,7 @@ export const folder = {
     if (sw) { await sw('sync:disconnect', { opts: { keepStubs: true } }); conf = null; return true; }
     if (running) running.stopped = true;
     if (conf?.native || nativeHere()) await call('disconnect').catch(() => {});
+    if (conf?.cloud) await forgetCloud();
     conf = null;
     await kv.remove(KEY);
     await incoming.set('folder', []);
@@ -582,7 +601,12 @@ async function run(interactive, decide = null) {
     }
     const watch = clocked(be);
     devLog('Abgleich beginnt');
-    const out = await syncAll(c, watch.be, decide);
+    // Ein anderes Gerät hat dazwischen geschrieben (Cloud): mit dessen Stand noch einmal
+    const out = await syncAll(c, watch.be, decide).catch((err) => {
+      if (err?.code !== 'changed' || c.stopped) throw err;
+      devLog('Abgleich: in der Cloud geändert, noch einmal');
+      return syncAll(c, watch.be, decide);
+    });
     if (c.stopped) return null;
     c.decide = null;
     c.looked = Date.now();
@@ -639,7 +663,7 @@ async function syncAll(c, be, decide = null) {
 
   // Alte Ordnung: Gemerkt.json → Bus & Bahn/ und Lesezeichen.json
   const legacy = at(`${base}Gemerkt.json`);
-  if (legacy) mergeSaved(await be.read(legacy.path).catch(() => null));
+  if (legacy) mergeSaved(await be.read(legacy.path).catch((err) => { if (be.strict) throw err; return null; }));
 
   // Nur die Ordnung: Geplante Touren/, Aufgezeichnete Touren/, Bus & Bahn/ (und die Ordner bis 1.0)
   const inPlace = (path) => !path.startsWith(BROKEN_DIR) && (TOUR_FILE.test(path) || CONN_DIR.test(path));
@@ -652,7 +676,7 @@ async function syncAll(c, be, decide = null) {
   const manPath = `${base}${MANIFEST}`;
   let manText = null, manifest = {}, brokenThere = {};
   if (at(manPath)) {
-    manText = await be.read(manPath).catch(() => null);
+    manText = await be.read(manPath).catch((err) => { if (be.strict) throw err; return null; });
     try { const m = JSON.parse(manText); manifest = m.files ?? {}; brokenThere = m.broken ?? {}; } catch { manifest = {}; }
   }
   // Unbekannte Dateien: nach 30 Tagen weg (seit wann, steht im Verzeichnis und hier)
@@ -1403,6 +1427,7 @@ function snapshot() {
 async function readOrNew(be, path) {
   for (let tries = 0; ; tries += 1) {
     try { return await be.read(path); } catch (err) {
+      if (tries && be.strict) throw err;
       if (tries || err?.noAnswer) { devLog('Ordner: nicht lesbar, schreibe neu:', path); return null; }
     }
     await new Promise((r) => { setTimeout(r, 2000); });
@@ -1423,7 +1448,10 @@ const writeAnyway = (be, path, text) => be.write(path, text).then(() => true, (e
 async function syncSettings(c, be, file, path) {
   const mine = snapshot();
   let theirs = null;
-  if (file) { try { theirs = JSON.parse(await readOrNew(be, path)); } catch { /* kaputt: neu schreiben */ } }
+  if (file) {
+    const text = await readOrNew(be, path);
+    try { theirs = JSON.parse(text); } catch { /* kaputt: neu schreiben */ }
+  }
   const their = theirs?.values && typeof theirs.values === 'object' ? theirs.values : null;
   let base = null;
   try { base = c.settingsSnap ? JSON.parse(c.settingsSnap) : null; } catch { base = null; }
@@ -1855,7 +1883,7 @@ async function somethingNew() {
 
 export async function autoFolderSync({ periodic = false, look = false } = {}) {
   const mode = folder.auto;
-  if (!folder.supported || (periodic && mode !== 'every30')) return null;
+  if (periodic && mode !== 'every30') return null;
   const i = await folder.info().catch(() => null);
   if (!i?.connected || i.permission !== 'granted') return null;
   const aborted = i.pending && !i.error;

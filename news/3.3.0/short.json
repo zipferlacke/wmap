@@ -2,6 +2,26 @@
   "new": [
     {
       "title": {
+        "de": "Touren mit deiner Cloud abgleichen",
+        "da": "Synkroniser ture med din cloud",
+        "en": "Sync tours with your cloud",
+        "fr": "Synchroniser les parcours avec ton cloud",
+        "nb": "Synkroniser turer med skyen din",
+        "pl": "Synchronizacja tras z chmurą",
+        "sv": "Synka turer med ditt moln"
+      },
+      "text": {
+        "de": "WMap gleicht deine Touren jetzt direkt mit Nextcloud, IONOS HiDrive oder einem anderen WebDAV-Dienst ab, auch im Browser und ohne Sync-Programm.",
+        "da": "WMap synkroniserer nu dine ture direkte med Nextcloud, IONOS HiDrive eller en anden WebDAV-tjeneste, også i browseren og uden synkroniseringsprogram.",
+        "en": "WMap now syncs your tours directly with Nextcloud, IONOS HiDrive or another WebDAV service, also in the browser and without a sync app.",
+        "fr": "WMap synchronise maintenant tes parcours directement avec Nextcloud, IONOS HiDrive ou un autre service WebDAV, même dans le navigateur et sans logiciel de synchronisation.",
+        "nb": "WMap synkroniserer nå turene dine direkte med Nextcloud, IONOS HiDrive eller en annen WebDAV-tjeneste, også i nettleseren og uten synkroniseringsprogram.",
+        "pl": "WMap synchronizuje teraz trasy bezpośrednio z Nextcloud, IONOS HiDrive lub inną usługą WebDAV, także w przeglądarce i bez programu do synchronizacji.",
+        "sv": "WMap synkar nu dina turer direkt med Nextcloud, IONOS HiDrive eller en annan WebDAV-tjänst, även i webbläsaren och utan synkprogram."
+      }
+    },
+    {
+      "title": {
         "de": "Viele neue Touren sofort da",
         "da": "Mange nye ture med det samme",
         "en": "Many new tours, there right away",

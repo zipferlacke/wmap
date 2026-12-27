@@ -1239,11 +1239,8 @@
         "tidy": "Posprzątaj …"
       },
       "title": "Folder",
-      "unsupported": "Stała synchronizacja działa w <strong>aplikacji WMap</strong> (Android, Linux, macOS, Windows) oraz w Chrome i Edge. Tutaj możesz raz zaimportować lub wyeksportować wszystko jako ZIP.",
       "connecting": "Łączę folder …",
       "importing": "Importuję …",
-      "none": "Żaden folder nie jest synchronizowany. Wybierz folder, który synchronizuje twój program do synchronizacji (Nextcloud, Proton Drive, Dysk Google, Syncthing …) – wtedy wszystkie twoje urządzenia będą miały te same trasy, drogi, połączenia, zakładki i ustawienia.",
-      "connect": "Synchronizuj folder",
       "connected": "Synchronizacja z: <strong>{name}</strong>",
       "permission": "Przeglądarka znowu potrzebuje twojej zgody na dostęp do folderu.",
       "pending": "Ostatnia synchronizacja została przerwana – będzie kontynuowana przy następnym otwarciu strony.",
@@ -1492,7 +1489,66 @@
         "text": "Nowe trasy w folderze ({n}) są już na liście. WMap wczytuje je w tle.",
         "each": "Wybierz pojedynczo"
       }
-    }
+    },
+    "where": {
+      "title": "Gdzie są twoje trasy?",
+      "local": {
+        "title": "Folder na tym urządzeniu",
+        "text": "Także taki, który synchronizuje twój program (Syncthing, Dysk Google …)",
+        "unsupported": "Działa w aplikacji WMap oraz w Chrome i Edge, nie w tej przeglądarce"
+      },
+      "cloud": {
+        "title": "Chmura",
+        "text": "Nextcloud, HiDrive, WebDAV · działa też w przeglądarce"
+      }
+    },
+    "cloud": {
+      "other": "Inna usługa WebDAV",
+      "title": "Połącz chmurę",
+      "login": "Dane logowania",
+      "provider": "Dostawca",
+      "server": "Adres",
+      "user": "Nazwa użytkownika",
+      "password": "Hasło lub hasło aplikacji",
+      "show_password": "Pokaż hasło",
+      "app_password": "W Nextcloud najlepiej użyć hasła aplikacji: utworzysz je tam w Ustawienia → Bezpieczeństwo. Przy logowaniu dwuetapowym działa tylko ono.",
+      "folder": "Folder",
+      "privacy": "Hasło jest zapisywane tylko na tym urządzeniu. Zapytania wraz z hasłem przechodzą przez serwer WMap, który tylko je przekazuje i niczego nie zachowuje.",
+      "connect": "Połącz",
+      "checking": "Łączenie …",
+      "fill_in": "Wypełnij wszystkie pola",
+      "pick": {
+        "title": "Wybierz folder",
+        "take": "Użyj tego folderu",
+        "create": "Nowy folder",
+        "create_button": "Utwórz",
+        "loading": "Wczytywanie folderów …",
+        "empty": "Brak podfolderów"
+      },
+      "error": {
+        "bad_request": "Zapytanie do serwera WMap nie powiodło się",
+        "https": "Adres musi zaczynać się od https://",
+        "address": "WMap nie może użyć tego adresu",
+        "private": "Ten adres istnieje tylko w sieci prywatnej. Serwer WMap nie może się z nim połączyć.",
+        "not_found_server": "Ten adres nie istnieje",
+        "offline": "Chmura jest teraz nieosiągalna",
+        "denied": "Chmura odrzuca nazwę użytkownika lub hasło",
+        "readonly": "Nie możesz zapisywać w tym folderze",
+        "missing": "Tego nie ma (już) w chmurze",
+        "no_parent": "W chmurze brakuje folderu",
+        "exists": "To już jest w chmurze",
+        "changed": "Inne urządzenie zmienia właśnie to samo. WMap spróbuje ponownie przy następnej synchronizacji.",
+        "locked": "Plik jest teraz zablokowany w chmurze",
+        "full": "Chmura jest pełna",
+        "large": "Plik jest większy niż 30 MB",
+        "maintenance": "Trwają prace konserwacyjne w chmurze",
+        "too_many": "Za dużo zapytań, odczekaj minutę",
+        "too_many_folders": "Folder ma ponad 400 podfolderów. Wybierz osobny tylko dla WMap.",
+        "status": "Chmura odpowiada błędem ({status})",
+        "answer": "Pod tym adresem nie odpowiada chmura WebDAV"
+      }
+    },
+    "note_cloud": "Twoje trasy są na twoich urządzeniach i w twojej chmurze. Serwer WMap tylko je przekazuje i niczego nie zapisuje. Usunięte pliki leżą tam jeszcze 30 dni w folderze „.wmap/Papierkorb”."
   },
   "wege": {
     "page_title": "Moje trasy – WMap",

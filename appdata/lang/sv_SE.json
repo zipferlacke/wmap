@@ -1179,11 +1179,8 @@
         "tidy": "Städa upp …"
       },
       "title": "Mapp",
-      "unsupported": "Löpande synkronisering fungerar i <strong>WMap-appen</strong> (Android, Linux, macOS, Windows) och i Chrome eller Edge. Här kan du importera en gång eller exportera allt som ZIP.",
       "connecting": "Kopplar mappen …",
       "importing": "Importerar …",
-      "none": "Ingen mapp synkroniseras. Välj en mapp som ditt synkprogram stämmer av (Nextcloud, Proton Drive, Google Drive, Syncthing …) – då har alla dina enheter samma turer, färder, förbindelser, bokmärken och inställningar.",
-      "connect": "Synkronisera mapp",
       "connected": "Synkroniserad med <strong>{name}</strong>",
       "permission": "Webbläsaren behöver ditt tillstånd för mappen igen.",
       "pending": "Den senaste avstämningen avbröts – den fortsätter nästa gång du öppnar en sida.",
@@ -1408,7 +1405,66 @@
         "text": "{n} nya turer ligger i mappen och finns redan i listan. WMap läser in dem i bakgrunden.",
         "each": "Välj en och en"
       }
-    }
+    },
+    "where": {
+      "title": "Var finns dina turer?",
+      "local": {
+        "title": "Mapp på den här enheten",
+        "text": "Även en som ditt synkprogram håller uppdaterad (Syncthing, Google Drive …)",
+        "unsupported": "Fungerar i WMap-appen och i Chrome eller Edge, inte i den här webbläsaren"
+      },
+      "cloud": {
+        "title": "Moln",
+        "text": "Nextcloud, HiDrive, WebDAV · fungerar även i webbläsaren"
+      }
+    },
+    "cloud": {
+      "other": "Annan WebDAV-tjänst",
+      "title": "Anslut moln",
+      "login": "Inloggningsuppgifter",
+      "provider": "Leverantör",
+      "server": "Adress",
+      "user": "Användarnamn",
+      "password": "Lösenord eller applösenord",
+      "show_password": "Visa lösenord",
+      "app_password": "För Nextcloud är ett applösenord bäst: skapa det där under Inställningar → Säkerhet. Med tvåstegsinloggning är det enda sättet.",
+      "folder": "Mapp",
+      "privacy": "Lösenordet sparas bara på den här enheten. Förfrågningarna går tillsammans med lösenordet via WMap-servern, som bara skickar dem vidare och inte behåller något.",
+      "connect": "Anslut",
+      "checking": "Ansluter …",
+      "fill_in": "Fyll i alla fält",
+      "pick": {
+        "title": "Välj mapp",
+        "take": "Använd den här mappen",
+        "create": "Ny mapp",
+        "create_button": "Skapa",
+        "loading": "Läser mapparna …",
+        "empty": "Inga undermappar"
+      },
+      "error": {
+        "bad_request": "Förfrågan till WMap-servern misslyckades",
+        "https": "Adressen måste börja med https://",
+        "address": "WMap kan inte använda den här adressen",
+        "private": "Den här adressen finns bara i ett privat nätverk. WMap-servern når den inte.",
+        "not_found_server": "Den här adressen finns inte",
+        "offline": "Molnet går inte att nå just nu",
+        "denied": "Molnet godtar inte användarnamnet eller lösenordet",
+        "readonly": "Du får inte spara i den här mappen",
+        "missing": "Det finns inte (längre) i molnet",
+        "no_parent": "Mappen saknas i molnet",
+        "exists": "Det finns redan i molnet",
+        "changed": "En annan enhet ändrar samma sak. WMap försöker igen vid nästa synk.",
+        "locked": "Filen är låst i molnet just nu",
+        "full": "Molnet är fullt",
+        "large": "Filen är större än 30 MB",
+        "maintenance": "Molnet underhålls just nu",
+        "too_many": "För många förfrågningar, vänta en minut",
+        "too_many_folders": "Mappen har fler än 400 undermappar. Använd en bara för WMap.",
+        "status": "Molnet svarar med ett fel ({status})",
+        "answer": "Inget WebDAV-moln svarar på den här adressen"
+      }
+    },
+    "note_cloud": "Dina turer finns på dina enheter och i ditt moln. WMap-servern skickar dem bara vidare och sparar inget. Raderade filer ligger kvar där i 30 dagar i mappen ”.wmap/Papierkorb”."
   },
   "wege": {
     "page_title": "Mina turer – WMap",

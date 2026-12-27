@@ -1179,11 +1179,8 @@
         "tidy": "Ranger …"
       },
       "title": "Dossier",
-      "unsupported": "La synchronisation permanente fonctionne dans l'<strong>application WMap</strong> (Android, Linux, macOS, Windows) et dans Chrome ou Edge. Ici, tu peux importer une fois ou tout exporter en ZIP.",
       "connecting": "Connexion au dossier …",
       "importing": "Importation …",
-      "none": "Aucun dossier synchronisé. Prends un dossier que ton programme de synchronisation gère (Nextcloud, Proton Drive, Google Drive, Syncthing …) – ainsi tous tes appareils ont les mêmes parcours, trajets, liaisons, favoris et réglages.",
-      "connect": "Synchroniser un dossier",
       "connected": "Synchronisé avec <strong>{name}</strong>",
       "permission": "Le navigateur a de nouveau besoin de ton autorisation pour le dossier.",
       "pending": "La dernière synchronisation a été interrompue – elle reprend à la prochaine ouverture d'une page.",
@@ -1408,7 +1405,66 @@
         "text": "{n} nouveaux parcours sont dans le dossier et déjà dans la liste. WMap les lit en arrière-plan.",
         "each": "Choisir un par un"
       }
-    }
+    },
+    "where": {
+      "title": "Où sont tes parcours ?",
+      "local": {
+        "title": "Dossier sur cet appareil",
+        "text": "Aussi un dossier géré par ton logiciel de synchronisation (Syncthing, Google Drive…)",
+        "unsupported": "Possible dans l’app WMap et dans Chrome ou Edge, pas dans ce navigateur"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · aussi dans le navigateur"
+      }
+    },
+    "cloud": {
+      "other": "Autre service WebDAV",
+      "title": "Connecter un cloud",
+      "login": "Identifiants",
+      "provider": "Fournisseur",
+      "server": "Adresse",
+      "user": "Nom d’utilisateur",
+      "password": "Mot de passe ou mot de passe d’application",
+      "show_password": "Afficher le mot de passe",
+      "app_password": "Pour Nextcloud, le mieux est un mot de passe d’application : à créer là-bas sous Paramètres → Sécurité. Avec la double authentification, c’est la seule possibilité.",
+      "folder": "Dossier",
+      "privacy": "Le mot de passe n’est enregistré que sur cet appareil. Les requêtes, mot de passe compris, passent par le serveur WMap, qui les transmet sans rien garder.",
+      "connect": "Connecter",
+      "checking": "Connexion…",
+      "fill_in": "Remplis tous les champs",
+      "pick": {
+        "title": "Choisir un dossier",
+        "take": "Prendre ce dossier",
+        "create": "Nouveau dossier",
+        "create_button": "Créer",
+        "loading": "Lecture des dossiers…",
+        "empty": "Aucun sous-dossier"
+      },
+      "error": {
+        "bad_request": "La requête au serveur WMap a échoué",
+        "https": "L’adresse doit commencer par https://",
+        "address": "WMap ne peut pas utiliser cette adresse",
+        "private": "Cette adresse n’existe que dans un réseau privé. Le serveur WMap ne peut pas l’atteindre.",
+        "not_found_server": "Cette adresse n’existe pas",
+        "offline": "Le cloud est injoignable pour le moment",
+        "denied": "Le cloud refuse le nom d’utilisateur ou le mot de passe",
+        "readonly": "Tu n’as pas le droit d’enregistrer dans ce dossier",
+        "missing": "Cela n’existe pas ou plus dans le cloud",
+        "no_parent": "Le dossier manque dans le cloud",
+        "exists": "Cela existe déjà dans le cloud",
+        "changed": "Un autre appareil modifie la même chose. WMap réessaiera à la prochaine synchronisation.",
+        "locked": "Le fichier est verrouillé dans le cloud",
+        "full": "Le cloud est plein",
+        "large": "Le fichier dépasse 30 Mo",
+        "maintenance": "Le cloud est en maintenance",
+        "too_many": "Trop de requêtes, attends une minute",
+        "too_many_folders": "Le dossier contient plus de 400 sous-dossiers. Prends-en un réservé à WMap.",
+        "status": "Le cloud répond par une erreur ({status})",
+        "answer": "Aucun cloud WebDAV ne répond à cette adresse"
+      }
+    },
+    "note_cloud": "Tes parcours sont sur tes appareils et dans ton cloud. Le serveur WMap ne fait que les transmettre et n’enregistre rien. Les fichiers supprimés y restent 30 jours dans le dossier « .wmap/Papierkorb »."
   },
   "wege": {
     "page_title": "Mes parcours – WMap",

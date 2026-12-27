@@ -1,8 +1,16 @@
-# WMap 3.2.2
+# WMap 3.3.0
 
-Od teraz jeszcze przed aktualizacją zobaczysz, co najważniejszego przynosi nowa wersja. Potem WMap pokaże wszystkie nowości, dokładnie na stronie takiej jak ta. Do tego wiele nowych tras naraz pojawia się na liście od razu.
+WMap synchronizuje teraz trasy także bezpośrednio z twoją chmurą. Od teraz jeszcze przed aktualizacją zobaczysz, co najważniejszego przynosi nowa wersja. Potem WMap pokaże wszystkie nowości, dokładnie na stronie takiej jak ta. Do tego wiele nowych tras naraz pojawia się na liście od razu.
 
 ## Nowości
+
+### Synchronizacja tras z chmurą
+
+WMap synchronizuje teraz trasy bezpośrednio z Nextcloud, IONOS HiDrive lub inną usługą WebDAV, także w przeglądarce i bez programu do synchronizacji.
+
+W sekcji „Kopia zapasowa i synchronizacja” wybierz „Chmura”, podaj adres, nazwę użytkownika i hasło, a potem wybierz folder albo utwórz nowy. Gdy na każdym urządzeniu połączysz ten sam folder, wszędzie masz te same trasy, zakładki i ustawienia. Usunięte pliki leżą tam jeszcze 30 dni w koszu. Zapytania przechodzą przez serwer WMap, który niczego z nich nie zapisuje. Dlatego chmura dostępna tylko w sieci domowej nie zadziała. Folder na urządzeniu nadal jest możliwy, tak jak wcześniej.
+
+![Synchronizacja tras z chmurą](cloud.webp)
 
 ### Wiele nowych tras od razu na liście
 

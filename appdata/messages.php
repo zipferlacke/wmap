@@ -14,7 +14,7 @@ try {
 header("Content-Type: application/json");
 header("Cache-Control: no-cache");
 $raw = file_get_contents(__DIR__."/messages.json");
-// Ab 3.2.2 schickt WMap seine Sprache mit (`lang`) und zeigt die Neuerungen selbst im Hinweis auf das Update und danach
+// Ab 3.3.0 schickt WMap seine Sprache mit (`lang`) und zeigt die Neuerungen selbst im Hinweis auf das Update und danach
 echo (isset($_GET["lang"]) ? null : for_old_clients($raw)) ?? $raw;
 
 /**

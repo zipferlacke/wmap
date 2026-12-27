@@ -1179,11 +1179,8 @@
         "tidy": "Aufräumen …"
       },
       "title": "Ordner",
-      "unsupported": "Dauerhaft synchronisieren geht in der <strong>WMap-App</strong> (Android, Linux, macOS, Windows) und in Chrome bzw. Edge. Hier kannst du einmal importieren oder alles als ZIP exportieren.",
       "connecting": "Ordner wird verbunden …",
       "importing": "Importiere …",
-      "none": "Kein Ordner synchronisiert. Nimm einen Ordner, den dein Sync-Programm abgleicht (Nextcloud, Proton Drive, Google Drive, Syncthing …) – dann haben alle deine Geräte dieselben Touren, Wege, Verbindungen, Lesezeichen und Einstellungen.",
-      "connect": "Ordner synchronisieren",
       "connected": "Synchronisiert mit <strong>{name}</strong>",
       "permission": "Der Browser braucht wieder deine Erlaubnis für den Ordner.",
       "pending": "Der letzte Abgleich wurde unterbrochen – er läuft beim nächsten Öffnen einer Seite weiter.",
@@ -1408,7 +1405,66 @@
         "text": "{n} neue Touren liegen im Ordner und stehen schon in der Liste. WMap liest sie im Hintergrund ein.",
         "each": "Einzeln auswählen"
       }
-    }
+    },
+    "where": {
+      "title": "Wo liegen deine Touren?",
+      "local": {
+        "title": "Ordner auf diesem Gerät",
+        "text": "Auch einer, den dein Sync-Programm abgleicht (Syncthing, Google Drive …)",
+        "unsupported": "Geht in der WMap-App und in Chrome oder Edge, nicht in diesem Browser"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · geht auch im Browser"
+      }
+    },
+    "cloud": {
+      "other": "Anderer WebDAV-Dienst",
+      "title": "Cloud verbinden",
+      "login": "Zugangsdaten",
+      "provider": "Anbieter",
+      "server": "Adresse",
+      "user": "Nutzername",
+      "password": "Passwort oder App-Passwort",
+      "show_password": "Passwort zeigen",
+      "app_password": "Bei Nextcloud am besten ein App-Passwort: dort unter Einstellungen → Sicherheit. Mit Anmeldung in zwei Schritten geht nur das.",
+      "folder": "Ordner",
+      "privacy": "Gespeichert wird das Passwort nur auf diesem Gerät. Die Anfragen laufen samt Passwort über den WMap-Server, der sie nur durchreicht und nichts davon behält.",
+      "connect": "Verbinden",
+      "checking": "Verbinde …",
+      "fill_in": "Bitte alle Felder ausfüllen",
+      "pick": {
+        "title": "Ordner auswählen",
+        "take": "Diesen Ordner nehmen",
+        "create": "Neuer Ordner",
+        "create_button": "Anlegen",
+        "loading": "Lese die Ordner …",
+        "empty": "Keine Unterordner"
+      },
+      "error": {
+        "bad_request": "Die Anfrage an den WMap-Server ging nicht",
+        "https": "Die Adresse muss mit https:// beginnen",
+        "address": "Mit dieser Adresse kommt WMap nicht zurecht",
+        "private": "Diese Adresse gibt es nur im eigenen Netz. Der WMap-Server erreicht sie nicht.",
+        "not_found_server": "Diese Adresse gibt es nicht",
+        "offline": "Die Cloud ist gerade nicht erreichbar",
+        "denied": "Die Cloud nimmt Nutzername oder Passwort nicht an",
+        "readonly": "In diesem Ordner darfst du nichts speichern",
+        "missing": "Das gibt es in der Cloud nicht (mehr)",
+        "no_parent": "Der Ordner fehlt in der Cloud",
+        "exists": "Das gibt es in der Cloud schon",
+        "changed": "Ein anderes Gerät ändert gerade dasselbe. WMap versucht es beim nächsten Abgleich wieder.",
+        "locked": "Die Datei ist in der Cloud gerade gesperrt",
+        "full": "Die Cloud ist voll",
+        "large": "Die Datei ist größer als 30 MB",
+        "maintenance": "Die Cloud wird gerade gewartet",
+        "too_many": "Zu viele Anfragen, bitte eine Minute warten",
+        "too_many_folders": "In dem Ordner sind mehr als 400 Unterordner. Nimm einen nur für WMap.",
+        "status": "Die Cloud antwortet mit einem Fehler ({status})",
+        "answer": "Unter dieser Adresse antwortet keine WebDAV-Cloud"
+      }
+    },
+    "note_cloud": "Deine Touren liegen auf deinen Geräten und in deiner Cloud. Der WMap-Server reicht sie beim Abgleich nur durch und speichert nichts. Gelöschte Dateien liegen dort noch 30 Tage im Ordner „.wmap/Papierkorb“."
   },
   "wege": {
     "page_title": "Meine Touren – WMap",

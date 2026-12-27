@@ -15,7 +15,7 @@
  * Antwort über den mitgegebenen Port: { ok: true, r } | { ok: false, err }. Was die Module als Ereignis melden
  * (wmap:folder …), geht an alle offenen Seiten, ebenso Änderungen an den gemeinsamen Einstellungen (store.js).
  * Ordner und Health Connect der App erreicht er über eine offene Seite als Boten (core/tauri.js); im Browser öffnet
- * er den gewählten Ordner selbst.
+ * er den gewählten Ordner selbst, eine Cloud (data/cloud.js) überall.
  *
  * Texte: Die Sprachdatei wird beim Start geladen (Deutsch), die gewählte Sprache steht in jeder Nachricht der Seiten
  * (`lang`, core/sw-link.js). Eine Aufgabe, die Texte brauchen kann, läuft erst, wenn sie da sind (prepare).
@@ -89,7 +89,7 @@ async function auto(periodic, look) {
 const fileLike = ({ file, path }) => ({ name: file.name, webkitRelativePath: path ?? '', lastModified: file.lastModified, text: () => file.text() });
 
 const HANDLERS = {
-  'sync:caps': async () => ({ folder: folder.supported, health: healthHere() }),
+  'sync:caps': async () => ({ folder: true, health: healthHere() }),
   'sync:state': () => ({ busy: folder.busy, progress: folder.progress, health: healthSyncing() }),
   'sync:alive': () => true,
   'sync:folder': ({ opts }) => track(folder.sync(opts ?? {})),

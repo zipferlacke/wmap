@@ -1,8 +1,16 @@
-# WMap 3.2.2
+# WMap 3.3.0
 
-Ab jetzt siehst du schon vor dem Aktualisieren, was eine neue Version Wichtiges bringt. Danach zeigt WMap alles Neue, ausführlich auf einer eigenen Seite wie dieser. Außerdem sind viele neue Touren auf einmal sofort in deiner Liste.
+Deine Touren gleicht WMap jetzt auch direkt mit deiner Cloud ab. Ab jetzt siehst du schon vor dem Aktualisieren, was eine neue Version Wichtiges bringt. Danach zeigt WMap alles Neue, ausführlich auf einer eigenen Seite wie dieser. Außerdem sind viele neue Touren auf einmal sofort in deiner Liste.
 
 ## Neuerungen
+
+### Touren mit deiner Cloud abgleichen
+
+WMap gleicht deine Touren jetzt direkt mit Nextcloud, IONOS HiDrive oder einem anderen WebDAV-Dienst ab, auch im Browser und ohne Sync-Programm.
+
+Unter „Sicherung & Synchronisation“ wählst du „Cloud“, gibst Adresse, Nutzername und Passwort ein und suchst einen Ordner aus oder legst einen an. Verbindest du auf jedem Gerät denselben Ordner, hast du überall dieselben Touren, Lesezeichen und Einstellungen. Gelöschte Dateien liegen dort noch 30 Tage in einem Papierkorb. Die Anfragen laufen über den WMap-Server, der nichts davon speichert. Eine Cloud, die nur im Heimnetz erreichbar ist, geht deshalb nicht. Der Ordner auf dem Gerät bleibt als Alternative, wie er war.
+
+![Touren mit deiner Cloud abgleichen](cloud.webp)
 
 ### Viele neue Touren sofort da
 

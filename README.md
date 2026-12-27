@@ -1508,13 +1508,14 @@ unten in Meine Touren verweisen dorthin). Zwei Teile, je mit letztem
 Abgleich, Fehler (rot, auch auf der Kachel) und **Automatisch**: aus / beim
 Öffnen von WMap / beim Öffnen und alle 30 Minuten (`js/data/auto-sync.js`).
 
-**Knöpfe der Ordner-Kachel:**
+**Knöpfe der Kachel für Ordner und Cloud:**
 
 | Zustand | Knöpfe |
 |---|---|
-| kein Ordner | **Ordner synchronisieren** · Aus Ordner importieren · Exportieren (ZIP) |
+| nichts verbunden | „Wo liegen deine Touren?“: **Ordner auf diesem Gerät** oder **Cloud** · Aus Ordner importieren · Exportieren (ZIP) |
 | Ordner verbunden | Jetzt abgleichen · Ordner ändern · Exportieren (ZIP) · Trennen – dazu „Synchronisiert mit *Name*“ |
-| Firefox, Safari | Aus Ordner importieren · Exportieren (ZIP) |
+| Cloud verbunden | dieselben, dazu Zugangsdaten (neues Passwort: alles Gemerkte gilt weiter) |
+| Firefox, Safari | wie oben, „Ordner auf diesem Gerät“ ist gesperrt |
 
 Darunter „Export als ZIP wieder einspielen: ZIP wählen“ (nicht bei
 verbundenem Ordner – der hat ja schon alles).
@@ -1789,13 +1790,32 @@ und ohne Server.
     Ordnerdialog. Die App liest und schreibt nur in diesem Ordner.
   - **Chrome und Edge** (File System Access API); der Browser fragt nach
     einem Neustart ggf. erneut („Erlauben und abgleichen“).
-  - **Firefox, Safari:** kein fester Ordner – nur importieren und
-    exportieren.
+  - **Firefox, Safari:** kein fester Ordner – nur eine Cloud,
+    importieren und exportieren.
 - **Aus Ordner importieren** (`importFolder`): liest einen Ordner einmal ein,
   ohne ihn zu verbinden – in der App über das Plugin (eigener Platz
   `import`, danach wieder freigegeben), im Browser über die Ordnerauswahl.
   Liegt eine `wmap-sicherung.json` darin (ausgepackter Export), kommt alles
   daraus, sonst die GPX-Dateien (Doppelte werden erkannt).
+
+### Cloud (Nextcloud, HiDrive, WebDAV)
+
+Statt eines Ordners auf dem Gerät: Der Ordner liegt in der Cloud, WMap gleicht ihn selbst ab – mit denselben Dateien
+und denselben Regeln wie oben, auch in Firefox und Safari. Je Gerät ist entweder ein Ordner oder eine Cloud verbunden.
+
+- **Verbinden** (`js/ui/cloud-connect.js`): Anbieter, Adresse, Nutzername, Passwort, Ordner. Bei Nextcloud genügt die
+  Adresse aus dem Browser, den WebDAV-Pfad ergänzt WMap; bei HiDrive steht sie fest. Den Ordner sucht man in der Cloud
+  aus oder legt ihn an. Ganz oben geht nicht, sonst räumte WMap in der ganzen Cloud auf.
+- **Zugang** (`js/data/cloud.js`): dieselbe Schnittstelle wie die Ordner in `data/folder.js`. Bei Nextcloud ändert sich
+  mit jeder Datei das ETag aller Ordner darüber, Unverändertes sieht WMap darum höchstens einmal je Stunde an.
+- **Nichts geht verloren:** Fehlt beim Auflisten ein Unterordner, bricht der Abgleich ab, statt Dateien für gelöscht zu
+  halten. Überschrieben wird nur die Fassung, die aufgelistet wurde; war ein anderes Gerät schneller, läuft der Abgleich
+  noch einmal mit dessen Stand. Gelöschtes kommt nach `.wmap/Papierkorb/` und geht nach 30 Tagen.
+- **Server** (`bEnd/webdav.php`): Browser dürfen eine Cloud nicht direkt ansprechen (CORS), darum reicht der WMap-Server
+  die Anfragen durch, auch für die App. Er speichert und protokolliert weder Zugangsdaten noch Dateien. Nur https auf
+  dem normalen Port, keine Ziele im privaten Netz (ein NAS nur mit öffentlicher Adresse), höchstens 30 MB je Datei,
+  1500 Anfragen und acht abgelehnte Anmeldungen je Minute und Absender.
+- Das Passwort steht in der Datenbank dieses Geräts, nicht im Export (ZIP) und nicht in `settings.json`.
 
 ### Health Connect (Android-App)
 
@@ -2227,6 +2247,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
 | Geplante Touren | localStorage `wmap.tours` | nur per Ordner, GPX, Link, Veröffentlichen |
 | Eigene Ebenen, Plugins, Zugangsdaten | IndexedDB / layers | nur „Als Plugin“ |
 | Verbundener Ordner | IndexedDB / kv | nein |
+| Zugang zur Cloud (Adresse, Nutzername, Passwort) | IndexedDB / kv | bei jedem Abgleich über den WMap-Server zur Cloud, dort nicht gespeichert |
 | Aktive Erweiterungen | IndexedDB / kv „extensions“ | nein (der Code kommt vom Anbieter) |
 | Gemerkte Verbindungen, Zuhause/Arbeit, Lesezeichen mit Listen | localStorage `wmap.saved` | nur per Ordner (`Bus & Bahn/`, `Lesezeichen.json`) oder geteilte Liste |
 | Einstellungen (Auswahl) | localStorage `wmap.*` | nur per Ordner (`settings.json`) |

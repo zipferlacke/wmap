@@ -1,8 +1,16 @@
-# WMap 3.2.2
+# WMap 3.3.0
 
-Désormais, tu vois avant la mise à jour l’essentiel de ce qu’apporte une nouvelle version. Ensuite, WMap montre toutes les nouveautés, en détail sur une page comme celle-ci. Et beaucoup de nouveaux parcours à la fois apparaissent aussitôt dans ta liste.
+WMap synchronise maintenant aussi tes parcours directement avec ton cloud. Désormais, tu vois avant la mise à jour l’essentiel de ce qu’apporte une nouvelle version. Ensuite, WMap montre toutes les nouveautés, en détail sur une page comme celle-ci. Et beaucoup de nouveaux parcours à la fois apparaissent aussitôt dans ta liste.
 
 ## Nouveautés
+
+### Synchroniser les parcours avec ton cloud
+
+WMap synchronise maintenant tes parcours directement avec Nextcloud, IONOS HiDrive ou un autre service WebDAV, même dans le navigateur et sans logiciel de synchronisation.
+
+Sous « Sauvegarde et synchronisation », choisis « Cloud », saisis l’adresse, le nom d’utilisateur et le mot de passe, puis choisis un dossier ou crées-en un. Connecte le même dossier sur chaque appareil et tu as partout les mêmes parcours, favoris et réglages. Les fichiers supprimés y restent 30 jours dans une corbeille. Les requêtes passent par le serveur WMap, qui n’en enregistre rien. Un cloud accessible uniquement dans ton réseau domestique ne fonctionne donc pas. Le dossier sur l’appareil reste possible, comme avant.
+
+![Synchroniser les parcours avec ton cloud](cloud.webp)
 
 ### Beaucoup de nouveaux parcours, visibles aussitôt
 

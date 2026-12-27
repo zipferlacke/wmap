@@ -1,8 +1,16 @@
-# WMap 3.2.2
+# WMap 3.3.0
 
-Fra nå av ser du det viktigste i en ny versjon før du oppdaterer. Etterpå viser WMap alt som er nytt, utførlig på en side som denne. Og mange nye turer på én gang står nå i listen din med en gang.
+WMap synkroniserer nå også turene dine direkte med skyen din. Fra nå av ser du det viktigste i en ny versjon før du oppdaterer. Etterpå viser WMap alt som er nytt, utførlig på en side som denne. Og mange nye turer på én gang står nå i listen din med en gang.
 
 ## Nyheter
+
+### Synkroniser turer med skyen din
+
+WMap synkroniserer nå turene dine direkte med Nextcloud, IONOS HiDrive eller en annen WebDAV-tjeneste, også i nettleseren og uten synkroniseringsprogram.
+
+Under «Sikkerhetskopi og synkronisering» velger du «Sky», skriver inn adresse, brukernavn og passord og velger en mappe eller oppretter en. Kobler du til den samme mappen på hver enhet, har du de samme turene, bokmerkene og innstillingene overalt. Slettede filer ligger der i 30 dager til i en papirkurv. Forespørslene går via WMap-serveren, som ikke lagrer noe av det. En sky som bare kan nås i hjemmenettet, virker derfor ikke. Mappen på enheten er fortsatt et alternativ, som før.
+
+![Synkroniser turer med skyen din](cloud.webp)
 
 ### Mange nye turer med en gang
 

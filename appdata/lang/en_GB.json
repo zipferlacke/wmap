@@ -1179,11 +1179,8 @@
         "tidy": "Tidy up …"
       },
       "title": "Folder",
-      "unsupported": "Permanent syncing works in the <strong>WMap app</strong> (Android, Linux, macOS, Windows) and in Chrome or Edge. Here you can import once or export everything as a ZIP.",
       "connecting": "Connecting folder …",
       "importing": "Importing …",
-      "none": "No folder synced. Choose a folder that your sync program keeps in step (Nextcloud, Proton Drive, Google Drive, Syncthing …) – then all your devices have the same tours, tracks, connections, bookmarks and settings.",
-      "connect": "Sync a folder",
       "connected": "Synced with <strong>{name}</strong>",
       "permission": "The browser needs your permission for the folder again.",
       "pending": "The last sync was interrupted – it will continue the next time a page is opened.",
@@ -1408,7 +1405,66 @@
         "text": "{n} new tours are in the folder and already in the list. WMap reads them in the background.",
         "each": "Choose individually"
       }
-    }
+    },
+    "where": {
+      "title": "Where are your tours kept?",
+      "local": {
+        "title": "Folder on this device",
+        "text": "Including one that your sync app keeps up to date (Syncthing, Google Drive …)",
+        "unsupported": "Works in the WMap app and in Chrome or Edge, not in this browser"
+      },
+      "cloud": {
+        "title": "Cloud",
+        "text": "Nextcloud, HiDrive, WebDAV · also works in the browser"
+      }
+    },
+    "cloud": {
+      "other": "Other WebDAV service",
+      "title": "Connect cloud",
+      "login": "Login details",
+      "provider": "Provider",
+      "server": "Address",
+      "user": "User name",
+      "password": "Password or app password",
+      "show_password": "Show password",
+      "app_password": "For Nextcloud, an app password is best: create one there under Settings → Security. With two-factor login it is the only way.",
+      "folder": "Folder",
+      "privacy": "The password is saved only on this device. Requests, including the password, go through the WMap server, which only passes them on and keeps nothing.",
+      "connect": "Connect",
+      "checking": "Connecting …",
+      "fill_in": "Please fill in all fields",
+      "pick": {
+        "title": "Choose folder",
+        "take": "Use this folder",
+        "create": "New folder",
+        "create_button": "Create",
+        "loading": "Reading folders …",
+        "empty": "No subfolders"
+      },
+      "error": {
+        "bad_request": "The request to the WMap server failed",
+        "https": "The address must start with https://",
+        "address": "WMap can’t use this address",
+        "private": "This address only exists in a private network. The WMap server can’t reach it.",
+        "not_found_server": "This address does not exist",
+        "offline": "The cloud can’t be reached right now",
+        "denied": "The cloud rejected the user name or password",
+        "readonly": "You are not allowed to save in this folder",
+        "missing": "This does not exist in the cloud (any more)",
+        "no_parent": "The folder is missing in the cloud",
+        "exists": "This already exists in the cloud",
+        "changed": "Another device is changing the same thing. WMap will try again at the next sync.",
+        "locked": "The file is currently locked in the cloud",
+        "full": "The cloud is full",
+        "large": "The file is larger than 30 MB",
+        "maintenance": "The cloud is under maintenance",
+        "too_many": "Too many requests, please wait a minute",
+        "too_many_folders": "The folder has more than 400 subfolders. Use one just for WMap.",
+        "status": "The cloud answered with an error ({status})",
+        "answer": "There is no WebDAV cloud at this address"
+      }
+    },
+    "note_cloud": "Your tours are on your devices and in your cloud. The WMap server only passes them on during sync and stores nothing. Deleted files stay there for 30 days in the folder “.wmap/Papierkorb”."
   },
   "wege": {
     "page_title": "My tours – WMap",

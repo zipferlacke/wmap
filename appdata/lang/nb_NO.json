@@ -1182,11 +1182,8 @@
         "tidy": "Rydd opp …"
       },
       "title": "Mappe",
-      "unsupported": "Varig synkronisering fungerer i <strong>WMap-appen</strong> (Android, Linux, macOS, Windows) og i Chrome eller Edge. Her kan du importere én gang eller eksportere alt som ZIP.",
       "connecting": "Kobler til mappen …",
       "importing": "Importerer …",
-      "none": "Ingen mappe synkronisert. Velg en mappe som synkroniseringsprogrammet ditt avstemmer (Nextcloud, Proton Drive, Google Drive, Syncthing …) – da har alle enhetene dine de samme turene, rutene, forbindelsene, bokmerkene og innstillingene.",
-      "connect": "Synkroniser mappe",
       "connected": "Synkronisert med <strong>{name}</strong>",
       "permission": "Nettleseren trenger tillatelsen din til mappen på nytt.",
       "pending": "Siste avstemming ble avbrutt – den fortsetter neste gang du åpner en side.",
@@ -1411,7 +1408,66 @@
         "text": "{n} nye turer ligger i mappen og står allerede i listen. WMap leser dem inn i bakgrunnen.",
         "each": "Velg enkeltvis"
       }
-    }
+    },
+    "where": {
+      "title": "Hvor ligger turene dine?",
+      "local": {
+        "title": "Mappe på denne enheten",
+        "text": "Også en som synkroniseringsprogrammet ditt holder oppdatert (Syncthing, Google Disk …)",
+        "unsupported": "Virker i WMap-appen og i Chrome eller Edge, ikke i denne nettleseren"
+      },
+      "cloud": {
+        "title": "Sky",
+        "text": "Nextcloud, HiDrive, WebDAV · virker også i nettleseren"
+      }
+    },
+    "cloud": {
+      "other": "Annen WebDAV-tjeneste",
+      "title": "Koble til sky",
+      "login": "Påloggingsinfo",
+      "provider": "Leverandør",
+      "server": "Adresse",
+      "user": "Brukernavn",
+      "password": "Passord eller app-passord",
+      "show_password": "Vis passord",
+      "app_password": "For Nextcloud er et app-passord best: lag det der under Innstillinger → Sikkerhet. Med totrinnspålogging er det eneste mulighet.",
+      "folder": "Mappe",
+      "privacy": "Passordet lagres bare på denne enheten. Forespørslene går sammen med passordet via WMap-serveren, som bare sender dem videre og ikke beholder noe.",
+      "connect": "Koble til",
+      "checking": "Kobler til …",
+      "fill_in": "Fyll ut alle feltene",
+      "pick": {
+        "title": "Velg mappe",
+        "take": "Bruk denne mappen",
+        "create": "Ny mappe",
+        "create_button": "Opprett",
+        "loading": "Leser mappene …",
+        "empty": "Ingen undermapper"
+      },
+      "error": {
+        "bad_request": "Forespørselen til WMap-serveren mislyktes",
+        "https": "Adressen må begynne med https://",
+        "address": "WMap kan ikke bruke denne adressen",
+        "private": "Denne adressen finnes bare i et privat nettverk. WMap-serveren når den ikke.",
+        "not_found_server": "Denne adressen finnes ikke",
+        "offline": "Skyen kan ikke nås akkurat nå",
+        "denied": "Skyen avviser brukernavn eller passord",
+        "readonly": "Du har ikke lov til å lagre i denne mappen",
+        "missing": "Dette finnes ikke (lenger) i skyen",
+        "no_parent": "Mappen mangler i skyen",
+        "exists": "Dette finnes allerede i skyen",
+        "changed": "En annen enhet endrer det samme. WMap prøver igjen ved neste synkronisering.",
+        "locked": "Filen er låst i skyen akkurat nå",
+        "full": "Skyen er full",
+        "large": "Filen er større enn 30 MB",
+        "maintenance": "Skyen er under vedlikehold",
+        "too_many": "For mange forespørsler, vent et minutt",
+        "too_many_folders": "Mappen har mer enn 400 undermapper. Bruk en bare for WMap.",
+        "status": "Skyen svarer med en feil ({status})",
+        "answer": "Ingen WebDAV-sky svarer på denne adressen"
+      }
+    },
+    "note_cloud": "Turene dine ligger på enhetene dine og i skyen din. WMap-serveren sender dem bare videre og lagrer ingenting. Slettede filer ligger der i 30 dager til i mappen «.wmap/Papierkorb»."
   },
   "wege": {
     "page_title": "Mine turer – WMap",
