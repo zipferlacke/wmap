@@ -5035,18 +5035,16 @@
     },
     "changes": {
       "3.2.1": [
-        "Åtgärdat: Mappsynkroniseringen hängde sig när enheten inte svarade för en fil – nu går det ändå att koppla från och byta mapp, och WMap anger filen",
-        "Inspelade turer är städade: tid, tempo och varv visar värdet i rörelse och med liten text det med pauser; bara fyra knappar, resten finns under ”Mer”",
-        "Varv även per 10 km, efter tid (5 minuter till 1 timme) och med valbara kolumner",
-        "Ny beskärning: klipp ändarna, skär ut bitar i mitten och ta bort GPS-avvikare – allt tillsammans, exakt på punkten och med ångra för varje steg",
-        "Rättning: diagrammets tooltip visade inte alltid alla kurvor och blev kvar efter tryck",
-        "Planerade turer har en ny översikt: sträcka, tid, stigning och nedförsbacke, underlag i höjdprofilen och vägtyper; linjen kan färgas efter lutning, höjd, underlag eller vägtyp",
-        "Starta tur: välj hur du tar dig fram – en vandring kan också cyklas och spelas in som cykeltur",
-        "Städad turplanerare: den frågar hur du vill börja och lägger planerade, inspelade och kända turer eller GPX-filer i bakgrunden eller laddar dem för redigering; verktygen ligger nu på kartan",
-        "Upptäck: platser längs vägen med foton, i listan och på kartan",
-        "”Skicka till bilen” är nu lika stor som ”Starta”, och det finns en knapp i översikten för varje tur (ansluten till Android Auto); översikten får plats på en telefonskärm",
-        "Välj turer: hur många som helst i bakgrunden och samtidigt en för redigering, över alla flikar. Hur länge det är ljust visas nu när du startar turen",
-        "Turplaneraren: ”Gör om” bredvid ”Ångra”. Mountainbike och gravel har nu en cykel som symbol"
+        "Tydligare turplanerare: Verktygen ligger i en list högst upp på kartan, nu med ”Gör om”. En tom tur frågar hur du vill börja.",
+        "Andra turer i bakgrunden: Lägg hur många planerade, inspelade eller kända turer och GPX-filer du vill under din plan och välj samtidigt en att redigera.",
+        "Ny översikt för planerade turer: Sträcka, tid, stigning och fall direkt i översikten, plus vägtyper och underlag i höjddiagrammet. Linjen kan färgas efter lutning, höjd, underlag eller vägtyp.",
+        "Starta turen som du vill: Välj först hur du tar dig fram: en vandring går också att cykla. Där står också när du senast måste ge dig av för att hinna fram i dagsljus.",
+        "Beskär turer: Klipp ändarna, ta bort bitar ur mitten och radera GPS-avvikelser, allt på punkten exakt och går att ångra var för sig.",
+        "Tydligare inspelade turer: Tid, tempo och varv visar värdet i rörelse och i liten text det med pauser. Varv finns också per 10 km eller efter tid, med kolumner du väljer.",
+        "Upptäck med foton: Platser längs vägen visas med bild i listan och på kartan.",
+        "Skicka till bilen: Ansluten till Android Auto: knappen är nu lika stor som ”Starta” och finns också i översikten för varje tur.",
+        "Rättelse: Mappsynkroniseringen hängde sig när enheten inte svarade för en fil. Nu går det ändå att koppla från och byta mapp, och WMap anger filen.",
+        "Rättelse: Rutan i diagrammet visade inte alltid alla kurvor och låg kvar efter ett tryck."
       ],
       "3.2.0": [
         "Sök buss- och tåglinjer, till exempel ”Göttingen Bus 154”, ”Darmstadt Bus L” eller ”Prag Tram 22”: Kartan hoppar dit direkt, högst upp byter du riktning och väljer mål eller väg om linjen har flera; under står nästa avgångar från din hållplats, även de följande dagarna. Tryck på en avgång för att se hela resan",

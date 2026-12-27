@@ -5135,18 +5135,16 @@
     },
     "changes": {
       "3.2.1": [
-        "Correction : la synchronisation du dossier se bloquait quand l’appareil ne répondait pas pour un fichier – déconnecter et changer de dossier fonctionnent maintenant quand même, et WMap indique le fichier",
-        "Parcours enregistrés simplifiés : durée, allure et tours affichent la valeur en mouvement et, en petit, celle avec pauses ; quatre boutons seulement, le reste sous « Plus »",
-        "Tours aussi tous les 10 km, par durée (5 minutes à 1 heure) et avec colonnes au choix",
-        "Nouvelle découpe : extrémités, morceaux au milieu et points GPS aberrants, le tout ensemble, au point près et annulable étape par étape",
-        "Correction : l’infobulle du graphique n’affichait pas toujours toutes les courbes et restait ouverte",
-        "Nouvel aperçu des parcours planifiés : distance, durée, montée et descente, revêtement dans le profil et types de voies ; tracé coloré selon pente, altitude, revêtement ou type de voie",
-        "Au départ, choisis ton mode de déplacement : une randonnée peut aussi se faire et s’enregistrer à vélo",
-        "Planificateur simplifié : il demande par quoi commencer et place des parcours planifiés, enregistrés, connus ou des fichiers GPX en arrière-plan ou les ouvre pour modification ; les outils sont sur la carte",
-        "Découvrir : lieux en chemin avec photos, dans la liste et sur la carte",
-        "« Envoyer à la voiture » est aussi grand que « Démarrer », avec un bouton dans l’aperçu de chaque parcours (connecté à Android Auto) ; l’aperçu tient sur un écran de téléphone",
-        "Choix des parcours : autant que tu veux en arrière-plan et en même temps un à modifier, dans tous les onglets. L’heure limite pour rentrer de jour s’affiche maintenant au départ",
-        "Planificateur : « Rétablir » à côté d’« Annuler ». VTT et gravel ont maintenant un vélo comme symbole"
+        "Planificateur plus clair : Les outils sont dans une barre en haut de la carte, avec « Rétablir » en plus. Un parcours vide te demande par quoi commencer.",
+        "D’autres parcours en arrière-plan : Place autant de parcours prévus, enregistrés ou connus et de fichiers GPX que tu veux sous ta planification, et choisis-en un à modifier.",
+        "Nouvel aperçu des parcours prévus : Distance, durée, montée et descente en un coup d’œil, avec les types de chemins et le revêtement dans le profil. La ligne se colore selon la pente, l’altitude, le revêtement ou le type de chemin.",
+        "Démarre comme tu veux : Choisis d’abord ton mode de déplacement : une randonnée peut aussi se faire à vélo. Tu y vois aussi l’heure limite de départ pour arriver de jour.",
+        "Découper les parcours : Coupe les extrémités, retire des morceaux au milieu et supprime les points GPS aberrants, le tout au point près et annulable un par un.",
+        "Parcours enregistrés plus lisibles : Temps, allure et tours affichent la valeur en mouvement et, en petit, celle avec pauses. Les tours existent aussi tous les 10 km ou selon le temps, avec les colonnes de ton choix.",
+        "Découvrir avec photos : Les lieux au bord du chemin apparaissent avec une photo dans la liste et sur la carte.",
+        "Envoyer à la voiture : Connecté à Android Auto : le bouton est aussi grand que « Démarrer » et figure aussi dans l’aperçu de chaque parcours.",
+        "Correction : La synchronisation du dossier restait bloquée quand l’appareil ne répondait pas pour un fichier. Déconnecter ou changer de dossier marche maintenant quand même, et WMap indique le fichier.",
+        "Correction : L’infobulle du graphique n’affichait pas toujours toutes les courbes et restait ouverte après un appui."
       ],
       "3.2.0": [
         "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",
