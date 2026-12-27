@@ -5,7 +5,7 @@ Jede Version hat zwei Fassungen aus **einer** Quelle, dem Ordner `news/<Version>
 | Fassung | Datei | Wo sie erscheint |
 |---|---|---|
 | Ausführlich, mit Bildern | `de.md`, `en.md` … (je Sprache eine) | eigene Seite `news/index.html?v=<Version>&lang=<Sprache>` mit Pfeil zurück |
-| Kurz | `short.json`, erzeugt von `appdata/version.py` | Vor dem Update im Hinweis nur die drei obersten Titel und „und n weitere“. Nach dem Update und unter „Was es in WMap gibt“ alles, darüber der Verweis auf die ausführliche Seite |
+| Kurz | `short.json`, erzeugt von `appdata/version.py` | Vor dem Update im Hinweis die drei obersten Titel, die übrigen hinter „und n weitere“ zum Aufklappen. Nach dem Update und unter „Was es in WMap gibt“ alles, darüber der Verweis auf die ausführliche Seite |
 
 Kurz heißt: je Neuerung der Titel und der **erste Absatz**, dazu alle Fixes. `short.json` und `changes` in
 `appdata/messages.json` (für den GitHub-Release) schreibt man nie von Hand.

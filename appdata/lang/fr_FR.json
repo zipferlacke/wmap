@@ -5190,7 +5190,8 @@
       "percent": "{pct} %",
       "failed": "Le chargement a échoué. Ta version reste telle quelle.",
       "unavailable": "Mise à jour pas encore disponible : elle n’est pas encore complète sur le serveur. Ta version reste telle quelle – réessaie plus tard.",
-      "more": "et {n} de plus"
+      "more": "et {n} de plus",
+      "details": "En détail avec images après la mise à jour"
     },
     "app": {
       "title": "Nouvelle version de l’appli WMap",

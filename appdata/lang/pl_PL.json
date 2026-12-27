@@ -5272,7 +5272,8 @@
       "percent": "{pct} %",
       "failed": "Nie udało się pobrać. Twoja wersja pozostaje bez zmian.",
       "unavailable": "Aktualizacja nie jest jeszcze dostępna: na serwerze nie jest jeszcze kompletna. Twoja wersja zostaje bez zmian – spróbuj ponownie później.",
-      "more": "i jeszcze {n}"
+      "more": "i jeszcze {n}",
+      "details": "Szczegóły ze zdjęciami po aktualizacji"
     },
     "app": {
       "title": "Nowa wersja aplikacji WMap",

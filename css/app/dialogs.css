@@ -218,7 +218,15 @@ html.pip-mode {
 
 /* Update (js/ui/news.js): Stand beim Laden bzw. Sichern */
 /* Im Hinweis nur die wichtigsten Überschriften, darunter die Zahl der übrigen */
-#update-dialog .update-news { display: grid; gap: .35rem; margin: 0; padding-left: 1.2rem; font-weight: 600; .update-more { list-style: none; color: var(--muted); font-size: var(--fs-200); font-weight: 400; } }
+#update-dialog .update-news { display: grid; gap: .35rem; margin: 0; padding-left: 1.2rem; font-weight: 600; }
+#update-dialog .update-more {
+    font-size: var(--fs-200);
+    summary { width: fit-content; color: var(--route); cursor: pointer; }
+    ul { display: grid; gap: .3rem; margin: .35rem 0 0; padding-left: 1.2rem; }
+}
+#update-dialog .update-details { margin: 0; color: var(--muted); font-size: var(--fs-200); }
+/* Links breit „Aktualisieren“, rechts daneben schmal „Später“ */
+#update-dialog .confirm-actions { display: flex; gap: .5rem; button { flex: none; justify-content: center; &.primary { flex: 1; } } }
 #update-dialog .update-status { margin: 0; font-size: var(--fs-200); color: var(--muted); }
 
 /* Health Connect: Überblick vor dem Übernehmen (pages/wege.js) */
