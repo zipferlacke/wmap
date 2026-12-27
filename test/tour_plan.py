@@ -1,7 +1,7 @@
 """Geplante Tour und Planer (pages/wege.js, pages/tour.js, ui/start-tour.js, ui/tour-pick.js, ui/ways.js), Dienste nachgestellt.
 1. Übersicht der Tour: vier Zahlen, Untergrund im Diagramm und als Linienfarbe, Wegtypen, „Unterwegs als“ ändert nur die Dauer, vier Knöpfe und „Mehr“.
 2. Starten: andere Art, wie geplant oder neu berechnet, aufzeichnen; mit Android Auto verbunden „Ans Auto“ als fünfter Knopf, im Dialog, bis wann es hell ist.
-3. Planer: leere Tour fragt, womit man anfängt; Tour auswählen (suchen, Hintergrund, bearbeiten); Hintergrund aus- und einblenden, entfernen; „Fertig“."""
+3. Planer: leere Tour fragt, womit man anfängt; Tour auswählen (suchen, Hintergrund, bearbeiten); Hintergrund aus- und einblenden, entfernen; ← und ✕."""
 import sys
 import time
 from common import Browser
@@ -120,7 +120,8 @@ with Browser(412, 915, page=True) as b:
     ok('alle Punkte gelöscht, Hintergrund bleibt', text('.st-length') == '–' and text('#bg-open b') == '1')
     click('#undo', 1)
     ok('Rückgängig', 'km' in text('.st-length'), text('.st-length'))
-    click('.tour-done', 3)
-    ok('Fertig: Übersicht der neuen Tour', b.js("return location.pathname.endsWith('wege.html') && /[?]tour=/.test(location.search)"), b.js('return location.href'))
+    ok('✕ statt „Fertig“', b.js("return !document.querySelector('.tour-done') && /close/.test(document.querySelector('.uD-bar-right').textContent)"))
+    click('[data-back]', 3)
+    ok('←: gespeichert, Übersicht der neuen Tour', b.js("return location.pathname.endsWith('wege.html') && /[?]tour=/.test(location.search)"), b.js('return location.href'))
     call(b, "const { tracks } = await import('./js/data/tracks.js'); await tracks.removeQuiet('r1'); localStorage.removeItem('wmap.tours'); return 1;")
     sys.exit(b.report() or bool(bad))

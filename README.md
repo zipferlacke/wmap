@@ -1242,7 +1242,7 @@ Die ersten zwei:
   muss, um im Hellen anzukommen. Weiter mit
   `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
-  einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), „Fertig“ zur Übersicht der Tour.
+  einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), ✕ zur Karte; ← führt zur Übersicht der Tour.
   Auf der Karte oben quer eine Leiste mit vier Werkzeugen: Rückgängig, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
   vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt Zahlen, „Unterwegs als“,
   Höhendiagramm, Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
@@ -1294,7 +1294,7 @@ Die ersten zwei:
   Tour mit dem Originalverlauf an („Karstwanderweg – Tag 3“). Geht auch bei
   geteilten, nur lesbaren Touren (z. B. aus Entdecken); die Tagesenden werden
   mit der Tour gespeichert.
-- **Speichern** geht von selbst; das Symbol neben „Fertig“ zeigt den Stand. **Veröffentlichen** (sofort für alle unter
+- **Speichern** geht von selbst; das Symbol neben dem ✕ zeigt den Stand. **Veröffentlichen** (sofort für alle unter
   Entdecken → Von anderen; braucht ein Konto) und **Löschen** stehen in der Übersicht der Tour unter „Mehr“
   (`js/pages/tour-publish.js`).
 
