@@ -126,22 +126,19 @@ const saveButton = $('#save');
 const panel = sidePanel($('#sheet-src'), {
   id: 'sheet', label: t('tour.panel.label'), className: 'tour-panel', key: 'wmap.tourPanel',
   barLeft: { icon: '<span class="msr">arrow_back</span>', title: t('tour.panel.back'), onClick: () => leave() },
-  // Fertig: gespeichert ist schon (oder jetzt), weiter in der Übersicht der Tour
-  barRight: readOnly ? { icon: '<span class="msr">close</span>', title: t('tour.panel.close'), onClick: () => { location.href = './index.html'; } }
-    : { icon: `<span class="tour-done">${t('tour.done')}</span>`, title: t('tour.done_title'), onClick: () => leave() },
+  barRight: { icon: '<span class="msr">close</span>', title: t('tour.panel.close'), onClick: () => leave('./index.html') },
   onChange: () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitRoute, 280); },
 });
 const sheet = panel.dialog;
-/** Zur Übersicht der Tour – ohne Strecke zur Liste */
-async function leave() {
+/** Erst sichern, dann weiter: ← zur Übersicht der Tour (ohne Strecke zur Liste), ✕ zur Karte */
+async function leave(to) {
   if (!readOnly && tour.points.length > 1) await save();
-  location.href = tour.id ? `./wege.html?tour=${encodeURIComponent(tour.id)}` : './wege.html?tab=geplant';
+  location.href = to ?? (tour.id ? `./wege.html?tour=${encodeURIComponent(tour.id)}` : './wege.html?tab=geplant');
 }
 sheet.querySelector('.uD-header').classList.add('tour-bar');
 panel.title.replaceChildren(nameField);
 panel.left.querySelector('button')?.setAttribute('data-back', '');   // Zurück-Taste wie ← (core/back.js)
 panel.right.prepend(saveButton);
-panel.right.querySelector('button:has(.tour-done)')?.removeAttribute('data-shape');   // breit statt rund
 document.activeElement?.blur();                // kein Fokusrahmen um den Griff
 function mobile() { return matchMedia('(max-width: 700px)').matches; }
 

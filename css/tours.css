@@ -885,9 +885,7 @@ body.stage-mode #map canvas { cursor: crosshair; }
 body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { display: none; }
 .tour-page .tour-hint { @media (max-width: 700px) { translate: -1.6rem 0; width: max-content; max-width: calc(100vw - 5rem); white-space: normal; text-align: center; } }
 .tour-finder { width: min(24rem, calc(100vw - 1rem)); }
-.tour-done { padding: .35rem .9rem; border-radius: 999px; background: var(--route); color: #fff; font-size: var(--fs-200); font-weight: 600; }
 .tour-panel .tour-bar :is(.uD-bar-right, .uD-bar-left) { flex-shrink: 0; }
-.tour-panel .tour-bar .uD-bar-btn:has(.tour-done) { width: auto; min-width: max-content; padding: 0; border-radius: 999px; }
 .tour-desc { summary { display: flex; align-items: center; gap: .35rem; cursor: pointer; font-size: var(--fs-300); font-weight: 600; .msr { color: var(--route); font-size: 1.2rem; } } textarea { margin-top: .4rem; } }
 
 /* Tour auswählen (ui/tour-pick.js) */
