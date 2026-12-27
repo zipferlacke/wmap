@@ -43,14 +43,15 @@
             a[aria-current] { border-color: var(--blue); font-weight: 600; } }
         .wait { color: var(--muted); }
         h2, h3, li { scroll-margin-top: calc(4.5rem + env(safe-area-inset-top)); }
-        /* Inhalt der Version: nur in breiten Fenstern, links neben dem Text */
+        /* Inhalt der Version: nur in breiten Fenstern, ganz links am Rand; der Text bleibt in der Mitte */
         aside { display: none; }
-        @media (min-width: 64rem) {
-            .page { display: grid; grid-template-columns: 17rem minmax(0, 42rem); column-gap: 3rem; justify-content: center; }
+        @media (min-width: 72rem) {
+            .page { display: grid; grid-template-columns: minmax(0, 1fr) 42rem minmax(0, 1fr); }
+            main { grid-column: 2; width: 100%; }
             nav { grid-column: 2; width: 100%; }
             aside:not(:empty) {
-                display: block; position: sticky; top: 3.8rem; align-self: start; max-height: calc(100vh - 3.8rem); overflow-y: auto;
-                padding: 1.8rem .5rem 2rem 0; font-size: .92rem; line-height: 1.4;
+                display: block; grid-area: 1 / 1 / span 2; width: min(100%, 19rem); position: sticky; top: 3.8rem; align-self: start; max-height: calc(100vh - 3.8rem); overflow-y: auto;
+                padding: 1.8rem 1rem 2rem; font-size: .92rem; line-height: 1.4;
                 strong { display: block; margin: 1.2rem 0 .3rem; padding-left: .8rem; }
                 strong:first-child { margin-top: 0; }
                 a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding: .3rem .5rem .3rem .8rem; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; }
@@ -151,7 +152,11 @@
             history.replaceState(history.state, '', a.hash);
             jump(document.getElementById(a.hash.slice(1)));
         });
-        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        // Mit Übersicht alle Bilder gleich laden: Kommen sie erst beim Vorbeiscrollen, verschiebt sich das Ziel eines Sprungs
+        const images = [...main.querySelectorAll('img')];
+        if (location.hash || matchMedia('(min-width: 72rem)').matches) for (const i of images) i.loading = 'eager';
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target) Promise.all(images.map((i) => i.decode().catch(() => null))).then(() => target.scrollIntoView());
         // Hervorgehoben ist, was gerade oben steht; am Ende der Seite das Letzte
         const follow = () => {
             const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 0;

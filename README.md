@@ -2650,8 +2650,9 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   Die Seite bindet nichts von der App ein, damit sie auch aus einer älteren Fassung heraus passt, und geht auch direkt im
   Browser. Alles kommt vom Server und ist so schon vor dem Update zu lesen. Fehlt eine Sprache, gilt Englisch. `version.py`
   prüft, ob jede Sprache und jedes Bild da ist und die Sprachen zusammenpassen, und schreibt die deutsche
-  Kurzfassung (`changes`) nach `messages.json` – für den GitHub-Release und ohne Netz. Fassungen bis 3.2.1 können das nicht: Ihnen
-  gibt `appdata/messages.php` die Neuerungen als Nachricht mit „Jetzt aktualisieren“ (alle Sprachen, CSS zeigt die eingestellte).
+  Kurzfassung (`changes`) nach `messages.json` – für den GitHub-Release und ohne Netz. Fassungen bis 3.2.1 können das nicht: 3.1.1 bis
+  3.2.1 gibt `appdata/messages.php` die Neuerungen als Nachricht mit „Jetzt aktualisieren“, samt allen übersprungenen Versionen
+  (alle Sprachen, CSS zeigt die eingestellte). Bis 3.1.0 kommt der alte Hinweis ohne Neuerungen, sie stehen gleich nach dem Update.
   Beim Hochladen müssen die `.md` in `news/` mit.
 
   **Neue Version:** oben im `changelog` eintragen (ohne `changes`), dazu den Ordner `news/<Version>/`, dann

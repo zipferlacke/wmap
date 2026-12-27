@@ -58,7 +58,7 @@ def rest():
         b.open('news/index.html?v=3.2.1&lang=de', 1)
         short = json.load(open(ROOT / 'news/3.2.1/short.json', encoding='utf-8'))
         d = b.js("""const a = document.querySelector('aside').getBoundingClientRect(), m = document.querySelector('main').getBoundingClientRect();
-          return { left: a.width > 0 && a.right <= m.left, links: [...document.querySelectorAll('aside a')].map((x) => x.textContent), n: history.length }""")
+          return { left: a.width > 150 && a.left < 5 && a.right <= m.left && Math.abs((m.left + m.right) / 2 - document.documentElement.clientWidth / 2) < 2, links: [...document.querySelectorAll('aside a')].map((x) => x.textContent), n: history.length }""")
         want = [x['title']['de'] for x in short['new']] + [f"Fix {i}: {x['de']}" for i, x in enumerate(short['fix'], 1)]
         b.js("document.querySelectorAll('aside a')[3].click()")
         time.sleep(1.5)
