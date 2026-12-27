@@ -2187,8 +2187,8 @@ Was die Karte betrifft (Datensparmodus), gilt beim nächsten Öffnen der Karte.
   Ladebalken und Prozent (der Service Worker meldet „update-progress“; lädt er
   schon im Hintergrund, steht der Balken gleich dort), danach lädt die Seite
   neu und zeigt, was neu ist: alle Versionen seit der zuletzt gesehenen. Im Hinweis selbst stehen nur die drei
-  wichtigsten Überschriften (reihum aus jeder Version die oberste) und „und n weitere“ für die übrigen Neuerungen und
-  Fixes, vom Server geholt, in der Sprache der App.
+  wichtigsten Überschriften (reihum aus jeder Version die oberste) und „und n weitere“ zum Aufklappen für die übrigen
+  Neuerungen und Fixes, vom Server geholt, in der Sprache der App.
   Gefragt wird je Seite nur einmal, auch wenn Karte, Leiste und Menü zugleich nachsehen. Ausgelassene
   Versionen werden übersprungen. Während Navigation oder Aufzeichnung fragt es
   nicht; scheitert das Laden, bleibt alles, wie es ist, und die Knöpfe kommen

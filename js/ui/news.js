@@ -261,15 +261,17 @@ async function releases(list) {
 
 const TOP = 3;                         // so viele Überschriften stehen im Hinweis auf eine neue Version
 
-/** Kurz für den Hinweis: die wichtigsten Überschriften (reihum aus jeder Version die oberste, dann die nächste) und wie viele Neuerungen und Fixes es noch sind */
+/** Kurz für den Hinweis: die wichtigsten Überschriften (reihum aus jeder Version die oberste, dann die nächste), der Rest – auch die Fixes – zum Aufklappen */
 async function headlines(list) {
   const parts = await Promise.all(list.map(newsOf));
   const all = [];
   for (let i = 0; i < Math.max(0, ...parts.map((p) => p.new.length)); i++) all.push(...parts.filter((p) => p.new[i]).map((p) => p.new[i].title ?? p.new[i].text));
   all.push(...parts.flatMap((p) => p.fix));
   if (!all.length) return '';
-  const more = all.length - TOP;
-  return `<ul class="update-news">${all.slice(0, TOP).map((x) => `<li>${x}</li>`).join('')}${more > 0 ? `<li class="update-more">${t('news.update.more', { n: more })}</li>` : ''}</ul>`;
+  const more = all.length - TOP, items = (list) => list.map((x) => `<li>${x}</li>`).join('');
+  return `<ul class="update-news">${items(all.slice(0, TOP))}</ul>
+    ${more > 0 ? `<details class="update-more"><summary>${t('news.update.more', { n: more })}</summary><ul>${items(all.slice(TOP))}</ul></details>` : ''}
+    <p class="update-details">${t('news.update.details')}</p>`;
 }
 
 /**
@@ -349,7 +351,7 @@ async function uiUpdate(latest, { forced, current = APP_VERSION, log = [] }) {
   // Inzwischen beantwortet (anderer Aufruf) oder unterwegs: nicht (noch einmal) fragen
   if (!forced && (session.get(LATER) === latest || await underway())) return null;
   const buttons = forced ? [{ value: 'update', label: t('news.update.button'), icon: 'system_update', primary: true }]
-    : [{ value: 'later', label: t('common.later') }, { value: 'update', label: t('news.update.button'), icon: 'system_update', primary: true }];
+    : [{ value: 'update', label: t('news.update.button'), icon: 'system_update', primary: true }, { value: 'later', label: t('common.later') }];
   return updateDialog({
     icon: 'system_update',
     title: forced ? t('news.update.forced_title') : t('news.update.title'),
@@ -430,8 +432,8 @@ function appHint(app, want) {
     title: t('news.app.title'),
     html: `<p>${t('news.app.text', { want: esc(want), app: esc(app), where: t(android ? 'news.app.via_store' : 'news.app.via_site') })}</p>`,
     buttons: [
-      { value: 'later', label: t('common.later') },
       { value: 'open', label: android ? t('news.app.to_store') : t('news.app.to_site'), icon: 'open_in_new', primary: true },
+      { value: 'later', label: t('common.later') },
     ],
     closable: true,
     onPick: async (v) => {
