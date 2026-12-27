@@ -65,6 +65,21 @@ body.dash-page { height: auto; overflow: visible; overflow-x: clip; }
     &.hot em { align-self: start; padding: .1rem .55rem; border-radius: 999px; background: var(--route); color: #fff; }
 }
 @media (min-width: 701px) { .dash-tile.main { grid-column: span 2; } }
+/* Handy: zwei Spalten mit flachen Kacheln, Symbol neben dem Titel – alle Ansichten passen auf einen Bildschirm */
+@media (max-width: 700px) {
+    .dash-tiles { grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .dash-tile {
+        grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: .1rem .5rem; min-height: 5.2rem; padding: .6rem .7rem; border-radius: .9rem;
+        .dash-icon { grid-row: 1 / span 2; margin: 0; font-size: 1.6rem; }
+        strong { align-self: end; font-size: var(--fs-300); line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+        small { display: none; }
+        em { grid-column: 2; align-self: start; margin: 0; font-size: var(--fs-100); line-height: 1.25; }
+        &:not(:has(em)) strong { grid-row: 1 / span 2; align-self: center; }
+        &.hot em { justify-self: start; }
+        .dash-bg { right: -.6rem; bottom: -.9rem; font-size: 4.6rem; }
+        &.main { grid-column: 1 / -1; min-height: 4.4rem; small { display: block; grid-column: 2; align-self: start; } }
+    }
+}
 
 .dash-store {
     display: grid; gap: .5rem;

@@ -10,16 +10,21 @@
  *          tour.html#k=….….…    gemeinsam planen: die Tour liegt verschlüsselt 30 Tage auf dem Server, wer den Link
  *                               hat, plant mit – jede Änderung geht zurück, alle 20 s kommt der Stand der anderen
  *
- * Hintergrund (tour.backgrounds): bekannte Wege aus Entdecken und eigene
- * Touren liegen unter der Planung – so, wie sie in OSM bzw. gespeichert
- * sind. Punkte nah an einem Hintergrund rasten auf ihm ein, und liegen zwei
+ * Oberfläche: Auf der Karte stehen Rückgängig, Hintergrund, Suche und „Mehr“,
+ * im Blatt die Zahlen, das Höhendiagramm mit dem Untergrund und die Wegtypen.
+ * Eine leere Tour fragt zuerst, womit man anfängt. Starten, Veröffentlichen
+ * und Löschen gibt es in der Übersicht der Tour (Meine Touren).
+ *
+ * Hintergrund (tour.backgrounds): geplante, aufgezeichnete und bekannte Touren,
+ * Touren von anderen oder aus einer Datei (ui/tour-pick.js) liegen unter der
+ * Planung – so, wie sie in OSM bzw. gespeichert sind. Punkte nah an einem Hintergrund rasten auf ihm ein, und liegen zwei
  * Punkte nacheinander darauf, folgt die Strecke dazwischen genau ihm statt
  * dem Routing. „So übernehmen“ nimmt den ganzen Verlauf. Hintergründe werden
  * mit der Tour gespeichert; entfernt man einen, ist er weg.
  */
 import { fmtLatLon, fmtMgrs } from '../core/coords.js';
 import { PROFILES } from '../core/config.js';
-import { createMap, showRoutes, showHover } from '../map/map.js';
+import { createMap, showRoutes, paintRoute, showHover } from '../map/map.js';
 import { segment, joinSegments, wayInfo, heightsAlong, hikingTime } from '../services/routing.js';
 import { ElevationProfile } from '../ui/elevation.js';
 import { tours, shapeOf, coordsOf, encodeShare, decodeShare, toGpx, download, local } from '../data/store.js';
@@ -32,9 +37,12 @@ import { mergeTours, resolve as resolveMerge } from '../data/tour-merge.js';
 import * as geocode from '../services/geocode.js';
 import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtClock, fmtDistance, fmtDuration, esc } from '../core/geo.js';
 import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
+import { pickTour } from '../ui/tour-pick.js';
+import { waysHtml, groundBands, planColors, PLAN_COLORS } from '../ui/ways.js';
+import { tracks, trackGeometry } from '../data/tracks.js';
 import { setupStages } from '../ui/tour-stages.js';
 import { setupRounds } from './tour-rounds.js';
-import { tourLine, originalRoute, searchTours } from '../services/known-tours.js';
+import { tourLine, originalRoute } from '../services/known-tours.js';
 import { locale, t } from '../core/i18n.js';
 import '../data/folder.js';   // gespeicherte Touren landen auch im verbundenen Ordner
 
@@ -118,25 +126,38 @@ const nameField = $('#tour-name');
 const saveButton = $('#save');
 const panel = sidePanel($('#sheet-src'), {
   id: 'sheet', label: t('tour.panel.label'), className: 'tour-panel', key: 'wmap.tourPanel',
-  barLeft: { icon: '<span class="msr">arrow_back</span>', title: t('tour.panel.back'), onClick: () => { location.href = './wege.html?tab=geplant'; } },
-  barRight: { icon: '<span class="msr">close</span>', title: t('tour.panel.close'), onClick: () => { location.href = './index.html'; } },
+  barLeft: { icon: '<span class="msr">arrow_back</span>', title: t('tour.panel.back'), onClick: () => leave() },
+  // Fertig: gespeichert ist schon (oder jetzt), weiter in der Übersicht der Tour
+  barRight: readOnly ? { icon: '<span class="msr">close</span>', title: t('tour.panel.close'), onClick: () => { location.href = './index.html'; } }
+    : { icon: `<span class="tour-done">${t('tour.done')}</span>`, title: t('tour.done_title'), onClick: () => leave() },
   onChange: () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitRoute, 280); },
 });
 const sheet = panel.dialog;
+/** Zur Übersicht der Tour – ohne Strecke zur Liste */
+async function leave() {
+  if (!readOnly && tour.points.length > 1) await save();
+  location.href = tour.id ? `./wege.html?tour=${encodeURIComponent(tour.id)}` : './wege.html?tab=geplant';
+}
 sheet.querySelector('.uD-header').classList.add('tour-bar');
 panel.title.replaceChildren(nameField);
 panel.left.querySelector('button')?.setAttribute('data-back', '');   // Zurück-Taste wie ← (core/back.js)
 panel.right.prepend(saveButton);
+panel.right.querySelector('button:has(.tour-done)')?.removeAttribute('data-shape');   // breit statt rund
 document.activeElement?.blur();                // kein Fokusrahmen um den Griff
-const mobile = () => matchMedia('(max-width: 700px)').matches;
+function mobile() { return matchMedia('(max-width: 700px)').matches; }
+
+// Knopfleiste der Karte: am Rechner neben dem Blatt
+new ResizeObserver(() => {
+  $('.tour-mapbar').style.setProperty('--bar-left', mobile() ? '.5rem' : `${(panel.collapsed ? 28 : sheet.offsetWidth) + 12}px`);
+}).observe(sheet);
 
 /** Freier Kartenausschnitt neben bzw. über dem Panel */
 function viewPadding() {
   const r = sheet.open && !panel.collapsed ? sheet.getBoundingClientRect() : null;
   if (!r) return { top: 60, bottom: 60, left: 40, right: 64 };
-  if (!mobile()) return { top: 40, bottom: 40, left: r.width + 40, right: 64 };
+  if (!mobile()) return { top: 40, bottom: 40, left: r.width + 84, right: 64 };
   const h = map.getContainer().clientHeight;
-  return { top: 60, bottom: Math.min(r.height + 20, h - 160), left: 20, right: 56 };
+  return { top: 60, bottom: Math.min(r.height + 20, h - 160), left: 64, right: 64 };
 }
 
 function fitRoute() {
@@ -162,24 +183,68 @@ function paintTitle() {
 }
 paintTitle();
 
-/* Teilen, GPX, Veröffentlichen, Löschen – unten im Panel */
-$('.tour-more').addEventListener('click', (e) => {
+/* Auf der Karte: „Mehr“, Suche – neben die Knopfleiste gestellt */
+const more = $('#tour-more'), finder = $('#tour-finder'), help = $('#tour-help');
+for (const pop of [more, finder]) {
+  pop.addEventListener('toggle', (e) => {
+    if (e.newState !== 'open') return;
+    const b = $('.tour-mapbar').getBoundingClientRect(), own = $(`[popovertarget="${pop.id}"]`).getBoundingClientRect();
+    pop.style.left = `${Math.min(b.right + 8, innerWidth - pop.offsetWidth - 6)}px`;
+    pop.style.top = `${Math.max(6, Math.min(own.top, innerHeight - pop.offsetHeight - 6))}px`;
+    if (pop === finder) $('#tour-search').focus();
+  });
+}
+more.addEventListener('click', (e) => {
   const act = e.target.closest('[data-tour]')?.dataset.tour;
+  if (e.target.closest('button')) more.hidePopover();
   if (act === 'share') shareTour();
   if (act === 'gpx') exportGpx();
-  if (act === 'publish') publishTour();
-  if (act === 'delete') deleteTour();
+  if (act === 'color') pickColor();
+  if (act === 'help') help.showPopover();
 });
 
-/* Anleitung als Notiz am i-Knopf: auf dem Rechner darunter, auf dem Handy volle Breite */
-const help = $('#tour-help');
+/* Anleitung: auf dem Rechner neben der Leiste, auf dem Handy volle Breite */
 help.addEventListener('toggle', (e) => {
   if (e.newState !== 'open') return;
-  const b = $('.tour-help-btn').getBoundingClientRect();
+  const b = $('.tour-mapbar').getBoundingClientRect();
   const wide = matchMedia('(min-width: 701px)').matches;
-  help.style.top = `${Math.round(b.bottom + 8)}px`;
-  help.style.left = wide ? `${Math.round(Math.min(b.left, innerWidth - help.offsetWidth - 12))}px` : '';
+  help.style.top = `${Math.round(wide ? b.top : 12)}px`;
+  help.style.left = wide ? `${Math.round(Math.min(b.right + 8, innerWidth - help.offsetWidth - 12))}px` : '';
 });
+
+/* Leere Tour: womit anfangen? */
+$('.tour-begin').addEventListener('click', (e) => {
+  const how = e.target.closest('[data-begin]')?.dataset.begin;
+  if (how === 'pick') addTours();
+  if (how === 'rounds') { begun = true; $('#rounds').click(); paintBegin(); }
+  if (how === 'search') finder.showPopover();
+  if (how === 'tap') { begun = true; paintBegin(); if (mobile()) panel.collapse(true); toast(t('tour.begin.tap.toast')); }
+});
+let begun = false;                      // „Leer anfangen“ gewählt: die Frage kommt nicht noch einmal
+function paintBegin() {
+  const ask_ = !readOnly && !begun && !tour.points.length && !tour.backgrounds.length;
+  $('.tour-begin').hidden = !ask_;
+  if (ask_) $('.tour-hint').hidden = true; else if (!tour.points.length && !readOnly && !rounds?.busy) $('.tour-hint').hidden = false;
+  sheet.classList.toggle('empty', !tour.points.length);
+}
+
+/* Farbe der Linie – dieselbe Wahl wie in der Übersicht der Tour */
+const COLOR_KEY = 'wmap.planColor';
+const planMode = () => { const m = local.get(COLOR_KEY, 'grade'); return m in PLAN_COLORS ? m : 'grade'; };
+let ways = null;                        // Wegtypen und Untergrund der Strecke (wayInfo)
+function paintColor() {
+  const c = route ? planColors(planMode(), { coords: route.coords, heights: route, info: ways }) : null;
+  paintRoute(map, c?.gradient ?? null);
+}
+async function pickColor() {
+  const v = await ask({
+    icon: 'palette', title: t('wege.color.on_map'), className: 'stacked',
+    buttons: [...Object.entries(PLAN_COLORS).map(([k, icon]) => ({ value: k, label: t(`tour.color.${k}`), icon, primary: k === planMode() })), { value: 'no', label: t('common.cancel') }],
+  });
+  if (!(v in PLAN_COLORS)) return;
+  local.set(COLOR_KEY, v);
+  paintColor();
+}
 
 /* Profil als Auswahlliste – daneben das Symbol der gewählten Art */
 function paintProfiles() {
@@ -260,8 +325,9 @@ function renderMarkers() {
     return m;
   });
   $('#undo').disabled = !undoStack.length;
+  paintBegin();
   const hint = $('.tour-hint');
-  hint.hidden = readOnly || n >= 2 || rounds?.busy;
+  hint.hidden = readOnly || n >= 2 || rounds?.busy || !$('.tour-begin').hidden;
   hint.textContent = n === 0 ? t('tour.hint.start') : t('tour.hint.next');
 }
 
@@ -454,7 +520,6 @@ const BG_COLORS = ['#be4bdb', '#1098ad', '#f08c00', '#5c7cfa', '#e64980'];
 const ON_TEMPLATE = 15;                 // Meter: so nah gilt ein Punkt als „auf dem Hintergrund“
 const KIND_OF = { hike: 'hike', walk: 'hike', road: 'bike', tour: 'bike', gravel: 'bike', mtb: 'mtb', drive: 'bike' };
 const bgs = [];                         // geladen: { def, color, sections, secCum, track, cum, loading, error }
-let bgOn = true;
 const keyOf = (b) => `${b.type}:${b.id}`;
 
 /**
@@ -463,7 +528,7 @@ const keyOf = (b) => `${b.type}:${b.id}`;
  * der Reihe nach verbunden (kommt nach, dauert bei Lücken etwas).
  */
 async function loadBackground(def, { fit = false } = {}) {
-  const g = { def, color: BG_COLORS[bgs.length % BG_COLORS.length], sections: [], secCum: [], track: null, cum: null, loading: true };
+  const g = { def, on: !def.off, color: BG_COLORS[bgs.length % BG_COLORS.length], sections: [], secCum: [], track: null, cum: null, loading: true };
   bgs.push(g);
   paintBackgrounds();
   try {
@@ -471,11 +536,21 @@ async function loadBackground(def, { fit = false } = {}) {
       const tk = tours.get(def.id);
       if (!tk?.shape) throw new Error(t('tour.bg.gone'));
       g.sections = [coordsOf(tk.shape)];
+    } else if (def.type === 'track') {
+      // Aufgezeichnet: mit Lücken in Stücken; liegt sie nur im Ordner, kommt sie von dort
+      const tk = await tracks.full(def.id).catch(() => null);
+      if (!tk?.shape) throw new Error(t('tour.bg.gone'));
+      const geo = trackGeometry(tk);
+      g.sections = geo.type === 'LineString' ? [geo.coordinates] : geo.coordinates;
+      g.track = coordsOf(tk.shape);
+    } else if (def.type === 'shape') {
+      g.sections = [coordsOf(def.shape)];
     } else {
       g.sections = (await tourLine(def.id, { kind: def.kind })).sections;
     }
     g.secCum = g.sections.map((c) => cumulative(c));
     if (g.sections.length === 1) { g.track = g.sections[0]; g.cum = g.secCum[0]; }
+    else if (g.track) g.cum = cumulative(g.track);
     else {
       originalRoute(def.id, def.kind).then(({ line }) => {
         g.track = line;
@@ -499,7 +574,7 @@ function fitBackground(g) {
 }
 
 function drawBackgrounds() {
-  const data = { type: 'FeatureCollection', features: bgs.flatMap((g, gi) => g.sections.map((c, i) => ({
+  const data = { type: 'FeatureCollection', features: bgs.flatMap((g, gi) => (g.on ? g.sections : []).map((c, i) => ({
     type: 'Feature', properties: { g: gi, i, color: g.color }, geometry: { type: 'LineString', coordinates: c },
   }))) };
   if (map.getSource(BG)) map.getSource(BG).setData(data);
@@ -512,36 +587,90 @@ function drawBackgrounds() {
       paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.5, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6, 14, 13] },
     }, map.getLayer('route-alt') ? 'route-alt' : undefined);
   }
-  if (map.getLayer(BG)) map.setLayoutProperty(BG, 'visibility', bgOn ? 'visible' : 'none');
 }
 
-let adding = false;
+let bgOpen = false;
+/** Knopf auf der Karte und – aufgeklappt – die Liste im Blatt: ein-/ausblenden, als Strecke übernehmen, entfernen */
 function paintBackgrounds() {
+  const badge = $('#bg-open b');
+  badge.textContent = bgs.length;
+  badge.hidden = !bgs.length;
+  $('#bg-open').setAttribute('aria-pressed', String(bgOpen));
+  paintBegin();
   const box = $('.tour-original');
-  box.hidden = readOnly && !bgs.length;
+  // Vorlage geöffnet und noch keine Punkte: Liste gleich zeigen – „übernehmen“ ist dann der nächste Schritt
+  box.hidden = !bgOpen && !(bgs.length && !tour.points.length) && !(readOnly && bgs.length);
   if (box.hidden) return;
-  const empty = !tour.points.length;
+  const kinds = { tour: t('tour.bg.own_tour_small'), track: t('tour.bg.recorded'), shape: t('tour.bg.shared') };
   const rows = bgs.map((g, i) => `
-    <li><i style="background:${g.color}"></i>
-      <span><strong>${esc(g.def.name || (g.def.type === 'tour' ? t('tour.bg.own_tour') : t('tour.bg.known_way')))}</strong>
-        <small>${g.error ? esc(g.error) : g.loading ? t('tour.bg.loading') : g.def.type === 'tour' ? t('tour.bg.own_tour_small')
-          : `${t('tour.bg.from_osm')}${g.sections.length > 1 ? `${t('tour.bg.pieces', { n: g.sections.length })}${g.track ? '' : t('tour.bg.joining')}` : ''}`}</small></span>
-      ${tour.fixed || g.loading || g.error ? '' : `<button type="button" class="button${empty ? ' primary' : ''}" data-bg="take" data-i="${i}" title="${t('tour.bg.take.title')}"><span class="msr">done_all</span> ${t('tour.bg.take.button')}</button>`}
-      <button type="button" class="button" data-shape="round no-background" data-bg="remove" data-i="${i}" title="${t('tour.bg.remove')}"><span class="msr">close</span></button>
+    <li class="${g.on ? '' : 'off'}"><i style="background:${g.color}"></i>
+      <span><strong>${esc(g.def.name || (g.def.type === 'way' ? t('tour.bg.known_way') : t('tour.bg.own_tour')))}</strong>
+        <small>${g.error ? esc(g.error) : g.loading ? t('tour.bg.loading') : kinds[g.def.type] ?? `${t('tour.bg.from_osm')}${g.sections.length > 1 ? `${t('tour.bg.pieces', { n: g.sections.length })}${g.track ? '' : t('tour.bg.joining')}` : ''}`}</small></span>
+      <button type="button" class="button" data-shape="round no-background" data-bg="eye" data-i="${i}" aria-pressed="${g.on}" title="${g.on ? t('tour.bg.hide') : t('tour.bg.show')}"><span class="msr">${g.on ? 'visibility' : 'visibility_off'}</span></button>
+      ${g.loading || g.error ? '' : `<button type="button" class="button" data-shape="round no-background" data-bg="take" data-i="${i}" title="${t('tour.bg.take.title')}"><span class="msr">edit_road</span></button>`}
+      ${readOnly ? '' : `<button type="button" class="button" data-shape="round no-background" data-bg="remove" data-i="${i}" title="${t('tour.bg.remove')}"><span class="msr">close</span></button>`}
     </li>`).join('');
   box.innerHTML = `
-    <span class="section-title">${t('tour.bg.title')}</span>
-    ${bgs.length && empty ? `<p class="muted">${t('tour.bg.hint')}</p>` : ''}
-    ${bgs.length ? `<ul class="bg-list">${rows}</ul>` : ''}
-    <div class="tour-tools">
-      <button type="button" class="button" data-bg="add" aria-expanded="${adding}"><span class="msr">add</span> ${t('tour.bg.add')}</button>
-      ${bgs.length ? `<button type="button" class="button" data-bg="toggle"><span class="msr">${bgOn ? 'visibility_off' : 'visibility'}</span> ${bgOn ? t('tour.bg.hide') : t('tour.bg.show')}</button>` : ''}
-      ${bgs.length && !empty ? `<button type="button" class="button" data-bg="fresh"><span class="msr">edit_road</span> ${t('tour.bg.fresh')}</button>` : ''}
-    </div>
-    ${adding ? `<form class="tour-search bg-search" autocomplete="off"><span class="msr">search</span>
-      <input type="search" placeholder="${t('tour.bg.search.placeholder')}" aria-label="${t('tour.bg.search.label')}"></form>
-      <ul class="tour-search-results bg-results"></ul>` : ''}`;
-  if (adding) box.querySelector('.bg-search input').focus();
+    <div class="bg-head"><h3 class="plan-h"><span class="msr">layers</span> ${t('tour.bg.title')}</h3>
+      ${bgOpen ? `<button type="button" class="button" data-shape="round no-background" data-bg="close" title="${t('common.close')}"><span class="msr">close</span></button>` : ''}</div>
+    ${bgs.length ? `<ul class="bg-list">${rows}</ul><p class="muted">${t('tour.bg.legend', { eye: '<span class="msr">visibility</span>', take: '<span class="msr">edit_road</span>', gone: '<span class="msr">close</span>' })}</p>` : `<p class="muted">${t('tour.bg.empty')}</p>`}
+    ${readOnly ? '' : `<button type="button" class="button bg-add" data-bg="add"><span class="msr">add</span> ${t('tour.bg.add')}</button>`}`;
+}
+
+/** Auswählen und in den Hintergrund legen – oder eine als Strecke zum Bearbeiten laden */
+async function addTours() {
+  const v = await pickTour({ map, kind: KIND_OF[tour.profile] ?? 'hike', exclude: new Set([...tour.backgrounds.map(keyOf), ...(tour.id ? [`tour:${tour.id}`] : [])]) });
+  if (!v) return;
+  if (readOnly) adopt();
+  if (v.edit) { await editFrom(v.items[0]); return; }
+  bgOpen = tour.points.length > 0 || bgOpen;
+  v.items.forEach((def, i) => {
+    if (tour.backgrounds.some((x) => keyOf(x) === keyOf(def))) return;
+    tour.backgrounds.push(def);
+    loadBackground(def, { fit: i === 0 && !tour.points.length });
+  });
+  scheduleSave();
+}
+
+/** Als Strecke laden, ohne sie in den Hintergrund zu legen; Punkte und Art einer geplanten Tour kommen mit */
+async function editFrom(def) {
+  status(t('tour.bg.take.busy'));
+  try {
+    const own = def.type === 'tour' ? tours.get(def.id) : null;
+    if (own?.points?.length > 1) {
+      remember();
+      Object.assign(tour, { points: own.points.map((p) => p.slice()), shape: own.shape, fixed: true, stages: [] });
+      if (PROFILES[own.profile]?.tour) { tour.profile = own.profile; paintProfiles(); }
+      named(def);
+      await recompute({ fit: true });
+    } else {
+      const line = def.type === 'track' ? coordsOf((await tracks.full(def.id)).shape) : def.type === 'shape' ? coordsOf(def.shape) : own ? coordsOf(own.shape) : (await originalRoute(def.id, def.kind)).line;
+      await takeLine(line, def);
+    }
+  } catch (err) { status(null); toast(t('tour.bg.take.failed', { error: err.message })); }
+  paintBackgrounds();
+}
+/** Stand für „Rückgängig“ merken */
+function remember() {
+  const prev = tour.points.map((p) => p.slice());
+  prev.fixed = !!tour.fixed;
+  prev.shape = tour.shape;
+  undoStack.push(prev);
+}
+function named(def) {
+  if (tour.name) return;
+  tour.name = def.name;
+  nameInput.value = tour.name;
+  paintTitle();
+}
+async function takeLine(line, def) {
+  remember();
+  tour.points = simplifyTo(line, 20);
+  tour.shape = shapeOf(line.length > 1500 ? simplifyTo(line, 1500) : line);
+  tour.fixed = true;
+  tour.stages = [];
+  named(def);
+  await recompute({ fit: true });
 }
 
 /* ── Stellen auf einer Linie und Stücke dazwischen ──────────────────────── */
@@ -601,7 +730,7 @@ function between(line, cum, a, b) {
 
 /** Punkt nah an einem Hintergrund → genau darauf (10 Pixel beim Tippen und Ziehen) */
 function snapPoint(p, screen = map.project(p)) {
-  if (!bgOn || !map.getLayer(BG)) return null;
+  if (!map.getLayer(BG)) return null;
   const hit = map.queryRenderedFeatures([[screen.x - 10, screen.y - 10], [screen.x + 10, screen.y + 10]], { layers: [BG] })[0];
   const g = hit && bgs[hit.properties.g];
   const c = g?.sections[hit.properties.i];
@@ -616,7 +745,7 @@ const heightCache = new Map();
  */
 async function templatePart(a, b) {
   for (const g of bgs) {
-    if (g.loading || g.error) continue;
+    if (g.loading || g.error || !g.on) continue;
     // Erst der durchgehende Track, sonst ein einzelnes Stück
     const lines = [...(g.track ? [[g.track, g.cum]] : []), ...g.sections.map((c, i) => [c, g.secCum[i]])];
     for (const [line, cum] of lines) {
@@ -638,89 +767,45 @@ async function templatePart(a, b) {
 async function takeBackground(g, button) {
   if (readOnly) adopt();
   button.disabled = true;
-  button.innerHTML = `<span class="msr spin">progress_activity</span> ${t('tour.bg.take.busy')}`;
+  button.innerHTML = '<span class="msr spin">progress_activity</span>';
   try {
-    const line = g.track ?? (g.def.type === 'way' ? (await originalRoute(g.def.id, g.def.kind)).line : g.sections[0]);
-    const prev = tour.points.map((p) => p.slice());
-    prev.fixed = !!tour.fixed;
-    undoStack.push(prev);
-    tour.points = simplifyTo(line, 20);
-    tour.shape = shapeOf(line.length > 1500 ? simplifyTo(line, 1500) : line);
-    tour.fixed = true;
-    tour.stages = [];
-    if (!tour.name) { tour.name = g.def.name; nameInput.value = tour.name; paintTitle(); }
-    await recompute({ fit: true });
+    await takeLine(g.track ?? (g.def.type === 'way' ? (await originalRoute(g.def.id, g.def.kind)).line : g.sections[0]), g.def);
   } catch (err) { toast(t('tour.bg.take.failed', { error: err.message })); }
   paintBackgrounds();
 }
 
+$('#bg-open').addEventListener('click', () => {
+  bgOpen = !bgOpen;
+  if (bgOpen && !bgs.length) { bgOpen = false; addTours(); return; }
+  if (bgOpen) panel.collapse(false);
+  paintBackgrounds();
+  if (bgOpen) $('.tour-original').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
 $('.tour-original').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-bg]');
   const act = b?.dataset.bg;
-  if (!act) {
-    const pick = e.target.closest('[data-add]');
-    if (pick) addBackground(JSON.parse(pick.dataset.add));
-    return;
-  }
+  if (!act) return;
   const g = bgs[Number(b.dataset.i)];
-  if (act === 'toggle') { bgOn = !bgOn; drawBackgrounds(); }
-  if (act === 'add') adding = !adding;
+  if (act === 'close') bgOpen = false;
+  if (act === 'eye' && g) {
+    g.on = !g.on;
+    if (g.on) delete g.def.off; else g.def.off = true;
+    drawBackgrounds();
+    if (!readOnly) scheduleSave();
+  }
+  if (act === 'add') { await addTours(); return; }
   if (act === 'remove' && g) {
     if (readOnly) adopt();
     bgs.splice(bgs.indexOf(g), 1);
+    if (!bgs.length) bgOpen = false;
     tour.backgrounds = tour.backgrounds.filter((x) => keyOf(x) !== keyOf(g.def));
     drawBackgrounds();
     scheduleSave();
     if (!tour.fixed && tour.points.length > 1) recompute();
   }
   if (act === 'take' && g) { await takeBackground(g, b); return; }
-  if (act === 'fresh') {
-    if (readOnly) adopt();
-    // Von vorn: der Hintergrund bleibt, die eigene Strecke entsteht Punkt für Punkt
-    tour.fixed = false;
-    tour.stages = [];
-    change(() => { tour.points = []; });
-    bgOn = true;
-    drawBackgrounds();
-    toast(t('tour.bg.fresh_toast'));
-  }
   paintBackgrounds();
 });
-
-function addBackground(def) {
-  adding = false;
-  if (tour.backgrounds.some((x) => keyOf(x) === keyOf(def))) { paintBackgrounds(); return; }
-  if (readOnly) adopt();
-  tour.backgrounds.push(def);
-  loadBackground(def, { fit: true });
-  scheduleSave();
-}
-
-/* Suche: eigene Touren (sofort) und bekannte Wege (Waymarked Trails) */
-let bgCtl = null;
-const bgSearch = debounce(async (q) => {
-  const list = $('.tour-original .bg-results');
-  if (!list) return;
-  const low = q.toLowerCase();
-  const mine = tours.all().filter((tk) => tk.id !== tour.id && tk.shape && tk.name?.toLowerCase().includes(low)).slice(0, 5)
-    .map((tk) => ({ def: { type: 'tour', id: tk.id, name: tk.name }, icon: 'bookmark', sub: tk.stats?.length ? t('tour.bg.own_tour_length', { length: fmtDistance(tk.stats.length) }) : t('tour.bg.own_tour') }));
-  const row = (x) => `<li><button type="button" class="button" data-add='${esc(JSON.stringify(x.def))}'><span class="msr">${x.icon}</span>
-    <span>${esc(x.def.name)}<small>${esc(x.sub)}</small></span></button></li>`;
-  list.innerHTML = mine.map(row).join('') + (q.length >= 3 ? `<li class="muted">${t('tour.bg.search.busy')}</li>` : '');
-  if (q.length < 3) return;
-  bgCtl?.abort();
-  bgCtl = new AbortController();
-  const kind = KIND_OF[tour.profile] ?? 'hike';
-  try {
-    const ways = (await searchTours(q, kind, { signal: bgCtl.signal })).slice(0, 8)
-      .map((w) => ({ def: { type: 'way', id: w.id, kind, name: w.name }, icon: 'route', sub: [w.network, w.ref].filter(Boolean).join(' · ') }));
-    list.innerHTML = [...mine, ...ways].map(row).join('') || `<li class="muted">${t('tour.search.none')}</li>`;
-  } catch (err) {
-    if (err.name !== 'AbortError') list.innerHTML = mine.map(row).join('') + `<li class="muted">${t('tour.bg.search.failed', { error: esc(err.message) })}</li>`;
-  }
-}, 300);
-$('.tour-original').addEventListener('input', (e) => { if (e.target.closest('.bg-search')) bgSearch(e.target.value.trim()); });
-$('.tour-original').addEventListener('submit', (e) => e.preventDefault());
 
 const startBackgrounds = () => {
   paintBackgrounds();
@@ -780,11 +865,13 @@ async function recompute({ fit = false } = {}) {
     rounds?.refresh();
     routeChanged();
     $('.tour-ways').innerHTML = '';
+    ways = null;
     status(null);
+    paintBackgrounds();
     scheduleSave();
     return;
   }
-  if (tour.fixed && tour.shape) { await fixedRoute(my); return; }
+  if (tour.fixed && tour.shape) { await fixedRoute(my, fit); return; }
   status(t('tour.status.computing'));
   try {
     const pairs = tour.points.slice(1).map((b, i) => [tour.points[i], b]);
@@ -794,9 +881,11 @@ async function recompute({ fit = false } = {}) {
     route = { ...joinSegments(parts, tour.profile), id: 0 };
     // Wo entlang der Linie die gesetzten Punkte liegen – für „Punkt einfügen“
     let acc = 0;
+    ways = null;
     route.stops = [0, ...parts.map((p) => (acc += p.cum[p.cum.length - 1]))];
     showRoutes(map, [route], 0);
-    elevation.show(route);
+    elevation.show(route, { title: t('wege.planned.profile') });
+    paintColor();
     paintStats();
     routeChanged();
     status(null);
@@ -812,16 +901,18 @@ async function recompute({ fit = false } = {}) {
  * Fester Verlauf (bekannter Weg, GPX): die Linie so, wie sie ist – nur
  * Höhen und Zeit dazu. Neu gerechnet wird erst, wenn man Punkte ändert.
  */
-async function fixedRoute(my) {
+async function fixedRoute(my, fit = false) {
   const coords = coordsOf(tour.shape);
   const cum = cumulative(coords);
   const length = cum[cum.length - 1];
   route = { id: 0, coords, cum, length, bounds: bbox(coords), elevation: [], ascent: 0, descent: 0, minEle: null, maxEle: null, maneuvers: [] };
   // Wo die Punkte auf der Linie liegen – für „auf die Linie tippen = Punkt einfügen“
+  ways = null;
   route.stops = tour.points.map((p) => nearestOnLine(coords, cum, p).along);
-  const pace = { hike: null, walk: null, road: 7, tour: 4.5, gravel: 5, mtb: 4, drive: 16 }[tour.profile];
+  const pace = PACE[tour.profile];
   route.time = pace ? length / pace : hikingTime(length, 0, 0);
   showRoutes(map, [route], 0);
+  if (fit) fitRoute();
   paintStats();
   routeChanged();
   status(t('tour.status.original'), false);
@@ -831,7 +922,8 @@ async function fixedRoute(my) {
     if (my !== seq) return;
     Object.assign(route, h);
     if (!pace) route.time = hikingTime(length, h.ascent, h.descent);
-    elevation.show({ ...route, length });
+    elevation.show({ ...route, length }, { bands: groundBands(ways, length / 1000), title: t('wege.planned.profile') });
+    paintColor();
     paintStats();
     routeChanged();
   } catch { /* ohne Höhen */ }
@@ -852,33 +944,19 @@ function paintStats() {
   box.innerHTML = by ? `<span class="msr">wb_twilight</span> <span>${esc(t('daylight.start_by', { latest: fmtClock(by.latest), set: fmtClock(by.set) }))}</span>` : daylightHtml(dark);
 }
 
-/* Wegtypen und Beläge als Balken – wie viel Asphalt, Schotter, Pfad … */
-const WAY_COLORS = {
-  Radweg: '#1c7ed6', Fußweg: '#74c0fc', Pfad: '#2f9e44', Bergpfad: '#5c3d1e', Feldweg: '#a9791b', Treppe: '#868e96',
-  Fähre: '#15aabf', Schnellstraße: '#c92a2a', Hauptstraße: '#f76707', Wohnstraße: '#fab005', Nebenstraße: '#ced4da',
-  Asphalt: '#495057', Befestigt: '#868e96', Pflaster: '#adb5bd', Verdichtet: '#c9a36b', Erdweg: '#8b5e34',
-  Schotter: '#b08968', Naturpfad: '#40c057', Unwegsam: '#e03131', Unbekannt: '#dee2e6',
-};
-
+/* Wegtypen und Untergrund: Balken, Streifen im Höhendiagramm und Farbe der Linie (ui/ways.js) */
 async function loadWays(my) {
   const box = $('.tour-ways');
   box.innerHTML = `<p class="muted">${t('tour.ways.loading')}</p>`;
   try {
     const info = await wayInfo(route.coords, tour.profile);
     if (my !== seq) return;
-    const block = (title, rows) => {
-      const total = rows.reduce((a, [, m]) => a + m, 0) || 1;
-      const main = rows.filter(([, m]) => m / total >= 0.005);
-      return `<div class="ways-block">
-        <h3 class="section-title">${title}</h3>
-        <div class="ways-bar">${main.map(([n, m]) => `<span style="flex:${m};background:${WAY_COLORS[n] ?? '#adb5bd'}" title="${esc(n)}"></span>`).join('')}</div>
-        <ul class="ways-legend">${main.map(([n, m]) => `
-          <li><i style="background:${WAY_COLORS[n] ?? '#adb5bd'}"></i>${esc(n)} <b>${fmtDistance(m)}</b></li>`).join('')}</ul>
-      </div>`;
-    };
-    box.innerHTML = block(t('tour.ways.types'), info.ways) + block(t('tour.ways.surfaces'), info.surfaces);
+    ways = info;
+    box.innerHTML = waysHtml(info);
+    if (route.elevation?.length) elevation.show(route, { bands: groundBands(info, route.length / 1000), title: t('wege.planned.profile') });
+    paintColor();
   } catch {
-    box.innerHTML = '';
+    if (my === seq) box.innerHTML = '';
   }
 }
 
@@ -1303,36 +1381,6 @@ function exportGpx() {
   const name = tour.name || t('tour.file_default');
   const file = `${name.toLowerCase().replace(/[^a-z0-9äöüß]+/gi, '-').replace(/^-|-$/g, '') || t('tour.file_default')}.gpx`;
   download(file, toGpx({ ...tour, name }, route.coords, eleAt));
-}
-
-/** Tour für alle auf WMap teilen (Entdecken → Von anderen) – sofort sichtbar */
-async function publishTour() {
-  if (!route) { toast(t('tour.toast.need_route')); return; }
-  const { ensureLogin } = await import('../services/konto.js');
-  const { api } = await import('../services/api.js');
-  const v = await ask({
-    icon: 'public', title: t('tour.publish.title'),
-    text: t('tour.publish.text'),
-    buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('tour.more.publish'), primary: true }],
-  });
-  if (v !== 'yes' || !await ensureLogin(t('tour.publish.login_reason'))) return;
-  if (!tour.name) { tour.name = await defaultName(); nameInput.value = tour.name; }
-  try {
-    const r = await api(['tours', 'save'], {
-      id: tour.serverId ?? undefined, name: tour.name, description: tour.description ?? '', profile: tour.profile,
-      shape: shapeOf(simplifyTo(route.coords, 1500)), length: route.length, ascent: route.ascent ?? 0, bbox: route.bounds, publish: true,
-    });
-    tour.serverId = r.id;
-    scheduleSave();
-    toast(t('tour.publish.done'));
-  } catch (err) { toast(err.message); }
-}
-
-function deleteTour() {
-  if (!tour.id) { location.href = './wege.html?tab=geplant'; return; }
-  if (!confirm(t('tour.delete_confirm', { name: tour.name }))) return;
-  tours.remove(tour.id);
-  location.href = './wege.html?tab=geplant';
 }
 
 /* Beim Verlassen das Vorschaubild nachziehen, falls es noch keins gibt */

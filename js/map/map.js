@@ -844,7 +844,8 @@ function firstLabelLayer(map) {
 
 function addLayers(map) {
   for (const id of ['reach', 'highlight-shapes', 'highlight-points', 'routes', 'traffic', 'pois', 'hover', 'nav-arrows', 'nav-signals', 'nav-road']) {
-    map.addSource(id, { type: 'geojson', data: EMPTY });
+    // Mit lineMetrics lässt sich die Linie entlang der Strecke färben (paintRoute)
+    map.addSource(id, { type: 'geojson', data: EMPTY, ...(id === 'routes' ? { lineMetrics: true } : {}) });
   }
   const labels = firstLabelLayer(map);
   // Route unter die 3D-Häuser: Gebäude verdecken sie, wie in echt
@@ -1270,6 +1271,11 @@ export function showRoutes(map, routes, selected, focusLeg = null) {
       }];
     })));
   });
+}
+
+/** Gewählte Route entlang der Strecke färben (`gradient`: line-gradient, ui/ways.js planColors) – null: einfarbig */
+export function paintRoute(map, gradient) {
+  whenReady(map, () => { if (map.getLayer('route-main')) map.setPaintProperty('route-main', 'line-gradient', gradient ?? undefined); });
 }
 
 export function showHighlight(map, { shapes = [], points = [] } = {}) {

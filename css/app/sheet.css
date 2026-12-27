@@ -313,6 +313,14 @@
         .dg_item .msr, .dg_row_icon .msr { font-size: 1.1rem; }
         .dg_chip_label .msr { font-size: .95rem; }
     }
+    &.elev-plan {
+        height: 10rem;
+        .dg_title { display: flex; align-items: center; gap: .2rem; font-size: var(--fs-200); font-weight: 600; white-space: nowrap; }
+        .dg_head { flex-wrap: nowrap; }
+        .dg_tools { flex-wrap: nowrap; justify-content: flex-end; gap: .25rem; }
+        .dg_chip { padding: 1px 6px; }
+        .dg_fsbtn { margin-left: 0; }
+    }
     .elev-mountain {
         color: var(--elev);
         font-size: 1.5rem;
@@ -351,6 +359,14 @@
     gap: .5rem;
 
     .save-tour { width: 3rem; height: 3rem; flex-shrink: 0; }
+    /* So groß wie „Starten“, damit man es neben dem Lenkrad trifft; gibt es nur mit Android Auto verbunden */
+    .send-car {
+        flex: 1; height: 3rem; justify-content: center; gap: .3rem; border: 2px solid var(--route); border-radius: 999px;
+        background: color-mix(in srgb, var(--route) 10%, var(--surface)); color: var(--route); font-weight: 600; white-space: nowrap;
+        &[hidden] { display: none; }
+        .msr { color: inherit; } .msr:last-child { font-size: 1.1rem; }
+    }
+    &:has(.send-car:not([hidden])) .start-nav { font-size: var(--fs-300); }
     .start-nav {
         flex: 1;
         height: 3rem;

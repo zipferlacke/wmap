@@ -228,9 +228,9 @@ async function fromUrl() {
       if (PROFILES[r.profile]?.nav) setProfile(r.profile);
       enterRoute({ waypoints: r.waypoints });
     } else if (p.get('tour')) {
-      await startTour(p.get('tour'), p.has('start'));
+      await startTour(p.get('tour'), p.has('start'), choice(p));
     } else if (p.get('track')) {
-      await startTrack(p.get('track'), p.has('start'));
+      await startTrack(p.get('track'), p.has('start'), choice(p));
     } else if (p.get('anfrage')) {
       answerRequest(p.get('anfrage'));
     } else if (p.get('geo')) {
@@ -244,10 +244,13 @@ async function fromUrl() {
  * `start` geht die Navigation los, sobald die Route steht. Aufgezeichnet
  * wird sie immer (app/nav.js) – auch wenn „Fahrten merken“ aus ist.
  */
-async function startTour(id, go) {
+/** Beim Starten gewählt (ui/start-tour.js): womit unterwegs, neu berechnet oder wie geplant, aufzeichnen */
+const choice = (p) => ({ as: PROFILES[p.get('as')]?.tour ? p.get('as') : null, fresh: p.get('way') === 'new', rec: p.has('rec') ? p.get('rec') === '1' : null });
+
+async function startTour(id, go, how) {
   const tour = tours.all().find((x) => x.id === id);
   if (!tour?.points?.length) { toast(t('map.link.tour_missing')); return; }
-  return navigateTour(tour, go);
+  return navigateTour(tour, go, how);
 }
 
 /**
@@ -256,18 +259,19 @@ async function startTour(id, go) {
  * neu gerechnet – wie bei einer geplanten Tour mit festem Verlauf. Liegt sie
  * nur im verbundenen Ordner, kommt sie von dort.
  */
-async function startTrack(id, go) {
+async function startTrack(id, go, how) {
   let tour = null;
   try { tour = await tracks.full(id); } catch (err) { toast(err.message); return; }
   if (!tour?.shape) { toast(t('map.link.tour_missing')); return; }
-  return navigateTour(trackAsTour(tour), go);
+  return navigateTour(trackAsTour(tour), go, how);
 }
 
-async function navigateTour(tour, go) {
-  const costing = PROFILES[tour.profile]?.costing;
+async function navigateTour(tour, go, { as = null, fresh = false, rec = null } = {}) {
+  // Wie geplant: die Wege der ursprünglichen Art, auch wenn man sie heute anders zurücklegt
+  const costing = PROFILES[fresh && as ? as : tour.profile]?.costing;
   setProfile(costing === 'bicycle' ? 'bike' : costing === 'auto' ? 'car' : 'foot');
   const n = tour.points.length;
-  navTour.set(tour);
+  navTour.set({ ...tour, recordAs: as, record: rec });
   enterRoute({ waypoints: tour.points.map((point, i) => ({ label: i === 0 ? t('route.waypoint.tour_start', { name: tour.name }) : i === n - 1 ? tour.name : `${tour.name} · ${i}`, point, me: false })) });
   if (!go) return;
   // Warten, bis die Route berechnet ist – dann los

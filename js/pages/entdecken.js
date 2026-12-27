@@ -23,6 +23,8 @@ import { daylight, daylightHtml, lastStart } from '../core/daylight.js';
 import { tracks } from '../data/tracks.js';
 import { photosAlong } from '../services/photos.js';
 import { photoStrip } from '../ui/photos.js';
+import { startTour } from '../ui/start-tour.js';
+import { placesAlong } from '../ui/places-along.js';
 import { encodeShare, local, coordsOf, shapeOf, tours } from '../data/store.js';
 import { ask, toast } from '../ui/dialogs.js';
 import { mapPage } from '../ui/map-page.js';
@@ -355,17 +357,13 @@ async function showKnown(route) {
         <div><strong data-p="up">…</strong><small>${t('tour.stats.up')}</small></div>
         <div><strong data-p="unpaved">…</strong><small>${t('entdecken.preview.unpaved')}</small></div>
       </div>
-      <div class="weg-actions">
-        <button type="button" class="button primary" data-known="start"><span class="msr">navigation</span> ${t('entdecken.preview.start')}</button>
-        <button type="button" class="button" data-known="save"><span class="msr">bookmark_add</span> ${t('entdecken.preview.save')}</button>
-        <button type="button" class="button" data-open-known><span class="msr">edit_road</span> ${t('entdecken.open_planner')}</button>
-      </div>
       <dl class="ent-rows">
         <div data-row="light" hidden><dt></dt><dd></dd></div>
         <div data-row="access"><dt>${t('entdecken.preview.access')}</dt><dd>…</dd></div>
         <div data-row="walked"><dt>${kind === 'hike' ? t('entdecken.preview.walked') : t('entdecken.preview.ridden')}</dt><dd>…</dd></div>
       </dl>
       <div class="ent-photos"></div>
+      <div class="ent-places"></div>
       <div class="ent-elevation elevation" hidden></div>
       ${inf.from && inf.to && inf.from !== inf.to && !round ? `<p class="ent-itinerary"><span class="msr">trip_origin</span> ${esc(inf.via.join(' → '))}</p>` : ''}
       ${tags.symbol || inf.symbol ? `<p class="ent-mark">${inf.symbol ? `<img class="wmt-symbol" src="${esc(inf.symbol)}" alt="">` : ''}<span>${t('entdecken.known.mark', { mark: esc(tags.symbol ?? route.symbolText ?? '') })}</span></p>` : ''}
@@ -377,7 +375,12 @@ async function showKnown(route) {
       ${stages.length ? `<h3 class="ent-h">${t('entdecken.known.stages')}</h3>
         <table class="wege-table"><tbody>${stages.map((r) => `<tr data-route="${r.id}" tabindex="0"><td class="w-icon"><span class="msr">flag</span></td>
           <td class="w-name"><strong>${esc(r.name)}</strong><small>${esc(r.ref ?? '')}</small></td><td class="w-num">${r.length ? fmtDistance(r.length) : ''}</td></tr>`).join('')}</tbody></table>` : ''}
-      <p class="muted">${t('entdecken.known.planner_hint')}</p>`;
+      <p class="muted">${t('entdecken.known.planner_hint')}</p>
+      <div class="weg-actions tiles">
+        <button type="button" class="button primary" data-known="start"><span class="msr">navigation</span> ${t('tour.start.short')}</button>
+        <button type="button" class="button" data-open-known><span class="msr">edit_road</span> ${t('entdecken.preview.planner')}</button>
+        <button type="button" class="button" data-known="save"><span class="msr">bookmark_add</span> ${t('entdecken.preview.save')}</button>
+      </div>`;
     paintPreview(route, sections, line, !!round, meters);
     content.querySelectorAll('[data-known]').forEach((b) => b.addEventListener('click', () => takeKnown(route, b)));
     $('[data-open-known]', content).addEventListener('click', async (e) => {
@@ -430,6 +433,7 @@ function paintPreview(route, sections, line, round, meters) {
   }).catch(() => { set('time', '–'); set('up', '–'); });
 
   photosAlong(coords, { signal }).then((list) => { if (still() && list.length) $('.ent-photos', content).append(photoStrip(list, t('photos.along'))); }).catch(() => {});
+  placesAlong({ box: $('.ent-places', content), map, coords, signal }).catch(() => {});
 
   unpavedShare(coords, profile, { signal }).then((v) => set('unpaved', v === null ? '–' : `${Math.round(v * 100)} %`)).catch(() => set('unpaved', '–'));
 
@@ -469,7 +473,7 @@ async function takeKnown(route, button) {
       });
     } catch (err) { toast(t('entdecken.known.load_failed', { error: err.message })); return; } finally { button.disabled = false; button.innerHTML = html; }
   }
-  if (start) location.href = `./index.html?tour=${encodeURIComponent(tour.id)}&start`;
+  if (start) startTour({ id: tour.id, kind: 'tour', name: tour.name, profile: tour.profile, length: tour.stats?.length ?? 0, ascent: tour.stats?.ascent, descent: tour.stats?.descent, start: tour.points[0] });
   else toast(t('entdecken.preview.saved'), { action: { label: t('common.view'), run: () => { location.href = `./wege.html?tour=${encodeURIComponent(tour.id)}`; } } });
 }
 

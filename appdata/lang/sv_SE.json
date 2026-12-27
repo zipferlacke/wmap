@@ -1641,11 +1641,14 @@
       "fixed": "fast sträckning",
       "ascent": "↗ {v} m",
       "updated": "Senast ändrad {date}",
-      "start": "Starta tur",
-      "car_title": "Skicka till WMap i Android Auto – där visas översikten med ”Kör”",
-      "car": "Till bilen",
-      "open": "Öppna i planeraren",
-      "gpx": "GPX"
+      "profile": "Höjd och underlag",
+      "edit": "Redigera",
+      "publish": "Publicera",
+      "download": "Ladda ner (GPX)",
+      "copy": "Redigera en kopia",
+      "copy_name": "{name} (kopia)",
+      "text": "Ändra beskrivning",
+      "planned_as": "Planerad som {profile}"
     },
     "default_tour": "Tur",
     "default_way": "Tur",
@@ -1738,7 +1741,6 @@
       "max_hr": "max. puls",
       "watt": "{v} W",
       "avg_pow": "Ø effekt",
-      "time": "Tid",
       "down": "Nedför",
       "moving_pauses": "i rörelse / med pauser"
     },
@@ -2055,7 +2057,13 @@
       "start": "Starta",
       "save": "Spara",
       "saved": "Sparad under ”Planerade”",
-      "saved_already": "Finns redan under ”Planerade”"
+      "saved_already": "Finns redan under ”Planerade”",
+      "planner": "I planeraren"
+    },
+    "places": {
+      "title": "Platser längs vägen",
+      "at": "vid {km}",
+      "source": "Foton: Wikimedia Commons, Wikipedia och platsernas webbplatser. Tryck på en bild för källa och licens."
     }
   },
   "tour": {
@@ -2082,7 +2090,6 @@
       "reverse": "Vänd om",
       "roundtrip": "Tillbaka till start",
       "clear": "Ta bort alla punkter",
-      "discover": "Upptäck turer",
       "rounds": "Föreslå en rundtur"
     },
     "stats": {
@@ -2092,8 +2099,7 @@
       "down": "Nedför"
     },
     "profile": {
-      "title": "Jag är ute och",
-      "label": "Typ av tur"
+      "title": "Jag är ute och"
     },
     "stages": {
       "button": "Etapper – dela upp i dagsturer"
@@ -2103,9 +2109,8 @@
       "placeholder": "Vad handlar turen om? Fika, parkering, tips …"
     },
     "more": {
-      "share": "Dela",
-      "gpx": "GPX",
-      "publish": "Publicera"
+      "publish": "Publicera",
+      "share_plan": "Dela, planera tillsammans"
     },
     "toast": {
       "bad_link": "Länken är ofullständig eller skadad",
@@ -2163,20 +2168,18 @@
         "failed": "Gick inte att ta över ({error})"
       },
       "remove": "Ta bort från bakgrunden",
-      "title": "Bakgrund",
-      "hint": "Sätt dina punkter själv – på bakgrunden följer sträckan exakt vägen, vid sidan av routas den. Eller ta över hela sträckningen.",
-      "add": "Lägg till väg eller tur",
+      "title": "I bakgrunden",
+      "add": "Lägg till en tur",
       "hide": "Dölj",
       "show": "Visa",
-      "fresh": "Planera på nytt",
       "search": {
-        "placeholder": "Känd väg eller egen tur …",
-        "label": "Sök väg eller tur",
         "busy": "Söker kända vägar …",
         "failed": "Vägar kan inte hämtas just nu ({error})"
       },
-      "fresh_toast": "Sätt dina punkter – bakgrunden finns kvar",
-      "own_tour_length": "Egen tur · {length}"
+      "empty": "Lägg andra turer under din planering. Punkter nära dem fäster på dem.",
+      "legend": "{eye} visa eller dölj · {take} använd som rutt · {gone} ta bort. Punkter i närheten fäster.",
+      "recorded": "inspelad tur",
+      "shared": "delad tur eller fil"
     },
     "status": {
       "computing": "Beräknar rutt …",
@@ -2188,7 +2191,9 @@
     "ways": {
       "loading": "Vägtyper tas fram …",
       "types": "Vägtyper",
-      "surfaces": "Underlag"
+      "surfaces": "Underlag",
+      "surface": "Underlag",
+      "type": "Väg"
     },
     "default_name": {
       "date": "Tur den {date}",
@@ -2254,7 +2259,6 @@
       "login_reason": "För att publicera",
       "done": "Publicerad – syns under ”Upptäck”"
     },
-    "delete_confirm": "Vill du verkligen ta bort ”{name}”?",
     "rounds": {
       "title": "Föreslå en rundtur",
       "from_point": "Start och mål är din första punkt.",
@@ -2280,6 +2284,68 @@
         "w": "Västerut",
         "nw": "Mot nordväst"
       }
+    },
+    "color": {
+      "menu": "Färga linjen",
+      "grade": "Lutning",
+      "ele": "Höjd",
+      "surface": "Underlag",
+      "way": "Vägtyp",
+      "plain": "Enfärgad"
+    },
+    "done": "Klar",
+    "done_title": "Spara och gå till turens översikt",
+    "begin": {
+      "title": "Hur vill du börja?",
+      "pick": {
+        "title": "Med en befintlig tur",
+        "text": "Som mall i bakgrunden eller för att redigera direkt"
+      },
+      "tap": {
+        "title": "Börja från början",
+        "text": "Tryck på kartan för att sätta starten",
+        "toast": "Tryck på kartan – där börjar turen"
+      },
+      "rounds": {
+        "title": "Föreslå en rundtur",
+        "text": "Ange längden, WMap hittar passande rundor"
+      },
+      "search": {
+        "title": "Sök en plats",
+        "text": "och börja där"
+      }
+    },
+    "pick": {
+      "title": "Välj en tur",
+      "tabs": {
+        "tour": "Planerade",
+        "track": "Inspelade",
+        "find": "Upptäck",
+        "file": "Fil"
+      },
+      "search": "Sök bland turer",
+      "file": "Öppna en GPX-fil",
+      "away": "{d} bort",
+      "used": "redan tillagd",
+      "empty": "Inget hittades",
+      "none": "Kryssa för turer.",
+      "chosen": "{n} valda. Bara en kan laddas för redigering.",
+      "edit": "Redigera",
+      "background": "I bakgrunden"
+    },
+    "start": {
+      "title": "Starta tur",
+      "short": "Starta",
+      "way": "Rutt",
+      "plan": "Exakt som planerat",
+      "plan_text": "{length}, cirka {time}",
+      "new": "Beräkna om för {profile}",
+      "new_text": "Samma punkter, passande vägar däremellan",
+      "record": "Spela in turen",
+      "record_text": "Sparas som ”{profile}”",
+      "go": "Kör",
+      "car": "Skicka till bilen",
+      "car_label": "Start: {name}"
     }
   },
   "osm": {
@@ -3485,7 +3551,8 @@
       "share": "Dela rutt",
       "save": "Spara som tur",
       "send_car": "Skicka till bilen",
-      "start": "Starta"
+      "start": "Starta",
+      "car": "Till bilen"
     }
   },
   "nav": {
@@ -4838,7 +4905,8 @@
       "lowest": "Lägsta punkt"
     },
     "height": "Höjd",
-    "title": "Höjdmeter"
+    "title": "Höjdmeter",
+    "slope": "Lutning"
   },
   "layers_menu": {
     "own_source": {
@@ -4968,7 +5036,12 @@
         "Inspelade turer är städade: tid, tempo och varv visar värdet i rörelse och med liten text det med pauser; bara fyra knappar, resten finns under ”Mer”",
         "Varv även per 10 km, efter tid (5 minuter till 1 timme) och med valbara kolumner",
         "Ny beskärning: klipp ändarna, skär ut bitar i mitten och ta bort GPS-avvikare – allt tillsammans, exakt på punkten och med ångra för varje steg",
-        "Rättning: diagrammets tooltip visade inte alltid alla kurvor och blev kvar efter tryck"
+        "Rättning: diagrammets tooltip visade inte alltid alla kurvor och blev kvar efter tryck",
+        "Planerade turer har en ny översikt: sträcka, tid, stigning och nedförsbacke, underlag i höjdprofilen och vägtyper; linjen kan färgas efter lutning, höjd, underlag eller vägtyp",
+        "Starta tur: välj hur du tar dig fram – en vandring kan också cyklas och spelas in som cykeltur",
+        "Städad turplanerare: den frågar hur du vill börja och lägger planerade, inspelade och kända turer eller GPX-filer i bakgrunden eller laddar dem för redigering; verktygen ligger nu på kartan",
+        "Upptäck: platser längs vägen med foton, i listan och på kartan",
+        "”Skicka till bilen” är nu lika stor som ”Starta”, och turer har en ruta för det (ansluten till Android Auto); översikten får plats på en telefonskärm"
       ],
       "3.2.0": [
         "Sök buss- och tåglinjer, till exempel ”Göttingen Bus 154”, ”Darmstadt Bus L” eller ”Prag Tram 22”: Kartan hoppar dit direkt, högst upp byter du riktning och väljer mål eller väg om linjen har flera; under står nästa avgångar från din hållplats, även de följande dagarna. Tryck på en avgång för att se hela resan",

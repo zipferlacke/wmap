@@ -1641,11 +1641,14 @@
       "fixed": "fixed route",
       "ascent": "↗ {v} m",
       "updated": "Last changed on {date}",
-      "start": "Start tour",
-      "car_title": "Send to WMap in Android Auto – there the overview with “Go”",
-      "car": "To the car",
-      "open": "Open in the planner",
-      "gpx": "GPX"
+      "profile": "Elevation and surface",
+      "edit": "Edit",
+      "publish": "Publish",
+      "download": "Download (GPX)",
+      "copy": "Edit a copy",
+      "copy_name": "{name} (copy)",
+      "text": "Edit description",
+      "planned_as": "Planned as {profile}"
     },
     "default_tour": "Tour",
     "default_way": "Track",
@@ -1738,7 +1741,6 @@
       "max_hr": "Max. heart rate",
       "watt": "{v} W",
       "avg_pow": "Avg. power",
-      "time": "Duration",
       "down": "Descent",
       "moving_pauses": "moving / with breaks"
     },
@@ -2055,7 +2057,13 @@
       "start": "Start",
       "save": "Save",
       "saved": "Saved under “Planned”",
-      "saved_already": "Already under “Planned”"
+      "saved_already": "Already under “Planned”",
+      "planner": "In planner"
+    },
+    "places": {
+      "title": "Places along the way",
+      "at": "at {km}",
+      "source": "Photos: Wikimedia Commons, Wikipedia and the places’ websites. Tap a picture for source and licence."
     }
   },
   "tour": {
@@ -2082,7 +2090,6 @@
       "reverse": "Reverse",
       "roundtrip": "Back to start",
       "clear": "Delete all points",
-      "discover": "Discover tours",
       "rounds": "Suggest a loop"
     },
     "stats": {
@@ -2092,8 +2099,7 @@
       "down": "Descent"
     },
     "profile": {
-      "title": "Travelling as",
-      "label": "Type of tour"
+      "title": "Travelling as"
     },
     "stages": {
       "button": "Stages – split into day trips"
@@ -2103,9 +2109,8 @@
       "placeholder": "What is this tour about? Refreshment stops, parking, tips …"
     },
     "more": {
-      "share": "Share",
-      "gpx": "GPX",
-      "publish": "Publish"
+      "publish": "Publish",
+      "share_plan": "Share, plan together"
     },
     "toast": {
       "bad_link": "The link is incomplete or damaged",
@@ -2163,20 +2168,18 @@
         "failed": "Couldn’t be adopted ({error})"
       },
       "remove": "Remove from background",
-      "title": "Background",
-      "hint": "Place your points yourself – on the background the route follows the trail exactly, beside it, routing is used. Or adopt the whole route.",
-      "add": "Add a trail or tour",
+      "title": "In the background",
+      "add": "Add a tour",
       "hide": "Hide",
       "show": "Show",
-      "fresh": "Plan afresh",
       "search": {
-        "placeholder": "Known trail or own tour …",
-        "label": "Search for a trail or tour",
         "busy": "Searching for known trails …",
         "failed": "Trails currently unavailable ({error})"
       },
-      "fresh_toast": "Place your points – the background stays",
-      "own_tour_length": "Own tour · {length}"
+      "empty": "Put other tours under your plan. Points close to them snap to them.",
+      "legend": "{eye} show or hide · {take} use as route · {gone} remove. Points close by snap to it.",
+      "recorded": "recorded tour",
+      "shared": "shared tour or file"
     },
     "status": {
       "computing": "Calculating route …",
@@ -2188,7 +2191,9 @@
     "ways": {
       "loading": "Working out path types …",
       "types": "Path types",
-      "surfaces": "Surfaces"
+      "surfaces": "Surface",
+      "surface": "Surface",
+      "type": "Way"
     },
     "default_name": {
       "date": "Tour of {date}",
@@ -2254,7 +2259,6 @@
       "login_reason": "To publish",
       "done": "Published – visible under “Discover”"
     },
-    "delete_confirm": "Really delete “{name}”?",
     "rounds": {
       "title": "Suggest a loop",
       "from_point": "Starts and ends at your first point.",
@@ -2280,6 +2284,68 @@
         "w": "West",
         "nw": "Northwest"
       }
+    },
+    "color": {
+      "menu": "Colour the line",
+      "grade": "Gradient",
+      "ele": "Elevation",
+      "surface": "Surface",
+      "way": "Way type",
+      "plain": "Plain"
+    },
+    "done": "Done",
+    "done_title": "Save and go to the tour overview",
+    "begin": {
+      "title": "How do you want to start?",
+      "pick": {
+        "title": "With an existing tour",
+        "text": "As a template in the background or to edit directly"
+      },
+      "tap": {
+        "title": "Start from scratch",
+        "text": "Tap the map to set the start",
+        "toast": "Tap the map – the tour starts there"
+      },
+      "rounds": {
+        "title": "Suggest a round trip",
+        "text": "Enter a length, WMap finds matching loops"
+      },
+      "search": {
+        "title": "Search for a place",
+        "text": "and start there"
+      }
+    },
+    "pick": {
+      "title": "Choose a tour",
+      "tabs": {
+        "tour": "Planned",
+        "track": "Recorded",
+        "find": "Discover",
+        "file": "File"
+      },
+      "search": "Search tours",
+      "file": "Open a GPX file",
+      "away": "{d} away",
+      "used": "already added",
+      "empty": "Nothing found",
+      "none": "Tick the tours you want.",
+      "chosen": "{n} selected. Only one can be loaded for editing.",
+      "edit": "Edit it",
+      "background": "To background"
+    },
+    "start": {
+      "title": "Start tour",
+      "short": "Start",
+      "way": "Route",
+      "plan": "Exactly as planned",
+      "plan_text": "{length}, about {time}",
+      "new": "Recalculate for {profile}",
+      "new_text": "Same points, suitable ways in between",
+      "record": "Record the tour",
+      "record_text": "Saved as “{profile}”",
+      "go": "Let’s go",
+      "car": "Send to car",
+      "car_label": "Start: {name}"
     }
   },
   "osm": {
@@ -3496,7 +3562,8 @@
       "share": "Share route",
       "save": "Save as tour",
       "send_car": "Send to the car",
-      "start": "Start"
+      "start": "Start",
+      "car": "To car"
     }
   },
   "nav": {
@@ -4909,7 +4976,8 @@
       "lowest": "Lowest point"
     },
     "height": "Elevation",
-    "title": "Elevation profile"
+    "title": "Elevation profile",
+    "slope": "Gradient"
   },
   "layers_menu": {
     "own_source": {
@@ -5039,7 +5107,12 @@
         "Recorded tours tidied up: time, pace and laps show the moving value with the value including breaks in small print, and only four buttons remain – the rest is under “More”",
         "Laps also every 10 km, by time (5 minutes to 1 hour) and with columns you choose",
         "New trimming: cut the ends, remove sections from the middle and delete GPS outliers – all together, to the exact point, each step reversible",
-        "Fix: the chart tooltip did not always show all curves and stayed open after tapping"
+        "Fix: the chart tooltip did not always show all curves and stayed open after tapping",
+        "Planned tours have a new overview: distance, time, ascent and descent, the surface in the elevation chart and way types; colour the line by gradient, elevation, surface or way type",
+        "Starting a tour: choose how you travel – a hike can also be ridden and recorded as a bike tour",
+        "Tour planner tidied up: it asks how you want to start and puts planned, recorded and known tours or GPX files in the background or loads them for editing; the tools are now on the map",
+        "Discover: places along the way with photos, in the list and on the map",
+        "“Send to car” is now as large as “Start”, plus a tile for tours (when connected to Android Auto); the overview fits on one phone screen"
       ],
       "3.2.0": [
         "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",

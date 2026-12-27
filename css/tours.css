@@ -152,18 +152,11 @@ body.readonly .save-state { background: var(--route); color: #fff; }
     .round-actions { display: flex; flex-wrap: wrap; gap: .4rem; .button { font-size: var(--fs-200); background: var(--surface-2); } .button.primary { background: var(--route); color: #fff; } }
 }
 
-.tour-panel .tour-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: .5rem;
-    text-align: center;
-    div { display: grid; }
-    strong { font-size: var(--fs-500); }
-    small { color: var(--muted); font-size: var(--fs-100); }
-}
 
 .tour-status {
+    margin: 0;
     color: var(--muted);
+    font-size: var(--fs-200);
     &.error { color: var(--clr-danger-600); }
 }
 
@@ -522,9 +515,31 @@ body.wege-page { overflow: hidden; }
     .button.primary { background: var(--route); color: #fff; }
     /* Die vier wichtigsten als Kacheln, alles Weitere unter „Mehr“ */
     &.tiles {
-        display: grid; grid-template-columns: repeat(4, 1fr);
+        display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+        /* Bleibt am unteren Rand stehen – Starten ist immer da */
+        position: sticky; bottom: -.5rem; z-index: 3; padding: .5rem 0; border-top: 1px solid var(--line); background: var(--surface);
         .button { flex-direction: column; justify-content: center; gap: .1rem; min-width: 0; padding: .45rem .2rem; border-radius: .7rem; font-size: var(--fs-100); .msr { margin: 0; font-size: 1.3rem; } }
     }
+}
+/* Geplante Tour: Strecke, Dauer, Anstieg, Abstieg */
+.plan-tiles, .tour-panel .tour-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem;
+    div { display: grid; justify-items: center; min-width: 0; padding: .4rem .2rem; border-radius: .7rem; background: var(--surface-2); }
+    strong { font-size: clamp(var(--fs-200), 3.9vw, var(--fs-400)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    small { color: var(--muted); font-size: var(--fs-100); }
+}
+.plan-h { display: flex; align-items: center; gap: .35rem; margin: 0; font-size: var(--fs-300); .msr { color: var(--route); font-size: 1.2rem; } }
+.plan-when { margin: 0; font-size: var(--fs-100); }
+.tour-profile { display: grid; gap: .2rem; &:has(.plan-as:empty) .plan-as { display: none; } }
+/* Tour starten (ui/start-tour.js) */
+.tour-go {
+    h4, legend { margin: .3rem 0 .35rem; padding: 0; font-size: var(--fs-200); font-weight: 600; }
+    .chip-row { flex-wrap: wrap; overflow: visible; .chip[aria-pressed="true"] { background: var(--route); border-color: var(--route); color: #fff; .msr { color: #fff; } } }
+    .go-way { display: grid; gap: .4rem; margin: .5rem 0 0; padding: 0; border: 0; &[hidden] { display: none; }
+        label { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: .8rem; cursor: pointer; &:has(:checked) { border-color: var(--route); background: color-mix(in srgb, var(--route) 8%, transparent); } } }
+    label span:not(.msr) { flex: 1; display: grid; strong { font-size: var(--fs-300); } small { color: var(--muted); font-size: var(--fs-100); } }
+    .go-rec { display: flex; align-items: center; gap: .6rem; margin: .7rem 0 0; cursor: pointer; .msr { color: #e03131; } input { width: 1.2rem; height: 1.2rem; } }
+    .go-car { width: 100%; justify-content: center; margin-top: .7rem; border: 2px solid var(--route); background: color-mix(in srgb, var(--route) 10%, transparent); color: var(--route); font-weight: 600; .msr { color: inherit; } }
 }
 /* Aufklappendes am Knopf: Runden, Spalten, Mehr (wege.js stellt es daneben) */
 .weg-pop {
@@ -552,6 +567,8 @@ body.wege-page { overflow: hidden; }
     .track-color-title { margin: 0; color: var(--muted); font-size: var(--fs-200); font-weight: 600; }
     &[hidden] { display: none; }
 }
+/* Am Handy passen alle Farben nebeneinander */
+@media (max-width: 700px) { .track-color .chip-row { gap: .25rem; .chip { gap: .15rem; padding: .25rem .5rem; font-size: var(--fs-100); .msr { font-size: 1rem; } } } }
 /* Farbe der Linie mit echten Werten darunter: niedrig links, hoch rechts */
 .track-legend {
     display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 0; font-size: var(--fs-100); font-weight: 600; font-variant-numeric: tabular-nums;
@@ -795,20 +812,89 @@ body.stage-mode #map canvas { cursor: crosshair; }
 /* ── Hintergrund im Planer: bekannte Wege und eigene Touren (js/tour.js) ─── */
 
 .tour-original {
-    display: grid; gap: .5rem; padding: .7rem .75rem; border-radius: .9rem; background: var(--surface-2);
+    display: grid; gap: .45rem; padding: .6rem .75rem; border-radius: .9rem; background: var(--surface-2);
     &[hidden] { display: none; }
-    .muted { margin: 0; color: var(--muted); font-size: var(--fs-200); }
-    .bg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
-    .bg-list li { display: flex; align-items: center; gap: .5rem; }
-    .bg-list li > i { width: 1.4rem; height: .45rem; border-radius: 999px; flex-shrink: 0; opacity: .75; }
-    .bg-list li > span { display: grid; gap: .05rem; min-width: 0; flex: 1; }
-    .bg-list strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .muted { margin: 0; color: var(--muted); font-size: var(--fs-100); .msr { font-size: 1rem; vertical-align: -.2em; } }
+    .bg-head { display: flex; align-items: center; justify-content: space-between; }
+    .bg-list { list-style: none; margin: 0; padding: 0; display: grid; }
+    .bg-list li { display: flex; align-items: center; gap: .3rem; padding: .3rem 0; border-top: 1px solid var(--line); &.off > :is(i, span) { opacity: .45; } }
+    .bg-list li > i { width: 1.4rem; height: .4rem; margin-right: .3rem; border-radius: 999px; flex-shrink: 0; opacity: .8; }
+    .bg-list li > span { display: grid; min-width: 0; flex: 1; }
+    .bg-list strong { overflow: hidden; font-size: var(--fs-200); text-overflow: ellipsis; white-space: nowrap; }
     small { color: var(--muted); font-size: var(--fs-100); }
-    .bg-list .button { flex-shrink: 0; font-size: var(--fs-200); background: var(--surface); }
-    .bg-list .button.primary { background: var(--route); color: #fff; }
-    .tour-tools .button { background: var(--surface); }
-    .bg-search { background: var(--surface); }
-    .bg-results .muted { padding: .3rem .75rem; }
+    .bg-list .button { flex-shrink: 0; width: 2.2rem; height: 2.2rem; padding: 0; background: none; .msr { font-size: 1.25rem; } &[data-bg="eye"][aria-pressed="true"] { color: var(--route); } }
+    .bg-add { justify-content: center; font-size: var(--fs-200); background: var(--surface); }
+}
+
+/* Orte am Weg mit Bild (ui/places-along.js) */
+.ent-places {
+    display: grid;
+    &:empty { display: none; }
+    .place-row {
+        display: flex; align-items: center; gap: .7rem; padding: .4rem 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+        > span:nth-child(2) { flex: 1; min-width: 0; display: grid; }
+        strong { overflow: hidden; font-size: var(--fs-300); text-overflow: ellipsis; white-space: nowrap; }
+        small { color: var(--muted); font-size: var(--fs-100); white-space: nowrap; }
+    }
+    .place-pic { display: grid; place-items: center; width: 4rem; height: 3.1rem; flex-shrink: 0; overflow: hidden; border-radius: .6rem; background: var(--surface-2); color: var(--route); img { width: 100%; height: 100%; object-fit: cover; } }
+}
+.place-dot { width: 2.6rem; height: 2.6rem; padding: 0; overflow: hidden; border: 3px solid #fff; border-radius: 50%; background: var(--surface-2); box-shadow: 0 1px 6px rgb(0 0 0 / .4); cursor: pointer; img { display: block; width: 100%; height: 100%; object-fit: cover; } }
+
+/* Leere Tour: womit anfangen? */
+.tour-begin {
+    display: grid; gap: .5rem;
+    &[hidden] { display: none; }
+    h2 { margin: .2rem 0; font-size: var(--fs-500); }
+    .begin-card {
+        display: flex; align-items: center; gap: .75rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .9rem; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+        > .msr:first-child { color: var(--route); font-size: 1.6rem; }
+        > .msr:last-child { color: var(--muted); }
+        > span:not(.msr) { flex: 1; display: grid; }
+        strong { font-size: var(--fs-300); }
+        small { color: var(--muted); font-size: var(--fs-200); }
+        &:hover { background: var(--surface-2); }
+        &.main { border: 2px solid var(--route); background: color-mix(in srgb, var(--route) 8%, transparent); }
+    }
+}
+/* Ohne Punkte gibt es nichts zu zeigen */
+.tour-panel.empty :is(.tour-stats, .tour-profile, .tour-desc) { display: none; }
+/* Werkzeuge auf der Karte: links oben, am Rechner neben dem Blatt (pages/tour.js) */
+.tour-mapbar {
+    position: fixed; top: calc(.75rem + var(--safe-top, 0px)); left: var(--bar-left, .5rem); z-index: 5; display: grid; gap: .45rem;
+    button {
+        position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 0; border-radius: .8rem; background: var(--surface); color: inherit; box-shadow: var(--shadow); cursor: pointer;
+        &:disabled { color: var(--muted); .msr { opacity: .45; } }
+        &[aria-pressed="true"] { color: var(--route); }
+        b { position: absolute; top: -.3rem; right: -.3rem; min-width: 1.15rem; padding: 0 .25rem; box-sizing: border-box; border-radius: 999px; background: var(--route); color: #fff; font-size: .7rem; line-height: 1.15rem; &[hidden] { display: none; } }
+    }
+}
+body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { display: none; }
+.tour-page .tour-hint { @media (max-width: 700px) { translate: 1.6rem 0; width: max-content; max-width: calc(100vw - 7.5rem); white-space: normal; text-align: center; } }
+.tour-finder { width: min(24rem, calc(100vw - 5rem)); }
+.tour-done { padding: .35rem .9rem; border-radius: 999px; background: var(--route); color: #fff; font-size: var(--fs-200); font-weight: 600; }
+.tour-panel .tour-bar :is(.uD-bar-right, .uD-bar-left) { flex-shrink: 0; }
+.tour-panel .tour-bar .uD-bar-btn:has(.tour-done) { width: auto; min-width: max-content; padding: 0; border-radius: 999px; }
+.tour-desc { summary { display: flex; align-items: center; gap: .35rem; cursor: pointer; font-size: var(--fs-300); font-weight: 600; .msr { color: var(--route); font-size: 1.2rem; } } textarea { margin-top: .4rem; } }
+
+/* Tour auswählen (ui/tour-pick.js) */
+.tour-pick {
+    .edit-tabs { display: grid; grid-auto-flow: column; padding: 3px; border-radius: .7rem; background: var(--surface-2);
+        button { display: flex; align-items: center; justify-content: center; gap: .25rem; min-width: 0; padding: .35rem .15rem; border: 0; border-radius: .55rem; background: none; color: var(--muted); font: inherit; font-size: var(--fs-100); cursor: pointer; .msr { font-size: 1.05rem; } }
+        [aria-selected="true"] { background: var(--surface); color: inherit; font-weight: 600; box-shadow: 0 1px 3px rgb(0 0 0 / .18); } }
+    .tour-search { margin: .5rem 0; &[hidden] { display: none; } input { padding: .45rem 0; } }
+    .pick-kinds { margin-bottom: .4rem; &[hidden] { display: none; } .chip[aria-pressed="true"] { background: var(--route); border-color: var(--route); color: #fff; .msr { color: #fff; } } }
+    .pick-list { height: min(22rem, 42dvh); overflow-y: auto; }
+    .pick-row {
+        display: flex; align-items: center; gap: .55rem; margin: 0; padding: .4rem .2rem; border-top: 1px solid var(--line); cursor: pointer;
+        &:has(:checked) { background: color-mix(in srgb, var(--route) 9%, transparent); }
+        > span:not(.msr, .pick-sketch) { flex: 1; min-width: 0; display: grid; strong { overflow: hidden; font-size: var(--fs-200); text-overflow: ellipsis; white-space: nowrap; } small { color: var(--muted); font-size: var(--fs-100); } }
+        input { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+        .wmt-symbol { width: 2rem; flex-shrink: 0; }
+    }
+    .pick-sketch { width: 2.75rem; height: 1.9rem; flex-shrink: 0; }
+    .pick-file { margin: .8rem auto; cursor: pointer; }
+    .pick-how { margin: .4rem 0 0; font-size: var(--fs-100); }
+    .confirm-actions .button { padding-inline: .8rem; font-size: var(--fs-200); }
 }
 
 /* ── Planer-Panel (userDialog wie Meine Touren) ─────────────────────────── */
