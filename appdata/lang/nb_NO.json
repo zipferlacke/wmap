@@ -2093,7 +2093,8 @@
       "reverse": "Snu",
       "roundtrip": "Tilbake til start",
       "clear": "Slett alle punkter",
-      "rounds": "Foreslå en rundtur"
+      "rounds": "Foreslå en rundtur",
+      "redo": "Gjør om"
     },
     "stats": {
       "length": "Distanse",
@@ -2189,7 +2190,8 @@
     },
     "status": {
       "computing": "Beregner rute …",
-      "original": "Opprinnelig forløp – endre ved å flytte eller legge til punkter"
+      "original": "Ruten er overtatt akkurat som den er. Flytter eller legger du til punkter, beregnes den på nytt.",
+      "original_title": "Opprinnelig rute"
     },
     "unit": {
       "m": "{v} m"
@@ -5014,7 +5016,8 @@
         "Ryddigere turplanlegger: den spør hvordan du vil begynne, og legger planlagte, registrerte og kjente turer eller GPX-filer i bakgrunnen eller laster dem for redigering; verktøyene ligger nå på kartet",
         "Oppdag: steder langs veien med bilder, i listen og på kartet",
         "«Send til bilen» er nå like stor som «Start», og det er en knapp i oversikten for hver tur (koblet til Android Auto); oversikten får plass på én telefonskjerm",
-        "Velg turer: så mange du vil i bakgrunnen og samtidig én til redigering, på tvers av alle faner. Hvor lenge det er lyst, vises nå når du starter turen"
+        "Velg turer: så mange du vil i bakgrunnen og samtidig én til redigering, på tvers av alle faner. Hvor lenge det er lyst, vises nå når du starter turen",
+        "Turplanlegger: «Gjør om» ved siden av «Angre». Terrengsykkel og gravel har nå en sykkel som symbol"
       ],
       "3.2.0": [
         "Søk etter buss- og toglinjer, for eksempel «Göttingen Bus 154», «Darmstadt Bus L» eller «Praha Tram 22»: Kartet hopper dit med en gang, øverst bytter du retning og velger et reisemål eller en rute hvis linjen har flere; under står de neste avgangene fra holdeplassen din, også de neste dagene. Trykk på en avgang for å se hele turen",

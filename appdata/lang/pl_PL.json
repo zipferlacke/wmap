@@ -2201,7 +2201,8 @@
       "reverse": "Odwróć",
       "roundtrip": "Powrót na start",
       "clear": "Usuń wszystkie punkty",
-      "rounds": "Zaproponuj pętlę"
+      "rounds": "Zaproponuj pętlę",
+      "redo": "Ponów"
     },
     "stats": {
       "length": "Dystans",
@@ -2297,7 +2298,8 @@
     },
     "status": {
       "computing": "Wyznaczanie trasy …",
-      "original": "Oryginalny przebieg – zmienisz go, przesuwając lub dodając punkty"
+      "original": "Trasa jest przejęta dokładnie tak, jak jest. Gdy przesuniesz lub dodasz punkty, zostanie obliczona od nowa.",
+      "original_title": "Oryginalny przebieg"
     },
     "unit": {
       "m": "{v} m"
@@ -5225,7 +5227,8 @@
         "Uporządkowany planer: pyta, od czego zacząć, i umieszcza zaplanowane, nagrane i znane trasy lub pliki GPX w tle albo wczytuje je do edycji; narzędzia są teraz na mapie",
         "Odkrywaj: miejsca po drodze ze zdjęciami, na liście i na mapie",
         "„Wyślij do auta” jest teraz tak duże jak „Start”, a w przeglądzie każdej trasy jest przycisk (po połączeniu z Android Auto); przegląd mieści się na jednym ekranie telefonu",
-        "Wybór tras: dowolnie wiele w tle i jednocześnie jedna do edycji, ze wszystkich kart. Do kiedy będzie jasno, widać teraz przy starcie trasy"
+        "Wybór tras: dowolnie wiele w tle i jednocześnie jedna do edycji, ze wszystkich kart. Do kiedy będzie jasno, widać teraz przy starcie trasy",
+        "Planer tras: „Ponów” obok „Cofnij”. Rower górski i gravel mają teraz symbol roweru"
       ],
       "3.2.0": [
         "Wyszukiwanie linii autobusowych i kolejowych, na przykład „Göttingen Bus 154”, „Darmstadt Bus L” lub „Praga Tram 22”: mapa od razu tam przeskakuje, u góry zmieniasz kierunek i wybierasz cel lub trasę, jeśli linia ma ich kilka; niżej są najbliższe odjazdy z twojego przystanku, także w kolejnych dniach. Dotknięcie odjazdu pokazuje cały kurs",

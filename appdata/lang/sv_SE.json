@@ -2090,7 +2090,8 @@
       "reverse": "Vänd om",
       "roundtrip": "Tillbaka till start",
       "clear": "Ta bort alla punkter",
-      "rounds": "Föreslå en rundtur"
+      "rounds": "Föreslå en rundtur",
+      "redo": "Gör om"
     },
     "stats": {
       "length": "Sträcka",
@@ -2186,7 +2187,8 @@
     },
     "status": {
       "computing": "Beräknar rutt …",
-      "original": "Ursprunglig sträckning – ändra genom att flytta eller lägga till punkter"
+      "original": "Rutten är övertagen precis som den är. Om du flyttar eller lägger till punkter beräknas den på nytt.",
+      "original_title": "Ursprunglig sträckning"
     },
     "unit": {
       "m": "{v} m"
@@ -5043,7 +5045,8 @@
         "Städad turplanerare: den frågar hur du vill börja och lägger planerade, inspelade och kända turer eller GPX-filer i bakgrunden eller laddar dem för redigering; verktygen ligger nu på kartan",
         "Upptäck: platser längs vägen med foton, i listan och på kartan",
         "”Skicka till bilen” är nu lika stor som ”Starta”, och det finns en knapp i översikten för varje tur (ansluten till Android Auto); översikten får plats på en telefonskärm",
-        "Välj turer: hur många som helst i bakgrunden och samtidigt en för redigering, över alla flikar. Hur länge det är ljust visas nu när du startar turen"
+        "Välj turer: hur många som helst i bakgrunden och samtidigt en för redigering, över alla flikar. Hur länge det är ljust visas nu när du startar turen",
+        "Turplaneraren: ”Gör om” bredvid ”Ångra”. Mountainbike och gravel har nu en cykel som symbol"
       ],
       "3.2.0": [
         "Sök buss- och tåglinjer, till exempel ”Göttingen Bus 154”, ”Darmstadt Bus L” eller ”Prag Tram 22”: Kartan hoppar dit direkt, högst upp byter du riktning och väljer mål eller väg om linjen har flera; under står nästa avgångar från din hållplats, även de följande dagarna. Tryck på en avgång för att se hela resan",

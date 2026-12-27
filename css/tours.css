@@ -92,9 +92,11 @@ body.readonly .save-state { background: var(--route); color: #fff; }
 
 .tour-block { display: grid; gap: .45rem; }
 /* „Unterwegs als“: Auswahlliste mit dem Symbol der gewählten Art davor */
+.tour-as { display: flex; align-items: center; gap: .3rem; > .tour-profile { flex: 1; min-width: 0; } .fixed-info { flex-shrink: 0; width: 2.4rem; height: 2.4rem; padding: 0; color: var(--muted); &[hidden] { display: none; } } }
 .tour-profile-pick {
     position: relative; display: flex; align-items: center;
     .msr { position: absolute; left: .7rem; color: var(--route); pointer-events: none; }
+    .msr[data-mark]:not([data-mark=""]) { position: absolute; left: .6rem; margin: 0; }
     select {
         flex: 1; min-width: 0; padding: .55rem .7rem .55rem 2.6rem; font: inherit; cursor: pointer;
         border: 1px solid var(--line); border-radius: .7rem; background: var(--surface-2); color: inherit;
@@ -916,7 +918,7 @@ body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { dis
     }
     .pick-sketch { width: 2.75rem; height: 1.9rem; flex-shrink: 0; }
     .pick-file { margin: .8rem auto; cursor: pointer; }
-    .pick-how { margin: .4rem 0 0; font-size: var(--fs-100); .msr { font-size: 1rem; vertical-align: -.2em; } }
+    .pick-how { margin: .4rem 0 0; font-size: var(--fs-100); .msr { font-size: 1rem; vertical-align: -.2em; } .bg-tour { margin-right: .35em; } }
     .confirm-actions .button { padding-inline: .8rem; font-size: var(--fs-200); }
 }
 

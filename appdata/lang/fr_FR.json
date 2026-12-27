@@ -2090,7 +2090,8 @@
       "reverse": "Inverser",
       "roundtrip": "Retour au départ",
       "clear": "Supprimer tous les points",
-      "rounds": "Proposer une boucle"
+      "rounds": "Proposer une boucle",
+      "redo": "Rétablir"
     },
     "stats": {
       "length": "Distance",
@@ -2186,7 +2187,8 @@
     },
     "status": {
       "computing": "Calcul de l'itinéraire …",
-      "original": "Tracé d'origine – modifie-le en déplaçant ou en ajoutant des points"
+      "original": "L’itinéraire est repris tel quel. Si tu déplaces ou ajoutes des points, il est recalculé.",
+      "original_title": "Tracé d’origine"
     },
     "unit": {
       "m": "{v} m"
@@ -5143,7 +5145,8 @@
         "Planificateur simplifié : il demande par quoi commencer et place des parcours planifiés, enregistrés, connus ou des fichiers GPX en arrière-plan ou les ouvre pour modification ; les outils sont sur la carte",
         "Découvrir : lieux en chemin avec photos, dans la liste et sur la carte",
         "« Envoyer à la voiture » est aussi grand que « Démarrer », avec un bouton dans l’aperçu de chaque parcours (connecté à Android Auto) ; l’aperçu tient sur un écran de téléphone",
-        "Choix des parcours : autant que tu veux en arrière-plan et en même temps un à modifier, dans tous les onglets. L’heure limite pour rentrer de jour s’affiche maintenant au départ"
+        "Choix des parcours : autant que tu veux en arrière-plan et en même temps un à modifier, dans tous les onglets. L’heure limite pour rentrer de jour s’affiche maintenant au départ",
+        "Planificateur : « Rétablir » à côté d’« Annuler ». VTT et gravel ont maintenant un vélo comme symbole"
       ],
       "3.2.0": [
         "Rechercher des lignes de bus et de train, par exemple « Göttingen Bus 154 », « Darmstadt Bus L » ou « Prague Tram 22 » : la carte s’y rend aussitôt, le sens se change en haut, où l’on choisit aussi une destination ou un itinéraire si la ligne en a plusieurs ; dessous figurent les prochains départs à votre arrêt, y compris ceux des jours suivants. Touchez un départ pour voir tout le trajet",

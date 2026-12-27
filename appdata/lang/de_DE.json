@@ -2090,7 +2090,8 @@
       "reverse": "Umdrehen",
       "roundtrip": "Zurück zum Start",
       "clear": "Alle Punkte löschen",
-      "rounds": "Runde vorschlagen"
+      "rounds": "Runde vorschlagen",
+      "redo": "Wiederholen"
     },
     "stats": {
       "length": "Strecke",
@@ -2186,7 +2187,8 @@
     },
     "status": {
       "computing": "Route wird berechnet …",
-      "original": "Originalverlauf – ändern, indem du Punkte verschiebst oder hinzufügst"
+      "original": "Die Strecke ist genau so übernommen. Verschiebst du Punkte oder fügst welche hinzu, wird sie neu berechnet.",
+      "original_title": "Originalverlauf"
     },
     "unit": {
       "m": "{v} m"

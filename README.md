@@ -1243,7 +1243,7 @@ Die ersten zwei:
   `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
   einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), ✕ zur Karte; ← führt zur Übersicht der Tour.
-  Auf der Karte oben quer eine Leiste mit vier Werkzeugen: Rückgängig, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
+  Auf der Karte oben quer eine Leiste mit fünf Werkzeugen: Rückgängig, Wiederholen, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
   vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt Zahlen, „Unterwegs als“,
   Höhendiagramm, Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
   mit einem Rundenvorschlag oder mit einem Ort. Ebenen-Knopf wie auf der Hauptkarte; Straßennamen eine Zoomstufe früher.
@@ -1257,13 +1257,13 @@ Die ersten zwei:
 - **Lange Touren** (Fernwanderung, mehrtägige Radtour) gehen mit wenigen
   Punkten: große Abstände werden automatisch in Stücke geteilt.
 - **Fester Verlauf:** Übernommene bekannte Wege und GPX-Importe behalten ihren
-  Originalverlauf; erst wenn man Punkte verschiebt, wird neu gerechnet.
+  Originalverlauf; erst wenn man Punkte verschiebt, wird neu gerechnet (steht am (i) neben der Art).
 - **Hintergrund:** andere Touren liegen farbig unter der Planung. Ausgewählt werden sie im Dialog „Tour auswählen“
   (`js/ui/tour-pick.js`): geplante, aufgezeichnete, Entdecken (bekannte Wege und Touren von anderen) oder GPX-Dateien, mit
   Suche. Je Zeile zwei Schalter: in den Hintergrund (beliebig viele) und zum Bearbeiten (eine, sie wird zur eigenen
   Strecke) – zusammen und über alle Reiter hinweg. Bekannte Wege liegen so da, wie sie in
   OpenStreetMap erfasst sind, Lücken bleiben Lücken. Im Blatt stehen sie als schmale Zeile mit Chips unter
-  „Unterwegs als“ (antippen: ausblenden, als Strecke bearbeiten, entfernen); der Ebenen-Knopf auf der Karte öffnet dieselben
+  „Unterwegs als“ (antippen: ausblenden, als Strecke bearbeiten, entfernen); der Hintergrund-Knopf auf der Karte öffnet dieselben
   Möglichkeiten als Liste, dazu alle auf einmal ausblenden und eine Tour hinzufügen. Sie werden mit
   der Tour gespeichert; im geteilten Link stehen nur die bekannten Wege, nie eigene Aufzeichnungen.
   - **Selbst planen:** Punkte nah an einem Hintergrund rasten auf ihm ein
