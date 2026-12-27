@@ -12,6 +12,10 @@ const page = typeof window !== 'undefined';
 const core = page ? window.__TAURI__?.core : null;
 const GONE = Symbol('weg');
 const WAIT_PAGE_MS = 30000;   // so lange auf eine (neue) Seite warten
+const ACK_MS = 3000;          // so schnell bestätigt die Seite den Empfang
+const GIVE_UP_MS = 150000;    // länger wartet kein Aufrufer (data/folder.js LIMIT)
+// Schadet nicht, wenn es zweimal ausgeführt wird
+const AGAIN = /^plugin:\w+\|(info|list|read|write|remove)$/;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Service Worker: eine offene Seite – die sichtbare zuerst */
@@ -26,14 +30,29 @@ async function messenger() {
   }
 }
 
-/** Service Worker: die Seite fragen; geht sie unterdessen (Seitenwechsel) → GONE */
+/**
+ * Service Worker: die Seite fragen; geht sie unterdessen (Seitenwechsel) → GONE. Solange sie noch lädt, kann die Nachricht
+ * verloren gehen: Bestätigt sie den Empfang nicht ({ ack }), kommt sie noch einmal
+ */
 function ask(client, msg) {
   return new Promise((resolve) => {
-    const ch = new MessageChannel();
-    const watch = setInterval(() => self.clients.get(client.id).then((c) => { if (!c) done(GONE); }), 1000);
-    const done = (v) => { clearInterval(watch); ch.port1.close(); resolve(v); };
-    ch.port1.onmessage = (e) => done(e.data);
-    client.postMessage(msg, [ch.port2]);
+    const ports = [];
+    const start = Date.now();
+    let sent = 0, got = false;
+    const send = () => {
+      const ch = new MessageChannel();
+      ports.push(ch.port1);
+      ch.port1.onmessage = (e) => { if (e.data?.ack) got = true; else done(e.data); };
+      sent = Date.now();
+      client.postMessage({ ...msg, ack: true }, [ch.port2]);
+    };
+    const watch = setInterval(() => {
+      self.clients.get(client.id).then((c) => { if (!c) done(GONE); });
+      if (Date.now() - start > GIVE_UP_MS) done({ ok: false, err: t('sync.error.command') });
+      else if (!got && Date.now() - sent > ACK_MS && (!msg.cmd || AGAIN.test(msg.cmd))) send();
+    }, 1000);
+    const done = (v) => { clearInterval(watch); ports.forEach((x) => x.close()); resolve(v); };
+    send();
   });
 }
 

@@ -1218,13 +1218,20 @@
         "unreachable": "The folder can’t be reached right now",
         "file_missing": "The file for this track is missing from the folder",
         "file_unreadable": "The file in the folder couldn’t be read",
-        "move_needs_app": "Moving needs the new app"
+        "move_needs_app": "Moving needs the new app",
+        "no_answer": "The folder isn’t responding",
+        "no_answer_file": "No response from the folder for: {file}"
       },
       "step": {
         "load_setting": "Load setting",
         "check_folder": "Check folder",
         "read_file": "Read file",
         "evaluate": "evaluate"
+      },
+      "missing": {
+        "title": "Not everything could be fetched",
+        "text": "Tours that exist only in the folder and couldn’t be fetched: {n}. The files stay in the folder; in the app you’ll only see their name, distance and time until you connect the folder again.",
+        "button": "Continue anyway"
       }
     },
     "progress": {
@@ -1237,7 +1244,8 @@
         "seconds": " · about {n} s left",
         "minutes": " · about {n} min left"
       },
-      "state": "{what} … {i} of {n} ({pct} %){rest}"
+      "state": "{what} … {i} of {n} ({pct} %){rest}",
+      "fill": "Fetching tours from the folder"
     },
     "error": {
       "no_page": "No WMap page open",
@@ -1633,11 +1641,14 @@
       "fixed": "fixed route",
       "ascent": "↗ {v} m",
       "updated": "Last changed on {date}",
-      "start": "Start tour",
-      "car_title": "Send to WMap in Android Auto – there the overview with “Go”",
-      "car": "To the car",
-      "open": "Open in the planner",
-      "gpx": "GPX"
+      "profile": "Elevation and surface",
+      "edit": "Edit",
+      "publish": "Publish",
+      "download": "Download (GPX)",
+      "copy": "Edit a copy",
+      "copy_name": "{name} (copy)",
+      "text": "Edit description",
+      "planned_as": "Planned as {profile}"
     },
     "default_tour": "Tour",
     "default_way": "Track",
@@ -1684,9 +1695,11 @@
       "hr": "Heart rate",
       "cad": "Cadence",
       "pow": "Power",
-      "label": "Chart",
       "mean": "Average",
-      "max": "Maximum"
+      "max": "Maximum",
+      "title": "Chart",
+      "min": "Lowest",
+      "after": "after {time}"
     },
     "track": {
       "fetching": "Fetching the tour from the folder …",
@@ -1728,8 +1741,8 @@
       "max_hr": "Max. heart rate",
       "watt": "{v} W",
       "avg_pow": "Avg. power",
-      "time": "Duration",
-      "down": "Descent"
+      "down": "Descent",
+      "moving_pauses": "moving / with breaks"
     },
     "look": {
       "title": "Type, colour and display",
@@ -1763,7 +1776,10 @@
       "as_plan": "Open as plan",
       "share_title": "Share the recording as a link – with times, pace and, if you wish, heart rate &amp; co.",
       "share": "Share",
-      "compare_title": "Compare with other recordings – tick them in the list"
+      "compare_title": "Compare with other recordings – tick them in the list",
+      "more": "More",
+      "compare": "Compare with another tour",
+      "download_as": "Download (GPX, FIT)"
     },
     "laps": {
       "fastest": "fastest",
@@ -1774,8 +1790,18 @@
       "head": {
         "lap": "Lap",
         "time": "Time",
-        "pace": "Pace"
-      }
+        "sum": "Total time"
+      },
+      "per": "every {v}",
+      "of_watch": "Watch laps",
+      "columns": "Columns",
+      "by_dist": "By distance",
+      "by_time": "By time",
+      "units": "Units: {units}.",
+      "units_change": "Change in settings",
+      "too_long": "The tour is shorter than two of these laps – choose a smaller split.",
+      "note_pauses": "Small, after the slash: including breaks. Laps without a break show one value.",
+      "note_marks": "{fast} fastest lap, {slow} slowest lap – based on moving time."
     },
     "file_default": "track",
     "delete": {
@@ -1824,31 +1850,22 @@
       "flat": "Flat (under 3 %)",
       "up": "Uphill",
       "steep": "Steep (12 % and up)",
-      "down": "Downhill"
+      "down": "Downhill",
+      "on_map": "Line colour on the map"
     },
     "edit": {
       "button": "Trim",
-      "button_title": "Trim start and end, split, join",
+      "button_title": "Trim the ends, cut out a middle section, remove GPS outliers",
       "title": "Trim",
       "from": "Start",
       "to": "End",
-      "split": "Split at handle",
-      "join": "Join with track",
-      "smooth": "Remove GPS jumps",
+      "join": "Attach another tour",
       "apply": "Apply",
       "instead": "was {v}",
-      "duration": "Duration",
-      "mean": "Avg moving",
-      "hint": "Drag the handles to where the track should start and end.",
-      "cut_note": "The grey part is removed",
-      "split_note": "Each part becomes its own tour",
-      "smoothed": "{n} jumps removed",
-      "smooth_none": "No GPS jumps found",
-      "joined": "Joined with {names}",
-      "join_title": "Join with which track?",
-      "join_text": "Both become one track. The other one is no longer listed separately.",
-      "join_none": "No track before or after on the same day",
-      "join_failed": "This track cannot be joined – it overlaps in time or is unavailable",
+      "join_title": "Which tour to attach?",
+      "join_text": "Both become one tour. The other one is then no longer listed separately.",
+      "join_none": "No tour within a day before or after",
+      "join_failed": "This tour cannot be attached – it overlaps in time or is not available",
       "too_short": "Too short – at least 200 m must remain",
       "no_times": "This needs times in the recording",
       "part_name": "{name} – part {n}",
@@ -1858,7 +1875,75 @@
       "restore": "Restore original",
       "restore_title": "Restore the original?",
       "restore_text": "The track looks as it did before trimming. Split parts disappear, joined tracks are separate again.",
-      "restored": "Original restored"
+      "restored": "Original restored",
+      "hole_from": "From",
+      "hole_to": "To",
+      "tabs": {
+        "ends": "Ends",
+        "mid": "Middle",
+        "out": "Outliers"
+      },
+      "point": "Point {n}",
+      "step_back": "Back one GPS point",
+      "step_on": "Forward one GPS point",
+      "step_hint": "‹ and › move exactly one GPS point. Tap the value to enter distance, time or time of day.",
+      "mid_hint": "Cut a section out of the middle, for example the bus ride in between. Its distance and time no longer count.",
+      "hole_first": "Cut out a section",
+      "hole_more": "Cut out another section",
+      "unchanged": "nothing changed yet",
+      "out": {
+        "at": "at {v}",
+        "sure": "{m} off and back, in {s} s",
+        "unsure": "{m} off – unsure, could be a short detour",
+        "show": "Show on the map",
+        "found": "Possible outliers: {n}",
+        "none": "No outliers found",
+        "hint": "Only what is ticked gets removed. All other points stay as they are.",
+        "gone": "is removed",
+        "after": "the line afterwards",
+        "own": "Remove a point yourself",
+        "own_hint": "Zoom into the map and tap the point.",
+        "own_undo": "Restore the last one ({n})",
+        "remove": "Remove point"
+      },
+      "changes": {
+        "title": "Your changes",
+        "from": "Starts at {v}",
+        "to": "Ends at {v}",
+        "hole": "{a} to {b} cut out",
+        "out": "Outlier at {v}",
+        "outs": "{n} outliers removed",
+        "hand": "Point at {v} removed",
+        "hands": "{n} points removed by you",
+        "join": "Attached: {name}"
+      },
+      "join_hint": "Turns two recordings into one, for example if you restarted on the way.",
+      "enter": {
+        "title": "{name}: where exactly?",
+        "text": "Enter what you know. The other fields follow; the nearest GPS point applies.",
+        "dist": "Distance from start",
+        "time": "Time from start",
+        "clock": "Time of day",
+        "point": "GPS point",
+        "of": "of {n}",
+        "done": "Done"
+      },
+      "discard": {
+        "title": "Discard changes?",
+        "text": "The tour then stays as it was.",
+        "stay": "Keep editing",
+        "yes": "Discard"
+      },
+      "ask": {
+        "title": "Apply changes",
+        "rest": "What happens to the parts cut off?",
+        "drop": "Discard",
+        "keep": "Keep as separate tours",
+        "mid": "And the cut in the middle?",
+        "one": "Keep one tour",
+        "two": "Make {n} tours",
+        "save": "Save"
+      }
     }
   },
   "entdecken": {
@@ -1972,7 +2057,13 @@
       "start": "Start",
       "save": "Save",
       "saved": "Saved under “Planned”",
-      "saved_already": "Already under “Planned”"
+      "saved_already": "Already under “Planned”",
+      "planner": "In planner"
+    },
+    "places": {
+      "title": "Places along the way",
+      "at": "at {km}",
+      "source": "Photos: Wikimedia Commons, Wikipedia and the places’ websites. Tap a picture for source and licence."
     }
   },
   "tour": {
@@ -1999,8 +2090,8 @@
       "reverse": "Reverse",
       "roundtrip": "Back to start",
       "clear": "Delete all points",
-      "discover": "Discover tours",
-      "rounds": "Suggest a loop"
+      "rounds": "Suggest a loop",
+      "redo": "Redo"
     },
     "stats": {
       "length": "Distance",
@@ -2009,8 +2100,7 @@
       "down": "Descent"
     },
     "profile": {
-      "title": "Travelling as",
-      "label": "Type of tour"
+      "title": "Travelling as"
     },
     "stages": {
       "button": "Stages – split into day trips"
@@ -2020,9 +2110,8 @@
       "placeholder": "What is this tour about? Refreshment stops, parking, tips …"
     },
     "more": {
-      "share": "Share",
-      "gpx": "GPX",
-      "publish": "Publish"
+      "publish": "Publish",
+      "share_plan": "Share, plan together"
     },
     "toast": {
       "bad_link": "The link is incomplete or damaged",
@@ -2077,27 +2166,29 @@
         "title": "Adopt the whole route",
         "button": "Adopt as is",
         "busy": "Adopting …",
-        "failed": "Couldn’t be adopted ({error})"
+        "failed": "Couldn’t be adopted ({error})",
+        "menu": "Edit as route"
       },
       "remove": "Remove from background",
-      "title": "Background",
-      "hint": "Place your points yourself – on the background the route follows the trail exactly, beside it, routing is used. Or adopt the whole route.",
-      "add": "Add a trail or tour",
+      "title": "In the background",
+      "add": "Add a tour",
       "hide": "Hide",
       "show": "Show",
-      "fresh": "Plan afresh",
       "search": {
-        "placeholder": "Known trail or own tour …",
-        "label": "Search for a trail or tour",
         "busy": "Searching for known trails …",
         "failed": "Trails currently unavailable ({error})"
       },
-      "fresh_toast": "Place your points – the background stays",
-      "own_tour_length": "Own tour · {length}"
+      "recorded": "recorded tour",
+      "shared": "shared tour or file",
+      "first": "Tour to background",
+      "hide_all": "Hide all",
+      "show_all": "Show all",
+      "drop": "Remove"
     },
     "status": {
       "computing": "Calculating route …",
-      "original": "Original route – change it by moving or adding points"
+      "original": "The route is taken over exactly as it is. If you move or add points, it is recalculated.",
+      "original_title": "Original route"
     },
     "unit": {
       "m": "{v} m"
@@ -2105,7 +2196,9 @@
     "ways": {
       "loading": "Working out path types …",
       "types": "Path types",
-      "surfaces": "Surfaces"
+      "surfaces": "Surface",
+      "surface": "Surface",
+      "type": "Way"
     },
     "default_name": {
       "date": "Tour of {date}",
@@ -2171,7 +2264,6 @@
       "login_reason": "To publish",
       "done": "Published – visible under “Discover”"
     },
-    "delete_confirm": "Really delete “{name}”?",
     "rounds": {
       "title": "Suggest a loop",
       "from_point": "Starts and ends at your first point.",
@@ -2197,6 +2289,66 @@
         "w": "West",
         "nw": "Northwest"
       }
+    },
+    "color": {
+      "menu": "Colour the line",
+      "grade": "Gradient",
+      "ele": "Elevation",
+      "surface": "Surface",
+      "way": "Way type",
+      "plain": "Plain"
+    },
+    "begin": {
+      "title": "How do you want to start?",
+      "pick": {
+        "title": "With an existing tour",
+        "text": "As a template in the background or to edit directly"
+      },
+      "tap": {
+        "title": "Start from scratch",
+        "text": "Tap the map to set the start",
+        "toast": "Tap the map – the tour starts there"
+      },
+      "rounds": {
+        "title": "Suggest a round trip",
+        "text": "Enter a length, WMap finds matching loops"
+      },
+      "search": {
+        "title": "Search for a place",
+        "text": "and start there"
+      }
+    },
+    "pick": {
+      "title": "Choose a tour",
+      "tabs": {
+        "tour": "Planned",
+        "track": "Recorded",
+        "find": "Discover",
+        "file": "File"
+      },
+      "search": "Search tours",
+      "file": "Open a GPX file",
+      "away": "{d} away",
+      "used": "already added",
+      "empty": "Nothing found",
+      "edit": "Edit it",
+      "background": "To background",
+      "how": "{bg} to background, as many as you like · {edit} to edit, one. Your selection stays when you switch tabs.",
+      "apply": "Apply"
+    },
+    "start": {
+      "title": "Start tour",
+      "short": "Start",
+      "way": "Route",
+      "plan": "Exactly as planned",
+      "plan_text": "{length}, about {time}",
+      "new": "Recalculate for {profile}",
+      "new_text": "Same points, suitable ways in between",
+      "record": "Record the tour",
+      "record_text": "Saved as “{profile}”",
+      "go": "Let’s go",
+      "car": "Send to car",
+      "car_label": "Start: {name}"
     }
   },
   "osm": {
@@ -3413,7 +3565,8 @@
       "share": "Share route",
       "save": "Save as tour",
       "send_car": "Send to the car",
-      "start": "Start"
+      "start": "Start",
+      "car": "To car"
     }
   },
   "nav": {
@@ -4826,7 +4979,8 @@
       "lowest": "Lowest point"
     },
     "height": "Elevation",
-    "title": "Elevation profile"
+    "title": "Elevation profile",
+    "slope": "Gradient"
   },
   "layers_menu": {
     "own_source": {
@@ -4951,6 +5105,20 @@
       "deny": "Don’t send"
     },
     "changes": {
+      "3.2.1": [
+        "Fix: Folder sync got stuck when the device didn’t respond for a file – disconnecting and changing the folder now work anyway, and WMap names the file",
+        "Recorded tours tidied up: time, pace and laps show the moving value with the value including breaks in small print, and only four buttons remain – the rest is under “More”",
+        "Laps also every 10 km, by time (5 minutes to 1 hour) and with columns you choose",
+        "New trimming: cut the ends, remove sections from the middle and delete GPS outliers – all together, to the exact point, each step reversible",
+        "Fix: the chart tooltip did not always show all curves and stayed open after tapping",
+        "Planned tours have a new overview: distance, time, ascent and descent, the surface in the elevation chart and way types; colour the line by gradient, elevation, surface or way type",
+        "Starting a tour: choose how you travel – a hike can also be ridden and recorded as a bike tour",
+        "Tour planner tidied up: it asks how you want to start and puts planned, recorded and known tours or GPX files in the background or loads them for editing; the tools are now on the map",
+        "Discover: places along the way with photos, in the list and on the map",
+        "“Send to car” is now as large as “Start”, plus a button in every tour’s overview (when connected to Android Auto); the overview fits on one phone screen",
+        "Choosing tours: put as many as you like in the background and pick one to edit at the same time, across all tabs. How long daylight lasts is now shown when you start the tour",
+        "Tour planner: “Redo” next to “Undo”. Mountain bike and gravel now have a bicycle icon"
+      ],
       "3.2.0": [
         "Search for bus and train lines, for example “Göttingen Bus 154”, “Darmstadt Bus L” or “Prague Tram 22”: the map jumps straight there, you switch direction at the top and, if the line has several destinations or routes, pick one; below are the next departures from your stop, including the following days. Tap a departure to see the whole trip",
         "Addresses appear instantly when you press on a house – straight from the map, without waiting",

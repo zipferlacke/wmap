@@ -153,6 +153,8 @@ const browserHere = typeof window !== 'undefined' ? 'showDirectoryPicker' in win
 let supportedSet = null;  // von Hand gesetzt (Tests)
 let conf = null;          // { id, native?, handle?, name, index: { pfad: { id, kind, at, hash, rev } }, last, result, error, pending }
 let syncing = null;
+let running = null;       // die Verbindung (conf), mit der gerade abgeglichen wird; `stopped`: soll aufhören
+let filling = false;      // holt gerade Karteikarten ganz in die App (vor dem Trennen oder Wechseln)
 let progress = null;      // { i, n, since } während des Abgleichs
 let syncTracks = null;    // alle Wege, einmal je Abgleich geladen (Doppelte erkennen)
 let testBackend = null;   // nur für Tests: ein Ordner im Speicher
@@ -183,15 +185,49 @@ async function load() {
   }
   return conf;
 }
-const persist = () => (testBackend ? null : kv.put(conf));
+const persist = (c = conf) => (testBackend || c?.stopped ? null : kv.put(c));
 
 /* ── Zugang: Browser-API oder App-Plugin ──────────────────────────────────── */
 
-const call = (cmd, args = {}) => tauri.invoke(`plugin:folder|${cmd}`, args);
+/*
+ * So lange (ms) darf ein Befehl des Plugins dauern. Android antwortet manchmal nie – eine Datei im Cloud-Ordner, die
+ * der Anbieter nicht herausgibt, oder eine Antwort, die beim Wechsel in den Hintergrund verloren geht. Ohne Grenze
+ * hingen daran der ganze Abgleich, das Trennen und das Wechseln. Dialoge (pick) haben keine.
+ */
+const LIMIT = { info: 10000, disconnect: 10000, list: 120000, read: 30000, write: 30000, remove: 30000, rename: 30000 };
+const HURRY_MS = 10000;      // beim Trennen und Wechseln wartet jemand davor
+const MUTE_MAX = 3;          // so oft hintereinander keine Antwort: der Ordner antwortet gar nicht
+let hurry = false;
+let mute = 0;
+let silent = [];             // Dateien ohne Antwort in diesem Lauf
+
+const noAnswer = (path) => Object.assign(new Error(path ? t('sync.folder.error.no_answer_file', { file: path.split('/').pop() }) : t('sync.folder.error.no_answer')), { noAnswer: true });
+
+async function call(cmd, args = {}) {
+  const job = () => tauri.invoke(`plugin:folder|${cmd}`, args);
+  if (!LIMIT[cmd]) return job();
+  const own = cmd !== 'info' && cmd !== 'disconnect' && !args.slot;
+  if (own && mute >= MUTE_MAX) throw noAnswer();
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(noAnswer(args.path)), hurry ? Math.min(HURRY_MS, LIMIT[cmd]) : LIMIT[cmd]); });
+  try {
+    const r = await Promise.race([job(), late]);
+    if (own) mute = 0;
+    return r;
+  } catch (err) {
+    if (err?.noAnswer && own) {
+      mute += 1;
+      if (args.path) silent.push(args.path);
+      devLog(`Ordner: ${cmd} ohne Antwort`, args.path ?? '');
+    }
+    throw err;
+  } finally { clearTimeout(timer); }
+}
 
 /** In der App: das Plugin „folder“ */
 const nativeBackend = {
-  permission: async () => ((await call('info')).connected ? 'granted' : 'gone'),
+  // Keine Antwort heißt nicht „weg“: Darauf würde getrennt
+  permission: async () => { const i = await call('info').catch(() => null); return !i || i.connected ? 'granted' : 'gone'; },
   list: async () => (await call('list', { all: true })).files.map((f) => ({ path: f.path, lastModified: f.modified || 0 })),
   read: async (path) => (await call('read', { path })).text,
   bytes: async (path) => Uint8Array.from(atob((await call('read', { path, binary: true })).data), (c) => c.charCodeAt(0)).buffer,
@@ -290,7 +326,7 @@ export const folder = {
   set keep(v) { local.set(KEEP, String(v)); },
 
   /** Läuft gerade ein Abgleich? (hier oder im Service Worker) */
-  get busy() { return !!syncing || remote.busy; },
+  get busy() { return !!syncing || filling || remote.busy; },
 
   /** Wie weit? { i, n, since } – Dateien bzw. Einträge, seit wann (ms) – oder null */
   get progress() { return progress ?? remote.progress; },
@@ -304,11 +340,19 @@ export const folder = {
     return { connected: true, name: c.name, permission, last: c.last ?? null, result: c.result ?? null, error: c.error ?? null, pending: !!c.pending, inbox: c.inbox ?? [], broken: c.broken ?? {}, others: c.others ?? [], sweep: c.sweep ?? null, native: !!c.native };
   },
 
-  /** Ordner auswählen (braucht einen Klick) und gleich abgleichen. */
-  async connect() {
-    // Ordner wechseln: erst holen, was nur im alten lag
-    if (await load()) await this.fillAll().catch(() => {});
+  /**
+   * Ordner auswählen (braucht einen Klick) und gleich abgleichen. Beim Wechseln kommt erst in die App, was nur im
+   * alten lag; `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem weiter? (sonst AbortError)
+   */
+  async connect({ onMissing = null } = {}) {
+    const leave = async () => {
+      if (!await load()) return;
+      const n = await this.fillAll({ stop: true });
+      if (n && onMissing && !await onMissing(n)) throw Object.assign(new Error('abgebrochen'), { name: 'AbortError' });
+    };
     if (nativeHere()) {
+      // Das Plugin gibt den alten Ordner mit der Auswahl frei – darum vorher
+      await leave();
       let r;
       try { r = await call('pick'); } catch (err) {
         if (/abgebrochen|cancel/i.test(String(err))) throw Object.assign(new Error('abgebrochen'), { name: 'AbortError' });
@@ -317,6 +361,8 @@ export const folder = {
       conf = { id: KEY, native: true, name: r.name ?? t('sync.folder.fallback_name'), index: {}, last: null, result: null, error: null };
     } else {
       const handle = await window.showDirectoryPicker({ id: 'wmap', mode: 'readwrite', startIn: 'documents' });
+      // Der Browser zeigt den Dialog nur kurz nach dem Klick – darum erst jetzt
+      await leave();
       conf = { id: KEY, handle, name: handle.name, index: {}, last: null, result: null, error: null };
     }
     await persist();
@@ -325,16 +371,32 @@ export const folder = {
   },
 
   /**
-   * Alle Karteikarten wieder ganz in die App holen (vor dem Trennen oder
-   * Wechseln des Ordners). → Anzahl, die nicht zu holen war
+   * Alle Karteikarten wieder ganz in die App holen (vor dem Trennen oder Wechseln des Ordners); meldet den
+   * Fortschritt. Antwortet der Ordner nicht mehr, hört es bald auf. `stop`: einen laufenden Abgleich vorher
+   * beenden. → Anzahl, die nicht zu holen war
    */
-  async fillAll() {
+  async fillAll({ stop = false } = {}) {
     const sw = await viaSw();
-    if (sw) return sw('sync:fill');
-    let missing = 0;
-    for (const t of await tracks.all()) {
-      if (!t.stub) continue;
-      try { await tracks.putQuiet(await readTrack(t)); } catch { missing += 1; }
+    if (sw) return sw('sync:fill', { opts: { stop } });
+    if (stop && running) running.stopped = true;
+    const cards = (await tracks.all()).filter((x) => x.stub);
+    if (!cards.length) return 0;
+    const p = { i: 0, n: cards.length, since: Date.now(), what: 'fill' };
+    const tell = () => dispatchEvent(new CustomEvent('wmap:folder-progress', { detail: { ...p } }));
+    let missing = 0, k = 0;
+    filling = true; hurry = true; mute = 0; silent = [];
+    const worker = async () => {
+      while (k < cards.length) {
+        const card = cards[k]; k += 1;
+        try { await tracks.putQuiet(await readTrack(card)); } catch { missing += 1; }
+        p.i += 1;
+        tell();
+      }
+    };
+    tell();
+    try { await Promise.all(Array.from({ length: READ_AHEAD }, worker)); } finally {
+      filling = false; hurry = false; mute = 0;
+      dispatchEvent(new CustomEvent('wmap:folder-progress', { detail: { done: true } }));
     }
     return missing;
   },
@@ -346,16 +408,24 @@ export const folder = {
     await call('reveal', { path });
   },
 
-  /** Trennen – vorher kommt alles, was nur im Ordner lag, in die App. `keepStubs`: ohne das (Ordner ist weg) */
-  async disconnect({ keepStubs = false } = {}) {
+  /**
+   * Trennen – vorher kommt alles, was nur im Ordner lag, in die App. `keepStubs`: ohne das (Ordner ist weg).
+   * `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem trennen? → getrennt?
+   */
+  async disconnect({ keepStubs = false, onMissing = null } = {}) {
+    if (!keepStubs && await load()) {
+      const n = await this.fillAll({ stop: true });
+      if (n && onMissing && !await onMissing(n)) return false;
+    }
     const sw = await viaSw();
-    if (sw) { await sw('sync:disconnect', { opts: { keepStubs } }); conf = null; return; }
-    if (!keepStubs && conf) await this.fillAll().catch(() => {});
+    if (sw) { await sw('sync:disconnect', { opts: { keepStubs: true } }); conf = null; return true; }
+    if (running) running.stopped = true;
     if (conf?.native || nativeHere()) await call('disconnect').catch(() => {});
     conf = null;
     await kv.remove(KEY);
     local.set(DELETED, []);
     dispatchEvent(new CustomEvent('wmap:folder', { detail: { disconnected: true } }));
+    return true;
   },
 
   /**
@@ -383,7 +453,8 @@ export const folder = {
       if (!here || (ask ?? await backendOf(here).permission(false).catch(() => 'denied')) !== 'granted') return r;
     }
     // Mit Entscheidung: einen laufenden Abgleich erst zu Ende, dann eigens noch einmal
-    if (syncing && decide) await syncing.catch(() => {});
+    // – ebenso einen, der aufhören soll (Ordner gewechselt)
+    if (syncing && (decide || running?.stopped)) await syncing.catch(() => {});
     if (syncing) return syncing;
     // „Fertig“ erst melden, wenn `busy` nicht mehr gilt: Wer darauf neu zeichnet (pages/sync.js, dashboard.js),
     // fragt `folder.busy`
@@ -446,6 +517,7 @@ export const folder = {
 function clocked(be) {
   const t0 = performance.now(), ops = { list: [0, 0], read: [0, 0], write: [0, 0], remove: [0, 0] };
   const wrap = (name) => async (...args) => {
+    if (running?.stopped) throw new Error('beendet');
     const t = performance.now();
     // Hängt ein Aufruf, steht er im Protokoll, bevor er zurückkommt
     const stuck = setTimeout(() => devLog(`Ordner: ${name} wartet seit 5 s`, args[0] ?? ''), 5000);
@@ -467,33 +539,38 @@ async function run(interactive, decide = null) {
   if (!c) return null;
   const be = backendOf(c);
   if (await be.permission(interactive) !== 'granted') return { needsPermission: true };
+  running = c;
+  mute = 0; silent = [];
   try {
     // Bis zum Ende „angefangen“: bricht er ab, macht die nächste Seite weiter
-    if (!c.pending && !testBackend) { c.pending = true; await persist(); }
+    if (!c.pending && !testBackend) { c.pending = true; await persist(c); }
     // Über neue Dateien entschieden: gilt, bis ein Abgleich durch ist – auch wenn dieser abbricht (Seite gewechselt),
     // macht der nächste damit weiter, statt noch einmal zu fragen
     const { others: _o, ...choice } = decide ?? {};
     if (Object.keys(choice).length) {
       c.decide = choice;
       c.inbox = (c.inbox ?? []).filter((x) => (x.kind === 'merge' ? !(choice.merge || choice.merges?.[x.path] || choice.rest || choice.files?.[x.path]) : !(choice.fresh || choice.news?.[x.path] || choice.rest || choice.files?.[x.path])));
-      await persist();
+      await persist(c);
     }
     const watch = clocked(be);
     devLog('Abgleich beginnt');
     const out = await syncAll(c, watch.be, decide);
+    if (c.stopped) return null;
     c.decide = null;
     out.times = watch.done();
     devLog('Abgleich fertig:', syncSummary(out), '·', syncTimes(out));
     c.last = Date.now();
     c.result = out;
-    c.error = null;
+    // Durch, aber einzelne Dateien kamen nicht: sagen, welche
+    const lost = [...new Set(silent)].map((x) => x.split('/').pop());
+    c.error = lost.length ? { at: Date.now(), message: t('sync.folder.error.no_answer_file', { file: `${lost.slice(0, 3).join(', ')}${lost.length > 3 ? ' …' : ''}` }) } : null;
     c.pending = false;
-    await persist();
+    await persist(c);
     c.inbox = out.inbox;
     c.broken = out.broken;
     c.others = out.others;
     if (decide?.others) c.sweep = decide.others === 'move';
-    await persist();
+    await persist(c);
     if (out.imported || out.removed || out.merged || out.settings === 'imported' || out.inbox.length || decide) dispatchEvent(new CustomEvent('wmap:folder', { detail: out }));
     // Neue Dateien, über die noch nicht entschieden ist: fragen (ui/folder-inbox.js)
     if (out.inbox.length && !decide) dispatchEvent(new CustomEvent('wmap:folder-inbox', { detail: { inbox: out.inbox } }));
@@ -501,12 +578,14 @@ async function run(interactive, decide = null) {
     if (out.others.length && c.sweep === undefined && !decide) dispatchEvent(new CustomEvent('wmap:folder-others', { detail: { others: out.others } }));
     return out;
   } catch (err) {
+    if (c.stopped) return null;
     c.error = { at: Date.now(), message: String(err?.message ?? err) };
     devLog('Abgleich abgebrochen:', c.error.message);
-    await persist();
+    await persist(c);
     dispatchEvent(new CustomEvent('wmap:folder', { detail: { error: c.error } }));
     throw err;
   } finally {
+    running = null;
     progress = null;
     syncTracks = null;
   }
@@ -615,7 +694,7 @@ async function syncAll(c, be, decide = null) {
       saved = now;
       c.index = { ...index, ...next };
       c.pending = true;
-      await persist();
+      await persist(c);
       // Schon Übernommenes zeigen (Meine Touren), nicht erst am Ende
       if (out.imported > shown) {
         shown = out.imported;
@@ -1020,8 +1099,8 @@ async function syncAll(c, be, decide = null) {
   // Lesezeichen: eine Datei, je Eintrag gewinnt das Neuere
   const bmPath = `${base}Lesezeichen.json`;
   const bm = at(bmPath);
-  const merged = mergePlaces(bm ? await be.read(bmPath).catch(() => null) : null);
-  if (merged.changed) await be.write(bmPath, merged.text);
+  const merged = mergePlaces(bm ? await readOrNew(be, bmPath) : null);
+  if (merged.changed) await writeAnyway(be, bmPath, merged.text);
 
   out.settings = await syncSettings(c, be, at(`${base}settings.json`), `${base}settings.json`);
   // Von Hand gelöscht und nach der Wartezeit immer noch weg: für alle Geräte gelöscht – auch für eins, das die
@@ -1226,7 +1305,7 @@ function tourRemoveQuiet(id) {
 const SETTINGS = [
   'wmap.theme', 'wmap.nav.zoom', 'wmap.nav.3d', 'wmap.voice', 'wmap.muted', 'wmap.offline', 'wmap.datasaver',
   'wmap.contribute', 'wmap.osm.anon', 'wmap.history', 'wmap.routePrefs', 'wmap.profile', 'wmap.myname',
-  'wmap.lapsize', 'wmap.chart', 'wmap.tankerkoenig', 'wmap.units', 'wmap.clock',
+  'wmap.lapsize', 'wmap.lapcols', 'wmap.chart', 'wmap.tankerkoenig', 'wmap.units', 'wmap.clock',
 ];
 
 function snapshot() {
@@ -1244,6 +1323,23 @@ function snapshot() {
  * → 'imported' | 'written' | null
  */
 /**
+ * Lesezeichen und Einstellungen: Lässt sich die Datei auch beim zweiten Mal nicht lesen → null, dann schreibt dieses
+ * Gerät seinen Stand hinein, damit wieder ein gültiger drinsteht. Lesezeichen anderer Geräte kommen mit deren
+ * nächstem Abgleich zurück, bei den Einstellungen gilt dann dieses Gerät.
+ */
+async function readOrNew(be, path) {
+  for (let tries = 0; ; tries += 1) {
+    try { return await be.read(path); } catch (err) {
+      if (tries || err?.noAnswer) { devLog('Ordner: nicht lesbar, schreibe neu:', path); return null; }
+    }
+    await new Promise((r) => { setTimeout(r, 2000); });
+  }
+}
+
+/** Schreiben; antwortet der Ordner dabei nicht, läuft der Abgleich weiter (die Seite nennt die Datei) → geschrieben? */
+const writeAnyway = (be, path, text) => be.write(path, text).then(() => true, (err) => { if (err?.noAnswer) return false; throw err; });
+
+/**
  * Einstellungen: je Einstellung zusammenführen, nie die ganze Datei überschreiben. Erst wird gelesen, was im
  * Ordner steht; verglichen wird mit dem Stand des letzten Abgleichs (`settingsSnap`):
  *   nur im Ordner geändert   → hier übernehmen
@@ -1254,13 +1350,13 @@ function snapshot() {
 async function syncSettings(c, be, file, path) {
   const mine = snapshot();
   let theirs = null;
-  if (file) { try { theirs = JSON.parse(await be.read(path)); } catch { /* kaputt: neu schreiben */ } }
+  if (file) { try { theirs = JSON.parse(await readOrNew(be, path)); } catch { /* kaputt: neu schreiben */ } }
   const their = theirs?.values && typeof theirs.values === 'object' ? theirs.values : null;
   let base = null;
   try { base = c.settingsSnap ? JSON.parse(c.settingsSnap) : null; } catch { base = null; }
   if (!their) {
     const updated = Date.now();
-    await be.write(path, JSON.stringify({ app: 'WMap', updated, values: mine }, null, 1));
+    if (!await writeAnyway(be, path, JSON.stringify({ app: 'WMap', updated, values: mine }, null, 1))) return null;
     c.settingsAt = updated;
     c.settingsSnap = JSON.stringify(mine);
     return 'written';
@@ -1363,7 +1459,7 @@ async function liftOld(c, be, listed) {
       progress.i += 1;
       tell();
       // Unterwegs merken: Bricht der Umzug ab, kennt der nächste Lauf die schon umgezogenen
-      if (Date.now() - saved > 3000) { saved = Date.now(); await persist(); }
+      if (Date.now() - saved > 3000) { saved = Date.now(); await persist(c); }
     }
   };
   await Promise.all([worker(), worker(), worker(), worker()]);

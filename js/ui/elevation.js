@@ -5,9 +5,9 @@
  * die Höhenmeter als Chips hinter einem Berg-Icon. Fährt der Zeiger über das
  * Profil, meldet `onHover` die Stelle in Kilometern – die Karte markiert sie.
  *
- * Mit `showMetric` zeigt dasselbe Diagramm andere Werte über die Strecke:
- * Tempo, Puls, Frequenz, Leistung eines Wegs (pages/wege.js), mit `showMany`
- * mehrere davon übereinander – jede Reihe mit eigener Skala.
+ * `showTrack` ist das Diagramm einer aufgezeichneten Tour: Die Kurven schaltet man an ihren
+ * Chips ein und aus (Legende der Bibliothek, auch im Vollbild), darunter steht
+ * je Kurve eine Zeile mit Höchst-, Tiefst- und Durchschnittswert.
  *
  * Der Knopf rechts im Kopf öffnet das Diagramm im Vollbild (Diagramm der
  * Bibliothek: derselbe Knoten wandert in einen <dialog>). Dort lässt es sich
@@ -18,13 +18,15 @@ import { Diagramm, setIcons } from '../../libs/wuefl-libs/diagramm/diagramm.js';
 import { echartsRenderer } from '../../libs/wuefl-libs/diagramm/renderer-echarts.js';
 import { locale, t } from '../core/i18n.js';
 import { perLanguage } from '../core/i18n-text.js';
+import { esc } from '../core/geo.js';
+import { imperial, M_PER_MILE } from '../core/units.js';
 
 // Für die Anzeige beim Überfahren des Diagramms
 const kmUnit = perLanguage(() => t('common.units.km'));
 
 setIcons('default-msr');
 
-const GREEN = 'light-dark(hsl(142 62% 36%), hsl(142 55% 52%))';
+export const GREEN = 'light-dark(hsl(142 62% 36%), hsl(142 55% 52%))';
 const MAX_POINTS = 600;
 
 /** Für die Anzeige ausdünnen – mehr Punkte als Pixel bringen nichts. */
@@ -35,6 +37,13 @@ function valueAt(points, x) {
   while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (points[mid][0] <= x) lo = mid; else hi = mid; }
   const [x0, y0] = points[lo], [x1, y1] = points[hi];
   return x1 === x0 ? y0 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+}
+
+/** Steigung in % an der Stelle km – über rund 100 m gemessen */
+function slopeAt(ele, km) {
+  const a = valueAt(ele, Math.max(ele[0][0], km - 0.05)), b = valueAt(ele, Math.min(ele.at(-1)[0], km + 0.05));
+  const d = (Math.min(ele.at(-1)[0], km + 0.05) - Math.max(ele[0][0], km - 0.05)) * 1000;
+  return a === null || b === null || d < 20 ? null : ((b - a) / d) * 100;
 }
 
 function thin(points) {
@@ -59,6 +68,8 @@ export class ElevationProfile {
   #emph = null;                    // emphasize: { focus, hover } – Reihe kräftig bzw. hervorgehoben, der Rest blass
   #mark = null;                    // showSeries mit x.mark: { x, color } – dieser Punkt der ersten Reihe groß
   #groups = null;                  // showCompare: je Reihe ihr Training – Hervorheben gilt dem ganzen Training
+  #k = 1;                          // Kilometer je Einheit der X-Achse (showTrack in Meilen: 1,609)
+  #toggled = null;                 // showTrack: bekommt die Schlüssel der sichtbaren Kurven
   #tip = null;                     // showCompare mit tip: eigener, kompakter Tooltip (#compareTip)
 
   /**
@@ -75,10 +86,14 @@ export class ElevationProfile {
     const draw = renderer.draw.bind(renderer);
     renderer.draw = (griff, option) => {
       if (Array.isArray(option?.yAxis) && option.yAxis.length > 1) {
+        // Links die Skala der ersten sichtbaren Kurve, rechts die der zweiten
+        const seen = option.yAxis.map((_, i) => i).filter((i) => option.series?.some((x) => (x.yAxisIndex ?? 0) === i && x.data?.length));
         option.yAxis = option.yAxis.map((ax, i) => {
           const color = option.series?.find((x) => x.yAxisIndex === i)?.itemStyle?.color;
+          const place = seen.indexOf(i);
+          ax = { ...ax, position: place === 1 ? 'right' : 'left', offset: 0, splitLine: { ...ax.splitLine, show: place === 0 } };
           // Unsichtbar ganz ohne Beschriftung und Namen – sonst hält ECharts (containLabel) links Platz dafür frei
-          return i > 1 ? { ...ax, show: false, name: '', axisLabel: { show: false }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false } }
+          return place > 1 || place < 0 ? { ...ax, show: false, name: '', axisLabel: { show: false }, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false } }
             : { ...ax, axisLabel: { ...ax.axisLabel, color }, nameTextStyle: { ...ax.nameTextStyle, color } };
         });
       }
@@ -105,12 +120,13 @@ export class ElevationProfile {
     };
     this.#diagram = new Diagramm(host, { renderer });
     this.#on('updateAxisPointer', (e) => {
-      const km = e.axesInfo?.[0]?.value;
-      onHover?.(Number.isFinite(km) ? km : null);
+      const x = e.axesInfo?.[0]?.value;
+      onHover?.(Number.isFinite(x) ? x * this.#k : null);
     });
     this.#on('globalout', () => onHover?.(null));
     // Thema in WMap umgestellt (Einstellung, nicht das System): das Diagramm kennt nur feste Farben – neu zeichnen
     addEventListener('wmap:theme', () => { if (this.#points.length) this.#diagram.refresh(); });
+    host.addEventListener('dg:legend', (e) => this.#toggled?.(e.detail.visible));
     // Zurück (Taste am Handy, Browser) schließt das Vollbild, statt es über der nächsten Ansicht stehen zu lassen
     addEventListener('popstate', () => { if (this.#diagram.fullscreen) this.#diagram.toggleFullscreen(false); });
   }
@@ -132,12 +148,15 @@ export class ElevationProfile {
    * Chips danach an Ort und Stelle befüllt – ein vorangestelltes Element überlebt also jedes Nachladen.
    */
   #config(cfg, mark) {
+    this.#k = 1;
+    this.#toggled = null;
+    this.#host.classList.remove('elev-track', 'elev-plan');
     // Zoomen nur im Vollbild – im Blatt nähme es dem Finger das Scrollen
     // Tooltip außerhalb (über/unter dem Diagramm, sonst daneben) – Kurve und Werte zugleich sichtbar
     this.#diagram.setConfig({ ...cfg, zoom: 'fullscreen', tooltip_outside: true, tooltip_around: this.#around });
     const el = Object.assign(document.createElement('span'), { className: 'msr elev-mountain', textContent: mark.icon, title: mark.title });
     if (mark.color) el.style.color = mark.color;
-    this.#host.querySelector('.dg_tools')?.prepend(el);
+    this.#host.querySelector(cfg.title ? '.dg_title' : '.dg_tools')?.prepend(el);
   }
 
   #on(name, cb) {
@@ -145,8 +164,60 @@ export class ElevationProfile {
     else this.#chart()?.on(name, cb);
   }
 
-  /** Route anzeigen; ohne Höhendaten verschwindet das Profil. */
-  show(route) {
+  /**
+   * Diagramm einer aufgezeichneten Tour. Strecke in der eingestellten Einheit.
+   * @param o.title    Überschrift, `o.icon` davor
+   * @param o.series   [{ key, name, icon, color, points: [[km, wert]], unit, decimals?, smooth?, hidden?,
+   *                   trim? (Skala ohne Ausreißer), format?(wert) → Text im Tooltip, axis?(wert) → Beschriftung der Skala,
+   *                   chips: [[Symbol oder „Ø“, Text, Titel]] }]
+   * @param o.length   Strecke (m); `o.note(km)`: Text im Tooltip rechts neben der Strecke
+   * @param o.onToggle ([Schlüssel]) nach dem Ein- oder Ausblenden einer Kurve
+   */
+  showTrack({ title, icon, series, length, note, onToggle }) {
+    this.#xLabels = null;
+    this.#mark = null;
+    this.#emph = null;
+    this.#groups = null;
+    this.#tip = null;
+    const list = series.filter((m) => m.points?.length);
+    this.#host.hidden = !list.length;
+    if (!list.length) return;
+    const k = imperial() ? M_PER_MILE / 1000 : 1;
+    const thinned = list.map((m) => ({ ...m, points: thin(m.points).map(([x, v]) => [x / k, v]) }));
+    this.#points = thinned[0].points;
+    const range = ({ points, trim }) => {
+      const vals = points.map(([, v]) => v).sort((a, b) => a - b);
+      const lo = vals[0], pad = Math.max(1, (vals.at(-1) - lo) * 0.1);
+      // `trim`: einzelne GPS-Ausreißer drücken die Kurve nicht platt – sie laufen oben aus dem Bild
+      const hi = trim ? Math.min(vals.at(-1), vals[Math.floor(vals.length * 0.95)] * 1.4) : vals.at(-1);
+      return { min: lo < 0 ? Math.floor(lo - pad) : Math.max(0, Math.floor(lo - pad)), max: Math.ceil(hi + pad) };
+    };
+    const sign = (s) => `<span class="msr">${esc(s)}</span>`;
+    this.#diagram.setConfig({
+      title, card: false, zoom: 'fullscreen', tooltip_outside: true, tooltip_around: this.#around,
+      legend: { style: 'chips', min_visible: 1, hidden: thinned.length < 2 },
+      chips_layout: 'series', chips_position: 'bottom',
+      tooltip_note: note ? (x) => note(x * k) : undefined,
+      x_axis: { type: 'value', unit: t(`common.units.${k === 1 ? 'km' : 'mi'}`), decimals: length < 5000 * k ? 1 : 0, tooltip_decimals: 2, max: Math.max(...thinned.map((m) => m.points.at(-1)[0])) },
+      y_axes: thinned.map((m) => ({ unit: m.axis ? '' : m.unit, ...range(m), split_number: 3, format: m.axis })),
+      series: thinned.map((m, i) => ({
+        key: m.key, name: m.name, icon: sign(m.icon), data: m.points, color: m.color, y_axis: i, hidden: m.hidden,
+        ...(m.key === 'ele' || thinned.length === 1 ? { fill: 'gradient' } : {}), smooth: m.smooth ?? true, decimals: m.decimals ?? 0, unit: m.unit, format: m.format,
+      })),
+      chips: thinned.flatMap((m) => (m.chips ?? []).map(([label, text, tip]) => ({ key: m.key, label: label === 'Ø' ? 'Ø' : sign(label), text, title: tip }))),
+    });
+    this.#k = k;
+    this.#toggled = (names) => onToggle?.(list.filter((m) => names.includes(m.name)).map((m) => m.key));
+    this.#host.classList.add('elev-track');
+    this.#host.querySelector('.dg_title')?.prepend(Object.assign(document.createElement('span'), { className: 'msr', textContent: icon }));
+  }
+
+  /**
+   * Route anzeigen; ohne Höhendaten verschwindet das Profil.
+   * `title`: Überschrift – An- und Abstieg stehen dann schon in Kacheln darüber, im Diagramm nur Höchst- und Tiefstwert.
+   * `bands`: Untergrund und Wegtyp entlang der Strecke (ui/ways.js groundBands) – Streifen unten, dazu im Tooltip
+   */
+  show(route, { bands = [], title = '' } = {}) {
     this.#xLabels = null;
     this.#mark = null;
     this.#emph = null;
@@ -162,84 +233,23 @@ export class ElevationProfile {
 
     this.#config({
       card: false,
+      title,
       legend: { hidden: true },
-      x_axis: { type: 'value', unit: t('common.units.km'), decimals: route.length < 5000 ? 1 : 0 },
+      x_axis: { type: 'value', unit: t('common.units.km'), decimals: route.length < 5000 ? 1 : 0, tooltip_decimals: 2 },
       y_axes: [{ unit: t('common.units.m'), min, max, split_number: 3 }],
       chips: [
-        chip('north_east', route.ascent, t('elevation.chips.ascent')),
-        chip('south_east', route.descent, t('elevation.chips.descent')),
+        ...(title ? [] : [chip('north_east', route.ascent, t('elevation.chips.ascent')), chip('south_east', route.descent, t('elevation.chips.descent'))]),
         chip('vertical_align_top', route.maxEle, t('elevation.chips.highest')),
         chip('vertical_align_bottom', route.minEle, t('elevation.chips.lowest')),
       ],
+      bands,
+      tooltip_rows: bands.length ? (x) => { const g = slopeAt(route.elevation, x); return g === null ? [] : [{ name: t('elevation.slope'), text: `${Math.round(g)} %`, color: '#e8590c' }]; } : undefined,
       series: [{
         key: 'hoehe', name: t('elevation.height'), data: this.#points,
         color: GREEN, fill: 'gradient', smooth: false, decimals: 0, unit: t('common.units.m'),
       }],
-    }, { icon: 'landscape', title: t('elevation.title') });
-  }
-
-  /**
-   * Andere Messreihe über die Strecke.
-   * @param m { name, unit, icon, color, points: [[km, wert]], length (m), decimals?, chips: [[icon, wert, titel]] }
-   */
-  showMetric({ name, unit, icon, color, points, length, decimals = 0, chips = [] }) {
-    this.#xLabels = null;
-    this.#mark = null;
-    this.#emph = null;
-    this.#groups = null;
-    this.#host.hidden = !points?.length;
-    if (this.#host.hidden) return;
-    this.#points = thin(points);
-    const vals = this.#points.map(([, v]) => v);
-    const lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max(1, (hi - lo) * 0.1);
-    this.#config({
-      card: false,
-      legend: { hidden: true },
-      x_axis: { type: 'value', unit: t('common.units.km'), decimals: length < 5000 ? 1 : 0 },
-      y_axes: [{ unit, min: Math.max(0, Math.floor(lo - pad)), max: Math.ceil(hi + pad), split_number: 3 }],
-      chips: chips.map(([ic, value, title]) => ({
-        value, unit, decimals, color, label: `<span class="msr" title="${title}">${ic}</span>`,
-      })),
-      series: [{ key: name, name, data: this.#points, color, fill: 'gradient', smooth: true, decimals, unit }],
-    }, { icon, title: name, color });
-  }
-
-  /**
-   * Mehrere Reihen über dieselbe Strecke, jede mit eigener Skala (Höhe + Puls, Tempo + Leistung …).
-   * @param list [{ name, unit, icon, color, points: [[km, wert]], decimals?, mean? }]
-   * @param length Strecke (m)
-   */
-  showMany(list, length) {
-    this.#xLabels = null;
-    this.#mark = null;
-    this.#emph = null;
-    this.#groups = null;
-    list = list.filter((m) => m.points?.length);
-    if (list.length < 2) { if (list[0]) this.showMetric({ ...list[0], length }); else this.#host.hidden = true; return; }
-    this.#host.hidden = false;
-    const series = list.map((m) => ({ ...m, points: thin(m.points) }));
-    this.#points = series[0].points;
-    const range = ({ points }) => {
-      const vals = points.map(([, v]) => v);
-      const lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max(1, (hi - lo) * 0.1);
-      return { min: Math.max(0, Math.floor(lo - pad)), max: Math.ceil(hi + pad) };
-    };
-    this.#config({
-      card: false,
-      legend: { hidden: true },
-      x_axis: { type: 'value', unit: t('common.units.km'), decimals: length < 5000 ? 1 : 0 },
-      y_axes: series.map((m) => ({ unit: m.unit, ...range(m), split_number: 3 })),
-      // Je Reihe der Durchschnitt in ihrer Farbe
-      chips: series.filter((m) => m.mean != null).map((m) => ({
-        value: m.mean, unit: m.unit, decimals: m.decimals ?? 0, color: m.color,
-        label: `<span class="msr" title="Ø ${m.name}">${m.icon}</span>`,
-      })),
-      series: series.map((m, i) => ({
-        key: m.name, name: m.name, data: m.points, color: m.color, y_axis: i,
-        // Nur die erste als Fläche – sonst deckt eine die andere zu
-        ...(i === 0 ? { fill: 'gradient' } : {}), smooth: m.smooth ?? true, decimals: m.decimals ?? 0, unit: m.unit,
-      })),
-    }, { icon: 'stacked_line_chart', title: list.map((m) => m.name).join(' + ') });
+    }, { icon: 'landscape', title: title || t('elevation.title') });
+    this.#host.classList.toggle('elev-plan', !!title);
   }
 
   /**
@@ -338,7 +348,7 @@ export class ElevationProfile {
 
   /**
    * Vergleich: Reihe `focus` kräftig, die anderen blass; `hover` (Index oder null) dazu hervorgehoben. Gilt bis zur
-   * nächsten anderen Darstellung (show, showMetric, showMany) – auch nach einem Neuzeichnen.
+   * nächsten anderen Darstellung (show, showTrack) – auch nach einem Neuzeichnen.
    */
   emphasize(focus, hover = null) {
     this.#emph = { focus, hover };
@@ -363,6 +373,7 @@ export class ElevationProfile {
     const chart = this.#chart();
     if (!chart || !this.#points.length) return;
     if (km === null) { chart.dispatchAction({ type: 'hideTip' }); return; }
+    km /= this.#k;
     let best = 0;
     for (let i = 1; i < this.#points.length; i += 1) {
       if (Math.abs(this.#points[i][0] - km) < Math.abs(this.#points[best][0] - km)) best = i;

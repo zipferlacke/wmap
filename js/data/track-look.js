@@ -22,6 +22,7 @@ import { local } from './store.js';
 import { PROFILE_GROUP } from './tracks.js';
 import { typeName, typeIcon } from '../services/health.js';
 import { t } from '../core/i18n.js';
+import { imperial, M_PER_MILE } from '../core/units.js';
 
 /* ── Art ──────────────────────────────────────────────────────────────────── */
 
@@ -109,13 +110,15 @@ const WATER = new Set(['rowing', 'paddling']);
 const SWIM = new Set(['swimming_open_water', 'swimming_pool']);
 const group = (t) => PROFILE_GROUP[t.profile] ?? 'foot';
 
+/** Zeit je Kilometer bzw. je Meile */
+export const footPace = () => (imperial() ? { per: M_PER_MILE, unit: `/${t('common.units.mi')}` } : { per: 1000, unit: `/${t('common.units.km')}` });
 /** { per (m), unit } – Zeit je Strecke – oder null: km/h */
-export function paceOf(t) {
-  const s = sportOf(t);
+export function paceOf(track) {
+  const s = sportOf(track);
   if (WATER.has(s)) return { per: 500, unit: '/500 m' };
   if (SWIM.has(s)) return { per: 100, unit: '/100 m' };
-  const onFoot = s ? ['walking', 'hiking', 'running', 'snowshoeing', 'wheelchair'].includes(s) : group(t) === 'foot';
-  return onFoot ? { per: 1000, unit: '/km' } : null;
+  const onFoot = s ? ['walking', 'hiking', 'running', 'snowshoeing', 'wheelchair'].includes(s) : group(track) === 'foot';
+  return onFoot ? footPace() : null;
 }
 
 export function cadName(track) {
@@ -127,5 +130,12 @@ export function cadName(track) {
   return t('tracks.cadence.other');
 }
 
-/** Rundenlängen zur Auswahl: auf dem Wasser auch 500 m; 'watch' = die Runden der Uhr, wenn der Weg welche hat */
-export const lapSizes = (t) => [...(t.marks?.length ? ['watch'] : []), ...(WATER.has(sportOf(t)) ? [500, 1000, 2000] : SWIM.has(sportOf(t)) ? [100, 500, 1000] : [1000, 2000, 5000])];
+/**
+ * Rundenlängen, die sich für eine Tour anbieten: { watch, dist: [Meter], time: ['t' + Sekunden] } – nach Strecke in
+ * der eingestellten Einheit (je 1, 2, 5, 10 km bzw. mi; Rudern und Schwimmen kürzer), nach Zeit 5 min bis 1 h.
+ */
+export function lapSizes(track) {
+  const s = sportOf(track), one = imperial() ? M_PER_MILE : 1000;
+  const dist = WATER.has(s) ? [500, 1000, 2000, 5000] : SWIM.has(s) ? [100, 500, 1000] : [1, 2, 5, 10].map((k) => k * one);
+  return { watch: !!track.marks?.length, dist, time: [5, 10, 15, 30, 45, 60].map((min) => `t${min * 60}`) };
+}

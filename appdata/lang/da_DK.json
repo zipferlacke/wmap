@@ -1218,13 +1218,20 @@
         "unreachable": "Mappen er ikke tilgængelig lige nu",
         "file_missing": "Filen til denne rute mangler i mappen",
         "file_unreadable": "Filen i mappen kunne ikke læses",
-        "move_needs_app": "Flytning kræver den nye app"
+        "move_needs_app": "Flytning kræver den nye app",
+        "no_answer": "Mappen svarer ikke",
+        "no_answer_file": "Intet svar fra mappen for: {file}"
       },
       "step": {
         "load_setting": "Indlæs indstilling",
         "check_folder": "Tjek mappen",
         "read_file": "Læs filen",
         "evaluate": "vurdér"
+      },
+      "missing": {
+        "title": "Ikke alt kunne hentes",
+        "text": "Ture, der kun ligger i mappen og ikke kunne hentes: {n}. Filerne bliver i mappen; i appen ser du kun navn, distance og tid, indtil du forbinder mappen igen.",
+        "button": "Fortsæt alligevel"
       }
     },
     "progress": {
@@ -1237,7 +1244,8 @@
         "seconds": " · ca. {n} sek. tilbage",
         "minutes": " · ca. {n} min. tilbage"
       },
-      "state": "{what} … {i} af {n} ({pct} %){rest}"
+      "state": "{what} … {i} af {n} ({pct} %){rest}",
+      "fill": "Henter ture fra mappen"
     },
     "error": {
       "no_page": "Ingen side af WMap er åben",
@@ -1633,11 +1641,14 @@
       "fixed": "fast forløb",
       "ascent": "↗ {v} m",
       "updated": "Sidst ændret den {date}",
-      "start": "Start tur",
-      "car_title": "Send til WMap i Android Auto – der er oversigten med “Kør”",
-      "car": "Til bilen",
-      "open": "Åbn i planlæggeren",
-      "gpx": "GPX"
+      "profile": "Højde og underlag",
+      "edit": "Rediger",
+      "publish": "Offentliggør",
+      "download": "Download (GPX)",
+      "copy": "Rediger en kopi",
+      "copy_name": "{name} (kopi)",
+      "text": "Rediger beskrivelse",
+      "planned_as": "Planlagt som {profile}"
     },
     "default_tour": "Tur",
     "default_way": "Rute",
@@ -1684,9 +1695,11 @@
       "hr": "Puls",
       "cad": "Frekvens",
       "pow": "Effekt",
-      "label": "Diagram",
       "mean": "Gennemsnit",
-      "max": "Maksimum"
+      "max": "Maksimum",
+      "title": "Forløb",
+      "min": "Laveste",
+      "after": "efter {time}"
     },
     "track": {
       "fetching": "Henter turen fra mappen …",
@@ -1728,8 +1741,8 @@
       "max_hr": "maks. puls",
       "watt": "{v} W",
       "avg_pow": "Ø effekt",
-      "time": "Varighed",
-      "down": "Fald"
+      "down": "Fald",
+      "moving_pauses": "i bevægelse / med pauser"
     },
     "look": {
       "title": "Type, farve og visning",
@@ -1763,7 +1776,10 @@
       "as_plan": "Åbn som plan",
       "share_title": "Del optagelsen som link – med tider, tempo og om ønsket puls m.m.",
       "share": "Del",
-      "compare_title": "Sammenlign med andre optagelser – sæt kryds på listen"
+      "compare_title": "Sammenlign med andre optagelser – sæt kryds på listen",
+      "more": "Mere",
+      "compare": "Sammenlign med en anden tur",
+      "download_as": "Download (GPX, FIT)"
     },
     "laps": {
       "fastest": "hurtigste",
@@ -1774,8 +1790,18 @@
       "head": {
         "lap": "Omgang",
         "time": "Tid",
-        "pace": "Tempo"
-      }
+        "sum": "Samlet tid"
+      },
+      "per": "pr. {v}",
+      "of_watch": "Urets omgange",
+      "columns": "Kolonner",
+      "by_dist": "Efter distance",
+      "by_time": "Efter tid",
+      "units": "Enheder: {units}.",
+      "units_change": "Skift i indstillinger",
+      "too_long": "Turen er kortere end to af disse omgange – vælg en mindre inddeling.",
+      "note_pauses": "Småt efter skråstregen: med pauser. Uden pause i omgangen står der kun én værdi.",
+      "note_marks": "{fast} hurtigste omgang, {slow} langsomste omgang – regnet i bevægelse."
     },
     "file_default": "rute",
     "delete": {
@@ -1824,31 +1850,22 @@
       "flat": "Fladt (under 3 %)",
       "up": "Opad",
       "steep": "Stejlt (fra 12 %)",
-      "down": "Nedad"
+      "down": "Nedad",
+      "on_map": "Linjens farve på kortet"
     },
     "edit": {
       "button": "Beskær",
-      "button_title": "Beskær start og slut, del, forbind",
+      "button_title": "Klip enderne af, skær et stykke ud af midten, fjern GPS-udsving",
       "title": "Beskær",
       "from": "Start",
       "to": "Slut",
-      "split": "Del ved håndtaget",
-      "join": "Forbind med tur",
-      "smooth": "Fjern GPS-spring",
+      "join": "Tilføj en anden tur",
       "apply": "Anvend",
       "instead": "i stedet for {v}",
-      "duration": "Varighed",
-      "mean": "Gns. i bevægelse",
-      "hint": "Træk håndtagene til, hvor turen skal starte og slutte.",
-      "cut_note": "Det grå fjernes",
-      "split_note": "Hvert stykke bliver sin egen tur",
-      "smoothed": "{n} spring fjernet",
-      "smooth_none": "Ingen GPS-spring fundet",
-      "joined": "Forbundet med {names}",
-      "join_title": "Forbind med hvilken tur?",
-      "join_text": "De bliver til én tur. Den anden står ikke længere for sig selv på listen.",
+      "join_title": "Hvilken tur skal tilføjes?",
+      "join_text": "De to bliver til én tur. Den anden står derefter ikke længere for sig på listen.",
       "join_none": "Ingen tur samme dag før eller efter",
-      "join_failed": "Turen kan ikke forbindes – den overlapper i tid eller er ikke tilgængelig",
+      "join_failed": "Turen kan ikke tilføjes – den overlapper i tid eller er ikke tilgængelig",
       "too_short": "For kort – der skal være mindst 200 m tilbage",
       "no_times": "Det kræver tider i optagelsen",
       "part_name": "{name} – del {n}",
@@ -1858,7 +1875,75 @@
       "restore": "Gendan original",
       "restore_title": "Gendan originalen?",
       "restore_text": "Turen ser ud som før beskæringen. Fradelte stykker forsvinder, forbundne ture står igen hver for sig.",
-      "restored": "Original gendannet"
+      "restored": "Original gendannet",
+      "hole_from": "Fra",
+      "hole_to": "Til",
+      "tabs": {
+        "ends": "Ender",
+        "mid": "Midte",
+        "out": "Udsving"
+      },
+      "point": "Punkt {n}",
+      "step_back": "Ét GPS-punkt tilbage",
+      "step_on": "Ét GPS-punkt frem",
+      "step_hint": "‹ og › flytter præcis ét GPS-punkt. Tryk på værdien for at angive distance, tid eller klokkeslæt.",
+      "mid_hint": "Skær et stykke ud af midten, for eksempel busturen undervejs. Dets distance og tid tæller så ikke med.",
+      "hole_first": "Skær et stykke ud",
+      "hole_more": "Skær endnu et stykke ud",
+      "unchanged": "intet ændret endnu",
+      "out": {
+        "at": "ved {v}",
+        "sure": "{m} ved siden af og tilbage, på {s} s",
+        "unsure": "{m} ved siden af – usikkert, kan være en kort afstikker",
+        "show": "Vis på kortet",
+        "found": "Mulige udsving: {n}",
+        "none": "Ingen udsving fundet",
+        "hint": "Kun det afkrydsede fjernes. Alle andre punkter forbliver, som de er.",
+        "gone": "fjernes",
+        "after": "linjen bagefter",
+        "own": "Fjern selv et punkt",
+        "own_hint": "Zoom ind på kortet, og tryk på punktet.",
+        "own_undo": "Hent det sidste tilbage ({n})",
+        "remove": "Fjern punkt"
+      },
+      "changes": {
+        "title": "Dine ændringer",
+        "from": "Starter ved {v}",
+        "to": "Slutter ved {v}",
+        "hole": "{a} til {b} skåret ud",
+        "out": "Udsving ved {v}",
+        "outs": "{n} udsving fjernet",
+        "hand": "Punkt ved {v} fjernet",
+        "hands": "{n} punkter fjernet af dig",
+        "join": "Tilføjet: {name}"
+      },
+      "join_hint": "Gør to optagelser til én, for eksempel hvis du startede forfra undervejs.",
+      "enter": {
+        "title": "{name}: hvor præcis?",
+        "text": "Skriv det, du ved. De andre felter følger med; det nærmeste GPS-punkt gælder.",
+        "dist": "Distance fra start",
+        "time": "Tid fra start",
+        "clock": "Klokkeslæt",
+        "point": "GPS-punkt",
+        "of": "af {n}",
+        "done": "Færdig"
+      },
+      "discard": {
+        "title": "Kassér ændringer?",
+        "text": "Turen forbliver så, som den var.",
+        "stay": "Fortsæt redigering",
+        "yes": "Kassér"
+      },
+      "ask": {
+        "title": "Anvend ændringer",
+        "rest": "Hvad skal der ske med det afklippede?",
+        "drop": "Smid væk",
+        "keep": "Behold som egne ture",
+        "mid": "Og snittet i midten?",
+        "one": "Behold én tur",
+        "two": "Lav {n} ture",
+        "save": "Gem"
+      }
     }
   },
   "entdecken": {
@@ -1972,7 +2057,13 @@
       "start": "Start",
       "save": "Gem",
       "saved": "Gemt under „Planlagt“",
-      "saved_already": "Står allerede under „Planlagt“"
+      "saved_already": "Står allerede under „Planlagt“",
+      "planner": "I planlæggeren"
+    },
+    "places": {
+      "title": "Steder undervejs",
+      "at": "ved {km}",
+      "source": "Billeder: Wikimedia Commons, Wikipedia og stedernes websites. Tryk på et billede for kilde og licens."
     }
   },
   "tour": {
@@ -1999,8 +2090,8 @@
       "reverse": "Vend om",
       "roundtrip": "Tilbage til start",
       "clear": "Slet alle punkter",
-      "discover": "Udforsk ture",
-      "rounds": "Foreslå en rundtur"
+      "rounds": "Foreslå en rundtur",
+      "redo": "Gentag"
     },
     "stats": {
       "length": "Distance",
@@ -2009,8 +2100,7 @@
       "down": "Nedstigning"
     },
     "profile": {
-      "title": "Undervejs som",
-      "label": "Turtype"
+      "title": "Undervejs som"
     },
     "stages": {
       "button": "Etaper – del i dagsture"
@@ -2020,9 +2110,8 @@
       "placeholder": "Hvad handler turen om? Spisested, parkering, tips …"
     },
     "more": {
-      "share": "Del",
-      "gpx": "GPX",
-      "publish": "Udgiv"
+      "publish": "Udgiv",
+      "share_plan": "Del, planlæg sammen"
     },
     "toast": {
       "bad_link": "Linket er ufuldstændigt eller beskadiget",
@@ -2077,27 +2166,29 @@
         "title": "Overtag hele forløbet",
         "button": "Overtag sådan",
         "busy": "Overtager …",
-        "failed": "Kunne ikke overtages ({error})"
+        "failed": "Kunne ikke overtages ({error})",
+        "menu": "Rediger som rute"
       },
       "remove": "Fjern fra baggrunden",
-      "title": "Baggrund",
-      "hint": "Sæt dine punkter selv – på baggrunden følger ruten præcis stien, ved siden af bliver den beregnet. Eller overtag hele forløbet.",
-      "add": "Læg en sti eller tur på",
+      "title": "I baggrunden",
+      "add": "Tilføj en tur",
       "hide": "Skjul",
       "show": "Vis",
-      "fresh": "Planlæg forfra",
       "search": {
-        "placeholder": "Kendt sti eller egen tur …",
-        "label": "Søg efter sti eller tur",
         "busy": "Søger efter kendte stier …",
         "failed": "Stier kan ikke hentes lige nu ({error})"
       },
-      "fresh_toast": "Sæt dine punkter – baggrunden bliver",
-      "own_tour_length": "Egen tur · {length}"
+      "recorded": "optaget tur",
+      "shared": "delt tur eller fil",
+      "first": "Tur i baggrunden",
+      "hide_all": "Skjul alle",
+      "show_all": "Vis alle",
+      "drop": "Fjern"
     },
     "status": {
       "computing": "Ruten beregnes …",
-      "original": "Oprindeligt forløb – ændr det ved at flytte eller tilføje punkter"
+      "original": "Ruten er overtaget præcis, som den er. Flytter eller tilføjer du punkter, beregnes den på ny.",
+      "original_title": "Oprindelig rute"
     },
     "unit": {
       "m": "{v} m"
@@ -2105,7 +2196,9 @@
     "ways": {
       "loading": "Vejtyper bestemmes …",
       "types": "Vejtyper",
-      "surfaces": "Underlag"
+      "surfaces": "Underlag",
+      "surface": "Underlag",
+      "type": "Vej"
     },
     "default_name": {
       "date": "Tur den {date}",
@@ -2171,7 +2264,6 @@
       "login_reason": "For at udgive",
       "done": "Udgivet – kan ses under „Udforsk“"
     },
-    "delete_confirm": "Slet „{name}“ for altid?",
     "rounds": {
       "title": "Foreslå en rundtur",
       "from_point": "Start og mål er dit første punkt.",
@@ -2197,6 +2289,66 @@
         "w": "Mod vest",
         "nw": "Mod nordvest"
       }
+    },
+    "color": {
+      "menu": "Farv linjen",
+      "grade": "Stigning",
+      "ele": "Højde",
+      "surface": "Underlag",
+      "way": "Vejtype",
+      "plain": "Ensfarvet"
+    },
+    "begin": {
+      "title": "Hvordan vil du begynde?",
+      "pick": {
+        "title": "Med en eksisterende tur",
+        "text": "Som skabelon i baggrunden eller til direkte redigering"
+      },
+      "tap": {
+        "title": "Start fra bunden",
+        "text": "Tryk på kortet for at sætte starten",
+        "toast": "Tryk på kortet – der begynder turen"
+      },
+      "rounds": {
+        "title": "Foreslå en rundtur",
+        "text": "Angiv længden, WMap finder passende rundture"
+      },
+      "search": {
+        "title": "Søg efter et sted",
+        "text": "og begynd der"
+      }
+    },
+    "pick": {
+      "title": "Vælg en tur",
+      "tabs": {
+        "tour": "Planlagt",
+        "track": "Optaget",
+        "find": "Opdag",
+        "file": "Fil"
+      },
+      "search": "Søg i ture",
+      "file": "Åbn en GPX-fil",
+      "away": "{d} væk",
+      "used": "allerede tilføjet",
+      "empty": "Intet fundet",
+      "edit": "Rediger",
+      "background": "I baggrunden",
+      "how": "{bg} i baggrunden, så mange du vil · {edit} til redigering, én. Valget bevares, når du skifter fane.",
+      "apply": "Anvend"
+    },
+    "start": {
+      "title": "Start tur",
+      "short": "Start",
+      "way": "Rute",
+      "plan": "Præcis som planlagt",
+      "plan_text": "{length}, ca. {time}",
+      "new": "Beregn igen for {profile}",
+      "new_text": "Samme punkter, passende veje imellem",
+      "record": "Optag turen",
+      "record_text": "Gemmes som „{profile}“",
+      "go": "Afsted",
+      "car": "Send til bilen",
+      "car_label": "Start: {name}"
     }
   },
   "osm": {
@@ -3398,7 +3550,8 @@
       "share": "Del rute",
       "save": "Gem som tur",
       "send_car": "Send til bilen",
-      "start": "Start"
+      "start": "Start",
+      "car": "Til bilen"
     }
   },
   "nav": {
@@ -4779,7 +4932,8 @@
       "lowest": "Laveste punkt"
     },
     "height": "Højde",
-    "title": "Højdemeter"
+    "title": "Højdemeter",
+    "slope": "Stigning"
   },
   "layers_menu": {
     "own_source": {
@@ -4904,6 +5058,20 @@
       "deny": "Send ikke"
     },
     "changes": {
+      "3.2.1": [
+        "Rettet: Mappesynkroniseringen hang, når enheden ikke svarede for en fil – nu kan du alligevel afbryde og skifte mappe, og WMap nævner filen",
+        "Optagede ture er ryddet op: tid, tempo og omgange viser værdien i bevægelse og med småt den med pauser; kun fire knapper, resten ligger under „Mere“",
+        "Omgange også pr. 10 km, efter tid (5 minutter til 1 time) og med valgfrie kolonner",
+        "Ny beskæring: klip enderne, skær stykker ud af midten og fjern GPS-udsving – samlet, præcist på punktet og med enkeltvis fortrydelse",
+        "Rettelse: diagrammets tooltip viste ikke altid alle kurver og blev stående efter tryk",
+        "Planlagte ture har fået en ny oversigt: distance, tid, stigning og fald, underlag i højdeprofilen og vejtyper; linjen kan farves efter stigning, højde, underlag eller vejtype",
+        "Start af tur: vælg, hvordan du er på vej – en vandretur kan også køres og optages som cykeltur",
+        "Turplanlæggeren er ryddet op: den spørger, hvordan du vil begynde, og lægger planlagte, optagede og kendte ture eller GPX-filer i baggrunden eller indlæser dem til redigering; værktøjerne ligger nu på kortet",
+        "Opdag: steder undervejs med billeder, på listen og på kortet",
+        "„Send til bilen“ er nu lige så stor som „Start“, og der er en knap i oversigten for hver tur (forbundet med Android Auto); oversigten passer på én telefonskærm",
+        "Vælg ture: så mange du vil i baggrunden og samtidig én til redigering, på tværs af alle faner. Hvor længe det er lyst, vises nu, når du starter turen",
+        "Turplanlægger: “Gentag” ved siden af “Fortryd”. Mountainbike og gravel har nu en cykel som symbol"
+      ],
       "3.2.0": [
         "Søg efter bus- og toglinjer, for eksempel „Göttingen Bus 154“, „Darmstadt Bus L“ eller „Prag Tram 22“: Kortet springer derhen med det samme, øverst skifter du retning og vælger en destination eller rute, hvis linjen har flere; nedenunder står de næste afgange ved dit stop, også de følgende dage. Tryk på en afgang for at se hele turen",
         "Adressen vises straks, når du trykker på et hus – uden ventetid, direkte fra kortet",

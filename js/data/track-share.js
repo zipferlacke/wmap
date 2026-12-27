@@ -34,13 +34,20 @@ export function without(t, keep = {}) {
 export function encodeTrack(track, keep = {}) {
   const coords = trackCoords(track);
   const step = Math.max(1, Math.ceil(coords.length / MAX_POINTS));
-  const pick = (a) => a.filter((_, i) => i % step === 0 || i === a.length - 1);
+  // Die Punkte an einer Lücke gehen immer mit – sonst läge sie beim Empfänger woanders
+  const gaps = track.gaps ?? [], edge = new Set(gaps.flatMap((g) => [g - 1, g]));
+  const use = (i, n) => i % step === 0 || i === n - 1 || edge.has(i);
+  const pick = (a) => a.filter((_, i) => use(i, a.length));
+  const place = new Map();
+  coords.forEach((_, i) => { if (use(i, coords.length)) place.set(i, place.size); });
   const o = {
     v: 1, n: track.name || t('tracks.names.tour'), p: track.profile, k: sportOf(track) ?? undefined, c: track.color || undefined,
     a: track.start, e: track.end, l: track.length, m: track.moving, x: track.top,
     s: encodePolyline(pick(coords), 5), t: delta(pick(track.times ?? [])),
     // Runden der Uhr (Sekunden ab Start)
     r: track.marks?.length ? track.marks : undefined,
+    // Lücken: Nummer des ersten Punkts danach
+    g: gaps.length ? gaps.map((g) => place.get(g)) : undefined,
   };
   for (const k of VALUES) if (keep[k] !== false && has(track, k)) o[k] = delta(pick(track[k]));
   return packJson(o);
@@ -59,6 +66,7 @@ export async function decodeTrack(code) {
     bbox: bbox(coords).map((v) => +v.toFixed(5)),
     ...(o.k ? { sport: String(o.k) } : {}), ...(/^#[0-9a-f]{6}$/i.test(o.c ?? '') ? { color: o.c } : {}),
     ...(Array.isArray(o.r) && o.r.every((x) => Number.isFinite(x) && x > 0) && o.r.length ? { marks: o.r.slice(0, 500) } : {}),
+    ...(Array.isArray(o.g) && o.g.length && o.g.every((x) => Number.isInteger(x) && x > 0 && x < coords.length) ? { gaps: o.g.slice(0, 200) } : {}),
   };
   for (const k of VALUES) {
     if (!Array.isArray(o[k]) || o[k].length !== coords.length) continue;

@@ -9,6 +9,25 @@
     "messages": [],
     "changelog": [
         {
+            "version": "3.2.1",
+            "date": "2026-12-27",
+            "appVersion": "2.3.1",
+            "changes": [
+                "Fix: Ordner-Abgleich blieb hängen, wenn das Gerät bei einer Datei nicht antwortete – Trennen und Ordner ändern gehen jetzt auch dann, und WMap nennt die Datei",
+                "Aufgezeichnete Touren aufgeräumt: Zeit, Tempo und Runden zeigen den Wert in Bewegung und klein dahinter den mit Pausen, unten stehen nur noch vier Knöpfe, der Rest liegt unter „Mehr“",
+                "Runden auch je 10 km, nach Zeit (5 Minuten bis 1 Stunde) und mit wählbaren Spalten",
+                "Zuschneiden neu: Enden abschneiden, Stücke aus der Mitte herausschneiden und GPS-Ausreißer entfernen, alles zusammen, auf den Punkt genau und einzeln zurücknehmbar",
+                "Fix: Der Tooltip im Diagramm zeigte nicht immer alle Kurven und blieb nach dem Tippen stehen",
+                "Geplante Touren haben eine neue Übersicht: Strecke, Dauer, Anstieg und Abstieg, Untergrund im Höhendiagramm und Wegtypen, die Linie lässt sich nach Steigung, Höhe, Untergrund oder Wegtyp färben",
+                "Tour starten: Wähle, womit du unterwegs bist – so lässt sich eine Wanderung auch als Radtour fahren und aufzeichnen",
+                "Tourenplaner aufgeräumt: Er fragt, womit du anfängst, und legt geplante, aufgezeichnete und bekannte Touren oder GPX-Dateien in den Hintergrund oder lädt sie zum Bearbeiten; die Werkzeuge liegen jetzt auf der Karte",
+                "Entdecken: Orte am Weg mit Fotos, in der Liste und auf der Karte",
+                "„Ans Auto senden“ ist jetzt so groß wie „Starten“, dazu ein Knopf in der Übersicht jeder Tour (mit Android Auto verbunden); die Übersicht passt am Handy auf einen Bildschirm",
+                "Tour auswählen: beliebig viele Touren in den Hintergrund und zugleich eine zum Bearbeiten, über alle Reiter hinweg. Bis wann es hell bleibt, steht jetzt beim Starten der Tour",
+                "Tourenplaner: „Wiederholen“ neben „Rückgängig“. Mountainbike und Gravel haben jetzt ein Fahrrad als Symbol"
+            ]
+        },
+        {
             "version": "3.2.0",
             "date": "2026-12-24",
             "appVersion": "2.3.1",

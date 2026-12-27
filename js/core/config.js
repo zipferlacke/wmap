@@ -59,6 +59,7 @@ export const API = {
  * `costing`  Valhalla-Kostenmodell, `options` dessen Einstellungen
  * `radius`   Suchkorridor für POIs entlang der Route in Metern
  * `announce` Entfernungen für die Sprachansage: früh und kurz vorher
+ * `mark`     kleines Zeichen am Symbol, damit sich die Räder unterscheiden (.msr[data-mark], css/app/sheet.css)
  * `tour`     im Tourenplaner wählbar; `nav` in der Routenplanung
  */
 export const PROFILES = {
@@ -105,13 +106,13 @@ export const PROFILES = {
     radius: 250, announce: { far: 200, near: 30 },
   },
   gravel: {
-    label: t('common.profiles.gravel'), icon: 'landscape', costing: 'bicycle', tour: true,
+    label: t('common.profiles.gravel'), icon: 'pedal_bike', mark: 'grain', costing: 'bicycle', tour: true,
     // Schotter und Feldwege willkommen, große Straßen meiden
     options: { bicycle_type: 'Cross', avoid_bad_surfaces: 0.1, use_roads: 0.15 },
     radius: 250, announce: { far: 200, near: 30 },
   },
   mtb: {
-    label: t('common.profiles.mtb'), icon: 'downhill_skiing', costing: 'bicycle', tour: true,
+    label: t('common.profiles.mtb'), icon: 'directions_bike', mark: 'landscape', costing: 'bicycle', tour: true,
     options: { bicycle_type: 'Mountain', avoid_bad_surfaces: 0, use_roads: 0.1, use_hills: 1 },
     radius: 250, announce: { far: 200, near: 30 },
   },
@@ -131,7 +132,7 @@ export const TANKERKOENIG_KEY = '';
 export const MAX_ROUTES = 5;
 
 /** Steht im Changeset (created_by) – bei neuen Versionen mitziehen. */
-export const APP_VERSION = '3.2.0';
+export const APP_VERSION = '3.2.1';
 
 /**
  * Öffentliche Adresse der Web-App (mit / am Ende). Geteilte Links zeigen im

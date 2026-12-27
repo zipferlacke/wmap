@@ -208,7 +208,7 @@ zur zuvor besuchten Seite zu gehen.
   davon. Kostet beim normalen Suchen nichts.
 - **Reicht das Tageslicht?** (`js/core/daylight.js`, `js/core/sun.js`, gerechnet auf dem Gerät): Zu Fuß und mit dem Rad steht
   unter der Route, wenn man erst nach Sonnenuntergang ankommt, der Weg länger ist als der Tag oder es schon dunkel ist. In der
-  Navigation kommt der Hinweis einmal, 45 Minuten vor Sonnenuntergang. Der Tourenplaner zeigt bei Eintagestouren, bis wann man
+  Navigation kommt der Hinweis einmal, 45 Minuten vor Sonnenuntergang. „Tour starten“ zeigt bei Eintagestouren, bis wann man
   heute losgehen muss.
 - **Sperrungen & Baustellen** abseits der Autobahn (`bEnd/roads.php`, `js/services/roads.js`): offene Daten der
   Straßenverwaltungen, kostenlos und ohne Schlüssel – Baden-Württemberg, Schleswig-Holstein, Niedersachsen
@@ -954,7 +954,7 @@ ein Haus läuft, bleibt 40 cm davor stehen oder rutscht an der Wand entlang
 
 Zweiter Hauptbildschirm (`dashboard.html`), ohne Karte, mit Navigationsleiste.
 
-- **Kacheln** nur für Ansichten, mit großem blassem Symbol, Titel, einem Satz
+- **Kacheln** nur für Ansichten (am Handy flach und zu zweit nebeneinander, ohne den Satz), mit großem blassem Symbol, Titel, einem Satz
   und – wo es passt – einer Zahl: Karte (groß), Geplante Touren (Anzahl),
   Aufgezeichnete Touren (Anzahl, km in diesem Jahr), Entdecken, Plugins
   (Anzahl aktiv), **Offline** (Gebiete und ihre Größe; führt zur Seite
@@ -1078,31 +1078,32 @@ Die ersten zwei:
   - Aufgezeichnet: im Kopf zwischen ← und ✕ das Symbol der Art und der
     **Name als Feld** (antippen und ändern, Enter oder Verlassen speichert;
     geteilte und geöffnete nur lesen – `header()` in `js/ui/map-page.js`),
-    Datum und Uhrzeit, Zeit in Bewegung, Strecke, Ø und max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und
-    Leistung (aus GPX oder Health Connect) – Zeit, Strecke und Tempo groß
-    in einer Zeile, der Rest kompakt in zwei Spalten; die Linie ist gefärbt:
-    **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist), Puls, Höhe
-    oder einfarbig, gemerkt in `wmap.trackColor`; die Legende nennt Werte (`js/data/track-color.js`).
-    **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): zwei Griffe unter dem Verlauf; das Graue fällt weg,
-    oder „Am Griff teilen“ macht eigene Touren daraus (das längste Stück bleibt diese Tour). „Mit Weg verbinden“ hängt einen
-    vom selben Tag an, „Sprünge glätten“ entfernt GPS-Ausreißer. Vorschau bis „Übernehmen“. Der alte Verlauf bleibt auf
-    dem Gerät (`original`), „Original wiederherstellen“ holt ihn samt geteilter und verbundener Wege zurück.
-    **Diagramm**: von Anfang an alles in einem – Höhe, Tempo, Puls, Schritt- bzw.
-    Trittfrequenz, Leistung, nur, was gemessen wurde; jeder Chip schaltet
-    seine Reihe dazu oder weg (eine bleibt, gemerkt in `wmap.chart`). Mehrere
-    liegen übereinander, jede mit eigener Skala: die erste links, die zweite
-    rechts in ihrer Farbe, ab der dritten nur im Tooltip; oben je Reihe ihr
-    Durchschnitt (`showMany` in `js/ui/elevation.js`). Zeiger im Diagramm
-    und auf der Linie zeigen dieselbe Stelle. Der **Tooltip** steht außerhalb
-    – über oder unter dem Diagramm, wo mehr Platz ist, sonst daneben (alle
-    Diagramme; `tooltip_outside` der Diagramm-Bibliothek ab 1.8.0). Der Knopf rechts im Kopf
-    öffnet es im **Vollbild** (auch in der Route und im Tourenplaner; die
-    Umschalter ziehen mit, zoomen geht nur dort – `js/ui/elevation.js`).
-    **Runden** – die der Uhr („Uhr“, wenn die Tour welche hat: aus der
-    FIT-Datei, `marks`) oder zu 1, 2 oder 5 km (gemerkt; Rudern und Paddeln 500 m, 1, 2 km):
-    Zeit, Tempo (zu Fuß als min/km, Rudern je 500 m, Schwimmen je 100 m),
-    Ø Puls, Anstieg; die schnellste grün, die langsamste rot, eine Runde
-    antippen hebt sie auf der Karte hervor (`js/data/track-stats.js`).
+    darunter die **Farbe der Linie** nach Tempo, Steigung (0 bis 16 %, dazu wie viel flach, bergauf, steil und bergab ist),
+    Puls, Höhe oder einfarbig, gemerkt in `wmap.trackColor`, mit Anfangs- und Endwert (`js/data/track-color.js`),
+    Datum und Uhrzeit, die Zeit in Bewegung und klein dahinter die mit Pausen, Strecke, Ø min/km und Ø km/h ebenso
+    („5:33 / 6:38“), max. km/h, Anstieg, Ø/max. Puls, Ø Frequenz und Leistung (aus GPX oder Health Connect).
+    Unten vier Knöpfe (Navigieren, Teilen, Zuschneiden, Mehr), alles Weitere unter „Mehr“.
+    **Pause** heißt überall: langsamer als 0,5 m/s oder zwei Minuten ohne Punkt (`isMoving` in `js/data/track-stats.js`).
+    **Zuschneiden** (`js/pages/wege-edit.js`, `js/data/track-edit.js`): drei Reiter am selben Arbeitsstand. *Enden* schneidet
+    Anfang und Ende ab, *Mitte* ein oder mehrere Stücke heraus, *Ausreißer* schlägt GPS-Sprünge vor (nur unmögliche sind
+    angehakt), eigene Punkte tippt man auf der Karte an. Eine Stelle ist immer ein GPS-Punkt: Griff ziehen, ‹ › genau einen
+    Punkt weiter, oder Strecke, Zeit, Uhrzeit oder Punkt eintragen. „Deine Änderungen“ zählt alles auf, jede lässt sich einzeln
+    zurücknehmen; beim Übernehmen fragt WMap, ob Abgeschnittenes eigene Touren werden und ob ein Schnitt in der Mitte die
+    Tour teilt. Bleibt es eine Tour, merkt sie sich die **Lücke** (`gaps`: Nummer des ersten Punkts danach) – deren Strecke
+    und Zeit zählen nirgends mit, über sie geht keine Linie; in der GPX-Datei beginnt dort ein neuer Abschnitt, im geteilten
+    Link geht sie mit (nicht in der FIT-Datei). „Andere Tour anhängen“ nimmt eine vom selben Tag dazu. Der alte Verlauf bleibt
+    auf dem Gerät (`original`), „Original wiederherstellen“ holt ihn samt geteilter und angehängter Touren zurück.
+    **Verlauf**: von Anfang an alles in einem Diagramm – Höhe, Tempo, Puls, Schritt- bzw. Trittfrequenz, Leistung, nur, was
+    gemessen wurde. Die farbigen Chips darüber sind Legende und Schalter (auch im Vollbild; eine Kurve bleibt, gemerkt in
+    `wmap.chart`), darunter je Kurve eine Zeile mit Ø, Höchst- und Tiefstwert, bei der Höhe An- und Abstieg (`showTrack` in
+    `js/ui/elevation.js`). Jede Kurve hat ihre eigene Skala: die erste sichtbare links, die zweite rechts, die weiteren nur im
+    Tooltip. Tempo zu Fuß als min/km, sonst km/h. Der Tooltip nennt immer alle sichtbaren Kurven, steht außerhalb des
+    Diagramms und geht beim Tippen daneben weg (Diagramm-Bibliothek ab 1.10.0). Zeiger im Diagramm und auf der Linie zeigen
+    dieselbe Stelle; der Knopf rechts im Kopf öffnet das Diagramm im **Vollbild**, zoomen geht nur dort.
+    **Runden** je 1, 2, 5, 10 km (bzw. Meilen; Rudern ab 500 m, Schwimmen ab 100 m), je 5 min bis 1 h oder die der Uhr
+    (FIT-Datei, `marks`), gemerkt in `wmap.lapsize`; die Spalten wählt man (`wmap.lapcols`): Zeit, Gesamtzeit, min/km, km/h,
+    Ø/max. Puls, An-/Abstieg, Frequenz. Auch hier steht vorn der Wert in Bewegung und klein dahinter der mit Pausen; die
+    schnellste (Blitz) und die langsamste (Sanduhr) gelten in Bewegung. Eine Runde antippen hebt sie auf der Karte hervor.
     Die Frequenz heißt je Art Schritt-, Tritt-, Schlag- bzw. Zugfrequenz.
     (Zepp liefert über Health Connect fürs Rudern nur Puls und Strecke:
     als Frequenz kommen ein paar Werte aus den letzten Sekunden, alle 0,
@@ -1228,14 +1229,24 @@ Die ersten zwei:
   Enter öffnet ihn in der App, ohne Umweg über den Browser; Text drumherum
   (aus dem Chat) stört nicht (`openLinkText` in `ui/open-link.js`).
 
-- **Aufbau:** Panel wie bei Meine Touren und Entdecken – am Rechner links in
-  voller Höhe (Breite ziehen, ganz einklappen), am Handy unten. Kopf: ← zu
-  Meine Touren, Name, Speichern als Symbol (grüner Haken = gesichert), ✕ zur
-  Karte. Ganz oben: Ort suchen, daneben das blaue **i** (Anleitung als Notiz,
-  am Handy volle Breite). Darunter Werkzeuge, Zahlen, „Unterwegs als“, Hintergrund,
-  Höhenprofil, Wege, Beschreibung, unten Teilen · GPX · Veröffentlichen ·
-  Löschen. Ebenen-Knopf (Satellit …) wie auf der Hauptkarte; Straßennamen
-  eine Zoomstufe früher und dichter als auf der geneigten Hauptkarte.
+- **Übersicht der Tour** (`wege.html?tour=ID`, `selectTour` in `js/pages/wege.js`): Kacheln Strecke, Dauer, Anstieg,
+  Abstieg; Höhendiagramm mit dem **Untergrund** als Streifen (Tooltip: Höhe, Untergrund, Weg, Steigung); Balken für
+  Wegtypen und Untergrund; **Farbe der Linie** nach Steigung, Höhe, Untergrund, Wegtyp oder einfarbig, gemerkt in
+  `wmap.planColor` und auch im Planer (`js/ui/ways.js`). Wegtyp und Untergrund kommen aus Valhalla `trace_attributes`
+  (`wayInfo`). „Unterwegs als“ ändert hier nur die Dauer und die Vorauswahl beim Starten (`goAs`), nicht die Planung.
+  Knöpfe: Starten, Bearbeiten, Teilen, Mehr (Veröffentlichen, GPX, Kopie, Beschreibung, Löschen), mit Android Auto
+  verbunden als fünfter „Ans Auto“.
+- **Starten** (`js/ui/start-tour.js`, auch bei aufgezeichneten Touren und in Entdecken): womit man unterwegs ist, bei
+  anderer Art „Genau wie geplant“ (Wege der geplanten Art) oder „Neu berechnen“ (gleiche Punkte, Wege der gewählten Art),
+  und ob aufgezeichnet wird – gespeichert wird in der gewählten Art. Darunter bei Eintagestouren, bis wann man heute los
+  muss, um im Hellen anzukommen. Weiter mit
+  `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
+- **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
+  einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), ✕ zur Karte; ← führt zur Übersicht der Tour.
+  Auf der Karte oben quer eine Leiste mit fünf Werkzeugen: Rückgängig, Wiederholen, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
+  vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt Zahlen, „Unterwegs als“,
+  Höhendiagramm, Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
+  mit einem Rundenvorschlag oder mit einem Ort. Ebenen-Knopf wie auf der Hauptkarte; Straßennamen eine Zoomstufe früher.
 
 - **Unterwegs als** (Auswahlliste mit dem Symbol der gewählten Art):
   Wandern, Spazieren, Rennrad (Asphalt), Tourenrad, Gravel (Schotter),
@@ -1246,19 +1257,22 @@ Die ersten zwei:
 - **Lange Touren** (Fernwanderung, mehrtägige Radtour) gehen mit wenigen
   Punkten: große Abstände werden automatisch in Stücke geteilt.
 - **Fester Verlauf:** Übernommene bekannte Wege und GPX-Importe behalten ihren
-  Originalverlauf; erst wenn man Punkte verschiebt, wird neu gerechnet.
-- **Hintergrund:** bekannte Wege (aus Entdecken → „Im Planer öffnen“, oder
-  „Weg oder Tour dazulegen“ mit Suche) und eigene Touren liegen farbig unter
-  der Planung – bekannte Wege so, wie sie in OpenStreetMap erfasst sind,
-  Lücken bleiben Lücken. Mehrere gleichzeitig; ✕ nimmt einen heraus. Sie
-  werden mit der Tour gespeichert (geteilt: die bekannten Wege).
+  Originalverlauf; erst wenn man Punkte verschiebt, wird neu gerechnet (steht am (i) neben der Art).
+- **Hintergrund:** andere Touren liegen farbig unter der Planung. Ausgewählt werden sie im Dialog „Tour auswählen“
+  (`js/ui/tour-pick.js`): geplante, aufgezeichnete, Entdecken (bekannte Wege und Touren von anderen) oder GPX-Dateien, mit
+  Suche. Je Zeile zwei Schalter: in den Hintergrund (beliebig viele) und zum Bearbeiten (eine, sie wird zur eigenen
+  Strecke) – zusammen und über alle Reiter hinweg. Bekannte Wege liegen so da, wie sie in
+  OpenStreetMap erfasst sind, Lücken bleiben Lücken. Im Blatt stehen sie als schmale Zeile mit Chips unter
+  „Unterwegs als“ (antippen: ausblenden, als Strecke bearbeiten, entfernen); der Hintergrund-Knopf auf der Karte öffnet dieselben
+  Möglichkeiten als Liste, dazu alle auf einmal ausblenden und eine Tour hinzufügen. Sie werden mit
+  der Tour gespeichert; im geteilten Link stehen nur die bekannten Wege, nie eigene Aufzeichnungen.
   - **Selbst planen:** Punkte nah an einem Hintergrund rasten auf ihm ein
     (auch beim Ziehen). Liegen zwei Punkte nacheinander darauf, folgt die
     Strecke dazwischen **genau dem Weg** – der kürzere Weg entlang, bei
     Rundwegen auch über Start/Ziel hinweg, über Lücken hinweg der verbundene
     Verlauf. Liegt ein Punkt daneben, wird dorthin normal geroutet.
-  - **So übernehmen:** der ganze Weg auf einen Klick als fester Verlauf
-    (auch Rundwege). **Neu planen** leert die eigenen Punkte.
+  - **Als Strecke übernehmen:** der ganze Weg auf einen Klick als fester Verlauf
+    (auch Rundwege).
 - **Ort suchen:** ein Treffer landet nicht gleich in der Tour, sondern
   erscheint als blaue Nadel mit Menü: „Als nächsten Punkt anhängen“,
   „Einfügen, wo es passt“ (kleinster Umweg), „Als Start setzen“,
@@ -1272,7 +1286,6 @@ Die ersten zwei:
   drei Punkten, einmal nach dem Ergebnis angepasst (Ziel ± 12 %); was zu über einem Drittel auf demselben Weg zurückführt,
   fällt weg. Nacheinander, höchstens sechs Anfragen – der Routing-Server ist ein Gemeinschaftsdienst. Wählen in der Liste oder
   auf der Karte, „Übernehmen“ nimmt genau diesen Verlauf (rückgängig möglich), „Andere vorschlagen“ dreht die Richtungen.
-- **Touren entdecken** (bei den Werkzeugen) → Entdecken.
 - **Etappen – in Tagestouren teilen** (ab 5 km): „Etappen“ an, dann setzt ein
   Tipp auf die Linie ein Tagesende (Fähnchen mit Nummer, antippen entfernt
   es) – oder „Alle X km“ → Automatisch teilen. Die Tage erscheinen abwechselnd
@@ -1281,9 +1294,9 @@ Die ersten zwei:
   Tour mit dem Originalverlauf an („Karstwanderweg – Tag 3“). Geht auch bei
   geteilten, nur lesbaren Touren (z. B. aus Entdecken); die Tagesenden werden
   mit der Tour gespeichert.
-- **Speichern:** Der Knopf zeigt den Zustand – neu, geändert, „✓ Gespeichert“.
-- **Menü:** Teilen (Link, ohne Server), Als GPX speichern, Veröffentlichen
-  (sofort für alle unter Entdecken → Von anderen; braucht ein Konto), Löschen.
+- **Speichern** geht von selbst; das Symbol neben dem ✕ zeigt den Stand. **Veröffentlichen** (sofort für alle unter
+  Entdecken → Von anderen; braucht ein Konto) und **Löschen** stehen in der Übersicht der Tour unter „Mehr“
+  (`js/pages/tour-publish.js`).
 
 ## 12. Aufzeichnen
 
@@ -1359,6 +1372,10 @@ Die ersten zwei:
 - **Hervorheben:** Fährt man mit der Maus über eine Zeile, erscheint der Weg
   als Vorschau. Geöffnet steht er kräftig mit hellem Rand auf der Karte, das
   übrige Wegenetz tritt zurück.
+- **Orte am Weg** (`js/ui/places-along.js`): Aussichtspunkte, Gipfel, Wasserfälle, Burgen, Hütten und Einkehr bis 150 m neben
+  dem Weg (eine Overpass-Abfrage), höchstens 14, über den Weg verteilt, mit Foto in der Liste und als rundes Bild auf der
+  Karte. Bilder aus OSM, Wikipedia/Wikidata, Wikimedia Commons oder von der Website des Orts – kleine Fassung (250 px),
+  geladen erst, wenn die Zeile zu sehen ist, höchstens drei zugleich. Antippen des Bilds öffnet die Quelle.
 - **Detail:** Verlauf auf der Karte (von Waymarked Trails, ~0,2 s; sonst
   Overpass), Netz, Nummer, Länge, von → nach, Wegzeichen mit Beschreibung,
   Webseite, Etappen im Ausschnitt; „Im Planer öffnen“ setzt den Verlauf
@@ -1636,6 +1653,18 @@ und ohne Server.
   Balken, in der Übersicht „Gleiche ab …“ auf der Kachel. Alle 2 s wird der
   Stand gespeichert (`pending`) und schon Übernommenes gemeldet (Meine
   Touren zeigt es sofort).
+- **Antwortet das Gerät nicht** (eine Datei im Cloud-Ordner, die der Anbieter
+  nicht herausgibt; eine Antwort, die im Hintergrund verloren geht), wartet
+  WMap nicht endlos (`LIMIT` in `js/data/folder.js`): 30 s je Datei, 2 min für
+  die Liste. Die übrigen Dateien laufen weiter, die Seite nennt die stumme;
+  nach drei stummen hintereinander gilt der ganze Ordner als stumm. **Trennen**
+  und **Ordner ändern** beenden einen laufenden Abgleich, warten je Datei
+  höchstens 10 s und fragen nach, wenn Touren nicht zu holen waren. Nachrichten
+  des Service Workers an die Seite bestätigt sie (`ack`); ohne Bestätigung
+  schickt er sie noch einmal (`js/core/tauri.js`). Test: `folder_silent.py`.
+  Sind `Lesezeichen.json` oder `settings.json` auch beim zweiten Mal nicht zu
+  lesen, schreibt dieses Gerät seinen Stand hinein – so steht immer ein
+  gültiger drin.
 - **Im Service Worker** (`js/sw/sync.js`, angemeldet als Modul `sw-app.js`):
   Ordner-Abgleich, Health Connect, Import von Dateien und ZIP laufen dort –
   ein **Seitenwechsel bricht sie nicht ab**. Die Seiten geben nur Aufträge
@@ -2235,11 +2264,11 @@ Aufzeichnung.
 `js/data/car-link.js`, `tools/android/car/CarLink.kt`):
 - **Ort:** in der Ortsansicht der Knopf „Ans Auto“ – im Auto öffnet sich die Routenübersicht dorthin, mit dem
   Parkplatz davor als Ziel (bei Geschäften …) und „Los“.
-- **Route:** in der Routenplanung das Auto-Symbol neben „Starten“ (nur bei Auto-Profilen) – dieselben Punkte,
+- **Route:** in der Routenplanung „Ans Auto“ neben „Starten“, gleich groß (nur bei Auto-Profilen) – dieselben Punkte,
   gewählt ist im Auto die Alternative, die der am Handy gewählten am nächsten kommt (Länge und Fahrzeit;
   gerechnet wird im Auto neu, ab dessen Standort, wenn die Route bei „Mein Standort“ begann).
-- **Geplante Tour:** in „Meine Touren“ bei fürs Auto geplanten Touren „Ans Auto“ – im Auto wie aus „Meine
-  Touren“ dort.
+- **Tour:** in „Meine Touren“ der fünfte Knopf „Ans Auto“ unten in der Übersicht einer Tour. Fürs Auto geplant: die ganze Tour,
+  im Auto wie aus „Meine Touren“ dort. Sonst (Wandern, Rad): ihr Startpunkt – das Auto fährt dorthin.
 - Läuft WMap im Auto schon, übernimmt es sofort; sonst wartet das Gesendete bis zu 15 Minuten, bis WMap im Auto
   geöffnet wird. Im Auto: `shared` in `js/car/car.js`.
 

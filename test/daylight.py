@@ -1,6 +1,6 @@
 """Reicht das Tageslicht? (core/daylight.js) – Göttingen, 24.12.2026: Sonnenaufgang 8:28, Sonnenuntergang 16:12 Uhr.
 1. Rechnung: hell, zu spät, länger als der Tag, schon dunkel, kurze Wege ohne Hinweis; spätester Start.
-2. Routen-Sheet: zu Fuß mit Hinweis, im Auto ohne. Tourenplaner: „Heute bis … losgehen“."""
+2. Routen-Sheet: zu Fuß mit Hinweis, im Auto ohne. „Heute bis … losgehen“ beim Starten prüft tour_plan."""
 import sys
 import time
 from common import Browser
@@ -39,7 +39,4 @@ with Browser(412, 915, page=True) as b:
     ok('zu Fuß: Hinweis', not r[0] and '16:1' in r[1] and '18:00' in r[1], r)
     r = b.js(SHOW, 'car')
     ok('Auto: keiner', r[0], r)
-    b.open('tour.html', 3)
-    r = b.js("return document.querySelector('.tour-light').hidden")
-    ok('Tourenplaner: ohne Route nichts', r is True, r)
     sys.exit(b.report() or bool(bad))

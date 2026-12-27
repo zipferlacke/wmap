@@ -70,7 +70,7 @@ with Browser(width=1300, height=900) as b:
     b.open('wege.html?id=look3', wait=5)
     before = b.js("return [...document.querySelectorAll('.weg-stats small')].map((x) => x.textContent)")
     # Art, Farbe und Ausblenden liegen in einem Block zum Aufklappen – zu, bis man ihn öffnet; offen bleibt er beim Ändern
-    look = b.js("const d = document.querySelector('details.weg-look'); const r = [d.open, d.querySelector('summary').innerText.replace(/\\s+/g, ' ').trim(), !!d.querySelector('.weg-sport select') && !!d.querySelector('[data-flag=map]') && !!d.querySelector('.swatch')]; d.querySelector('summary').click(); return r")
+    look = b.js("const d = document.querySelector('details.weg-look'); const r = [d.open || !d.hidden, d.querySelector('summary').textContent.replace(/\\s+/g, ' ').trim(), !!d.querySelector('.weg-sport select') && !!d.querySelector('[data-flag=map]') && !!d.querySelector('.swatch')]; document.querySelector('[data-do=look]').click(); return r")
     time.sleep(.3)
     b.js("const s = document.querySelector('.weg-sport select'); s.value = 'rowing'; s.dispatchEvent(new Event('change', { bubbles: true }))")
     time.sleep(1.5)
@@ -80,14 +80,14 @@ with Browser(width=1300, height=900) as b:
     b.js("document.querySelector('[data-flag=\"map\"]').click()")
     time.sleep(1.5)
     b.shot('tour-aussehen')
-    look_after = b.js("const d = document.querySelector('details.weg-look'); return [d.open, d.querySelector('summary').innerText.replace(/\\s+/g, ' ').trim()]")
+    look_after = b.js("const d = document.querySelector('details.weg-look'); return [d.open, d.querySelector('summary').textContent.replace(/\\s+/g, ' ').trim()]")
     print('Block „Art, Farbe und Anzeige“:', look, look_after)
-    checks['4. Art, Farbe und Ausblenden in einem Block zum Aufklappen (zu, offen bleibt offen, Kopf nennt den Stand)'] = (
+    checks['4. Art, Farbe und Ausblenden in einem Block, der über „Mehr“ aufgeht (zu, offen bleibt offen, Kopf nennt den Stand)'] = (
         look[0] is False and look[2] is True and 'Art, Farbe und Anzeige' in look[1] and look_after[0] is True and 'Rudern' in look_after[1] and 'ausgeblendet' in look_after[1])
     saved = call(b, "const { tracks, trackGpx, parseGpx } = await import('./js/data/tracks.js'); const t = await tracks.get('look3'); const back = parseGpx(trackGpx(t))[0]; return { sport: t.sport, color: t.color, hidden: t.hidden, updated: !!t.updated, back: [back.sport, back.color, back.hidden, back.times.length === t.times.length] };")
     print('gespeichert:', saved, before, after)
     icon = b.js("const i = document.querySelector('.wege-bar .panel-title-icon'); return i.textContent + ' ' + i.style.color")
-    checks['4. Art gewählt: Rudern-Symbol, Tempo je 500 m'] = saved['sport'] == 'rowing' and 'Ø /500 m' in after and 'Ø /500 m' not in before and icon.startswith('rowing')
+    checks['4. Art gewählt: Rudern-Symbol, Tempo je 500 m'] = saved['sport'] == 'rowing' and 'Ø min/500 m' in after and 'Ø min/500 m' not in before and icon.startswith('rowing')
     checks['4. eigene Farbe und ausgeblendet gespeichert – auch in der GPX-Datei'] = saved['color'] == '#ae3ec9' and saved['hidden'] is True and saved['back'] == ['rowing', '#ae3ec9', True, True] and 'rgb(174, 62, 201)' in icon
     b.open('wege.html', wait=4)
     rows = {r['id']: r for r in b.js(ROWS)}

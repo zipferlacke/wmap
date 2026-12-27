@@ -1,14 +1,14 @@
 /**
  * Farbe entlang eines aufgezeichneten Wegs (pages/wege.js): Tempo, Steigung, Puls, Höhe oder einfarbig.
- *   lineColor(tk, mode, heights)   → { gradient, stops: [Text, Text, Text] } für die Karte und die Legende; null ohne Werte
+ *   lineColor(tk, mode, heights)   → { gradient, stops: [Text, Text] } für die Karte und die Legende (niedrig, hoch); null ohne Werte
  *   gradeParts(heights, meters)    → { flat, up, upMean, steep, down } in Metern
  *   colorModes(tk, heights)        → was es für den Weg gibt
  * Tempo und Puls ordnen sich zwischen dem niedrigsten und höchsten Zehntel ein, die Steigung immer zwischen 0 und 16 %.
  */
-import { cumulative, fmtSpeed } from '../core/geo.js';
+import { fmtTempo } from '../core/geo.js';
 import { imperial } from '../core/units.js';
-import { trackCoords } from './tracks.js';
-import { metrics } from './track-stats.js';
+import { lineOf, metrics } from './track-stats.js';
+import { paceOf } from './track-look.js';
 import { t } from '../core/i18n.js';
 
 export const COLOR_MODES = { speed: 'speed', grade: 'trending_up', hr: 'favorite', ele: 'landscape', plain: 'horizontal_rule' };
@@ -51,7 +51,9 @@ const hue = (k) => `hsl(${Math.round(135 - k * 135)} 80% ${Math.round(40 + k * 8
 
 export function lineColor(tk, mode, heights) {
   if (mode === 'plain') return null;
-  const total = cumulative(trackCoords(tk)).at(-1) / 1000;
+  const line = lineOf(tk);
+  if (!line) return null;
+  const total = line.cum.at(-1) / 1000, whole = line.geo.at(-1) || 1;
   let pts, lo, hi, label;
   if (mode === 'grade' || mode === 'ele') {
     const src = mode === 'grade' ? grades(heights) : heights?.elevation;
@@ -68,18 +70,25 @@ export function lineColor(tk, mode, heights) {
     if (!(pts?.length > 2)) return null;
     const v = pts.map((p) => p[1]).sort((a, b) => a - b);
     [lo, hi] = [v[Math.floor(v.length * 0.1)], v[Math.floor(v.length * 0.9)]];
-    label = mode === 'hr' ? (x) => t('wege.color.bpm', { v: Math.round(x) }) : (x) => fmtSpeed(x / 3.6);
+    label = mode === 'hr' ? (x) => t('wege.color.bpm', { v: Math.round(x) }) : (x) => fmtTempo(paceOf(tk), x / 3.6);
   }
   if (!(hi - lo > (mode === 'ele' ? 5 : mode === 'hr' ? 4 : 1))) return null;
+  // Die Karte misst ihre Linie samt Lücken – Strecke der Tour in Anteil der Linie umrechnen
+  let at = 1;
+  const along = (m) => {
+    while (at < line.cum.length - 1 && line.cum[at] < m) at += 1;
+    const d = line.cum[at] - line.cum[at - 1];
+    return (line.geo[at - 1] + (d > 0 ? Math.max(0, Math.min(1, (m - line.cum[at - 1]) / d)) * (line.geo[at] - line.geo[at - 1]) : 0)) / whole;
+  };
   const stops = [];
   let last = -1;
   const step = Math.max(1, Math.floor(pts.length / 200));
   for (let i = 0; i < pts.length; i += step) {
     const win = pts.slice(Math.max(0, i - 1), i + step + 1), v = win.reduce((a, p) => a + p[1], 0) / win.length;
-    const p = Math.min(1, pts[i][0] / total);
+    const p = Math.min(1, along(pts[i][0] * 1000));
     if (p <= last + 1e-6) continue;
     stops.push(p, hue(Math.max(0, Math.min(1, (v - lo) / (hi - lo)))));
     last = p;
   }
-  return stops.length >= 4 ? { gradient: ['interpolate', ['linear'], ['line-progress'], ...stops], stops: [lo, (lo + hi) / 2, hi].map(label) } : null;
+  return stops.length >= 4 ? { gradient: ['interpolate', ['linear'], ['line-progress'], ...stops], stops: [lo, hi].map(label) } : null;
 }

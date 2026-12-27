@@ -144,7 +144,7 @@ function paintRec() {
 function startRecording() {
   if (recorder.active || SIMULATING) return false;
   recorder.start({
-    kind: 'nav', profile: state.profile,
+    kind: 'nav', profile: tourNavigated?.recordAs ?? state.profile,
     name: tourNavigated?.name ?? (navDestination ? t('nav.record.track_name', { place: navDestination.split(',')[0] }) : ''),
     from: state.waypoints[0]?.label ?? '', to: navDestination, keep: true,
   });
@@ -194,11 +194,12 @@ export async function startNav() {
   // keine Rückfrage, dort wird sie aufgezeichnet. Unterwegs: Knopf rechts (paintRec)
   let record = historySetting.get();
   if (tourNavigated && !SIMULATING && !recorder.active) {
-    record = CAR || await ask({
+    // Im Start-Dialog der Tour schon gewählt (ui/start-tour.js)
+    record = CAR || (tourNavigated.record ?? await ask({
       icon: 'radio_button_checked', title: t('nav.record.ask.title'),
       text: t('nav.record.ask.text'),
       buttons: [{ value: 'no', label: t('nav.record.ask.no') }, { value: 'yes', label: t('nav.buttons.record'), icon: 'radio_button_checked', primary: true }],
-    }) === 'yes';
+    }) === 'yes');
   }
   // Erst der Hinweis zur Benachrichtigung (und das Fenster von Android) – dann geht es los
   if (record && !CAR && !SIMULATING && !recorder.active) await recordingNotice();

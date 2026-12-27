@@ -38,6 +38,10 @@ window.fetch = async (u, o) => {
     if (url.includes('list/')) return json({ results: [{ type: 'relation', id: 77, name: 'Hainberg-Runde', ref: 'HR', group: 'LOC' }] });
     if (url.includes('details/')) return json({ route: { length: 9400, main: [{ start: 0, ways: [{ geometry: { type: 'LineString', coordinates: ring.map(merc) } }] }] }, tags: { roundtrip: 'yes' }, group: 'LOC' });
   }
+  // Orte am Weg: einer mit Bild in OSM, einer ohne
+  if (/interpreter/.test(url)) return json({ elements: [
+    { type: 'node', lon: ring[30][0], lat: ring[30][1], tags: { name: 'Bismarckturm', tourism: 'viewpoint', image: `${location.origin}${location.pathname.replace(/[^/]*$/, '')}appdata/wmap-maskable-512.png` } },
+    { type: 'node', lon: ring[70][0], lat: ring[70][1], tags: { name: 'Gasthaus Hainberg', amenity: 'restaurant' } }] });
   const m = url.match(/tiles\.openfreemap\.org\/x\/(\d+)\/(\d+)\/(\d+)/);
   if (m) return new Response(tile(+m[1], +m[2], +m[3]), { status: 200 });
   if (/valhalla/.test(url)) {
@@ -94,6 +98,8 @@ with Browser(412, 915, page=True) as b:
     ok('zweimal gegangen, Radfahrt und Teilstück zählen nicht', rows and '2×' in rows and '2026' in rows and 'Okt' in rows, rows)
     ok('Parkplatz und Haltestelle', rows and rows.count(' m') >= 2 and ('Roringen' in rows or re.search(r'directions_bus \d', rows)), rows)
     ok('nichts läuft seitlich über', b.js("const c = document.querySelector('.ent-tiles').parentElement; return [...c.querySelectorAll('.ent-tiles > div, .ent-rows > div, .weg-actions > *')].every((e) => e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().right <= innerWidth)"))
+    b.wait("return document.querySelector('.ent-places img') && document.querySelector('.place-dot')", 15)
+    ok('Orte am Weg in ihrer Reihenfolge, mit Bild in der Liste und auf der Karte', b.js("return [[...document.querySelectorAll('.place-row strong')].map((x) => x.textContent), document.querySelectorAll('.ent-places img').length, document.querySelectorAll('.place-dot').length]") == [['Bismarckturm', 'Gasthaus Hainberg'], 1, 1])
     b.js("document.querySelector('[data-known=\"save\"]').click()")
     time.sleep(2)
     b.js("document.querySelector('[data-known=\"save\"]').click()")
@@ -101,6 +107,9 @@ with Browser(412, 915, page=True) as b:
     s = b.js("return JSON.parse(localStorage.getItem('wmap.tours') ?? '[]').map((t) => [t.known, t.name, t.profile, t.fixed, !!t.shape, t.points.length, Math.round(t.stats.ascent)])")
     ok('Merken: einmal unter „Geplant“, mit Verlauf', len(s) == 1 and s[0][0] == 77 and s[0][2] == 'hike' and s[0][3] and s[0][4] and s[0][6] == 99, s)
     b.js("document.querySelector('[data-known=\"start\"]').click()")
+    time.sleep(.6)
+    ok('Starten fragt, womit und ob aufgezeichnet wird', b.js("return !!document.querySelector('.tour-go [data-as=hike][aria-pressed=true]') && document.querySelector('.tour-go .go-way').hidden"))
+    b.js("document.querySelector('.tour-go .primary').click()")
     time.sleep(3)
     ok('Starten führt in die Navigation', b.js("return !location.pathname.endsWith('entdecken.html')"), b.js('return location.href'))
 
