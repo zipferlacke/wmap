@@ -12,7 +12,7 @@ const CREDITS = [
   { what: t('credits.routing.what'), name: t('credits.routing.name'), url: 'https://valhalla.github.io/valhalla/' },
   { what: t('credits.places.what'), name: 'Overpass API', url: 'https://overpass-api.de' },
   { what: t('credits.trails.what'), name: 'Waymarked Trails', url: 'https://waymarkedtrails.org', note: t('credits.trails.note') },
-  { what: t('credits.satellite.what'), name: t('credits.satellite.name'), url: 'https://s2maps.eu', note: t('credits.satellite.note') },
+  { what: t('credits.satellite.what'), list: [[t('credits.satellite.name'), 'https://cloudless.eox.at', t('credits.satellite.note')], ['Mapterhorn', 'https://mapterhorn.com/attribution', 'Copernicus Sentinel, SWISSIMAGE © swisstopo']] },
   { what: t('credits.geology_de.what'), name: t('credits.geology_de.name'), url: 'https://www.bgr.bund.de', note: t('credits.geology_de.note') },
   { what: t('credits.geology_world.what'), name: 'Macrostrat', url: 'https://macrostrat.org', note: t('credits.geology_world.note') },
   { what: t('credits.images.what'), list: [['Wikipedia', 'https://www.wikipedia.org', 'CC BY-SA'], ['Wikimedia Commons', 'https://commons.wikimedia.org', '']], note: t('credits.images.note') },

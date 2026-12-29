@@ -4931,8 +4931,8 @@
     },
     "satellite": {
       "what": "Satellitbillede",
-      "name": "Sentinel-2 cloudless fra EOX",
-      "note": "Copernicus-data"
+      "name": "EOxCloudless fra EOX",
+      "note": "Copernicus-data 2025, CC BY-NC-SA 4.0"
     },
     "geology_de": {
       "what": "Geologi Tyskland",
@@ -5043,20 +5043,21 @@
       "added": "„{name}“ er nu på kortet"
     },
     "attribution": {
-      "satellite": "Satellit: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless fra EOX</a> (Copernicus-data 2020)",
+      "satellite": "Satellit: <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless fra EOX</a> (Copernicus-data {year}, CC BY-NC-SA 4.0)",
       "trails": "Stier: <a href=\"https://waymarkedtrails.org\" target=\"_blank\" rel=\"noopener\">Waymarked Trails</a> (CC BY-SA)",
       "sat_ni": "Luftfoto Niedersachsen: © LGLN (CC BY 4.0)",
       "sat_nw": "Luftfoto NRW: © Geobasis NRW (dl-de/zero-2-0)",
       "sat_by": "Luftfoto Bayern: © Bayerische Vermessungsverwaltung (CC BY 4.0)",
-      "sat_he": "Luftfoto Hessen: © HVBG",
+      "sat_he": "Luftfoto Hessen: © HVBG (dl-de/zero-2-0)",
       "sat_th": "Luftfoto Thüringen: © GDI-Th (CC BY 4.0)",
       "sat_sn": "Luftfoto Sachsen: © GeoSN (dl-de/by-2-0)",
       "sat_bb": "Luftfoto Brandenburg: © GeoBasis-DE/LGB (dl-de/by-2-0)",
       "sat_be": "Luftfoto Berlin: © Geoportal Berlin (dl-de/zero-2-0)",
-      "sat_mv": "Luftfoto M-V: © GeoBasis-DE/M-V",
+      "sat_mv": "Luftfoto M-V: © GeoBasis-DE/M-V (CC BY 4.0)",
       "sat_rp": "Luftfoto Rheinland-Pfalz: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
-      "sat_sl": "Luftfoto Saarland: © LVGL",
-      "sat_bw": "Luftfoto Baden-Württemberg: © LGL-BW (dl-de/by-2-0)"
+      "sat_sl": "Luftfoto Saarland: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
+      "sat_bw": "Luftfoto Baden-Württemberg: © LGL-BW (dl-de/by-2-0)",
+      "sat_ch": "Luftfoto Schweiz: © swisstopo, via <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Vandrestier",
@@ -5090,6 +5091,16 @@
     "roads": {
       "title": "Spærringer & vejarbejde",
       "hint": "Dele af Tyskland, Nederlandene, Belgien, Frankrig …"
+    },
+    "year": {
+      "title": "Satellitbillede",
+      "best": "Skarpeste",
+      "hint_best": "Luftfotos, hvor de findes, ellers satellit 2025",
+      "hint_year": "Kun satellit, 10 m pr. pixel, uden luftfotos"
+    },
+    "houses": {
+      "title": "3D-bygninger",
+      "hint": "Fra: kun det flade billede"
     }
   },
   "news": {
@@ -5595,5 +5606,71 @@
     "source": "Frie fotos fra Wikimedia Commons – tryk for navn og licens",
     "website": "Billeder fra webstedet",
     "website_source": "Billeder fra {host}"
+  },
+  "area_export": {
+    "title": "Hent udsnit",
+    "hint": "Billede og højdedata som ZIP",
+    "what": {
+      "both": "Billede + højde",
+      "image": "Kun billede",
+      "heights": "Kun højde"
+    },
+    "base": "Grundkort i billedet",
+    "none": "Intet",
+    "layers": "Lag i billedet",
+    "names": "Veje og navne",
+    "own": "eget lag",
+    "plugin": "Plugin",
+    "detail": "Nøjagtighed pr. pixel",
+    "image": "Billede",
+    "heights": "Højde",
+    "format": "Format",
+    "rules": "Sådan må du bruge det",
+    "checking": "Kilder undersøges …",
+    "copy": "Kopiér kildeangivelse",
+    "copied": "Kildeangivelse kopieret",
+    "corners": "Hjørner",
+    "corner": {
+      "top_right": "Øverst til højre",
+      "bottom_left": "Nederst til venstre"
+    },
+    "go": "Hent",
+    "closer": "Zoom tættere på",
+    "progress": {
+      "image": "Billedet tegnes …",
+      "heights": "Højdedata hentes … {pct} %",
+      "zip": "ZIP pakkes …"
+    },
+    "done": "Færdig ({size})",
+    "gaps": "Færdig, men dele af billedet kunne ikke hentes",
+    "error": {
+      "failed": "Mislykkedes: {error}",
+      "timeout": "Kortet var for længe om at indlæse",
+      "too_big": "For stort til denne enhed, vælg grovere",
+      "heights": "Højdedata er ikke tilgængelige lige nu"
+    },
+    "source": {
+      "map": "Kort",
+      "swiss": "Luftfoto Schweiz",
+      "satellite": "Satellitbillede",
+      "copernicus": "indeholder ændrede Copernicus Sentinel-data (Mapterhorn)",
+      "heights": "Højdedata",
+      "heights_in": "Højdedata {land}",
+      "open": "åbne data, kilder pr. land: mapterhorn.com/attribution"
+    },
+    "rule": {
+      "free": "Fri brug, også kommerciel, uden krav om kildeangivelse",
+      "name": "Må bruges kommercielt, angiv kilden",
+      "share": "Må bruges kommercielt, angiv kilden, del bearbejdninger under samme licens",
+      "unknown": "Eget lag: afklar selv licensen"
+    },
+    "license": {
+      "title": "Kilder og licenser",
+      "intro": "Udsnit fra WMap. Angiv kilderne ved deling eller offentliggørelse. Uden garanti, licensteksten gælder.",
+      "by": "Ophav",
+      "license": "Licens",
+      "unknown": "ikke angivet",
+      "credit": "Færdig kildeangivelse"
+    }
   }
 }

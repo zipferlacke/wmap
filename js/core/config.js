@@ -132,7 +132,7 @@ export const TANKERKOENIG_KEY = '';
 export const MAX_ROUTES = 5;
 
 /** Steht im Changeset (created_by) – bei neuen Versionen mitziehen. */
-export const APP_VERSION = '3.3.0';
+export const APP_VERSION = '3.4.0';
 
 // Öffentliche Adresse der Web-App (eigene Datei: der Service Worker braucht sie auch und kann diese hier nicht laden)
 export { PUBLIC_URL } from './public-url.js';

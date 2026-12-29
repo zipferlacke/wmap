@@ -672,7 +672,7 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 
 - **Grundkarte**
   - **Karte** – das normale Kartenbild.
-  - **Satellit** – weltweit Sentinel-2 cloudless (EOX, 10 m), darüber ab Zoom
+  - **Satellit** – weltweit EOxCloudless 2025 (Sentinel-2, 10 m), darüber ab Zoom
     11 die amtlichen Luftbilder (20–40 cm) von **Niedersachsen, NRW, Bayern,
     Hessen, Thüringen, Sachsen, Brandenburg, Berlin, Mecklenburg-Vorpommern,
     Rheinland-Pfalz, Saarland und Baden-Württemberg** (offen, Abruf aus dem
@@ -688,6 +688,15 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
     Bild auf welches Dach gehört, rechnet die Grafikkarte aus der Lage der Ecke
     – kommt ein neues Bild, bleiben die Häuser stehen (bis 3.0.0 wartete die
     App auf alle 64 Kacheln und baute dann jedes Haus ein zweites Mal).
+  - **Satellitenbild** (Auswahl unter „Satellit“): „Am schärfsten“ oder ein Jahr von EOX (2016, 2018–2025), dann
+    ohne Luftbilder. Die Schweiz kommt über Mapterhorn (SWISSIMAGE, WebP).
+- **3D-Gebäude** aus: auf der Karte flache Grundrisse, auf dem Luftbild nichts (`setFlat` in map/buildings.js);
+  Street View behält die Häuser.
+- **Ausschnitt herunterladen** (`js/ui/area-export.js`, `js/data/area-export.js`): der Rahmen als ZIP mit Bild (JPG,
+  WebP, PNG samt Lagedateien), `hoehen.tif` (GeoTIFF aus Mapterhorn), `lage.json` (Ecken in WGS 84, UTM, MGRS) und
+  `LIZENZ.md`. Das Bild zeichnet eine zweite, versteckte Karte, höchstens 4096 Punkte je Seite. „Satellit“ nimmt
+  dort Mapterhorn statt EOX, weil dessen Jahresbilder nicht gewerblich genutzt werden dürfen. Welche Länder in
+  `LIZENZ.md` stehen, zeigt eine kleine Probe bei jedem Luftbild-Dienst.
 - **Wandern & Rad** (Schwerpunkt): große Straßen (Autobahn bis Kreisstraße)
   treten auf 40 % zurück, die Wanderwege von Waymarked Trails liegen darüber,
   das Relief wird kräftiger.

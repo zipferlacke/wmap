@@ -5091,8 +5091,8 @@
     },
     "satellite": {
       "what": "Zdjęcie satelitarne",
-      "name": "Sentinel-2 cloudless od EOX",
-      "note": "Dane Copernicus"
+      "name": "EOxCloudless od EOX",
+      "note": "Dane Copernicus 2025, CC BY-NC-SA 4.0"
     },
     "geology_de": {
       "what": "Geologia Niemiec",
@@ -5203,20 +5203,21 @@
       "added": "„{name}” jest teraz na mapie"
     },
     "attribution": {
-      "satellite": "Satelita: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless od EOX</a> (dane Copernicus 2020)",
+      "satellite": "Satelita: <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless od EOX</a> (dane Copernicus {year}, CC BY-NC-SA 4.0)",
       "trails": "Szlaki: <a href=\"https://waymarkedtrails.org\" target=\"_blank\" rel=\"noopener\">Waymarked Trails</a> (CC BY-SA)",
       "sat_ni": "Zdjęcie lotnicze Dolna Saksonia: © LGLN (CC BY 4.0)",
       "sat_nw": "Zdjęcie lotnicze Nadrenia Północna-Westfalia: © Geobasis NRW (dl-de/zero-2-0)",
       "sat_by": "Zdjęcie lotnicze Bawaria: © Bayerische Vermessungsverwaltung (CC BY 4.0)",
-      "sat_he": "Zdjęcie lotnicze Hesja: © HVBG",
+      "sat_he": "Zdjęcie lotnicze Hesja: © HVBG (dl-de/zero-2-0)",
       "sat_th": "Zdjęcie lotnicze Turyngia: © GDI-Th (CC BY 4.0)",
       "sat_sn": "Zdjęcie lotnicze Saksonia: © GeoSN (dl-de/by-2-0)",
       "sat_bb": "Zdjęcie lotnicze Brandenburgia: © GeoBasis-DE/LGB (dl-de/by-2-0)",
       "sat_be": "Zdjęcie lotnicze Berlin: © Geoportal Berlin (dl-de/zero-2-0)",
-      "sat_mv": "Zdjęcie lotnicze Meklemburgia-Pomorze Przednie: © GeoBasis-DE/M-V",
+      "sat_mv": "Zdjęcie lotnicze Meklemburgia-Pomorze Przednie: © GeoBasis-DE/M-V (CC BY 4.0)",
       "sat_rp": "Zdjęcie lotnicze Nadrenia-Palatynat: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
-      "sat_sl": "Zdjęcie lotnicze Kraj Saary: © LVGL",
-      "sat_bw": "Zdjęcie lotnicze Badenia-Wirtembergia: © LGL-BW (dl-de/by-2-0)"
+      "sat_sl": "Zdjęcie lotnicze Kraj Saary: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
+      "sat_bw": "Zdjęcie lotnicze Badenia-Wirtembergia: © LGL-BW (dl-de/by-2-0)",
+      "sat_ch": "Zdjęcie lotnicze Szwajcaria: © swisstopo, przez <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Szlaki piesze",
@@ -5250,6 +5251,16 @@
     "roads": {
       "title": "Zamknięcia i roboty drogowe",
       "hint": "Części Niemiec, Holandia, Belgia, Francja …"
+    },
+    "year": {
+      "title": "Zdjęcie satelitarne",
+      "best": "Najostrzejsze",
+      "hint_best": "Zdjęcia lotnicze, gdzie są, poza tym satelita 2025",
+      "hint_year": "Tylko satelita, 10 m na piksel, bez zdjęć lotniczych"
+    },
+    "houses": {
+      "title": "Budynki 3D",
+      "hint": "Wył.: tylko płaski obraz"
     }
   },
   "news": {
@@ -5767,5 +5778,71 @@
     "source": "Wolne zdjęcia z Wikimedia Commons – dotknij, by zobaczyć autora i licencję",
     "website": "Zdjęcia ze strony",
     "website_source": "Zdjęcia z {host}"
+  },
+  "area_export": {
+    "title": "Pobierz wycinek",
+    "hint": "Obraz i dane wysokości jako ZIP",
+    "what": {
+      "both": "Obraz + wysokość",
+      "image": "Tylko obraz",
+      "heights": "Tylko wysokość"
+    },
+    "base": "Mapa bazowa na obrazie",
+    "none": "Brak",
+    "layers": "Warstwy na obrazie",
+    "names": "Drogi i nazwy",
+    "own": "własna warstwa",
+    "plugin": "Wtyczka",
+    "detail": "Dokładność na piksel",
+    "image": "Obraz",
+    "heights": "Wysokość",
+    "format": "Format",
+    "rules": "Jak możesz tego używać",
+    "checking": "Sprawdzanie źródeł …",
+    "copy": "Kopiuj informację o źródłach",
+    "copied": "Skopiowano informację o źródłach",
+    "corners": "Narożniki",
+    "corner": {
+      "top_right": "Prawy górny",
+      "bottom_left": "Lewy dolny"
+    },
+    "go": "Pobierz",
+    "closer": "Przybliż mapę",
+    "progress": {
+      "image": "Rysowanie obrazu …",
+      "heights": "Wczytywanie wysokości … {pct}%",
+      "zip": "Pakowanie ZIP …"
+    },
+    "done": "Gotowe ({size})",
+    "gaps": "Gotowe, ale części obrazu nie udało się wczytać",
+    "error": {
+      "failed": "Nie udało się: {error}",
+      "timeout": "Mapa wczytywała się zbyt długo",
+      "too_big": "Za duże dla tego urządzenia, wybierz mniejszą dokładność",
+      "heights": "Dane wysokości są teraz niedostępne"
+    },
+    "source": {
+      "map": "Mapa",
+      "swiss": "Zdjęcie lotnicze Szwajcaria",
+      "satellite": "Zdjęcie satelitarne",
+      "copernicus": "zawiera zmodyfikowane dane Copernicus Sentinel (Mapterhorn)",
+      "heights": "Dane wysokości",
+      "heights_in": "Dane wysokości {land}",
+      "open": "dane otwarte, źródła wg kraju: mapterhorn.com/attribution"
+    },
+    "rule": {
+      "free": "Swobodne użycie, także komercyjne, bez wymogu podania źródła",
+      "name": "Także do użytku komercyjnego, podaj źródło",
+      "share": "Także do użytku komercyjnego, podaj źródło, opracowania na tej samej licencji",
+      "unknown": "Własna warstwa: licencję sprawdź samodzielnie"
+    },
+    "license": {
+      "title": "Źródła i licencje",
+      "intro": "Wycinek z WMap. Przy udostępnianiu lub publikacji podaj źródła. Bez gwarancji, obowiązuje tekst danej licencji.",
+      "by": "Autor",
+      "license": "Licencja",
+      "unknown": "nie podano",
+      "credit": "Gotowa informacja o źródłach"
+    }
   }
 }

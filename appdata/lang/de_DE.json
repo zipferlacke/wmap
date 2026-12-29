@@ -4909,8 +4909,8 @@
     },
     "satellite": {
       "what": "Satellitenbild",
-      "name": "Sentinel-2 cloudless von EOX",
-      "note": "Copernicus-Daten"
+      "name": "EOxCloudless von EOX",
+      "note": "Copernicus-Daten 2025, CC BY-NC-SA 4.0"
     },
     "geology_de": {
       "what": "Geologie Deutschland",
@@ -5021,20 +5021,21 @@
       "added": "„{name}“ liegt jetzt auf der Karte"
     },
     "attribution": {
-      "satellite": "Satellit: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless von EOX</a> (Copernicus-Daten 2020)",
+      "satellite": "Satellit: <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless von EOX</a> (Copernicus-Daten {year}, CC BY-NC-SA 4.0)",
       "trails": "Wege: <a href=\"https://waymarkedtrails.org\" target=\"_blank\" rel=\"noopener\">Waymarked Trails</a> (CC BY-SA)",
       "sat_ni": "Luftbild Niedersachsen: © LGLN (CC BY 4.0)",
       "sat_nw": "Luftbild NRW: © Geobasis NRW (dl-de/zero-2-0)",
       "sat_by": "Luftbild Bayern: © Bayerische Vermessungsverwaltung (CC BY 4.0)",
-      "sat_he": "Luftbild Hessen: © HVBG",
+      "sat_he": "Luftbild Hessen: © HVBG (dl-de/zero-2-0)",
       "sat_th": "Luftbild Thüringen: © GDI-Th (CC BY 4.0)",
       "sat_sn": "Luftbild Sachsen: © GeoSN (dl-de/by-2-0)",
       "sat_bb": "Luftbild Brandenburg: © GeoBasis-DE/LGB (dl-de/by-2-0)",
       "sat_be": "Luftbild Berlin: © Geoportal Berlin (dl-de/zero-2-0)",
-      "sat_mv": "Luftbild M-V: © GeoBasis-DE/M-V",
+      "sat_mv": "Luftbild M-V: © GeoBasis-DE/M-V (CC BY 4.0)",
       "sat_rp": "Luftbild Rheinland-Pfalz: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
-      "sat_sl": "Luftbild Saarland: © LVGL",
-      "sat_bw": "Luftbild Baden-Württemberg: © LGL-BW (dl-de/by-2-0)"
+      "sat_sl": "Luftbild Saarland: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
+      "sat_bw": "Luftbild Baden-Württemberg: © LGL-BW (dl-de/by-2-0)",
+      "sat_ch": "Luftbild Schweiz: © swisstopo, über <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Wanderwege",
@@ -5068,6 +5069,16 @@
     "roads": {
       "title": "Sperrungen & Baustellen",
       "hint": "Teile Deutschlands, Niederlande, Belgien, Frankreich …"
+    },
+    "year": {
+      "title": "Satellitenbild",
+      "best": "Am schärfsten",
+      "hint_best": "Luftbilder, wo es sie gibt, sonst Satellit 2025",
+      "hint_year": "Nur Satellit, 10 m je Bildpunkt, ohne Luftbilder"
+    },
+    "houses": {
+      "title": "3D-Gebäude",
+      "hint": "Aus: nur das flache Bild"
     }
   },
   "news": {
@@ -5568,5 +5579,71 @@
     "source": "Freie Fotos von Wikimedia Commons – antippen für Name und Lizenz",
     "website": "Bilder von der Website",
     "website_source": "Bilder von {host}"
+  },
+  "area_export": {
+    "title": "Ausschnitt herunterladen",
+    "hint": "Bild und Höhendaten als ZIP",
+    "what": {
+      "both": "Bild + Höhe",
+      "image": "Nur Bild",
+      "heights": "Nur Höhe"
+    },
+    "base": "Grundkarte im Bild",
+    "none": "Keine",
+    "layers": "Ebenen im Bild",
+    "names": "Straßen und Namen",
+    "own": "eigene Ebene",
+    "plugin": "Plugin",
+    "detail": "Genauigkeit je Bildpunkt",
+    "image": "Bild",
+    "heights": "Höhe",
+    "format": "Format",
+    "rules": "So darfst du es nutzen",
+    "checking": "Quellen werden nachgesehen …",
+    "copy": "Quellenangabe kopieren",
+    "copied": "Quellenangabe kopiert",
+    "corners": "Ecken",
+    "corner": {
+      "top_right": "Oben rechts",
+      "bottom_left": "Unten links"
+    },
+    "go": "Herunterladen",
+    "closer": "Näher heranzoomen",
+    "progress": {
+      "image": "Bild wird gezeichnet …",
+      "heights": "Höhendaten werden geladen … {pct} %",
+      "zip": "ZIP wird gepackt …"
+    },
+    "done": "Fertig ({size})",
+    "gaps": "Fertig, aber einzelne Bildteile ließen sich nicht laden",
+    "error": {
+      "failed": "Ging nicht: {error}",
+      "timeout": "Die Karte hat zu lange geladen",
+      "too_big": "Zu groß für dieses Gerät, bitte gröber wählen",
+      "heights": "Die Höhendaten sind gerade nicht erreichbar"
+    },
+    "source": {
+      "map": "Karte",
+      "swiss": "Luftbild Schweiz",
+      "satellite": "Satellitenbild",
+      "copernicus": "enthält veränderte Copernicus-Sentinel-Daten (Mapterhorn)",
+      "heights": "Höhendaten",
+      "heights_in": "Höhendaten {land}",
+      "open": "offene Daten, Quellen je Land: mapterhorn.com/attribution"
+    },
+    "rule": {
+      "free": "Frei nutzbar, auch gewerblich, ohne Pflichtangabe",
+      "name": "Auch gewerblich nutzbar, Quelle nennen",
+      "share": "Auch gewerblich nutzbar, Quelle nennen, Bearbeitetes unter gleicher Lizenz weitergeben",
+      "unknown": "Eigene Ebene: Lizenz bitte selbst klären"
+    },
+    "license": {
+      "title": "Quellen und Lizenzen",
+      "intro": "Ausschnitt aus WMap. Bitte nenne beim Weitergeben oder Veröffentlichen die Quellen. Alle Angaben ohne Gewähr, es gilt der Text der jeweiligen Lizenz.",
+      "by": "Urheber",
+      "license": "Lizenz",
+      "unknown": "nicht angegeben",
+      "credit": "Fertige Quellenangabe"
+    }
   }
 }

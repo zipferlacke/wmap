@@ -4978,8 +4978,8 @@
     },
     "satellite": {
       "what": "Satellite imagery",
-      "name": "Sentinel-2 cloudless by EOX",
-      "note": "Copernicus data"
+      "name": "EOxCloudless by EOX",
+      "note": "Copernicus data 2025, CC BY-NC-SA 4.0"
     },
     "geology_de": {
       "what": "Geology of Germany",
@@ -5090,20 +5090,21 @@
       "added": "“{name}” is now on the map"
     },
     "attribution": {
-      "satellite": "Satellite: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless by EOX</a> (Copernicus data 2020)",
+      "satellite": "Satellite: <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless by EOX</a> (Copernicus data {year}, CC BY-NC-SA 4.0)",
       "trails": "Trails: <a href=\"https://waymarkedtrails.org\" target=\"_blank\" rel=\"noopener\">Waymarked Trails</a> (CC BY-SA)",
       "sat_ni": "Aerial imagery Lower Saxony: © LGLN (CC BY 4.0)",
       "sat_nw": "Aerial imagery NRW: © Geobasis NRW (dl-de/zero-2-0)",
       "sat_by": "Aerial imagery Bavaria: © Bayerische Vermessungsverwaltung (CC BY 4.0)",
-      "sat_he": "Aerial imagery Hesse: © HVBG",
+      "sat_he": "Aerial imagery Hesse: © HVBG (dl-de/zero-2-0)",
       "sat_th": "Aerial imagery Thuringia: © GDI-Th (CC BY 4.0)",
       "sat_sn": "Aerial imagery Saxony: © GeoSN (dl-de/by-2-0)",
       "sat_bb": "Aerial imagery Brandenburg: © GeoBasis-DE/LGB (dl-de/by-2-0)",
       "sat_be": "Aerial imagery Berlin: © Geoportal Berlin (dl-de/zero-2-0)",
-      "sat_mv": "Aerial imagery M-V: © GeoBasis-DE/M-V",
+      "sat_mv": "Aerial imagery M-V: © GeoBasis-DE/M-V (CC BY 4.0)",
       "sat_rp": "Aerial imagery Rhineland-Palatinate: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
-      "sat_sl": "Aerial imagery Saarland: © LVGL",
-      "sat_bw": "Aerial imagery Baden-Württemberg: © LGL-BW (dl-de/by-2-0)"
+      "sat_sl": "Aerial imagery Saarland: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
+      "sat_bw": "Aerial imagery Baden-Württemberg: © LGL-BW (dl-de/by-2-0)",
+      "sat_ch": "Aerial imagery Switzerland: © swisstopo, via <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Hiking trails",
@@ -5137,6 +5138,16 @@
     "roads": {
       "title": "Closures & roadworks",
       "hint": "Parts of Germany, Netherlands, Belgium, France …"
+    },
+    "year": {
+      "title": "Satellite image",
+      "best": "Sharpest",
+      "hint_best": "Aerial photos where available, otherwise satellite 2025",
+      "hint_year": "Satellite only, 10 m per pixel, no aerial photos"
+    },
+    "houses": {
+      "title": "3D buildings",
+      "hint": "Off: just the flat image"
     }
   },
   "news": {
@@ -5642,5 +5653,71 @@
     "source": "Free photos from Wikimedia Commons – tap for author and licence",
     "website": "Photos from the website",
     "website_source": "Images from {host}"
+  },
+  "area_export": {
+    "title": "Download section",
+    "hint": "Image and elevation data as ZIP",
+    "what": {
+      "both": "Image + elevation",
+      "image": "Image only",
+      "heights": "Elevation only"
+    },
+    "base": "Base map in the image",
+    "none": "None",
+    "layers": "Layers in the image",
+    "names": "Roads and names",
+    "own": "own layer",
+    "plugin": "Plugin",
+    "detail": "Detail per pixel",
+    "image": "Image",
+    "heights": "Elevation",
+    "format": "Format",
+    "rules": "How you may use it",
+    "checking": "Checking sources …",
+    "copy": "Copy credits",
+    "copied": "Credits copied",
+    "corners": "Corners",
+    "corner": {
+      "top_right": "Top right",
+      "bottom_left": "Bottom left"
+    },
+    "go": "Download",
+    "closer": "Zoom in closer",
+    "progress": {
+      "image": "Drawing the image …",
+      "heights": "Loading elevation data … {pct}%",
+      "zip": "Packing the ZIP …"
+    },
+    "done": "Done ({size})",
+    "gaps": "Done, but parts of the image could not be loaded",
+    "error": {
+      "failed": "Failed: {error}",
+      "timeout": "The map took too long to load",
+      "too_big": "Too large for this device, please choose less detail",
+      "heights": "Elevation data is currently unavailable"
+    },
+    "source": {
+      "map": "Map",
+      "swiss": "Aerial imagery Switzerland",
+      "satellite": "Satellite image",
+      "copernicus": "contains modified Copernicus Sentinel data (Mapterhorn)",
+      "heights": "Elevation data",
+      "heights_in": "Elevation data {land}",
+      "open": "open data, sources by country: mapterhorn.com/attribution"
+    },
+    "rule": {
+      "free": "Free to use, also commercially, no credit required",
+      "name": "Commercial use allowed, credit the source",
+      "share": "Commercial use allowed, credit the source, share adaptations under the same licence",
+      "unknown": "Own layer: please check the licence yourself"
+    },
+    "license": {
+      "title": "Sources and licences",
+      "intro": "Section from WMap. Please credit the sources when sharing or publishing. No guarantee, the text of each licence applies.",
+      "by": "Author",
+      "license": "Licence",
+      "unknown": "not given",
+      "credit": "Ready-made credit line"
+    }
   }
 }

@@ -5007,8 +5007,8 @@
     },
     "satellite": {
       "what": "Image satellite",
-      "name": "Sentinel-2 cloudless d’EOX",
-      "note": "Données Copernicus"
+      "name": "EOxCloudless d’EOX",
+      "note": "Données Copernicus 2025, CC BY-NC-SA 4.0"
     },
     "geology_de": {
       "what": "Géologie de l’Allemagne",
@@ -5119,20 +5119,21 @@
       "added": "« {name} » est maintenant sur la carte"
     },
     "attribution": {
-      "satellite": "Satellite : <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless d’EOX</a> (données Copernicus 2020)",
+      "satellite": "Satellite : <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless d’EOX</a> (données Copernicus {year}, CC BY-NC-SA 4.0)",
       "trails": "Sentiers : <a href=\"https://waymarkedtrails.org\" target=\"_blank\" rel=\"noopener\">Waymarked Trails</a> (CC BY-SA)",
       "sat_ni": "Photo aérienne Basse-Saxe : © LGLN (CC BY 4.0)",
       "sat_nw": "Photo aérienne Rhénanie-du-Nord-Westphalie : © Geobasis NRW (dl-de/zero-2-0)",
       "sat_by": "Photo aérienne Bavière : © Bayerische Vermessungsverwaltung (CC BY 4.0)",
-      "sat_he": "Photo aérienne Hesse : © HVBG",
+      "sat_he": "Photo aérienne Hesse : © HVBG (dl-de/zero-2-0)",
       "sat_th": "Photo aérienne Thuringe : © GDI-Th (CC BY 4.0)",
       "sat_sn": "Photo aérienne Saxe : © GeoSN (dl-de/by-2-0)",
       "sat_bb": "Photo aérienne Brandebourg : © GeoBasis-DE/LGB (dl-de/by-2-0)",
       "sat_be": "Photo aérienne Berlin : © Geoportal Berlin (dl-de/zero-2-0)",
-      "sat_mv": "Photo aérienne Mecklembourg-Poméranie-Occidentale : © GeoBasis-DE/M-V",
+      "sat_mv": "Photo aérienne Mecklembourg-Poméranie-Occidentale : © GeoBasis-DE/M-V (CC BY 4.0)",
       "sat_rp": "Photo aérienne Rhénanie-Palatinat : © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
-      "sat_sl": "Photo aérienne Sarre : © LVGL",
-      "sat_bw": "Photo aérienne Bade-Wurtemberg : © LGL-BW (dl-de/by-2-0)"
+      "sat_sl": "Photo aérienne Sarre : © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
+      "sat_bw": "Photo aérienne Bade-Wurtemberg : © LGL-BW (dl-de/by-2-0)",
+      "sat_ch": "Photo aérienne Suisse : © swisstopo, via <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Sentiers de randonnée",
@@ -5166,6 +5167,16 @@
     "roads": {
       "title": "Routes barrées & travaux",
       "hint": "Parties de l’Allemagne, Pays-Bas, Belgique, France …"
+    },
+    "year": {
+      "title": "Image satellite",
+      "best": "La plus nette",
+      "hint_best": "Photos aériennes si disponibles, sinon satellite 2025",
+      "hint_year": "Satellite seul, 10 m par pixel, sans photos aériennes"
+    },
+    "houses": {
+      "title": "Bâtiments 3D",
+      "hint": "Désactivé : image plate uniquement"
     }
   },
   "news": {
@@ -5671,5 +5682,71 @@
     "source": "Photos libres de Wikimedia Commons – touchez pour l’auteur et la licence",
     "website": "Photos du site web",
     "website_source": "Images de {host}"
+  },
+  "area_export": {
+    "title": "Télécharger l’extrait",
+    "hint": "Image et altitudes en ZIP",
+    "what": {
+      "both": "Image + altitude",
+      "image": "Image seule",
+      "heights": "Altitude seule"
+    },
+    "base": "Fond de carte de l’image",
+    "none": "Aucun",
+    "layers": "Couches de l’image",
+    "names": "Routes et noms",
+    "own": "couche personnelle",
+    "plugin": "Plugin",
+    "detail": "Précision par pixel",
+    "image": "Image",
+    "heights": "Altitude",
+    "format": "Format",
+    "rules": "Ce que tu peux en faire",
+    "checking": "Vérification des sources …",
+    "copy": "Copier les crédits",
+    "copied": "Crédits copiés",
+    "corners": "Coins",
+    "corner": {
+      "top_right": "En haut à droite",
+      "bottom_left": "En bas à gauche"
+    },
+    "go": "Télécharger",
+    "closer": "Zoome davantage",
+    "progress": {
+      "image": "Création de l’image …",
+      "heights": "Chargement des altitudes … {pct} %",
+      "zip": "Création du ZIP …"
+    },
+    "done": "Terminé ({size})",
+    "gaps": "Terminé, mais certaines parties de l’image n’ont pas pu être chargées",
+    "error": {
+      "failed": "Échec : {error}",
+      "timeout": "La carte a mis trop de temps à charger",
+      "too_big": "Trop grand pour cet appareil, choisis moins de détail",
+      "heights": "Les altitudes sont actuellement indisponibles"
+    },
+    "source": {
+      "map": "Carte",
+      "swiss": "Photo aérienne Suisse",
+      "satellite": "Image satellite",
+      "copernicus": "contient des données Copernicus Sentinel modifiées (Mapterhorn)",
+      "heights": "Altitudes",
+      "heights_in": "Altitudes {land}",
+      "open": "données ouvertes, sources par pays : mapterhorn.com/attribution"
+    },
+    "rule": {
+      "free": "Libre d’utilisation, même commerciale, sans mention obligatoire",
+      "name": "Usage commercial permis, citer la source",
+      "share": "Usage commercial permis, citer la source, partager les adaptations sous la même licence",
+      "unknown": "Couche personnelle : vérifie toi-même la licence"
+    },
+    "license": {
+      "title": "Sources et licences",
+      "intro": "Extrait de WMap. Merci de citer les sources lors du partage ou de la publication. Sans garantie, le texte de chaque licence fait foi.",
+      "by": "Auteur",
+      "license": "Licence",
+      "unknown": "non indiqué",
+      "credit": "Mention prête à l’emploi"
+    }
   }
 }

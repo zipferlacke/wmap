@@ -138,18 +138,22 @@ async function paintTiles(sources, z, x0, x1, y0, y1, signal, onTile) {
   await Promise.all(all.map(async ([x, y]) => {
     const lng = lngOf(x + 0.5, z), lat = latOf(y + 0.5, z);
     // Erst Sentinel-2 (nur bis Zoom 14, das passende Stück der Elternkachel) …
-    const pz = Math.min(z, base.maxzoom ?? 14), k = 2 ** (z - pz), part = base.tileSize / k;
-    const under = loadImage(base.tiles.replace('{z}', pz).replace('{x}', Math.floor(x / k)).replace('{y}', Math.floor(y / k)));
+    const xyz = (s) => { const pz = Math.min(z, s.maxzoom ?? 14); const k = 2 ** (z - pz);
+      return { k, part: s.tileSize / k, load: loadImage(s.tiles.replace('{z}', pz).replace('{x}', Math.floor(x / k)).replace('{y}', Math.floor(y / k))) }; };
+    const low = xyz(base), under = low.load;
     // … darüber die amtlichen Luftbilder, deren Gebiet die Kachel berührt – außerhalb ihres Landes durchsichtig
     const regions = sources.filter((s) => s.bounds && z >= (s.minzoom ?? 0)
       && lng >= s.bounds[0] && lng <= s.bounds[2] && lat >= s.bounds[1] && lat <= s.bounds[3]);
-    const tops = regions.map((r) => loadImage(r.tiles.replace('{bbox-epsg-3857}', tileBounds(x, y, z).join(',')).replace('WIDTH=512&HEIGHT=512', `WIDTH=${TILE}&HEIGHT=${TILE}`)));
+    // (die Schweiz kommt als gewöhnliche Kachel, die Länder als WMS)
+    const grid = regions.map((r) => (r.tiles.includes('{z}') ? xyz(r) : null));
+    const tops = regions.map((r, i) => grid[i]?.load ?? loadImage(r.tiles.replace('{bbox-epsg-3857}', tileBounds(x, y, z).join(',')).replace('WIDTH=512&HEIGHT=512', `WIDTH=${TILE}&HEIGHT=${TILE}`)));
     const [img, ...over] = await Promise.all([under, ...tops]);
     if (signal.aborted || (!img && !over.some(Boolean))) return;
     const c = Object.assign(document.createElement('canvas'), { width: TILE, height: TILE });
     const ctx = c.getContext('2d');
-    if (img) ctx.drawImage(img, (x % k) * part, (y % k) * part, part, part, 0, 0, TILE, TILE);
-    for (const o of over) if (o) ctx.drawImage(o, 0, 0, TILE, TILE);
+    const piece = (im, { k, part }) => ctx.drawImage(im, (x % k) * part, (y % k) * part, part, part, 0, 0, TILE, TILE);
+    if (img) piece(img, low);
+    over.forEach((o, i) => { if (o && grid[i]) piece(o, grid[i]); else if (o) ctx.drawImage(o, 0, 0, TILE, TILE); });
     onTile(c, x, y);
     c.width = 0;
   }));
@@ -766,7 +770,7 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
   let ctl = null, timer = null;
   let tex = null;                         // Mercator-Bereich der Textur
   let tilesIn = 0;                        // so viele Luftbild-Kacheln liegen schon darin (Tests)
-  let sat = false, sources = [];
+  let sat = false, flat = false, sources = [];
 
   const layer = {
     id: ID, type: 'custom', renderingMode: '3d',
@@ -904,7 +908,7 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
    * Gelände wechselte: force). Drehen und Neigen ändern nichts.
    */
   async function rebuild({ force = false } = {}) {
-    if (!gl || map.getZoom() < MIN_ZOOM) { gen += 1; count = 0; built = null; map.triggerRepaint(); return; }
+    if (!gl || map.getZoom() < MIN_ZOOM || (flat && !focus)) { gen += 1; count = 0; built = null; map.triggerRepaint(); return; }
     const c = map.getCenter();
     const o = merc(c.lng, c.lat);
     const zoom = map.getZoom();
@@ -973,8 +977,18 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
   const extrusions = () => map.getStyle().layers.filter((l) => l.type === 'fill-extrusion').map((l) => l.id);
   const first = extrusions()[0];
   let shownNative = null;
+  // 3D-Häuser ganz aus: auf der Karte die flachen Grundrisse, die der Stil sonst nur weiter draußen zeigt, auf dem
+  // Luftbild nichts
+  const ground = map.getLayer('building');
+  const groundZoom = ground ? [ground.minzoom, ground.maxzoom] : null;
+  function footprints() {
+    if (!ground) return;
+    const on = flat && !focus;
+    map.setLayerZoomRange('building', groundZoom[0], on ? 24 : groundZoom[1]);
+    map.setLayoutProperty('building', 'visibility', on && sat ? 'none' : 'visible');
+  }
   function native() {
-    const on = !sat && !focus;
+    const on = !sat && !focus && !flat;
     if (on !== shownNative) {
       shownNative = on;
       for (const id of extrusions()) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
@@ -987,10 +1001,23 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
   return {
     /** Luftbild auf den Dächern an/aus */
     setSat(value, satSources = sources) {
+      const same = sources.map((s) => s.id).join() === satSources.map((s) => s.id).join();
       sources = satSources;
-      if (value === sat) return;
+      if (value === sat && (same || !sat)) return;
+      tex = null; hasTex = false;
       sat = value;
-      if (!sat) { ctl?.abort(); tex = null; hasTex = false; }
+      if (!sat) ctl?.abort();
+      footprints();
+      native();
+      built = null;
+      schedule(true);
+    },
+    /** Häuser ganz aus (true) – nur in Street View stehen sie weiter */
+    setFlat(value) {
+      if (value === flat) return;
+      flat = value;
+      footprints();
+      native();
       built = null;
       schedule(true);
     },
@@ -1002,7 +1029,7 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
     inside: (p) => inside(p),
     /** Street View: nur Häuser im Umkreis ({ point: [lon, lat], radius: m }), null: alle. Gilt ab dem nächsten Bau;
      *  der Punkt darf sich danach ändern (wird gelesen, nicht kopiert) */
-    setFocus(f) { const was = !!focus; focus = f; if (!f) things = NONE; if (was !== !!f) { built = null; schedule(true); } },
+    setFocus(f) { const was = !!focus; focus = f; if (!f) things = NONE; if (was !== !!f) { footprints(); built = null; schedule(true); } },
     /** Street View: Geschäfte ({ point, color } – ihr Haus bekommt ein farbiges Erdgeschoss) und Wartehäuschen
      *  ({ point, dir, away }) – neu gebaut nur, wenn sich etwas geändert hat */
     /** Was gerade steht: { stops, shelters, walls, roofs, trees } (Tests) */
