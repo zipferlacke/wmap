@@ -1,6 +1,6 @@
 {
 "version": "3.4.0",
-"build": "e479ce1ae8",
+"build": "8af34a7512",
 "files": {
 "./": "42a409670bab",
 "appdata/manifest.json": "cedeec05da74",
@@ -147,7 +147,7 @@
 "js/map/aerial-lands.js": "f752114ea16c",
 "js/map/aerial.js": "47b6235618b9",
 "js/map/buildings.js": "638c86c9808f",
-"js/map/extensions.js": "4c3042be5bd3",
+"js/map/extensions.js": "a3d4a94bf805",
 "js/map/keys.js": "539bccd4dd73",
 "js/map/layers.js": "592e92d2d662",
 "js/map/location-dot.js": "8c5c9a47402d",

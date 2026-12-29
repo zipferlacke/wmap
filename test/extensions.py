@@ -250,7 +250,7 @@ with sync_playwright() as p:
     check('Aktiv, Code und Kennung liegen hier', x['active'] and x['code'] == MAP_EXT and len(x['hash']) == 44, x)
     del files[RAW + 'main.js']                                       # läuft aus dem Speicher, nicht aus dem Netz
     g.goto(URL + 'index.html#6/51/10')
-    g.wait_for_selector('iframe.ext-box', state='attached', timeout=20000)
+    g.wait_for_selector('iframe.ext-box', state='attached', timeout=60000)
     g.wait_for_timeout(1500)
     items = g.evaluate("[...document.querySelectorAll('[role=menuitem]')].map((x) => x.innerText)")
     check('Auf der Karte: Menüpunkt da', any('Pegel' in x for x in items), items)

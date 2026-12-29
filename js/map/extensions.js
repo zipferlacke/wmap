@@ -56,7 +56,8 @@ export async function runExtensions({ map, toast, appNav }) {
   const list = (await extensions.all()).filter((x) => x.active && !x.bad);
   if (!list.length) return;
   const { fetchExtension, dailyCheck, take, badText } = await import('../extensions/manage.js');
-  if (map && !map.loaded()) await new Promise((done) => { map.once('load', done); });
+  // map.loaded() ist auch nach „load“ falsch, solange Kacheln kommen, und „load“ kommt nur einmal: eigene Quellen aus map.js da?
+  if (map && !map.getSource('routes')) await new Promise((done) => { map.once('load', done); });
   for (let x of list) {
     const failed = (error) => toast(t('layers.extensions.failed', { name: x.name, error }));
     try {

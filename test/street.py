@@ -51,7 +51,7 @@ def bearing(a, b):
 
 # Overpass (Haltestellen, Mauern, Bäume für Street View) ersetzt – die öffentlichen Server fallen oft aus; geprüft wird
 # hier das Verhalten, nicht ihre Daten
-NO_OVERPASS = """() => { const own = window.fetch; window.fetch = (url, opts) => String(url).includes('/interpreter')
+NO_OVERPASS = """() => { const own = window.fetch; window.fetch = (url, opts) => /\\/interpreter|overpass\\.php/.test(url)
   ? (window.__ovp = (window.__ovp ?? []).concat(String(opts?.body ?? ''))) && Promise.resolve(new Response('{"elements":[]}', { status: 200, headers: { 'Content-Type': 'application/json' } })) : own(url, opts); }"""
 
 with Browser(412, 900) as b:
