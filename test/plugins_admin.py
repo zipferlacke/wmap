@@ -1,4 +1,4 @@
-"""Erweiterungen verwalten (bEnd/stats.php, bEnd/api_plugins.php). Eigener PHP-Server mit einer Kopie von bEnd/ in einem
+"""Seiten des Betreibers (bEnd/admin.php, bEnd/stats.php, bEnd/karten.php, bEnd/api_plugins.php). Eigener PHP-Server mit einer Kopie von bEnd/ in einem
 Temp-Ordner: eigener Schlüssel, eigene Datenbank. Hat das PHP hier kein SQLite, läuft er im Container (Image dev-php).
 
 1. Ohne oder mit falschem Schlüssel: 403, auch beim Löschen – nichts geändert
@@ -6,11 +6,19 @@ Temp-Ordner: eigener Schlüssel, eigene Datenbank. Hat das PHP hier kein SQLite,
 3. Sperren: weg aus dem Katalog, der Ersteller sieht sie als privat, kann sie ändern, aber nicht veröffentlichen; Freigeben
 4. Löschen fragt nach; Suchen und Filtern
 5. Zähler ohne Doppelpunkt (overpass_hit) und neue Dienste stehen richtig da, keine Meldungen von PHP
+6. Nutzer zurzeit: Vormonat + dieser Monat − wer in beiden war; seit Beginn steht getrennt
+   Alle Nutzer: hochgerechnet aus den Geräten je Tag; messages.php zählt jedes Gerät am Tag einmal, Vortage weg
+7. Anmeldung mit OpenStreetMap (id_token mit eigenem Schlüssel unterschrieben): nur Konten aus 'admins', der Schlüssel im
+   Link gilt dann nicht mehr; fremd, abgelaufen, alt, gefälscht → kein Zugang; ohne Formularfeld ändert nichts etwas; Konto aus
+   der Liste genommen → sofort draußen; Abmelden
 
 stats.php liegt nicht im Repository – fehlt sie, wird der Test übersprungen."""
+import base64
 import hashlib
+import http.cookiejar
 import json
 import os
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -36,6 +44,9 @@ checks = {}
 tmp = Path(tempfile.mkdtemp())
 (tmp / 'wmap/bEnd').mkdir(parents=True)
 (tmp / 'wmap/libs').symlink_to(ROOT / 'libs')
+(tmp / 'wmap/appdata').mkdir()
+for f in ('messages.php', 'messages.json'):
+    shutil.copy(ROOT / 'appdata' / f, tmp / 'wmap/appdata')
 for f in [*(ROOT / 'bEnd').glob('*.php')]:
     if f.name != 'keys.php':
         shutil.copy(f, tmp / 'wmap/bEnd')
@@ -64,6 +75,9 @@ def db(sql, args=(), file='wmap'):
         c.close()
 
 
+divmod_month = lambda n: (n // 12, n % 12 + 1)
+
+
 def status(i):
     r = db('SELECT status FROM Plugins WHERE id = ?', (i,))
     return r[0][0] if r else None
@@ -86,12 +100,31 @@ try:
     b2 = api('save', make('Wetter', 1))[1]['id']
     private = api('save', make('Geheimes Privates', 0))[1]['id']
     db('UPDATE Plugins SET operator = ? WHERE id = ?', ('<img src=x onerror="window.boese=1">', b2))
-    today = time.strftime('%Y-%m-%d', time.gmtime())
+    now = time.gmtime()
+    today = time.strftime('%Y-%m-%d', now)
+    ago = lambda n: '%d-%02d-15' % divmod_month(now.tm_year * 12 + now.tm_mon - 1 - n)
+    # Vor zwei Monaten 50, im Vormonat 40, diesen Monat 30, davon 25 schon im Vormonat: 40 + 30 − 25 = 45
+    for day, name, n in ((ago(2), 'ping:month', 50), (ago(2), 'ping:back_month', 1), (ago(2), 'ping:new', 500), (ago(1), 'ping:month', 40), (ago(1), 'ping:app:month', 30), (ago(1), 'ping:web:month', 10),
+                         (today, 'ping:month', 30), (today, 'ping:back_month', 25), (today, 'ping:app:month', 20), (today, 'ping:app:back_month', 18), (today, 'ping:web:month', 10), (today, 'ping:web:back_month', 7)):
+        db('INSERT INTO Counts VALUES (?, ?, ?)', (day, name, n), 'stats')
     for name, n in (('overpass_hit', 30), ('proxy:overpass', 10), ('client:motis', 4), ('feat:aerial', 2), ('src:aerial:de_by', 9), ('srcms:aerial:de_by', 900)):
         db('INSERT INTO Counts VALUES (?, ?, ?)', (today, name, n), 'stats')
 
     checks['1. ohne Schlüssel 403'] = post('bEnd/stats.php', {'plugin': a, 'do': 'delete'})[0] == 403 and post(f'bEnd/stats.php?key={KEY}', {'key': 'falsch', 'plugin': a, 'do': 'delete'})[0] == 403 and status(a) == 'public'
     checks['1. private lassen sich nicht anfassen'] = post('bEnd/stats.php', {'key': KEY, 'plugin': private, 'do': 'delete'})[0] == 200 and status(private) == 'private'
+
+    # 10 volle Tage: 20 Geräte, davon 10 mit Statistik → 45 × 2 = 90; der erste Tag (halb) zählt nicht mit
+    for i in range(1, 12):
+        d = time.strftime('%Y-%m-%d', time.gmtime(time.time() - i * 86400))
+        db('INSERT INTO Counts VALUES (?, ?, ?)', (d, 'hit:device', 1 if i == 11 else 20), 'stats')
+        db('INSERT INTO Counts VALUES (?, ?, ?)', (d, 'ping:active', 10), 'stats')
+    db("INSERT INTO DaySalt VALUES ('2020-01-01', 'alt')", file='stats')
+    db("INSERT INTO DayDevices VALUES ('2020-01-01', 'alt')", file='stats')
+    news = lambda ua: urllib.request.urlopen(urllib.request.Request(URL + 'appdata/messages.php?lang=de', headers={'User-Agent': ua})).read()
+    sizes = [len(news(ua)) for ua in ('A', 'A', 'B', 'A')]
+    n = db("SELECT n FROM Counts WHERE day = ? AND name = 'hit:device'", (today,), 'stats')
+    left = db('SELECT day FROM DaySalt', file='stats') + db('SELECT DISTINCT day FROM DayDevices', file='stats')
+    checks['6. Geräte je Tag: jedes einmal, Vortage gelöscht'] = n == [(2,)] and set(left) == {(today,)} and min(sizes) > 1000
 
     with Browser(1100, 1000) as b:
         b.open(f'bEnd/stats.php?key={KEY}', 3)
@@ -102,6 +135,13 @@ try:
         words = b.js("return document.body.textContent")
         checks['5. keine Meldungen von PHP'] = not any(x in words for x in ('Warning:', 'Notice:', 'Deprecated:', 'Fatal error'))
         checks['5. Zwischenspeicher, neue Dienste'] = '30 von 40' in words and '(75 %)' in words and 'Bus & Bahn (Transitous)' in words and 'Amtliche Luftbilder' in words
+        tiles = b.js("return [...document.querySelectorAll('#users .tile')].map((t) => t.innerText.replace(/\\s+/g, ' '))")
+        checks['6. Nutzer zurzeit'] = tiles[0] == '45 Nutzer zurzeit App 32 · Website 13' and '500 Geräte haben sich' in words
+        checks['6. Alle Nutzer, geschätzt'] = tiles[1].startswith('90 Alle Nutzer, geschätzt') and '50 % haben sie an' in tiles[1] or print(tiles)
+        t = int(time.time() * 1000)
+        line = json.loads(urllib.request.urlopen(f'{URL}bEnd/stats.php?key={KEY}&data=1&keys=nutzer:month&stufe=month&start={t - 40 * 86400000}&end={t}').read())['nutzer:month']
+        checks['6. Nutzer im Diagramm'] = [x['change'] for x in line][-1] == 45
+        checks['7. ohne admins: Hinweis, dass der Link allein reicht'] = 'Jeder mit diesem Link' in words
         b.shot('plugins_admin')
 
         press = lambda i, do: b.js(f"document.querySelector('#plugin-list input[name=plugin][value=\"{i}\"]').form.querySelector('[value={do}]').click()")
@@ -136,6 +176,66 @@ try:
         b.shot('plugins_admin_schmal')
         checks['Handy: nichts ragt seitlich hinaus'] = b.js('return document.documentElement.scrollWidth <= innerWidth')
         errors = b.errors
+
+        # 7. Anmeldung mit OpenStreetMap: eigener Schlüssel statt des von OSM
+        pem = tmp / 'k.pem'
+        run = lambda *a, **k: subprocess.run(['openssl', *a], capture_output=True, check=True, **k).stdout
+        run('genrsa', '-out', str(pem), '2048')
+        b64 = lambda x: base64.urlsafe_b64encode(x).rstrip(b'=').decode()
+        n = bytes.fromhex(run('rsa', '-in', str(pem), '-noout', '-modulus').decode().strip().split('=')[1])
+        (tmp / 'wmap/bEnd/data/osm-jwks.json').write_text(json.dumps({'time': int(time.time()), 'keys': [{'kid': 'k', 'kty': 'RSA', 'n': b64(n), 'e': 'AQAB'}]}))
+        client = re.search(r'OSM_CLIENT_ID = "([^"]+)"', (ROOT / 'bEnd/config.php').read_text())[1]
+
+        def jwt(sub, **more):
+            t = int(time.time())
+            body = {'iss': 'https://www.openstreetmap.org', 'aud': client, 'sub': str(sub), 'preferred_username': f'Konto <b>{sub}</b>', 'iat': t, 'exp': t + 600, **more}
+            text = b64(json.dumps({'alg': 'RS256', 'kid': 'k'}).encode()) + '.' + b64(json.dumps(body).encode())
+            return text + '.' + b64(run('dgst', '-sha256', '-sign', str(pem), input=text.encode()))
+
+        def person():
+            o = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+            def go(path, fields=None):
+                try:
+                    with o.open(URL + 'bEnd/' + path, urllib.parse.urlencode(fields).encode() if fields else None, timeout=30) as r:
+                        return r.status, r.read().decode()
+                except urllib.error.HTTPError as e:
+                    return e.code, e.read().decode()
+            return go
+        admins = lambda ids: (tmp / 'wmap/bEnd/keys.php').write_text(f"<?php return ['stats' => '{KEY}', 'admins' => [{ids}]];")
+        s, page = person()('stats.php', {'id_token': jwt(42)})
+        checks['7. noch keine Liste: Nummer steht da, kein Zugang'] = s == 403 and "'admins' =&gt; [42]" not in page and '=&gt; [42]' in page and '<b>42' not in page
+        admins('42, 43')
+        time.sleep(3)   # opcache
+        checks['7. Schlüssel im Link gilt nicht mehr'] = all(person()(f'{p}?key={KEY}')[0] == 403 for p in ('stats.php', 'karten.php')) and post('bEnd/stats.php', {'key': KEY, 'plugin': a, 'do': 'delete'})[0] == 403
+        good = jwt(42)
+        bad = {'fremd': jwt(99), 'abgelaufen': jwt(42, exp=int(time.time()) - 999), 'alt': jwt(42, iat=int(time.time()) - 3600), 'andere Anwendung': jwt(42, aud='x'), 'gefälscht': good[:-12] + 'AAAAAAAAAAAA'}
+        got = {k: person()('stats.php', {'id_token': v})[0] for k, v in bad.items()}
+        checks['7. fremd, abgelaufen, alt, gefälscht: kein Zugang'] = set(got.values()) == {403} or print(got)
+        one, two = person(), person()
+        s, page = one('stats.php', {'id_token': good})
+        s2 = two('stats.php', {'id_token': jwt(43)})[0]
+        form = re.search(r'name="form" value="(\w+)"', page)
+        checks['7. beide Konten kommen hinein, auch zu karten.php'] = s == s2 == 200 and 'Abmelden' in page and KEY not in page and one('karten.php')[0] == 200 and bool(form)
+        no = one('stats.php', {'plugin': a, 'do': 'block'})[0], one('stats.php', {'plugin': a, 'do': 'block', 'form': 'falsch'})[0], status(a)
+        yes = one('stats.php', {'plugin': a, 'do': 'block', 'form': form[1]})[0], status(a)
+        checks['7. ändern nur mit Formularfeld'] = no == (403, 403, 'public') and yes == (200, 'blocked')
+        admins('43')
+        time.sleep(3)
+        checks['7. aus der Liste genommen: sofort draußen'] = one('stats.php')[0] == 403 and two('stats.php')[0] == 200
+        form = re.search(r'name="form" value="(\w+)"', two('stats.php')[1])[1]
+        checks['7. abgemeldet'] = two('stats.php', {'logout': 1, 'form': form})[0] == 403 and two('stats.php')[0] == 403
+
+        # Knopf: geht zu OSM, mit PKCE und nur „openid“; Rückkehr ohne passenden Vorgang meldet sich
+        b.open('bEnd/stats.php', 2)
+        b.shot('admin_anmelden')
+        b.js("localStorage.setItem('wmap.osm.return', JSON.stringify({ code: 'x', state: 'falsch' }))")
+        b.open('bEnd/stats.php', 2)
+        checks['7. fremde Rückkehr wird abgelehnt'] = 'nicht geklappt' in b.js("return document.querySelector('#text').textContent")
+        b.js("document.querySelector('#login').click()")
+        time.sleep(6)
+        there = urllib.parse.unquote(urllib.parse.unquote(b.d.current_url))
+        checks['7. Knopf führt zu OpenStreetMap'] = there.startswith('https://www.openstreetmap.org/') and 'code_challenge' in there and 'scope=openid' in there and 'write_api' not in there or print(there)
 finally:
     srv.terminate()
     srv.wait(20)

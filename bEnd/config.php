@@ -15,7 +15,7 @@ const MAX_PLUGIN_DATA = 2000000;   // Bytes GeoJSON je hochgeladenem Plugin
 /**
  * Schlüssel (Weiterleitung mit API-Schlüssel, Zugang zu stats.php) – in bEnd/keys.php neben data/: geht mit dem Upload
  * hoch (data/ nicht), ist von außen gesperrt (.htaccess) und steht nicht im Repository (.gitignore).
- *   <?php return ['stats' => '…', 'tankerkoenig' => '…'];
+ *   <?php return ['admins' => [123456], 'stats' => '…', 'tankerkoenig' => '…'];   admins: siehe admin.php
  */
 function wmap_keys(){
     static $keys = null;

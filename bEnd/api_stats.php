@@ -34,6 +34,26 @@ function count_up($name, $n = 1){
         [gmdate("Y-m-d"), $name, $n], "count");
 }
 
+/**
+ * Verschiedene Geräte je Tag (hit:device), auch ohne Nutzungsstatistik: Prüfwert aus Adresse und Browserkennung mit einem
+ * Zufallswert, der nur für diesen Tag gilt. Prüfwerte und Zufallswert der Vortage werden gelöscht, dann bleibt nur die Zahl;
+ * über Tage hinweg lässt sich niemand wiedererkennen. Näherung: gleiche Geräte hinter einem Anschluss zählen einmal, wer
+ * das Netz wechselt, mehrfach.
+ */
+function count_device(){
+    global $db_helper;
+    $day = gmdate("Y-m-d");
+    $db_helper->execSql("INSERT OR IGNORE INTO DaySalt (day, salt) VALUES (?, ?)", [$day, bin2hex(random_bytes(16))], "device");
+    $salt = $db_helper->execSql("SELECT salt FROM DaySalt WHERE day = ?", [$day], "device")[1][0]["salt"] ?? null;
+    if (!$salt) return;
+    $who = hash_hmac("sha256", (is_test() ? "test|" : "").($_SERVER["REMOTE_ADDR"] ?? "")."|".($_SERVER["HTTP_USER_AGENT"] ?? ""), $salt);
+    if ($db_helper->execSql("SELECT 1 AS da FROM DayDevices WHERE day = ? AND who = ?", [$day, $who], "device")[1] !== []) return;
+    // Zwei Anfragen zugleich: Nur die erste legt die Zeile an und zählt
+    if ($db_helper->execSql("INSERT INTO DayDevices (day, who) VALUES (?, ?)", [$day, $who], "device")[0] != 0) return;
+    count_up("hit:device");
+    foreach (["DaySalt", "DayDevices"] as $table) $db_helper->execSql("DELETE FROM $table WHERE day < ?", [$day], "device");
+}
+
 function stats($requestArray, $data){
     global $db_helper;
     $request = array_shift($requestArray);

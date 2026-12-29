@@ -58,6 +58,17 @@ class DB_Helper{
             )",
 
             // ===================================
+            // AdminSessions – Anmeldungen auf den Seiten des Betreibers (admin.php), getrennt von Sessions
+            // token (Hash) - osm_id - name - expires (Sekunden)
+            // ===================================
+            "CREATE TABLE IF NOT EXISTS AdminSessions (
+                token               TEXT        PRIMARY KEY,
+                osm_id              INTEGER     NOT NULL,
+                name                TEXT,
+                expires             INTEGER     NOT NULL
+            )",
+
+            // ===================================
             // Touren anderer – privat oder öffentlich
             // id - user_id - name - description - profile - shape (Polyline5) - length - ascent - bbox - status - time
             // ===================================
@@ -183,6 +194,7 @@ class DB_Helper{
             //   ping:active|new|week|month   Geräte: heute aktiv, neu, erstmals diese Woche / diesen Monat
             //   ping:back_week|back_month    davon schon in der Vorwoche / im Vormonat da (verloren = aktiv davor − zurück)
             //   hit:page               Seitenaufrufe: Abrufe von appdata/messages.json (appdata/messages.php)
+            //   hit:device             verschiedene Geräte an diesem Tag, auch ohne Nutzungsstatistik
             //   test:<name>            dasselbe aus den Tests (Cookie wmap_test=1) – zählt nirgends sonst mit
             // day - name - n
             // ===================================
@@ -191,6 +203,20 @@ class DB_Helper{
                 name                TEXT        NOT NULL,
                 n                   INTEGER     NOT NULL DEFAULT 0,
                 PRIMARY KEY (day, name)
+            )",
+
+            // ===================================
+            // DaySalt, DayDevices – verschiedene Geräte heute (api_stats.php count_device()): Zufallswert des Tages und
+            // Prüfwerte; Vortage werden gelöscht, es bleibt die Zahl in Counts (hit:device)
+            // ===================================
+            "CREATE TABLE IF NOT EXISTS stat.DaySalt (
+                day                 TEXT        PRIMARY KEY,
+                salt                TEXT        NOT NULL
+            )",
+            "CREATE TABLE IF NOT EXISTS stat.DayDevices (
+                day                 TEXT        NOT NULL,
+                who                 TEXT        NOT NULL,
+                PRIMARY KEY (day, who)
             )",
 
             // ===================================

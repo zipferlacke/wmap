@@ -1,7 +1,7 @@
 # Token-Kopf (Authorization) an PHP weiterreichen – bei PHP-FPM/CGI nötig
 CGIPassAuth On
 
-# Von außen erreichbar: api.php, proxy.php (Weiterleitung), overpass.php, roads.php (Sperrungen), fuel.php (Spritpreise), menu.php (Speisekarten), webdav.php (Cloud-Abgleich), fetch.php (fremde Kartendateien) sowie mit Schlüssel stats.php und karten.php (geteilte Karten) – die Teile und die Datenbank nicht. Neue Datei hier eintragen (test/fetch.php prüft das)
+# Von außen erreichbar: api.php, proxy.php (Weiterleitung), overpass.php, roads.php (Sperrungen), fuel.php (Spritpreise), menu.php (Speisekarten), webdav.php (Cloud-Abgleich), fetch.php (fremde Kartendateien) sowie mit Anmeldung (admin.php) stats.php und karten.php (geteilte Karten) – die Teile und die Datenbank nicht. Neue Datei hier eintragen (test/fetch.php prüft das)
 <FilesMatch "\.(php)$">
     Require all denied
 </FilesMatch>

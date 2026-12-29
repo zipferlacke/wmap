@@ -10,8 +10,11 @@
    Diagramme je Dienst, Features (Anfragen je Nutzung), Weiterleitung und Diagramme, keine
    JS-Fehler; Zeitpicker Tag / Woche / Monat → Werte je Tag, Jahr → je Monat, ohne Ausweichen auf gröbere Werte. Der Schlüssel steht in bEnd/keys.php (fehlt er, wird der Teil übersprungen).
 """
+import hashlib
 import json
 import re
+import secrets
+import sqlite3
 import sys
 import time
 import urllib.error
@@ -23,9 +26,22 @@ ROOT = Path(__file__).resolve().parent.parent
 checks = {}
 
 
+admin = None     # Cookie einer Anmeldung als Betreiber
+
+
+def sign_in():
+    """Stehen vertraute Konten in keys.php ('admins'), gilt der Schlüssel nicht: Anmeldung direkt in die lokale Datenbank schreiben"""
+    global admin
+    m = re.search(r"'admins'\s*=>\s*\[\s*(\d+)", (ROOT / 'bEnd/keys.php').read_text(encoding='utf-8'))
+    if m:
+        admin = secrets.token_urlsafe(24)
+        with sqlite3.connect(ROOT / 'bEnd/data/wmap.sqlite', timeout=10) as c:
+            c.execute('INSERT INTO AdminSessions VALUES (?, ?, ?, ?)', (hashlib.sha256(admin.encode()).hexdigest(), int(m[1]), 'Test', int(time.time()) + 600))
+
+
 def get(path):
     try:
-        with urllib.request.urlopen(urllib.request.Request(BASE + path, headers={'Cookie': 'wmap_test=1'}), timeout=60) as r:
+        with urllib.request.urlopen(urllib.request.Request(BASE + path, headers={'Cookie': 'wmap_test=1' + (f'; wmap_admin={admin}' if admin else '')}), timeout=60) as r:
             return r.status, r.read().decode('utf-8', 'replace')
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode('utf-8', 'replace')
@@ -122,6 +138,9 @@ with Browser(420, 900) as b:
         print(f'{keys} ohne Schlüssel – stats.php übersprungen')
     else:
         checks['4. ohne Schlüssel 403'] = get('bEnd/stats.php')[0] == 403
+        sign_in()
+        if admin:
+            b.d.add_cookie({'name': 'wmap_admin', 'value': admin, 'path': '/'})
         b.open(f'bEnd/stats.php?key={m.group(1)}', 4)
         b.js("for (const d of document.querySelectorAll('details')) d.open = true")
         time.sleep(2)

@@ -1514,7 +1514,7 @@ Link, Symbol und Farbe – gespeichert als eigene Ebene (`styled`). Angelegt üb
 - **Aufräumen:** Tabelle `MapShares` (angelegt, Ablauf, zuletzt geöffnet) und `MapViews` (Aufrufe je Tag, drei Monate, ohne
   Adresse). Ab 80 % der Grenze (500 MB, einstellbar) wird vorgemerkt, was am längsten niemand geöffnet hat, 30 Tage später ist es
   weg. Der Ersteller sieht dieselben Zahlen in seiner Karte und kann verlängern.
-- **Übersicht für den Betreiber:** `bEnd/karten.php?key=…` (Schlüssel `stats` in `keys.php`): geteilte Karten und Touren mit Art, Anlagedatum, Aufrufen und Größe,
+- **Übersicht für den Betreiber:** `bEnd/karten.php`: geteilte Karten und Touren mit Art, Anlagedatum, Aufrufen und Größe,
   löschen, Grenze einstellen. Neue PHP-Dateien, die von außen erreichbar sein sollen, in `bEnd/.htaccess` eintragen.
 - **Private Adressen** in Beschreibung und Knöpfen (`js/data/private-links.js`): Heimnetz, IP-Adressen, Namen wie `myfritz.net`
   und der Server, auf dem die Karte liegt. Vor dem Teilen zeigt `askLinks` sie als Liste (Punkt, Adresse; antippen ändert ihn,
@@ -2221,9 +2221,15 @@ In der App schickt `js/core/theme.js` beim Start einer Seite zu
   `mapterhorn` oder das Land wie `de_by`, `fr`).
 - **Veröffentlichen ist sofort öffentlich**, wie bei Komoot. Privat heißt:
   nur für dich, aber auf allen deinen Geräten. Löschen kann jeder nur Eigenes.
-- **Erweiterungen verwalten** (Betreiber): `bEnd/stats.php?key=…`, Abschnitt „Erweiterungen“. Sperren (`status = 'blocked'`)
+- **Erweiterungen verwalten** (Betreiber): `bEnd/stats.php`, Abschnitt „Erweiterungen“. Sperren (`status = 'blocked'`)
   nimmt eine aus dem Katalog; für den Ersteller ist sie dann privat und lässt sich nicht wieder veröffentlichen. Löschen
   entfernt sie ganz. Wer sie schon hinzugefügt hat, behält sie auf dem Gerät.
+- **Geräte ohne Nutzungsstatistik:** `appdata/messages.php` zählt verschiedene Geräte je Tag (`hit:device`, `count_device()`):
+  Prüfwert aus Adresse und Browserkennung mit Zufallswert des Tages, am nächsten Tag gelöscht. `stats.php` rechnet daraus
+  „Alle Nutzer, geschätzt“ hoch. Muss in der Datenschutzerklärung stehen.
+- **Zugang für Betreiber** (`bEnd/admin.php`, für `stats.php` und `karten.php`): Anmeldung mit OpenStreetMap, erlaubt sind die
+  Nutzernummern unter `'admins' => [123456, 234567]` in `bEnd/keys.php`. Wer noch nicht darin steht, sieht nach der Anmeldung
+  seine Nummer. Gilt 12 Stunden; aus der Liste genommen heißt sofort gesperrt. Ohne `admins` gilt der Schlüssel im Link (`?key=…`).
 - **Konto löschen:** `deleteKonto.html` (auch ohne App erreichbar, für den
   Play Store: `https://app.wuefl.de/wmap/deleteKonto.html`; Knopf in den
   Einstellungen). Nicht angemeldet: erst mit OSM anmelden, dann löschen

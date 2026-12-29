@@ -1,6 +1,6 @@
 <?php
 /**
- * Geteilte Karten im Blick: bEnd/karten.php?key=… (derselbe Schlüssel wie stats.php: 'stats' in keys.php).
+ * Geteilte Karten im Blick: bEnd/karten.php, Zugang wie stats.php (admin.php).
  * Zeigt Platz, Zahl und Aufrufe der letzten drei Monate (je Woche), je Eintrag Alter, Ablauf, Größe. Einträge lassen sich löschen, die
  * Grenze für den Speicherplatz einstellen (data/karten.json). Inhalt und Adressen sind verschlüsselt und hier nicht zu sehen.
  */
@@ -8,21 +8,17 @@ declare(strict_types=1);
 require_once(__DIR__."/config.php");
 require_once(__DIR__."/database.php");
 require_once(__DIR__."/api_maps.php");
-header("Cache-Control: no-store");
-header("Referrer-Policy: no-referrer");
-header("X-Robots-Tag: noindex");
-header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'");
-$key = (string)($_POST["key"] ?? $_GET["key"] ?? "");
-$want = (string)(wmap_keys()["stats"] ?? "");
-if ($want === "" || !hash_equals($want, $key)) { http_response_code(403); exit("Kein Zugang"); }
+require_once(__DIR__."/admin.php");
 $db_helper = new DB_Helper();
 if ($db_helper->openDatabase()[0] != 0) { http_response_code(503); exit("Datenbank nicht erreichbar"); }
+$gate = admin_gate($db_helper);
+header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'");
 $rows = fn(string $sql, array $in = []) => $db_helper->execSql($sql, $in, "karten")[1] ?? [];
 
 if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
     if (isset($_POST["mb"])) file_put_contents(MAPS_SETTINGS, json_encode(["max_mb" => max(10, min(100000, (int)$_POST["mb"]))]), LOCK_EX);
     if (preg_match('/^[A-Za-z0-9]{6,20}$/D', (string)($_POST["drop"] ?? ""))) foreach (["MapShares", "Shares"] as $table) $rows("DELETE FROM $table WHERE id = ?", [$_POST["drop"]]);
-    header("Location: karten.php?key=".rawurlencode($key).(isset($_POST["sort"]) ? "&sort=".rawurlencode((string)$_POST["sort"]) : ""), true, 303);
+    header("Location: karten.php?".$gate["query"].(isset($_POST["sort"]) ? "&sort=".rawurlencode((string)$_POST["sort"]) : ""), true, 303);
     exit;
 }
 
@@ -50,7 +46,7 @@ $bars = "";
 foreach ($weeks as $w => $n) $bars .= "<i style=\"height:".max(2, round(100 * $n / $top))."%\" title=\"Woche ab ".date("d.m.", time() - (13 - $w) * 7 * 86400 + 86400).": $n\"></i>";
 $doomed = count(array_filter($list, fn($r) => $r["doomed"]));
 $names = ["last" => "Zuletzt geöffnet", "views" => "Aufrufe", "size" => "Größe", "created" => "Angelegt", "expires" => "Ablauf"];
-$link = fn($k) => "?key=".$h(rawurlencode($key))."&amp;sort=$k";
+$link = fn($k) => "?".($gate["query"] ? $h($gate["query"])."&amp;" : "")."sort=$k";
 $count = fn($n) => (int)$n === 1 ? "1 Aufruf" : (int)$n." Aufrufe";
 ?><!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geteilt – WMap</title>
@@ -70,7 +66,7 @@ li { display: flex; align-items: center; gap: .7rem; padding: .55rem 0; border-t
 form { margin: 0; } button, input { font: inherit; } button { padding: .25rem .7rem; border: 0; border-radius: 99px; background: var(--feld); color: inherit; cursor: pointer; }
 .platz { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; input { width: 6rem; padding: .25rem .5rem; border: 1px solid var(--linie); border-radius: .5rem; background: none; } }
 </style></head><body>
-<p><a href="stats.php?key=<?= $h(rawurlencode($key)) ?>#shared">Zurück zur Statistik</a></p>
+<p><a href="stats.php<?= $gate["query"] ? "?".$h($gate["query"]) : "" ?>#shared">Zurück zur Statistik</a></p>
 <h1>Geteilte Karten und Touren</h1>
 <div class="kacheln">
 <div><strong><?= (int)($byKind["karte"]["n"] ?? 0) ?></strong><small>Karten</small></div>
@@ -90,11 +86,11 @@ foreach ($list as $r): $map = $r["kind"] === "karte"; $tour = !$map && $r["kind"
 <small><?= $count($r["views"]) ?> in 3 Monaten · <?= $mb($r["size"]) ?></small>
 <small>Angelegt <?= $date($r["created"]) ?><?= $r["seen"] ? ", zuletzt geöffnet ".$date(strtotime($r["seen"]." 12:00 UTC")) : "" ?></small>
 <small>Gültig bis <?= $plain($r["expires"]) ?><?= $r["renew"] ? ", verlängert sich" : "" ?></small><?= $r["doomed"] ? "<small class=\"weg\">Wird ".$date($r["doomed"])." gelöscht, wenn sie niemand öffnet</small>" : "" ?></div>
-<form method="post"><input type="hidden" name="key" value="<?= $h($key) ?>"><input type="hidden" name="sort" value="<?= $sort ?>"><button name="drop" value="<?= $h($r["id"]) ?>">Löschen</button></form></li>
+<form method="post"><?= $gate["form"] ?><input type="hidden" name="sort" value="<?= $sort ?>"><button name="drop" value="<?= $h($r["id"]) ?>">Löschen</button></form></li>
 <?php endforeach; ?></ul>
 <?= $list ? "" : "<p><small>Noch nichts geteilt.</small></p>" ?><?= count($list) === 300 ? "<p><small>Nur die ersten 300.</small></p>" : "" ?>
 <p><small>Name, Inhalt und Adresse sind verschlüsselt. Den Schlüssel hat nur, wer den Link hat.</small></p>
 <h2>Speicherplatz für Karten</h2>
-<form method="post" class="platz"><input type="hidden" name="key" value="<?= $h($key) ?>"><input type="number" name="mb" min="10" max="100000" value="<?= round($max / 1048576) ?>" aria-label="Speicherplatz in MB"> MB <button>Speichern</button></form>
+<form method="post" class="platz"><?= $gate["form"] ?><input type="number" name="mb" min="10" max="100000" value="<?= round($max / 1048576) ?>" aria-label="Speicherplatz in MB"> MB <button>Speichern</button></form>
 <p><small>Ab 80 % wird vorgemerkt, was am längsten niemand geöffnet hat. 30 Tage später ist es weg, außer jemand öffnet es.</small></p>
 </body></html>
