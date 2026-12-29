@@ -3056,6 +3056,7 @@
       "search": "Søk:",
       "routing": "Ruteberegning:",
       "heights": "Høyder:",
+      "buildings": "Bygninger:",
       "imprint": "Juridisk informasjon"
     },
     "sharpness": {
@@ -3079,6 +3080,7 @@
   "street": {
     "stop": "Holdeplass {name}",
     "off_road": "Utenfor veiene",
+    "drawn": "Husene er forenklet, fasadene er oppdiktet",
     "share": "Del denne visningen",
     "share_text": "Se her:",
     "close": "Kart",
@@ -4984,6 +4986,9 @@
     },
     "heights": {
       "what": "Høyder"
+    },
+    "buildings": {
+      "what": "3D-bygninger i Tyskland"
     },
     "search": {
       "what": "Søk"

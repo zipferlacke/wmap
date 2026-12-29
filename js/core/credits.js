@@ -3,11 +3,13 @@
  * Einstellungen und das Danke-Banner unten im Dashboard.
  */
 import { t } from './i18n.js';
+import { officialOn, OFFICIAL_CREDIT } from './config.js';
 const CREDITS = [
   { what: t('credits.map_data.what'), name: t('credits.map_data.name'), url: 'https://www.openstreetmap.org/copyright', note: 'ODbL' },
   { what: t('credits.tiles.what'), name: 'OpenFreeMap', url: 'https://openfreemap.org' },
   { what: t('credits.schema.what'), name: 'OpenMapTiles', url: 'https://openmaptiles.org' },
   { what: t('credits.heights.what'), name: 'Mapterhorn', url: 'https://mapterhorn.com' },
+  ...(officialOn ? [{ what: t('credits.buildings.what'), name: OFFICIAL_CREDIT, url: 'https://basemap.de' }] : []),
   { what: t('credits.search.what'), name: 'Photon (komoot)', url: 'https://photon.komoot.io' },
   { what: t('credits.routing.what'), name: t('credits.routing.name'), url: 'https://valhalla.github.io/valhalla/' },
   { what: t('credits.places.what'), list: [['private.coffee', 'https://overpass.private.coffee', ''], ['dresel.systems', 'https://ovp.dresel.systems', ''], ['VK Maps', 'https://maps.mail.ru/osm/tools/overpass/', ''], ['FOSSGIS', 'https://overpass-api.de', '']], note: 'Overpass API' },

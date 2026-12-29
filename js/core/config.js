@@ -11,6 +11,13 @@ export const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 export const TERRAIN_TILES = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp';
 
 /*
+ * Amtliche 3D-Gebäude in Deutschland (map/official.js, basemap.de 3D). Die Lizenz der Beta (Stand 12/2026) erlaubt das
+ * Einbinden in öffentliche Anwendungen „zu Testzwecken“ und Speichern nur zur Laufzeit. `false` schaltet sie überall ab.
+ */
+export const officialOn = true;
+export const OFFICIAL_CREDIT = `© GeoBasis-DE / BKG ${new Date().getFullYear()}`;
+
+/*
  * Bei Listen wechselt services/servers.js selbst zwischen den Servern: weiteren Server einfach dazuschreiben (dieselbe
  * Schnittstelle, Abruf aus dem Browser erlaubt). „wmap:<dienst>“ geht über den WMap-Server (bEnd/proxy.php, dort stehen
  * dessen Server und ggf. der Schlüssel).

@@ -20,6 +20,20 @@ Erst siehst du eine grobe Karte mit größeren Straßen und Ortsnamen, dann alle
 
 ![Karte schneller da, auch bei schlechtem Netz](netz.webp)
 
+### Echte Dächer und Höhen in Deutschland
+
+Nah herangezoomt zeigt die Karte Häuser mit der Dachform und Höhe aus den Daten der Vermessungsämter.
+
+Sie laden nach, sobald das Netz gut ist, und ersetzen die einfachen Klötze, auch auf dem Luftbild und im Umsehen. Im Mobilfunknetz nur, wenn du 3D dort erlaubt hast, denn in Innenstädten sind es einige Megabyte. Die Daten kommen von basemap.de.
+
+### Umsehen mit Fassaden
+
+Im Umsehen haben Häuser jetzt Fenster, Türen und Schaufenster. Sie sind gezeichnet und nicht wie in echt.
+
+Oben im Bild steht deshalb immer ein Hinweis. Garagen und Schuppen bleiben ohne Fenster.
+
+![Umsehen mit Fassaden](umsehen.webp)
+
 ### Luftbilder in 14 weiteren Ländern
 
 Beim Heranzoomen zeigt „Satellit“ jetzt auch in 14 Ländern außerhalb Deutschlands scharfe amtliche Luftbilder.
@@ -108,3 +122,4 @@ Große GeoJSON-Dateien zeigt WMap vollständig, geplante Touren behalten jeden P
 - **Fix 4:** Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie.
 - **Fix 5:** In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.
 - **Fix 6:** War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.
+- **Fix 7:** Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.

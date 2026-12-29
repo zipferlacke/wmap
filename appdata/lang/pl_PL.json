@@ -3178,6 +3178,7 @@
       "search": "Wyszukiwanie:",
       "routing": "Wyznaczanie tras:",
       "heights": "Wysokości:",
+      "buildings": "Budynki:",
       "imprint": "Impressum"
     },
     "sharpness": {
@@ -3201,6 +3202,7 @@
   "street": {
     "stop": "Przystanek {name}",
     "off_road": "Poza drogami",
+    "drawn": "Budynki są uproszczone, elewacje zmyślone",
     "share": "Udostępnij ten widok",
     "share_text": "Zobacz, tutaj:",
     "close": "Mapa",
@@ -5199,6 +5201,9 @@
     },
     "heights": {
       "what": "Wysokości"
+    },
+    "buildings": {
+      "what": "Budynki 3D w Niemczech"
     },
     "search": {
       "what": "Wyszukiwanie"

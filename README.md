@@ -2365,6 +2365,16 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   (`savedFirst`). Angesehene Kacheln gelten auch unter den letzten fünf Ständen der Karte weiter (`planetVersions`); bei
   gutem Netz kommt der heutige Stand fürs nächste Mal nach. Dieselbe Kachel ist nur einmal unterwegs, auch wenn MapLibre
   sie ab Zoom 15 mehrfach anfragt.
+- **Amtliche Gebäude in Deutschland** (`js/map/official.js`, gezeichnet in `js/map/buildings.js`): ab Zoom 16 und im
+  Umsehen Häuser mit Dachform und Höhe aus basemap.de 3D (LoD2), im Umkreis von 300 m, höchstens zwei Kacheln gleichzeitig.
+  Eine Kachel (1 km im Kartenmaß, in Göttingen gut 600 m) hat in der Stadt 1,5 bis 3 MB: nur bei gutem Netz, ohne Datensparen, mobil nur,
+  wer 3D dort erlaubt hat. Häuser der Karte fallen weg, wo amtlich ein Dach steht; neuere bleiben. Bis alles gebaut ist,
+  stehen die alten. **Lizenz:** Es gilt die Beta-Lizenz (basemap.de, Stand 12/2026): Einbinden in öffentliche Anwendungen
+  „zu Testzwecken“, Speichern nur zur Laufzeit – darum `no-store` und nichts offline. Abschalten: `officialOn` in
+  `js/core/config.js`.
+- **Gezeichnete Fassaden** (nur Umsehen, `facade` im Shader von `buildings.js`): Fenster, Türen und Schaufenster entstehen
+  auf der Grafikkarte aus Fensterachsen und Stockwerken je Wand. Sie sind erfunden, das steht im Bild immer dabei
+  (`street.drawn`).
 - **Schlechtes Netz** (`js/sw/tile-queue.js`, `js/map/slow-net.js`): Bei gutem Netz lädt alles gleichzeitig. Kommen die
   Kartenkacheln langsamer als 190 kB/s (gut wieder ab 320), geht es der Reihe nach: eine grobe Kachel (Zoom 12) über den
   ganzen Ausschnitt, dann die feinen, dann die Höhen, zuletzt das Vorladen einer Strecke. Solange bleibt die Karte flach:

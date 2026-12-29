@@ -6,7 +6,7 @@
  *   POIs und Hervorhebungs-Punkte → Hover-Punkt
  * So bleiben Straßennamen über der Route lesbar, Treffer aber obenauf.
  */
-import { STYLE_URL, TERRAIN_TILES } from '../core/config.js';
+import { STYLE_URL, TERRAIN_TILES, officialOn, OFFICIAL_CREDIT } from '../core/config.js';
 import { local } from '../data/store.js';
 import { ask } from '../ui/dialogs.js';
 import { byId } from '../core/categories.js';
@@ -132,6 +132,7 @@ export function createMap(container, {
       `${t('map.attribution.search')} <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>`,
       `${t('map.attribution.routing')} <a href="https://valhalla.github.io/valhalla/" target="_blank" rel="noopener">Valhalla</a> (FOSSGIS)`,
       `${t('map.attribution.heights')} <a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a>`,
+      ...(officialOn ? [`${t('map.attribution.buildings')} <a href="https://basemap.de" target="_blank" rel="noopener">${OFFICIAL_CREDIT}</a>`] : []),
       `© 2026 wuefl · <a href="https://wuefl.de/impressum.html">${t('map.attribution.imprint')}</a>`,
     ],
   }), 'bottom-left');
@@ -195,7 +196,7 @@ export function createMap(container, {
     addLayers(map);
     // 3D-Häuser: normal von MapLibre, auf dem Luftbild und in Street View selbst gezeichnet (map/buildings.js)
     if (map.getLayer('building-3d')) {
-      map.wmapBuildings = mountBuildings(map, { darkMode: () => theme.dark });
+      map.wmapBuildings = mountBuildings(map, { darkMode: () => theme.dark, official: officialOn ? { allowed: bigFiles } : null });
       addEventListener('wmap:theme', () => map.wmapBuildings.rebuild());
     }
     // Eigene Beschriftungen (Treffer, Punkte) haben weiße Ränder – im Dunkeln mit
@@ -272,6 +273,13 @@ export function dataSaver() {
 }
 
 const isCellular = () => conn()?.type === 'cellular';
+
+/** Amtliche Gebäude (map/official.js): je Kachel bis 3 MB – nur bei gutem Netz, mobil nur, wer 3D dort erlaubt hat */
+function bigFiles() {
+  if (dataSaver() || slowNet() || !navigator.onLine) return false;
+  if (!isCellular()) return true;
+  try { return sessionStorage.getItem('wmap.3d.cellular') === 'yes'; } catch { return false; }
+}
 
 let asking = null;
 

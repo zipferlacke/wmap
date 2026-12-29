@@ -1,6 +1,6 @@
 /**
  * Street View: als Mensch auf der Straße stehen und umhergehen – Kamera auf Augenhöhe (1,7 m über dem Gelände),
- * der Boden als Modell aus den Kartendaten (map/street-look.js: Straßen in echter Breite, Gehwege, Rasen), Häuser mit
+ * der Boden als Modell aus den Kartendaten (map/street-look.js: Straßen in echter Breite, Gehwege, Rasen), Häuser mit gezeichneten
  * Fenstern (map/buildings.js).
  *
  *   Rechner   Klick ins Bild fängt die Maus: sie dreht den Blick, gleichzeitig gehen
@@ -26,6 +26,7 @@ import { destination } from '../core/geo.js';
 import { modelLook } from './street-look.js';
 import { streetShops } from './street-shops.js';
 import { t } from '../core/i18n.js';
+import { OFFICIAL_CREDIT } from '../core/config.js';
 
 const EYE = 1.7;                        // Augenhöhe (m)
 const FOV = 60;                         // Blickwinkel senkrecht (Grad)
@@ -163,6 +164,11 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       const g = map.queryTerrainElevation(pos) ?? ground;
       if (moved || Math.abs(g - ground) > 0.02) place(dt);
     }
+    // … und wenn die amtlichen Gebäude dazukommen (Quellenangabe)
+    const official = map.wmapBuildings?.officialCount?.() ?? 0;
+    if (official !== credited) { credited = official; told = 0; }
+    // Straße noch unbekannt (die Kacheln kommen erst): einmal je Sekunde nachsehen
+    if (!road && stamp - told > 1000) told = 0;
     if (moved || !told) paintTop(stamp);
     // Später dazugekommene Symbole (Ampeln, Treffer …) auch aus – sie stünden quer durchs Bild; einmal je Sekunde
     if (stamp - hidAt > 1000) {
@@ -342,7 +348,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
   }
 
   let groundAt = 0;
-  let top = null, told = 0;
+  let top = null, told = 0, credited = 0, road = '', roadAt = null;
   const nameOf = (p) => p['name:de'] ?? p.name_de ?? p.name ?? '';
   function meters(a, b) {
     const k = 111320, kx = k * Math.cos(a[1] * RAD);
@@ -357,7 +363,10 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
   function paintTop(now) {
     if (!top || now - told < 500) return;
     told = now;
-    let road = '', best = 30;
+    let best = 30;
+    // Nah dran zerlegt MapLibre die Kacheln in kleine Stücke, manchen fehlt der Name – dann gilt der letzte noch 40 m weit
+    const was = roadAt && Math.hypot(...meters(pos, roadAt)) < 40 ? road : '';
+    road = '';
     for (const f of map.querySourceFeatures('openmaptiles', { sourceLayer: 'transportation_name' })) {
       const name = nameOf(f.properties);
       if (!name) continue;
@@ -369,10 +378,13 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
         }
       }
     }
+    if (road) roadAt = [...pos]; else road = was;
     // Nur, wo man ist: an einer Haltestelle (bis 15 m) ihr Name, sonst die Straße bzw. der Platz
     const stop = shops?.stopAt(pos);
     const html = stop ? `<b>${t('street.stop', { name: esc(stop) })}</b>` : road ? `<b>${esc(road)}</b>` : `<b>${t('street.off_road')}</b>`;
-    if (top.innerHTML !== html) top.innerHTML = html;
+    // Fenster und Türen sind gezeichnet, nicht aufgenommen – das steht immer dabei
+    const note = `<small>${t('street.drawn')}</small>${credited ? `<small>${OFFICIAL_CREDIT}</small>` : ''}`;
+    if (top.innerHTML !== html + note) top.innerHTML = html + note;
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

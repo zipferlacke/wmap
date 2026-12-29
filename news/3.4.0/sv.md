@@ -20,6 +20,20 @@ Först ser du en grov karta med större vägar och ortnamn, sedan alla vägar oc
 
 ![Kartan visas snabbare, även med dåligt nät](netz.webp)
 
+### Riktiga tak och höjder i Tyskland
+
+På nära håll visar kartan hus med takform och höjd från de tyska lantmäterierna.
+
+De laddas när nätet är bra och ersätter de enkla klossarna, även på flygbilden och i gatuvyn. I mobilnätet bara om du har tillåtit 3D där, för i stadskärnor är det flera megabyte. Uppgifterna kommer från basemap.de.
+
+### Gatuvy med fasader
+
+I gatuvyn har husen nu fönster, dörrar och skyltfönster. De är ritade och stämmer inte med verkligheten.
+
+Därför står det alltid en anmärkning överst i bilden. Garage och skjul har inga fönster.
+
+![Gatuvy med fasader](umsehen.webp)
+
 ### Flygbilder i 14 länder till
 
 När du zoomar in visar ”Satellit” nu även skarpa officiella flygbilder i 14 länder utanför Tyskland.
@@ -108,3 +122,4 @@ WMap visar stora GeoJSON-filer i sin helhet, planerade turer behåller varje pun
 - **Fix 4:** Saknades en enda fil i mappen vid synkroniseringen avbröts allt. Nu hoppas den över, och sidan nämner den.
 - **Fix 5:** I vyn för en inspelad tur låg dess högra kant under kartans knappar på telefonen. Nu finns det plats för dem.
 - **Fix 6:** När lagringsutrymmet var fullt tog WMap bort de äldsta inspelade turerna utan att fråga. Nu frågar det först.
+- **Fix 7:** I gatuvyn saknades takformerna från OpenStreetMap och alla tak var platta.

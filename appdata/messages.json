@@ -16,6 +16,8 @@
             "changes": [
                 "Übersicht der Touren aufgeräumt: Unter „Meine Touren“ stehen oben nur noch Suche, Filter und „+“. Aufgezeichnete Touren sind nach Jahren und Monaten sortiert.",
                 "Karte schneller da, auch bei schlechtem Netz: Was schon auf dem Gerät liegt, erscheint sofort. Bei schlechtem Netz kommt zuerst die flache Karte, alles andere danach.",
+                "Echte Dächer und Höhen in Deutschland: Nah herangezoomt zeigt die Karte Häuser mit der Dachform und Höhe aus den Daten der Vermessungsämter.",
+                "Umsehen mit Fassaden: Im Umsehen haben Häuser jetzt Fenster, Türen und Schaufenster. Sie sind gezeichnet und nicht wie in echt.",
                 "Luftbilder in 14 weiteren Ländern: Beim Heranzoomen zeigt „Satellit“ jetzt auch in 14 Ländern außerhalb Deutschlands scharfe amtliche Luftbilder.",
                 "Satellitenbild nach Jahr: Unter „Ebenen“ wählst du bei „Satellit“ das Jahr, von 2016 bis 2025. „Am schärfsten“ zeigt wie bisher Luftbilder, wo es sie gibt.",
                 "Eigene Karten teilen: Lege eine Karte mit eigenen Punkten an, zum Beispiel für den Dorfflohmarkt, und teile sie als Link oder QR-Code.",
@@ -33,7 +35,8 @@
                 "Fix 3: Orte einer Kategorie und Buslinien ließen sich oft nicht laden, weil die Server ausgelastet waren. Es gibt jetzt einen weiteren Server und einen Zwischenspeicher.",
                 "Fix 4: Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie.",
                 "Fix 5: In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.",
-                "Fix 6: War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher."
+                "Fix 6: War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.",
+                "Fix 7: Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach."
             ]
         },
         {

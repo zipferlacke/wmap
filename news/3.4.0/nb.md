@@ -20,6 +20,20 @@ Først ser du et grovt kart med større veier og stedsnavn, så alle veier og bu
 
 ![Kartet kommer raskere, også med dårlig nett](netz.webp)
 
+### Ekte tak og høyder i Tyskland
+
+Tett på viser kartet hus med takform og høyde fra de tyske oppmålingsmyndighetene.
+
+De lastes når nettet er bra, og erstatter de enkle klossene, også på flyfotoet og i gatevisningen. På mobilnettet bare hvis du har tillatt 3D der, for i bysentre er det flere megabyte. Dataene kommer fra basemap.de.
+
+### Gatevisning med fasader
+
+I gatevisningen har husene nå vinduer, dører og butikkvinduer. De er tegnet og stemmer ikke med virkeligheten.
+
+Derfor står det alltid en merknad øverst i bildet. Garasjer og skur har ingen vinduer.
+
+![Gatevisning med fasader](umsehen.webp)
+
 ### Flybilder i 14 flere land
 
 Når du zoomer inn, viser «Satellitt» nå også skarpe offisielle flybilder i 14 land utenfor Tyskland.
@@ -108,3 +122,4 @@ WMap viser store GeoJSON-filer i sin helhet, planlagte turer beholder hvert punk
 - **Fix 4:** Manglet én enkelt fil i mappen under synkroniseringen, stoppet alt. Nå hoppes den over, og siden nevner den.
 - **Fix 5:** I visningen av en tur som er tatt opp, lå høyre kant under kartets knapper på telefonen. Nå er det plass til dem.
 - **Fix 6:** Når lagringen var full, slettet WMap de eldste turene som var tatt opp, uten å spørre. Nå spør det først.
+- **Fix 7:** I gatevisningen manglet takformene fra OpenStreetMap, og alle tak var flate.

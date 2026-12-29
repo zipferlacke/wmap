@@ -33,7 +33,7 @@ body.flying :is(#search, #sheet, .appnav, .maplibregl-ctrl-top-right, .maplibreg
     position: fixed; z-index: 30;
     left: 50%; top: calc(.75rem + var(--safe-top)); translate: -50% 0;
     display: grid; justify-items: center; gap: .1rem;
-    max-width: calc(100vw - 2rem); padding: .4rem 1rem; border-radius: calc(1rem * var(--round));
+    width: max-content; max-width: calc(100vw - 2rem); padding: .4rem 1rem; border-radius: calc(1rem * var(--round));
     background: rgb(20 24 30 / .55); color: #fff; text-align: center;
     backdrop-filter: blur(6px); pointer-events: none;
     b { font-size: var(--fs-300, 1.05rem); }

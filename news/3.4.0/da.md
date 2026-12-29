@@ -20,6 +20,20 @@ Først ser du et groft kort med større veje og stednavne, så alle veje og buti
 
 ![Kortet er der hurtigere, også med dårligt net](netz.webp)
 
+### Rigtige tage og højder i Tyskland
+
+Tæt på viser kortet huse med tagform og højde fra de tyske opmålingsmyndigheder.
+
+De hentes, når nettet er godt, og erstatter de enkle klodser, også på luftfotoet og i gadevisningen. På mobilnettet kun, hvis du har tilladt 3D der, for i bymidter er det flere megabyte. Dataene kommer fra basemap.de.
+
+### Gadevisning med facader
+
+I gadevisningen har husene nu vinduer, døre og butiksruder. De er tegnet og svarer ikke til virkeligheden.
+
+Derfor står der altid en note øverst i billedet. Garager og skure har ingen vinduer.
+
+![Gadevisning med facader](umsehen.webp)
+
 ### Luftfotos i 14 flere lande
 
 Når du zoomer ind, viser »Satellit« nu også skarpe officielle luftfotos i 14 lande uden for Tyskland.
@@ -108,3 +122,4 @@ WMap viser store GeoJSON-filer i deres helhed, planlagte ture beholder hvert pun
 - **Fix 4:** Manglede en enkelt fil i mappen under synkroniseringen, stoppede det hele. Nu springes den over, og siden nævner den.
 - **Fix 5:** I visningen af en optaget tur lå dens højre kant under kortets knapper på telefonen. Nu er der plads til dem.
 - **Fix 6:** Når lageret var fuldt, slettede WMap de ældste optagede ture uden at spørge. Nu spørger det først.
+- **Fix 7:** I gadevisningen manglede tagformerne fra OpenStreetMap, og alle tage var flade.

@@ -20,6 +20,20 @@ Najpierw widzisz ogólną mapę z większymi drogami i nazwami miejscowości, po
 
 ![Mapa pojawia się szybciej, także przy słabej sieci](netz.webp)
 
+### Prawdziwe dachy i wysokości w Niemczech
+
+Z bliska mapa pokazuje domy z kształtem dachu i wysokością z danych niemieckich urzędów geodezyjnych.
+
+Wczytują się, gdy sieć jest dobra, i zastępują proste bryły, także na zdjęciu lotniczym i w widoku ulicy. W sieci komórkowej tylko, jeśli zezwolono tam na 3D, bo w centrach miast to kilka megabajtów. Dane pochodzą z basemap.de.
+
+### Widok ulicy z elewacjami
+
+W widoku ulicy domy mają teraz okna, drzwi i witryny. Są narysowane i nie odpowiadają rzeczywistości.
+
+Dlatego u góry obrazu zawsze jest o tym informacja. Garaże i szopy pozostają bez okien.
+
+![Widok ulicy z elewacjami](umsehen.webp)
+
 ### Zdjęcia lotnicze w 14 kolejnych krajach
 
 Po przybliżeniu „Satelita” pokazuje teraz ostre urzędowe zdjęcia lotnicze także w 14 krajach poza Niemcami.
@@ -108,3 +122,4 @@ WMap pokazuje duże pliki GeoJSON w całości, planowane trasy zachowują każdy
 - **Fix 4:** Gdy podczas synchronizacji brakowało jednego pliku w folderze, wszystko się przerywało. Teraz jest pomijany, a strona podaje jego nazwę.
 - **Fix 5:** W widoku nagranej trasy jej prawy brzeg był na telefonie zasłonięty przyciskami mapy. Teraz jest tam wolne miejsce.
 - **Fix 6:** Gdy pamięć była pełna, WMap usuwał najstarsze nagrane trasy bez pytania. Teraz najpierw pyta.
+- **Fix 7:** W widoku ulicy brakowało kształtów dachów z OpenStreetMap i wszystkie dachy były płaskie.

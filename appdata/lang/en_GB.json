@@ -3053,6 +3053,7 @@
       "search": "Search:",
       "routing": "Routing:",
       "heights": "Heights:",
+      "buildings": "Buildings:",
       "imprint": "Legal notice"
     },
     "sharpness": {
@@ -3076,6 +3077,7 @@
   "street": {
     "stop": "Stop {name}",
     "off_road": "Away from the roads",
+    "drawn": "Buildings are simplified, façades invented",
     "share": "Share this view",
     "share_text": "Have a look, here:",
     "close": "Map",
@@ -5084,6 +5086,9 @@
     },
     "heights": {
       "what": "Elevation"
+    },
+    "buildings": {
+      "what": "3D buildings in Germany"
     },
     "search": {
       "what": "Search"

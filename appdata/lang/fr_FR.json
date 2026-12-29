@@ -3053,6 +3053,7 @@
       "search": "Recherche :",
       "routing": "Itinéraires :",
       "heights": "Altitudes :",
+      "buildings": "Bâtiments :",
       "imprint": "Mentions légales"
     },
     "sharpness": {
@@ -3076,6 +3077,7 @@
   "street": {
     "stop": "Arrêt {name}",
     "off_road": "Hors des routes",
+    "drawn": "Bâtiments simplifiés, façades inventées",
     "share": "Partager cette vue",
     "share_text": "Regarde, c'est ici :",
     "close": "Carte",
@@ -5113,6 +5115,9 @@
     },
     "heights": {
       "what": "Altitudes"
+    },
+    "buildings": {
+      "what": "Bâtiments 3D en Allemagne"
     },
     "search": {
       "what": "Recherche"

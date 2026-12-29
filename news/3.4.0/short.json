@@ -42,6 +42,46 @@
     },
     {
       "title": {
+        "de": "Echte Dächer und Höhen in Deutschland",
+        "da": "Rigtige tage og højder i Tyskland",
+        "en": "Real roofs and heights in Germany",
+        "fr": "Vrais toits et hauteurs en Allemagne",
+        "nb": "Ekte tak og høyder i Tyskland",
+        "pl": "Prawdziwe dachy i wysokości w Niemczech",
+        "sv": "Riktiga tak och höjder i Tyskland"
+      },
+      "text": {
+        "de": "Nah herangezoomt zeigt die Karte Häuser mit der Dachform und Höhe aus den Daten der Vermessungsämter.",
+        "da": "Tæt på viser kortet huse med tagform og højde fra de tyske opmålingsmyndigheder.",
+        "en": "Zoomed in close, the map shows houses with the roof shape and height from the German survey offices.",
+        "fr": "De près, la carte montre les maisons avec la forme du toit et la hauteur issues des services cadastraux allemands.",
+        "nb": "Tett på viser kartet hus med takform og høyde fra de tyske oppmålingsmyndighetene.",
+        "pl": "Z bliska mapa pokazuje domy z kształtem dachu i wysokością z danych niemieckich urzędów geodezyjnych.",
+        "sv": "På nära håll visar kartan hus med takform och höjd från de tyska lantmäterierna."
+      }
+    },
+    {
+      "title": {
+        "de": "Umsehen mit Fassaden",
+        "da": "Gadevisning med facader",
+        "en": "Look around with façades",
+        "fr": "Vue de rue avec façades",
+        "nb": "Gatevisning med fasader",
+        "pl": "Widok ulicy z elewacjami",
+        "sv": "Gatuvy med fasader"
+      },
+      "text": {
+        "de": "Im Umsehen haben Häuser jetzt Fenster, Türen und Schaufenster. Sie sind gezeichnet und nicht wie in echt.",
+        "da": "I gadevisningen har husene nu vinduer, døre og butiksruder. De er tegnet og svarer ikke til virkeligheden.",
+        "en": "When looking around, houses now have windows, doors and shop windows. They are drawn and do not match reality.",
+        "fr": "Dans la vue de rue, les maisons ont maintenant des fenêtres, des portes et des vitrines. Elles sont dessinées et ne correspondent pas à la réalité.",
+        "nb": "I gatevisningen har husene nå vinduer, dører og butikkvinduer. De er tegnet og stemmer ikke med virkeligheten.",
+        "pl": "W widoku ulicy domy mają teraz okna, drzwi i witryny. Są narysowane i nie odpowiadają rzeczywistości.",
+        "sv": "I gatuvyn har husen nu fönster, dörrar och skyltfönster. De är ritade och stämmer inte med verkligheten."
+      }
+    },
+    {
+      "title": {
         "de": "Luftbilder in 14 weiteren Ländern",
         "da": "Luftfotos i 14 flere lande",
         "en": "Aerial photos in 14 more countries",
@@ -335,6 +375,15 @@
       "nb": "Når lagringen var full, slettet WMap de eldste turene som var tatt opp, uten å spørre. Nå spør det først.",
       "pl": "Gdy pamięć była pełna, WMap usuwał najstarsze nagrane trasy bez pytania. Teraz najpierw pyta.",
       "sv": "När lagringsutrymmet var fullt tog WMap bort de äldsta inspelade turerna utan att fråga. Nu frågar det först."
+    },
+    {
+      "de": "Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.",
+      "da": "I gadevisningen manglede tagformerne fra OpenStreetMap, og alle tage var flade.",
+      "en": "When looking around, roof shapes from OpenStreetMap were missing and all roofs were flat.",
+      "fr": "Dans la vue de rue, les formes de toit d’OpenStreetMap manquaient et tous les toits étaient plats.",
+      "nb": "I gatevisningen manglet takformene fra OpenStreetMap, og alle tak var flate.",
+      "pl": "W widoku ulicy brakowało kształtów dachów z OpenStreetMap i wszystkie dachy były płaskie.",
+      "sv": "I gatuvyn saknades takformerna från OpenStreetMap och alla tak var platta."
     }
   ]
 }

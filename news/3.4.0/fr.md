@@ -20,6 +20,20 @@ Tu vois d’abord une carte grossière avec les grandes routes et les noms de li
 
 ![La carte s’affiche plus vite, même avec un mauvais réseau](netz.webp)
 
+### Vrais toits et hauteurs en Allemagne
+
+De près, la carte montre les maisons avec la forme du toit et la hauteur issues des services cadastraux allemands.
+
+Elles se chargent dès que le réseau est bon et remplacent les simples blocs, aussi sur les photos aériennes et dans la vue de rue. En réseau mobile, seulement si tu y as autorisé la 3D, car un centre-ville représente plusieurs mégaoctets. Les données viennent de basemap.de.
+
+### Vue de rue avec façades
+
+Dans la vue de rue, les maisons ont maintenant des fenêtres, des portes et des vitrines. Elles sont dessinées et ne correspondent pas à la réalité.
+
+Une note en haut de l’image le rappelle toujours. Les garages et les abris restent sans fenêtres.
+
+![Vue de rue avec façades](umsehen.webp)
+
 ### Photos aériennes dans 14 autres pays
 
 En zoomant, « Satellite » montre maintenant aussi des photos aériennes officielles nettes dans 14 pays hors d’Allemagne.
@@ -108,3 +122,4 @@ WMap affiche les gros fichiers GeoJSON en entier, les parcours planifiés garden
 - **Fix 4:** S’il manquait un seul fichier du dossier pendant la synchronisation, tout s’arrêtait. Il est maintenant ignoré, et la page l’indique.
 - **Fix 5:** Dans la vue d’un parcours enregistré, son bord droit se trouvait sous les boutons de la carte sur téléphone. Il y a maintenant de la place.
 - **Fix 6:** Quand le stockage était plein, WMap supprimait les plus anciens parcours enregistrés sans demander. Il demande maintenant d’abord.
+- **Fix 7:** Dans la vue de rue, les formes de toit d’OpenStreetMap manquaient et tous les toits étaient plats.

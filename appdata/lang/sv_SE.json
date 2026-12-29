@@ -3053,6 +3053,7 @@
       "search": "Sök:",
       "routing": "Routing:",
       "heights": "Höjder:",
+      "buildings": "Byggnader:",
       "imprint": "Impressum"
     },
     "sharpness": {
@@ -3076,6 +3077,7 @@
   "street": {
     "stop": "Hållplats {name}",
     "off_road": "Utanför vägarna",
+    "drawn": "Husen är förenklade, fasaderna påhittade",
     "share": "Dela den här vyn",
     "share_text": "Kolla, här:",
     "close": "Karta",
@@ -5013,6 +5015,9 @@
     },
     "heights": {
       "what": "Höjder"
+    },
+    "buildings": {
+      "what": "3D-byggnader i Tyskland"
     },
     "search": {
       "what": "Sök"

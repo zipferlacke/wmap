@@ -20,6 +20,20 @@ First you see a rough map with larger roads and place names, then all roads and 
 
 ![Map appears faster, even on a poor connection](netz.webp)
 
+### Real roofs and heights in Germany
+
+Zoomed in close, the map shows houses with the roof shape and height from the German survey offices.
+
+They load once the connection is good and replace the plain blocks, also on aerial photos and when looking around. On mobile data only if you allowed 3D there, as city centres take several megabytes. The data comes from basemap.de.
+
+### Look around with façades
+
+When looking around, houses now have windows, doors and shop windows. They are drawn and do not match reality.
+
+A note at the top of the view always says so. Garages and sheds stay without windows.
+
+![Look around with façades](umsehen.webp)
+
 ### Aerial photos in 14 more countries
 
 When you zoom in, “Satellite” now also shows sharp official aerial photos in 14 countries outside Germany.
@@ -108,3 +122,4 @@ WMap shows large GeoJSON files completely, planned tours keep every point, and t
 - **Fix 4:** If a single file in the folder was missing during sync, everything stopped. It is now skipped, and the page names it.
 - **Fix 5:** In the view of a recorded tour, its right edge was hidden under the map buttons on phones. There is now room for them.
 - **Fix 6:** When storage was full, WMap deleted the oldest recorded tours without asking. It now asks first.
+- **Fix 7:** When looking around, roof shapes from OpenStreetMap were missing and all roofs were flat.
