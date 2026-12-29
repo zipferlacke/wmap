@@ -337,6 +337,7 @@ with sync_playwright() as p:
     check('7. Ohne feine Bilder keine Abfrage der Abdeckung', not any('.mvt' in u for u in asked), [u for u in asked if '.mvt' in u][:2])
     g.evaluate("localStorage.setItem('wmap.stats.asked', '1'); localStorage.removeItem('wmap.usage')")
     for name, lon, by, mh in (('ganz', 11.5, False, True), ('Rand', 11.6, True, True), ('ohne', 11.72, True, False)):
+        g.wait_for_timeout(2000)     # Kacheln des vorigen Ausschnitts sind sonst noch unterwegs
         asked.clear()
         g.evaluate(f"{M}.jumpTo({{ center: [{lon}, 48.14], zoom: 16 }})")
         g.wait_for_timeout(5000)

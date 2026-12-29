@@ -125,6 +125,8 @@ export async function runCategory(cat, placeText = null, { bounds = null, label 
     await instant;
     if (!current_()) return;
     // Overpass ausgefallen: die Treffer aus den Kacheln bleiben stehen
+    // Ohne Treffer bleibt die Liste leer, die Chips (offen, privat, „Nur freie“) stehen trotzdem da
+    if (!fromTiles.length) show([], [], true);
     // Mit Treffern aus den Kacheln still bleiben – nur fehlende Flächen erwähnen
     $('.cat-sub', view).textContent = !fromTiles.length ? t('category.failed', { error: err.message })
       : `${t('category.found', { n: fromTiles.length, area: area.label })}${cat.kind === 'point' ? '' : ` · ${t('category.no_shapes')}`}`;

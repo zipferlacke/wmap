@@ -1,6 +1,6 @@
 {
 "version": "3.4.0",
-"build": "f767b4d6fb",
+"build": "6085f0d0be",
 "files": {
 "./": "42a409670bab",
 "appdata/manifest.json": "cedeec05da74",
@@ -49,7 +49,7 @@
 "index.html": "42a409670bab",
 "js/app.js": "0834e73c8f65",
 "js/app/ask-along.js": "b941ec93d987",
-"js/app/category.js": "ee7ee610783c",
+"js/app/category.js": "2fac60331be5",
 "js/app/charging.js": "1088e44b27dd",
 "js/app/core.js": "a6abc60dde82",
 "js/app/drive-target.js": "69b4d0f0ba15",
