@@ -92,3 +92,4 @@ Den nye kontakt »3D-bygninger« under »Lag« gør kortet helt fladt, også på
 - **Fix 2:** Kom der en tur til under synkroniseringen, hoppede listen, og år blev foldet ud eller ind.
 - **Fix 3:** Steder i en kategori og buslinjer kunne ofte ikke hentes, fordi serverne var overbelastede. Der er nu endnu en server og et mellemlager.
 - **Fix 4:** Manglede en enkelt fil i mappen under synkroniseringen, stoppede det hele. Nu springes den over, og siden nævner den.
+- **Fix 5:** I visningen af en optaget tur lå dens højre kant under kortets knapper på telefonen. Nu er der plads til dem.

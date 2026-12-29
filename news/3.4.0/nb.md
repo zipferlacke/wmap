@@ -92,3 +92,4 @@ Den nye bryteren «3D-bygninger» under «Lag» gjør kartet helt flatt, også p
 - **Fix 2:** Kom det en tur til under synkroniseringen, hoppet listen, og år ble åpnet eller lukket.
 - **Fix 3:** Steder i en kategori og busslinjer lot seg ofte ikke laste fordi serverne var overbelastet. Nå finnes det en server til og et mellomlager.
 - **Fix 4:** Manglet én enkelt fil i mappen under synkroniseringen, stoppet alt. Nå hoppes den over, og siden nevner den.
+- **Fix 5:** I visningen av en tur som er tatt opp, lå høyre kant under kartets knapper på telefonen. Nå er det plass til dem.

@@ -92,3 +92,4 @@ The new “3D buildings” switch under “Layers” makes the map completely fl
 - **Fix 2:** When a tour was added during syncing, the list jumped and years opened or closed.
 - **Fix 3:** Places in a category and bus lines often failed to load because the servers were busy. There is now another server and a cache.
 - **Fix 4:** If a single file in the folder was missing during sync, everything stopped. It is now skipped, and the page names it.
+- **Fix 5:** In the view of a recorded tour, its right edge was hidden under the map buttons on phones. There is now room for them.

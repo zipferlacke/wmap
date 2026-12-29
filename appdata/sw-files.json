@@ -1,10 +1,10 @@
 {
 "version": "3.4.0",
-"build": "9955c7ac2a",
+"build": "e479ce1ae8",
 "files": {
 "./": "42a409670bab",
 "appdata/manifest.json": "cedeec05da74",
-"appdata/messages.json": "73f1da327154",
+"appdata/messages.json": "20a9ab572bf5",
 "appdata/logo.svg": "bd475bfadfaf",
 "appdata/logo.png": "bc2bea7b17c6",
 "appdata/wmap-192.png": "845dc439d29c",
@@ -243,7 +243,7 @@
 "js/ui/icon-picker.js": "573d5c00a852",
 "js/ui/import-ask.js": "8edf65e78788",
 "js/ui/layer-menu.js": "aaa3af93fecf",
-"js/ui/map-page.js": "97327e401c1c",
+"js/ui/map-page.js": "15f7804c1c13",
 "js/ui/merge-ask.js": "2e2ed7db769e",
 "js/ui/news.js": "b0ff5303084f",
 "js/ui/open-link.js": "9c7e86cdd914",

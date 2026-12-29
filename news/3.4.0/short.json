@@ -277,6 +277,15 @@
       "nb": "Manglet én enkelt fil i mappen under synkroniseringen, stoppet alt. Nå hoppes den over, og siden nevner den.",
       "pl": "Gdy podczas synchronizacji brakowało jednego pliku w folderze, wszystko się przerywało. Teraz jest pomijany, a strona podaje jego nazwę.",
       "sv": "Saknades en enda fil i mappen vid synkroniseringen avbröts allt. Nu hoppas den över, och sidan nämner den."
+    },
+    {
+      "de": "In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.",
+      "da": "I visningen af en optaget tur lå dens højre kant under kortets knapper på telefonen. Nu er der plads til dem.",
+      "en": "In the view of a recorded tour, its right edge was hidden under the map buttons on phones. There is now room for them.",
+      "fr": "Dans la vue d’un parcours enregistré, son bord droit se trouvait sous les boutons de la carte sur téléphone. Il y a maintenant de la place.",
+      "nb": "I visningen av en tur som er tatt opp, lå høyre kant under kartets knapper på telefonen. Nå er det plass til dem.",
+      "pl": "W widoku nagranej trasy jej prawy brzeg był na telefonie zasłonięty przyciskami mapy. Teraz jest tam wolne miejsce.",
+      "sv": "I vyn för en inspelad tur låg dess högra kant under kartans knappar på telefonen. Nu finns det plats för dem."
     }
   ]
 }

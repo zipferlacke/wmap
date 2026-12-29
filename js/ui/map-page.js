@@ -76,11 +76,13 @@ export function mapPage(src, { map, title = '', onFit = () => {}, key = 'wmap.pa
     pressBack() { if (!backTo) return false; backTo(); return true; },
     open() { if (side.collapsed) side.collapse(false); },
     collapse: (on) => side.collapse(on),
-    /** Freier Kartenausschnitt neben bzw. über dem Panel */
+    /** Freier Kartenausschnitt neben bzw. über dem Panel, rechts immer mit Platz für die Knöpfe der Karte */
     padding() {
       const r = panel.open && !side.collapsed ? panel.getBoundingClientRect() : null;
-      if (!r) return { top: 60, bottom: mobile() ? 60 : 30, left: mobile() ? 20 : 50, right: 60 };
-      return mobile() ? { top: 60, bottom: r.height + 20, left: 20, right: 20 } : { top: 40, bottom: 40, left: r.width + 40, right: 60 };
+      const box = map.getContainer().getBoundingClientRect(), bar = map.getContainer().querySelector('.maplibregl-ctrl-top-right .maplibregl-ctrl');
+      const right = Math.max(60, bar?.offsetWidth ? box.right - bar.getBoundingClientRect().left + 14 : 0);
+      if (!r) return { top: 60, bottom: mobile() ? 60 : 30, left: mobile() ? 20 : 50, right };
+      return mobile() ? { top: 60, bottom: r.height + 20, left: 20, right } : { top: 40, bottom: 40, left: r.width + 40, right };
     },
     /** Der Dialog selbst */
     panel,

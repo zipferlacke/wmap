@@ -92,3 +92,4 @@ Le nouveau réglage « Bâtiments 3D » dans « Couches » rend la carte toute p
 - **Fix 2:** Quand un parcours arrivait pendant la synchronisation, la liste sautait et des années s’ouvraient ou se fermaient.
 - **Fix 3:** Les lieux d’une catégorie et les lignes de bus ne se chargeaient souvent pas, car les serveurs étaient saturés. Un serveur et un cache s’y ajoutent.
 - **Fix 4:** S’il manquait un seul fichier du dossier pendant la synchronisation, tout s’arrêtait. Il est maintenant ignoré, et la page l’indique.
+- **Fix 5:** Dans la vue d’un parcours enregistré, son bord droit se trouvait sous les boutons de la carte sur téléphone. Il y a maintenant de la place.

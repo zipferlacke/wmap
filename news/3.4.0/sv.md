@@ -92,3 +92,4 @@ Den nya knappen ”3D-byggnader” under ”Lager” gör kartan helt platt, äv
 - **Fix 2:** När en tur tillkom under synkningen hoppade listan, och år öppnades eller stängdes.
 - **Fix 3:** Platser i en kategori och busslinjer gick ofta inte att ladda eftersom servrarna var överbelastade. Nu finns ytterligare en server och en cache.
 - **Fix 4:** Saknades en enda fil i mappen vid synkroniseringen avbröts allt. Nu hoppas den över, och sidan nämner den.
+- **Fix 5:** I vyn för en inspelad tur låg dess högra kant under kartans knappar på telefonen. Nu finns det plats för dem.

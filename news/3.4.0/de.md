@@ -92,3 +92,4 @@ Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flac
 - **Fix 2:** Kam beim Abgleich eine Tour dazu, sprang die Liste und Jahre klappten auf oder zu.
 - **Fix 3:** Orte einer Kategorie und Buslinien ließen sich oft nicht laden, weil die Server ausgelastet waren. Es gibt jetzt einen weiteren Server und einen Zwischenspeicher.
 - **Fix 4:** Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie.
+- **Fix 5:** In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.

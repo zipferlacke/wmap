@@ -92,3 +92,4 @@ Nowy przełącznik „Budynki 3D” w „Warstwy” sprawia, że mapa jest całk
 - **Fix 2:** Gdy podczas synchronizacji dochodziła trasa, lista przeskakiwała, a lata rozwijały się lub zwijały.
 - **Fix 3:** Miejsca z kategorii i linie autobusowe często się nie wczytywały, bo serwery były przeciążone. Doszedł kolejny serwer i pamięć podręczna.
 - **Fix 4:** Gdy podczas synchronizacji brakowało jednego pliku w folderze, wszystko się przerywało. Teraz jest pomijany, a strona podaje jego nazwę.
+- **Fix 5:** W widoku nagranej trasy jej prawy brzeg był na telefonie zasłonięty przyciskami mapy. Teraz jest tam wolne miejsce.
