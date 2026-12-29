@@ -1,6 +1,6 @@
 # WMap 3.4.0
 
-This version tidies up “My tours”, shows sharp aerial images in 14 more countries and lets you create and share your own maps. It also brings themes, a direct route to your cloud and extensions you can build yourself.
+This version tidies up “My tours”, shows sharp aerial images in 14 more countries and lets you create and share your own maps. It also brings themes, a direct route to your cloud and extensions you can build yourself. The map also appears faster, and houses in Germany have their real roofs.
 
 ## What’s new
 

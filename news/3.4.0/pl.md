@@ -1,6 +1,6 @@
 # WMap 3.4.0
 
-Ta wersja porządkuje „Moje trasy”, pokazuje ostre zdjęcia lotnicze w 14 kolejnych krajach i pozwala tworzyć i udostępniać własne mapy. Do tego motywy, bezpośrednie połączenie z twoją chmurą i rozszerzenia, które zbudujesz samodzielnie.
+Ta wersja porządkuje „Moje trasy”, pokazuje ostre zdjęcia lotnicze w 14 kolejnych krajach i pozwala tworzyć i udostępniać własne mapy. Do tego motywy, bezpośrednie połączenie z twoją chmurą i rozszerzenia, które zbudujesz samodzielnie. Mapa pojawia się też szybciej, a domy w Niemczech mają swoje prawdziwe dachy.
 
 ## Nowości
 

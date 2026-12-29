@@ -1,6 +1,6 @@
 # WMap 3.4.0
 
-Den här versionen städar upp ”Mina turer”, visar skarpa flygbilder i 14 länder till och låter dig skapa och dela egna kartor. Dessutom kommer teman, en direkt väg till ditt moln och tillägg som du kan bygga själv.
+Den här versionen städar upp ”Mina turer”, visar skarpa flygbilder i 14 länder till och låter dig skapa och dela egna kartor. Dessutom kommer teman, en direkt väg till ditt moln och tillägg som du kan bygga själv. Kartan visas också snabbare, och i Tyskland har husen sina riktiga tak.
 
 ## Nyheter
 

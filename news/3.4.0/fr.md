@@ -1,6 +1,6 @@
 # WMap 3.4.0
 
-Cette version met de l’ordre dans « Mes parcours », montre des photos aériennes nettes dans 14 autres pays et te permet de créer et de partager tes propres cartes. S’y ajoutent des thèmes, un accès direct à ton cloud et des extensions que tu peux créer toi-même.
+Cette version met de l’ordre dans « Mes parcours », montre des photos aériennes nettes dans 14 autres pays et te permet de créer et de partager tes propres cartes. S’y ajoutent des thèmes, un accès direct à ton cloud et des extensions que tu peux créer toi-même. La carte s’affiche aussi plus vite, et en Allemagne les maisons ont leurs vrais toits.
 
 ## Nouveautés
 

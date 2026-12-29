@@ -1,6 +1,6 @@
 # WMap 3.4.0
 
-Denne version rydder op i „Mine ture“, viser skarpe luftfotos i 14 lande mere og lader dig lave og dele dine egne kort. Dertil kommer temaer, en direkte vej til din cloud og udvidelser, du selv kan bygge.
+Denne version rydder op i „Mine ture“, viser skarpe luftfotos i 14 lande mere og lader dig lave og dele dine egne kort. Dertil kommer temaer, en direkte vej til din cloud og udvidelser, du selv kan bygge. Kortet er der også hurtigere, og i Tyskland har husene deres rigtige tage.
 
 ## Nyheder
 

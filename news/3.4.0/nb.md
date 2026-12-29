@@ -1,6 +1,6 @@
 # WMap 3.4.0
 
-Denne versjonen rydder opp i «Mine turer», viser skarpe flyfoto i 14 land til og lar deg lage og dele dine egne kart. I tillegg kommer temaer, en direkte vei til skyen din og utvidelser du kan bygge selv.
+Denne versjonen rydder opp i «Mine turer», viser skarpe flyfoto i 14 land til og lar deg lage og dele dine egne kart. I tillegg kommer temaer, en direkte vei til skyen din og utvidelser du kan bygge selv. Kartet kommer også raskere, og i Tyskland har husene sine ekte tak.
 
 ## Nyheter
 

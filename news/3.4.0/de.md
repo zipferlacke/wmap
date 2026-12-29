@@ -1,6 +1,6 @@
 # WMap 3.4.0
 
-Diese Version räumt „Meine Touren“ auf, zeigt in 14 weiteren Ländern scharfe Luftbilder und lässt dich eigene Karten anlegen und teilen. Dazu kommen Themes, ein direkter Weg zu deiner Cloud und Erweiterungen, die du selbst bauen kannst.
+Diese Version räumt „Meine Touren“ auf, zeigt in 14 weiteren Ländern scharfe Luftbilder und lässt dich eigene Karten anlegen und teilen. Dazu kommen Themes, ein direkter Weg zu deiner Cloud und Erweiterungen, die du selbst bauen kannst. Außerdem ist die Karte schneller da, und in Deutschland haben Häuser ihre echten Dächer.
 
 ## Neuerungen
 
