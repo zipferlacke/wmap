@@ -715,7 +715,10 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 - **Wandern & Rad** (Schwerpunkt): große Straßen (Autobahn bis Kreisstraße)
   treten auf 40 % zurück, die Wanderwege von Waymarked Trails liegen darüber,
   das Relief wird kräftiger.
-- **Ebenen:** Relief (Schummerung), Wanderwege, Radwege, Mountainbike.
+- **Ebenen:** Relief (Schummerung), Wanderwege, Radwege, Mountainbike, Skipisten & Loipen (alles Waymarked Trails).
+- **Bahnstrecken** (`js/map/rail-lines.js`): hebt die Gleise der Grundkarte hervor, eine Farbe je Art, Tunnel gestrichelt.
+  Aus den ohnehin geladenen Kacheln, ohne weiteren Dienst. OpenRailwayMap hätte Strom, Tempo und Signale, erlaubt aber
+  nur kleine Anwendungen und keine Massenabrufe.
 - **Eigene Ebenen & Plugins:** jede eigene Ebene und jedes geholte Plugin mit
   Schalter „auf der Karte“. Darunter nur ein Knopf **Verwalten** → Plugin-
   Seite: Plugins holen, eigene Quelle (Kacheln, WMS, GeoJSON – auf Wunsch mit

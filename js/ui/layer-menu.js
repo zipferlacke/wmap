@@ -8,7 +8,8 @@
  *   3D-Gebäude   aus: nur das flache Bild
  *   Schwerpunkt  Wandern & Rad: große Straßen treten zurück, Wanderwege und
  *                Relief treten hervor
- *   Ebenen       Relief, Sperrungen & Baustellen (app/roads-layer.js), Wander-, Rad- und MTB-Wege (Waymarked Trails)
+ *   Ebenen       Relief, Sperrungen & Baustellen (app/roads-layer.js), Wander-, Rad- und MTB-Wege, Pisten und Loipen
+ *                (Waymarked Trails), Bahnstrecken (map/rail-lines.js)
  *   Eigene       eigene Ebenen und Plugins (IndexedDB, map/layers.js) an/aus –
  *                alles Weitere (holen, eigene Quelle, Deckkraft) unter
  *                „Verwalten“ auf der Plugins-Seite
@@ -20,11 +21,12 @@ import { local } from '../data/store.js';
 import { firstRoadLayer, RELIEF, RELIEF_FOCUS } from '../map/map.js';
 import { layers as ownLayers, showLayer, hideLayer } from '../map/layers.js';
 import { aerialSources, aerialProtocol, state as stateLayer } from '../map/aerial.js';
+import { showRails, RAIL_KINDS } from '../map/rail-lines.js';
 import { esc } from '../core/geo.js';
 import { t } from '../core/i18n.js';
 
 const KEY = 'wmap.layers';
-const DEFAULT = { base: 'map', focus: false, relief: true, hiking: false, cycling: false, mtb: false, roads: false, houses: true, year: '' };
+const DEFAULT = { base: 'map', focus: false, relief: true, hiking: false, cycling: false, mtb: false, slopes: false, rails: false, roads: false, houses: true, year: '' };
 
 /** Jahresbilder von EOX (nicht gewerblich) – nur, wenn jemand ein Jahr wählt */
 const YEARS = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2016];
@@ -69,6 +71,7 @@ const TRAILS = {
   hiking: { label: t('layers_menu.trails.hiking'), icon: 'hiking', url: 'hiking' },
   cycling: { label: t('layers_menu.trails.cycling'), icon: 'directions_bike', url: 'cycling' },
   mtb: { label: t('layers_menu.trails.mtb'), icon: 'landscape', url: 'mtb' },
+  slopes: { label: t('layers_menu.trails.slopes'), icon: 'downhill_skiing', url: 'slopes', hint: t('layers_menu.trails.slopes_hint') },
 };
 const trailTiles = (x) => `https://tile.waymarkedtrails.org/${x.url}/{z}/{x}/{y}.png`;
 const WMT_ATTR = t('layers_menu.attribution.trails');
@@ -150,7 +153,9 @@ export function mountLayerMenu(map, { toast = () => {} } = {}) {
   // Sperrungen und Baustellen zeichnet app/roads-layer.js
   const applyRoads = () => dispatchEvent(new CustomEvent('wmap:roads', { detail: state.roads }));
 
-  function applyAll() { applyBase(); applyTrails(); applyFocus(); applyRoads(); }
+  const applyRails = () => showRails(map, state.rails, appLayer());
+
+  function applyAll() { applyBase(); applyTrails(); applyRails(); applyFocus(); applyRoads(); }
 
   /* ── Knopf und Menü ───────────────────────────────────────────────────── */
 
@@ -202,7 +207,8 @@ export function mountLayerMenu(map, { toast = () => {} } = {}) {
       <h4>${t('layers_menu.title')}</h4>
       ${check('relief', state.relief || state.focus, 'terrain', t('layers_menu.relief.title'), t('layers_menu.relief.hint'))}
       ${check('roads', state.roads, 'block', t('layers_menu.roads.title'), t('layers_menu.roads.hint'))}
-      ${Object.entries(TRAILS).map(([k, trail]) => check(k, state[k] || (state.focus && k === 'hiking'), trail.icon, trail.label, t('layers_menu.trails.hint'))).join('')}
+      ${Object.entries(TRAILS).map(([k, trail]) => check(k, state[k] || (state.focus && k === 'hiking'), trail.icon, trail.label, trail.hint ?? t('layers_menu.trails.hint'))).join('')}
+      ${check('rails', state.rails, 'train', t('layers_menu.rails.title'), `<span class="rail-kinds">${RAIL_KINDS.map((k) => `<span><i style="--c:${k.color}"></i>${t(`layers_menu.rails.${k.key}`)}</span>`).join(' ')}</span>`)}
       <h4>${t('layers_menu.own.title')}</h4>
       ${own.length ? own.map((l) => check(`own:${l.id}`, l.onMain && l.visible, l.raster ? 'grid_on' : 'scatter_plot', esc(l.name),
         esc(l.source?.kind === 'plugin' ? t('layers_menu.own.plugin_by', { operator: l.source.operator ?? '?' }) : l.raster?.auth ? t('layers_menu.own.private') : l.raster ? t('layers_menu.own.tiles') : t('layers_menu.own.objects', { count: l.count ?? '' })))).join('')

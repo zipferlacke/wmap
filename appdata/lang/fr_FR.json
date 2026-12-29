@@ -926,7 +926,10 @@
         "name": "VTT",
         "text": "Parcours de VTT balisés."
       },
-      "description": "{text} Données d'OpenStreetMap, dessinées par waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Données d'OpenStreetMap, dessinées par waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Pistes par difficulté, ski de fond, ski de randonnée, luge et raquettes."
+      }
     },
     "source": {
       "self": "toi-même",
@@ -5137,7 +5140,9 @@
       "hiking": "Sentiers de randonnée",
       "cycling": "Pistes cyclables",
       "mtb": "VTT",
-      "hint": "itinéraires balisés, Waymarked Trails"
+      "hint": "itinéraires balisés, Waymarked Trails",
+      "slopes": "Pistes de ski et de fond",
+      "slopes_hint": "aussi ski de randonnée et luge, Waymarked Trails"
     },
     "title": "Couches",
     "base": {
@@ -5175,6 +5180,13 @@
     "houses": {
       "title": "Bâtiments 3D",
       "hint": "Désactivé : image plate uniquement"
+    },
+    "rails": {
+      "title": "Voies ferrées",
+      "train": "Train",
+      "narrow": "Voie étroite",
+      "metro": "Métro",
+      "tram": "Tram"
     }
   },
   "news": {

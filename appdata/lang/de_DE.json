@@ -926,7 +926,10 @@
         "name": "Mountainbike",
         "text": "Ausgeschilderte Mountainbike-Strecken."
       },
-      "description": "{text} Daten aus OpenStreetMap, gezeichnet von waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Daten aus OpenStreetMap, gezeichnet von waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Pisten nach Schwierigkeit, Loipen, Skitouren, Rodelbahnen und Schneeschuhwege."
+      }
     },
     "source": {
       "self": "du selbst",
@@ -5039,7 +5042,9 @@
       "hiking": "Wanderwege",
       "cycling": "Radwege",
       "mtb": "Mountainbike",
-      "hint": "markierte Routen, Waymarked Trails"
+      "hint": "markierte Routen, Waymarked Trails",
+      "slopes": "Skipisten & Loipen",
+      "slopes_hint": "auch Skitouren und Rodelbahnen, Waymarked Trails"
     },
     "title": "Ebenen",
     "base": {
@@ -5077,6 +5082,13 @@
     "houses": {
       "title": "3D-Gebäude",
       "hint": "Aus: nur das flache Bild"
+    },
+    "rails": {
+      "title": "Bahnstrecken",
+      "train": "Bahn",
+      "narrow": "Schmalspur",
+      "metro": "U-/Stadtbahn",
+      "tram": "Tram"
     }
   },
   "news": {

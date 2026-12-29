@@ -926,7 +926,10 @@
         "name": "Mountain bike",
         "text": "Signposted mountain bike trails."
       },
-      "description": "{text} Data from OpenStreetMap, drawn by waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Data from OpenStreetMap, drawn by waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Slopes by difficulty, cross-country trails, ski tours, sledging runs and snowshoe trails."
+      }
     },
     "source": {
       "self": "you yourself",
@@ -5108,7 +5111,9 @@
       "hiking": "Hiking trails",
       "cycling": "Cycle routes",
       "mtb": "Mountain biking",
-      "hint": "waymarked routes, Waymarked Trails"
+      "hint": "waymarked routes, Waymarked Trails",
+      "slopes": "Ski slopes & trails",
+      "slopes_hint": "also ski tours and sledging runs, Waymarked Trails"
     },
     "title": "Layers",
     "base": {
@@ -5146,6 +5151,13 @@
     "houses": {
       "title": "3D buildings",
       "hint": "Off: just the flat image"
+    },
+    "rails": {
+      "title": "Railway lines",
+      "train": "Rail",
+      "narrow": "Narrow gauge",
+      "metro": "Metro",
+      "tram": "Tram"
     }
   },
   "news": {

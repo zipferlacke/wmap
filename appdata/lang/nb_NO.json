@@ -929,7 +929,10 @@
         "name": "Terrengsykkel",
         "text": "Skiltede terrengsykkelruter."
       },
-      "description": "{text} Data fra OpenStreetMap, tegnet av waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Data fra OpenStreetMap, tegnet av waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Bakker etter vanskelighet, langrenn, skiturer, akebakker og truger."
+      }
     },
     "source": {
       "self": "deg selv",
@@ -5008,7 +5011,9 @@
       "hiking": "Turstier",
       "cycling": "Sykkelruter",
       "mtb": "Terrengsykkel",
-      "hint": "merkede ruter, Waymarked Trails"
+      "hint": "merkede ruter, Waymarked Trails",
+      "slopes": "Skibakker & løyper",
+      "slopes_hint": "også skiturer og akebakker, Waymarked Trails"
     },
     "title": "Lag",
     "base": {
@@ -5046,6 +5051,13 @@
     "houses": {
       "title": "3D-bygninger",
       "hint": "Av: bare det flate bildet"
+    },
+    "rails": {
+      "title": "Jernbaner",
+      "train": "Tog",
+      "narrow": "Smalspor",
+      "metro": "T-bane",
+      "tram": "Trikk"
     }
   },
   "news": {

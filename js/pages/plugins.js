@@ -46,6 +46,7 @@ const BUILTIN = [
   { key: 'hiking', icon: 'hiking', name: t('plugins.builtin.hiking.name'), text: t('plugins.builtin.hiking.text') },
   { key: 'cycling', icon: 'directions_bike', name: t('plugins.builtin.cycling.name'), text: t('plugins.builtin.cycling.text') },
   { key: 'mtb', icon: 'landscape', name: t('plugins.builtin.mtb.name'), text: t('plugins.builtin.mtb.text') },
+  { key: 'slopes', icon: 'downhill_skiing', name: t('layers_menu.trails.slopes'), text: t('plugins.builtin.slopes.text') },
 ];
 
 let filter = new URLSearchParams(location.search).get('f') || 'all';

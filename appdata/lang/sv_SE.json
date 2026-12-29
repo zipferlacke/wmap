@@ -926,7 +926,10 @@
         "name": "Mountainbike",
         "text": "Skyltade mountainbikeleder."
       },
-      "description": "{text} Data från OpenStreetMap, ritade av waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Data från OpenStreetMap, ritade av waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Backar efter svårighet, längdspår, skidturer, pulkabackar och snöskor."
+      }
     },
     "source": {
       "self": "du själv",
@@ -5037,7 +5040,9 @@
       "hiking": "Vandringsleder",
       "cycling": "Cykelleder",
       "mtb": "Mountainbike",
-      "hint": "markerade rutter, Waymarked Trails"
+      "hint": "markerade rutter, Waymarked Trails",
+      "slopes": "Skidbackar & spår",
+      "slopes_hint": "även skidturer och pulkabackar, Waymarked Trails"
     },
     "title": "Lager",
     "base": {
@@ -5075,6 +5080,13 @@
     "houses": {
       "title": "3D-byggnader",
       "hint": "Av: bara den platta bilden"
+    },
+    "rails": {
+      "title": "Järnvägar",
+      "train": "Tåg",
+      "narrow": "Smalspår",
+      "metro": "Tunnelbana",
+      "tram": "Spårvagn"
     }
   },
   "news": {

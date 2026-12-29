@@ -216,3 +216,9 @@ body.exporting :is(#search, #sheet, .appnav, .rec, .quick-ask, #search-here, .to
     img { display: block; max-width: none; }
 }
 .layer-legend-text { display: flex; gap: .4rem; font-size: var(--fs-200); color: var(--muted); .msr { font-size: 1.1rem; color: var(--route); } }
+/* Bahnstrecken: Farbe je Art unter dem Namen */
+.layer-menu .rail-kinds {
+    display: flex; flex-wrap: wrap; column-gap: .6rem;
+    span { white-space: nowrap; }
+    i { display: inline-block; width: .8rem; height: .22rem; margin-right: .25rem; border-radius: 1rem; background: var(--c); vertical-align: middle; }
+}

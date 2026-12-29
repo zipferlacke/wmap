@@ -926,7 +926,10 @@
         "name": "Mountainbike",
         "text": "Skiltede mountainbike-ruter."
       },
-      "description": "{text} Data fra OpenStreetMap, tegnet af waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Data fra OpenStreetMap, tegnet af waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Pister efter sværhedsgrad, langrend, skiture, kælkebaner og snesko."
+      }
     },
     "source": {
       "self": "dig selv",
@@ -5061,7 +5064,9 @@
       "hiking": "Vandrestier",
       "cycling": "Cykelstier",
       "mtb": "Mountainbike",
-      "hint": "afmærkede ruter, Waymarked Trails"
+      "hint": "afmærkede ruter, Waymarked Trails",
+      "slopes": "Skipister & løjper",
+      "slopes_hint": "også skiture og kælkebaner, Waymarked Trails"
     },
     "title": "Lag",
     "base": {
@@ -5099,6 +5104,13 @@
     "houses": {
       "title": "3D-bygninger",
       "hint": "Fra: kun det flade billede"
+    },
+    "rails": {
+      "title": "Jernbaner",
+      "train": "Tog",
+      "narrow": "Smalspor",
+      "metro": "Metro",
+      "tram": "Letbane"
     }
   },
   "news": {

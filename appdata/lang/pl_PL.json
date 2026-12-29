@@ -976,7 +976,10 @@
         "name": "Rower górski",
         "text": "Oznakowane trasy rowerów górskich."
       },
-      "description": "{text} Dane z OpenStreetMap, rysowane przez waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Dane z OpenStreetMap, rysowane przez waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Trasy według trudności, biegówki, skitury, tory saneczkowe i rakiety śnieżne."
+      }
     },
     "source": {
       "self": "ty sam",
@@ -5223,7 +5226,9 @@
       "hiking": "Szlaki piesze",
       "cycling": "Szlaki rowerowe",
       "mtb": "Rower górski",
-      "hint": "oznakowane trasy, Waymarked Trails"
+      "hint": "oznakowane trasy, Waymarked Trails",
+      "slopes": "Trasy narciarskie",
+      "slopes_hint": "także skitury i tory saneczkowe, Waymarked Trails"
     },
     "title": "Warstwy",
     "base": {
@@ -5261,6 +5266,13 @@
     "houses": {
       "title": "Budynki 3D",
       "hint": "Wył.: tylko płaski obraz"
+    },
+    "rails": {
+      "title": "Linie kolejowe",
+      "train": "Kolej",
+      "narrow": "Wąskotorowa",
+      "metro": "Metro",
+      "tram": "Tramwaj"
     }
   },
   "news": {
