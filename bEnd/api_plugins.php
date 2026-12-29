@@ -7,6 +7,7 @@
  *   save {id?, name, description, operator, contact, source_url, source_type, attribution, data_date, publish}
  *   delete {id}
  *   data {id}    GeoJSON eines hochgeladenen Plugins
+ * status: private · public · blocked (vom Betreiber gesperrt, stats.php) – für den Ersteller wie private, veröffentlichen geht nicht
  * source_type: geojson (Link) · raster (Kacheln {z}/{x}/{y} oder WMS) · stored
  * (GeoJSON liegt hier, bis 2 MB – für eigene Messdaten, privat oder öffentlich)
  * · theme (Farben, Ecken, Schrift als kleines JSON, data; geprüft hier und in js/core/look.js)
@@ -36,7 +37,7 @@ function plugins($requestArray, $data){
 
     switch ($request) {
         case 'list':
-            return $db_helper->execSql("SELECT p.id, p.name, p.description, p.operator, p.contact, p.source_url, p.source_type, p.attribution, p.data_date, p.status, p.updated, CASE WHEN p.source_type = 'theme' THEN p.data END AS look, u.name AS author, p.user_id = ? AS mine
+            return $db_helper->execSql("SELECT p.id, p.name, p.description, p.operator, p.contact, p.source_url, p.source_type, p.attribution, p.data_date, CASE WHEN p.status = 'blocked' THEN 'private' ELSE p.status END AS status, p.updated, CASE WHEN p.source_type = 'theme' THEN p.data END AS look, u.name AS author, p.user_id = ? AS mine
                 FROM Plugins p JOIN Users u ON u.id = p.user_id WHERE p.status = 'public' OR p.user_id = ? ORDER BY p.name LIMIT 300", [$uid, $uid], $request);
 
         case 'save':
@@ -64,8 +65,12 @@ function plugins($requestArray, $data){
             $status = !empty($data["publish"]) ? "public" : "private";
             $vals = [$name, clean($data["description"] ?? "", 2000), clean($data["operator"] ?? "", 120), clean($data["contact"] ?? "", 200), $url, $type, $geo, clean($data["attribution"] ?? "", 300), clean($data["data_date"] ?? "", 30), $status];
             if (!empty($data["id"])) {
-                $own = $db_helper->execSql("SELECT id FROM Plugins WHERE id = ? AND user_id = ?", [(int)$data["id"], $user["id"]], $request)[1];
+                $own = $db_helper->execSql("SELECT id, status FROM Plugins WHERE id = ? AND user_id = ?", [(int)$data["id"], $user["id"]], $request)[1];
                 if (!count($own))                       return [1, "Das ist nicht deine Erweiterung"];
+                if ($own[0]["status"] === "blocked") {
+                    if ($status === "public")           return [1, "Der Betreiber von WMap hat diese Erweiterung gesperrt – sie lässt sich nur noch privat nutzen"];
+                    $vals[count($vals) - 1] = "blocked";
+                }
                 $db_helper->execSql("UPDATE Plugins SET name=?, description=?, operator=?, contact=?, source_url=?, source_type=?, data=?, attribution=?, data_date=?, status=?, updated=CURRENT_TIMESTAMP WHERE id=?", [...$vals, (int)$data["id"]], $request);
                 return [0, ["id" => (int)$data["id"], "status" => $status]];
             }
@@ -81,7 +86,7 @@ function plugins($requestArray, $data){
 
         case 'mine':
             $user = need_user();
-            return $db_helper->execSql("SELECT id, name, status, source_type, COALESCE(LENGTH(data), 0) + 200 AS size FROM Plugins WHERE user_id = ? ORDER BY name", [$user["id"]], $request);
+            return $db_helper->execSql("SELECT id, name, CASE WHEN status = 'blocked' THEN 'private' ELSE status END AS status, source_type, COALESCE(LENGTH(data), 0) + 200 AS size FROM Plugins WHERE user_id = ? ORDER BY name", [$user["id"]], $request);
 
         case 'delete':
             $user = need_user();

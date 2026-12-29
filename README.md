@@ -2221,6 +2221,9 @@ In der App schickt `js/core/theme.js` beim Start einer Seite zu
   `mapterhorn` oder das Land wie `de_by`, `fr`).
 - **Veröffentlichen ist sofort öffentlich**, wie bei Komoot. Privat heißt:
   nur für dich, aber auf allen deinen Geräten. Löschen kann jeder nur Eigenes.
+- **Erweiterungen verwalten** (Betreiber): `bEnd/stats.php?key=…`, Abschnitt „Erweiterungen“. Sperren (`status = 'blocked'`)
+  nimmt eine aus dem Katalog; für den Ersteller ist sie dann privat und lässt sich nicht wieder veröffentlichen. Löschen
+  entfernt sie ganz. Wer sie schon hinzugefügt hat, behält sie auf dem Gerät.
 - **Konto löschen:** `deleteKonto.html` (auch ohne App erreichbar, für den
   Play Store: `https://app.wuefl.de/wmap/deleteKonto.html`; Knopf in den
   Einstellungen). Nicht angemeldet: erst mit OSM anmelden, dann löschen

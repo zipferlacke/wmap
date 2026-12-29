@@ -70,6 +70,7 @@ li { display: flex; align-items: center; gap: .7rem; padding: .55rem 0; border-t
 form { margin: 0; } button, input { font: inherit; } button { padding: .25rem .7rem; border: 0; border-radius: 99px; background: var(--feld); color: inherit; cursor: pointer; }
 .platz { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; input { width: 6rem; padding: .25rem .5rem; border: 1px solid var(--linie); border-radius: .5rem; background: none; } }
 </style></head><body>
+<p><a href="stats.php?key=<?= $h(rawurlencode($key)) ?>#shared">Zurück zur Statistik</a></p>
 <h1>Geteilte Karten und Touren</h1>
 <div class="kacheln">
 <div><strong><?= (int)($byKind["karte"]["n"] ?? 0) ?></strong><small>Karten</small></div>
