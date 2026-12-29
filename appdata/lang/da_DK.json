@@ -149,7 +149,11 @@
         }
       },
       "geo": "Åbn kortlinks (geo:) med WMap",
-      "permissions": "Tilladelser – lokation, Health Connect"
+      "permissions": "Tilladelser – lokation, Health Connect",
+      "style": {
+        "title": "Tema",
+        "hint": "Appens farver, hjørner og skrift"
+      }
     },
     "way": {
       "title": "På farten",
@@ -898,12 +902,14 @@
       "layer": "Kortlag",
       "extension": "Udvidelser",
       "own": "Egne",
-      "active": "Aktive"
+      "active": "Aktive",
+      "theme": "Temaer"
     },
     "kind": {
       "layer": "Kortlag",
       "extension": "Udvidelse",
-      "own": "Eget lag"
+      "own": "Eget lag",
+      "theme": "Tema"
     },
     "type": {
       "geojson": "Data (GeoJSON)",
@@ -1057,6 +1063,77 @@
         "once": "Denne browser kan kun indlæse mapper én gang",
         "unknown": "Mappen er ikke længere kendt",
         "no_access": "Ingen adgang til mappen – giv tilladelse"
+      }
+    },
+    "look": {
+      "new": "Eget tema",
+      "file": "Temafil",
+      "edit": "Rediger",
+      "copy": "Tilpas",
+      "copy_name": "{name} (min udgave)",
+      "offer": "Tilbyd",
+      "offer_title": "Tilbyd „{name}“ i kataloget",
+      "name": "Temaets navn",
+      "need_name": "Giv temaet et navn",
+      "bad": "Det er ikke et WMap-tema",
+      "fixed": "Nogle farver ville være svære at læse. WMap viser dem lidt kraftigere.",
+      "sample": {
+        "title": "Mine ture",
+        "button": "Rute",
+        "tour": "Aftentur"
+      },
+      "colors": {
+        "accent": "Hovedfarve",
+        "bg": "Baggrund",
+        "field": "Felter og knapper",
+        "text": "Tekstfarve",
+        "route": "Rute på kortet"
+      },
+      "corners": {
+        "title": "Hjørner",
+        "round": "runde",
+        "medium": "middel",
+        "square": "kantede"
+      },
+      "space": {
+        "title": "Afstande",
+        "normal": "normale",
+        "compact": "kompakte"
+      },
+      "font": {
+        "title": "Skrifttype",
+        "system": "System",
+        "rounded": "blød",
+        "serif": "klassisk"
+      },
+      "discard": {
+        "title": "Kassér ændringer?",
+        "keep": "Fortsæt",
+        "yes": "Kassér"
+      },
+      "share": {
+        "title": "Del „{name}“",
+        "text": "Hele temaet ligger i linket eller filen. Der sendes intet til en server.",
+        "link": "Link",
+        "file": "Fil",
+        "message": "WMap-tema „{name}“"
+      },
+      "shared": {
+        "title": "Brug temaet „{name}“?",
+        "text": "Sådan ser WMap ud med det. Du kan altid skifte tilbage under Plugins › Temaer.",
+        "use": "Brug"
+      },
+      "names": {
+        "standard": "WMap",
+        "forest": "Skov",
+        "night_train": "Nattog",
+        "contrast": "Høj kontrast"
+      },
+      "texts": {
+        "standard": "WMap som standard.",
+        "forest": "Grønt og roligt, ruten i orange.",
+        "night_train": "Mørkeblå og rav, varm papirtone om dagen.",
+        "contrast": "Sort på hvidt, kraftige farver."
       }
     }
   },
@@ -4126,7 +4203,8 @@
     },
     "route": {
       "shared_point": "Delt punkt"
-    }
+    },
+    "button": "Del"
   },
   "places": {
     "kinds": {

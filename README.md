@@ -1431,7 +1431,7 @@ Unten in „Von anderen“: Konto-Zeile (Anmelden/Abmelden).
 
 `plugins.html` – wie ein App-Store, ohne Karte.
 
-- **Filter:** Alle · Kartenebenen · Erweiterungen · Eigene · Aktiv, dazu eine
+- **Filter:** Alle · Kartenebenen · Themes · Erweiterungen · Eigene · Aktiv, dazu eine
   Suche. Jedes Plugin ist eine Kachel mit Symbol, Name, Anbieter, zwei Zeilen
   Beschreibung und „Aktiv“-Marke.
 - **Antippen** zeigt es groß: Beschreibung, Art, Anbieter, Stand der Daten,
@@ -1450,6 +1450,15 @@ Unten in „Von anderen“: Konto-Zeile (Anmelden/Abmelden).
 - **Legende:** im Plugin-Detail und im Info-Dialog aufklappbar – bei der BGR
   das Legendenbild in Originalgröße (scrollbar), bei Macrostrat ein Satz zu
   den Farben der Zeitskala.
+- **Themes** (`js/core/look.js`, Editor `js/pages/plugin-look.js`): Hauptfarbe, Hintergrund, Felder, Schrift und Route,
+  je für hell und dunkel, dazu Ecken, Abstände, Schriftart. Vier sind dabei, eigene baut man im Editor (die Seite zeigt
+  sie sofort), weitergeben als Link (`plugins.html#theme=…`, alles steckt im Link), Datei (`.wmap-theme.json`) oder im
+  Katalog (`source_type` `theme`).
+  - **Sicher:** Ein Theme ist nur eine Beschreibung. `cleanLook()` lässt Farben `#rrggbb` und bekannte Wörter durch, kein
+    CSS, keine Adressen; der Server prüft Katalog-Themes genauso (`clean_theme`). Reicht der Kontrast nicht, rückt
+    `shownColors()` Schrift und Hauptfarbe nach.
+  - **CSS:** Das Theme setzt `--route`, `--clr-neutral-*` usw. am `<html>` (`core/theme.js`). Rundungen im CSS immer als
+    `calc(… * var(--round))` bzw. `var(--pill)` schreiben, sonst bleiben sie bei „eckig“ rund.
 - **Erweiterungen:** JavaScript, das die App verändert – ein ES-Modul unter
   einer https-Adresse mit `export function activate(wmap)`; `wmap` bietet
   `map`, `maplibregl`, `onMapReady`, `toast`, `addMenuItem`, `storage`.

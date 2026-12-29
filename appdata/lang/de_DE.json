@@ -149,7 +149,11 @@
         }
       },
       "geo": "Karten-Links (geo:) mit WMap öffnen",
-      "permissions": "Berechtigungen – Standort, Health Connect"
+      "permissions": "Berechtigungen – Standort, Health Connect",
+      "style": {
+        "title": "Theme",
+        "hint": "Farben, Ecken und Schrift der App"
+      }
     },
     "way": {
       "title": "Unterwegs",
@@ -898,12 +902,14 @@
       "layer": "Kartenebenen",
       "extension": "Erweiterungen",
       "own": "Eigene",
-      "active": "Aktiv"
+      "active": "Aktiv",
+      "theme": "Themes"
     },
     "kind": {
       "layer": "Kartenebene",
       "extension": "Erweiterung",
-      "own": "Eigene Ebene"
+      "own": "Eigene Ebene",
+      "theme": "Theme"
     },
     "type": {
       "geojson": "Daten (GeoJSON)",
@@ -1057,6 +1063,77 @@
         "once": "Dieser Browser kann Ordner nur einmal einlesen",
         "unknown": "Ordner nicht mehr bekannt",
         "no_access": "Kein Zugriff auf den Ordner – bitte erlauben"
+      }
+    },
+    "look": {
+      "new": "Eigenes Theme",
+      "file": "Theme-Datei",
+      "edit": "Ändern",
+      "copy": "Abwandeln",
+      "copy_name": "{name} (eigene Fassung)",
+      "offer": "Anbieten",
+      "offer_title": "„{name}“ im Katalog anbieten",
+      "name": "Name des Themes",
+      "need_name": "Gib dem Theme einen Namen",
+      "bad": "Das ist kein WMap-Theme",
+      "fixed": "Manche Farben wären schlecht lesbar. WMap zeigt sie etwas kräftiger an.",
+      "sample": {
+        "title": "Meine Touren",
+        "button": "Route",
+        "tour": "Abendrunde"
+      },
+      "colors": {
+        "accent": "Hauptfarbe",
+        "bg": "Hintergrund",
+        "field": "Felder und Knöpfe",
+        "text": "Schriftfarbe",
+        "route": "Route auf der Karte"
+      },
+      "corners": {
+        "title": "Ecken",
+        "round": "rund",
+        "medium": "mittel",
+        "square": "eckig"
+      },
+      "space": {
+        "title": "Abstände",
+        "normal": "normal",
+        "compact": "kompakt"
+      },
+      "font": {
+        "title": "Schriftart",
+        "system": "System",
+        "rounded": "weich",
+        "serif": "klassisch"
+      },
+      "discard": {
+        "title": "Änderungen verwerfen?",
+        "keep": "Weiter ändern",
+        "yes": "Verwerfen"
+      },
+      "share": {
+        "title": "„{name}“ teilen",
+        "text": "Das ganze Theme steckt im Link oder in der Datei. Es geht dafür nichts an einen Server.",
+        "link": "Link",
+        "file": "Datei",
+        "message": "WMap-Theme „{name}“"
+      },
+      "shared": {
+        "title": "Theme „{name}“ übernehmen?",
+        "text": "So sieht WMap damit aus. Zurück geht es jederzeit unter Plugins › Themes.",
+        "use": "Übernehmen"
+      },
+      "names": {
+        "standard": "WMap",
+        "forest": "Wald",
+        "night_train": "Nachtzug",
+        "contrast": "Hoher Kontrast"
+      },
+      "texts": {
+        "standard": "So kommt WMap.",
+        "forest": "Grün und ruhig, die Route in Orange.",
+        "night_train": "Dunkelblau und Bernstein, tagsüber in warmem Papierton.",
+        "contrast": "Schwarz auf Weiß, kräftige Farben."
       }
     }
   },
@@ -4151,7 +4228,8 @@
     },
     "route": {
       "shared_point": "Geteilter Punkt"
-    }
+    },
+    "button": "Teilen"
   },
   "places": {
     "kinds": {

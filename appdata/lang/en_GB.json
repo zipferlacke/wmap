@@ -149,7 +149,11 @@
         }
       },
       "geo": "Open map links (geo:) with WMap",
-      "permissions": "Permissions – location, Health Connect"
+      "permissions": "Permissions – location, Health Connect",
+      "style": {
+        "title": "Theme",
+        "hint": "Colours, corners and font of the app"
+      }
     },
     "way": {
       "title": "On the move",
@@ -898,12 +902,14 @@
       "layer": "Map layers",
       "extension": "Extensions",
       "own": "Own",
-      "active": "Active"
+      "active": "Active",
+      "theme": "Themes"
     },
     "kind": {
       "layer": "Map layer",
       "extension": "Extension",
-      "own": "Own layer"
+      "own": "Own layer",
+      "theme": "Theme"
     },
     "type": {
       "geojson": "Data (GeoJSON)",
@@ -1057,6 +1063,77 @@
         "once": "This browser can only read folders once",
         "unknown": "Folder no longer known",
         "no_access": "No access to the folder – please allow"
+      }
+    },
+    "look": {
+      "new": "Your own theme",
+      "file": "Theme file",
+      "edit": "Edit",
+      "copy": "Customise",
+      "copy_name": "{name} (my version)",
+      "offer": "Offer",
+      "offer_title": "Offer “{name}” in the catalogue",
+      "name": "Theme name",
+      "need_name": "Give the theme a name",
+      "bad": "This is not a WMap theme",
+      "fixed": "Some colours would be hard to read. WMap shows them slightly stronger.",
+      "sample": {
+        "title": "My tours",
+        "button": "Route",
+        "tour": "Evening loop"
+      },
+      "colors": {
+        "accent": "Main colour",
+        "bg": "Background",
+        "field": "Fields and buttons",
+        "text": "Text colour",
+        "route": "Route on the map"
+      },
+      "corners": {
+        "title": "Corners",
+        "round": "round",
+        "medium": "medium",
+        "square": "square"
+      },
+      "space": {
+        "title": "Spacing",
+        "normal": "normal",
+        "compact": "compact"
+      },
+      "font": {
+        "title": "Font",
+        "system": "System",
+        "rounded": "soft",
+        "serif": "classic"
+      },
+      "discard": {
+        "title": "Discard changes?",
+        "keep": "Keep editing",
+        "yes": "Discard"
+      },
+      "share": {
+        "title": "Share “{name}”",
+        "text": "The whole theme is in the link or file. Nothing is sent to a server.",
+        "link": "Link",
+        "file": "File",
+        "message": "WMap theme “{name}”"
+      },
+      "shared": {
+        "title": "Use the theme “{name}”?",
+        "text": "This is how WMap looks with it. You can switch back any time under Plugins › Themes.",
+        "use": "Use it"
+      },
+      "names": {
+        "standard": "WMap",
+        "forest": "Forest",
+        "night_train": "Night train",
+        "contrast": "High contrast"
+      },
+      "texts": {
+        "standard": "WMap as it comes.",
+        "forest": "Green and calm, the route in orange.",
+        "night_train": "Dark blue and amber, a warm paper tone by day.",
+        "contrast": "Black on white, strong colours."
       }
     }
   },
@@ -4142,7 +4219,8 @@
     },
     "route": {
       "shared_point": "Shared point"
-    }
+    },
+    "button": "Share"
   },
   "places": {
     "kinds": {

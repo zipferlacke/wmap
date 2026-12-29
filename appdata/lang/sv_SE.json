@@ -149,7 +149,11 @@
         }
       },
       "geo": "Öppna kartlänkar (geo:) med WMap",
-      "permissions": "Behörigheter – plats, Health Connect"
+      "permissions": "Behörigheter – plats, Health Connect",
+      "style": {
+        "title": "Tema",
+        "hint": "Appens färger, hörn och typsnitt"
+      }
     },
     "way": {
       "title": "På väg",
@@ -898,12 +902,14 @@
       "layer": "Kartlager",
       "extension": "Tillägg",
       "own": "Egna",
-      "active": "Aktiva"
+      "active": "Aktiva",
+      "theme": "Teman"
     },
     "kind": {
       "layer": "Kartlager",
       "extension": "Tillägg",
-      "own": "Eget lager"
+      "own": "Eget lager",
+      "theme": "Tema"
     },
     "type": {
       "geojson": "Data (GeoJSON)",
@@ -1057,6 +1063,77 @@
         "once": "Den här webbläsaren kan bara läsa in mappar en gång",
         "unknown": "Mappen är inte längre känd",
         "no_access": "Ingen åtkomst till mappen – tillåt den"
+      }
+    },
+    "look": {
+      "new": "Eget tema",
+      "file": "Temafil",
+      "edit": "Ändra",
+      "copy": "Anpassa",
+      "copy_name": "{name} (min version)",
+      "offer": "Erbjud",
+      "offer_title": "Erbjud ”{name}” i katalogen",
+      "name": "Temats namn",
+      "need_name": "Ge temat ett namn",
+      "bad": "Det här är inget WMap-tema",
+      "fixed": "Vissa färger skulle vara svåra att läsa. WMap visar dem lite kraftigare.",
+      "sample": {
+        "title": "Mina turer",
+        "button": "Rutt",
+        "tour": "Kvällsrunda"
+      },
+      "colors": {
+        "accent": "Huvudfärg",
+        "bg": "Bakgrund",
+        "field": "Fält och knappar",
+        "text": "Textfärg",
+        "route": "Rutt på kartan"
+      },
+      "corners": {
+        "title": "Hörn",
+        "round": "runda",
+        "medium": "medel",
+        "square": "kantiga"
+      },
+      "space": {
+        "title": "Avstånd",
+        "normal": "normala",
+        "compact": "kompakta"
+      },
+      "font": {
+        "title": "Typsnitt",
+        "system": "System",
+        "rounded": "mjuk",
+        "serif": "klassisk"
+      },
+      "discard": {
+        "title": "Kasta ändringar?",
+        "keep": "Fortsätt",
+        "yes": "Kasta"
+      },
+      "share": {
+        "title": "Dela ”{name}”",
+        "text": "Hela temat finns i länken eller filen. Inget skickas till en server.",
+        "link": "Länk",
+        "file": "Fil",
+        "message": "WMap-tema ”{name}”"
+      },
+      "shared": {
+        "title": "Använda temat ”{name}”?",
+        "text": "Så här ser WMap ut med det. Du kan alltid byta tillbaka under Plugins › Teman.",
+        "use": "Använd"
+      },
+      "names": {
+        "standard": "WMap",
+        "forest": "Skog",
+        "night_train": "Nattåg",
+        "contrast": "Hög kontrast"
+      },
+      "texts": {
+        "standard": "WMap som det levereras.",
+        "forest": "Grönt och lugnt, rutten i orange.",
+        "night_train": "Mörkblått och bärnsten, varm papperston på dagen.",
+        "contrast": "Svart på vitt, kraftiga färger."
       }
     }
   },
@@ -4128,7 +4205,8 @@
     },
     "route": {
       "shared_point": "Delad punkt"
-    }
+    },
+    "button": "Dela"
   },
   "places": {
     "kinds": {

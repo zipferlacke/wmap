@@ -9,8 +9,23 @@
  *   data {id}    GeoJSON eines hochgeladenen Plugins
  * source_type: geojson (Link) · raster (Kacheln {z}/{x}/{y} oder WMS) · stored
  * (GeoJSON liegt hier, bis 2 MB – für eigene Messdaten, privat oder öffentlich)
+ * · theme (Farben, Ecken, Schrift als kleines JSON, data; geprüft hier und in js/core/look.js)
  * · script (Erweiterung: ES-Modul per https, läuft erst nach Zustimmung im Browser)
  */
+
+/** Nur Farben #rrggbb und bekannte Wörter kommen durch → JSON oder null */
+function clean_theme($json){
+    $o = strlen((string)$json) < 4000 ? json_decode((string)$json, true) : null;
+    if (!is_array($o)) return null;
+    $out = [];
+    foreach (["light", "dark"] as $mode) foreach (["accent", "bg", "field", "text", "route"] as $k) {
+        $v = $o[$mode][$k] ?? null;
+        if (!is_string($v) || !preg_match('/^#[0-9a-f]{6}$/iD', $v)) return null;
+        $out[$mode][$k] = strtolower($v);
+    }
+    foreach (["corners" => ["round", "medium", "square"], "space" => ["normal", "compact"], "font" => ["system", "rounded", "serif"]] as $k => $words) $out[$k] = in_array($o[$k] ?? "", $words, true) ? $o[$k] : $words[0];
+    return json_encode($out);
+}
 
 function plugins($requestArray, $data){
     global $db_helper;
@@ -20,7 +35,7 @@ function plugins($requestArray, $data){
 
     switch ($request) {
         case 'list':
-            return $db_helper->execSql("SELECT p.id, p.name, p.description, p.operator, p.contact, p.source_url, p.source_type, p.attribution, p.data_date, p.status, p.updated, u.name AS author, p.user_id = ? AS mine
+            return $db_helper->execSql("SELECT p.id, p.name, p.description, p.operator, p.contact, p.source_url, p.source_type, p.attribution, p.data_date, p.status, p.updated, CASE WHEN p.source_type = 'theme' THEN p.data END AS look, u.name AS author, p.user_id = ? AS mine
                 FROM Plugins p JOIN Users u ON u.id = p.user_id WHERE p.status = 'public' OR p.user_id = ? ORDER BY p.name LIMIT 300", [$uid, $uid], $request);
 
         case 'save':
@@ -29,11 +44,15 @@ function plugins($requestArray, $data){
             $url = trim((string)($data["source_url"] ?? ""));
             $geo = isset($data["data"]) ? (string)$data["data"] : null;
             if ($name === "")                           return [1, "Das Plugin braucht einen Namen"];
-            $type = in_array($data["source_type"] ?? "", ["geojson", "raster", "stored", "script"], true) ? $data["source_type"] : "geojson";
+            $type = in_array($data["source_type"] ?? "", ["geojson", "raster", "stored", "script", "theme"], true) ? $data["source_type"] : "geojson";
             if ($type === "stored") {
                 if ($geo === null || strlen($geo) > MAX_PLUGIN_DATA) return [1, "Die Daten fehlen oder sind größer als 2 MB"];
                 $parsed = json_decode($geo, true);
                 if (($parsed["type"] ?? "") !== "FeatureCollection") return [1, "Erwartet wird eine GeoJSON-FeatureCollection"];
+                $url = "";
+            } elseif ($type === "theme") {
+                $geo = clean_theme($geo);
+                if ($geo === null)                      return [1, "Das ist kein Theme"];
                 $url = "";
             } else {
                 $geo = null;

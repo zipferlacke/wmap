@@ -6,9 +6,9 @@
     ul, ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
     .muted { color: var(--muted); font-size: var(--fs-200); }
     a { color: var(--route); }
-    code { font-family: ui-monospace, monospace; font-size: .92em; padding: 0 .25rem; border-radius: .3rem; background: var(--surface); }
+    code { font-family: ui-monospace, monospace; font-size: .92em; padding: 0 .25rem; border-radius: calc(.3rem * var(--round)); background: var(--surface); }
     pre {
-        margin: 0; padding: .7rem .8rem; border-radius: .7rem; background: var(--surface);
+        margin: 0; padding: .7rem .8rem; border-radius: calc(.7rem * var(--round)); background: var(--surface);
         overflow-x: auto; font-size: var(--fs-100, .8rem); line-height: 1.45;
         code { padding: 0; background: none; }
     }
@@ -36,7 +36,7 @@
     gap: 1rem;
     max-width: 44rem;
 
-    section { display: grid; gap: .6rem; padding: 1rem; border-radius: 1rem; background: var(--surface-2); }
+    section { display: grid; gap: .6rem; padding: 1rem; border-radius: calc(1rem * var(--round)); background: var(--surface-2); }
     .settings-row { background: var(--surface); }
     h3 { font-size: var(--fs-200); color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
     .settings-toggle {
@@ -59,14 +59,15 @@
         display: flex; align-items: center; justify-content: space-between; gap: 1rem;
         span { display: grid; gap: .1rem; }
         small { color: var(--muted); font-size: var(--fs-100); }
-        select { flex-shrink: 0; font: inherit; padding: .3rem .5rem; border-radius: .5rem; border: 1px solid var(--line, rgb(0 0 0 / .15)); background: var(--bg-input, transparent); color: inherit; }
+        select { flex-shrink: 0; font: inherit; padding: .3rem .5rem; border-radius: calc(.5rem * var(--round)); border: 1px solid var(--line, rgb(0 0 0 / .15)); background: var(--bg-input, transparent); color: inherit; }
         /* Handy: Auswahl unter die Beschriftung – sonst wird der Text sehr schmal */
         @media (max-width: 480px) { flex-direction: column; align-items: stretch; gap: .4rem; select { width: 100%; padding: .45rem .5rem; } }
     }
+    .settings-look { flex-direction: row; align-items: center; color: inherit; text-decoration: none; .msr { color: var(--muted); } }
     .settings-account {
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
         padding: .6rem .75rem;
-        border-radius: .75rem;
+        border-radius: calc(.75rem * var(--round));
         background: var(--surface);
         font-size: var(--fs-200);
         p { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; }
@@ -78,7 +79,7 @@
         color: var(--muted);
         summary { cursor: pointer; }
         label { display: grid; gap: .2rem; margin-top: .5rem; }
-        select, input { font: inherit; padding: .3rem .5rem; border-radius: .5rem; border: 1px solid var(--line, rgb(0 0 0 / .15)); background: var(--bg-input, transparent); color: var(--text, inherit); }
+        select, input { font: inherit; padding: .3rem .5rem; border-radius: calc(.5rem * var(--round)); border: 1px solid var(--line, rgb(0 0 0 / .15)); background: var(--bg-input, transparent); color: var(--text, inherit); }
         p { margin-top: .5rem; word-break: break-all; }
     }
 }
@@ -99,7 +100,7 @@
     }
     /* Noch nichts verbunden: wo sollen die Touren liegen? */
     .sync-where {
-        display: grid; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden;
+        display: grid; border: 1px solid var(--line); border-radius: calc(.7rem * var(--round)); overflow: hidden;
         button {
             display: flex; align-items: center; gap: .65rem; width: 100%; padding: .55rem .7rem; border: 0;
             background: none; color: inherit; font: inherit; font-size: var(--fs-300); text-align: left; cursor: pointer;
@@ -115,13 +116,13 @@
     .sync-tree {
         font-size: var(--fs-200);
         summary { cursor: pointer; color: var(--route); }
-        pre { margin: .4rem 0; padding: .6rem .7rem; border-radius: .6rem; background: var(--surface-2); overflow-x: auto; font-size: var(--fs-100); line-height: 1.5; }
+        pre { margin: .4rem 0; padding: .6rem .7rem; border-radius: calc(.6rem * var(--round)); background: var(--surface-2); overflow-x: auto; font-size: var(--fs-100); line-height: 1.5; }
     }
     .sync-note { display: flex; gap: .4rem; align-items: flex-start; .msr { font-size: 1.1rem; } }
     /* Doppelte Touren: je Tour wählen, welche Aufzeichnung bleibt */
     .dup-list { display: flex; flex-direction: column; gap: .6rem; max-height: 26rem; overflow-y: auto; }
     .dup-group {
-        margin: 0; padding: .5rem .7rem .6rem; border: 1px solid var(--line); border-radius: .7rem;
+        margin: 0; padding: .5rem .7rem .6rem; border: 1px solid var(--line); border-radius: calc(.7rem * var(--round));
         display: flex; flex-direction: column; gap: .35rem; min-width: 0;
         legend { padding: 0 .3rem; font-weight: 600; font-size: var(--fs-200); small { font-weight: 400; color: var(--muted); } }
     }
@@ -139,7 +140,7 @@
     }
 }
 .sync .sync-progress {
-    height: .4rem; border-radius: 999px; overflow: hidden; background: var(--surface-2);
+    height: .4rem; border-radius: var(--pill); overflow: hidden; background: var(--surface-2);
     i { display: block; height: 100%; background: var(--route); transition: width .3s; }
 }
 .sync .folder-progress { display: flex; flex-direction: column; gap: .35rem; }
@@ -156,7 +157,7 @@
     .off-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
     .off-item {
         display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
-        padding: .5rem .7rem; border-radius: .75rem; background: var(--surface);
+        padding: .5rem .7rem; border-radius: calc(.75rem * var(--round)); background: var(--surface);
     }
     .off-main {
         flex: 1 1 14rem; min-width: 0; display: flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none;
@@ -187,7 +188,7 @@
         > span:first-child { color: var(--muted); }
         &[hidden] { display: none; }
         input, select {
-            width: 100%; min-width: 0; height: 2.35rem; padding: 0 .65rem; border: 1px solid var(--line); border-radius: .6rem;
+            width: 100%; min-width: 0; height: 2.35rem; padding: 0 .65rem; border: 1px solid var(--line); border-radius: calc(.6rem * var(--round));
             background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-300); text-align: left;
         }
     }
@@ -204,7 +205,7 @@
         .msr { color: var(--muted); font-size: 1rem; }
     }
     .cloud-entries {
-        height: min(17rem, 42dvh); overflow-y: auto; border: 1px solid var(--line); border-radius: .7rem;
+        height: min(17rem, 42dvh); overflow-y: auto; border: 1px solid var(--line); border-radius: calc(.7rem * var(--round));
         p { margin: 0; padding: .7rem; font-size: var(--fs-200); }
         button {
             display: flex; align-items: center; gap: .55rem; width: 100%; padding: .5rem .7rem; border: 0; border-bottom: 1px solid var(--line);

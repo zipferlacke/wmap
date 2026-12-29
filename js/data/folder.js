@@ -1473,7 +1473,7 @@ function tourRemoveQuiet(id) {
 
 /** Was auf allen Geräten gleich sein soll – nicht: Konten, Verlauf, Kartenausschnitt */
 const SETTINGS = [
-  'wmap.theme', 'wmap.nav.zoom', 'wmap.nav.3d', 'wmap.voice', 'wmap.muted', 'wmap.offline', 'wmap.datasaver',
+  'wmap.theme', 'wmap.look', 'wmap.looks', 'wmap.nav.zoom', 'wmap.nav.3d', 'wmap.voice', 'wmap.muted', 'wmap.offline', 'wmap.datasaver',
   'wmap.contribute', 'wmap.osm.anon', 'wmap.history', 'wmap.routePrefs', 'wmap.profile', 'wmap.myname',
   'wmap.lapsize', 'wmap.lapcols', 'wmap.chart', 'wmap.tankerkoenig', 'wmap.units', 'wmap.clock',
 ];

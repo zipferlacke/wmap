@@ -149,7 +149,11 @@
         }
       },
       "geo": "Ouvrir les liens de carte (geo:) avec WMap",
-      "permissions": "Autorisations – position, Health Connect"
+      "permissions": "Autorisations – position, Health Connect",
+      "style": {
+        "title": "Thème",
+        "hint": "Couleurs, coins et police de l’application"
+      }
     },
     "way": {
       "title": "En route",
@@ -898,12 +902,14 @@
       "layer": "Calques de carte",
       "extension": "Extensions",
       "own": "Perso",
-      "active": "Actifs"
+      "active": "Actifs",
+      "theme": "Thèmes"
     },
     "kind": {
       "layer": "Calque de carte",
       "extension": "Extension",
-      "own": "Calque perso"
+      "own": "Calque perso",
+      "theme": "Thème"
     },
     "type": {
       "geojson": "Données (GeoJSON)",
@@ -1057,6 +1063,77 @@
         "once": "Ce navigateur ne peut lire les dossiers qu'une seule fois",
         "unknown": "Dossier inconnu désormais",
         "no_access": "Pas d'accès au dossier – merci de l'autoriser"
+      }
+    },
+    "look": {
+      "new": "Votre thème",
+      "file": "Fichier de thème",
+      "edit": "Modifier",
+      "copy": "Adapter",
+      "copy_name": "{name} (ma version)",
+      "offer": "Proposer",
+      "offer_title": "Proposer « {name} » dans le catalogue",
+      "name": "Nom du thème",
+      "need_name": "Donnez un nom au thème",
+      "bad": "Ce n’est pas un thème WMap",
+      "fixed": "Certaines couleurs seraient peu lisibles. WMap les affiche un peu plus soutenues.",
+      "sample": {
+        "title": "Mes parcours",
+        "button": "Itinéraire",
+        "tour": "Boucle du soir"
+      },
+      "colors": {
+        "accent": "Couleur principale",
+        "bg": "Arrière-plan",
+        "field": "Champs et boutons",
+        "text": "Couleur du texte",
+        "route": "Itinéraire sur la carte"
+      },
+      "corners": {
+        "title": "Coins",
+        "round": "arrondis",
+        "medium": "moyens",
+        "square": "carrés"
+      },
+      "space": {
+        "title": "Espacement",
+        "normal": "normal",
+        "compact": "compact"
+      },
+      "font": {
+        "title": "Police",
+        "system": "Système",
+        "rounded": "douce",
+        "serif": "classique"
+      },
+      "discard": {
+        "title": "Abandonner les modifications ?",
+        "keep": "Continuer",
+        "yes": "Abandonner"
+      },
+      "share": {
+        "title": "Partager « {name} »",
+        "text": "Tout le thème est contenu dans le lien ou le fichier. Rien n’est envoyé à un serveur.",
+        "link": "Lien",
+        "file": "Fichier",
+        "message": "Thème WMap « {name} »"
+      },
+      "shared": {
+        "title": "Utiliser le thème « {name} » ?",
+        "text": "Voici WMap avec ce thème. Vous pouvez revenir en arrière dans Plugins › Thèmes.",
+        "use": "Utiliser"
+      },
+      "names": {
+        "standard": "WMap",
+        "forest": "Forêt",
+        "night_train": "Train de nuit",
+        "contrast": "Contraste élevé"
+      },
+      "texts": {
+        "standard": "WMap d’origine.",
+        "forest": "Vert et calme, l’itinéraire en orange.",
+        "night_train": "Bleu nuit et ambre, ton papier chaud le jour.",
+        "contrast": "Noir sur blanc, couleurs vives."
       }
     }
   },
@@ -4157,7 +4234,8 @@
     },
     "route": {
       "shared_point": "Point partagé"
-    }
+    },
+    "button": "Partager"
   },
   "places": {
     "kinds": {

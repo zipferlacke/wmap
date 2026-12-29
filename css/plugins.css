@@ -21,17 +21,17 @@
 
 .plug-icon {
     display: grid; place-items: center; flex-shrink: 0;
-    width: 3.2rem; height: 3.2rem; border-radius: .9rem;
+    width: 3.2rem; height: 3.2rem; border-radius: calc(.9rem * var(--round));
     font-size: 1.7rem; color: #fff; background: var(--route);
     &.kind-extension { background: #7b1fa2; }
     &.kind-own { background: #2f9e44; }
-    &.big { width: 5rem; height: 5rem; font-size: 2.8rem; border-radius: 1.3rem; }
+    &.big { width: 5rem; height: 5rem; font-size: 2.8rem; border-radius: calc(1.3rem * var(--round)); }
 }
 
 .plug-card {
     position: relative;
     display: flex; align-items: flex-start; gap: .85rem;
-    padding: .9rem; border: 0; border-radius: 1.1rem;
+    padding: .9rem; border: 0; border-radius: calc(1.1rem * var(--round));
     background: var(--surface-2); color: inherit; font: inherit; text-align: left;
     cursor: pointer;
     transition: transform .15s ease, box-shadow .15s ease;
@@ -64,7 +64,7 @@
     .plug-url { word-break: break-all; }
     .plug-warn {
         display: flex; gap: .5rem; align-items: flex-start; margin: 0;
-        padding: .75rem 1rem; border-radius: .9rem;
+        padding: .75rem 1rem; border-radius: calc(.9rem * var(--round));
         background: light-dark(#fff4e5, #3a2a12); color: light-dark(#7a4b00, #ffd699);
     }
 }
@@ -82,7 +82,7 @@
         ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
         li {
             display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
-            padding: .5rem .7rem; border-radius: .8rem; background: var(--surface-2);
+            padding: .5rem .7rem; border-radius: calc(.8rem * var(--round)); background: var(--surface-2);
             strong { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
             > .msr { color: var(--route); }
             .button { width: auto; display: inline-flex; align-items: center; gap: .3rem; }
@@ -92,10 +92,33 @@
     .plug-howto { margin: 0; a { display: inline-flex; align-items: center; gap: .3rem; } }
 }
 
+/* Themes: Vorschaubild und Editor (js/pages/plugin-look.js) */
+.look-thumb {
+    display: grid; align-content: start; gap: .3rem; flex: none; box-sizing: border-box; width: 3.2rem; height: 3.8rem; padding: .4rem; border: 1px solid var(--line-c);
+    i { display: block; height: .22rem; border-radius: 1rem; }
+    .box { height: 1.35rem; }
+    .btn { width: 55%; height: .55rem; }
+}
+.look-name input { width: 100%; box-sizing: border-box; text-align: left; }
+.look-sample {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem;
+    padding: .7rem .8rem; border: 1px solid var(--line); border-radius: calc(1rem * var(--round)); background: var(--surface);
+    div { grid-column: 1 / -1; display: grid; padding: .5rem .7rem; border-radius: calc(.7rem * var(--round)); background: var(--surface-2); }
+    small { color: var(--muted); }
+    svg { grid-column: 1 / -1; width: 100%; height: 1.6rem; }
+}
+.look-rows { display: grid; }
+.look-row {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 2.4rem; padding: .25rem 0; border-top: 1px solid var(--line);
+    input[type="color"] { width: 2.6rem; height: 1.7rem; padding: 0; border: 1px solid var(--line); border-radius: calc(.5rem * var(--round)); background: none; cursor: pointer; }
+    .chip-row { flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+}
+.plug-detail .chip[aria-pressed="true"] { background: var(--route); border-color: var(--route); color: #fff; .msr { color: inherit; } }
+
 /* Deckkraft einer installierten Ebene */
 .plug-opacity {
     display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
-    padding: .6rem .8rem; border-radius: .8rem; background: var(--surface-2);
+    padding: .6rem .8rem; border-radius: calc(.8rem * var(--round)); background: var(--surface-2);
     .msr { color: var(--route); }
     input { flex: 1; min-width: 8rem; accent-color: var(--route); }
     output { min-width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }

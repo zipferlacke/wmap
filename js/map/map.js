@@ -23,7 +23,8 @@ import { imperial } from '../core/units.js';
 const EMPTY = { type: 'FeatureCollection', features: [] };
 const fc = (features) => ({ type: 'FeatureCollection', features });
 
-export const ROUTE_COLOR = '#1a73e8';
+/** Farbe der Route, je nach Theme (core/look.js) */
+export const routeColor = () => theme.route;
 /**
  * Ab hier zeigt die Navigation die Fahrbahn mit Spuren statt der Routenlinie.
  * Davor wird übergeblendet: Die Spurlinie ist dort genauso breit wie die
@@ -120,7 +121,8 @@ export function createMap(container, {
     rememberColors(map);
     paintTheme(map);
   });
-  addEventListener('wmap:theme', () => paintTheme(map));
+  addEventListener('wmap:theme', () => { paintTheme(map); paintRouteColor(map); });
+  addEventListener('wmap:look-painted', () => paintRouteColor(map));
 
   map.addControl(new maplibregl.AttributionControl({
     compact: true,
@@ -689,6 +691,13 @@ function colorRole(l) {
 /** Welche Karten gerade dunkel gezeichnet sind – hell ab Start braucht nichts */
 const painted = new WeakMap();
 
+function paintRouteColor(map) {
+  const color = routeColor();
+  for (const [id, prop, value] of [['route-alt', 'line-color', color], ['route-main', 'line-color', ['coalesce', ['get', 'color'], color]], ['nav-road-track', 'line-color', color]]) {
+    if (map.getLayer(id)) map.setPaintProperty(id, prop, value);
+  }
+}
+
 function paintTheme(map) {
   const dark = theme.dark;
   if (!dark && !painted.get(map)) return;
@@ -897,7 +906,7 @@ function addLayers(map) {
     layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: {
       // Alternativen deutlich sichtbar – blass und schmal waren sie auf dem Autobildschirm kaum zu treffen
-      'line-color': ROUTE_COLOR, 'line-opacity': 0.62,
+      'line-color': routeColor(), 'line-opacity': 0.62,
       'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5.5, 14, 10],
     },
   }, under);
@@ -916,7 +925,7 @@ function addLayers(map) {
     layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: {
       // Bus & Bahn: jede Fahrt in der Farbe ihrer Linie
-      'line-color': ['coalesce', ['get', 'color'], ROUTE_COLOR], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6.5, 14, 11],
+      'line-color': ['coalesce', ['get', 'color'], routeColor()], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6.5, 14, 11],
       'line-opacity': hideCovered,
     },
   }, under);
@@ -936,7 +945,7 @@ function addLayers(map) {
     filter: ['all', ['==', ['geometry-type'], 'Point'], ['boolean', ['get', 'stopDot'], false]],
     paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 14, 6.5],
-      'circle-color': '#ffffff', 'circle-stroke-color': ['coalesce', ['get', 'color'], ROUTE_COLOR],
+      'circle-color': '#ffffff', 'circle-stroke-color': ['coalesce', ['get', 'color'], routeColor()],
       'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 2, 14, 3.5],
       'circle-opacity': legOp, 'circle-stroke-opacity': legOp,
     },
@@ -973,7 +982,7 @@ function addLayers(map) {
     paint: { 'fill-color': '#7b8089', 'fill-opacity': fade(Z - 0.1, Z + 0.4) },
   }, under);
   // So breit wie die Routenlinie (8 px), nah dran so breit wie die Spur
-  roadLine('nav-road-track', 'track', { 'line-color': ROUTE_COLOR, 'line-width': meters('m', 8), 'line-opacity': fade(Z - 0.3, Z) });
+  roadLine('nav-road-track', 'track', { 'line-color': routeColor(), 'line-width': meters('m', 8), 'line-opacity': fade(Z - 0.3, Z) });
   roadLine('nav-road-edge', 'edge', { 'line-color': '#ffffff', 'line-width': meters('m', 0.6), 'line-opacity': fade(Z + 0.2, Z + 0.6, 0.9) });
   roadLine('nav-road-mid', 'mid', { 'line-color': '#ffffff', 'line-width': meters('m', 0.6), 'line-opacity': fade(Z + 0.2, Z + 0.6) });
   roadLine('nav-road-sep', 'sep', { 'line-color': '#ffffff', 'line-width': meters('m', 0.6), 'line-opacity': fade(Z + 0.2, Z + 0.6, 0.9), 'line-dasharray': [4, 5] });

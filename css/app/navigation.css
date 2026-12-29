@@ -25,7 +25,7 @@
     gap: .9rem;
     width: 100%;
     padding: .8rem 1rem;
-    border-radius: 1rem;
+    border-radius: calc(1rem * var(--round));
     background: var(--route-dark);
     color: #fff;
     box-shadow: var(--shadow);
@@ -35,7 +35,7 @@
     .nav-exit {
         position: absolute; right: -.35rem; bottom: -.2rem;
         min-width: 1.4rem; padding: 0 .25rem;
-        border-radius: 999px; background: #fff; color: var(--route-dark);
+        border-radius: var(--pill); background: #fff; color: var(--route-dark);
         font-size: var(--fs-200); font-weight: 700; text-align: center;
     }
     .nav-text { display: grid; line-height: 1.2; min-width: 0; }
@@ -54,14 +54,14 @@
     gap: .15rem;
     margin: -.3rem 0 0 .9rem;
     padding: .45rem .6rem .35rem;
-    border-radius: 0 0 .75rem .75rem;
+    border-radius: 0 0 calc(.75rem * var(--round)) calc(.75rem * var(--round));
     background: color-mix(in srgb, var(--route-dark) 82%, black);
     color: #fff;
 
     .lane {
         display: inline-flex; align-items: center; justify-content: center;
         min-width: 2.1rem; height: 2.1rem; padding: 0 .15rem;
-        border-radius: .4rem;
+        border-radius: calc(.4rem * var(--round));
         opacity: .45;
         .msr { font-size: 1.45rem; line-height: 1; }
         .msr + .msr { margin-left: -.35rem; }
@@ -76,7 +76,7 @@
 .nav-gps {
     margin: .35rem 0 0;
     padding: .35rem .7rem;
-    border-radius: .6rem;
+    border-radius: calc(.6rem * var(--round));
     background: hsl(40 95% 92%);
     color: hsl(30 80% 25%);
     font-size: var(--fs-200);
@@ -91,7 +91,7 @@
     width: fit-content;
     margin: -.2rem 0 0 1.25rem;
     padding: .3rem .8rem;
-    border-radius: 0 0 .75rem .75rem;
+    border-radius: 0 0 calc(.75rem * var(--round)) calc(.75rem * var(--round));
     background: color-mix(in srgb, var(--route-dark) 80%, black);
     color: #fff;
     font-size: var(--fs-200);
@@ -110,7 +110,7 @@
     gap: .3rem;
     min-width: 3.6rem;
     padding: .35rem .35rem .3rem;
-    border-radius: 1rem;
+    border-radius: calc(1rem * var(--round));
     background: var(--surface);
     box-shadow: var(--shadow);
 
@@ -175,7 +175,7 @@
     gap: .75rem;
     margin-top: auto;
     padding: .55rem .75rem calc(.55rem + var(--safe-bottom));
-    border-radius: 1.1rem 1.1rem 0 0;
+    border-radius: calc(1.1rem * var(--round)) calc(1.1rem * var(--round)) 0 0;
     background: var(--surface);
     box-shadow: 0 -2px 12px rgb(0 0 0 / .18);
 

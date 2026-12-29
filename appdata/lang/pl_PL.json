@@ -149,7 +149,11 @@
         }
       },
       "geo": "Otwieraj linki do map (geo:) w WMap",
-      "permissions": "Uprawnienia – lokalizacja, Health Connect"
+      "permissions": "Uprawnienia – lokalizacja, Health Connect",
+      "style": {
+        "title": "Motyw",
+        "hint": "Kolory, narożniki i czcionka aplikacji"
+      }
     },
     "way": {
       "title": "W drodze",
@@ -948,12 +952,14 @@
       "layer": "Warstwy map",
       "extension": "Rozszerzenia",
       "own": "Własne",
-      "active": "Aktywne"
+      "active": "Aktywne",
+      "theme": "Motywy"
     },
     "kind": {
       "layer": "Warstwa mapy",
       "extension": "Rozszerzenie",
-      "own": "Własna warstwa"
+      "own": "Własna warstwa",
+      "theme": "Motyw"
     },
     "type": {
       "geojson": "Dane (GeoJSON)",
@@ -1113,6 +1119,77 @@
         "once": "Ta przeglądarka może wczytać folder tylko raz",
         "unknown": "Folder nie jest już znany",
         "no_access": "Brak dostępu do folderu – zezwól"
+      }
+    },
+    "look": {
+      "new": "Własny motyw",
+      "file": "Plik motywu",
+      "edit": "Edytuj",
+      "copy": "Dostosuj",
+      "copy_name": "{name} (moja wersja)",
+      "offer": "Udostępnij w katalogu",
+      "offer_title": "Udostępnij „{name}” w katalogu",
+      "name": "Nazwa motywu",
+      "need_name": "Nadaj motywowi nazwę",
+      "bad": "To nie jest motyw WMap",
+      "fixed": "Niektóre kolory byłyby mało czytelne. WMap pokazuje je nieco mocniej.",
+      "sample": {
+        "title": "Moje trasy",
+        "button": "Trasa",
+        "tour": "Wieczorna pętla"
+      },
+      "colors": {
+        "accent": "Kolor główny",
+        "bg": "Tło",
+        "field": "Pola i przyciski",
+        "text": "Kolor tekstu",
+        "route": "Trasa na mapie"
+      },
+      "corners": {
+        "title": "Narożniki",
+        "round": "okrągłe",
+        "medium": "średnie",
+        "square": "ostre"
+      },
+      "space": {
+        "title": "Odstępy",
+        "normal": "normalne",
+        "compact": "zwarte"
+      },
+      "font": {
+        "title": "Czcionka",
+        "system": "Systemowa",
+        "rounded": "miękka",
+        "serif": "klasyczna"
+      },
+      "discard": {
+        "title": "Odrzucić zmiany?",
+        "keep": "Edytuj dalej",
+        "yes": "Odrzuć"
+      },
+      "share": {
+        "title": "Udostępnij „{name}”",
+        "text": "Cały motyw jest w linku lub pliku. Nic nie trafia na serwer.",
+        "link": "Link",
+        "file": "Plik",
+        "message": "Motyw WMap „{name}”"
+      },
+      "shared": {
+        "title": "Użyć motywu „{name}”?",
+        "text": "Tak wygląda z nim WMap. W każdej chwili możesz wrócić w Wtyczki › Motywy.",
+        "use": "Użyj"
+      },
+      "names": {
+        "standard": "WMap",
+        "forest": "Las",
+        "night_train": "Nocny pociąg",
+        "contrast": "Wysoki kontrast"
+      },
+      "texts": {
+        "standard": "Domyślny wygląd WMap.",
+        "forest": "Zielony i spokojny, trasa pomarańczowa.",
+        "night_train": "Granat i bursztyn, w dzień ciepły odcień papieru.",
+        "contrast": "Czerń na bieli, mocne kolory."
       }
     }
   },
@@ -4283,7 +4360,8 @@
     },
     "route": {
       "shared_point": "Udostępniony punkt"
-    }
+    },
+    "button": "Udostępnij"
   },
   "places": {
     "kinds": {

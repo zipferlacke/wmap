@@ -9,7 +9,7 @@
     display: grid;
     gap: .6rem;
     padding: .8rem .9rem .9rem;
-    border-radius: 1.1rem;
+    border-radius: calc(1.1rem * var(--round));
     background: var(--surface);
     box-shadow: 0 6px 24px rgb(0 0 0 / .28);
     transform: translate(-50%, 1.5rem);
@@ -33,7 +33,7 @@
     .qa-input { display: flex; gap: .4rem; }
     .qa-input input {
         flex: 1; min-width: 0; height: 2.6rem; padding: 0 .8rem;
-        border: 1px solid var(--line, rgb(0 0 0 / .15)); border-radius: .7rem;
+        border: 1px solid var(--line, rgb(0 0 0 / .15)); border-radius: calc(.7rem * var(--round));
         background: var(--bg-input, transparent); color: inherit; font: inherit;
     }
     .qa-note { color: var(--muted); font-size: var(--fs-100); }
@@ -50,7 +50,7 @@ body.navigating .quick-ask { bottom: calc(var(--nav-bar-h, 4.65rem + var(--safe-
     display: flex; align-items: center; gap: .5rem;
     width: auto; max-width: calc(100vw - 1.5rem);
     padding: .35rem .4rem .35rem .35rem;
-    border-radius: 999px;
+    border-radius: var(--pill);
     background: #1f2328; color: #fff;
     strong { flex: 1; min-width: 0; font-size: var(--fs-300); line-height: 1.2; }
     .qa-icon { width: 1.9rem; height: 1.9rem; font-size: 1.15rem; background: rgb(255 255 255 / .14); color: #fff; }
@@ -61,7 +61,7 @@ body.navigating .quick-ask { bottom: calc(var(--nav-bar-h, 4.65rem + var(--safe-
         .msr { font-size: 1.35rem; }
     }
     .qa-yes {
-        flex: none; border: 0; border-radius: 999px; cursor: pointer;
+        flex: none; border: 0; border-radius: var(--pill); cursor: pointer;
         padding: .45rem .8rem; font: inherit; font-size: var(--fs-200); font-weight: 600;
         background: #2f9e44; color: #fff;
     }
@@ -78,7 +78,7 @@ body.navigating .quick-ask { bottom: calc(var(--nav-bar-h, 4.65rem + var(--safe-
     display: grid;
     gap: .6rem;
     padding: .9rem 1rem calc(.9rem + var(--safe-bottom));
-    border-radius: 1.1rem 1.1rem 0 0;
+    border-radius: calc(1.1rem * var(--round)) calc(1.1rem * var(--round)) 0 0;
     background: var(--surface);
     box-shadow: 0 -2px 12px rgb(0 0 0 / .18);
 
@@ -174,7 +174,7 @@ html.pip-mode {
     display: grid;
     gap: .5rem;
     padding: .6rem .75rem;
-    border-radius: .75rem;
+    border-radius: calc(.75rem * var(--round));
     background: var(--surface-2);
     font-size: var(--fs-200);
     .folder-line { display: flex; align-items: flex-start; gap: .4rem; > .msr { flex-shrink: 0; color: var(--primary, #1a73e8); } }
@@ -200,7 +200,7 @@ html.pip-mode {
     }
     .news-choice {
         display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-        select { font: inherit; padding: .3rem .5rem; border-radius: .5rem; border: 1px solid var(--line, rgb(0 0 0 / .15)); background: var(--bg-input, transparent); color: inherit; }
+        select { font: inherit; padding: .3rem .5rem; border-radius: calc(.5rem * var(--round)); border: 1px solid var(--line, rgb(0 0 0 / .15)); background: var(--bg-input, transparent); color: inherit; }
     }
     .news-release {
         display: grid; gap: .3rem;
@@ -247,7 +247,7 @@ html.pip-mode {
         display: grid; gap: .4rem;
         padding: .7rem .8rem;
         border: 1px solid var(--line);
-        border-radius: .9rem;
+        border-radius: calc(.9rem * var(--round));
         h3 { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: var(--fs-400); .msr { color: var(--route); } }
         p { margin: 0; font-size: var(--fs-300); }
         .button { justify-self: start; }
@@ -271,7 +271,7 @@ html.pip-mode {
 
 /* Update: Ladebalken nach „Aktualisieren“ (ui/news.js) */
 .update-bar {
-    height: .5rem; border-radius: 999px; overflow: hidden; background: var(--surface-2);
+    height: .5rem; border-radius: var(--pill); overflow: hidden; background: var(--surface-2);
     i { display: block; width: 3%; height: 100%; background: var(--route); transition: width .2s; }
 }
 .update-status { margin: .35rem 0 0; color: var(--muted); font-size: var(--fs-200); font-variant-numeric: tabular-nums; }

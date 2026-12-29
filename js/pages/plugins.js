@@ -4,6 +4,8 @@
  *   Kartenebenen   aus dem Katalog (WMap-Server) und eingebaute (Wander-,
  *                  Rad-, MTB-Wege). Aktivieren legt sie auf die Hauptkarte
  *                  (Ebenen-Menü), deaktivieren nimmt sie wieder weg.
+ *   Themes         Farben, Ecken, Schrift (core/look.js, Editor: pages/plugin-look.js) –
+ *                  mitgeliefert, eigene, aus dem Katalog, per Link (#theme=…) oder Datei
  *   Erweiterungen  JavaScript, das die App verändert (map/extensions.js) – erst
  *                  nach einem deutlichen Hinweis aktiv.
  *   Eigene         selbst geladene Ebenen: Datei, Adresse (auch mit Passwort),
@@ -13,32 +15,37 @@
  * Antippen zeigt ein Plugin groß: Beschreibung, Anbieter, Stand, Quelle –
  * und den Knopf Aktivieren/Deaktivieren.
  *
- * Aufruf: plugins.html · ?f=layer|extension|own|active · ?id=…
+ * Aufruf: plugins.html · ?f=layer|theme|extension|own|active · ?id=…
  */
 import { mountAppBar } from '../ui/appbar.js';
 import { api } from '../services/api.js';
 import { konto, ensureLogin } from '../services/konto.js';
 import { local } from '../data/store.js';
+import { theme } from '../core/theme.js';
 import { layers, newLayer, rasterLayer } from '../map/layers.js';
 import { extensions } from '../map/extensions.js';
 import { addOwnSource, addOwnFiles } from '../ui/own-source.js';
 import { pluginFolders, folderMode } from '../data/plugin-folders.js';
 import { ask, toast } from '../ui/dialogs.js';
 import { esc } from '../core/geo.js';
+import { LOOKS, lookStore, cleanLook, newLookId } from '../core/look.js';
+import { thumb, lookName, openEditor, shareLook, lookFromHash } from './plugin-look.js';
 import { PRESETS, legendHtml } from '../map/presets.js';
 import { locale, t } from '../core/i18n.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 mountAppBar();
+const looks = lookStore(local);
 
 const FILTERS = [
   ['all', 'apps', t('plugins.filter.all')],
   ['layer', 'layers', t('plugins.filter.layer')],
+  ['theme', 'palette', t('plugins.filter.theme')],
   ['extension', 'bolt', t('plugins.filter.extension')],
   ['own', 'folder', t('plugins.filter.own')],
   ['active', 'check_circle', t('plugins.filter.active')],
 ];
-const KIND_LABEL = { layer: t('plugins.kind.layer'), extension: t('plugins.kind.extension'), own: t('plugins.kind.own') };
+const KIND_LABEL = { layer: t('plugins.kind.layer'), theme: t('plugins.kind.theme'), extension: t('plugins.kind.extension'), own: t('plugins.kind.own') };
 const TYPE = { geojson: t('plugins.type.geojson'), raster: t('plugins.type.raster'), stored: t('plugins.type.stored'), script: t('plugins.type.script') };
 
 /* Eingebaut: die Wegenetze von Waymarked Trails – dieselben Schalter wie im Ebenen-Menü */
@@ -63,7 +70,16 @@ async function load() {
   try { server = await api(['plugins', 'list']); } catch (err) { serverError = err.message; }
   const state = local.get('wmap.layers', {});
 
+  const look = looks.active(), mineLooks = looks.own();
+  const lookItem = (l, more = {}) => ({ id: `t${l.id}`, kind: 'theme', icon: 'palette', name: lookName(l), operator: l.by, look: l, active: look === l.id, ...more });
   items = [
+    ...LOOKS.map((l) => lookItem(l, { description: t(`plugins.look.texts.${l.id}`), operator: 'WMap', shipped: true })),
+    ...mineLooks.filter((l) => !server.some((p) => p.source_type === 'theme' && l.id === `p${p.id}`)).map((l) => lookItem(l, { operator: l.by || t('plugins.source.self'), localOnly: true })),
+    ...server.filter((p) => p.source_type === 'theme').map((p) => {
+      let l = null;
+      try { l = cleanLook({ ...JSON.parse(p.look), id: `p${p.id}`, name: p.name, by: p.operator || p.author }); } catch { /* unbrauchbar */ }
+      return l && lookItem(l, { description: p.description, contact: p.contact, status: p.status, mine: !!+p.mine, server: p });
+    }).filter(Boolean),
     ...BUILTIN.map((b) => ({
       id: `wmt-${b.key}`, kind: 'layer', icon: b.icon, name: b.name, operator: 'Waymarked Trails', type: t('plugins.type.raster'),
       description: t('plugins.builtin.description', { text: b.text }), builtin: b.key,
@@ -76,7 +92,7 @@ async function load() {
         description: p.text, attribution: p.attribution.replace(/<[^>]+>/g, ''), url: p.url, preset: p, installed, active: !!installed,
       };
     }),
-    ...server.map((p) => {
+    ...server.filter((p) => p.source_type !== 'theme').map((p) => {
       const ext = p.source_type === 'script';
       const installed = ext ? exts.find((x) => x.pluginId === p.id) : own.find((l) => l.source?.pluginId === p.id);
       return {
@@ -119,7 +135,7 @@ function paintGrid() {
   const list = visible();
   $('.plug-grid').innerHTML = list.length ? list.map((i) => `
     <button type="button" class="plug-card${i.active ? ' active' : ''}" data-id="${esc(i.id)}">
-      <span class="msr plug-icon kind-${i.kind}">${i.icon}</span>
+      ${i.look ? thumb(i.look) : `<span class="msr plug-icon kind-${i.kind}">${i.icon}</span>`}
       <span class="plug-text">
         <strong>${esc(i.name)}</strong>
         <small>${esc([i.operator, KIND_LABEL[i.kind]].filter(Boolean).join(' · '))}</small>
@@ -155,12 +171,15 @@ function showDetail(id, { push = true } = {}) {
   box.innerHTML = `
     <button type="button" class="button plug-back" data-act="back"><span class="msr">arrow_back</span> ${t('plugins.detail.back')}</button>
     <div class="plug-hero">
-      <span class="msr plug-icon big kind-${i.kind}">${i.icon}</span>
+      ${i.look ? thumb(i.look) : `<span class="msr plug-icon big kind-${i.kind}">${i.icon}</span>`}
       <div><h2>${esc(i.name)}</h2><p class="muted">${esc(i.operator ?? '')}</p></div>
     </div>
     <div class="plug-actions">
-      <button type="button" class="button ${i.active ? '' : 'primary'}" data-act="toggle">
+      <button type="button" class="button ${i.active ? '' : 'primary'}" data-act="toggle" ${i.look?.id === 'standard' && i.active ? 'hidden' : ''}>
         <span class="msr">${i.active ? 'toggle_off' : 'toggle_on'}</span> ${i.active ? t('plugins.detail.deactivate') : t('plugins.detail.activate')}</button>
+      ${i.look ? `${i.shipped ? '' : `<button type="button" class="button" data-act="look-share"><span class="msr">share</span> ${t('share.button')}</button>`}
+        <button type="button" class="button" data-act="look-edit"><span class="msr">${i.localOnly ? 'edit' : 'content_copy'}</span> ${i.localOnly ? t('plugins.look.edit') : t('plugins.look.copy')}</button>
+        ${i.localOnly ? `<button type="button" class="button" data-act="look-offer"><span class="msr">publish</span> ${t('plugins.look.offer')}</button>` : ''}` : ''}
       ${i.kind === 'own' ? `<a class="button" href="./ebenen.html"><span class="msr">map</span> ${t('plugins.detail.on_map')}</a>` : ''}
       ${i.kind === 'own' || i.localOnly || i.mine ? `<button type="button" class="button" data-act="delete"><span class="msr">delete</span> ${t('common.delete')}</button>` : ''}
     </div>
@@ -213,7 +232,9 @@ function showList({ push = true } = {}) {
 
 async function toggle(i) {
   const on = !i.active;
-  if (i.builtin) {
+  if (i.look) {
+    looks.use(on ? i.look : null);
+  } else if (i.builtin) {
     const state = local.get('wmap.layers', {});
     state[i.builtin] = on;
     local.set('wmap.layers', state);
@@ -271,10 +292,12 @@ async function remove(i) {
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('common.delete'), primary: true }] });
   if (v !== 'yes') return;
   try {
-    if (i.kind === 'own') await layers.remove(i.layer.id);
+    if (i.look && !i.server) looks.remove(i.look.id);
+    else if (i.kind === 'own') await layers.remove(i.layer.id);
     else if (i.localOnly) await extensions.remove(i.ext.id);
     else if (i.mine) {
       await api(['plugins', 'delete'], { id: i.server.id });
+      if (i.look) looks.remove(i.look.id);
       if (i.installed) await (i.kind === 'extension' ? extensions.remove(i.installed.id) : layers.remove(i.installed.id));
     }
     toast(t('plugins.delete.done'));
@@ -302,6 +325,50 @@ async function addScript() {
   await extensions.set({ id, name: v.name || new URL(v.url).pathname.split('/').pop(), url: v.url, operator: new URL(v.url).hostname, active: false });
   await load();
   showDetail(`x${id}`);
+}
+
+/* ── Themes: bauen, ändern, anbieten ──────────────────────────────────────── */
+
+function editLook(i = null) {
+  const own = i?.localOnly;
+  const start = own ? i.look : { ...(i?.look ?? LOOKS[0]), id: newLookId(), by: '', name: i && !i.shipped ? t('plugins.look.copy_name', { name: i.name }) : '' };
+  history.pushState(null, '', '?f=theme');
+  document.title = t('plugins.page_title');
+  for (const s of ['.plug-grid', '.plug-filter', '.plug-add']) $(s).hidden = true;
+  const box = $('.plug-detail');
+  box.hidden = false;
+  window.scrollTo({ top: 0 });
+  openEditor(box, start, { onDone: async (l) => {
+    if (l) { looks.put(l); if (!own) looks.use(l); }
+    await load();
+    filter = 'theme';
+    if (l || own) showDetail(`t${l?.id ?? i.look.id}`); else showList({ push: false });
+  } });
+}
+async function offerLook(i) {
+  if (!await ensureLogin(t('plugins.offer.login_reason'))) return;
+  const v = await ask({
+    icon: 'publish', title: t('plugins.look.offer_title', { name: i.name }),
+    html: `<div class="plugin-form"><label>${t('plugins.offer.description')}<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+        <label>${t('plugins.offer.operator')}<input type="text" name="operator" maxlength="60" value="${esc(konto.user()?.name ?? '')}"></label>
+        <label class="plugin-public"><input type="checkbox" name="publish" checked> ${t('plugins.offer.publish')}</label></div>`,
+    buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('plugins.look.offer'), primary: true }],
+    read: (dlg) => Object.fromEntries([...dlg.querySelectorAll('.plugin-form [name]')].map((x) => [x.name, x.type === 'checkbox' ? x.checked : x.value.trim()])),
+  });
+  if (!v || v === 'no') return;
+  try {
+    const { light, dark, corners, space, font } = i.look;
+    const r = await api(['plugins', 'save'], { ...v, name: i.look.name, source_type: 'theme', data: JSON.stringify({ light, dark, corners, space, font }) });
+    toast(r.status === 'public' ? t('plugins.offer.published') : t('plugins.offer.private'));
+    await load();
+    filter = 'theme';
+    showList();
+  } catch (err) { toast(err.message); }
+}
+async function addLook(l) {
+  looks.put(l);
+  await load();
+  showDetail(`t${l.id}`);
 }
 
 async function offer() {
@@ -344,8 +411,12 @@ document.addEventListener('click', async (e) => {
   if (act === 'back') showList();
   if (act === 'toggle' && current) { e.target.closest('button').disabled = true; try { await toggle(current); } catch { showDetail(current.id, { push: false }); } }
   if (act === 'delete' && current) remove(current);
+  if (act === 'look-share' && current) shareLook(current.look);
+  if (act === 'look-edit' && current) editLook(current);
+  if (act === 'look-offer' && current) offerLook(current);
   const add = e.target.closest('button[data-add]')?.dataset.add;
   if (add === 'source') { if (await addOwnSource({ toast, index: items.length })) { await load(); filter = 'own'; showList(); } }
+  if (add === 'look') editLook();
   if (add === 'script') addScript();
   if (add === 'offer') offer();
   if (add === 'plugin-folder') {
@@ -376,6 +447,13 @@ document.addEventListener('change', async (e) => {
     const r = await pluginFolders.readOnce(inp.files, { index: items.length });
     inp.value = '';
     folderLoaded(r.name, r);
+    return;
+  }
+  if (inp.dataset.add === 'look-file') {
+    let l = null;
+    try { l = cleanLook({ ...JSON.parse(await inp.files[0].text()), id: '' }); } catch { /* kein JSON */ }
+    inp.value = '';
+    if (l) addLook(l); else toast(t('plugins.look.bad'));
     return;
   }
   const r = await addOwnFiles(inp.files, { index: items.length });
@@ -433,3 +511,21 @@ addEventListener('popstate', () => {
 await load();
 const startId = new URLSearchParams(location.search).get('id');
 if (startId) showDetail(startId, { push: false }); else showList({ push: false });
+/* Geteiltes Theme: ansehen, dann nehmen oder nicht */
+async function sharedLook() {
+  const l = await lookFromHash();
+  if (!l) return;
+  history.replaceState(null, '', './plugins.html?f=theme');
+  theme.tryLook(l);
+  const v = await ask({ icon: 'palette', title: t('plugins.look.shared.title', { name: lookName(l) }), text: t('plugins.look.shared.text'),
+    buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('plugins.look.shared.use'), primary: true }] });
+  theme.tryLook(undefined);
+  filter = 'theme';
+  if (v !== 'yes') { showList({ push: false }); return; }
+  looks.put(l);
+  looks.use(l);
+  await load();
+  showDetail(`t${l.id}`);
+}
+addEventListener('hashchange', sharedLook);
+sharedLook();
