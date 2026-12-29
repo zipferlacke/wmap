@@ -70,7 +70,7 @@
       "dashboard": "Aperçu",
       "tours": "Parcours",
       "discover": "Découvrir",
-      "plugins": "Plugins",
+      "plugins": "Extensions",
       "main": "Navigation principale",
       "my_tours": "Mes parcours",
       "plan_tour": "Planifier un parcours",
@@ -200,8 +200,8 @@
     },
     "account": {
       "title": "Compte",
-      "intro": "WMap utilise ton compte OpenStreetMap – pour ajouter et améliorer des lieux, partager et noter des parcours et pour tes propres plugins. WMap n'a pas de mot de passe à lui ; tout le reste fonctionne sans compte.",
-      "delete": "Supprimer le compte – avec parcours, plugins et notes",
+      "intro": "WMap utilise ton compte OpenStreetMap – pour ajouter et améliorer des lieux, partager et noter des parcours et pour tes propres extensions. WMap n'a pas de mot de passe à lui ; tout le reste fonctionne sans compte.",
+      "delete": "Supprimer le compte – avec parcours, extensions et notes",
       "none": "Pas encore de compte ? Tu le crées lors de la connexion sur openstreetmap.org.",
       "login_missing": "La connexion à OpenStreetMap manque",
       "signed_in": "Connecté en tant que {name}",
@@ -332,7 +332,7 @@
         "text": "Sentiers de randonnée et pistes cyclables, parcours d'autres personnes"
       },
       "plugins": {
-        "title": "Plugins",
+        "title": "Extensions",
         "text": "Photos aériennes, géologie, données perso, extensions",
         "active": "{n} actif(s)"
       },
@@ -426,13 +426,13 @@
     "title": "Supprimer le compte",
     "what": {
       "title": "Qu'est-ce qu'un compte WMap ?",
-      "text": "WMap fonctionne sans compte. Tu n'as besoin d'un compte que pour partager des parcours ou des plugins et pour noter des parcours. La connexion se fait avec ton compte OpenStreetMap ; WMap n'en conserve que ton nom OSM et ton numéro d'utilisateur OSM – ni mot de passe ni adresse e-mail."
+      "text": "WMap fonctionne sans compte. Tu n'as besoin d'un compte que pour partager des parcours ou des extensions et pour noter des parcours. La connexion se fait avec ton compte OpenStreetMap ; WMap n'en conserve que ton nom OSM et ton numéro d'utilisateur OSM – ni mot de passe ni adresse e-mail."
     },
     "deleted": {
       "title": "Ce qui est supprimé",
       "name": "ton nom et ton numéro d'utilisateur OSM sur le serveur WMap",
       "tours": "tous les parcours que tu as enregistrés – privés et publiés – avec les notes des autres à leur sujet",
-      "plugins": "tous les plugins que tu as créés – privés et publiés, avec les données envoyées",
+      "plugins": "toutes les extensions que tu as créées – privées et publiées, avec les données envoyées",
       "ratings": "tes notes et commentaires sur les parcours des autres",
       "logins": "toutes les connexions sur tous les appareils",
       "final": "La suppression est immédiate et définitive ; il ne reste rien sur le serveur.",
@@ -447,7 +447,7 @@
     },
     "no_login": {
       "title": "Impossible de te connecter ?",
-      "text": "Si tu ne peux plus te connecter, écris à <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a> avec ton nom OpenStreetMap et – si possible – le nom d'un de tes parcours ou plugins. Nous supprimerons alors le compte à la main, au plus tard sous 30 jours, et te le confirmerons."
+      "text": "Si tu ne peux plus te connecter, écris à <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a> avec ton nom OpenStreetMap et – si possible – le nom d'un de tes parcours ou extensions. Nous supprimerons alors le compte à la main, au plus tard sous 30 jours, et te le confirmerons."
     },
     "summary": {
       "published": " ({n} publié(s))",
@@ -456,8 +456,8 @@
         "other": "{n} parcours"
       },
       "plugins": {
-        "one": "{n} plugin",
-        "other": "{n} plugins"
+        "one": "{n} extension",
+        "other": "{n} extensions"
       },
       "ratings": {
         "one": "{n} note",
@@ -468,7 +468,7 @@
       "logged_out": "Tu n'es pas connecté ici. Connecte-toi avec le compte OpenStreetMap auquel ton compte WMap correspond – ensuite tu pourras le supprimer.",
       "signed_in": "Connecté en tant que <strong>{name}</strong>.",
       "contains": "Il comprend {list}.",
-      "empty": "Ce compte ne comprend ni parcours, ni plugins, ni notes.",
+      "empty": "Ce compte ne comprend ni parcours, ni extensions, ni notes.",
       "expired": "{error} – reconnecte-toi.",
       "deleted_with": "Le compte <strong>{name}</strong> est supprimé – avec {list}.",
       "deleted": "Le compte <strong>{name}</strong> est supprimé.",
@@ -477,7 +477,7 @@
     "login_reason": "Pour supprimer",
     "confirm": {
       "title": "Vraiment supprimer le compte ?",
-      "text": "Ton compte WMap, tous tes parcours, plugins et notes seront supprimés immédiatement et définitivement. C'est irréversible. Ton compte OpenStreetMap reste tel quel.",
+      "text": "Ton compte WMap, tous tes parcours, extensions et notes seront supprimés immédiatement et définitivement. C'est irréversible. Ton compte OpenStreetMap reste tel quel.",
       "button": "Supprimer définitivement"
     },
     "error": {
@@ -507,7 +507,7 @@
       "empty": "Pas encore de calques. Charge un fichier GeoJSON – par ex. exporté depuis QGIS.",
       "source": {
         "url": "depuis {host}",
-        "plugin": "Plugin de {operator}",
+        "plugin": "Extension de {operator}",
         "file": "depuis un fichier"
       },
       "color": "Couleur",
@@ -522,16 +522,16 @@
         "single": "– une couleur –"
       },
       "on_main": "Aussi sur la carte principale",
-      "as_plugin": "En plugin"
+      "as_plugin": "En extension"
     },
     "delete": {
       "title": "Supprimer « {name} » ?",
       "text": "Le calque disparaît de cet appareil."
     },
     "plugin": {
-      "too_big": "Trop gros pour un plugin (max. 2 Mo) – propose-le plutôt sous forme de lien",
-      "login_reason": "Pour l'envoyer en plugin",
-      "title": "Enregistrer comme plugin",
+      "too_big": "Trop gros pour une extension (max. 2 Mo) – propose-le plutôt sous forme de lien",
+      "login_reason": "Pour l'envoyer en extension",
+      "title": "Enregistrer comme extension",
       "name": "Nom",
       "description": {
         "title": "Description",
@@ -541,7 +541,7 @@
       "data_date": "Date des données",
       "publish": "Proposer publiquement – sinon seulement pour toi",
       "upload": "Envoyer",
-      "published": "Publié comme plugin",
+      "published": "Publié comme extension",
       "private": "Envoyé – seulement pour toi (aussi sur d'autres appareils)"
     },
     "info": {
@@ -883,31 +883,31 @@
     }
   },
   "plugins": {
-    "page_title": "Plugins – WMap",
-    "title": "Plugins",
-    "search": "Rechercher des plugins",
+    "page_title": "Extensions – WMap",
+    "title": "Extensions",
+    "search": "Rechercher des extensions",
     "add": {
       "title": "Ajouter",
       "file": "Fichier GeoJSON",
-      "folder": "Ajouter un dossier de plugins",
+      "folder": "Ajouter un dossier d'extensions",
       "folder_once": "Lire un dossier",
       "source": "Adresse (aussi avec mot de passe)",
-      "script": "Extension par adresse",
-      "offer": "Proposer un plugin",
-      "howto": "Comment construire un plugin – structure d'un dossier de plugins",
-      "hint": "Tes propres calques restent uniquement sur cet appareil. « Proposer un plugin » place un calque ou une extension dans le catalogue – en privé (seulement pour toi, sur tous tes appareils) ou en public ; cela demande un compte WMap."
+      "script": "Fonction par adresse",
+      "offer": "Proposer une extension",
+      "howto": "Créer une extension",
+      "hint": "Tes propres calques restent uniquement sur cet appareil. « Proposer une extension » place un calque ou une fonction dans le catalogue – en privé (seulement pour toi, sur tous tes appareils) ou en public ; cela demande un compte WMap."
     },
     "filter": {
       "all": "Tous",
       "layer": "Calques de carte",
-      "extension": "Extensions",
+      "extension": "Fonctions",
       "own": "Perso",
       "active": "Actifs",
       "theme": "Thèmes"
     },
     "kind": {
       "layer": "Calque de carte",
-      "extension": "Extension",
+      "extension": "Fonction",
       "own": "Calque perso",
       "theme": "Thème"
     },
@@ -939,9 +939,9 @@
     },
     "source": {
       "self": "toi-même",
-      "ext_folder": "Depuis ton dossier de plugins : {path}",
+      "ext_folder": "Depuis ton dossier d'extensions : {path}",
       "ext_url": "Ajouté par toi par adresse.",
-      "plugin_folder": "depuis un dossier de plugins",
+      "plugin_folder": "depuis un dossier d'extensions",
       "folder": "depuis un dossier",
       "file": "depuis un fichier",
       "file_path": "Fichier : {path}"
@@ -953,28 +953,22 @@
       "server_error": "Catalogue injoignable pour le moment : {error}"
     },
     "detail": {
-      "page_title": "{name} – Plugins – WMap",
+      "page_title": "{name} – Extensions – WMap",
       "operator": "Fournisseur : {operator}",
       "data_date": "Date des données : {date}",
       "contact": "Contact : {contact}",
       "private": "Privé – seulement pour toi",
       "local": "Seulement sur cet appareil",
-      "back": "Tous les plugins",
+      "back": "Toutes les extensions",
       "deactivate": "Désactiver",
       "activate": "Activer",
       "on_map": "Voir sur la carte",
-      "warning": "Une extension est du code de programme. Une fois active, elle peut tout ce que WMap peut – y compris voir ta position. N'active que ce que tu connais et dont tu fais confiance au fournisseur.",
       "source": "Source : {url}",
       "opacity": {
         "title": "Opacité",
         "label": "Opacité en pourcentage",
         "value": "{v} %"
       }
-    },
-    "activate": {
-      "title": "Activer « {name} » ?",
-      "text_url": "L'extension charge du code de programme depuis {host} et peut tout faire dans WMap – y compris voir ta position. N'active que si tu fais confiance au fournisseur.",
-      "text_folder": "L'extension de ton dossier de plugins ({path}) peut tout faire dans WMap – y compris voir ta position. N'active que si tu fais confiance au fournisseur."
     },
     "toast": {
       "active": "« {name} » est actif – sur la carte dans le menu des calques",
@@ -986,23 +980,22 @@
     },
     "delete": {
       "title": "Supprimer « {name} » ?",
-      "server": "Le plugin disparaît du catalogue – pour tout le monde.",
+      "server": "L'extension disparaît du catalogue – pour tout le monde.",
       "local": "Il disparaît de cet appareil.",
       "done": "Supprimé"
     },
     "script": {
-      "hint": "Un module JavaScript (https, .js/.mjs) avec <code>export function activate(wmap)</code>. Il ne s'exécute que lorsque tu l'actives.",
-      "name": "Nom",
+      "hint": "Un projet GitHub, un <code>wmap-plugin.json</code> ou un fichier <code>.js</code>. Elle ne s'exécute que lorsque tu l'actives.",
       "url": {
         "title": "Adresse",
-        "placeholder": "https://…/extension.js"
+        "placeholder": "https://github.com/nom/projet"
       },
       "add": "Ajouter",
-      "bad_url": "Indique une adresse https vers un fichier .js"
+      "bad_url": "Indique une adresse https vers un projet GitHub, un fichier .json ou .js"
     },
     "offer": {
-      "login_reason": "Pour proposer un plugin",
-      "hint": "Un calque de carte ou une extension qui se trouve chez toi ou chez un fournisseur. Tes propres données mesurées, tu les envoies comme plugin sous « Calques perso ».",
+      "login_reason": "Pour proposer une extension",
+      "hint": "Un calque de carte ou une fonction qui se trouve chez toi ou chez un fournisseur. Tes propres données mesurées, tu les envoies comme extension sous « Calques perso ».",
       "name": "Nom",
       "description": "Description",
       "operator": "Fournisseur",
@@ -1011,20 +1004,24 @@
         "title": "Type",
         "geojson": "Lien GeoJSON",
         "raster": "Tuiles de carte ou WMS",
-        "script": "Extension (JavaScript)"
+        "script": "Fonction (JavaScript)"
       },
       "link": "Lien (https)",
       "attribution": "Mention de la source",
       "data_date": "Date des données",
       "publish": "Proposer publiquement – sinon seulement pour toi",
       "published": "Publié – pour tous dans le catalogue",
-      "private": "Enregistré – seulement pour toi"
+      "private": "Enregistré – seulement pour toi",
+      "address": {
+        "file": "Dans le catalogue, tout le monde voit l’adresse {host}. Pour ton propre cloud ou un NAS, mieux vaut la masquer : le serveur WMap va alors chercher le fichier.",
+        "other": "Dans le catalogue, tout le monde voit l’adresse {host} et chaque appareil charge directement de là. Impossible de la masquer ici. Si le serveur est chez toi, mieux vaut ne pas l’ajouter au catalogue."
+      }
     },
     "folders": {
       "add_failed": "Le dossier n'a pas fonctionné : {error}",
       "remove": {
         "title": "Retirer « {name} » ?",
-        "text": "WMap oublie le dossier et retire les calques et extensions qui en viennent. Les fichiers du dossier restent.",
+        "text": "WMap oublie le dossier et retire les calques et fonctions qui en viennent. Les fichiers du dossier restent.",
         "button": "Retirer",
         "label": "Retirer le dossier"
       },
@@ -1037,11 +1034,11 @@
         "other": "{n} calques"
       },
       "extensions": {
-        "one": "{n} extension",
-        "other": "{n} extensions"
+        "one": "{n} fonction",
+        "other": "{n} fonctions"
       },
       "once_hint": "Ce navigateur ne peut lire un dossier qu'une seule fois, sans le mémoriser – l'application, Chrome et Edge le peuvent. Pour relire : choisis simplement à nouveau le même dossier.",
-      "title": "Dossier de plugins",
+      "title": "Dossier d'extensions",
       "reload": "Relire"
     },
     "files": {
@@ -1056,7 +1053,7 @@
     "folder": {
       "fallback_name": "Dossier",
       "operator": "depuis ton dossier",
-      "default_name": "Plugin",
+      "default_name": "Extension",
       "error": {
         "no_script": "script manquant",
         "no_data": "pas de données",
@@ -1120,7 +1117,7 @@
       },
       "shared": {
         "title": "Utiliser le thème « {name} » ?",
-        "text": "Voici WMap avec ce thème. Vous pouvez revenir en arrière dans Plugins › Thèmes.",
+        "text": "Voici WMap avec ce thème. Vous pouvez revenir en arrière dans Extensions › Thèmes.",
         "use": "Utiliser"
       },
       "names": {
@@ -1135,32 +1132,75 @@
         "night_train": "Bleu nuit et ambre, ton papier chaud le jour.",
         "contrast": "Noir sur blanc, couleurs vives."
       }
+    },
+    "cloud_folder": {
+      "title": "Dossier du cloud",
+      "text": "Mets des extensions dans un dossier de ton Nextcloud et partage-le. Quiconque saisit le lien ici a les mêmes, aussi sur le téléphone et sans compte. Rien n’est publié. WMap récupère les modifications tout seul.",
+      "link": "Lien du dossier partagé",
+      "password": "Mot de passe, si le lien en a un",
+      "connect": "Connecter",
+      "login": "Me connecter à mon cloud",
+      "bad_link": "Ce n’est pas un lien de dossier partagé. Chez Nextcloud, il contient /s/ et un identifiant."
+    },
+    "choose": {
+      "make": "Créer soi-même",
+      "load": "Charger",
+      "publish": "Publier",
+      "map": {
+        "title": "Ta propre carte",
+        "text": "Placer des points, les décrire, partager"
+      },
+      "look": {
+        "title": "Ton propre thème",
+        "text": "Couleurs, coins et police"
+      },
+      "file": {
+        "title": "Fichier",
+        "text": "Carte (GeoJSON, KML, CSV) ou thème"
+      },
+      "address": {
+        "title": "Adresse",
+        "text": "Tuiles, WMS, carte ou fonction"
+      },
+      "folder": {
+        "title": "Dossier de l’appareil",
+        "text": "Plusieurs extensions à la fois"
+      },
+      "cloud": {
+        "title": "Dossier du cloud",
+        "text": "Pour un groupe, sans publier"
+      },
+      "offer": {
+        "title": "Proposer dans le catalogue",
+        "text": "En privé ou pour tous, avec un compte WMap"
+      }
     }
   },
   "plugin_howto": {
-    "page_title": "Construire des plugins – WMap",
-    "title": "Construire des plugins",
+    "page_title": "Construire des extensions – WMap",
+    "title": "Construire des extensions",
     "intro": {
       "title": "De quoi s'agit-il",
-      "text": "Un dossier de plugins est un dossier tout à fait normal sur ton appareil – ou dans Nextcloud, Drive, Syncthing … WMap y lit des <strong>calques de carte</strong> et des <strong>extensions</strong>. Tu peux ajouter plusieurs dossiers ; WMap les retient, et « Relire » récupère les fichiers modifiés.",
+      "text": "Un dossier d'extensions est un dossier tout à fait normal sur ton appareil – ou dans Nextcloud, Drive, Syncthing … WMap y lit des <strong>calques de carte</strong> et des <strong>fonctions</strong>. Tu peux ajouter plusieurs dossiers ; WMap les retient, et « Relire » récupère les fichiers modifiés.",
       "layer": "<strong>Un simple calque :</strong> dépose un fichier GeoJSON dans le dossier – c'est tout.",
       "named": "<strong>Calque avec nom, description, couleur :</strong> un sous-dossier avec un fichier <code>wmap-plugin.json</code>.",
       "tiles": "<strong>Tuiles de carte</strong> (p. ex. une carte géologique, WMS) : aussi via <code>wmap-plugin.json</code>.",
-      "extension": "<strong>Vrai plugin avec du code</strong> (extension) : un fichier JavaScript qui fait quelque chose sur la carte."
+      "extension": "<strong>Vraie extension avec du code</strong> (fonction) : un fichier JavaScript qui fait quelque chose sur la carte."
     },
     "where": {
       "title": "Où ça marche",
       "app": "<strong>Application WMap</strong> (Android, Windows, macOS, Linux) : choisis un dossier, WMap le retient.",
       "chrome": "<strong>Chrome et Edge</strong> (aussi comme application web installée) : pareil – après un redémarrage, le navigateur demande une fois si WMap peut relire.",
       "firefox": "<strong>Firefox et Safari :</strong> seulement <em>lecture unique</em>. Ces navigateurs n'offrent pas l'interface d'accès durable aux dossiers (File System Access) – Mozilla la juge trop risquée, car un site web pourrait ainsi écrire dans de vrais dossiers. Pour mettre à jour, choisis simplement à nouveau le même dossier.",
-      "add": "Ajouter : <a href=\"./plugins.html\">Plugins</a> → Ajouter → « Ajouter un dossier de plugins »."
+      "add": "Ajouter : <a href=\"./plugins.html\">Extensions</a> → Ajouter → « Dossier de l’appareil ».",
+      "cloud": "<strong>Dossier cloud</strong> (partout, y compris Firefox, Safari et téléphone) : « Dossier du cloud », en se connectant ou avec le lien d’un dossier Nextcloud partagé. Tout un groupe a ainsi les mêmes extensions sans les publier."
     },
     "layout": {
       "title": "Structure d'un dossier",
-      "code": "Mes plugins/\n├── Miradors.geojson              → calque « Miradors »\n├── Reseau-de-mesure/\n│   ├── wmap-plugin.json          → calque avec nom, description, couleur\n│   └── points-de-mesure.geojson\n├── Geologie/\n│   └── wmap-plugin.json          → tuiles de carte (tiles)\n└── Alerte-meteo/\n    ├── wmap-plugin.json          → extension (script)\n    └── main.js",
+      "code": "Mes extensions/\n├── Miradors.geojson              → calque « Miradors »\n├── Reseau-de-mesure/\n│   ├── wmap-plugin.json          → calque avec nom, description, couleur\n│   └── points-de-mesure.geojson\n├── Geologie/\n│   └── wmap-plugin.json          → tuiles de carte (tiles)\n└── Alerte-meteo/\n    ├── wmap-plugin.json          → fonction (script)\n    └── main.js",
       "loose_data": "Les fichiers <code>.geojson</code>/<code>.json</code> isolés deviennent chacun un calque, nommé d'après le fichier.",
-      "loose_js": "Les fichiers <code>.js</code> isolés deviennent des extensions (voir plus bas).",
-      "subfolder": "Tout ce qui est dans un sous-dossier avec <code>wmap-plugin.json</code> appartient à ce plugin.",
+      "loose_js": "Les fichiers <code>.js</code> isolés deviennent des fonctions (voir plus bas).",
+      "subfolder": "Tout ce qui est dans un sous-dossier avec <code>wmap-plugin.json</code> appartient à cette extension.",
       "depth": "Sous-dossiers jusqu'à 5 niveaux de profondeur ; les fichiers et dossiers commençant par un point sont ignorés."
     },
     "geojson": {
@@ -1168,7 +1208,7 @@
       "code": "{\n  \"name\": \"Réseau de mesure Vosges\",\n  \"description\": \"Points de mesure des eaux souterraines, mis à jour chaque mois.\",\n  \"operator\": \"Syndicat des eaux des Vosges\",\n  \"attribution\": \"© Syndicat des eaux des Vosges, CC BY 4.0\",\n  \"data\": \"points-de-mesure.geojson\",\n  \"color\": \"#1a73e8\",\n  \"colorBy\": \"niveau\"\n}",
       "fields": {
         "name": "Nom dans WMap (sinon le nom du dossier)",
-        "description": "Description sur la page du plugin",
+        "description": "Description sur la page de l'extension",
         "operator": "Fournisseur et mention de la source",
         "color": "Couleur des points, lignes et surfaces",
         "color_by": "Propriété numérique – colorée du bleu (bas) au rouge (haut)",
@@ -1182,29 +1222,46 @@
       "wms": "Pour un service WMS, un modèle de tuile avec <code>BBOX={bbox-epsg-3857}</code>, <code>CRS=EPSG:3857</code>, <code>WIDTH=512&amp;HEIGHT=512</code>."
     },
     "extension": {
-      "title": "Extension – un vrai plugin",
+      "title": "Fonction avec du code",
       "json": {
-        "code": "{\n  \"name\": \"Alerte météo\",\n  \"description\": \"Affiche les alertes météo sous forme de surface.\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\"\n}"
+        "code": "{\n  \"name\": \"Niveaux d'eau\",\n  \"description\": \"Affiche les niveaux de la rivière.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js – un module ES dans un seul fichier\nexport function activate(wmap) {\n  wmap.onMapReady((map) => {\n    map.addSource('warnung', { type: 'geojson', data: 'https://example.org/warnungen.geojson' });\n    map.addLayer({ id: 'warnung', type: 'fill', source: 'warnung',\n      paint: { 'fill-color': '#e03131', 'fill-opacity': 0.3 } });\n  });\n  wmap.addMenuItem('warning', 'Alertes', () => wmap.toast('Alertes activées'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Niveaux d\\'eau', () => wmap.toast('OK'));\n}"
+      },
+      "box": "Chaque fonction est isolée : elle n'accède à rien dans WMap et ne reçoit que ce que son <code>wmap-plugin.json</code> indique et que l'utilisateur autorise.",
+      "rights": {
+        "title": "Ce qu'elle peut faire",
+        "nothing": "sans indication : ni Internet, ni parcours",
+        "internet": "seulement ces adresses, en https, 10 au maximum ; vaut aussi pour les tuiles et les images",
+        "tours": "lit les parcours, les renomme et les masque ; l'utilisateur confirme chaque suppression",
+        "both": "WMap refuse les deux ensemble pour qu'aucun parcours ne quitte l'appareil",
+        "tab": "onglet à elle dans Mes parcours ; <code>ersetzt</code> (remplace) est facultatif : <code>geplant</code>, <code>aufgezeichnet</code>, <code>bahn</code> ou <code>orte</code>",
+        "bar": "réordonner, renommer (<code>namen</code>) et masquer des onglets"
       },
       "api": {
-        "map": "la carte (MapLibre)",
-        "maplibregl": "MapLibre lui-même (marqueurs, popups …)",
-        "on_map_ready": "fn(map), dès que la carte est chargée",
-        "add_menu_item": "Entrée dans le menu de la carte (icônes : Material Symbols)",
-        "toast": "court message en bas",
-        "storage": "petit stockage réservé à cette extension",
-        "version": "version de WMap"
+        "title": "Ce qui existe",
+        "activate": "s'exécute à l'ouverture de la carte",
+        "tab": "remplit son onglet ; <code>main</code> est un élément vide",
+        "layer": "<code>geojson</code> avec <code>color</code> ou avec <code>type</code>, <code>paint</code>, <code>layout</code> comme dans MapLibre ; ou <code>tiles</code> ; plus <code>onClick</code>",
+        "view": "lire et déplacer la vue ; déplacer seulement sans parcours",
+        "menu": "entrée dans le menu de la carte (icônes : Material Symbols)",
+        "info": "court message en bas ; fenêtre avec <code>title</code>, <code>text</code> et un tableau <code>rows</code>",
+        "position": "position ; WMap demande d'abord à l'utilisateur",
+        "storage": "petit stockage réservé à cette fonction, jusqu'à 1 Mo",
+        "tours": "parcours enregistrés ou planifiés ; <code>getTour(id)</code> avec tous les points",
+        "edit": "les modifier ; <code>deleteTour</code> demande à l'utilisateur",
+        "open": "ouvrir un parcours dans WMap ; avis quand les parcours changent"
       },
-      "one_file": "Un seul fichier, sans <code>import</code> d'autres fichiers à toi (les bibliothèques par adresse <code>https://</code> fonctionnent).",
-      "activate": "Les extensions ne s'exécutent que lorsque tu les <strong>actives</strong> sur la page des plugins – elles peuvent tout faire dans WMap, y compris voir ta position.",
+      "one_file": "Tout dans un seul fichier, sans <code>import</code>. Intègre les bibliothèques.",
+      "activate": "Elle ne s'exécute que lorsque tu l'<strong>actives</strong> sous Extensions.",
       "reload": "Après une modification : « Relire », puis rouvre la carte."
     },
     "share": {
       "title": "Partager",
-      "text": "Les dossiers de plugins restent sur ton appareil. Tu donnes un plugin à d'autres en partageant le dossier – ou en le plaçant dans le catalogue via « Proposer un plugin » sur la page des plugins (privé ou public, avec un compte WMap)."
+      "text": "Les dossiers d'extensions restent sur ton appareil. Tu donnes une extension à d'autres en partageant le dossier – ou en la plaçant dans le catalogue via « Proposer une extension » sur la page des extensions (privé ou public, avec un compte WMap).",
+      "github": "<strong>GitHub :</strong> mets <code>wmap-plugin.json</code> et <code>main.js</code> dans un projet public et transmets l'adresse. L'ajout se fait sous Extensions avec « Fonction par adresse ».",
+      "update": "WMap cherche une nouvelle version une fois par jour. Si elle demande plus de droits, WMap interroge l'utilisateur."
     }
   },
   "sync": {
@@ -5090,11 +5147,11 @@
     "geology_de": {
       "what": "Géologie de l’Allemagne",
       "name": "BGR, GÜK250",
-      "note": "Plugin"
+      "note": "Extension"
     },
     "geology_world": {
       "what": "Géologie mondiale",
-      "note": "CC BY 4.0, plugin"
+      "note": "CC BY 4.0, extension"
     },
     "images": {
       "what": "Images et textes",
@@ -5169,15 +5226,16 @@
   },
   "layers_menu": {
     "own_source": {
-      "title": "Source personnelle",
-      "hint": "Tuiles de carte, service WMS ou GeoJSON – même privé, avec identifiant et mot de passe. Tout reste uniquement sur cet appareil.",
+      "title": "Adresse",
+      "hint": "Tuiles, service WMS, carte ou fonction (projet GitHub, .js). WMap reconnaît en général de quoi il s’agit.",
       "name": "Nom",
       "name_example": "p. ex. Réseau de mesure du Harz",
       "kind": "Type",
       "kinds": {
         "tiles": "Tuiles de carte ({z}/{x}/{y})",
         "wms": "Service WMS",
-        "geojson": "Fichier GeoJSON"
+        "geojson": "Carte (GeoJSON)",
+        "auto": "Détecter automatiquement"
       },
       "url": "Adresse (https)",
       "layer": "Couche WMS (uniquement pour WMS)",
@@ -5193,7 +5251,8 @@
         "no_zxy": "Les adresses de tuiles ont besoin de {z}, {x} et {y}",
         "cors": "Inaccessible – le serveur n’autorise peut-être pas les requêtes depuis le navigateur (CORS)"
       },
-      "added": "« {name} » est maintenant sur la carte"
+      "added": "« {name} » est maintenant sur la carte",
+      "more": "Type, couche WMS, connexion"
     },
     "attribution": {
       "satellite": "Satellite : <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless d’EOX</a> (données Copernicus {year}, CC BY-NC-SA 4.0)",
@@ -5236,15 +5295,15 @@
       "hint": "Ombres sur les pentes – même vu à plat du dessus"
     },
     "own": {
-      "title": "Couches personnelles et plugins",
-      "plugin_by": "Plugin de {operator}",
+      "title": "Couches personnelles et extensions",
+      "plugin_by": "Extension de {operator}",
       "private": "source privée",
       "tiles": "Tuiles de carte",
       "objects": "{count} objets",
       "none": "Aucune pour l’instant – sous « Gérer », il y a la géologie, les photos aériennes et plus encore."
     },
     "manage": "Gérer",
-    "button": "Couches : satellite, sentiers, plugins",
+    "button": "Couches : satellite, sentiers, extensions",
     "roads": {
       "title": "Routes barrées & travaux",
       "hint": "Parties de l’Allemagne, Pays-Bas, Belgique, France …"
@@ -5669,14 +5728,14 @@
       "required": "Connecte-toi d'abord, s'il te plaît"
     },
     "plugins": {
-      "needs_name": "Le plugin a besoin d'un nom",
+      "needs_name": "L'extension a besoin d'un nom",
       "data_size": "Les données sont absentes ou dépassent 2 Mo",
       "geojson": "Une FeatureCollection GeoJSON est attendue",
       "https": "La source doit être un lien https",
       "tile_link": "Les liens de tuiles nécessitent {z}/{x}/{y} – les liens WMS {bbox-epsg-3857}",
-      "script": "Une extension est un fichier JavaScript (.js ou .mjs)",
-      "not_yours": "Ce n'est pas ton plugin",
-      "not_found": "Plugin introuvable ou privé"
+      "script": "Une fonction est un wmap-plugin.json ou un fichier JavaScript",
+      "not_yours": "Ce n'est pas ton extension",
+      "not_found": "Extension introuvable ou privée"
     },
     "share": {
       "unknown_kind": "Type inconnu",
@@ -5784,7 +5843,7 @@
     "layers": "Couches de l’image",
     "names": "Routes et noms",
     "own": "couche personnelle",
-    "plugin": "Plugin",
+    "plugin": "Extension",
     "detail": "Précision par pixel",
     "image": "Image",
     "heights": "Altitude",
@@ -5837,6 +5896,72 @@
       "license": "Licence",
       "unknown": "non indiqué",
       "credit": "Mention prête à l’emploi"
+    }
+  },
+  "extensions": {
+    "by": "De l'extension « {name} »",
+    "tab_by": "« {name} » de {operator}",
+    "off": "Désactiver",
+    "on": "« {name} » est active",
+    "version": "Version {version}",
+    "check": "Chercher une nouvelle version",
+    "checked": {
+      "same": "Tu as la dernière version",
+      "taken": "Nouvelle version installée",
+      "asks": "La nouvelle version demande plus de droits"
+    },
+    "asks_more": "« {name} » demande plus de droits dans sa nouvelle version. Voir Extensions.",
+    "pending": "Une nouvelle version demande plus de droits. L'ancienne continue jusqu'à ton accord.",
+    "look_at": "Voir",
+    "report": "Signaler",
+    "rights_later": "À l'activation, WMap indique ce qu'elle peut faire.",
+    "approve": {
+      "title": "Activer « {name} » ?",
+      "update": "Nouvelle version de « {name} »",
+      "take": "Installer"
+    },
+    "rights": {
+      "tours": "Voit tes parcours, peut les renommer et les masquer. WMap te demande avant chaque suppression.",
+      "no_way_out": "N'a pas accès à Internet.",
+      "internet": "Charge depuis Internet : {hosts}. Le fournisseur peut voir quelle région tu regardes.",
+      "no_tours": "Ne voit pas tes parcours.",
+      "none": "N'a pas accès à Internet et ne voit pas tes parcours.",
+      "tab": "Affiche l'onglet « {name} » dans Mes parcours.",
+      "tab_replaces": "Affiche l'onglet « {name} » à la place de « {old} » dans Mes parcours.",
+      "bar": "Change l'ordre, les noms ou le nombre d'onglets dans Mes parcours."
+    },
+    "position": {
+      "title": "« {name} » peut-elle voir ta position ?",
+      "text": "Elle n'a pas accès à Internet et ne peut pas la transmettre.",
+      "internet": "Elle peut l'envoyer à ces adresses : {hosts}",
+      "yes": "Autoriser"
+    },
+    "delete_tour": "C'est l'extension « {name} » qui le demande. Le parcours sera perdu.",
+    "error": {
+      "both": "Elle veut voir tes parcours et accéder à Internet. WMap n'autorise pas les deux ensemble.",
+      "hosts": "« internet » contient des adresses non valables. Jusqu'à 10 noms comme niveaux.example.org sont permis.",
+      "manifest": "Le fichier wmap-plugin.json est illisible",
+      "unsafe": "Elle n'a pas pu être isolée ici et ne démarre donc pas",
+      "old_map": "wmap.map n'existe plus depuis WMap 3.4. Utilise wmap.addLayer() pour les calques.",
+      "no_tab": "Elle n'a pas d'onglet (export function tab)",
+      "no_map": "Il n'y a pas de carte ici",
+      "no_tours": "\"touren\": true manque dans wmap-plugin.json",
+      "no_tour": "Ce parcours n'existe pas",
+      "no_fly": "Avec l'accès aux parcours, elle ne peut pas déplacer la carte",
+      "busy": "Une question est déjà ouverte",
+      "denied": "Non autorisé",
+      "tiles": "L'adresse des tuiles ne figure pas sous \"internet\"",
+      "geojson": "geojson doit être un Feature ou une FeatureCollection",
+      "too_big": "Trop gros",
+      "type": "Le type « {type} » n'existe pas",
+      "layer": "La carte n'accepte pas ce calque",
+      "layer_id": "Le calque a besoin d'une id en lettres et chiffres",
+      "too_many": "20 calques au maximum",
+      "point": "center doit être [longitude, latitude]",
+      "storage": "Le stockage de l'extension est plein (1 Mo)",
+      "name": "Le nom manque",
+      "only_recorded": "Cela ne marche qu'avec les parcours enregistrés",
+      "unknown": "« {what} » n'existe pas"
     }
   }
 }

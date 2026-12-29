@@ -1577,11 +1577,13 @@ const CONN_DIR = /(^|\/)Bus & Bahn\/[^/]+\.json$/i;
 const TOUR_FILE = /\.(gpx|fit)$/i;
 const isFit = (path) => /\.fit$/i.test(path);
 const BROKEN_DIR = 'Unbekannte Dateien/';
+// Eigene Erweiterungen und Ebenen: liest data/plugin-folders.js, der Abgleich lässt sie in Ruhe
+export const EXT_DIR = 'Erweiterungen/';
 const BROKEN_KEEP_MS = 30 * DAY_MS;
 // Was WMap selbst in den Ordner schreibt (neben Touren und Verbindungen)
 const OWN_FILES = new Set([MANIFEST, VIEW_FILE, 'Gelöscht.json', 'Lesezeichen.json', 'Gemerkt.json', 'settings.json'].map((n) => n.toLowerCase()));
 /** Weder Tour noch von WMap – gehört nicht in den Ordner */
-const foreign = (path) => !TOUR_FILE.test(path) && !CONN_DIR.test(path) && !OWN_FILES.has(path.toLowerCase()) && !path.startsWith(BROKEN_DIR);
+const foreign = (path) => !TOUR_FILE.test(path) && !CONN_DIR.test(path) && !OWN_FILES.has(path.toLowerCase()) && !path.startsWith(BROKEN_DIR) && !path.startsWith(EXT_DIR);
 // Was zu einer FIT-Datei im Verzeichnis steht (die Datei selbst bleibt, wie die Uhr sie schrieb)
 const FIT_META = ['name', 'sport', 'profile', 'color', 'hidden', 'description'];
 

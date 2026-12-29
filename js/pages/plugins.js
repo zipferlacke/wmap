@@ -1,13 +1,13 @@
 /**
- * Plugins – wie ein App-Store, ohne Karte.
+ * Erweiterungen (im Code: Plugins) – wie ein App-Store, ohne Karte.
  *
  *   Kartenebenen   aus dem Katalog (WMap-Server) und eingebaute (Wander-,
  *                  Rad-, MTB-Wege). Aktivieren legt sie auf die Hauptkarte
  *                  (Ebenen-Menü), deaktivieren nimmt sie wieder weg.
  *   Themes         Farben, Ecken, Schrift (core/look.js, Editor: pages/plugin-look.js) –
  *                  mitgeliefert, eigene, aus dem Katalog, per Link (#theme=…) oder Datei
- *   Erweiterungen  JavaScript, das die App verändert (map/extensions.js) – erst
- *                  nach einem deutlichen Hinweis aktiv.
+ *   Funktionen     kleine Programme (map/extensions.js), jedes in seinem Kasten. Vor dem Aktivieren steht da,
+ *                  was es darf; will eine neue Fassung mehr, fragt WMap noch einmal (extensions/manage.js).
  *   Eigene         selbst geladene Ebenen: Datei, Adresse (auch mit Passwort),
  *                  Plugin-Ordner (mehrere, gemerkt – data/plugin-folders.js,
  *                  Aufbau: plugin-anleitung.html). Nur auf diesem Gerät.
@@ -24,6 +24,7 @@ import { local } from '../data/store.js';
 import { theme } from '../core/theme.js';
 import { layers, newLayer, rasterLayer } from '../map/layers.js';
 import { extensions } from '../map/extensions.js';
+import { sourceUrl, fetchExtension, approve, take, checkUpdate, rightsHtml, badText } from '../extensions/manage.js';
 import { addOwnSource, addOwnFiles } from '../ui/own-source.js';
 import { pluginFolders, folderMode } from '../data/plugin-folders.js';
 import { ask, toast } from '../ui/dialogs.js';
@@ -104,7 +105,7 @@ async function load() {
     }),
     ...exts.filter((x) => !x.pluginId).map((x) => ({
       id: `x${x.id}`, kind: 'extension', icon: 'bolt', name: x.name, operator: x.operator || t('plugins.source.self'), type: t('plugins.type.script'),
-      description: x.folder ? (x.description || t('plugins.source.ext_folder', { path: x.path })) : t('plugins.source.ext_url'), url: x.url, ext: x, active: !!x.active, localOnly: true,
+      description: x.description || (x.folder ? t('plugins.source.ext_folder', { path: x.path }) : t('plugins.source.ext_url')), url: x.url, ext: x, active: !!x.active, localOnly: true,
     })),
     ...own.filter((l) => !['plugin', 'preset'].includes(l.source?.kind)).map((l) => ({
       id: `l${l.id}`, kind: 'own', icon: l.raster ? 'grid_on' : 'scatter_plot', name: l.name,
@@ -156,16 +157,21 @@ function showDetail(id, { push = true } = {}) {
   if (push) history.pushState({ id }, '', `?id=${encodeURIComponent(id)}`);
   document.title = t('plugins.detail.page_title', { name: i.name });
   $('.plug-grid').hidden = true;
+
+
   $('.plug-filter').hidden = true;
-  $('.plug-add').hidden = true;
+  $('.plug-more').hidden = true;
+  $('.plug-plus').hidden = true;
   const box = $('.plug-detail');
   box.hidden = false;
+  const x = i.ext ?? i.installed;
   const facts = [
     ['category', i.type ? `${KIND_LABEL[i.kind]} · ${i.type}` : KIND_LABEL[i.kind]],
     ['business', i.operator && t('plugins.detail.operator', { operator: i.operator })],
     ['event', i.dataDate && t('plugins.detail.data_date', { date: i.dataDate })],
     ['copyright', i.attribution],
     ['mail', i.contact && t('plugins.detail.contact', { contact: i.contact })],
+    ['tag', (i.ext ?? i.installed)?.version && i.kind === 'extension' && t('extensions.version', { version: (i.ext ?? i.installed).version })],
     ['lock', i.status === 'private' ? t('plugins.detail.private') : i.kind === 'own' || i.localOnly ? t('plugins.detail.local') : ''],
   ].filter(([, v]) => v);
   box.innerHTML = `
@@ -181,9 +187,11 @@ function showDetail(id, { push = true } = {}) {
         <button type="button" class="button" data-act="look-edit"><span class="msr">${i.localOnly ? 'edit' : 'content_copy'}</span> ${i.localOnly ? t('plugins.look.edit') : t('plugins.look.copy')}</button>
         ${i.localOnly ? `<button type="button" class="button" data-act="look-offer"><span class="msr">publish</span> ${t('plugins.look.offer')}</button>` : ''}` : ''}
       ${i.kind === 'own' ? `<a class="button" href="./ebenen.html"><span class="msr">map</span> ${t('plugins.detail.on_map')}</a>` : ''}
+      ${i.kind === 'extension' && x?.url && x.code ? `<button type="button" class="button" data-act="ext-check"><span class="msr">update</span> ${t('extensions.check')}</button>` : ''}
+      ${i.server && !i.mine ? `<a class="button" href="${esc(reportMail(i))}"><span class="msr">flag</span> ${t('extensions.report')}</a>` : ''}
       ${i.kind === 'own' || i.localOnly || i.mine ? `<button type="button" class="button" data-act="delete"><span class="msr">delete</span> ${t('common.delete')}</button>` : ''}
     </div>
-    ${i.kind === 'extension' ? `<p class="plug-warn"><span class="msr">warning</span> ${t('plugins.detail.warning')}</p>` : ''}
+    ${extensionHtml(i)}
     ${i.description ? `<p class="plug-long">${esc(i.description)}</p>` : ''}
     ${opacityHtml(i)}
     ${i.preset ? legendHtml(i.preset) : ''}
@@ -191,6 +199,18 @@ function showDetail(id, { push = true } = {}) {
     ${i.url ? `<p class="muted plug-url">${t('plugins.detail.source', { url: /^https?:/.test(i.url) ? `<a href="${esc(i.url.split('{')[0])}" target="_blank" rel="noopener">${esc(i.url)}</a>` : esc(i.url) })}</p>` : ''}`;
   window.scrollTo({ top: 0 });
 }
+
+/** Funktion: was sie darf, ob sie sich nicht starten lässt, ob eine neue Fassung wartet */
+function extensionHtml(i) {
+  if (i.kind !== 'extension') return '';
+  const x = i.ext ?? i.installed;
+  if (x?.bad) return `<p class="plug-warn"><span class="msr">warning</span> ${esc(badText(x.bad))}</p>`;
+  if (!x?.code) return `<p class="muted">${t('extensions.rights_later')}</p>`;
+  return `${rightsHtml(x)}${x.pending ? `<div class="plug-warn"><span class="msr">update</span><span>${t('extensions.pending')}</span>
+      <button type="button" class="button" data-act="ext-take">${t('extensions.look_at')}</button></div>` : ''}`;
+}
+/** Eintrag im Katalog melden: Mail an WMap mit Name und Nummer */
+const reportMail = (i) => `mailto:contact@wuefl.de?subject=${encodeURIComponent(`WMap: ${t('extensions.report')} – ${i.name} (${i.id})`)}`;
 
 /* ── Deckkraft einer installierten Ebene ──────────────────────────────────── */
 
@@ -224,7 +244,8 @@ function showList({ push = true } = {}) {
   $('.plug-detail').hidden = true;
   $('.plug-grid').hidden = false;
   $('.plug-filter').hidden = false;
-  $('.plug-add').hidden = false;
+  $('.plug-more').hidden = false;
+  $('.plug-plus').hidden = false;
   paintGrid();
 }
 
@@ -242,14 +263,15 @@ async function toggle(i) {
     Object.assign(i.layer, { onMain: on, visible: on || i.layer.visible });
     await layers.put(i.layer);
   } else if (i.kind === 'extension') {
+    let x = i.ext ?? i.installed ?? { id: `s${i.server.id}`, name: i.name, url: i.url, operator: i.operator, pluginId: i.server.id };
     if (on) {
-      const v = await ask({ icon: 'warning', title: t('plugins.activate.title', { name: i.name }),
-        text: i.url ? t('plugins.activate.text_url', { host: new URL(i.url).hostname }) : t('plugins.activate.text_folder', { path: i.ext?.path ?? '' }),
-        buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('plugins.detail.activate'), primary: true }] });
-      if (v !== 'yes') return;
+      try {
+        if (!x.code) x = { ...x, ...await got(sourceUrl(x.url) ?? x.url, x), source: sourceUrl(x.url) ?? x.url };
+        if (x.bad) throw new Error(badText(x.bad));
+      } catch (err) { toast(err.message); throw err; }
+      if (!await approve(x)) { showDetail(i.id, { push: false }); return; }
     }
-    const ext = i.ext ?? i.installed ?? { id: `s${i.server.id}`, name: i.name, url: i.url, operator: i.operator, pluginId: i.server.id };
-    await extensions.set({ ...ext, active: on });
+    await extensions.set({ ...x, active: on });
   } else if (on && i.preset) {
     const p = i.preset;
     const l = rasterLayer({ name: p.name, tiles: p.tiles, attribution: p.attribution, minzoom: p.minzoom, maxzoom: p.maxzoom,
@@ -261,10 +283,17 @@ async function toggle(i) {
   } else {
     await layers.remove(i.installed.id);
   }
-  toast(on ? t('plugins.toast.active', { name: i.name }) : t('plugins.toast.off', { name: i.name }));
+  toast(on ? t(i.kind === 'extension' ? 'extensions.on' : 'plugins.toast.active', { name: i.name }) : t('plugins.toast.off', { name: i.name }));
   await load();
   showDetail(i.id, { push: false });
 }
+
+/** Erweiterung von ihrer Adresse holen; Name und Anbieter aus dem Katalog gehen vor */
+async function got(url, known = {}) {
+  const n = await fetchExtension(url);
+  return { ...n, name: known.name || n.name || new URL(url).pathname.split('/').pop(), operator: known.operator || n.operator || ownerOf(url), description: n.description, checked: Date.now() };
+}
+const ownerOf = (url) => { const u = new URL(url); return u.hostname === 'raw.githubusercontent.com' ? `${u.pathname.split('/')[1]} (GitHub)` : u.hostname; };
 
 /** Katalog-Ebene holen und auf die Hauptkarte legen */
 async function installLayer(i) {
@@ -308,21 +337,15 @@ async function remove(i) {
 
 /* ── Hinzufügen ───────────────────────────────────────────────────────────── */
 
-async function addScript() {
-  const v = await ask({
-    icon: 'bolt', title: t('plugins.add.script'),
-    html: `<p class="muted">${t('plugins.script.hint')}</p>
-      <div class="plugin-form">
-        <label>${t('plugins.script.name')}<input type="text" name="name" maxlength="120"></label>
-        <label>${t('plugins.script.url.title')}<input type="text" name="url" inputmode="url" placeholder="${t('plugins.script.url.placeholder')}"></label>
-      </div>`,
-    buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('plugins.script.add'), primary: true }],
-    read: (dlg) => Object.fromEntries([...dlg.querySelectorAll('.plugin-form [name]')].map((x) => [x.name, x.value.trim()])),
-  });
-  if (!v || v === 'no') return;
-  if (!/^https:\/\/\S+\.m?js(\?\S*)?$/.test(v.url)) { toast(t('plugins.script.bad_url')); return; }
+async function addScript(url) {
+  const source = sourceUrl(url);
+  if (!source) { toast(t('plugins.script.bad_url')); return; }
   const id = `u${Date.now().toString(36)}`;
-  await extensions.set({ id, name: v.name || new URL(v.url).pathname.split('/').pop(), url: v.url, operator: new URL(v.url).hostname, active: false });
+  try {
+    const x = await got(source);
+    if (x.bad) throw new Error(badText(x.bad));
+    await extensions.set({ id, ...x, url, source, active: false });
+  } catch (err) { toast(err.message); return; }
   await load();
   showDetail(`x${id}`);
 }
@@ -334,7 +357,8 @@ function editLook(i = null) {
   const start = own ? i.look : { ...(i?.look ?? LOOKS[0]), id: newLookId(), by: '', name: i && !i.shipped ? t('plugins.look.copy_name', { name: i.name }) : '' };
   history.pushState(null, '', '?f=theme');
   document.title = t('plugins.page_title');
-  for (const s of ['.plug-grid', '.plug-filter', '.plug-add']) $(s).hidden = true;
+  $('.plug-plus').hidden = true;
+  for (const s of ['.plug-grid', '.plug-filter', '.plug-more']) $(s).hidden = true;
   const box = $('.plug-detail');
   box.hidden = false;
   window.scrollTo({ top: 0 });
@@ -392,6 +416,12 @@ async function offer() {
   });
   if (!v || v === 'no') return;
   try {
+    if (v.source_type === 'script') {
+      v.source_url = sourceUrl(v.source_url) ?? '';
+      if (!v.source_url) throw new Error(t('plugins.script.bad_url'));
+      const x = await fetchExtension(v.source_url);
+      if (x.bad) throw new Error(badText(x.bad));
+    }
     const r = await api(['plugins', 'save'], v);
     toast(r.status === 'public' ? t('plugins.offer.published') : t('plugins.offer.private'));
     await load();
@@ -411,19 +441,22 @@ document.addEventListener('click', async (e) => {
   if (act === 'back') showList();
   if (act === 'toggle' && current) { e.target.closest('button').disabled = true; try { await toggle(current); } catch { showDetail(current.id, { push: false }); } }
   if (act === 'delete' && current) remove(current);
+  if (act === 'ext-check' && current) {
+    try {
+      const r = await checkUpdate(current.ext ?? current.installed);
+      toast(t(`extensions.checked.${r}`));
+    } catch (err) { toast(err.message); }
+    await load();
+    showDetail(current.id, { push: false });
+  }
+  if (act === 'ext-take' && current) {
+    const x = current.ext ?? current.installed;
+    if (await approve({ ...x, ...x.pending, name: x.name, operator: x.operator }, { update: true })) { await take(x, { ...x.pending, name: x.name }); await load(); showDetail(current.id, { push: false }); }
+  }
   if (act === 'look-share' && current) shareLook(current.look);
   if (act === 'look-edit' && current) editLook(current);
   if (act === 'look-offer' && current) offerLook(current);
-  const add = e.target.closest('button[data-add]')?.dataset.add;
-  if (add === 'source') { if (await addOwnSource({ toast, index: items.length })) { await load(); filter = 'own'; showList(); } }
-  if (add === 'look') editLook();
-  if (add === 'script') addScript();
-  if (add === 'offer') offer();
-  if (add === 'plugin-folder') {
-    try { const r = await pluginFolders.add({ index: items.length }); folderLoaded(r.folder.name, r); } catch (err) {
-      if (err.name !== 'AbortError') toast(t('plugins.folders.add_failed', { error: err.message }));
-    }
-  }
+  if (act === 'add') add();
   const fa = e.target.closest('[data-folder-act]');
   if (fa) {
     const id = fa.closest('[data-folder]').dataset.folder;
@@ -449,17 +482,68 @@ document.addEventListener('change', async (e) => {
     folderLoaded(r.name, r);
     return;
   }
-  if (inp.dataset.add === 'look-file') {
-    let l = null;
-    try { l = cleanLook({ ...JSON.parse(await inp.files[0].text()), id: '' }); } catch { /* kein JSON */ }
-    inp.value = '';
-    if (l) addLook(l); else toast(t('plugins.look.bad'));
-    return;
-  }
-  const r = await addOwnFiles(inp.files, { index: items.length });
+  const files = [...inp.files];
   inp.value = '';
+  // Ein Theme ist auch JSON: am Inhalt zu erkennen
+  if (files.length === 1 && /\.json$/i.test(files[0].name)) {
+    let l = null;
+    try { l = cleanLook({ ...JSON.parse(await files[0].text()), id: '' }); } catch { /* kein Theme */ }
+    if (l) { addLook(l); return; }
+  }
+  const r = await addOwnFiles(files, { index: items.length });
   loaded(r);
 });
+
+/** Ein Knopf für alles, was dazukommen kann */
+async function add() {
+  const row = (v, icon, key) => `<button type="button" data-pick="${v}"><span class="msr">${icon}</span><span><strong>${t(`plugins.choose.${key}.title`)}</strong><small>${t(`plugins.choose.${key}.text`)}</small></span><span class="msr">chevron_right</span></button>`;
+  const v = await ask({
+    icon: 'add_circle', title: t('plugins.add.title'), className: 'plug-choose',
+    html: `<h3>${t('plugins.choose.make')}</h3><div class="own-ways">${row('look', 'palette', 'look')}</div>
+      <h3>${t('plugins.choose.load')}</h3><div class="own-ways">${row('files', 'upload_file', 'file')}${row('address', 'link', 'address')}${row('folder', 'folder', 'folder')}${row('cloud', 'cloud', 'cloud')}</div>
+      <h3>${t('plugins.choose.publish')}</h3><div class="own-ways">${row('offer', 'publish', 'offer')}</div>`,
+    buttons: [{ value: 'no', label: t('common.close') }],
+    setup: (dlg, done) => dlg.addEventListener('click', (e) => {
+      const pick = e.target.closest('[data-pick]')?.dataset.pick;
+      if (!pick) return;
+      // Dateiauswahl: nur direkt im Klick erlaubt der Browser sie sicher
+      if (pick === 'files') $('input[data-add=files]').click();
+      if (pick === 'folder' && folderMode === 'once') $('input[data-add=folder-once]').click();
+      done(pick);
+    }),
+  });
+  if (v === 'look') editLook();
+  if (v === 'offer') offer();
+  if (v === 'cloud') addCloudFolder();
+  if (v === 'address' && await addOwnSource({ toast, index: items.length, script: (url) => addScript(url) })) { await load(); filter = 'own'; showList(); }
+  if (v === 'folder' && folderMode !== 'once') {
+    try { const r = await pluginFolders.add({ index: items.length }); folderLoaded(r.folder.name, r); } catch (err) {
+      if (err.name !== 'AbortError') toast(t('plugins.folders.add_failed', { error: err.message }));
+    }
+  }
+}
+
+/** Ordner in der Cloud: Link zu einem geteilten Ordner oder mit Anmeldung – nirgends veröffentlicht */
+async function addCloudFolder() {
+  const [{ sharedFolder }, { folder }] = await Promise.all([import('../data/cloud.js'), import('../data/folder.js')]);
+  const v = await ask({
+    icon: 'cloud', title: t('plugins.cloud_folder.title'), className: 'stacked',
+    html: `<p>${t('plugins.cloud_folder.text')}</p><div class="plugin-form"><label>${t('plugins.cloud_folder.link')}<input type="text" inputmode="url" name="link" placeholder="https://cloud.example.org/s/…"></label>
+      <label>${t('plugins.cloud_folder.password')}<input type="password" name="password" autocomplete="off"></label></div>`,
+    buttons: [{ value: 'ok', label: t('plugins.cloud_folder.connect'), primary: true }, { value: 'login', label: t('plugins.cloud_folder.login') }],
+    read: (dlg) => ({ link: dlg.querySelector('[name=link]').value.trim(), password: dlg.querySelector('[name=password]').value }),
+  });
+  let cloud = null;
+  if (v === 'login') {
+    const { connectCloud } = await import('../ui/cloud-connect.js'), now = (await folder.info().catch(() => null))?.cloud;
+    cloud = await connectCloud(now ? { ...now, path: [now.path, 'Erweiterungen'].filter(Boolean).join('/') } : { type: 'nextcloud', server: '', user: '', path: 'WMap/Erweiterungen' });
+  } else if (v?.link) {
+    cloud = sharedFolder(v.link, v.password);
+    if (!cloud) { toast(t('plugins.cloud_folder.bad_link')); return; }
+  }
+  if (!cloud) return;
+  try { const r = await pluginFolders.addCloud(cloud, { index: items.length }); folderLoaded(r.folder.name, r); } catch (err) { toast(t('plugins.folders.add_failed', { error: err.message })); }
+}
 
 /** Nach dem Einlesen eines Plugin-Ordners */
 async function folderLoaded(name, { layers: nl = 0, extensions: ne = 0, failed = [] }) {
@@ -477,17 +561,9 @@ async function folderLoaded(name, { layers: nl = 0, extensions: ne = 0, failed =
  */
 async function paintFolders() {
   const box = $('.plug-folders');
-  const add = $('[data-add="plugin-folder"]');
-  const once = $('input[data-add="folder-once"]')?.closest('label');
-  add.hidden = folderMode === 'once';
-  if (once) once.hidden = folderMode !== 'once';
-  if (folderMode === 'once') {
-    box.innerHTML = `<p class="muted"><span class="msr">info</span> ${t('plugins.folders.once_hint')}</p>`;
-    return;
-  }
   const list = await pluginFolders.list();
   box.innerHTML = list.length ? `<h3>${t('plugins.folders.title')}</h3><ul>${list.map((f) => `
-    <li data-folder="${esc(f.id)}" data-name="${esc(f.name)}"><span class="msr">folder</span><strong>${esc(f.name)}</strong>
+    <li data-folder="${esc(f.id)}" data-name="${esc(f.name)}"><span class="msr">${f.cloud ? 'cloud' : 'folder'}</span><strong>${esc(f.name)}</strong>
       <button type="button" class="button" data-folder-act="reload"><span class="msr">refresh</span> ${t('plugins.folders.reload')}</button>
       <button type="button" class="button" data-folder-act="remove" title="${t('plugins.folders.remove.label')}" aria-label="${t('plugins.folders.remove.label')}"><span class="msr">folder_off</span></button></li>`).join('')}</ul>` : '';
 }

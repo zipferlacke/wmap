@@ -29,7 +29,7 @@ gewollt?“) und als Grundlage für Erklärungen in der App.
 11. [Tour planen](#11-tour-planen)
 12. [Aufzeichnen](#12-aufzeichnen)
 13. [Entdecken](#13-entdecken)
-14. [Plugins und eigene Ebenen](#14-plugins-und-eigene-ebenen)
+14. [Erweiterungen und eigene Ebenen](#14-erweiterungen-und-eigene-ebenen)
 15. [Sicherung & Synchronisation: Ordner, Health Connect](#15-sicherung--synchronisation-ordner-health-connect)
 16. [Teilen, Standort anfragen, Bild in Bild](#16-teilen-standort-anfragen-bild-in-bild)
 17. [Mitmachen bei OpenStreetMap, Meldungen](#17-mitmachen-bei-openstreetmap-meldungen)
@@ -55,14 +55,14 @@ Man startet immer mit der Karte.
 
 - **Seiten mit Karte** (Karte, Meine Touren, Entdecken, Tour planen) haben
   oben rechts das **Menü** (neun Punkte): oben die Schnellwege – Übersicht,
-  Karte, Meine Touren, Tour planen, Entdecken, Plugins, Fliegen –, nach einem
+  Karte, Meine Touren, Tour planen, Entdecken, Erweiterungen, Fliegen –, nach einem
   Strich die Einträge der Seite (auf der Karte z. B. Aufzeichnen, Standort
   teilen/anfragen, Tastatur, Einstellungen). Mitmachen steht nicht
   im Menü, sondern in der Übersicht und im Hinweis nach einer Fahrt.
 - **Seiten ohne Karte** (Übersicht, Plugins, Einstellungen, Sicherung &
   Synchronisation, Offline, GPX öffnen) zeichnen keine Karte, sondern haben
   eine **Navigationsleiste** – am Rechner links, am Handy unten:
-  Karte · Übersicht · Touren · Entdecken · Plugins (`js/ui/appbar.js`).
+  Karte · Übersicht · Touren · Entdecken · Erweiterungen (`js/ui/appbar.js`).
 
 **Kartenseiten mit Panel** (Meine Touren, Entdecken) sind alle gleich gebaut:
 
@@ -1427,11 +1427,13 @@ Im Planer öffnen; eigene lassen sich löschen.
 
 Unten in „Von anderen“: Konto-Zeile (Anmelden/Abmelden).
 
-## 14. Plugins und eigene Ebenen
+## 14. Erweiterungen und eigene Ebenen
 
 `plugins.html` – wie ein App-Store, ohne Karte.
 
-- **Filter:** Alle · Kartenebenen · Themes · Erweiterungen · Eigene · Aktiv, dazu eine
+(In der App heißt alles zusammen „Erweiterungen“, im Code und in Adressen weiter `plugins`.)
+
+- **Filter:** Alle · Kartenebenen · Themes · Funktionen · Eigene · Aktiv, dazu eine
   Suche. Jedes Plugin ist eine Kachel mit Symbol, Name, Anbieter, zwei Zeilen
   Beschreibung und „Aktiv“-Marke.
 - **Antippen** zeigt es groß: Beschreibung, Art, Anbieter, Stand der Daten,
@@ -1459,15 +1461,32 @@ Unten in „Von anderen“: Konto-Zeile (Anmelden/Abmelden).
     `shownColors()` Schrift und Hauptfarbe nach.
   - **CSS:** Das Theme setzt `--route`, `--clr-neutral-*` usw. am `<html>` (`core/theme.js`). Rundungen im CSS immer als
     `calc(… * var(--round))` bzw. `var(--pill)` schreiben, sonst bleiben sie bei „eckig“ rund.
-- **Erweiterungen:** JavaScript, das die App verändert – ein ES-Modul unter
-  einer https-Adresse mit `export function activate(wmap)`; `wmap` bietet
-  `map`, `maplibregl`, `onMapReady`, `toast`, `addMenuItem`, `storage`.
-  Aktivieren erst nach dem Hinweis, dass die Erweiterung alles darf, was WMap
-  darf. Sie laufen beim Start der Karte.
+- **Funktionen** (`js/map/extensions.js`, `js/extensions/`): kleine Programme anderer, die Ebenen zeigen, Menüpunkte
+  anbieten oder in „Meine Touren“ einen eigenen Reiter füllen (auch statt eines vorhandenen), dazu Reiter umordnen,
+  umbenennen, ausblenden. Anleitung für alle, die eine bauen: `plugin-anleitung.html`; Beispiele in `docs/erweiterungen/`.
+  - **Kasten** (`box.js`): je ein iframe `sandbox="allow-scripts"` ohne eigene Herkunft; Regeln (CSP) erlauben nur die
+    Adressen aus der `wmap-plugin.json`. Zusätzlich setzt WMap auf der eigenen Seite `frame-src 'none'` – ohne das könnte
+    sich der Kasten selbst auf eine fremde Adresse schicken. **Darum auf Seiten mit Erweiterungen (Karte, Meine Touren)
+    keine fremden iframes einbauen.** WebRTC und die Brücken der Apps (`WMapAndroid`, `ipc`, `__TAURI…`) nimmt der Anlasser
+    weg, bevor der fremde Code läuft; bleibt etwas davon, startet die Funktion nicht. Kommt in `MainActivity.kt` eine neue
+    Brücke dazu, muss ihr Name mit `WMap` beginnen (oder in `risky()` stehen).
+  - **Rechte** (`rights.js`): `touren` **oder** `internet`, nie beides. Wer Touren sieht, hat kein Internet, darum muss
+    niemand fremden Code prüfen. Vor dem Aktivieren steht da, was sie darf.
+  - **Aufrufe** (`api.js`): alles geprüft, Text nie als HTML. Löschen einer Tour bestätigt der Nutzer in einem Dialog von
+    WMap. Nebenwege sind zu: mit Touren keine fremden Kacheln, keine Kartenbewegung; mit Internet in „Meine Touren“ keine Karte.
+  - **Fassungen** (`manage.js`): WMap führt den gespeicherten Code aus. Einmal am Tag sieht es nach einem neuen; will der mehr
+    dürfen, wartet er auf Zustimmung. Löst Internet die Touren ab, ist alles weg, was sich die Funktion gemerkt hatte.
+  - **Prüfen:** `python3 test/extensions.py` versucht über 40 Auswege. Auf dem Gerät: `docs/erweiterungen/sicherheitstest`
+    per Adresse hinzufügen, aktivieren, „Meine Touren“ › „Test“ öffnen. Nach jedem Umbau an der App-Hülle wiederholen.
 - **Hinzufügen:** GeoJSON-Datei, **ganzer Ordner** (mit Unterordnern; alle
   `.geojson`/`.json`), Adresse (Kacheln, WMS, GeoJSON – auch mit Benutzer und
-  Passwort), Erweiterung per Adresse, **Plugin anbieten** (privat oder sofort
+  Passwort), Funktion per Adresse (GitHub-Projekt, `.json`, `.js`), **Erweiterung anbieten** (privat oder sofort
   öffentlich; Konto nötig). Die Konto-Zeile steht in Entdecken.
+
+**Erweiterungen, ohne sie zu veröffentlichen** (`js/data/plugin-folders.js`): aus einem Ordner auf dem Gerät oder aus der Cloud –
+mit Anmeldung oder über den Link zu einem geteilten Nextcloud-Ordner (`sharedFolder`, ohne Konto, nur lesen). Wer denselben Ordner
+verbindet, hat dieselben. Alle drei Stunden sieht WMap nach Änderungen (`refresh`); will eine Funktion dann mehr, ist sie aus, bis
+der Nutzer zustimmt. Liegt der Ordner als `Erweiterungen/` im Abgleich, lässt der ihn in Ruhe.
 
 **Eigene Ebenen ansehen** (`ebenen.html`, aus dem Plugin-Detail „Auf der Karte
 ansehen“) – GeoJSON auf heller Karte (z. B. aus QGIS).
@@ -2289,7 +2308,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
 | Eigene Ebenen, Plugins, Zugangsdaten | IndexedDB / layers | nur „Als Plugin“ |
 | Verbundener Ordner | IndexedDB / kv | nein |
 | Zugang zur Cloud (Adresse, Nutzername, Passwort) | IndexedDB / kv | bei jedem Abgleich über den WMap-Server zur Cloud, dort nicht gespeichert |
-| Aktive Erweiterungen | IndexedDB / kv „extensions“ | nein (der Code kommt vom Anbieter) |
+| Funktionen samt Code, was sie sich merken | IndexedDB / kv „extensions“, „extdata:…“ | nein (der Code kommt vom Anbieter) |
 | Gemerkte Verbindungen, Zuhause/Arbeit, Lesezeichen mit Listen | localStorage `wmap.saved` | nur per Ordner (`Bus & Bahn/`, `Lesezeichen.json`) oder geteilte Liste |
 | Einstellungen (Auswahl) | localStorage `wmap.*` | nur per Ordner (`settings.json`) |
 | Offline-Gebiete | localStorage `wmap.areas`, Kacheln im Cache `wmap-area-…` | nein |

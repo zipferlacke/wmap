@@ -163,3 +163,8 @@ export function lapSizes(track) {
   const dist = WATER.has(s) ? [500, 1000, 2000, 5000] : SWIM.has(s) ? [100, 500, 1000] : [1, 2, 5, 10].map((k) => k * one);
   return { watch: !!track.marks?.length, dist, time: [5, 10, 15, 30, 45, 60].map((min) => `t${min * 60}`) };
 }
+/** Weg ein- oder ausgeblendet – ohne eigenen Vermerk, wenn Jahr oder Zeitraum das schon so wollen */
+export function withShown(tk, want) {
+  const { hidden: _h, ...plain } = tk;
+  return shownOnMap(plain) === want ? plain : { ...plain, hidden: !want };
+}

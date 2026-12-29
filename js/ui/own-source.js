@@ -22,26 +22,34 @@ import { t } from '../core/i18n.js';
 export const wms = (url, layer, format = 'image/png') => `${url}${url.includes('?') ? '&' : '?'}SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${layer}&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=${format}&TRANSPARENT=TRUE`;
 
 /** → die neue Ebene oder null */
-export async function addOwnSource({ toast = () => {}, index = 0 } = {}) {
+/** Was steckt hinter der Adresse? */
+const kindOf = (url, layer) => (/\{z\}/.test(url) || url.includes('{bbox-epsg-3857}') ? 'tiles' : layer || /[?&]service=wms|\/wms\b/i.test(url) ? 'wms'
+  : /\.m?js([?#]|$)|\/wmap-plugin\.json([?#]|$)|^https:\/\/(www\.)?github\.com\/[^/]+\/[^/]+\/?(tree\/.*)?$/i.test(url) ? 'script' : 'geojson');
+
+export async function addOwnSource({ toast = () => {}, index = 0, script = null } = {}) {
   const v = await ask({
     icon: 'add_link', title: t('layers_menu.own_source.title'),
     html: `<p class="muted">${t('layers_menu.own_source.hint')}</p>
       <div class="plugin-form">
+        <label>${t('layers_menu.own_source.url')}<input type="text" name="url" inputmode="url" placeholder="https://…"></label>
         <label>${t('layers_menu.own_source.name')}<input type="text" name="name" maxlength="120" placeholder="${t('layers_menu.own_source.name_example')}"></label>
+        <details class="own-more"><summary>${t('layers_menu.own_source.more')}</summary>
         <label>${t('layers_menu.own_source.kind')}<select name="kind">
+          <option value="auto">${t('layers_menu.own_source.kinds.auto')}</option>
           <option value="tiles">${t('layers_menu.own_source.kinds.tiles')}</option>
           <option value="wms">${t('layers_menu.own_source.kinds.wms')}</option>
           <option value="geojson">${t('layers_menu.own_source.kinds.geojson')}</option></select></label>
-        <label>${t('layers_menu.own_source.url')}<input type="text" name="url" inputmode="url" placeholder="https://…"></label>
         <label>${t('layers_menu.own_source.layer')}<input type="text" name="layer" placeholder="${t('layers_menu.own_source.layer_example')}"></label>
         <label>${t('layers_menu.own_source.user')}<input type="text" name="user" autocomplete="off"></label>
-        <label>${t('layers_menu.own_source.password')}<input type="password" name="pass" autocomplete="new-password"></label>
+        <label>${t('layers_menu.own_source.password')}<input type="password" name="pass" autocomplete="new-password"></label></details>
       </div>`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('layers_menu.own_source.add'), primary: true }],
     read: (dlg) => Object.fromEntries([...dlg.querySelectorAll('.plugin-form [name]')].map((i) => [i.name, i.value.trim()])),
   });
   if (!v || v === 'no') return null;
   if (!/^https:\/\//.test(v.url)) { toast(t('layers_menu.own_source.error.https')); return null; }
+  if (v.kind === 'auto') v.kind = kindOf(v.url, v.layer);
+  if (v.kind === 'script') { if (script) await script(v.url); return null; }
   const auth = v.user ? basicAuth(v.user, v.pass) : null;
   const name = v.name || new URL(v.url).hostname;
   const source = { kind: 'url', url: v.url.split('?')[0] };

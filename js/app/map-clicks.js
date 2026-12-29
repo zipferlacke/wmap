@@ -24,6 +24,7 @@ import { isSet, setWaypoint } from './route-plan.js';
 import { elevation, focusTransitLeg, selectRoute } from './route-results.js';
 import { trafficItems } from './traffic-along.js';
 import { closeAll } from './views.js';
+import { extensionClick } from '../extensions/api.js';
 import { t } from '../core/i18n.js';
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -102,6 +103,8 @@ map.on('click', (e) => {
       .find((f) => f.properties.leg !== undefined);
     if (leg) { focusTransitLeg(Number(leg.properties.leg)); return; }
   }
+  // Ebene einer Erweiterung getroffen? Dann bekommt sie den Klick
+  if (!nav.active && extensionClick(map, e)) return;
   // Eigene Ebene getroffen? Dann ihre Werte zeigen
   const mainLayers = layerMenu.shown();
   const own = mainLayers.flatMap((l) => mapLayerIds(l.id)).filter((id) => map.getLayer(id));

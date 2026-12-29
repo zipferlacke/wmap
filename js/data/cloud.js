@@ -74,6 +74,13 @@ export function makeCloud({ type, server, user, password, path }) {
   return { ...cloud, name: type === 'webdav' ? url.hostname : cloud.name, root: `${root}/` };
 }
 
+/** Link zu einem geteilten Ordner in Nextcloud (…/s/Kennung) → Zugang ohne Konto, nur zum Lesen; null: kein solcher Link */
+export function sharedFolder(link, password = '') {
+  let u; try { u = new URL(String(link).trim()); } catch { return null; }
+  const s = u.protocol === 'https:' && u.pathname.match(/^(.*?)(?:\/index\.php)?\/s\/([A-Za-z0-9]{8,})(?:\/.*)?$/);
+  return s ? { type: 'webdav', name: u.hostname, server: `${u.origin}${s[1]}`, root: `${u.origin}${s[1]}/public.php/webdav/`, user: s[2], password, path: '', readonly: true } : null;
+}
+
 /* ── WebDAV ───────────────────────────────────────────────────────────────── */
 
 const b64 = (text) => { let s = ''; for (const b of new TextEncoder().encode(text)) s += String.fromCharCode(b); return btoa(s); };
@@ -218,7 +225,7 @@ function makeBackend(cloud) {
     if (drv.deepEtag) {
       if (!trust) full = Date.now();
       dirs = next;
-      if (count > 1 || !trust) kv.put({ id: DIRS, for: id, full, dirs: [...dirs] }).catch(() => {});
+      if (!cloud.readonly && (count > 1 || !trust)) kv.put({ id: DIRS, for: id, full, dirs: [...dirs] }).catch(() => {});
     }
     emptyTrash().catch(() => {});
     return files.map(({ path, lastModified }) => ({ path, lastModified }));
@@ -226,6 +233,7 @@ function makeBackend(cloud) {
 
   /** Papierkorb: was länger als 30 Tage darin liegt, geht endgültig – höchstens einmal am Tag nachgesehen */
   async function emptyTrash() {
+    if (cloud.readonly) return;
     const last = await kv.get('cloud-trash').catch(() => null);
     if (last?.for === id && Date.now() - last.at < 24 * 3600 * 1000) return;
     await kv.put({ id: 'cloud-trash', for: id, at: Date.now() });

@@ -1,0 +1,10 @@
+{
+  "name": "Sicherheitstest",
+  "description": "Versucht, aus ihrem Kasten auszubrechen, und zeigt, ob WMap dichthält.",
+  "operator": "WMap",
+  "version": "1.0",
+  "type": "extension",
+  "script": "main.js",
+  "touren": true,
+  "reiter": { "name": "Test", "symbol": "shield" }
+}

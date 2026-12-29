@@ -85,7 +85,7 @@ with sync_playwright() as p:
 
     g.goto(URL + 'plugins.html?f=theme')
     g.wait_for_selector('.plug-card')
-    g.click('[data-add=look]')
+    g.click('.plug-plus'); g.click('[data-pick=look]')
     g.evaluate("(() => { const i = document.querySelector('[data-look-color=accent]'); i.value = '#8b1a5c'; i.dispatchEvent(new Event('input', { bubbles: true })); })()")
     check('3. Seite zeigt es sofort', var('--route') == '#8b1a5c')
     g.click('[data-look=corners][data-v=square]')
@@ -95,7 +95,7 @@ with sync_playwright() as p:
     g.click('dialog[open] [value=yes]')
     g.wait_for_timeout(500)
     check('3. Abbrechen nimmt es zurück', var('--route') == '#1a73e8' and var('--round') == '1')
-    g.click('[data-add=look]')
+    g.click('.plug-plus'); g.click('[data-pick=look]')
     g.evaluate("(() => { const i = document.querySelector('[data-look-color=accent]'); i.value = '#8b1a5c'; i.dispatchEvent(new Event('input', { bubbles: true })); })()")
     g.fill('[data-look-text=name]', 'Beere')
     g.click('[data-look=mode][data-v=dark]')

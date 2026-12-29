@@ -10,7 +10,8 @@
  * source_type: geojson (Link) · raster (Kacheln {z}/{x}/{y} oder WMS) · stored
  * (GeoJSON liegt hier, bis 2 MB – für eigene Messdaten, privat oder öffentlich)
  * · theme (Farben, Ecken, Schrift als kleines JSON, data; geprüft hier und in js/core/look.js)
- * · script (Erweiterung: ES-Modul per https, läuft erst nach Zustimmung im Browser)
+ * · script (Funktion: wmap-plugin.json oder ES-Modul per https, läuft abgeschottet und erst nach
+ * Zustimmung im Browser, js/extensions/)
  */
 
 /** Nur Farben #rrggbb und bekannte Wörter kommen durch → JSON oder null */
@@ -43,7 +44,7 @@ function plugins($requestArray, $data){
             $name = clean($data["name"] ?? "", 120);
             $url = trim((string)($data["source_url"] ?? ""));
             $geo = isset($data["data"]) ? (string)$data["data"] : null;
-            if ($name === "")                           return [1, "Das Plugin braucht einen Namen"];
+            if ($name === "")                           return [1, "Die Erweiterung braucht einen Namen"];
             $type = in_array($data["source_type"] ?? "", ["geojson", "raster", "stored", "script", "theme"], true) ? $data["source_type"] : "geojson";
             if ($type === "stored") {
                 if ($geo === null || strlen($geo) > MAX_PLUGIN_DATA) return [1, "Die Daten fehlen oder sind größer als 2 MB"];
@@ -58,13 +59,13 @@ function plugins($requestArray, $data){
                 $geo = null;
                 if (!preg_match('#^https://[^\s"<>]+$#', $url) || strlen($url) > 1000) return [1, "Die Quelle muss ein https-Link sein"];
                 if ($type === "raster" && !str_contains($url, "{z}") && !str_contains($url, "{bbox-epsg-3857}")) return [1, "Kachel-Links brauchen {z}/{x}/{y} – WMS-Links {bbox-epsg-3857}"];
-                if ($type === "script" && !preg_match('#\.m?js(\?.*)?$#', $url)) return [1, "Eine Erweiterung ist eine JavaScript-Datei (.js oder .mjs)"];
+                if ($type === "script" && !preg_match('#\.(m?js|json)(\?.*)?$#', $url)) return [1, "Eine Funktion ist eine wmap-plugin.json oder eine JavaScript-Datei"];
             }
             $status = !empty($data["publish"]) ? "public" : "private";
             $vals = [$name, clean($data["description"] ?? "", 2000), clean($data["operator"] ?? "", 120), clean($data["contact"] ?? "", 200), $url, $type, $geo, clean($data["attribution"] ?? "", 300), clean($data["data_date"] ?? "", 30), $status];
             if (!empty($data["id"])) {
                 $own = $db_helper->execSql("SELECT id FROM Plugins WHERE id = ? AND user_id = ?", [(int)$data["id"], $user["id"]], $request)[1];
-                if (!count($own))                       return [1, "Das ist nicht dein Plugin"];
+                if (!count($own))                       return [1, "Das ist nicht deine Erweiterung"];
                 $db_helper->execSql("UPDATE Plugins SET name=?, description=?, operator=?, contact=?, source_url=?, source_type=?, data=?, attribution=?, data_date=?, status=?, updated=CURRENT_TIMESTAMP WHERE id=?", [...$vals, (int)$data["id"]], $request);
                 return [0, ["id" => (int)$data["id"], "status" => $status]];
             }
@@ -75,7 +76,7 @@ function plugins($requestArray, $data){
 
         case 'data':
             $r = $db_helper->execSql("SELECT data FROM Plugins WHERE id = ? AND source_type = 'stored' AND (status = 'public' OR user_id = ?)", [(int)($data["id"] ?? 0), $uid], $request);
-            if ($r[0] != 0 || !count($r[1]))            return [1, "Plugin nicht gefunden oder privat"];
+            if ($r[0] != 0 || !count($r[1]))            return [1, "Erweiterung nicht gefunden oder privat"];
             return [0, json_decode($r[1][0]["data"], true)];
 
         case 'delete':

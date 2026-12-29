@@ -34,7 +34,7 @@ import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/
 import { startTour, tourToCar, TOUR_PROFILES } from '../ui/start-tour.js';
 import { ElevationProfile, GREEN } from '../ui/elevation.js';
 import { tracks, trackCoords, trackGpx, sameTrack, trackAsTour, trackGeometry, elapsed, hasValues, PROFILE_GROUP } from '../data/tracks.js';
-import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, trackShow, paceOf, footPace, cadName, cadStat, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
+import { sportOf, sportName, sportIcon, sportColor, colorOf, ageOpacity, shownOnMap, withShown, trackShow, paceOf, footPace, cadName, cadStat, lapSizes, SPORTS, COLORS } from '../data/track-look.js';
 import { findDuplicates, choices, combine } from '../data/duplicates.js';
 import { askMerge } from '../ui/merge-ask.js';
 import { readFiles, fileOf } from '../data/import-files.js';
@@ -67,6 +67,7 @@ import { undoEdit } from '../data/track-edit.js';
 import { COLOR_MODES, colorModes, lineColor } from '../data/track-color.js';
 import { sameRoutes, SAME_LEVELS } from '../data/same-route.js';
 import { nameAll } from '../data/auto-name.js';
+import { extensions, tourTabs, startExtension } from '../map/extensions.js';
 import { locale, t } from '../core/i18n.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -99,7 +100,11 @@ const moving = (tk) => tk.moving || (tk.end - tk.start) / 1000;
 /* ── Zustand ──────────────────────────────────────────────────────────────── */
 
 const params = new URLSearchParams(location.search);
-const tabOf = (p) => (p.get('tab') === 'bahn' || p.has('conn') ? 'bahn' : p.get('tab') === 'geplant' || p.has('tour') ? 'geplant'
+/** Reiter von Erweiterungen (map/extensions.js) und was sie an der Leiste ändern */
+const ext = await tourTabs();
+let extBox = null;                 // die Erweiterung, deren Reiter offen ist
+const extTab = (id) => ext.tabs.find((x) => x.id === id);
+const tabOf = (p) => (extTab(p.get('tab')) ? p.get('tab') : p.get('tab') === 'bahn' || p.has('conn') ? 'bahn' : p.get('tab') === 'geplant' || p.has('tour') ? 'geplant'
   : p.get('tab') === 'orte' || p.has('liste') ? 'orte' : 'wege');
 let tab = tabOf(params);
 let all = [];                      // aufgezeichnete Wege
@@ -237,12 +242,16 @@ function visibleConns() {
 function backToList() {
   if (history.state?.wege) { history.back(); return; }
   showList();
-  history.replaceState(null, '', `./wege.html${tab === 'wege' ? '' : `?tab=${tab}`}`);
+  history.replaceState(null, '', `./wege.html${tab === 'wege' ? '' : `?tab=${encodeURIComponent(tab)}`}`);
   fitView();
 }
 
+/** Weg vom Reiter einer Erweiterung: ihr Kasten geht zu, ihre Ebenen verschwinden */
+function closeExt() { extBox?.close(); extBox = null; }
+
 function showList({ push = false, quiet = false } = {}) {
   stopEdit();
+  closeExt();
   if (listStale) { listStale = false; listSoon(); }
   selected = null;
   comparing = null;
@@ -250,11 +259,14 @@ function showList({ push = false, quiet = false } = {}) {
   compareSame = null;
   compareView = null;
   if (tab !== 'wege') picking = null;
-  if (push) history.pushState({ wege: 1 }, '', `./wege.html${tab === 'wege' ? '' : `?tab=${tab}`}`);
+  // Eine Erweiterung ersetzt diesen Reiter
+  tab = ext.tabs.find((x) => x.replaces === tab)?.id ?? tab;
+  if (push) history.pushState({ wege: 1 }, '', `./wege.html${tab === 'wege' ? '' : `?tab=${encodeURIComponent(tab)}`}`);
   document.title = t('wege.page_title');
   page.header(t('wege.title'));
   const isPlan = tab === 'geplant', isBahn = tab === 'bahn', isOrte = tab === 'orte';
   const ownPlaces = places.all().filter((p) => p.kind !== 'home' && p.kind !== 'work');
+  if (extTab(tab)) { showExtTab(extTab(tab), ownPlaces.length); return; }
   const empty = isOrte
     ? `<div class="tour-empty"><span class="msr">bookmarks</span><p>${t('wege.empty.places.title')}</p>
         <p class="muted">${t('wege.empty.places.text')}</p>
@@ -271,12 +283,7 @@ function showList({ push = false, quiet = false } = {}) {
         <p class="muted">${t('wege.empty.recorded.text')}</p>
         <a class="button primary" href="./index.html?action=record"><span class="msr">radio_button_checked</span> ${t('wege.tools.record')}</a></div>`;
   content.innerHTML = `
-    <nav class="tours-tabs ent-tabs" role="tablist">
-      <a role="tab" href="?tab=geplant" data-tab="geplant" aria-selected="${isPlan}"><span class="msr">route</span> ${t('wege.tabs.planned')} <small>${planned.length}</small></a>
-      <a role="tab" href="./wege.html" data-tab="wege" aria-selected="${tab === 'wege'}"><span class="msr">timeline</span> ${t('wege.tabs.recorded')} <small>${all.length + coming.length}</small></a>
-      <a role="tab" href="?tab=bahn" data-tab="bahn" aria-selected="${isBahn}"><span class="msr">directions_transit</span> ${t('wege.tabs.transit')} <small>${conns.length}</small></a>
-      <a role="tab" href="?tab=orte" data-tab="orte" aria-selected="${isOrte}"><span class="msr">bookmarks</span> ${t('wege.tabs.places')} <small>${ownPlaces.length}</small></a>
-    </nav>
+    ${tabsHtml(ownPlaces.length)}
     <div class="wege-top">
       <form class="wege-search tour-search" role="search">
         <span class="msr">search</span>
@@ -315,10 +322,56 @@ function showList({ push = false, quiet = false } = {}) {
   paintDupHint();
   if (quiet) return;
   page.open();
-  // Gewählter Reiter sichtbar – am Handy scrollen die Reiter
+  showChosenTab();
+}
+/** Gewählter Reiter sichtbar – am Handy scrollen die Reiter */
+function showChosenTab() {
   const sel = content.querySelector('[role="tab"][aria-selected="true"]');
   sel?.parentElement.scrollTo({ left: sel.offsetLeft - 16 });
 }
+
+/** Leiste mit den Reitern; Erweiterungen dürfen welche dazustellen, ersetzen, umordnen, umbenennen und ausblenden */
+function tabsHtml(placeCount) {
+  const { order, hide, names } = ext.bar;
+  const list = [
+    { id: 'geplant', icon: 'route', label: t('wege.tabs.planned'), count: planned.length },
+    { id: 'wege', icon: 'timeline', label: t('wege.tabs.recorded'), count: all.length + coming.length },
+    { id: 'bahn', icon: 'directions_transit', label: t('wege.tabs.transit'), count: conns.length },
+    { id: 'orte', icon: 'bookmarks', label: t('wege.tabs.places'), count: placeCount },
+  ];
+  const at = (id) => (order.includes(id) ? order.indexOf(id) : order.length + list.findIndex((x) => x.id === id));
+  // Der offene Reiter steht immer da, auch wenn er ausgeblendet ist
+  const shown = [...list].sort((a, b) => at(a.id) - at(b.id)).filter((x) => x.id === tab || !hide.includes(x.id)).map((x) => {
+    const by = ext.tabs.find((e) => e.replaces === x.id);
+    return by ? { id: by.id, icon: by.icon, label: esc(by.name) } : { ...x, label: names[x.id] ? esc(names[x.id]) : x.label };
+  });
+  for (const e of ext.tabs) if (!shown.some((x) => x.id === e.id)) shown.push({ id: e.id, icon: e.icon, label: esc(e.name) });
+  return `<nav class="tours-tabs ent-tabs" role="tablist">${shown.map((x) => `
+      <a role="tab" href="${x.id === 'wege' ? './wege.html' : `?tab=${encodeURIComponent(x.id)}`}" data-tab="${esc(x.id)}" aria-selected="${x.id === tab}"><span class="msr">${x.icon}</span> ${x.label}${x.count === undefined ? '' : ` <small>${x.count}</small>`}</a>`).join('')}
+    </nav>`;
+}
+
+/** Reiter einer Erweiterung: darüber steht, von wem er ist, mit dem Knopf zum Abschalten */
+async function showExtTab(x, placeCount) {
+  content.innerHTML = `${tabsHtml(placeCount)}
+    <p class="ext-by"><span class="msr">extension</span><span>${esc(t('extensions.tab_by', { name: x.ext.name, operator: x.ext.operator || t('plugins.source.self') }))}</span>
+      <button type="button" class="button" data-ext="off">${t('extensions.off')}</button></p>
+    <div class="ext-place"></div>`;
+  page.open();
+  showChosenTab();
+  const place = $('.ext-place', content);
+  const fail = (error) => { if (place.isConnected) place.innerHTML = `<p class="muted">${esc(t('layers.extensions.failed', { name: x.ext.name, error }))}</p>`; };
+  await ready;
+  if (!place.isConnected) return;
+  const box = await startExtension(x.ext, { map, page: 'tours', parent: place, onFail: fail,
+    openTour: (id, isPlan) => { if (isPlan) selectTour(id, { push: true }); else select(id, { push: true }); } }).catch((err) => { fail(err.message); return null; });
+  if (!place.isConnected) box?.close(); else extBox = box;
+}
+content.addEventListener('click', async (e) => {
+  if (!e.target.closest('[data-ext="off"]')) return;
+  await extensions.patch(extTab(tab).ext.id, { active: false });
+  location.replace('./wege.html');
+});
 
 /** Dieselbe Tour aus zwei Quellen (Uhr und Handy, Health Connect und Ordner): in der Übersicht Bescheid sagen */
 function paintDupHint() {
@@ -956,6 +1009,7 @@ const pair = (a, b) => (a === b || b == null ? a : `${a} <small class="with-paus
 
 async function select(id, { push = false } = {}) {
   stopEdit();
+  closeExt();
   const card = all.find((x) => x.id === id);
   if (!card) { showList(); return; }
   tab = 'wege';
@@ -1313,15 +1367,6 @@ function paintTrack(tk, note = '') {
   page.open();
   paintMap();
   fitView();
-}
-
-/**
- * Weg auf der Karte zeigen bzw. ausblenden – von Hand gilt vor dem Jahr und
- * dem Zeitraum. Entspricht es dem, was ohnehin gälte, braucht es keinen Eintrag.
- */
-function withShown(tk, want) {
-  const { hidden: _h, ...plain } = tk;
-  return shownOnMap(plain) === want ? plain : { ...plain, hidden: !want };
 }
 
 async function addTag(tk) {
@@ -1811,6 +1856,7 @@ const asTour = (tk) => trackAsTour(tk, heights, tours.newId());
 /* ── Eine geplante Tour ───────────────────────────────────────────────────── */
 
 function selectTour(id, { push = false } = {}) {
+  closeExt();
   const tk = planned.find((x) => x.id === id);
   if (!tk) { showList(); return; }
   tab = 'geplant';
@@ -2226,6 +2272,7 @@ const rowKey = (r) => r.dataset.id ?? r.dataset.incoming ?? r.dataset.tour ?? r.
 let waitHand = null;
 /** Übersicht nachziehen, ohne dass der Nutzer etwas merkt: Rollstand, Auf- und Zugeklapptes, Suche und Fokus bleiben */
 function refreshList() {
+  if (extTab(tab)) { extBox?.event('tours'); return; }
   if (waitHand) return;
   if (inHand()) { waitHand = setTimeout(() => { waitHand = null; if (selected || comparing) listStale = true; else refreshList(); }, 300); return; }
   const y = content.scrollTop;
@@ -2247,7 +2294,7 @@ function refreshList() {
   const focus = box.contains(document.activeElement) ? document.activeElement.closest('tr') : null;
   const focusKey = focus && rowKey(focus);
   const counts = { wege: all.length + coming.length, geplant: planned.length, bahn: conns.length, orte: places.all().filter((p) => p.kind !== 'home' && p.kind !== 'work').length };
-  for (const tabEl of content.querySelectorAll('[role="tab"][data-tab]')) $('small', tabEl).textContent = counts[tabEl.dataset.tab];
+  for (const tabEl of content.querySelectorAll('[role="tab"][data-tab]')) if ($('small', tabEl)) $('small', tabEl).textContent = counts[tabEl.dataset.tab];
   paintGroups();
   const now = key && find(key);
   content.scrollTop = now && now.getBoundingClientRect().height ? content.scrollTop + now.getBoundingClientRect().top - was : y;

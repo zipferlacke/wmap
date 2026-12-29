@@ -70,7 +70,7 @@
       "dashboard": "Przegląd",
       "tours": "Trasy",
       "discover": "Odkrywaj",
-      "plugins": "Wtyczki",
+      "plugins": "Rozszerzenia",
       "main": "Nawigacja główna",
       "my_tours": "Moje trasy",
       "plan_tour": "Zaplanuj trasę",
@@ -200,8 +200,8 @@
     },
     "account": {
       "title": "Konto",
-      "intro": "WMap korzysta z twojego konta OpenStreetMap – do dodawania i poprawiania miejsc, udostępniania i oceniania tras oraz do własnych wtyczek. WMap nie ma własnego hasła; wszystko inne działa bez konta.",
-      "delete": "Usuń konto – razem z trasami, wtyczkami i ocenami",
+      "intro": "WMap korzysta z twojego konta OpenStreetMap – do dodawania i poprawiania miejsc, udostępniania i oceniania tras oraz do własnych rozszerzeń. WMap nie ma własnego hasła; wszystko inne działa bez konta.",
+      "delete": "Usuń konto – razem z trasami, rozszerzeniami i ocenami",
       "none": "Nie masz jeszcze konta? Założysz je przy logowaniu na openstreetmap.org.",
       "login_missing": "Brakuje logowania do OpenStreetMap",
       "signed_in": "Zalogowano jako {name}",
@@ -336,7 +336,7 @@
         "text": "Szlaki piesze i rowerowe, trasy innych"
       },
       "plugins": {
-        "title": "Wtyczki",
+        "title": "Rozszerzenia",
         "text": "Zdjęcia lotnicze, geologia, własne dane, rozszerzenia",
         "active": "aktywne: {n}"
       },
@@ -442,13 +442,13 @@
     "title": "Usuń konto",
     "what": {
       "title": "Czym jest konto WMap?",
-      "text": "WMap działa bez konta. Konto potrzebne jest tylko do udostępniania tras lub wtyczek i oceniania tras. Logujesz się kontem OpenStreetMap; WMap zapisuje z niego tylko twoją nazwę OSM i numer użytkownika OSM – bez hasła i bez adresu e-mail."
+      "text": "WMap działa bez konta. Konto potrzebne jest tylko do udostępniania tras lub rozszerzeń i oceniania tras. Logujesz się kontem OpenStreetMap; WMap zapisuje z niego tylko twoją nazwę OSM i numer użytkownika OSM – bez hasła i bez adresu e-mail."
     },
     "deleted": {
       "title": "Co zostanie usunięte",
       "name": "twoja nazwa i numer użytkownika OSM na serwerze WMap",
       "tours": "wszystkie zapisane przez ciebie trasy – prywatne i opublikowane – wraz z ocenami innych",
-      "plugins": "wszystkie utworzone przez ciebie wtyczki – prywatne i opublikowane, z wysłanymi danymi",
+      "plugins": "wszystkie utworzone przez ciebie rozszerzenia – prywatne i opublikowane, z wysłanymi danymi",
       "ratings": "twoje oceny i komentarze do tras innych",
       "logins": "wszystkie logowania na wszystkich urządzeniach",
       "final": "Usunięcie następuje natychmiast i bezpowrotnie; na serwerze nic nie zostaje.",
@@ -463,7 +463,7 @@
     },
     "no_login": {
       "title": "Nie możesz się zalogować?",
-      "text": "Jeśli nie możesz się już zalogować, napisz na <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a>, podając swoją nazwę w OpenStreetMap i – jeśli się da – nazwę jednej ze swoich tras lub wtyczek. Usuniemy wtedy konto ręcznie, najpóźniej w ciągu 30 dni, i potwierdzimy ci to."
+      "text": "Jeśli nie możesz się już zalogować, napisz na <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a>, podając swoją nazwę w OpenStreetMap i – jeśli się da – nazwę jednej ze swoich tras lub rozszerzeń. Usuniemy wtedy konto ręcznie, najpóźniej w ciągu 30 dni, i potwierdzimy ci to."
     },
     "summary": {
       "published": " (opublikowane: {n})",
@@ -474,10 +474,10 @@
         "other": "{n} trasy"
       },
       "plugins": {
-        "one": "{n} wtyczka",
-        "few": "{n} wtyczki",
-        "many": "{n} wtyczek",
-        "other": "{n} wtyczki"
+        "one": "{n} rozszerzenie",
+        "few": "{n} rozszerzenia",
+        "many": "{n} rozszerzeń",
+        "other": "{n} rozszerzenia"
       },
       "ratings": {
         "one": "{n} ocena",
@@ -490,7 +490,7 @@
       "logged_out": "Nie jesteś tu zalogowany. Zaloguj się kontem OpenStreetMap, do którego należy twoje konto WMap – potem będziesz mógł je usunąć.",
       "signed_in": "Zalogowano jako <strong>{name}</strong>.",
       "contains": "Należą do niego: {list}.",
-      "empty": "Do tego konta nie należą żadne trasy, wtyczki ani oceny.",
+      "empty": "Do tego konta nie należą żadne trasy, rozszerzenia ani oceny.",
       "expired": "{error} – zaloguj się ponownie.",
       "deleted_with": "Konto <strong>{name}</strong> zostało usunięte – razem z: {list}.",
       "deleted": "Konto <strong>{name}</strong> zostało usunięte.",
@@ -499,7 +499,7 @@
     "login_reason": "Do usunięcia",
     "confirm": {
       "title": "Na pewno usunąć konto?",
-      "text": "Twoje konto WMap, wszystkie twoje trasy, wtyczki i oceny zostaną usunięte natychmiast i bezpowrotnie. Nie da się tego cofnąć. Twoje konto OpenStreetMap zostaje bez zmian.",
+      "text": "Twoje konto WMap, wszystkie twoje trasy, rozszerzenia i oceny zostaną usunięte natychmiast i bezpowrotnie. Nie da się tego cofnąć. Twoje konto OpenStreetMap zostaje bez zmian.",
       "button": "Usuń na stałe"
     },
     "error": {
@@ -529,7 +529,7 @@
       "empty": "Jeszcze brak warstw. Wczytaj plik GeoJSON – np. wyeksportowany z QGIS.",
       "source": {
         "url": "z {host}",
-        "plugin": "Wtyczka od {operator}",
+        "plugin": "Rozszerzenie od {operator}",
         "file": "z pliku"
       },
       "color": "Kolor",
@@ -544,16 +544,16 @@
         "single": "– jeden kolor –"
       },
       "on_main": "Także na mapie głównej",
-      "as_plugin": "Jako wtyczka"
+      "as_plugin": "Jako rozszerzenie"
     },
     "delete": {
       "title": "Usunąć „{name}”?",
       "text": "Warstwa zniknie z tego urządzenia."
     },
     "plugin": {
-      "too_big": "Za duże na wtyczkę (maks. 2 MB) – udostępnij jako link",
-      "login_reason": "Do wysłania jako wtyczka",
-      "title": "Zapisz jako wtyczkę",
+      "too_big": "Za duże na rozszerzenie (maks. 2 MB) – udostępnij jako link",
+      "login_reason": "Do wysłania jako rozszerzenie",
+      "title": "Zapisz jako rozszerzenie",
       "name": "Nazwa",
       "description": {
         "title": "Opis",
@@ -563,7 +563,7 @@
       "data_date": "Stan danych",
       "publish": "Udostępnij publicznie – inaczej tylko dla ciebie",
       "upload": "Wyślij",
-      "published": "Opublikowano jako wtyczkę",
+      "published": "Opublikowano jako rozszerzenie",
       "private": "Wysłano – tylko dla ciebie (także na innych urządzeniach)"
     },
     "info": {
@@ -933,31 +933,31 @@
     }
   },
   "plugins": {
-    "page_title": "Wtyczki – WMap",
-    "title": "Wtyczki",
-    "search": "Przeszukaj wtyczki",
+    "page_title": "Rozszerzenia – WMap",
+    "title": "Rozszerzenia",
+    "search": "Przeszukaj rozszerzenia",
     "add": {
       "title": "Dodaj",
       "file": "Plik GeoJSON",
-      "folder": "Dodaj folder wtyczek",
+      "folder": "Dodaj folder rozszerzeń",
       "folder_once": "Wczytaj folder",
       "source": "Adres (także z hasłem)",
-      "script": "Rozszerzenie przez adres",
-      "offer": "Udostępnij wtyczkę",
-      "howto": "Jak zbudować wtyczkę – struktura folderu wtyczki",
-      "hint": "Własne warstwy zostają tylko na tym urządzeniu. „Udostępnij wtyczkę” umieszcza warstwę lub rozszerzenie w katalogu – prywatnie (tylko dla ciebie, na wszystkich urządzeniach) albo publicznie; wymaga to konta WMap."
+      "script": "Funkcja przez adres",
+      "offer": "Udostępnij rozszerzenie",
+      "howto": "Jak zbudować rozszerzenie",
+      "hint": "Własne warstwy zostają tylko na tym urządzeniu. „Udostępnij rozszerzenie” umieszcza warstwę lub funkcję w katalogu – prywatnie (tylko dla ciebie, na wszystkich urządzeniach) albo publicznie; wymaga to konta WMap."
     },
     "filter": {
       "all": "Wszystkie",
       "layer": "Warstwy map",
-      "extension": "Rozszerzenia",
+      "extension": "Funkcje",
       "own": "Własne",
       "active": "Aktywne",
       "theme": "Motywy"
     },
     "kind": {
       "layer": "Warstwa mapy",
-      "extension": "Rozszerzenie",
+      "extension": "Funkcja",
       "own": "Własna warstwa",
       "theme": "Motyw"
     },
@@ -989,9 +989,9 @@
     },
     "source": {
       "self": "ty sam",
-      "ext_folder": "Z twojego folderu wtyczek: {path}",
+      "ext_folder": "Z twojego folderu rozszerzeń: {path}",
       "ext_url": "Dodane przez ciebie przez adres.",
-      "plugin_folder": "z folderu wtyczek",
+      "plugin_folder": "z folderu rozszerzeń",
       "folder": "z folderu",
       "file": "z pliku",
       "file_path": "Plik: {path}"
@@ -1003,28 +1003,22 @@
       "server_error": "Katalog jest chwilowo niedostępny: {error}"
     },
     "detail": {
-      "page_title": "{name} – Wtyczki – WMap",
+      "page_title": "{name} – Rozszerzenia – WMap",
       "operator": "Dostawca: {operator}",
       "data_date": "Stan danych: {date}",
       "contact": "Kontakt: {contact}",
       "private": "Prywatna – tylko dla ciebie",
       "local": "Tylko na tym urządzeniu",
-      "back": "Wszystkie wtyczki",
+      "back": "Wszystkie rozszerzenia",
       "deactivate": "Wyłącz",
       "activate": "Włącz",
       "on_map": "Zobacz na mapie",
-      "warning": "Rozszerzenie to kod programu. Po włączeniu może wszystko, co może WMap – także widzieć twoją lokalizację. Włączaj tylko to, co znasz i czemu dostawca zasługuje na zaufanie.",
       "source": "Źródło: {url}",
       "opacity": {
         "title": "Krycie",
         "label": "Krycie w procentach",
         "value": "{v} %"
       }
-    },
-    "activate": {
-      "title": "Włączyć „{name}”?",
-      "text_url": "Rozszerzenie wczytuje kod programu z {host} i może w WMap wszystko – także widzieć twoją lokalizację. Włącz tylko, jeśli ufasz dostawcy.",
-      "text_folder": "Rozszerzenie z twojego folderu wtyczek ({path}) może w WMap wszystko – także widzieć twoją lokalizację. Włącz tylko, jeśli ufasz dostawcy."
     },
     "toast": {
       "active": "„{name}” jest aktywna – na mapie w menu warstw",
@@ -1036,23 +1030,22 @@
     },
     "delete": {
       "title": "Usunąć „{name}”?",
-      "server": "Wtyczka zniknie z katalogu – dla wszystkich.",
+      "server": "Rozszerzenie zniknie z katalogu – dla wszystkich.",
       "local": "Zniknie z tego urządzenia.",
       "done": "Usunięto"
     },
     "script": {
-      "hint": "Moduł JavaScript (https, .js/.mjs) z <code>export function activate(wmap)</code>. Uruchomi się dopiero po włączeniu.",
-      "name": "Nazwa",
+      "hint": "Projekt na GitHubie, plik <code>wmap-plugin.json</code> lub plik <code>.js</code>. Uruchomi się dopiero po włączeniu.",
       "url": {
         "title": "Adres",
-        "placeholder": "https://…/rozszerzenie.js"
+        "placeholder": "https://github.com/nazwa/projekt"
       },
       "add": "Dodaj",
-      "bad_url": "Podaj adres https do pliku .js"
+      "bad_url": "Podaj adres https projektu na GitHubie, pliku .json lub .js"
     },
     "offer": {
-      "login_reason": "Do udostępnienia wtyczki",
-      "hint": "Warstwa mapy lub rozszerzenie, które leży u ciebie lub u dostawcy. Własne dane pomiarowe wyślesz jako wtyczkę w „Własne warstwy”.",
+      "login_reason": "Do udostępnienia rozszerzenia",
+      "hint": "Warstwa mapy lub funkcja, która leży u ciebie lub u dostawcy. Własne dane pomiarowe wyślesz jako rozszerzenie w „Własne warstwy”.",
       "name": "Nazwa",
       "description": "Opis",
       "operator": "Dostawca",
@@ -1061,20 +1054,24 @@
         "title": "Rodzaj",
         "geojson": "Link do GeoJSON",
         "raster": "Kafelki mapy lub WMS",
-        "script": "Rozszerzenie (JavaScript)"
+        "script": "Funkcja (JavaScript)"
       },
       "link": "Link (https)",
       "attribution": "Uznanie autorstwa",
       "data_date": "Stan danych",
       "publish": "Udostępnij publicznie – inaczej tylko dla ciebie",
       "published": "Opublikowano – dla wszystkich w katalogu",
-      "private": "Zapisano – tylko dla ciebie"
+      "private": "Zapisano – tylko dla ciebie",
+      "address": {
+        "file": "W katalogu wszyscy widzą adres {host}. Przy własnej chmurze lub NAS lepiej go ukryć, wtedy plik pobiera serwer WMap.",
+        "other": "W katalogu wszyscy widzą adres {host}, a każde urządzenie pobiera dane wprost stamtąd. Tu nie da się go ukryć. Jeśli serwer stoi u ciebie w domu, lepiej nie dodawać go do katalogu."
+      }
     },
     "folders": {
       "add_failed": "Folder się nie udał: {error}",
       "remove": {
         "title": "Usunąć „{name}”?",
-        "text": "WMap zapomni folder i zdejmie z niego warstwy oraz rozszerzenia. Pliki w folderze zostają.",
+        "text": "WMap zapomni folder i zdejmie z niego warstwy oraz funkcje. Pliki w folderze zostają.",
         "button": "Usuń",
         "label": "Usuń folder"
       },
@@ -1089,13 +1086,13 @@
         "other": "{n} warstwy"
       },
       "extensions": {
-        "one": "{n} rozszerzenie",
-        "few": "{n} rozszerzenia",
-        "many": "{n} rozszerzeń",
-        "other": "{n} rozszerzenia"
+        "one": "{n} funkcja",
+        "few": "{n} funkcje",
+        "many": "{n} funkcji",
+        "other": "{n} funkcje"
       },
       "once_hint": "Ta przeglądarka może wczytać folder tylko raz, nie może go zapamiętać – potrafią to aplikacja oraz Chrome i Edge. Wczytanie ponowne: po prostu wybierz ten sam folder jeszcze raz.",
-      "title": "Foldery wtyczek",
+      "title": "Foldery rozszerzeń",
       "reload": "Wczytaj ponownie"
     },
     "files": {
@@ -1112,7 +1109,7 @@
     "folder": {
       "fallback_name": "Folder",
       "operator": "z twojego folderu",
-      "default_name": "Wtyczka",
+      "default_name": "Rozszerzenie",
       "error": {
         "no_script": "brak skryptu",
         "no_data": "brak danych",
@@ -1176,7 +1173,7 @@
       },
       "shared": {
         "title": "Użyć motywu „{name}”?",
-        "text": "Tak wygląda z nim WMap. W każdej chwili możesz wrócić w Wtyczki › Motywy.",
+        "text": "Tak wygląda z nim WMap. W każdej chwili możesz wrócić w Rozszerzenia › Motywy.",
         "use": "Użyj"
       },
       "names": {
@@ -1191,32 +1188,75 @@
         "night_train": "Granat i bursztyn, w dzień ciepły odcień papieru.",
         "contrast": "Czerń na bieli, mocne kolory."
       }
+    },
+    "cloud_folder": {
+      "title": "Folder z chmury",
+      "text": "Umieść rozszerzenia w folderze swojego Nextclouda i udostępnij go. Kto wpisze tu link, ma te same, także w telefonie i bez konta. Nic nie jest publikowane. WMap sam pobiera zmiany.",
+      "link": "Link do udostępnionego folderu",
+      "password": "Hasło, jeśli link je ma",
+      "connect": "Połącz",
+      "login": "Zaloguj się do mojej chmury",
+      "bad_link": "To nie jest link do udostępnionego folderu. W Nextcloudzie zawiera /s/ i identyfikator."
+    },
+    "choose": {
+      "make": "Zrób samodzielnie",
+      "load": "Wczytaj",
+      "publish": "Opublikuj",
+      "map": {
+        "title": "Własna mapa",
+        "text": "Dodawaj punkty, opisuj, udostępniaj"
+      },
+      "look": {
+        "title": "Własny motyw",
+        "text": "Kolory, rogi i czcionka"
+      },
+      "file": {
+        "title": "Plik",
+        "text": "Mapa (GeoJSON, KML, CSV) lub motyw"
+      },
+      "address": {
+        "title": "Adres",
+        "text": "Kafelki, WMS, mapa lub funkcja"
+      },
+      "folder": {
+        "title": "Folder na urządzeniu",
+        "text": "Kilka rozszerzeń naraz"
+      },
+      "cloud": {
+        "title": "Folder z chmury",
+        "text": "Dla grupy, bez publikowania"
+      },
+      "offer": {
+        "title": "Zaoferuj w katalogu",
+        "text": "Prywatnie lub dla wszystkich, z kontem WMap"
+      }
     }
   },
   "plugin_howto": {
-    "page_title": "Tworzenie wtyczek – WMap",
-    "title": "Tworzenie wtyczek",
+    "page_title": "Tworzenie rozszerzeń – WMap",
+    "title": "Tworzenie rozszerzeń",
     "intro": {
       "title": "O co chodzi",
-      "text": "Folder wtyczek to całkiem zwykły folder na twoim urządzeniu – albo w Nextcloud, Dysku, Syncthing … WMap czyta z niego <strong>warstwy map</strong> i <strong>rozszerzenia</strong>. Możesz dodać kilka folderów; WMap je zapamiętuje, a „Wczytaj ponownie” pobiera zmienione pliki.",
+      "text": "Folder rozszerzeń to całkiem zwykły folder na twoim urządzeniu – albo w Nextcloud, Dysku, Syncthing … WMap czyta z niego <strong>warstwy map</strong> i <strong>funkcje</strong>. Możesz dodać kilka folderów; WMap je zapamiętuje, a „Wczytaj ponownie” pobiera zmienione pliki.",
       "layer": "<strong>Tylko warstwa:</strong> wrzuć plik GeoJSON do folderu – gotowe.",
       "named": "<strong>Warstwa z nazwą, opisem, kolorem:</strong> podfolder z plikiem <code>wmap-plugin.json</code>.",
       "tiles": "<strong>Kafelki mapy</strong> (np. mapa geologiczna, WMS): także przez <code>wmap-plugin.json</code>.",
-      "extension": "<strong>Prawdziwa wtyczka z kodem programu</strong> (rozszerzenie): plik JavaScript, który coś robi na mapie."
+      "extension": "<strong>Prawdziwe rozszerzenie z kodem programu</strong> (funkcja): plik JavaScript, który coś robi na mapie."
     },
     "where": {
       "title": "Gdzie to działa",
       "app": "<strong>Aplikacja WMap</strong> (Android, Windows, macOS, Linux): wybierz folder, WMap go zapamięta.",
       "chrome": "<strong>Chrome i Edge</strong> (także jako zainstalowana aplikacja internetowa): tak samo – po ponownym uruchomieniu przeglądarka raz zapyta, czy WMap może znowu czytać.",
       "firefox": "<strong>Firefox i Safari:</strong> tylko <em>jednorazowe wczytanie</em>. Te przeglądarki nie oferują interfejsu do trwałego dostępu do folderów (File System Access) – Mozilla uważa go za zbyt ryzykowny, bo strona internetowa mogłaby przez niego zapisywać w prawdziwych folderach. Aby zaktualizować, po prostu wybierz ten sam folder jeszcze raz.",
-      "add": "Dodawanie: <a href=\"./plugins.html\">Wtyczki</a> → Dodaj → „Dodaj folder wtyczek”."
+      "add": "Dodaj: <a href=\"./plugins.html\">Rozszerzenia</a> → Dodaj → „Folder na urządzeniu”.",
+      "cloud": "<strong>Folder w chmurze</strong> (wszędzie, także Firefox, Safari i telefon): „Folder z chmury”, po zalogowaniu lub przez link do udostępnionego folderu Nextclouda. Cała grupa ma te same rozszerzenia bez publikowania."
     },
     "layout": {
       "title": "Budowa folderu",
-      "code": "Moje wtyczki/\n├── Ambony.geojson                → warstwa „Ambony”\n├── Siec-pomiarowa/\n│   ├── wmap-plugin.json          → warstwa z nazwą, opisem, kolorem\n│   └── punkty-pomiarowe.geojson\n├── Geologia/\n│   └── wmap-plugin.json          → kafelki mapy (tiles)\n└── Ostrzezenie-pogodowe/\n    ├── wmap-plugin.json          → rozszerzenie (script)\n    └── main.js",
+      "code": "Moje rozszerzenia/\n├── Ambony.geojson                → warstwa „Ambony”\n├── Siec-pomiarowa/\n│   ├── wmap-plugin.json          → warstwa z nazwą, opisem, kolorem\n│   └── punkty-pomiarowe.geojson\n├── Geologia/\n│   └── wmap-plugin.json          → kafelki mapy (tiles)\n└── Ostrzezenie-pogodowe/\n    ├── wmap-plugin.json          → funkcja (script)\n    └── main.js",
       "loose_data": "Luźne pliki <code>.geojson</code>/<code>.json</code> stają się każdy osobną warstwą, nazwaną jak plik.",
-      "loose_js": "Luźne pliki <code>.js</code> stają się rozszerzeniami (zobacz niżej).",
-      "subfolder": "Wszystko w podfolderze z plikiem <code>wmap-plugin.json</code> należy do tej wtyczki.",
+      "loose_js": "Luźne pliki <code>.js</code> stają się funkcjami (zobacz niżej).",
+      "subfolder": "Wszystko w podfolderze z plikiem <code>wmap-plugin.json</code> należy do tego rozszerzenia.",
       "depth": "Podfoldery do 5 poziomów w głąb; pliki i foldery zaczynające się od kropki są pomijane."
     },
     "geojson": {
@@ -1224,7 +1264,7 @@
       "code": "{\n  \"name\": \"Siec pomiarowa Harz\",\n  \"description\": \"Punkty pomiarowe wód gruntowych, aktualizowane co miesiąc.\",\n  \"operator\": \"Związek Wodny Harz\",\n  \"attribution\": \"© Związek Wodny Harz, CC BY 4.0\",\n  \"data\": \"punkty-pomiarowe.geojson\",\n  \"color\": \"#1a73e8\",\n  \"colorBy\": \"poziom\"\n}",
       "fields": {
         "name": "Nazwa w WMap (inaczej nazwa folderu)",
-        "description": "Opis na stronie wtyczki",
+        "description": "Opis na stronie rozszerzenia",
         "operator": "Dostawca i podanie źródła",
         "color": "Kolor punktów, linii i powierzchni",
         "color_by": "Właściwość z liczbami – kolorowana od niebieskiego (niskie) do czerwonego (wysokie)",
@@ -1238,29 +1278,46 @@
       "wms": "Dla usługi WMS użyj szablonu kafelka z <code>BBOX={bbox-epsg-3857}</code>, <code>CRS=EPSG:3857</code>, <code>WIDTH=512&amp;HEIGHT=512</code>."
     },
     "extension": {
-      "title": "Rozszerzenie – prawdziwa wtyczka",
+      "title": "Funkcja z kodem programu",
       "json": {
-        "code": "{\n  \"name\": \"Ostrzeżenie pogodowe\",\n  \"description\": \"Pokazuje ostrzeżenia o burzach jako powierzchnię.\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\"\n}"
+        "code": "{\n  \"name\": \"Stany wody\",\n  \"description\": \"Pokazuje stany wody na rzece.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js – moduł ES w jednym pliku\nexport function activate(wmap) {\n  wmap.onMapReady((map) => {\n    map.addSource('warnung', { type: 'geojson', data: 'https://example.org/warnungen.geojson' });\n    map.addLayer({ id: 'warnung', type: 'fill', source: 'warnung',\n      paint: { 'fill-color': '#e03131', 'fill-opacity': 0.3 } });\n  });\n  wmap.addMenuItem('warning', 'Ostrzeżenia', () => wmap.toast('Ostrzeżenia włączone'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Stany wody', () => wmap.toast('OK'));\n}"
+      },
+      "box": "Każda funkcja działa w izolacji: nie ma dostępu do niczego w WMap i dostaje tylko to, co jest w jej <code>wmap-plugin.json</code> i na co zgodzi się użytkownik.",
+      "rights": {
+        "title": "Co jej wolno",
+        "nothing": "brak wpisu: bez internetu i bez tras",
+        "internet": "tylko te adresy, przez https, najwyżej 10; dotyczy też kafelków i obrazów",
+        "tours": "czyta trasy, zmienia nazwy i ukrywa je; każde usunięcie potwierdza użytkownik",
+        "both": "obu naraz WMap nie przyjmuje, żeby żadna trasa nie opuściła urządzenia",
+        "tab": "własna karta w Moich trasach; <code>ersetzt</code> (zastępuje) jest opcjonalne: <code>geplant</code>, <code>aufgezeichnet</code>, <code>bahn</code> lub <code>orte</code>",
+        "bar": "zmiana kolejności, nazw (<code>namen</code>) i ukrywanie kart"
       },
       "api": {
-        "map": "mapa (MapLibre)",
-        "maplibregl": "sam MapLibre (znaczniki, dymki …)",
-        "on_map_ready": "fn(map), gdy mapa jest wczytana",
-        "add_menu_item": "pozycja w menu mapy (ikony: Material Symbols)",
-        "toast": "krótki komunikat na dole",
-        "storage": "mała pamięć tylko dla tego rozszerzenia",
-        "version": "wersja WMap"
+        "title": "Co jest dostępne",
+        "activate": "działa przy otwarciu mapy",
+        "tab": "wypełnia własną kartę; <code>main</code> to pusty element",
+        "layer": "<code>geojson</code> z <code>color</code> albo z <code>type</code>, <code>paint</code>, <code>layout</code> jak w MapLibre; lub <code>tiles</code>; do tego <code>onClick</code>",
+        "view": "odczyt i przesuwanie widoku mapy; przesuwanie tylko bez tras",
+        "menu": "pozycja w menu mapy (ikony: Material Symbols)",
+        "info": "krótki komunikat na dole; okno z <code>title</code>, <code>text</code> i tabelą <code>rows</code>",
+        "position": "lokalizacja; WMap najpierw pyta użytkownika",
+        "storage": "mała pamięć tylko dla tej funkcji, do 1 MB",
+        "tours": "nagrane lub zaplanowane trasy; <code>getTour(id)</code> ze wszystkimi punktami",
+        "edit": "zmiana; <code>deleteTour</code> pyta użytkownika",
+        "open": "otwarcie trasy w WMap; powiadomienie o zmianach tras"
       },
-      "one_file": "Jeden plik, bez <code>import</code> innych własnych plików (biblioteki przez adres <code>https://</code> działają).",
-      "activate": "Rozszerzenia uruchamiają się dopiero, gdy je <strong>włączysz</strong> na stronie wtyczek – mogą w WMap wszystko, także widzieć twoją lokalizację.",
+      "one_file": "Wszystko w jednym pliku, bez <code>import</code>. Biblioteki dołącz do pliku.",
+      "activate": "Działa dopiero, gdy ją <strong>włączysz</strong> w Rozszerzeniach.",
       "reload": "Po zmianie: „Wczytaj ponownie”, potem otwórz mapę jeszcze raz."
     },
     "share": {
       "title": "Udostępnianie",
-      "text": "Foldery wtyczek zostają na twoim urządzeniu. Wtyczkę przekażesz innym, udostępniając folder – albo umieszczając ją w katalogu na stronie wtyczek przez „Udostępnij wtyczkę” (prywatnie lub publicznie, z kontem WMap)."
+      "text": "Foldery rozszerzeń zostają na twoim urządzeniu. Rozszerzenie przekażesz innym, udostępniając folder – albo umieszczając je w katalogu na stronie rozszerzeń przez „Udostępnij rozszerzenie” (prywatnie lub publicznie, z kontem WMap).",
+      "github": "<strong>GitHub:</strong> umieść <code>wmap-plugin.json</code> i <code>main.js</code> w publicznym projekcie i przekaż adres. Dodaje się go w Rozszerzeniach przez „Funkcja przez adres”.",
+      "update": "WMap raz dziennie szuka nowej wersji. Jeśli chce ona więcej uprawnień niż stara, WMap pyta użytkownika."
     }
   },
   "sync": {
@@ -3443,7 +3500,7 @@
     },
     "charging": {
       "only_free": "Tylko wolne",
-      "plugs": "Wtyczki",
+      "plugs": "Rozszerzenia",
       "searching": "Szukam wolnych punktów ładowania …",
       "found_free": "{n} lokalizacji z wolnym punktem ładowania",
       "none_free": "Brak wolnego punktu ładowania w promieniu {km} km",
@@ -5176,11 +5233,11 @@
     "geology_de": {
       "what": "Geologia Niemiec",
       "name": "BGR, GÜK250",
-      "note": "Wtyczka"
+      "note": "Rozszerzenie"
     },
     "geology_world": {
       "what": "Geologia świata",
-      "note": "CC BY 4.0, wtyczka"
+      "note": "CC BY 4.0, rozszerzenie"
     },
     "images": {
       "what": "Zdjęcia i teksty",
@@ -5255,15 +5312,16 @@
   },
   "layers_menu": {
     "own_source": {
-      "title": "Własne źródło",
-      "hint": "Kafelki mapy, usługa WMS lub GeoJSON – także prywatne, z użytkownikiem i hasłem. Wszystko zostaje tylko na tym urządzeniu.",
+      "title": "Adres",
+      "hint": "Kafelki mapy, usługa WMS, mapa lub funkcja (projekt GitHub, .js). WMap zwykle sam rozpozna, co to jest.",
       "name": "Nazwa",
       "name_example": "np. Sieć pomiarowa Harz",
       "kind": "Rodzaj",
       "kinds": {
         "tiles": "Kafelki mapy ({z}/{x}/{y})",
         "wms": "Usługa WMS",
-        "geojson": "Plik GeoJSON"
+        "geojson": "Mapa (GeoJSON)",
+        "auto": "Wykryj automatycznie"
       },
       "url": "Adres (https)",
       "layer": "Warstwa WMS (tylko dla WMS)",
@@ -5279,7 +5337,8 @@
         "no_zxy": "Adresy kafelków wymagają {z}, {x} i {y}",
         "cors": "Brak połączenia – może serwer nie zezwala na pobieranie z przeglądarki (CORS)"
       },
-      "added": "„{name}” jest teraz na mapie"
+      "added": "„{name}” jest teraz na mapie",
+      "more": "Rodzaj, warstwa WMS, logowanie"
     },
     "attribution": {
       "satellite": "Satelita: <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless od EOX</a> (dane Copernicus {year}, CC BY-NC-SA 4.0)",
@@ -5322,15 +5381,15 @@
       "hint": "Cieniowanie stoków – także na płaskim widoku z góry"
     },
     "own": {
-      "title": "Własne warstwy i wtyczki",
-      "plugin_by": "Wtyczka od {operator}",
+      "title": "Własne warstwy i rozszerzenia",
+      "plugin_by": "Rozszerzenie od {operator}",
       "private": "źródło prywatne",
       "tiles": "Kafelki mapy",
       "objects": "Obiekty: {count}",
       "none": "Jeszcze brak – w „Zarządzaj” znajdziesz geologię, zdjęcia lotnicze i więcej."
     },
     "manage": "Zarządzaj",
-    "button": "Warstwy: satelita, szlaki piesze, wtyczki",
+    "button": "Warstwy: satelita, szlaki piesze, rozszerzenia",
     "roads": {
       "title": "Zamknięcia i roboty drogowe",
       "hint": "Części Niemiec, Holandia, Belgia, Francja …"
@@ -5673,7 +5732,7 @@
       "fuels": "Paliwa",
       "shop": "Sklep",
       "charge_points": "Punkty ładowania",
-      "sockets": "Wtyczki",
+      "sockets": "Rozszerzenia",
       "water": "Woda pitna",
       "seasonal": "Sezonowo",
       "covered": "Zadaszone",
@@ -5767,14 +5826,14 @@
       "required": "Najpierw się zaloguj"
     },
     "plugins": {
-      "needs_name": "Wtyczka potrzebuje nazwy",
+      "needs_name": "Rozszerzenie potrzebuje nazwy",
       "data_size": "Brakuje danych lub są większe niż 2 MB",
       "geojson": "Oczekiwano GeoJSON FeatureCollection",
       "https": "Źródło musi być linkiem https",
       "tile_link": "Linki do kafelków wymagają {z}/{x}/{y} – linki WMS {bbox-epsg-3857}",
-      "script": "Rozszerzenie to plik JavaScript (.js lub .mjs)",
-      "not_yours": "To nie jest Twoja wtyczka",
-      "not_found": "Nie znaleziono wtyczki lub jest prywatna"
+      "script": "Funkcja to plik wmap-plugin.json lub plik JavaScript",
+      "not_yours": "To nie jest Twoje rozszerzenie",
+      "not_found": "Nie znaleziono rozszerzenia lub jest prywatne"
     },
     "share": {
       "unknown_kind": "Nieznany rodzaj",
@@ -5882,7 +5941,7 @@
     "layers": "Warstwy na obrazie",
     "names": "Drogi i nazwy",
     "own": "własna warstwa",
-    "plugin": "Wtyczka",
+    "plugin": "Rozszerzenie",
     "detail": "Dokładność na piksel",
     "image": "Obraz",
     "heights": "Wysokość",
@@ -5935,6 +5994,72 @@
       "license": "Licencja",
       "unknown": "nie podano",
       "credit": "Gotowa informacja o źródłach"
+    }
+  },
+  "extensions": {
+    "by": "Z rozszerzenia „{name}”",
+    "tab_by": "„{name}” od {operator}",
+    "off": "Wyłącz",
+    "on": "„{name}” jest aktywne",
+    "version": "Wersja {version}",
+    "check": "Sprawdź nową wersję",
+    "checked": {
+      "same": "Masz najnowszą wersję",
+      "taken": "Zainstalowano nową wersję",
+      "asks": "Nowa wersja chce więcej uprawnień"
+    },
+    "asks_more": "„{name}” chce w nowej wersji więcej uprawnień. Zobacz w Rozszerzeniach.",
+    "pending": "Nowa wersja chce więcej uprawnień. Do czasu twojej zgody działa stara.",
+    "look_at": "Zobacz",
+    "report": "Zgłoś",
+    "rights_later": "Przy włączaniu WMap pokaże, co jej wolno.",
+    "approve": {
+      "title": "Włączyć „{name}”?",
+      "update": "Nowa wersja „{name}”",
+      "take": "Zainstaluj"
+    },
+    "rights": {
+      "tours": "Widzi twoje trasy, może zmieniać ich nazwy i je ukrywać. Przed usunięciem WMap zawsze pyta.",
+      "no_way_out": "Nie ma dostępu do internetu.",
+      "internet": "Pobiera z internetu: {hosts}. Dostawca może widzieć, jaki obszar oglądasz.",
+      "no_tours": "Nie widzi twoich tras.",
+      "none": "Nie ma internetu i nie widzi twoich tras.",
+      "tab": "Pokazuje kartę „{name}” w Moich trasach.",
+      "tab_replaces": "Pokazuje kartę „{name}” zamiast „{old}” w Moich trasach.",
+      "bar": "Zmienia kolejność, nazwy lub liczbę kart w Moich trasach."
+    },
+    "position": {
+      "title": "Czy „{name}” może widzieć twoją lokalizację?",
+      "text": "Nie ma internetu i nie może jej przekazać dalej.",
+      "internet": "Może wysłać ją pod te adresy: {hosts}",
+      "yes": "Zezwól"
+    },
+    "delete_tour": "Prosi o to rozszerzenie „{name}”. Trasa zniknie.",
+    "error": {
+      "both": "Chce widzieć twoje trasy i korzystać z internetu. WMap nie pozwala na jedno i drugie naraz.",
+      "hosts": "W „internet” są niedozwolone adresy. Można podać do 10 nazw, np. woda.example.org.",
+      "manifest": "Nie można odczytać wmap-plugin.json",
+      "unsafe": "Nie udało się jej tu bezpiecznie odizolować, więc się nie uruchomi",
+      "old_map": "wmap.map nie istnieje od WMap 3.4. Do warstw służy wmap.addLayer().",
+      "no_tab": "Nie ma karty (export function tab)",
+      "no_map": "Tu nie ma mapy",
+      "no_tours": "W wmap-plugin.json brakuje \"touren\": true",
+      "no_tour": "Nie ma takiej trasy",
+      "no_fly": "Z dostępem do tras nie może przesuwać mapy",
+      "busy": "Jedno pytanie jest już otwarte",
+      "denied": "Brak zgody",
+      "tiles": "Adresu kafelków nie ma w \"internet\"",
+      "geojson": "geojson musi być typu Feature lub FeatureCollection",
+      "too_big": "Za duże",
+      "type": "Nie ma rodzaju „{type}”",
+      "layer": "Mapa nie przyjmuje tej warstwy",
+      "layer_id": "Warstwa potrzebuje id z liter i cyfr",
+      "too_many": "Najwyżej 20 warstw",
+      "point": "center musi być [długość, szerokość]",
+      "storage": "Pamięć rozszerzenia jest pełna (1 MB)",
+      "name": "Brakuje nazwy",
+      "only_recorded": "Działa tylko z nagranymi trasami",
+      "unknown": "„{what}” nie istnieje"
     }
   }
 }

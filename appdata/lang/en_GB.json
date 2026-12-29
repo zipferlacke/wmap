@@ -70,7 +70,7 @@
       "dashboard": "Overview",
       "tours": "Tours",
       "discover": "Discover",
-      "plugins": "Plugins",
+      "plugins": "Extensions",
       "main": "Main navigation",
       "my_tours": "My tours",
       "plan_tour": "Plan tour",
@@ -200,8 +200,8 @@
     },
     "account": {
       "title": "Account",
-      "intro": "WMap uses your OpenStreetMap account – for adding and improving places, for sharing and rating tours and for your own plugins. WMap has no password of its own; everything else works without an account.",
-      "delete": "Delete account – with tours, plugins and ratings",
+      "intro": "WMap uses your OpenStreetMap account – for adding and improving places, for sharing and rating tours and for your own extensions. WMap has no password of its own; everything else works without an account.",
+      "delete": "Delete account – with tours, extensions and ratings",
       "none": "No account yet? You can create one on openstreetmap.org when you sign in.",
       "login_missing": "Sign-in to OpenStreetMap is missing",
       "signed_in": "Signed in as {name}",
@@ -332,7 +332,7 @@
         "text": "Hiking and cycling routes, tours from others"
       },
       "plugins": {
-        "title": "Plugins",
+        "title": "Extensions",
         "text": "Aerial imagery, geology, your own data, extensions",
         "active": "{n} active"
       },
@@ -426,13 +426,13 @@
     "title": "Delete account",
     "what": {
       "title": "What is a WMap account?",
-      "text": "WMap works without an account. You only need one to share tours or plugins and to rate tours. You sign in with your OpenStreetMap account; WMap stores only your OSM name and OSM user number – no password and no email address."
+      "text": "WMap works without an account. You only need one to share tours or extensions and to rate tours. You sign in with your OpenStreetMap account; WMap stores only your OSM name and OSM user number – no password and no email address."
     },
     "deleted": {
       "title": "What gets deleted",
       "name": "your name and OSM user number on the WMap server",
       "tours": "all tours you have saved – private and published – including others’ ratings of them",
-      "plugins": "all plugins you have created – private and published, with uploaded data",
+      "plugins": "all extensions you have created – private and published, with uploaded data",
       "ratings": "your ratings and comments on other people’s tours",
       "logins": "all sign-ins on all devices",
       "final": "Deletion is immediate and permanent; nothing of it remains on the server.",
@@ -447,7 +447,7 @@
     },
     "no_login": {
       "title": "Can’t sign in?",
-      "text": "If you can no longer sign in, write to <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a> with your OpenStreetMap name and – if possible – the name of one of your tours or plugins. We will then delete the account by hand, within 30 days at the latest, and confirm it to you."
+      "text": "If you can no longer sign in, write to <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a> with your OpenStreetMap name and – if possible – the name of one of your tours or extensions. We will then delete the account by hand, within 30 days at the latest, and confirm it to you."
     },
     "summary": {
       "published": " ({n} published)",
@@ -456,8 +456,8 @@
         "other": "{n} tours"
       },
       "plugins": {
-        "one": "{n} plugin",
-        "other": "{n} plugins"
+        "one": "{n} extension",
+        "other": "{n} extensions"
       },
       "ratings": {
         "one": "{n} rating",
@@ -468,7 +468,7 @@
       "logged_out": "You aren’t signed in here. Sign in with the OpenStreetMap account your WMap account belongs to – then you can delete it.",
       "signed_in": "Signed in as <strong>{name}</strong>.",
       "contains": "This includes {list}.",
-      "empty": "This account has no tours, plugins or ratings.",
+      "empty": "This account has no tours, extensions or ratings.",
       "expired": "{error} – please sign in again.",
       "deleted_with": "The account <strong>{name}</strong> has been deleted – with {list}.",
       "deleted": "The account <strong>{name}</strong> has been deleted.",
@@ -477,7 +477,7 @@
     "login_reason": "To delete",
     "confirm": {
       "title": "Really delete account?",
-      "text": "Your WMap account and all your tours, plugins and ratings will be deleted immediately and permanently. This cannot be undone. Your OpenStreetMap account stays as it is.",
+      "text": "Your WMap account and all your tours, extensions and ratings will be deleted immediately and permanently. This cannot be undone. Your OpenStreetMap account stays as it is.",
       "button": "Delete permanently"
     },
     "error": {
@@ -507,7 +507,7 @@
       "empty": "No layers yet. Load a GeoJSON file – e.g. exported from QGIS.",
       "source": {
         "url": "from {host}",
-        "plugin": "Plugin by {operator}",
+        "plugin": "Extension by {operator}",
         "file": "from file"
       },
       "color": "Colour",
@@ -522,16 +522,16 @@
         "single": "– one colour –"
       },
       "on_main": "Also on the main map",
-      "as_plugin": "As plugin"
+      "as_plugin": "As extension"
     },
     "delete": {
       "title": "Delete “{name}”?",
       "text": "The layer will disappear from this device."
     },
     "plugin": {
-      "too_big": "Too big for a plugin (max. 2 MB) – please offer it as a link",
-      "login_reason": "To upload as a plugin",
-      "title": "Save as plugin",
+      "too_big": "Too big for an extension (max. 2 MB) – please offer it as a link",
+      "login_reason": "To upload as an extension",
+      "title": "Save as extension",
       "name": "Name",
       "description": {
         "title": "Description",
@@ -541,7 +541,7 @@
       "data_date": "Data as of",
       "publish": "Offer publicly – otherwise only for you",
       "upload": "Upload",
-      "published": "Published as a plugin",
+      "published": "Published as an extension",
       "private": "Uploaded – only for you (also on other devices)"
     },
     "info": {
@@ -883,31 +883,31 @@
     }
   },
   "plugins": {
-    "page_title": "Plugins – WMap",
-    "title": "Plugins",
-    "search": "Search plugins",
+    "page_title": "Extensions – WMap",
+    "title": "Extensions",
+    "search": "Search extensions",
     "add": {
       "title": "Add",
       "file": "GeoJSON file",
-      "folder": "Add plugin folder",
+      "folder": "Add extension folder",
       "folder_once": "Read folder",
       "source": "Address (also with password)",
-      "script": "Extension by address",
-      "offer": "Offer plugin",
-      "howto": "How to build a plugin – structure of a plugin folder",
-      "hint": "Your own layers stay on this device only. “Offer plugin” puts a layer or extension in the catalogue – private (only for you, on all devices) or public; this needs a WMap account."
+      "script": "Feature by address",
+      "offer": "Offer extension",
+      "howto": "How to build an extension",
+      "hint": "Your own layers stay on this device only. “Offer extension” puts a layer or feature in the catalogue – private (only for you, on all devices) or public; this needs a WMap account."
     },
     "filter": {
       "all": "All",
       "layer": "Map layers",
-      "extension": "Extensions",
+      "extension": "Features",
       "own": "Own",
       "active": "Active",
       "theme": "Themes"
     },
     "kind": {
       "layer": "Map layer",
-      "extension": "Extension",
+      "extension": "Feature",
       "own": "Own layer",
       "theme": "Theme"
     },
@@ -939,9 +939,9 @@
     },
     "source": {
       "self": "you yourself",
-      "ext_folder": "From your plugin folder: {path}",
+      "ext_folder": "From your extension folder: {path}",
       "ext_url": "Added by you via address.",
-      "plugin_folder": "from a plugin folder",
+      "plugin_folder": "from an extension folder",
       "folder": "from a folder",
       "file": "from a file",
       "file_path": "File: {path}"
@@ -953,28 +953,22 @@
       "server_error": "Catalogue currently unavailable: {error}"
     },
     "detail": {
-      "page_title": "{name} – Plugins – WMap",
+      "page_title": "{name} – Extensions – WMap",
       "operator": "Provider: {operator}",
       "data_date": "Data as of: {date}",
       "contact": "Contact: {contact}",
       "private": "Private – only for you",
       "local": "Only on this device",
-      "back": "All plugins",
+      "back": "All extensions",
       "deactivate": "Deactivate",
       "activate": "Activate",
       "on_map": "View on the map",
-      "warning": "An extension is program code. When active, it may do anything WMap may do – including see your location. Only activate what you know and trust the provider of.",
       "source": "Source: {url}",
       "opacity": {
         "title": "Opacity",
         "label": "Opacity in percent",
         "value": "{v} %"
       }
-    },
-    "activate": {
-      "title": "Activate “{name}”?",
-      "text_url": "The extension loads program code from {host} and may do anything in WMap – including see your location. Only activate it if you trust the provider.",
-      "text_folder": "The extension from your plugin folder ({path}) may do anything in WMap – including see your location. Only activate it if you trust the provider."
     },
     "toast": {
       "active": "“{name}” is active – on the map in the layers menu",
@@ -986,23 +980,22 @@
     },
     "delete": {
       "title": "Delete “{name}”?",
-      "server": "The plugin will disappear from the catalogue – for everyone.",
+      "server": "The extension will disappear from the catalogue – for everyone.",
       "local": "It will disappear from this device.",
       "done": "Deleted"
     },
     "script": {
-      "hint": "A JavaScript module (https, .js/.mjs) with <code>export function activate(wmap)</code>. It only runs once you activate it.",
-      "name": "Name",
+      "hint": "A GitHub project, a <code>wmap-plugin.json</code> or a <code>.js</code> file. It only runs once you activate it.",
       "url": {
         "title": "Address",
-        "placeholder": "https://…/extension.js"
+        "placeholder": "https://github.com/name/project"
       },
       "add": "Add",
-      "bad_url": "Please enter an https address of a .js file"
+      "bad_url": "Please enter an https address of a GitHub project, a .json or a .js file"
     },
     "offer": {
-      "login_reason": "To offer a plugin",
-      "hint": "A map layer or extension hosted by you or a provider. You upload your own measurements as a plugin under “Custom layers”.",
+      "login_reason": "To offer an extension",
+      "hint": "A map layer or feature hosted by you or a provider. You upload your own measurements as an extension under “Custom layers”.",
       "name": "Name",
       "description": "Description",
       "operator": "Provider",
@@ -1011,20 +1004,24 @@
         "title": "Type",
         "geojson": "GeoJSON link",
         "raster": "Map tiles or WMS",
-        "script": "Extension (JavaScript)"
+        "script": "Feature (JavaScript)"
       },
       "link": "Link (https)",
       "attribution": "Attribution",
       "data_date": "Data as of",
       "publish": "Offer publicly – otherwise only for you",
       "published": "Published – for everyone in the catalogue",
-      "private": "Saved – only for you"
+      "private": "Saved – only for you",
+      "address": {
+        "file": "Everyone sees the address {host} in the catalogue. For your own cloud or a NAS, it is better to hide it; the WMap server then fetches the file.",
+        "other": "Everyone sees the address {host} in the catalogue, and every device loads directly from there. Hiding is not possible here. If the server is in your home, better not add it to the catalogue."
+      }
     },
     "folders": {
       "add_failed": "Folder failed: {error}",
       "remove": {
         "title": "Remove “{name}”?",
-        "text": "WMap forgets the folder and removes the layers and extensions from it. The files in the folder stay.",
+        "text": "WMap forgets the folder and removes the layers and features from it. The files in the folder stay.",
         "button": "Remove",
         "label": "Remove folder"
       },
@@ -1037,11 +1034,11 @@
         "other": "{n} layers"
       },
       "extensions": {
-        "one": "{n} extension",
-        "other": "{n} extensions"
+        "one": "{n} feature",
+        "other": "{n} features"
       },
       "once_hint": "This browser can only read a folder once, not remember it – the app, Chrome and Edge can. To read it again, simply choose the same folder once more.",
-      "title": "Plugin folders",
+      "title": "Extension folders",
       "reload": "Read again"
     },
     "files": {
@@ -1056,7 +1053,7 @@
     "folder": {
       "fallback_name": "Folder",
       "operator": "from your folder",
-      "default_name": "Plugin",
+      "default_name": "Extension",
       "error": {
         "no_script": "script missing",
         "no_data": "no data",
@@ -1120,7 +1117,7 @@
       },
       "shared": {
         "title": "Use the theme “{name}”?",
-        "text": "This is how WMap looks with it. You can switch back any time under Plugins › Themes.",
+        "text": "This is how WMap looks with it. You can switch back any time under Extensions › Themes.",
         "use": "Use it"
       },
       "names": {
@@ -1135,32 +1132,75 @@
         "night_train": "Dark blue and amber, a warm paper tone by day.",
         "contrast": "Black on white, strong colours."
       }
+    },
+    "cloud_folder": {
+      "title": "Folder from the cloud",
+      "text": "Put extensions in a folder in your Nextcloud and share it. Anyone who enters the link here has the same ones, on the phone too and without an account. Nothing is published. WMap fetches changes by itself.",
+      "link": "Link to the shared folder",
+      "password": "Password, if the link has one",
+      "connect": "Connect",
+      "login": "Sign in to my cloud instead",
+      "bad_link": "This is not a link to a shared folder. In Nextcloud it contains /s/ and an ID."
+    },
+    "choose": {
+      "make": "Make your own",
+      "load": "Load",
+      "publish": "Publish",
+      "map": {
+        "title": "Your own map",
+        "text": "Add points, describe them, share"
+      },
+      "look": {
+        "title": "Your own theme",
+        "text": "Colours, corners and font"
+      },
+      "file": {
+        "title": "File",
+        "text": "Map (GeoJSON, KML, CSV) or theme"
+      },
+      "address": {
+        "title": "Address",
+        "text": "Tiles, WMS, map or function"
+      },
+      "folder": {
+        "title": "Folder on the device",
+        "text": "Several extensions at once"
+      },
+      "cloud": {
+        "title": "Folder from the cloud",
+        "text": "For a group, without publishing"
+      },
+      "offer": {
+        "title": "Offer in the catalogue",
+        "text": "Privately or for everyone, with a WMap account"
+      }
     }
   },
   "plugin_howto": {
-    "page_title": "Building plugins – WMap",
-    "title": "Building plugins",
+    "page_title": "Building extensions – WMap",
+    "title": "Building extensions",
     "intro": {
       "title": "What it’s about",
-      "text": "A plugin folder is an ordinary folder on your device – or in Nextcloud, Drive, Syncthing … WMap reads <strong>map layers</strong> and <strong>extensions</strong> from it. You can add several folders; WMap remembers them, and “Read again” picks up changed files.",
+      "text": "An extension folder is an ordinary folder on your device – or in Nextcloud, Drive, Syncthing … WMap reads <strong>map layers</strong> and <strong>features</strong> from it. You can add several folders; WMap remembers them, and “Read again” picks up changed files.",
       "layer": "<strong>Just a layer:</strong> put a GeoJSON file in the folder – done.",
       "named": "<strong>Layer with a name, description, colour:</strong> a subfolder with a <code>wmap-plugin.json</code>.",
       "tiles": "<strong>Map tiles</strong> (e.g. a geological map, WMS): also via <code>wmap-plugin.json</code>.",
-      "extension": "<strong>A proper plugin with program code</strong> (extension): a JavaScript file that does something on the map."
+      "extension": "<strong>A proper extension with program code</strong> (feature): a JavaScript file that does something on the map."
     },
     "where": {
       "title": "Where it works",
       "app": "<strong>WMap app</strong> (Android, Windows, macOS, Linux): choose a folder, WMap remembers it.",
       "chrome": "<strong>Chrome and Edge</strong> (also as an installed web app): the same – after a restart the browser asks once whether WMap may read again.",
       "firefox": "<strong>Firefox and Safari:</strong> only <em>read once</em>. These browsers don’t offer the interface for permanent folder access (File System Access) – Mozilla considers it too risky, because a web page could use it to write to real folders. To update, simply choose the same folder again.",
-      "add": "To add: <a href=\"./plugins.html\">Plugins</a> → Add → “Add plugin folder”."
+      "add": "Add: <a href=\"./plugins.html\">Extensions</a> → Add → “Folder on the device”.",
+      "cloud": "<strong>Cloud folder</strong> (everywhere, including Firefox, Safari and phones): “Folder from the cloud”, by signing in or with the link to a shared Nextcloud folder. Everyone in a group has the same extensions without publishing them."
     },
     "layout": {
       "title": "Structure of a folder",
-      "code": "My plugins/\n├── Hides.geojson                 → layer “Hides”\n├── Network/\n│   ├── wmap-plugin.json          → layer with name, description, colour\n│   └── stations.geojson\n├── Geology/\n│   └── wmap-plugin.json          → map tiles (tiles)\n└── WeatherWarning/\n    ├── wmap-plugin.json          → extension (script)\n    └── main.js",
+      "code": "My extensions/\n├── Hides.geojson                 → layer “Hides”\n├── Network/\n│   ├── wmap-plugin.json          → layer with name, description, colour\n│   └── stations.geojson\n├── Geology/\n│   └── wmap-plugin.json          → map tiles (tiles)\n└── WeatherWarning/\n    ├── wmap-plugin.json          → feature (script)\n    └── main.js",
       "loose_data": "Loose <code>.geojson</code>/<code>.json</code> files each become one layer, named after the file.",
-      "loose_js": "Loose <code>.js</code> files become extensions (see below).",
-      "subfolder": "Everything in a subfolder with <code>wmap-plugin.json</code> belongs to that plugin.",
+      "loose_js": "Loose <code>.js</code> files become features (see below).",
+      "subfolder": "Everything in a subfolder with <code>wmap-plugin.json</code> belongs to that extension.",
       "depth": "Subfolders up to 5 levels deep; files and folders starting with a dot are skipped."
     },
     "geojson": {
@@ -1168,7 +1208,7 @@
       "code": "{\n  \"name\": \"Harz network\",\n  \"description\": \"Groundwater monitoring stations, updated monthly.\",\n  \"operator\": \"Harz Water Association\",\n  \"attribution\": \"© Harz Water Association, CC BY 4.0\",\n  \"data\": \"stations.geojson\",\n  \"color\": \"#1a73e8\",\n  \"colorBy\": \"level\"\n}",
       "fields": {
         "name": "Name in WMap (otherwise the folder name)",
-        "description": "Description on the plugin page",
+        "description": "Description on the extension page",
         "operator": "Provider and source credit",
         "color": "Colour of the points, lines and areas",
         "color_by": "Property with numbers – coloured from blue (low) to red (high)",
@@ -1182,29 +1222,46 @@
       "wms": "For a WMS service, use a tile template with <code>BBOX={bbox-epsg-3857}</code>, <code>CRS=EPSG:3857</code>, <code>WIDTH=512&amp;HEIGHT=512</code>."
     },
     "extension": {
-      "title": "Extension – a proper plugin",
+      "title": "Feature with program code",
       "json": {
-        "code": "{\n  \"name\": \"Weather warning\",\n  \"description\": \"Shows severe weather warnings as an area.\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\"\n}"
+        "code": "{\n  \"name\": \"Water levels\",\n  \"description\": \"Shows water levels on the river.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js – an ES module in a single file\nexport function activate(wmap) {\n  wmap.onMapReady((map) => {\n    map.addSource('warning', { type: 'geojson', data: 'https://example.org/warnings.geojson' });\n    map.addLayer({ id: 'warning', type: 'fill', source: 'warning',\n      paint: { 'fill-color': '#e03131', 'fill-opacity': 0.3 } });\n  });\n  wmap.addMenuItem('warning', 'Warnings', () => wmap.toast('Warnings on'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Water levels', () => wmap.toast('OK'));\n}"
+      },
+      "box": "Each feature runs in isolation: it cannot reach anything in WMap and only gets what its <code>wmap-plugin.json</code> lists and the user allows.",
+      "rights": {
+        "title": "What it may do",
+        "nothing": "not stated: no internet, no tours",
+        "internet": "only these addresses, via https, 10 at most; also applies to tiles and images",
+        "tours": "reads tours, renames and hides them; the user confirms each deletion",
+        "both": "WMap refuses both together so that no tour leaves the device",
+        "tab": "own tab in My tours; <code>ersetzt</code> (replaces) is optional: <code>geplant</code>, <code>aufgezeichnet</code>, <code>bahn</code> or <code>orte</code>",
+        "bar": "reorder, rename (<code>namen</code>) and hide tabs"
       },
       "api": {
-        "map": "the map (MapLibre)",
-        "maplibregl": "MapLibre itself (markers, popups …)",
-        "on_map_ready": "fn(map), as soon as the map has loaded",
-        "add_menu_item": "entry in the map menu (icons: Material Symbols)",
-        "toast": "short message at the bottom",
-        "storage": "small storage for this extension only",
-        "version": "WMap version"
+        "title": "What is available",
+        "activate": "runs when the map opens",
+        "tab": "fills its own tab; <code>main</code> is an empty element",
+        "layer": "<code>geojson</code> with <code>color</code> or with <code>type</code>, <code>paint</code>, <code>layout</code> as in MapLibre; or <code>tiles</code>; plus <code>onClick</code>",
+        "view": "read and move the map view; moving only without tours",
+        "menu": "entry in the map menu (icons: Material Symbols)",
+        "info": "short message at the bottom; dialog with <code>title</code>, <code>text</code> and a table <code>rows</code>",
+        "position": "location; WMap asks the user first",
+        "storage": "small storage for this feature only, up to 1 MB",
+        "tours": "recorded or planned tours; <code>getTour(id)</code> with all points",
+        "edit": "change them; <code>deleteTour</code> asks the user",
+        "open": "open a tour in WMap; notice when tours change"
       },
-      "one_file": "One file, without <code>import</code> of your other files (libraries via an <code>https://</code> address work).",
-      "activate": "Extensions only run once you <strong>activate</strong> them on the plugin page – they may do anything in WMap, including see your location.",
+      "one_file": "Everything in one file, without <code>import</code>. Bundle any libraries.",
+      "activate": "It only runs once you <strong>activate</strong> it under Extensions.",
       "reload": "After changing: “Read again”, then reopen the map."
     },
     "share": {
       "title": "Sharing",
-      "text": "Plugin folders stay on your device. You give a plugin to others by sharing the folder – or by putting it in the catalogue via “Offer plugin” on the plugin page (private or public, with a WMap account)."
+      "text": "Extension folders stay on your device. You give an extension to others by sharing the folder – or by putting it in the catalogue via “Offer extension” on the extension page (private or public, with a WMap account).",
+      "github": "<strong>GitHub:</strong> put <code>wmap-plugin.json</code> and <code>main.js</code> in a public project and pass on the address. Add it under Extensions with “Feature by address”.",
+      "update": "WMap checks for a new version once a day. If it wants more permissions than the old one, WMap asks the user."
     }
   },
   "sync": {
@@ -5061,11 +5118,11 @@
     "geology_de": {
       "what": "Geology of Germany",
       "name": "BGR, GÜK250",
-      "note": "Plugin"
+      "note": "Extension"
     },
     "geology_world": {
       "what": "Geology worldwide",
-      "note": "CC BY 4.0, plugin"
+      "note": "CC BY 4.0, extension"
     },
     "images": {
       "what": "Images and text",
@@ -5140,15 +5197,16 @@
   },
   "layers_menu": {
     "own_source": {
-      "title": "Your own source",
-      "hint": "Map tiles, a WMS service or GeoJSON – private ones with a username and password too. Everything stays on this device only.",
+      "title": "Address",
+      "hint": "Map tiles, a WMS service, a map or a function (GitHub project, .js). WMap usually detects what it is.",
       "name": "Name",
       "name_example": "e.g. Harz monitoring network",
       "kind": "Type",
       "kinds": {
         "tiles": "Map tiles ({z}/{x}/{y})",
         "wms": "WMS service",
-        "geojson": "GeoJSON file"
+        "geojson": "Map (GeoJSON)",
+        "auto": "Detect automatically"
       },
       "url": "Address (https)",
       "layer": "WMS layer (WMS only)",
@@ -5164,7 +5222,8 @@
         "no_zxy": "Tile addresses need {z}, {x} and {y}",
         "cors": "Can't be reached – the server may not allow requests from the browser (CORS)"
       },
-      "added": "“{name}” is now on the map"
+      "added": "“{name}” is now on the map",
+      "more": "Type, WMS layer, login"
     },
     "attribution": {
       "satellite": "Satellite: <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless by EOX</a> (Copernicus data {year}, CC BY-NC-SA 4.0)",
@@ -5207,15 +5266,15 @@
       "hint": "Shading on slopes – even when viewed flat from above"
     },
     "own": {
-      "title": "Your layers & plugins",
-      "plugin_by": "Plugin by {operator}",
+      "title": "Your layers & extensions",
+      "plugin_by": "Extension by {operator}",
       "private": "private source",
       "tiles": "Map tiles",
       "objects": "{count} objects",
       "none": "None yet – under “Manage” you'll find geology, aerial imagery and more."
     },
     "manage": "Manage",
-    "button": "Layers: satellite, hiking trails, plugins",
+    "button": "Layers: satellite, hiking trails, extensions",
     "roads": {
       "title": "Closures & roadworks",
       "hint": "Parts of Germany, Netherlands, Belgium, France …"
@@ -5640,14 +5699,14 @@
       "required": "Please log in first"
     },
     "plugins": {
-      "needs_name": "The plugin needs a name",
+      "needs_name": "The extension needs a name",
       "data_size": "The data is missing or larger than 2 MB",
       "geojson": "A GeoJSON FeatureCollection is expected",
       "https": "The source must be an https link",
       "tile_link": "Tile links need {z}/{x}/{y} – WMS links need {bbox-epsg-3857}",
-      "script": "An extension is a JavaScript file (.js or .mjs)",
-      "not_yours": "That isn't your plugin",
-      "not_found": "Plugin not found or private"
+      "script": "A feature is a wmap-plugin.json or a JavaScript file",
+      "not_yours": "That isn't your extension",
+      "not_found": "Extension not found or private"
     },
     "share": {
       "unknown_kind": "Unknown type",
@@ -5755,7 +5814,7 @@
     "layers": "Layers in the image",
     "names": "Roads and names",
     "own": "own layer",
-    "plugin": "Plugin",
+    "plugin": "Extension",
     "detail": "Detail per pixel",
     "image": "Image",
     "heights": "Elevation",
@@ -5808,6 +5867,72 @@
       "license": "Licence",
       "unknown": "not given",
       "credit": "Ready-made credit line"
+    }
+  },
+  "extensions": {
+    "by": "From the extension “{name}”",
+    "tab_by": "“{name}” by {operator}",
+    "off": "Turn off",
+    "on": "“{name}” is active",
+    "version": "Version {version}",
+    "check": "Check for a new version",
+    "checked": {
+      "same": "You have the latest version",
+      "taken": "New version installed",
+      "asks": "The new version wants more permissions"
+    },
+    "asks_more": "“{name}” wants more permissions in its new version. See Extensions.",
+    "pending": "A new version wants more permissions. Until you agree, the old one keeps running.",
+    "look_at": "View",
+    "report": "Report",
+    "rights_later": "When you activate it, WMap shows what it may do.",
+    "approve": {
+      "title": "Activate “{name}”?",
+      "update": "New version of “{name}”",
+      "take": "Install"
+    },
+    "rights": {
+      "tours": "Sees your tours, can rename and hide them. WMap asks you every time before deleting.",
+      "no_way_out": "Has no internet access.",
+      "internet": "Loads from the internet: {hosts}. The provider can see which area you are viewing.",
+      "no_tours": "Does not see your tours.",
+      "none": "Has no internet access and does not see your tours.",
+      "tab": "Shows the tab “{name}” in My tours.",
+      "tab_replaces": "Shows the tab “{name}” instead of “{old}” in My tours.",
+      "bar": "Changes the order, names or number of tabs in My tours."
+    },
+    "position": {
+      "title": "May “{name}” see your location?",
+      "text": "It has no internet access and cannot pass it on.",
+      "internet": "It can send it to these addresses: {hosts}",
+      "yes": "Allow"
+    },
+    "delete_tour": "The extension “{name}” is asking for this. The tour will be gone.",
+    "error": {
+      "both": "It wants to see your tours and use the internet. WMap does not allow both together.",
+      "hosts": "“internet” lists addresses that do not work. Up to 10 names like levels.example.org are allowed.",
+      "manifest": "The wmap-plugin.json cannot be read",
+      "unsafe": "It could not be isolated safely here and therefore does not start",
+      "old_map": "wmap.map no longer exists since WMap 3.4. Use wmap.addLayer() for layers.",
+      "no_tab": "It has no tab (export function tab)",
+      "no_map": "There is no map here",
+      "no_tours": "\"touren\": true is missing in wmap-plugin.json",
+      "no_tour": "This tour does not exist",
+      "no_fly": "With access to tours it may not move the map",
+      "busy": "Another question is still open",
+      "denied": "Not allowed",
+      "tiles": "The tile address is not listed under \"internet\"",
+      "geojson": "geojson must be a Feature or a FeatureCollection",
+      "too_big": "Too large",
+      "type": "There is no type “{type}”",
+      "layer": "The map does not accept this layer",
+      "layer_id": "The layer needs an id of letters and digits",
+      "too_many": "20 layers at most",
+      "point": "center must be [longitude, latitude]",
+      "storage": "The extension’s storage is full (1 MB)",
+      "name": "The name is missing",
+      "only_recorded": "This only works with recorded tours",
+      "unknown": "“{what}” does not exist"
     }
   }
 }
