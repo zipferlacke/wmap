@@ -1229,6 +1229,15 @@
         "title": "Nicht alles ließ sich holen",
         "text": "Touren, die nur im Ordner liegen und nicht zu holen waren: {n}. Die Dateien bleiben im Ordner; in der App siehst du davon nur Name, Strecke und Zeit, bis du den Ordner wieder verbindest.",
         "button": "Trotzdem weiter"
+      },
+      "place": {
+        "internal": "Interner Speicher",
+        "card": "Speicherkarte",
+        "browser": "Wo der Ordner liegt, sagt der Browser nicht."
+      },
+      "skipped": {
+        "one": "Eine Datei wurde übersprungen: {files}. Beim nächsten Abgleich versucht WMap es noch einmal.",
+        "other": "{n} Dateien wurden übersprungen: {files}{more}. Beim nächsten Abgleich versucht WMap es noch einmal."
       }
     },
     "progress": {

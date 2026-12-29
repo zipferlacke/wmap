@@ -221,6 +221,14 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
         val out = JSObject()
         out.put("connected", t != null)
         out.put("name", t?.let { nameOf(it, DocumentsContract.getTreeDocumentId(it)) })
+        // Wo er liegt, zum Anzeigen (js/data/folder.js placeText): „primary:Documents/WMap“, bei Cloud-Apps deren Name
+        if (t != null) {
+            out.put("doc", DocumentsContract.getTreeDocumentId(t))
+            out.put("authority", t.authority)
+            val pm = activity.packageManager
+            t.authority?.let { a -> runCatching { pm.resolveContentProvider(a, 0)?.applicationInfo?.loadLabel(pm)?.toString() }.getOrNull() }
+                ?.let { out.put("app", it) }
+        }
         return out
     }
 

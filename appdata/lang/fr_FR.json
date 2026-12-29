@@ -1229,6 +1229,15 @@
         "title": "Tout n’a pas pu être récupéré",
         "text": "Tours présents uniquement dans le dossier et non récupérés : {n}. Les fichiers restent dans le dossier ; dans l’application, tu n’en verras que le nom, la distance et la durée jusqu’à ce que tu reconnectes le dossier.",
         "button": "Continuer quand même"
+      },
+      "place": {
+        "internal": "Stockage interne",
+        "card": "Carte mémoire",
+        "browser": "Le navigateur n’indique pas où se trouve le dossier."
+      },
+      "skipped": {
+        "one": "Un fichier a été ignoré : {files}. WMap réessaiera à la prochaine synchronisation.",
+        "other": "{n} fichiers ont été ignorés : {files}{more}. WMap réessaiera à la prochaine synchronisation."
       }
     },
     "progress": {

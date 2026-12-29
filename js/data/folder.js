@@ -44,7 +44,9 @@
  * die Antwort gilt, bis ein Abgleich durch ist (c.decide).
  * Lesbar, aber keine Tour darin: nach „Unbekannte Dateien/“ – nach 30 Tagen
  * gelöscht, bis dahin auf „Sicherung & Synchronisation“ genannt. Leere und
- * gerade nicht lesbare Dateien (Cloud-Ordner hakt) bleiben liegen.
+ * gerade nicht lesbare Dateien (Cloud-Ordner hakt) bleiben liegen. Geht mit
+ * einer einzelnen Datei etwas nicht (nicht gefunden, gesperrt …), macht der
+ * Abgleich ohne sie weiter; die Seite nennt sie, das nächste Mal ist sie wieder dran.
  * Löscht man eine Datei von Hand, die dieses Gerät schon kannte, verschwindet
  * der Eintrag auch in WMap.
  *
@@ -176,9 +178,10 @@ async function load() {
   // App: Ordner im Plugin gewählt, aber hier nie angekommen (die Antwort des
   // Ordnerdialogs ging unterwegs verloren) – dann jetzt übernehmen
   if (!conf && nativeHere()) {
-    const i = await call('info').catch(() => null);
+    let i = null, slot = '';
+    for (slot of SLOTS) { i = await call('info', { slot }).catch(() => null); if (i?.connected) break; }
     if (i?.connected) {
-      conf = { id: KEY, native: true, name: i.name ?? t('sync.folder.fallback_name'), index: {}, last: null, result: null, error: null };
+      conf = { id: KEY, native: true, slot, name: i.name ?? t('sync.folder.fallback_name'), index: {}, last: null, result: null, error: null };
       await kv.put(conf).catch(() => {});
     }
   }
@@ -205,13 +208,51 @@ const MUTE_MAX = 3;          // so oft hintereinander keine Antwort: der Ordner 
 let hurry = false;
 let mute = 0;
 let silent = [];             // Dateien ohne Antwort in diesem Lauf
+let skipped = [];            // Dateien, mit denen etwas nicht ging (nicht gefunden, gesperrt …) – der Lauf macht ohne sie weiter
+
+/**
+ * Betrifft der Fehler nur diese eine Datei? Dann überspringt der Abgleich sie und versucht es beim nächsten Mal.
+ * Ist der ganze Ordner weg (Cloud nicht erreichbar, voll, kein Recht, keine Antwort mehr), bricht er ab.
+ */
+const ONE_FILE = new Set(['missing', 'no_parent', 'exists', 'locked', 'large', 'status']);
+const onlyThisFile = (err) => !running?.stopped && (err?.noAnswer ? mute < MUTE_MAX
+  : err?.code && typeof err.code === 'string' ? ONE_FILE.has(err.code) : !['NotAllowedError', 'QuotaExceededError'].includes(err?.name));
+/** Überspringen und merken – oder weiterwerfen */
+function skipFile(path, err) {
+  if (!onlyThisFile(err)) throw err;
+  devLog('Ordner: übersprungen', path, String(err?.message ?? err));
+  if (path) skipped.push(path);
+}
+
+/*
+ * Zwei Plätze im Plugin für den Ordner: Beim Wechseln kommt der neue auf den freien. So geht die Auswahl sofort auf,
+ * und der alte bleibt lesbar, bis zurückgeholt ist, was nur in ihm lag. `conf.slot` sagt, welcher gilt
+ */
+const SLOTS = ['', 'b'];
+
+/**
+ * Wo der gewählte Ordner liegt, zum Anzeigen: „Interner Speicher › Documents › WMap“. Android nennt Speicher und Pfad
+ * nur bei Ordnern auf dem Gerät, bei anderen (Nextcloud, Drive …) steht die App davor. null: nicht bekannt
+ * (Plugin vor 3.3.0)
+ */
+export function placeText(i) {
+  if (i?.path) return i.path;
+  if (!i?.doc) return null;
+  if (i.authority === 'com.android.externalstorage.documents') {
+    const [volume, rest = ''] = i.doc.split(/:(.*)/s);
+    const where = volume === 'primary' ? [t('sync.folder.place.internal')] : volume === 'home' ? [t('sync.folder.place.internal'), 'Documents'] : [t('sync.folder.place.card')];
+    return [...where, ...rest.split('/').filter(Boolean)].join(' › ');
+  }
+  return [i.app, i.name].filter(Boolean).join(' › ') || null;
+}
+let place = null;            // zuletzt vom Plugin genannt
 
 const noAnswer = (path) => Object.assign(new Error(path ? t('sync.folder.error.no_answer_file', { file: path.split('/').pop() }) : t('sync.folder.error.no_answer')), { noAnswer: true });
 
 async function call(cmd, args = {}) {
   const job = () => tauri.invoke(`plugin:folder|${cmd}`, args);
   if (!LIMIT[cmd]) return job();
-  const own = cmd !== 'info' && cmd !== 'disconnect' && !args.slot;
+  const own = cmd !== 'info' && cmd !== 'disconnect' && SLOTS.includes(args.slot ?? '');
   if (own && mute >= MUTE_MAX) throw noAnswer();
   let timer;
   const late = new Promise((_, reject) => { timer = setTimeout(() => reject(noAnswer(args.path)), hurry ? Math.min(HURRY_MS, LIMIT[cmd]) : LIMIT[cmd]); });
@@ -230,16 +271,18 @@ async function call(cmd, args = {}) {
 }
 
 /** In der App: das Plugin „folder“ */
-const nativeBackend = {
+const nativeBackend = (slot = '') => ({
   // Keine Antwort heißt nicht „weg“: Darauf würde getrennt
-  permission: async () => { const i = await call('info').catch(() => null); return !i || i.connected ? 'granted' : 'gone'; },
-  list: async () => (await call('list', { all: true })).files.map((f) => ({ path: f.path, lastModified: f.modified || 0 })),
-  read: async (path) => (await call('read', { path })).text,
-  bytes: async (path) => Uint8Array.from(atob((await call('read', { path, binary: true })).data), (c) => c.charCodeAt(0)).buffer,
-  write: async (path, text) => (await call('write', { path, text })).modified || 0,
-  remove: (path) => call('remove', { path }).catch(() => {}),
-  move: async (path, to) => (await call('rename', { path, to })).modified || 0,
-};
+  permission: async () => { const i = await call('info', { slot }).catch(() => null); if (i) place = placeText(i); return !i || i.connected ? 'granted' : 'gone'; },
+  list: async () => (await call('list', { slot, all: true })).files.map((f) => ({ path: f.path, lastModified: f.modified || 0 })),
+  read: async (path) => (await call('read', { slot, path })).text,
+  bytes: async (path) => Uint8Array.from(atob((await call('read', { slot, path, binary: true })).data), (c) => c.charCodeAt(0)).buffer,
+  write: async (path, text) => (await call('write', { slot, path, text })).modified || 0,
+  remove: (path) => call('remove', { slot, path }).catch(() => {}),
+  move: async (path, to) => (await call('rename', { slot, path, to })).modified || 0,
+});
+
+const freeSlots = async () => { for (const slot of SLOTS) await call('disconnect', { slot }).catch(() => {}); place = null; };
 
 /** Im Browser: ein Ordner-Handle (File System Access API) */
 function handleBackend(root) {
@@ -265,7 +308,9 @@ function handleBackend(root) {
           if (name.startsWith('.')) continue;
           const path = prefix + name;
           if (h.kind === 'directory') { if (depth < 5) await walk(h, `${path}/`, depth + 1); }
-          else out.push({ path, lastModified: (await h.getFile()).lastModified });
+          // Steht in der Liste, lässt sich aber nicht öffnen (gerade verschoben, Platzhalter der Cloud): bleibt mit in
+          // der Liste – ohne sie hielte der Abgleich die Tour für gelöscht
+          else out.push({ path, lastModified: await h.getFile().then((f) => f.lastModified, (err) => { if (err?.name === 'NotAllowedError') throw err; return 0; }) });
         }
       };
       await walk(root, '', 0);
@@ -309,7 +354,7 @@ function handleBackend(root) {
   };
 }
 
-const backendOf = (c) => testBackend ?? (c.cloud ? cloudBackend(c.cloud) : c.native ? nativeBackend : handleBackend(c.handle));
+const backendOf = (c) => testBackend ?? (c.cloud ? cloudBackend(c.cloud) : c.native ? nativeBackend(c.slot) : handleBackend(c.handle));
 
 /* ── Verbinden, Stand ─────────────────────────────────────────────────────── */
 
@@ -342,28 +387,29 @@ export const folder = {
     if (!c) return { connected: false };
     const permission = await backendOf(c).permission(false).catch(() => 'gone');
     if (permission === 'gone') { await this.disconnect({ keepStubs: true }); return { connected: false }; }
-    return { connected: true, name: c.name, permission, last: c.last ?? null, result: c.result ?? null, error: c.error ?? null, pending: !!c.pending, inbox: c.inbox ?? [], broken: c.broken ?? {}, others: c.others ?? [], sweep: c.sweep ?? null, native: !!c.native, cloud: c.cloud ?? null };
+    return { connected: true, name: c.name, permission, last: c.last ?? null, result: c.result ?? null, error: c.error ?? null, pending: !!c.pending, skipped: c.skipped ?? [], inbox: c.inbox ?? [], broken: c.broken ?? {}, others: c.others ?? [], sweep: c.sweep ?? null, native: !!c.native, cloud: c.cloud ?? null, place: c.native ? place : null };
   },
 
   /**
-   * Ordner auswählen (braucht einen Klick) und gleich abgleichen. Beim Wechseln kommt erst in die App, was nur im
-   * alten lag; `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem weiter? (sonst AbortError).
+   * Ordner auswählen (braucht einen Klick) und gleich abgleichen. Beim Wechseln kommt nach der Auswahl erst in die
+   * App, was nur im alten lag (`onPicked`: gewählt, ab jetzt wird gearbeitet); `onMissing(n)`: so viele Touren waren nicht zu holen – trotzdem weiter? (sonst AbortError).
    * `cloud`: statt eines Ordners auf dem Gerät dieser Zugang (cloud.js, eingegeben in ui/cloud-connect.js)
    */
-  async connect({ onMissing = null, cloud = null } = {}) {
+  async connect({ onMissing = null, onPicked = null, cloud = null } = {}) {
     const leave = async () => {
       if (!await load()) return;
       const n = await this.fillAll({ stop: true });
       if (n && onMissing && !await onMissing(n)) throw Object.assign(new Error('abgebrochen'), { name: 'AbortError' });
     };
     if (cloud) {
+      onPicked?.();
       const old = (await load())?.cloud;
       const same = old && ['type', 'root', 'path'].every((k) => old[k] === cloud[k]);
       // Nur das Passwort neu: derselbe Ordner, alles Gemerkte gilt weiter
       if (same) Object.assign(conf, { cloud, error: null });
       else {
         await leave();
-        if (nativeHere()) await call('disconnect').catch(() => {});
+        if (nativeHere()) await freeSlots();
         await forgetCloud();
         conf = { id: KEY, cloud, name: [cloud.name, cloud.path].filter(Boolean).join(' › '), index: {}, last: null, result: null, error: null };
       }
@@ -372,16 +418,23 @@ export const folder = {
       return this.sync({ interactive: true });
     }
     if (nativeHere()) {
-      // Das Plugin gibt den alten Ordner mit der Auswahl frei – darum vorher
-      await leave();
+      const old = await load();
+      const slot = old?.native ? SLOTS.find((s) => s !== (old.slot ?? '')) : '';
       let r;
-      try { r = await call('pick'); } catch (err) {
+      try { r = await call('pick', { slot }); } catch (err) {
         if (/abgebrochen|cancel/i.test(String(err))) throw Object.assign(new Error('abgebrochen'), { name: 'AbortError' });
         throw new Error(String(err?.message ?? err));
       }
-      conf = { id: KEY, native: true, name: r.name ?? t('sync.folder.fallback_name'), index: {}, last: null, result: null, error: null };
+      onPicked?.();
+      // Doch nicht gewechselt: der alte gilt weiter
+      try { await leave(); } catch (err) { await call('disconnect', { slot }).catch(() => {}); throw err; }
+      if (old?.native) await call('disconnect', { slot: old.slot ?? '' }).catch(() => {});
+      if (old?.cloud) await forgetCloud();
+      place = placeText(r);
+      conf = { id: KEY, native: true, slot, name: r.name ?? t('sync.folder.fallback_name'), index: {}, last: null, result: null, error: null };
     } else {
       const handle = await window.showDirectoryPicker({ id: 'wmap', mode: 'readwrite', startIn: 'documents' });
+      onPicked?.();
       // Der Browser zeigt den Dialog nur kurz nach dem Klick – darum erst jetzt
       await leave();
       conf = { id: KEY, handle, name: handle.name, index: {}, last: null, result: null, error: null };
@@ -426,7 +479,7 @@ export const folder = {
   async reveal(path = '') {
     const c = await load();
     if (!c?.native) throw new Error(t('sync.folder.error.app_only'));
-    await call('reveal', { path });
+    await call('reveal', { slot: c.slot ?? '', path });
   },
 
   /**
@@ -441,7 +494,7 @@ export const folder = {
     const sw = await viaSw();
     if (sw) { await sw('sync:disconnect', { opts: { keepStubs: true } }); conf = null; return true; }
     if (running) running.stopped = true;
-    if (conf?.native || nativeHere()) await call('disconnect').catch(() => {});
+    if (conf?.native || nativeHere()) await freeSlots();
     if (conf?.cloud) await forgetCloud();
     conf = null;
     await kv.remove(KEY);
@@ -587,7 +640,7 @@ async function run(interactive, decide = null) {
   const be = backendOf(c);
   if (await be.permission(interactive) !== 'granted') return { needsPermission: true };
   running = c;
-  mute = 0; silent = [];
+  mute = 0; silent = []; skipped = [];
   try {
     // Bis zum Ende „angefangen“: bricht er ab, macht die nächste Seite weiter
     if (!c.pending && !testBackend) { c.pending = true; await persist(c); }
@@ -614,9 +667,9 @@ async function run(interactive, decide = null) {
     devLog('Abgleich fertig:', syncSummary(out), '·', syncTimes(out));
     c.last = Date.now();
     c.result = out;
-    // Durch, aber einzelne Dateien kamen nicht: sagen, welche
-    const lost = [...new Set(silent)].map((x) => x.split('/').pop());
-    c.error = lost.length ? { at: Date.now(), message: t('sync.folder.error.no_answer_file', { file: `${lost.slice(0, 3).join(', ')}${lost.length > 3 ? ' …' : ''}` }) } : null;
+    // Durch, aber einzelne Dateien wurden übersprungen: die Seite nennt sie
+    c.error = null;
+    c.skipped = [...new Set([...silent, ...skipped])];
     c.pending = false;
     await persist(c);
     c.inbox = out.inbox;
@@ -663,7 +716,7 @@ async function syncAll(c, be, decide = null) {
 
   // Alte Ordnung: Gemerkt.json → Bus & Bahn/ und Lesezeichen.json
   const legacy = at(`${base}Gemerkt.json`);
-  if (legacy) mergeSaved(await be.read(legacy.path).catch((err) => { if (be.strict) throw err; return null; }));
+  if (legacy) mergeSaved(await be.read(legacy.path).catch((err) => { if (be.strict && err?.code !== 'missing') throw err; return null; }));
 
   // Nur die Ordnung: Geplante Touren/, Aufgezeichnete Touren/, Bus & Bahn/ (und die Ordner bis 1.0)
   const inPlace = (path) => !path.startsWith(BROKEN_DIR) && (TOUR_FILE.test(path) || CONN_DIR.test(path));
@@ -676,7 +729,7 @@ async function syncAll(c, be, decide = null) {
   const manPath = `${base}${MANIFEST}`;
   let manText = null, manifest = {}, brokenThere = {};
   if (at(manPath)) {
-    manText = await be.read(manPath).catch((err) => { if (be.strict) throw err; return null; });
+    manText = await be.read(manPath).catch((err) => { if (be.strict && err?.code !== 'missing') throw err; return null; });
     try { const m = JSON.parse(manText); manifest = m.files ?? {}; brokenThere = m.broken ?? {}; } catch { manifest = {}; }
   }
   // Unbekannte Dateien: nach 30 Tagen weg (seit wann, steht im Verzeichnis und hier)
@@ -684,7 +737,7 @@ async function syncAll(c, be, decide = null) {
   for (const f of listed) {
     if (!f.path.startsWith(BROKEN_DIR)) continue;
     const since = Math.min(brokenThere[f.path] ?? Infinity, c.broken?.[f.path] ?? Infinity, Date.now());
-    if (Date.now() - since > BROKEN_KEEP_MS) await be.remove(f.path); else broken[f.path] = since;
+    if (Date.now() - since > BROKEN_KEEP_MS) await be.remove(f.path).catch((err) => { skipFile(f.path, err); broken[f.path] = since; }); else broken[f.path] = since;
   }
   const locals = new Map();
   for (const t of await tracks.all()) locals.set(t.id, { kind: 'track', item: t });
@@ -871,7 +924,7 @@ async function syncAll(c, be, decide = null) {
   for (const f of listed) {
     if (!foreign(f.path)) continue;
     used.add(f.path.toLowerCase());
-    if (sweep) await toBroken(f).catch(() => out.others.push(f.path)); else out.others.push(f.path);
+    if (sweep) await toBroken(f).catch((err) => { skipFile(f.path, err); out.others.push(f.path); }); else out.others.push(f.path);
   }
 
   /** Die FIT-Datei bleibt und steht für den Weg `item` – an ihrem Platz (Jahr/Monat) */
@@ -980,19 +1033,18 @@ async function syncAll(c, be, decide = null) {
   };
 
   const unreadable = (f, known) => {
+    skipped.push(f.path);
     if (known) { next[f.path] = known; seen.add(known.id); if (!first.has(known.id)) first.set(known.id, { path: f.path, ours: !!known.ours }); }
     else blocked.add(plain(f.path));
   };
 
   // Eingelesen, übernommen oder keine Tour: Die Vorab-Zeile geht – außer sie wartet noch auf eine Entscheidung
   const settle = (f) => { if (waiting[f.path]?.item?.kind !== 'new') incoming.note(keyOf(f.path), null); };
-  let current = null;
-  for (const f of files) {
-    if (current) settle(current);
-    current = f;
-    await step();
+  let working = null;         // Kennung der Datei, die gerade dran ist
+  const one = async (f) => {
+    working = null;
     const w = parked(f);
-    if (w) { out.inbox.push(w.item); waiting[f.path] = w; continue; }
+    if (w) { out.inbox.push(w.item); waiting[f.path] = w; return; }
     const known = index[f.path] ?? null;
     const twin = known ? null : twinOf(f);
     const skip = unread(f);
@@ -1001,21 +1053,23 @@ async function syncAll(c, be, decide = null) {
     // Nicht lesbar (Cloud-Ordner hakt): bekannt bleibt bekannt – sonst hielte
     // das Gerät die Datei später für neu und schriebe sie nach dem Löschen zurück
     // und was nicht zu lesen war, wird in diesem Lauf nicht noch einmal daneben geschrieben
-    if (!skip && text === null) { unreadable(f, known); continue; }
+    if (!skip && text === null) { unreadable(f, known); return; }
     // FIT trägt keine Kennung: Sie steht im Verzeichnis (auf allen Geräten dieselbe)
     let id = (text !== null ? idIn(f.path, text) : null) ?? known?.id ?? twin?.id ?? (isFit(f.path) ? entryIn(f)?.id : null) ?? null;
+    working = id;
     // Bekannt, aber der Eintrag fehlt hier (und ist nicht gelöscht): doch lesen und übernehmen
     if (text === null && id && !locals.has(id) && !deleted.has(id) && !seen.has(id)) {
       text = await textOf(f.path);
-      if (text === null) { unreadable(f, known); continue; }
+      if (text === null) { unreadable(f, known); return; }
       id = idIn(f.path, text) ?? id;
+      working = id;
     }
     // Von WMap geschrieben (mit ID) – nur solche Dateien ziehen um
     const ours = text !== null ? !!idIn(f.path, text) : known ? !!known.ours : true;
     if (id && deleted.has(id)) {
       await be.remove(f.path);
       out.removed += 1;
-      continue;
+      return;
     }
     if (id && seen.has(id)) {
       // Kopie: dieselbe Kennung noch einmal. Eigene Dateien bleiben einmal (die
@@ -1026,16 +1080,16 @@ async function syncAll(c, be, decide = null) {
         if (e) next[f.path] = { id, kind: e.kind, at: f.lastModified, hash: text !== null ? hash(text) : known?.hash, rev: rev(e.item), ours, ...(isFit(f.path) ? { fit: true } : {}) };
         if (ours) first.set(id, { path: f.path, ours });
       }
-      continue;
+      return;
     }
     const mine = id ? locals.get(id) : null;
 
     if (!mine) {
       // Lesbar, aber keine Tour darin
       const what = text !== null ? kindOf(f.path, text) : null;
-      if (text !== null && !what) { await toBroken(f); continue; }
+      if (text !== null && !what) { await toBroken(f); return; }
       // Neu hineingelegt – keine Kennung, keinem Gerät bekannt
-      if (what !== 'conn' && !ours && !known && !id) { await take(f, text, what); continue; }
+      if (what !== 'conn' && !ours && !known && !id) { await take(f, text, what); return; }
       const got = await importFile({ ...f, text }, id, null);
       // FIT, die ein anderes Gerät schon eingeordnet hat: Kennung und Name, Art, Farbe aus dem Verzeichnis
       if (got && isFit(f.path)) {
@@ -1045,7 +1099,7 @@ async function syncAll(c, be, decide = null) {
         seen.add(got.id);
         first.set(got.id, { path: await stand(f, item, text, known, dataKey(item)), ours: false });
         out.imported += 1;
-        continue;
+        return;
       }
       if (got) {
         // Fremde Datei zu einem Weg, den es schon gibt: steht für ihn (got.id ist dann seiner)
@@ -1059,7 +1113,7 @@ async function syncAll(c, be, decide = null) {
           await put(f.path, entry, null);
         } else next[f.path] = { id: got.id, kind: got.kind, at: f.lastModified, hash: hash(text), rev: got.rev, ours };
       }
-      continue;
+      return;
     }
     seen.add(id);
     first.set(id, { path: f.path, ours });
@@ -1079,7 +1133,7 @@ async function syncAll(c, be, decide = null) {
         if (full) await put(null, { kind: 'track', item: full }, null);
       }
       await stand(f, item, text, known);
-      continue;
+      return;
     }
     const r = rev(mine.item);
     const h = text === null ? (known?.hash ?? twin.hash) : hash(text);
@@ -1106,6 +1160,24 @@ async function syncAll(c, be, decide = null) {
     } else if (dirname(f.path) !== dirname(pathOf(mine.kind, mine.item, base))) {
       await put(f.path, mine, null);                   // falscher Platz (alte Ordnung, eigener Unterordner) → an seinen
     } else next[f.path] = { id, kind: mine.kind, at: f.lastModified, hash: h, rev: r, ours };
+  };
+  /*
+   * Ging mit der Datei etwas schief (seit dem Auflisten weg, gesperrt …): Sie bleibt, wie sie zuletzt bekannt war, und
+   * ihre Tour bleibt – weder gilt sie als gelöscht, noch wird sie in diesem Lauf ein zweites Mal geschrieben
+   */
+  const leave = (f, err) => {
+    skipFile(f.path, err);
+    const known = index[f.path] ?? null, id = working ?? known?.id;
+    if (id && deleted.has(id)) { if (known) next[f.path] = known; return; }
+    if (known && !Object.values(next).some((v) => v.id === known.id)) next[f.path] = known;
+    if (id) { seen.add(id); if (!first.has(id)) first.set(id, { path: f.path, ours: !!known?.ours }); } else blocked.add(plain(f.path));
+  };
+  let current = null;
+  for (const f of files) {
+    if (current) settle(current);
+    current = f;
+    await step();
+    try { await one(f); } catch (err) { leave(f, err); }
   }
 
   if (current) settle(current);
@@ -1117,7 +1189,8 @@ async function syncAll(c, be, decide = null) {
     if (text === null) continue;
     delete waiting[f.path];
     out.inbox = out.inbox.filter((x) => x.path !== f.path);
-    await take(f, text, kindOf(f.path, text));
+    working = null;
+    try { await take(f, text, kindOf(f.path, text)); } catch (err) { leave(f, err); }
     settle(f);
     await step();
   }
@@ -1136,7 +1209,7 @@ async function syncAll(c, be, decide = null) {
    */
   const rich = (t) => (t.kind !== 'gpx' ? 8 : 0) + (t.source?.health ? 4 : 0) + (hasValues(t) ? 2 : 0) + (t.stub ? 0 : 1);
   const pathsOf = (id) => Object.keys(next).filter((p) => next[p].id === id);
-  for (const group of sameRecordings(await tracks.all())) {
+  for (const group of sameRecordings(await tracks.all())) try {
     const filed = (t, own) => pathsOf(t.id).some((p) => !!next[p].ours === own);
     const byId = (a, b) => (a.id < b.id ? -1 : 1);
     const keep = [...group].sort(byId).find((t) => filed(t, true)) ?? [...group].sort(byId).find((t) => filed(t, false)) ?? [...group].sort(byId)[0];
@@ -1169,7 +1242,7 @@ async function syncAll(c, be, decide = null) {
     }
     // Der bleibende steht im Ordner (und sei es als fremde Datei): nicht noch einmal schreiben
     if (pathsOf(keep.id).length) seen.add(keep.id);
-  }
+  } catch (err) { skipFile(pathsOf(group[0].id)[0], err); }
 
   progress.n += [...locals.keys()].filter((id) => !seen.has(id)).length;
   for (const [id, entry] of locals) {
@@ -1189,8 +1262,7 @@ async function syncAll(c, be, decide = null) {
     if (blocked.has(plain(pathOf(entry.kind, entry.item, base)))) continue;
     // Karteikarte ohne Datei (anderer Ordner verbunden): bleibt, wie sie ist – schreiben lässt sich nur der ganze Weg
     if (entry.item.stub) continue;
-    await put(null, entry, null);
-    out.written += 1;
+    try { await put(null, entry, null); out.written += 1; } catch (err) { skipFile(pathOf(entry.kind, entry.item, base), err); }
   }
 
   // Lesezeichen: eine Datei, je Eintrag gewinnt das Neuere
@@ -1210,7 +1282,7 @@ async function syncAll(c, be, decide = null) {
   if (goneReadable && JSON.stringify(gone) !== JSON.stringify(goneThere)) {
     await be.write(gonePath, JSON.stringify({ app: 'WMap', note: 'Auf einem Gerät gelöscht – nicht wieder anlegen', deleted: gone }, null, 1));
   }
-  if (legacy) await be.remove(legacy.path);
+  if (legacy) await be.remove(legacy.path).catch((err) => skipFile(legacy.path, err));
 
   await shelve(next, be, out, exact);
 
@@ -1227,11 +1299,12 @@ async function syncAll(c, be, decide = null) {
     }
   }
   for (const [rel, v] of Object.entries(manifest)) {
-    if (!files2[rel] && !there.has(base + rel) && !index[base + rel]) files2[rel] = v;
+    // … ebenso, was in diesem Lauf übersprungen wurde (die Kennung einer FIT-Datei steht nur hier)
+    if (!files2[rel] && (skipped.includes(base + rel) || (!there.has(base + rel) && !index[base + rel]))) files2[rel] = v;
   }
   const sorted = Object.fromEntries(Object.keys(files2).sort().map((k) => [k, files2[k]]));
   const manNext = JSON.stringify({ app: 'WMap', note: 'Verzeichnis für den Abgleich – wird von WMap geschrieben, nicht ändern', files: sorted, ...(Object.keys(broken).length ? { broken } : {}) }, null, 1);
-  if (manNext !== manText) await be.write(manPath, manNext);
+  if (manNext !== manText) await writeAnyway(be, manPath, manNext);
 
   c.index = next;
   c.waiting = waiting;
@@ -1427,7 +1500,7 @@ function snapshot() {
 async function readOrNew(be, path) {
   for (let tries = 0; ; tries += 1) {
     try { return await be.read(path); } catch (err) {
-      if (tries && be.strict) throw err;
+      if (tries && be.strict && err?.code !== 'missing') throw err;
       if (tries || err?.noAnswer) { devLog('Ordner: nicht lesbar, schreibe neu:', path); return null; }
     }
     await new Promise((r) => { setTimeout(r, 2000); });
@@ -1435,7 +1508,7 @@ async function readOrNew(be, path) {
 }
 
 /** Schreiben; antwortet der Ordner dabei nicht, läuft der Abgleich weiter (die Seite nennt die Datei) → geschrieben? */
-const writeAnyway = (be, path, text) => be.write(path, text).then(() => true, (err) => { if (err?.noAnswer) return false; throw err; });
+const writeAnyway = (be, path, text) => be.write(path, text).then(() => true, (err) => { skipFile(path, err); return false; });
 
 /**
  * Einstellungen: je Einstellung zusammenführen, nie die ganze Datei überschreiben. Erst wird gelesen, was im
@@ -1556,7 +1629,8 @@ async function liftOld(c, be, listed) {
   const worker = async () => {
     while (next < old.length) {
       const f = old[next]; next += 1;
-      await one(f);
+      // Bleibt liegen und zieht beim nächsten Mal um – in der Liste steht sie trotzdem, sonst gälte sie als gelöscht
+      await one(f).catch((err) => { skipFile(f.path, err); out.push({ path: f.path.slice(OLD.length), lastModified: 0 }); });
       progress.i += 1;
       tell();
       // Unterwegs merken: Bricht der Umzug ab, kennt der nächste Lauf die schon umgezogenen

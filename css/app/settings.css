@@ -92,6 +92,7 @@
         display: flex; align-items: flex-start; gap: .45rem; margin: 0;
         font-size: var(--fs-200);
         > .msr { flex-shrink: 0; font-size: 1.15rem; color: var(--muted); }
+        .sync-place { display: block; color: var(--muted); overflow-wrap: anywhere; }
         &.busy > .msr { color: var(--route); animation: spin 1.2s linear infinite; }
         &.warn > .msr { color: #e8590c; }
         &.error { color: light-dark(#c92a2a, #ff8787); > .msr { color: inherit; } }

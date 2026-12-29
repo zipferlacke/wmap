@@ -1229,6 +1229,15 @@
         "title": "Ikke alt kunne hentes",
         "text": "Ture, der kun ligger i mappen og ikke kunne hentes: {n}. Filerne bliver i mappen; i appen ser du kun navn, distance og tid, indtil du forbinder mappen igen.",
         "button": "Fortsæt alligevel"
+      },
+      "place": {
+        "internal": "Internt lager",
+        "card": "Hukommelseskort",
+        "browser": "Browseren oplyser ikke, hvor mappen ligger."
+      },
+      "skipped": {
+        "one": "En fil blev sprunget over: {files}. WMap prøver igen ved næste synkronisering.",
+        "other": "{n} filer blev sprunget over: {files}{more}. WMap prøver igen ved næste synkronisering."
       }
     },
     "progress": {

@@ -1229,6 +1229,15 @@
         "title": "Allt kunde inte hämtas",
         "text": "Turer som bara finns i mappen och inte kunde hämtas: {n}. Filerna ligger kvar i mappen; i appen ser du bara namn, sträcka och tid tills du ansluter mappen igen.",
         "button": "Fortsätt ändå"
+      },
+      "place": {
+        "internal": "Intern lagring",
+        "card": "Minneskort",
+        "browser": "Webbläsaren visar inte var mappen ligger."
+      },
+      "skipped": {
+        "one": "En fil hoppades över: {files}. WMap försöker igen vid nästa synkronisering.",
+        "other": "{n} filer hoppades över: {files}{more}. WMap försöker igen vid nästa synkronisering."
       }
     },
     "progress": {

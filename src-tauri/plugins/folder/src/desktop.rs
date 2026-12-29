@@ -14,6 +14,8 @@ const MAX_DEPTH: usize = 5;
 pub struct Info {
   connected: bool,
   name: Option<String>,
+  /// voller Pfad, zum Anzeigen
+  path: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -82,6 +84,7 @@ fn modified(p: &Path) -> u64 {
 fn info_of(p: Option<PathBuf>) -> Info {
   Info {
     connected: p.is_some(),
+    path: p.as_ref().map(|p| p.to_string_lossy().into_owned()),
     name: p.and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())),
   }
 }

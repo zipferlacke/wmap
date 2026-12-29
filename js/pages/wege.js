@@ -233,7 +233,7 @@ function backToList() {
   fitView();
 }
 
-function showList({ push = false } = {}) {
+function showList({ push = false, quiet = false } = {}) {
   stopEdit();
   if (listStale) { listStale = false; listSoon(); }
   selected = null;
@@ -303,20 +303,45 @@ function showList({ push = false } = {}) {
     </a>`;
   paintGroups();
   paintLinkHit();
-  // Dieselbe Tour aus zwei Quellen (Uhr und Handy, Health Connect und Ordner): hier Bescheid sagen
-  const dup = content.querySelector('.wege-dup-hint');
-  if (dup) {
-    findDuplicates().then((d) => {
-      const n = (isPlan ? d.tours : d.tracks).reduce((sum, g) => sum + g.length - 1, 0);
-      if (!n || !dup.isConnected) return;
-      dup.children[1].innerHTML = t('wege.dup_hint', { n });
-      dup.hidden = false;
-    }).catch(() => {});
-  }
+  paintDupHint();
+  if (quiet) return;
   page.open();
   // Gewählter Reiter sichtbar – am Handy scrollen die Reiter
   const sel = content.querySelector('[role="tab"][aria-selected="true"]');
   sel?.parentElement.scrollTo({ left: sel.offsetLeft - 16 });
+}
+
+/** Dieselbe Tour aus zwei Quellen (Uhr und Handy, Health Connect und Ordner): in der Übersicht Bescheid sagen */
+function paintDupHint() {
+  const dup = content.querySelector('.wege-dup-hint');
+  if (dup) {
+    findDuplicates().then((d) => {
+      const n = (tab === 'geplant' ? d.tours : d.tracks).reduce((sum, g) => sum + g.length - 1, 0);
+      if (!dup.isConnected) return;
+      dup.hidden = !n;
+      if (!n) return;
+      dup.children[1].innerHTML = t('wege.dup_hint', { n });
+    }).catch(() => {});
+  }
+}
+
+/* ── Auf- und Zugeklapptes ────────────────────────────────────────────────── */
+
+/** Je Reiter und Gruppe (Jahr, Art, Liste …): offen? Nur, was der Nutzer selbst umgestellt oder ein Nachziehen im Hintergrund vorgefunden hat */
+const folds = new Map();
+/** Attribute einer Gruppe; `open`: so steht sie von sich aus, `force`: immer offen (Suche) */
+const fold = (key, open = true, force = false) => `data-fold="${esc(String(key))}" ${force || (folds.get(`${tab}:${key}`) ?? open) ? 'open' : ''}`;
+content.addEventListener('click', (e) => {
+  const box = e.target.closest('summary')?.parentElement;
+  // Vor dem Umklappen: gleich ist sie andersherum. Das Auge im Kopf klappt nicht
+  if (box?.dataset.fold && !e.target.closest('button')) folds.set(`${tab}:${box.dataset.fold}`, !box.open);
+});
+/** Nur schreiben, was sich geändert hat – sonst ginge z. B. eine offene Auswahl zu */
+const written = new WeakMap();
+function setHtml(el, html) {
+  if (written.get(el) === html && el.childNodes.length) return;
+  written.set(el, html);
+  el.innerHTML = html;
 }
 
 /** Nur die Gruppen neu – das Suchfeld bleibt, wie es ist */
@@ -361,10 +386,10 @@ function paintOrte(box) {
       <table class="wege-table"><tbody>${sharedList.items.map((p) => `<tr><td class="w-icon"><span class="msr" style="color:#e03131">place</span></td>
         <td class="w-name"><strong>${esc(p.name)}</strong><small>${esc(p.label ?? '')}</small></td><td></td></tr>`).join('')}</tbody></table>
     </section>` : '';
-  box.innerHTML = shared
-    + (fixedPl.length ? `<details class="wege-year" open><summary><span class="msr" style="color:#1a73e8">home</span><strong>${t('wege.places.fixed')}</strong><small>${fixedPl.length}</small></summary>
+  setHtml(box, shared
+    + (fixedPl.length ? `<details class="wege-year" ${fold('fixed')}><summary><span class="msr" style="color:#1a73e8">home</span><strong>${t('wege.places.fixed')}</strong><small>${fixedPl.length}</small></summary>
         <table class="wege-table"><tbody>${fixedPl.map(row).join('')}</tbody></table></details>` : '')
-    + groups.map(([name, l]) => `<details class="wege-year" open>
+    + groups.map(([name, l]) => `<details class="wege-year" ${fold(`list:${name}`)}>
         <summary><i style="background:${listColor(name)}"></i><strong>${esc(name)}</strong><small>${t('wege.places.count', { n: l.length })}</small></summary>
         <div class="orte-list-actions">
           <button type="button" class="link-button" data-list-share="${esc(name)}"><span class="msr">share</span> ${t('wege.places.share')}</button>
@@ -372,7 +397,7 @@ function paintOrte(box) {
         </div>
         <table class="wege-table"><tbody>${l.map(row).join('')}</tbody></table>
       </details>`).join('')
-    + (query.orte && !fixedPl.length && !groups.length ? `<p class="muted">${t('wege.none_for', { q: esc(query.orte) })}</p>` : '');
+    + (query.orte && !fixedPl.length && !groups.length ? `<p class="muted">${t('wege.none_for', { q: esc(query.orte) })}</p>` : ''));
   paintMap();
 }
 
@@ -427,21 +452,21 @@ function paintGroups() {
       <td class="w-num">${fmtDuration((c.arr - c.dep) / 1000)}</td>
     </tr>`;
     const next = list.filter((c) => c.arr >= now), past = list.filter((c) => c.arr < now).reverse();
-    box.innerHTML = (next.length ? `<details class="wege-year" open>
+    setHtml(box, (next.length ? `<details class="wege-year" ${fold('next')}>
         <summary><span class="msr" style="color:#1a73e8">schedule</span><strong>${t('wege.conn.next')}</strong><small>${t('wege.conn.count', { n: next.length })}</small></summary>
         <table class="wege-table conn-table"><tbody>${next.map(row).join('')}</tbody></table></details>` : '')
-      + (past.length ? `<details class="wege-year">
+      + (past.length ? `<details class="wege-year" ${fold('past', false)}>
         <summary><span class="msr" style="color:var(--muted)">history</span><strong>${t('wege.conn.past')}</strong><small>${t('wege.conn.count', { n: past.length })}</small></summary>
         <table class="wege-table conn-table"><tbody>${past.map(row).join('')}</tbody></table></details>` : '')
-      + (conns.length && !list.length ? `<p class="muted">${t('wege.none_for', { q: esc(query.bahn) })}</p>` : '');
+      + (conns.length && !list.length ? `<p class="muted">${t('wege.none_for', { q: esc(query.bahn) })}</p>` : ''));
   } else if (tab === 'geplant') {
     const list = visiblePlanned();
     const by = new Map(Object.keys(GROUP).map((k) => [k, []]));
     for (const tk of list) by.get(groupKey(tk)).push(tk);
-    box.innerHTML = [...by].filter(([, ts]) => ts.length).map(([k, ts]) => {
+    setHtml(box, [...by].filter(([, ts]) => ts.length).map(([k, ts]) => {
       const g = GROUP[k];
       const sum = ts.reduce((a, tk) => a + (tk.stats?.length ?? 0), 0);
-      return `<details class="wege-year" open>
+      return `<details class="wege-year" ${fold(k)}>
         <summary><span class="msr" style="color:${g.color}">${g.icon}</span><strong>${g.label}</strong>
           <small>${t('wege.planned.sum', { n: ts.length, km: km(sum) })}</small></summary>
         <table class="wege-table"><tbody>${ts.map((tk) => `
@@ -451,12 +476,12 @@ function paintGroups() {
             <td class="w-num">${tk.stats?.length ? fmtDistance(tk.stats.length) : '–'}<small>${tk.stats?.ascent ? t('wege.planned.ascent', { v: tk.stats.ascent }) : ''}</small></td>
           </tr>`).join('')}</tbody></table>
       </details>`;
-    }).join('') + (planned.length && !list.length ? `<p class="muted">${t('wege.none_for', { q: esc(query.geplant) })}</p>` : '');
+    }).join('') + (planned.length && !list.length ? `<p class="muted">${t('wege.none_for', { q: esc(query.geplant) })}</p>` : ''));
   } else {
     const list = visible();
     const searching = !!norm(query.wege).trim() || filtered();
     const head = $('.wege-head-box', content);
-    if (head) head.innerHTML = viewHead();
+    if (head) setHtml(head, viewHead());
     const byYear = new Map();
     // Noch nicht eingelesen: mit Namen und Datum schon dabei, solange nicht nach Art, Tag oder Zeitraum gefiltert ist
     const words = norm(query.wege).trim();
@@ -485,25 +510,25 @@ function paintGroups() {
     // Nicht nach Datum: eine Liste, oben die Summe
     if (view.sort !== 'date') {
       const sum = list.reduce((a, tk) => a + tk.length, 0), time = list.reduce((a, tk) => a + moving(tk), 0);
-      box.innerHTML = (wait.length ? `<table class="wege-table"><tbody>${wait.map(rowWait).join('')}</tbody></table>` : '') + (list.length ? `<p class="muted wege-sum">${t('wege.recorded.sum', { n: list.length, km: km(sum), time: fmtTime(time) })}</p>
+      setHtml(box, (wait.length ? `<table class="wege-table"><tbody>${wait.map(rowWait).join('')}</tbody></table>` : '') + (list.length ? `<p class="muted wege-sum">${t('wege.recorded.sum', { n: list.length, km: km(sum), time: fmtTime(time) })}</p>
         <table class="wege-table"><tbody>${list.map(rowOf).join('')}</tbody></table>`
-        : all.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : '');
+        : all.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : ''));
       paintPicking();
       paintMap();
       return;
     }
-    box.innerHTML = [...byYear].map(([y, rows]) => {
+    setHtml(box, [...byYear].map(([y, rows]) => {
       const ts = rows.filter((x) => !x.key), waits = rows.length - ts.length;
       const sum = ts.reduce((a, tk) => a + tk.length, 0), time = ts.reduce((a, tk) => a + moving(tk), 0);
       const shown = ts.filter((tk) => shownOnMap(tk)).length;
-      return `<details class="wege-year${shown || waits ? '' : ' off-map'}" ${shown || waits || searching ? 'open' : ''}>
+      return `<details class="wege-year${shown || waits ? '' : ' off-map'}" ${fold(y, shown || waits, searching)}>
         <summary><button type="button" class="year-eye" data-year="${y}" aria-pressed="${shown > 0}"
             title="${shown ? t('wege.recorded.year_hide', { y }) : t('wege.recorded.year_show', { y })}"><span class="msr">${shown ? 'visibility' : 'visibility_off'}</span></button>
           <strong>${y}</strong>
           <small>${t('wege.recorded.sum', { n: ts.length, km: km(sum), time: fmtTime(time) })}${shown && shown < ts.length ? t('wege.recorded.shown', { n: shown }) : ''}${waits ? t('wege.incoming.sum', { n: waits }) : ''}</small></summary>
         <table class="wege-table"><tbody>${rows.map((x) => (x.key ? rowWait(x) : rowOf(x))).join('')}</tbody></table>
       </details>`;
-    }).join('') + (all.length && !list.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : '');
+    }).join('') + (all.length && !list.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : ''));
     paintPicking();
   }
   paintMap();
@@ -516,6 +541,7 @@ content.addEventListener('change', (e) => {
   // Name: A–Z zuerst, Zahlen: das Größte zuerst
   if (k === 'sort') view.dir = e.target.value === 'name' ? 1 : -1;
   saveView();
+  for (const key of folds.keys()) if (key.startsWith(`${tab}:`)) folds.delete(key);   // andere Auswahl, andere Gruppen
   paintGroups();
   fitView();
 });
@@ -540,6 +566,7 @@ content.addEventListener('click', (e) => {
   const eye = e.target.closest('.year-eye');
   if (eye) {
     e.preventDefault();
+    folds.delete(`${tab}:${eye.dataset.year}`);
     trackShow.setYear(Number(eye.dataset.year), eye.getAttribute('aria-pressed') !== 'true');
     paintGroups();
     fitView();
@@ -2104,7 +2131,9 @@ addEventListener('wmap:folder', async (e) => {
   if (settleIncoming()) return;
   const list = tab === 'bahn' ? conns : tab === 'geplant' ? planned : all;
   if (selected?.incoming) return;
-  if (selected) { if (!list.some((tk) => tk.id === selected.id)) showList(); } else showList();
+  if (selected) { if (!list.some((tk) => tk.id === selected.id)) showList(); else listStale = true; }
+  else if (comparing) listStale = true;
+  else { refreshList(); paintDupHint(); }
   autoNames();
 });
 
@@ -2113,6 +2142,45 @@ addEventListener('wmap:folder', async (e) => {
  * Import, Teilen (wmap:data mit Art „track“/„tour“, wmap:health): Die Übersicht zieht nach, ohne die Ansicht zu
  * wechseln. Gesammelt (viele Meldungen beim Import), offen bleibt ein geöffneter Weg; angekreuzte bleiben angekreuzt.
  */
+/* Finger auf der Liste oder sie rollt noch: nicht dazwischen neu zeichnen, sonst geht der Tipp ins Leere und das Rollen stoppt */
+let touching = false, moved = 0;
+content.addEventListener('pointerdown', () => { touching = true; }, { passive: true });
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { touching = false; moved = Date.now(); }, { passive: true });
+content.addEventListener('scroll', () => { moved = Date.now(); }, { passive: true });
+const inHand = () => touching || Date.now() - moved < 400;
+
+const rowKey = (r) => r.dataset.id ?? r.dataset.incoming ?? r.dataset.tour ?? r.dataset.conn ?? r.dataset.place;
+let waitHand = null;
+/** Übersicht nachziehen, ohne dass der Nutzer etwas merkt: Rollstand, Auf- und Zugeklapptes, Suche und Fokus bleiben */
+function refreshList() {
+  if (waitHand) return;
+  if (inHand()) { waitHand = setTimeout(() => { waitHand = null; if (selected || comparing) listStale = true; else refreshList(); }, 300); return; }
+  const y = content.scrollTop;
+  const empty = !{ wege: all.length + coming.length, geplant: planned.length, bahn: conns.length }[tab] && tab !== 'orte';
+  const box = $('.wege-groups', content);
+  // Erste oder letzte Tour: andere Teile auf der Seite, darum ganz neu
+  if (!box || empty !== !!$('.tour-empty', content) || (tab === 'wege' && !!all.length !== !!$('.wege-head-box', content))) {
+    showList({ quiet: true });
+    content.scrollTop = y;
+    return;
+  }
+  // Was gerade offen oder zu ist, bleibt so (bei der Suche ist alles offen)
+  if (!norm(query[tab]).trim()) for (const d of box.querySelectorAll('[data-fold]')) folds.set(`${tab}:${d.dataset.fold}`, d.open);
+  const top = content.getBoundingClientRect().top;
+  const find = (k) => [...box.querySelectorAll('tr')].find((r) => rowKey(r) === k);
+  // Die oberste sichtbare Zeile bleibt stehen, auch wenn darüber etwas dazukommt
+  const first = y > 0 ? [...box.querySelectorAll('tr')].find((r) => { const b = r.getBoundingClientRect(); return b.height && b.bottom > top && rowKey(r); }) : null;
+  const key = first && rowKey(first), was = first?.getBoundingClientRect().top;
+  const focus = box.contains(document.activeElement) ? document.activeElement.closest('tr') : null;
+  const focusKey = focus && rowKey(focus);
+  const counts = { wege: all.length + coming.length, geplant: planned.length, bahn: conns.length, orte: places.all().filter((p) => p.kind !== 'home' && p.kind !== 'work').length };
+  for (const tabEl of content.querySelectorAll('[role="tab"][data-tab]')) $('small', tabEl).textContent = counts[tabEl.dataset.tab];
+  paintGroups();
+  const now = key && find(key);
+  content.scrollTop = now && now.getBoundingClientRect().height ? content.scrollTop + now.getBoundingClientRect().top - was : y;
+  if (focusKey && !box.contains(document.activeElement)) find(focusKey)?.focus({ preventScroll: true });
+}
+
 let freshList = null;
 let listStale = false;                            // kam etwas, während ein Weg offen war → beim Zurück nachziehen
 function listSoon() {
@@ -2124,9 +2192,7 @@ function listSoon() {
     const before = all.length;
     await load();
     if (selected || comparing) { listStale = true; return; }
-    const y = content.scrollTop;
-    showList();
-    content.scrollTop = y;
+    refreshList();
     if (all.length !== before) autoNames();
   }, 800);
 }
@@ -2143,7 +2209,7 @@ async function autoNames() {
   const n = await nameAll(all, {
     onEach: (id, name) => {
       all = all.map((x) => (x.id === id ? { ...x, name, nameAuto: name } : x));
-      nameRepaint ??= setTimeout(() => { nameRepaint = null; if (!selected && tab === 'wege') paintGroups(); }, 2000);
+      nameRepaint ??= setTimeout(() => { nameRepaint = null; if (!selected && !comparing && tab === 'wege') refreshList(); }, 2000);
     },
   }).catch(() => 0);
   if (n) toast(t('wege.auto_names', { n }));
@@ -2157,4 +2223,4 @@ fitView();
 autoSync({ look: true });
 autoNames();
 // Lesezeichen geändert (auch aus dem Ordner): Orte neu
-addEventListener('wmap:saved', () => { if (tab === 'orte' && !selected) paintGroups(); });
+addEventListener('wmap:saved', () => { if (tab === 'orte' && !selected) refreshList(); });

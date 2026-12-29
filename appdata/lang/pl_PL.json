@@ -1291,6 +1291,17 @@
         "title": "Nie wszystko udało się pobrać",
         "text": "Trasy, które są tylko w folderze i których nie udało się pobrać: {n}. Pliki zostają w folderze; w aplikacji zobaczysz tylko nazwę, dystans i czas, dopóki nie połączysz folderu ponownie.",
         "button": "Mimo to kontynuuj"
+      },
+      "place": {
+        "internal": "Pamięć wewnętrzna",
+        "card": "Karta pamięci",
+        "browser": "Przeglądarka nie podaje, gdzie znajduje się folder."
+      },
+      "skipped": {
+        "one": "Pominięto jeden plik: {files}. WMap spróbuje ponownie przy następnej synchronizacji.",
+        "few": "Pominięto {n} pliki: {files}{more}. WMap spróbuje ponownie przy następnej synchronizacji.",
+        "many": "Pominięto {n} plików: {files}{more}. WMap spróbuje ponownie przy następnej synchronizacji.",
+        "other": "Pominięto {n} pliku: {files}{more}. WMap spróbuje ponownie przy następnej synchronizacji."
       }
     },
     "progress": {

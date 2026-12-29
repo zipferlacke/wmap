@@ -1229,6 +1229,15 @@
         "title": "Not everything could be fetched",
         "text": "Tours that exist only in the folder and couldn’t be fetched: {n}. The files stay in the folder; in the app you’ll only see their name, distance and time until you connect the folder again.",
         "button": "Continue anyway"
+      },
+      "place": {
+        "internal": "Internal storage",
+        "card": "Memory card",
+        "browser": "The browser does not reveal where the folder is."
+      },
+      "skipped": {
+        "one": "One file was skipped: {files}. WMap tries again at the next sync.",
+        "other": "{n} files were skipped: {files}{more}. WMap tries again at the next sync."
       }
     },
     "progress": {
