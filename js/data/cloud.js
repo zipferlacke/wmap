@@ -2,14 +2,16 @@
  * Cloud statt Ordner auf dem Gerät: derselbe Abgleich (data/folder.js), nur liegt der Ordner in der Cloud. Geht damit
  * auch dort, wo der Browser keine Ordner öffnen kann (Firefox, Safari).
  *
- * Nextcloud, HiDrive und andere sprechen WebDAV. Direkt lässt der Browser das nicht zu (CORS), darum geht jede Anfrage
- * über bEnd/webdav.php – der Server reicht nur durch.
+ * Nextcloud, HiDrive und andere sprechen WebDAV. Die App spricht direkt mit der Cloud (services/fetch.js native) – die
+ * darf dann auch nur im eigenen Netz erreichbar sein. Der Browser lässt das nicht zu (CORS), dort geht jede Anfrage
+ * über bEnd/webdav.php, und der Server reicht nur durch.
  *
  * Zugang (in der Datenbank dieses Geräts, conf.cloud): { type, server, root, user, password, path, name } – `server`: wie
  * eingegeben, `root`: Adresse ganz oben in der Cloud, `path`: der gewählte Ordner darin.
  *
  *   makeCloud(eingaben)           Eingaben aus dem Dialog → Zugang (wirft bei einer unbrauchbaren Adresse)
  *   cloudBackend(zugang)          { permission, list, read, bytes, write, remove, move } wie die Ordner in folder.js
+ *   sharedFolder(link)            geteilter Ordner (Nextcloud) → Zugang ohne Konto, nur lesen
  *   checkCloud(zugang)            geht er? → Zugang
  *   browse(zugang, pfad)          Unterordner [Name] – für die Auswahl (ui/cloud-connect.js), von ganz oben
  *   createFolder(zugang, pfad)    Ordner anlegen, von ganz oben
@@ -24,6 +26,7 @@
 import { parseXml } from '../core/xml.js';
 import { store } from './db.js';
 import { PUBLIC_URL } from '../core/public-url.js';
+import { native } from '../services/fetch.js';
 import { t } from '../core/i18n-text.js';
 
 const kv = store('kv');
@@ -85,8 +88,45 @@ export function sharedFolder(link, password = '') {
 
 const b64 = (text) => { let s = ''; for (const b of new TextEncoder().encode(text)) s += String.fromCharCode(b); return btoa(s); };
 
+const PROPS = '<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/><d:getetag/><d:getlastmodified/><d:getcontentlength/></d:prop></d:propfind>';
+const CODES = { 401: 'denied', 403: 'readonly', 404: 'missing', 409: 'no_parent', 412: 'changed', 423: 'locked', 507: 'full' };
+
+/** Dasselbe wie bEnd/webdav.php, nur direkt vom Gerät → Bytes; null: kann diese App nicht */
+async function direct(cloud, method, url, { body, etag, target }) {
+  // Endgültig löschen: nur ein einzelner Eintrag direkt im Papierkorb
+  if (method === 'DELETE' && !/\/\.wmap\/Papierkorb\/[^/?]+$/.test(url)) throw new CloudError('status', { status: 400 });
+  const base = { 'X-Requested-With': 'XMLHttpRequest', Authorization: `Basic ${b64(`${cloud.user}:${cloud.password}`)}` };
+  const ask = async (m, more, content = null) => {
+    try { return await native(url, { method: m, headers: { ...base, ...more }, body: content, open: true }); } catch (err) {
+      throw new CloudError(err.code === 'large' ? 'large' : err.code === 'address' ? 'address' : 'offline');
+    }
+  };
+  const list = (depth) => ask('PROPFIND', { Depth: depth, 'Content-Type': 'application/xml; charset=utf-8' }, PROPS);
+  const r = method === 'PROPFIND' ? await list('1')
+    : method === 'PUT' ? await ask('PUT', { 'Content-Type': 'application/octet-stream', ...(etag === '*new' ? { 'If-None-Match': '*' } : etag ? { 'If-Match': `"${etag}"` } : {}) }, typeof body === 'string' ? body : new Uint8Array(body))
+      : method === 'MOVE' ? await ask('MOVE', { Destination: cloud.root + enc(target), Overwrite: 'F' }) : await ask(method, {});
+  if (!r) return null;
+  const { status, headers: h } = r;
+  if (status === 403 && ['PROPFIND', 'GET'].includes(method)) throw new CloudError('denied');
+  if (status === 503 && (h['x-nextcloud-maintenance-mode'] === '1' || /maintenance mode/i.test(new TextDecoder().decode(r.bytes)))) throw new CloudError('maintenance');
+  if (status === 405 && method === 'MKCOL') throw new CloudError('exists');
+  if (CODES[status]) throw new CloudError(status === 412 && method === 'MOVE' ? 'exists' : CODES[status]);
+  if (status < 200 || status >= 300) throw new CloudError('status', { status });
+  if (method !== 'PUT') return r.bytes;
+  // Neue Fassung und Zeit gleich mitgeben – der Abgleich erkennt daran seine eigene Datei wieder
+  const p = await list('0').catch(() => null);
+  let etagNow = '', modified = 0;
+  if (p?.status >= 200 && p.status < 300) {
+    const every = [...parseXml(new TextDecoder().decode(p.bytes)).getElementsByTagName('*')], text = (n) => every.find((x) => x.localName === n)?.textContent.trim() ?? '';
+    etagNow = text('getetag'); modified = Date.parse(text('getlastmodified')) || 0;
+  }
+  const clean = (e) => e.trim().replace(/^W\//, '').replaceAll('"', '').trim().replace(/-gzip$/, '');
+  return new TextEncoder().encode(JSON.stringify({ etag: clean(etagNow || h['oc-etag'] || h.etag || ''), modified }));
+}
+
 async function dav(cloud, method, path, { body, etag, target, folder = false, last = false } = {}) {
   const url = cloud.root + enc(path) + (folder && path ? '/' : '');
+  if (!last) { const got = await direct(cloud, method, url, { body, etag, target }); if (got) return got; }
   const res = await fetch(PROXY, {
     method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS), body,
     keepalive: last,   // auch fertig werden, wenn die Seite gerade zugeht

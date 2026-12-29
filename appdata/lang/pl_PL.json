@@ -6061,5 +6061,23 @@
       "only_recorded": "Działa tylko z nagranymi trasami",
       "unknown": "„{what}” nie istnieje"
     }
+  },
+  "fetch": {
+    "error": {
+      "address": "To nie jest prawidłowy adres",
+      "https": "Adres musi zaczynać się od https://",
+      "not_found_server": "Serwer {host} nie istnieje",
+      "private": "{host} jest dostępny tylko w twojej sieci, inni się tam nie dostaną",
+      "offline": "Ten adres nie działa: {host} nie odpowiada",
+      "no_net": "Brak połączenia z internetem",
+      "gone": "Pod tym adresem nie ma (już) pliku",
+      "status": "Ten adres nie działa, serwer odpowiada: {status}",
+      "too_big": "Plik jest za duży (najwyżej 12 MB)",
+      "not_map": "Pod tym adresem nie ma odpowiedniego pliku. Czy jest udostępniony każdemu, kto ma link?",
+      "too_many": "Za dużo zapytań. Spróbuj ponownie za minutę",
+      "expired": "Ta mapa nie jest już udostępniana",
+      "hidden": "Mapa jest teraz niedostępna. Spróbuj później",
+      "locked_in": "Nie można pobrać pliku z {host}, jest tam dostępny dopiero po otwarciu w przeglądarce"
+    }
   }
 }

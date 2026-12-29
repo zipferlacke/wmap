@@ -5887,5 +5887,23 @@
       "only_recorded": "Det går kun med optagede ture",
       "unknown": "„{what}“ findes ikke"
     }
+  },
+  "fetch": {
+    "error": {
+      "address": "Det er ikke en gyldig adresse",
+      "https": "Adressen skal begynde med https://",
+      "not_found_server": "Serveren {host} findes ikke",
+      "private": "{host} kan kun nås på dit eget netværk, andre kan ikke komme derhen",
+      "offline": "Adressen virker ikke: {host} svarer ikke",
+      "no_net": "Ingen forbindelse til internettet",
+      "gone": "Der er ingen fil på denne adresse (længere)",
+      "status": "Adressen virker ikke, serveren svarer med {status}",
+      "too_big": "Filen er for stor (højst 12 MB)",
+      "not_map": "Der er ingen passende fil på denne adresse. Er den delt med alle, der har linket?",
+      "too_many": "For mange forespørgsler lige nu. Prøv igen om et minut",
+      "expired": "Dette kort deles ikke længere",
+      "hidden": "Kortet kan ikke nås lige nu. Prøv igen senere",
+      "locked_in": "Filen kan ikke hentes fra {host}, den fås der kun efter åbning i browseren"
+    }
   }
 }

@@ -5863,5 +5863,23 @@
       "only_recorded": "Det går bara med inspelade turer",
       "unknown": "”{what}” finns inte"
     }
+  },
+  "fetch": {
+    "error": {
+      "address": "Det är ingen giltig adress",
+      "https": "Adressen måste börja med https://",
+      "not_found_server": "Servern {host} finns inte",
+      "private": "{host} går bara att nå i ditt eget nätverk, andra kommer inte dit",
+      "offline": "Adressen fungerar inte: {host} svarar inte",
+      "no_net": "Ingen anslutning till internet",
+      "gone": "Det finns ingen fil på den här adressen (längre)",
+      "status": "Adressen fungerar inte, servern svarar med {status}",
+      "too_big": "Filen är för stor (högst 12 MB)",
+      "not_map": "Det finns ingen passande fil på den här adressen. Är den delad med alla som har länken?",
+      "too_many": "För många hämtningar just nu. Försök igen om en minut",
+      "expired": "Den här kartan delas inte längre",
+      "hidden": "Kartan går inte att nå just nu. Försök igen senare",
+      "locked_in": "Filen kan inte hämtas från {host}, den finns där bara när man öppnat den i webbläsaren"
+    }
   }
 }

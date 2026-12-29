@@ -1869,8 +1869,10 @@ und denselben Regeln wie oben, auch in Firefox und Safari. Je Gerät ist entwede
 - **Nichts geht verloren:** Fehlt beim Auflisten ein Unterordner, bricht der Abgleich ab, statt Dateien für gelöscht zu
   halten. Überschrieben wird nur die Fassung, die aufgelistet wurde; war ein anderes Gerät schneller, läuft der Abgleich
   noch einmal mit dessen Stand. Gelöschtes kommt nach `.wmap/Papierkorb/` und geht nach 30 Tagen.
+- **App:** spricht direkt mit der Cloud (`direct()` in `cloud.js`, `fetch_url`), auch mit einer, die nur im eigenen Netz steht
+  (https mit gültigem Zertifikat). Apps ohne diesen Befehl nehmen den Server.
 - **Server** (`bEnd/webdav.php`): Browser dürfen eine Cloud nicht direkt ansprechen (CORS), darum reicht der WMap-Server
-  die Anfragen durch, auch für die App. Er speichert und protokolliert weder Zugangsdaten noch Dateien. Nur https auf
+  die Anfragen durch. Er speichert und protokolliert weder Zugangsdaten noch Dateien. Nur https auf
   dem normalen Port, keine Ziele im privaten Netz (ein NAS nur mit öffentlicher Adresse), höchstens 30 MB je Datei,
   1500 Anfragen und acht abgelehnte Anmeldungen je Minute und Absender.
 - Das Passwort steht in der Datenbank dieses Geräts, nicht im Export (ZIP) und nicht in `settings.json`.

@@ -5934,5 +5934,23 @@
       "only_recorded": "This only works with recorded tours",
       "unknown": "“{what}” does not exist"
     }
+  },
+  "fetch": {
+    "error": {
+      "address": "This is not a valid address",
+      "https": "The address must start with https://",
+      "not_found_server": "There is no server called {host}",
+      "private": "{host} can only be reached on your own network, others can’t get there",
+      "offline": "This address doesn’t work: {host} is not responding",
+      "no_net": "No internet connection",
+      "gone": "There is no file at this address (any more)",
+      "status": "This address doesn’t work, the server answers with {status}",
+      "too_big": "The file is too large (12 MB at most)",
+      "not_map": "There is no suitable file at this address. Is it shared with anyone who has the link?",
+      "too_many": "Too many requests right now. Try again in a minute",
+      "expired": "This map is no longer shared",
+      "hidden": "The map can’t be reached right now. Try again later",
+      "locked_in": "The file can’t be loaded from {host}, it is only available there after opening it in the browser"
+    }
   }
 }

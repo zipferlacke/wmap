@@ -5834,5 +5834,23 @@
       "only_recorded": "Det går bare med registrerte turer",
       "unknown": "«{what}» finnes ikke"
     }
+  },
+  "fetch": {
+    "error": {
+      "address": "Dette er ikke en gyldig adresse",
+      "https": "Adressen må begynne med https://",
+      "not_found_server": "Serveren {host} finnes ikke",
+      "private": "{host} kan bare nås på ditt eget nettverk, andre kommer ikke dit",
+      "offline": "Adressen fungerer ikke: {host} svarer ikke",
+      "no_net": "Ingen forbindelse til internett",
+      "gone": "Det finnes ingen fil på denne adressen (lenger)",
+      "status": "Adressen fungerer ikke, serveren svarer med {status}",
+      "too_big": "Filen er for stor (høyst 12 MB)",
+      "not_map": "Det finnes ingen passende fil på denne adressen. Er den delt med alle som har lenken?",
+      "too_many": "For mange forespørsler akkurat nå. Prøv igjen om et minutt",
+      "expired": "Dette kartet deles ikke lenger",
+      "hidden": "Kartet kan ikke nås akkurat nå. Prøv igjen senere",
+      "locked_in": "Filen kan ikke lastes fra {host}, den er bare tilgjengelig der etter åpning i nettleseren"
+    }
   }
 }

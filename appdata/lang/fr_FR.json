@@ -5963,5 +5963,23 @@
       "only_recorded": "Cela ne marche qu'avec les parcours enregistrés",
       "unknown": "« {what} » n'existe pas"
     }
+  },
+  "fetch": {
+    "error": {
+      "address": "Cette adresse n’est pas valide",
+      "https": "L’adresse doit commencer par https://",
+      "not_found_server": "Le serveur {host} n’existe pas",
+      "private": "{host} n’est accessible que sur ton réseau, les autres ne peuvent pas l’atteindre",
+      "offline": "Cette adresse ne fonctionne pas : {host} ne répond pas",
+      "no_net": "Pas de connexion à Internet",
+      "gone": "Il n’y a pas (ou plus) de fichier à cette adresse",
+      "status": "Cette adresse ne fonctionne pas, le serveur répond {status}",
+      "too_big": "Le fichier est trop volumineux (12 Mo au maximum)",
+      "not_map": "Il n’y a pas de fichier adapté à cette adresse. Est-il partagé avec tous ceux qui ont le lien ?",
+      "too_many": "Trop de demandes en ce moment. Réessaie dans une minute",
+      "expired": "Cette carte n’est plus partagée",
+      "hidden": "La carte n’est pas accessible pour le moment. Réessaie plus tard",
+      "locked_in": "Impossible de charger le fichier depuis {host}, il n’y est disponible qu’après ouverture dans le navigateur"
+    }
   }
 }

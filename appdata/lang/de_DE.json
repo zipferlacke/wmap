@@ -5860,5 +5860,23 @@
       "only_recorded": "Das geht nur mit aufgezeichneten Touren",
       "unknown": "„{what}“ gibt es nicht"
     }
+  },
+  "fetch": {
+    "error": {
+      "address": "Das ist keine gültige Adresse",
+      "https": "Die Adresse muss mit https:// beginnen",
+      "not_found_server": "Den Server {host} gibt es nicht",
+      "private": "{host} ist nur im eigenen Netz zu erreichen, andere kommen da nicht hin",
+      "offline": "Diese Adresse funktioniert nicht: {host} antwortet nicht",
+      "no_net": "Keine Verbindung zum Internet",
+      "gone": "Unter dieser Adresse gibt es keine Datei (mehr)",
+      "status": "Diese Adresse funktioniert nicht, der Server antwortet mit {status}",
+      "too_big": "Die Datei ist zu groß (höchstens 12 MB)",
+      "not_map": "Unter dieser Adresse liegt keine passende Datei. Ist sie für alle mit dem Link freigegeben?",
+      "too_many": "Gerade zu viele Abrufe. Versuch es in einer Minute noch einmal",
+      "expired": "Diese Karte wird nicht mehr geteilt",
+      "hidden": "Die Karte ist gerade nicht erreichbar. Versuch es später noch einmal",
+      "locked_in": "Von {host} lässt sich die Datei nicht laden, sie ist dort nur nach dem Öffnen im Browser zu haben"
+    }
   }
 }
