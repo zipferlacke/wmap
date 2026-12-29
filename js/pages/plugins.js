@@ -23,8 +23,12 @@ import { konto, ensureLogin } from '../services/konto.js';
 import { local } from '../data/store.js';
 import { theme } from '../core/theme.js';
 import { layers, newLayer, rasterLayer } from '../map/layers.js';
+import { readMap } from '../data/own-map.js';
 import { extensions } from '../map/extensions.js';
 import { sourceUrl, fetchExtension, approve, take, checkUpdate, rightsHtml, badText } from '../extensions/manage.js';
+import { paintSharedMaps, isShared } from './shared-maps.js';
+import { getFile, fileUrl, provider } from '../services/fetch.js';
+import { linkNote, createShare, shareUrl, readShare, openShare } from '../data/map-share.js';
 import { addOwnSource, addOwnFiles } from '../ui/own-source.js';
 import { pluginFolders, folderMode } from '../data/plugin-folders.js';
 import { ask, toast } from '../ui/dialogs.js';
@@ -60,6 +64,7 @@ const BUILTIN = [
 let filter = new URLSearchParams(location.search).get('f') || 'all';
 let query = '';
 let items = [];
+let sharedMaps = [];                 // „Mit mir geteilt“: eigener Abschnitt unter „Eigene“
 let serverError = '';
 
 /* ── Daten zusammentragen ─────────────────────────────────────────────────── */
@@ -71,6 +76,7 @@ async function load() {
   try { server = await api(['plugins', 'list']); } catch (err) { serverError = err.message; }
   const state = local.get('wmap.layers', {});
 
+  sharedMaps = own.filter(isShared);
   const look = looks.active(), mineLooks = looks.own();
   const lookItem = (l, more = {}) => ({ id: `t${l.id}`, kind: 'theme', icon: 'palette', name: lookName(l), operator: l.by, look: l, active: look === l.id, ...more });
   items = [
@@ -107,11 +113,11 @@ async function load() {
       id: `x${x.id}`, kind: 'extension', icon: 'bolt', name: x.name, operator: x.operator || t('plugins.source.self'), type: t('plugins.type.script'),
       description: x.description || (x.folder ? t('plugins.source.ext_folder', { path: x.path }) : t('plugins.source.ext_url')), url: x.url, ext: x, active: !!x.active, localOnly: true,
     })),
-    ...own.filter((l) => !['plugin', 'preset'].includes(l.source?.kind)).map((l) => ({
+    ...own.filter((l) => !['plugin', 'preset'].includes(l.source?.kind) && !isShared(l)).map((l) => ({
       id: `l${l.id}`, kind: 'own', icon: l.raster ? 'grid_on' : 'scatter_plot', name: l.name,
-      operator: l.operator || (l.source?.kind === 'url' ? new URL(l.source.url).hostname : l.source?.folder ? t('plugins.source.plugin_folder') : l.source?.path ? t('plugins.source.folder') : t('plugins.source.file')),
+      operator: l.operator || (l.source?.kind === 'own' ? t('own_map.page') : l.source?.kind === 'url' ? new URL(l.source.url).hostname : l.source?.folder ? t('plugins.source.plugin_folder') : l.source?.path ? t('plugins.source.folder') : t('plugins.source.file')),
       type: l.raster ? (l.raster.auth ? t('plugins.type.raster_private') : t('plugins.type.raster')) : t('plugins.type.objects', { count: (l.count ?? 0).toLocaleString(locale) }),
-      description: l.description || (l.source?.path ? t('plugins.source.file_path', { path: l.source.path }) : l.source?.url ?? ''), attribution: l.attribution, layer: l, active: !!(l.onMain && l.visible),
+      description: linkNote(l) || l.description || (l.source?.path ? t('plugins.source.file_path', { path: l.source.path }) : l.source?.url ?? ''), attribution: l.attribution, layer: l, active: !!(l.onMain && l.visible),
     })),
   ];
 }
@@ -126,14 +132,16 @@ function visible() {
 
 function paintFilter() {
   $('.plug-filter').innerHTML = FILTERS.map(([k, icon, label]) => {
-    const n = k === 'all' ? items.length : k === 'active' ? items.filter((i) => i.active).length : items.filter((i) => i.kind === k).length;
+    const n = k === 'all' ? items.length : k === 'active' ? items.filter((i) => i.active).length : items.filter((i) => i.kind === k).length + (k === 'own' ? sharedMaps.length : 0);
     return `<button type="button" class="chip" data-f="${k}" aria-pressed="${k === filter}"><span class="msr">${icon}</span>${label} <small>${n}</small></button>`;
   }).join('');
 }
 
 function paintGrid() {
   paintFilter();
+  const shared = filter === 'own' && !query;
   const list = visible();
+  paintSharedMaps($('.plug-shared'), shared ? sharedMaps : [], async () => { await load(); paintGrid(); });
   $('.plug-grid').innerHTML = list.length ? list.map((i) => `
     <button type="button" class="plug-card${i.active ? ' active' : ''}" data-id="${esc(i.id)}">
       ${i.look ? thumb(i.look) : `<span class="msr plug-icon kind-${i.kind}">${i.icon}</span>`}
@@ -144,7 +152,7 @@ function paintGrid() {
       </span>
       ${i.active ? `<span class="plug-badge"><span class="msr">check</span> ${t('plugins.filter.active')}</span>` : ''}
     </button>`).join('')
-    : `<p class="muted plug-empty">${filter === 'own' ? t('plugins.list.empty_own')
+    : shared && sharedMaps.length ? '' : `<p class="muted plug-empty">${filter === 'own' ? t('plugins.list.empty_own')
       : filter === 'active' ? t('plugins.list.empty_active') : t('plugins.list.empty')}</p>`;
   if (serverError && filter !== 'own') $('.plug-grid').insertAdjacentHTML('beforeend', `<p class="muted">${t('plugins.list.server_error', { error: esc(serverError) })}</p>`);
 }
@@ -157,7 +165,7 @@ function showDetail(id, { push = true } = {}) {
   if (push) history.pushState({ id }, '', `?id=${encodeURIComponent(id)}`);
   document.title = t('plugins.detail.page_title', { name: i.name });
   $('.plug-grid').hidden = true;
-
+  $('.plug-shared').hidden = true;
 
   $('.plug-filter').hidden = true;
   $('.plug-more').hidden = true;
@@ -186,7 +194,7 @@ function showDetail(id, { push = true } = {}) {
       ${i.look ? `${i.shipped ? '' : `<button type="button" class="button" data-act="look-share"><span class="msr">share</span> ${t('share.button')}</button>`}
         <button type="button" class="button" data-act="look-edit"><span class="msr">${i.localOnly ? 'edit' : 'content_copy'}</span> ${i.localOnly ? t('plugins.look.edit') : t('plugins.look.copy')}</button>
         ${i.localOnly ? `<button type="button" class="button" data-act="look-offer"><span class="msr">publish</span> ${t('plugins.look.offer')}</button>` : ''}` : ''}
-      ${i.kind === 'own' ? `<a class="button" href="./ebenen.html"><span class="msr">map</span> ${t('plugins.detail.on_map')}</a>` : ''}
+      ${i.kind === 'own' ? `<a class="button" href="${i.layer.raster ? './ebenen.html' : `./karte.html?id=${encodeURIComponent(i.layer.id)}&zurueck=eigene`}"><span class="msr">map</span> ${t('plugins.detail.on_map')}</a>` : ''}
       ${i.kind === 'extension' && x?.url && x.code ? `<button type="button" class="button" data-act="ext-check"><span class="msr">update</span> ${t('extensions.check')}</button>` : ''}
       ${i.server && !i.mine ? `<a class="button" href="${esc(reportMail(i))}"><span class="msr">flag</span> ${t('extensions.report')}</a>` : ''}
       ${i.kind === 'own' || i.localOnly || i.mine ? `<button type="button" class="button" data-act="delete"><span class="msr">delete</span> ${t('common.delete')}</button>` : ''}
@@ -304,7 +312,7 @@ async function installLayer(i) {
     if (p.source_type === 'raster') l = rasterLayer({ name: p.name, tiles: p.source_url, attribution: p.attribution, source });
     else {
       const text = p.source_type === 'stored' ? JSON.stringify(await api(['plugins', 'data'], { id: p.id }))
-        : await fetch(p.source_url).then((r) => { if (!r.ok) throw new Error(t('plugins.error.status', { status: r.status })); return r.text(); });
+        : new TextDecoder().decode((await (readShare(p.source_url) ? openShare(readShare(p.source_url)) : getFile(p.source_url))).bytes);
       l = newLayer(text, { name: p.name, source, index: Date.now() % 8 });
     }
     l.onMain = true;
@@ -358,7 +366,7 @@ function editLook(i = null) {
   history.pushState(null, '', '?f=theme');
   document.title = t('plugins.page_title');
   $('.plug-plus').hidden = true;
-  for (const s of ['.plug-grid', '.plug-filter', '.plug-more']) $(s).hidden = true;
+  for (const s of ['.plug-grid', '.plug-shared', '.plug-filter', '.plug-more']) $(s).hidden = true;
   const box = $('.plug-detail');
   box.hidden = false;
   window.scrollTo({ top: 0 });
@@ -421,6 +429,18 @@ async function offer() {
       if (!v.source_url) throw new Error(t('plugins.script.bad_url'));
       const x = await fetchExtension(v.source_url);
       if (x.bad) throw new Error(badText(x.bad));
+    }
+    // Unbekannter Server: Der Katalog ist für alle zu sehen
+    if (v.source_type !== 'stored' && /^https:/.test(v.source_url) && !provider(v.source_url.replace(/\{[^}]*\}/g, '0'))) {
+      const host = new URL(v.source_url.replace(/\{[^}]*\}/g, '0')).hostname, geo = v.source_type === 'geojson';
+      const how = await ask({ icon: 'shield', title: t('own_map.share.hide.title'), text: t(geo ? 'plugins.offer.address.file' : 'plugins.offer.address.other', { host }), className: 'stacked',
+        buttons: [...(geo ? [{ value: 'hide', label: t('own_map.share.hide.yes'), primary: true }] : []), { value: 'show', label: t('own_map.share.hide.no') }, { value: 'no', label: t('common.cancel') }] });
+      if (!['hide', 'show'].includes(how)) return;
+      if (how === 'hide') {
+        const s = await createShare('ziel', fileUrl(v.source_url), { days: 365, renew: true });
+        local.set('wmap.catalogShares', [...(local.get('wmap.catalogShares', []) ?? []), s]);
+        v.source_url = shareUrl(s);
+      }
     }
     const r = await api(['plugins', 'save'], v);
     toast(r.status === 'public' ? t('plugins.offer.published') : t('plugins.offer.private'));
@@ -491,6 +511,14 @@ document.addEventListener('change', async (e) => {
     if (l) { addLook(l); return; }
   }
   const r = await addOwnFiles(files, { index: items.length });
+  // KML, KMZ und CSV werden zu eigenen Karten
+  for (const f of files.filter((x) => /\.(km[lz]|csv)$/i.test(x.name))) {
+    try {
+      const l = await readMap(new Uint8Array(await f.arrayBuffer()), { file: f.name, source: { kind: 'own' } });
+      await layers.put(l);
+      r.added.push(l);
+    } catch { r.failed.push(f.name); }
+  }
   loaded(r);
 });
 
@@ -499,7 +527,7 @@ async function add() {
   const row = (v, icon, key) => `<button type="button" data-pick="${v}"><span class="msr">${icon}</span><span><strong>${t(`plugins.choose.${key}.title`)}</strong><small>${t(`plugins.choose.${key}.text`)}</small></span><span class="msr">chevron_right</span></button>`;
   const v = await ask({
     icon: 'add_circle', title: t('plugins.add.title'), className: 'plug-choose',
-    html: `<h3>${t('plugins.choose.make')}</h3><div class="own-ways">${row('look', 'palette', 'look')}</div>
+    html: `<h3>${t('plugins.choose.make')}</h3><div class="own-ways">${row('map', 'add_location_alt', 'map')}${row('look', 'palette', 'look')}</div>
       <h3>${t('plugins.choose.load')}</h3><div class="own-ways">${row('files', 'upload_file', 'file')}${row('address', 'link', 'address')}${row('folder', 'folder', 'folder')}${row('cloud', 'cloud', 'cloud')}</div>
       <h3>${t('plugins.choose.publish')}</h3><div class="own-ways">${row('offer', 'publish', 'offer')}</div>`,
     buttons: [{ value: 'no', label: t('common.close') }],
@@ -512,6 +540,7 @@ async function add() {
       done(pick);
     }),
   });
+  if (v === 'map') location.href = './karte.html?neu&zurueck=eigene';
   if (v === 'look') editLook();
   if (v === 'offer') offer();
   if (v === 'cloud') addCloudFolder();

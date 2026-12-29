@@ -8,6 +8,8 @@
  *          source: { kind: 'file'|'url'|'plugin'|'preset', url, operator, updated, pluginId, presetId },
  *          count, bbox, created }
  *
+ * Eigene Karten (data/own-map.js): `styled` – Farbe und Symbol je Objekt aus den Eigenschaften, `overlay` Kartenbilder darunter
+ *
  * Rasterkacheln (Plugins wie geologische Karten): statt data ein
  *          raster: { tiles: 'https://…/{z}/{x}/{y}.png' oder WMS mit {bbox-epsg-3857},
  *                    attribution, auth: 'Basic …' (private Quelle, nur auf diesem Gerät),
@@ -98,7 +100,7 @@ export function newLayer(text, { name, source, index = 0 }) {
 
 /* ── Auf die Karte ────────────────────────────────────────────────────────── */
 
-const ids = (id) => ({ src: `own-${id}`, fill: `own-${id}-fill`, line: `own-${id}-line`, point: `own-${id}-point`, raster: `own-${id}-raster` });
+const ids = (id) => ({ src: `own-${id}`, under: `own-${id}-under`, fill: `own-${id}-fill`, line: `own-${id}-line`, point: `own-${id}-point`, raster: `own-${id}-raster` });
 
 /** Rasterkacheln als Ebene (z. B. geologische Karte eines Anbieters) */
 export function rasterLayer({ name, tiles, attribution = '', source, auth = null, minzoom = null, maxzoom = null }) {
@@ -113,14 +115,15 @@ export function rasterLayer({ name, tiles, attribution = '', source, auth = null
 /** Farbe der Objekte: fest oder nach Messwert. → [Ausdruck, Legende] */
 export function colorExpr(layer) {
   if (layer.raster) return [layer.color, null];
+  const own = layer.styled ? ['coalesce', ['get', 'color'], layer.color] : layer.color;
   const prop = layer.colorBy && numericProps(layer.data).find((p) => p.key === layer.colorBy);
-  if (!prop) return [layer.color, null];
+  if (!prop) return [own, null];
   const stops = RAMP.flatMap((c, i) => [prop.min + ((prop.max - prop.min) * i) / (RAMP.length - 1), c]);
   return [['case', ['has', prop.key], ['interpolate', ['linear'], ['to-number', ['get', prop.key]], ...stops], '#9aa0a6'], prop];
 }
 
 export function showLayer(map, layer, { before } = {}) {
-  const { src, fill, line, point, raster } = ids(layer.id);
+  const { src, under, fill, line, point, raster } = ids(layer.id);
   hideLayer(map, layer.id);
   if (!layer.visible) return;
   if (layer.raster) {
@@ -138,7 +141,12 @@ export function showLayer(map, layer, { before } = {}) {
     }, before);
     return;
   }
-  const [color] = colorExpr(layer);
+  if (layer.overlay) {
+    const { tiles, attribution } = layer.overlay;
+    map.addSource(under, { type: 'raster', tiles: [tiles.replace('{-y}', '{y}')], scheme: tiles.includes('{-y}') ? 'tms' : 'xyz', tileSize: tiles.includes('{bbox-epsg-3857}') ? 512 : 256, attribution: attribution ? esc(attribution) : undefined });
+    map.addLayer({ id: under, type: 'raster', source: under, paint: { 'raster-opacity': 0.7 * (layer.opacity ?? 1) } }, before);
+  }
+  const [color, byValue] = colorExpr(layer);
   const o = layer.opacity ?? 1;
   map.addSource(src, { type: 'geojson', data: layer.data, promoteId: undefined });
   const geom = (types) => ['in', ['geometry-type'], ['literal', types]];
@@ -147,6 +155,15 @@ export function showLayer(map, layer, { before } = {}) {
   map.addLayer({ id: line, type: 'line', source: src, filter: geom(['LineString', 'MultiLineString', 'Polygon', 'MultiPolygon']),
     layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: { 'line-color': color, 'line-opacity': o, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 16, 4] } }, before);
+  if (layer.styled && !byValue) {
+    map.addLayer({ id: point, type: 'symbol', source: src, filter: geom(['Point']),
+      layout: {
+        'icon-image': ['concat', 'own:', ['get', 'icon'], ':', ['get', 'color']], 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.55, 15, 0.9],
+        'text-field': ['step', ['zoom'], '', 14, ['get', 'name']], 'text-font': ['Noto Sans Bold'], 'text-size': 11, 'text-anchor': 'top', 'text-offset': [0, 0.1], 'text-optional': true, 'text-max-width': 9,
+      },
+      paint: { 'icon-opacity': o, 'text-opacity': o, 'text-color': '#1c1f24', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 } }, before);
+    return;
+  }
   map.addLayer({ id: point, type: 'circle', source: src, filter: geom(['Point', 'MultiPoint']),
     paint: {
       'circle-color': color,
@@ -163,9 +180,9 @@ const prefixOf = (tiles) => tiles.split(/[{?]/)[0];
 export const basicAuth = (user, pass) => `Basic ${btoa(unescape(encodeURIComponent(`${user}:${pass}`)))}`;
 
 export function hideLayer(map, id) {
-  const { src, fill, line, point, raster } = ids(id);
-  for (const l of [fill, line, point, raster]) if (map.getLayer(l)) map.removeLayer(l);
-  if (map.getSource(src)) map.removeSource(src);
+  const { src, under, fill, line, point, raster } = ids(id);
+  for (const l of [under, fill, line, point, raster]) if (map.getLayer(l)) map.removeLayer(l);
+  for (const s of [src, under]) if (map.getSource(s)) map.removeSource(s);
 }
 
 /** Alle Kartenebenen einer eigenen Ebene – für Klicks. */
@@ -180,4 +197,17 @@ export function propertyTable(props = {}) {
     const link = /^https?:\/\//.test(val) ? `<a href="${esc(val)}" target="_blank" rel="noopener">${esc(val)}</a>` : esc(val);
     return `<tr><th>${esc(k)}</th><td>${link}</td></tr>`;
   }).join('')}</table>`;
+}
+
+/** Text mit anklickbaren Adressen (auch ohne https davor: „kita-linde.de/preise“) */
+export const linked = (text) => esc(text).replace(/(^|[\s(])((?:https?:\/\/|www\.)[^\s<]+|[a-z0-9][a-z0-9.-]*\.(?:de|com|org|net|eu|at|ch|info|dk|no|se|pl|fr|app|io)(?:\/[^\s<]*)?)(?=$|[\s)])/gi, (all, before, u) => {
+  const end = u.match(/[.,;:!?]+$/)?.[0] ?? '', url = u.slice(0, u.length - end.length);
+  return `${before}<a href="${/^https?:/i.test(url) ? url : `https://${url}`}" target="_blank" rel="noopener nofollow">${url}</a>${end}`;
+});
+
+/** Angetipptes Objekt einer eigenen Karte: Text, Knopf mit dem Link, weitere Werte (Name steht im Titel) */
+export function styledInfo({ text, url, url_text: label, name, icon, color, ...rest }) {
+  return `${text ? `<p class="own-text">${linked(text)}</p>` : ''}
+    ${/^https?:\/\//.test(url ?? '') ? `<a class="button primary own-link" href="${esc(url)}" target="_blank" rel="noopener nofollow"><span class="msr">open_in_new</span> ${esc(label || new URL(url).hostname.replace(/^www\./, ''))}</a>` : ''}
+    ${Object.keys(rest).length ? propertyTable(rest) : ''}`;
 }

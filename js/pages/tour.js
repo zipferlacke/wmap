@@ -1115,14 +1115,14 @@ async function shareTour() {
   if (!how) return;
   const code = await encodeShare({ ...tour, name });
   if (how === 'view') {
-    share({ title: t('tour.share.title'), text: t('tour.share.message', { name }), url: `${pageUrl('tour.html')}#t=${code}`, short: () => shortLink('tour', code) }, toast);
+    share({ title: t('tour.share.title'), text: t('tour.share.message', { name }), url: `${pageUrl('tour.html')}#t=${code}`, short: () => shortLink('tour', code, { name, from: tour.id ?? null }) }, toast);
     return;
   }
   // Abgelaufen: ein neuer Link
   if (!live) {
     const me = await myName();
     try {
-      const { collab } = await collabLink(code, me);
+      const { collab } = await collabLink(code, me, { name, from: tour.id ?? null });
       tour.collab = collab;
       lastCollabCode = await normCode(code);
       await save();

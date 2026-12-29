@@ -5,10 +5,11 @@
  * Adresse und bleibt samt Kennung (hash) hier. Einmal am Tag sieht WMap nach einer neuen. Will die nicht mehr als
  * die alte, wird sie übernommen; will sie mehr, wartet sie (`pending`), bis der Nutzer zustimmt.
  *
- * Adressen: eine wmap-plugin.json, eine .js-Datei (ohne Rechte) oder ein GitHub-Projekt – alles direkt vom
- * Anbieter, nichts läuft über den WMap-Server.
+ * Adressen: eine wmap-plugin.json, eine .js-Datei (ohne Rechte) oder ein GitHub-Projekt. Über den WMap-Server geht es
+ * nur, wenn der Browser die Datei nicht selbst lesen darf (services/fetch.js).
  */
 import { ask } from '../ui/dialogs.js';
+import { getFile } from '../services/fetch.js';
 import { esc } from '../core/geo.js';
 import { t } from '../core/i18n.js';
 import { extensions } from '../map/extensions.js';
@@ -35,12 +36,9 @@ export function sourceUrl(typed) {
 }
 
 async function get(url) {
-  let r;
-  try { r = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' }); } catch { throw new Error(t('plugins.error.unreachable')); }
-  if (!r.ok) throw new Error(t('plugins.error.status', { status: r.status }));
-  const text = await r.text();
-  if (text.length > MAX_CODE) throw new Error(t('extensions.error.too_big'));
-  return text;
+  const { bytes } = await getFile(url, { what: 'ext' });
+  if (bytes.length > MAX_CODE) throw new Error(t('extensions.error.too_big'));
+  return new TextDecoder().decode(bytes);
 }
 /** → { name, description, operator, version, rights, bad, code, hash } */
 export async function fetchExtension(url) {

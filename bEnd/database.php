@@ -146,6 +146,36 @@ class DB_Helper{
             "CREATE INDEX IF NOT EXISTS SharesCreated ON Shares (created)",
 
             // ===================================
+            // MapShares – geteilte Karten (api_maps.php), verschlüsselt: kind „ziel“ (nur die Adresse) oder „karte“
+            // token (Hash, für den Ersteller) - days (Laufzeit) - renew (jeder Aufruf verlängert) - expires, last (zuletzt
+            // geöffnet), doomed (vorgemerkt zum Löschen, wenn der Platz knapp ist): Sekunden - who (Fingerabdruck, nur für die Grenze je Tag)
+            // MapViews – Aufrufe je Tag, drei Monate lang; auch für geteilte Touren (Shares)
+            // ===================================
+            "CREATE TABLE IF NOT EXISTS MapShares (
+                id                  TEXT        PRIMARY KEY,
+                kind                TEXT        NOT NULL,
+                code                TEXT        NOT NULL,
+                size                INTEGER     NOT NULL,
+                token               TEXT        NOT NULL,
+                rev                 INTEGER     NOT NULL DEFAULT 1,
+                created             INTEGER     NOT NULL,
+                days                INTEGER     NOT NULL,
+                renew               INTEGER     NOT NULL DEFAULT 0,
+                expires             INTEGER     NOT NULL,
+                last                INTEGER     NOT NULL,
+                doomed              INTEGER,
+                who                 TEXT
+            )",
+            "CREATE INDEX IF NOT EXISTS MapSharesExpires ON MapShares (expires)",
+            "CREATE INDEX IF NOT EXISTS MapSharesLast ON MapShares (last, size, doomed)",
+            "CREATE TABLE IF NOT EXISTS MapViews (
+                id                  TEXT        NOT NULL,
+                day                 TEXT        NOT NULL,
+                n                   INTEGER     NOT NULL DEFAULT 0,
+                PRIMARY KEY (id, day)
+            )",
+
+            // ===================================
             // Counts – Zähler je Tag (UTC), anonym (api_stats.php count_up()):
             //   api:<teil>.<anfrage>   Aufrufe von api.php, z. B. api:tours.list
             //   proxy:<dienst>         Anfragen über proxy.php (Erfolg und Fehler stehen in ProxyCalls)
@@ -206,7 +236,7 @@ class DB_Helper{
         if($result[0] == 1)                     {return($result);}
         // Gemeinsam planen (api_share.php): Schlüssel zum Ändern, Stand, wer zuletzt und wann
         $cols = array_column($this->execSql("PRAGMA table_info(Shares)", [], "openDatabase")[1], "name");
-        foreach (["token" => "TEXT", "rev" => "INTEGER DEFAULT 1", "editor" => "TEXT", "changed" => "INTEGER"] as $col => $type) {
+        foreach (["token" => "TEXT", "rev" => "INTEGER DEFAULT 1", "editor" => "TEXT", "changed" => "INTEGER", "owner" => "TEXT"] as $col => $type) {
             if (in_array($col, $cols, true)) continue;
             $result = $this->execSql("ALTER TABLE Shares ADD COLUMN $col $type", [], "openDatabase");
             if($result[0] == 1)                     {return($result);}

@@ -79,6 +79,10 @@ function plugins($requestArray, $data){
             if ($r[0] != 0 || !count($r[1]))            return [1, "Erweiterung nicht gefunden oder privat"];
             return [0, json_decode($r[1][0]["data"], true)];
 
+        case 'mine':
+            $user = need_user();
+            return $db_helper->execSql("SELECT id, name, status, source_type, COALESCE(LENGTH(data), 0) + 200 AS size FROM Plugins WHERE user_id = ? ORDER BY name", [$user["id"]], $request);
+
         case 'delete':
             $user = need_user();
             $db_helper->execSql("DELETE FROM Plugins WHERE id = ? AND user_id = ?", [(int)($data["id"] ?? 0), $user["id"]], $request);

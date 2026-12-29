@@ -11,7 +11,8 @@
  *                                                       führt, verlässt Zurück wie gewohnt.
  *
  *   trapBack(press)  Seite ohne eigenen Verlauf mit Detailansichten (Entdecken): `press()` drückt den ←-Knopf,
- *                    der gerade gilt, und gibt true – false heißt, es gibt keinen (Zurück verlässt die Seite)
+ *                    der gerade gilt, und gibt true – false heißt, es gibt keinen (Zurück verlässt die Seite).
+ *                    `links`: Muster für Links hinter #, mit denen die Seite neu lädt
  *   [data-back]      Seiten ohne eigenen Verlauf, deren ← auf eine andere Seite führt (Offline-Karten, Eigene
  *                    Ebenen, Tourenplaner …): Zurück drückt den sichtbaren Knopf mit diesem Merkmal – dann führen
  *                    ← und die Zurück-Taste an dieselbe Stelle, nicht an die zuvor besuchte Seite
@@ -24,6 +25,7 @@ const MODAL = 'wmapModal';
 const TRAP = 'wmapTrap';
 const open = [];                       // offene modale Dialoge mit eigenem Eintrag, der oberste zuletzt
 let skip = 0;                          // so viele popstate kommen von uns (Eintrag still entfernt) – nicht weitergeben
+let link = null, first = '';           // trapBack: Muster für Links hinter #, mit denen die Seite neu lädt
 let press = null;                      // trapBack: ←-Knopf der Seite drücken
 
 /*
@@ -69,6 +71,8 @@ addEventListener('popstate', (e) => {
     if (top.dispatchEvent(new Event('cancel', { cancelable: true }))) top.close();
     return;
   }
+  // Kein Zurück, sondern ein neuer Link auf dieselbe Seite: den lädt sie selbst (hashchange)
+  if (press && !e.state && link?.test(location.hash) && location.hash !== first) return;
   if (press && !e.state?.[TRAP]) {
     e.stopImmediatePropagation();
     // Gedrückt: der Wächter kommt wieder hin. Kein Knopf: wirklich zurück (die Seite verlassen)
@@ -101,7 +105,9 @@ export function settled() {
   });
 }
 
-export function trapBack(fn) {
+export function trapBack(fn, { links = null } = {}) {
   press = fn;
+  link = links;
+  first = location.hash;
   if (!history.state?.[TRAP]) pushState({ [TRAP]: 1 }, '');
 }

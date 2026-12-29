@@ -517,10 +517,8 @@
       "loaded": "„{name}” wczytano – obiekty: {count}",
       "link": {
         "title": "GeoJSON z linku",
-        "text": "Serwer musi zezwalać na pobieranie z przeglądarki (CORS). Dane są pobierane raz i zapisywane.",
-        "load": "Wczytaj",
-        "status": "Serwer odpowiada: {status}",
-        "cors": "Nie można pobrać – może serwer nie zezwala na pobieranie z przeglądarki (CORS)"
+        "text": "Działają też linki z GitHuba, Dysku Google, Dropboksa lub Nextclouda. Dane są pobierane raz i zapisywane.",
+        "load": "Wczytaj"
       },
       "default_name": "Warstwa"
     },
@@ -938,14 +936,8 @@
     "search": "Przeszukaj rozszerzenia",
     "add": {
       "title": "Dodaj",
-      "file": "Plik GeoJSON",
-      "folder": "Dodaj folder rozszerzeń",
-      "folder_once": "Wczytaj folder",
-      "source": "Adres (także z hasłem)",
-      "script": "Funkcja przez adres",
       "offer": "Udostępnij rozszerzenie",
-      "howto": "Jak zbudować rozszerzenie",
-      "hint": "Własne warstwy zostają tylko na tym urządzeniu. „Udostępnij rozszerzenie” umieszcza warstwę lub funkcję w katalogu – prywatnie (tylko dla ciebie, na wszystkich urządzeniach) albo publicznie; wymaga to konta WMap."
+      "howto": "Jak zbudować rozszerzenie"
     },
     "filter": {
       "all": "Wszystkie",
@@ -1025,7 +1017,6 @@
       "off": "„{name}” jest wyłączona"
     },
     "error": {
-      "status": "Dostawca odpowiada: {status}",
       "unreachable": "Dostawca niedostępny (lub nie zezwala na pobieranie z przeglądarki)"
     },
     "delete": {
@@ -1035,12 +1026,7 @@
       "done": "Usunięto"
     },
     "script": {
-      "hint": "Projekt na GitHubie, plik <code>wmap-plugin.json</code> lub plik <code>.js</code>. Uruchomi się dopiero po włączeniu.",
-      "url": {
-        "title": "Adres",
-        "placeholder": "https://github.com/nazwa/projekt"
-      },
-      "add": "Dodaj",
+      "url": {},
       "bad_url": "Podaj adres https projektu na GitHubie, pliku .json lub .js"
     },
     "offer": {
@@ -1091,7 +1077,6 @@
         "many": "{n} funkcji",
         "other": "{n} funkcje"
       },
-      "once_hint": "Ta przeglądarka może wczytać folder tylko raz, nie może go zapamiętać – potrafią to aplikacja oraz Chrome i Edge. Wczytanie ponowne: po prostu wybierz ten sam folder jeszcze raz.",
       "title": "Foldery rozszerzeń",
       "reload": "Wczytaj ponownie"
     },
@@ -1119,8 +1104,6 @@
       }
     },
     "look": {
-      "new": "Własny motyw",
-      "file": "Plik motywu",
       "edit": "Edytuj",
       "copy": "Dostosuj",
       "copy_name": "{name} (moja wersja)",
@@ -1693,7 +1676,8 @@
         "too_many": "Za dużo zapytań, odczekaj minutę",
         "too_many_folders": "Folder ma ponad 400 podfolderów. Wybierz osobny tylko dla WMap.",
         "status": "Chmura odpowiada błędem ({status})",
-        "answer": "Pod tym adresem nie odpowiada chmura WebDAV"
+        "answer": "Pod tym adresem nie odpowiada chmura WebDAV",
+        "share": "WMap nie mógł utworzyć linku w twojej chmurze. Być może linki są tam wyłączone"
       }
     },
     "note_cloud": "Twoje trasy są na twoich urządzeniach i w twojej chmurze. Serwer WMap tylko je przekazuje i niczego nie zapisuje. Usunięte pliki leżą tam jeszcze 30 dni w folderze „.wmap/Papierkorb”."
@@ -2013,7 +1997,7 @@
       "time": "{from}–{to}",
       "from_health": " · z Health Connect",
       "opened": "Otwarty plik – jeszcze nie zapisany.",
-      "shared": "Udostępniony zapis – jeszcze nie zapisany.",
+      "shared": "Udostępnione nagranie, tylko do obejrzenia.",
       "name_saved": "Nazwa zapisana",
       "need_folder": "Potrzebna jest do tego trasa z folderu – jest teraz niedostępny"
     },
@@ -2083,9 +2067,7 @@
       "save_track": "Zapisz jako nagraną trasę",
       "plan_title": "Otwórz w planerze jako nową trasę – zapis dopiero tam",
       "open_plan": "Otwórz jako zaplanowaną trasę",
-      "keep": "Zapisz u mnie",
       "download_title": "Jako plik GPX lub FIT",
-      "download": "Pobierz",
       "navigate": "Nawiguj",
       "as_plan": "Otwórz jako plan",
       "share_title": "Udostępnij nagranie jako link – z czasami, tempem i na życzenie z tętnem &amp; spółką",
@@ -5851,7 +5833,12 @@
     "account": {
       "delete_failed": "Usuwanie się nie udało – nic nie zostało usunięte. Spróbuj później."
     },
-    "bad_request": "nic nie znaleziono... Nieprawidłowe żądanie"
+    "bad_request": "nic nie znaleziono... Nieprawidłowe żądanie",
+    "maps": {
+      "gone": "To nie jest już udostępniane",
+      "too_big": "Mapa jest na to za duża",
+      "no_room": "Na serwerze nie ma teraz miejsca – wybierz inny sposób"
+    }
   },
   "holidays": {
     "new_year": "Nowy Rok",
@@ -6062,6 +6049,202 @@
       "unknown": "„{what}” nie istnieje"
     }
   },
+  "own_map": {
+    "page": "Własna mapa",
+    "page_title": "Własna mapa – WMap",
+    "panel_label": "Mapa",
+    "new": "Utwórz własną mapę",
+    "default_name": "Moja mapa",
+    "open": "Otwórz",
+    "open_in": "Otwórz w WMap",
+    "open_share": "Zobacz i udostępnij",
+    "add": "Dodaj punkt",
+    "new_point": "Nowy punkt",
+    "tap_map": "Dotknij mapy w miejscu punktu",
+    "edit": "Edytuj",
+    "rename": "Nazwa i opis",
+    "empty": "Nie ma jeszcze punktów.",
+    "more": "i jeszcze {n} na mapie",
+    "unnamed": "Bez nazwy",
+    "live": "Pochodzi z {host} i jest zawsze aktualna.",
+    "keep": "Zachowaj",
+    "kept": "Jest teraz wśród twoich warstw",
+    "route": "Trasa",
+    "remember": "Zapisz",
+    "remembered": "Zapisano miejsce",
+    "forgotten": "Już nie zapisane",
+    "bad_url": "Link nie jest prawidłowym adresem",
+    "copy_failed": "Nie udało się skopiować",
+    "form": {
+      "name": "Tytuł",
+      "text": "Opis",
+      "button": "Przycisk",
+      "button_hint": "np. menu",
+      "url": "Link do niego",
+      "icon": "Symbol",
+      "color": "Kolor",
+      "any_color": "Inny kolor",
+      "map_name": "Nazwa mapy",
+      "note": "Opis (opcjonalnie)"
+    },
+    "icon": {
+      "title": "Symbol",
+      "all": "Wszystkie",
+      "last": "Ostatnie",
+      "search": "Szukaj, np. ciasto",
+      "none": "Nic nie znaleziono. Każdy symbol ma też nazwę angielską.",
+      "more": "Jest ich więcej. Wpisz dokładniej."
+    },
+    "move": {
+      "button": "Przesuń",
+      "hint": "Przesuwaj mapę, aż punkt będzie we właściwym miejscu.",
+      "here": "Tutaj"
+    },
+    "remove": {
+      "title": "Usunąć „{name}”?",
+      "text": "Mapa zniknie z tego urządzenia. Udostępnione już linki nadal działają."
+    },
+    "share": {
+      "button": "Udostępnij",
+      "title": "Udostępnij „{name}”",
+      "link": {
+        "title": "Link / kod QR",
+        "live": "Zawsze pokazuje najnowszą wersję.",
+        "too_long": "Link jest za długi na kod QR. Użyj stałego linku.",
+        "copy": "Kopiuj",
+        "copied": "Skopiowano link",
+        "save_qr": "Zapisz kod QR"
+      },
+      "url": {
+        "checking": "Sprawdzam …",
+        "found": "Znaleziono, punktów: {n}",
+        "later": "Po zmianie wyślij plik ponownie i zastąp stary. Link i kod QR się nie zmieniają."
+      },
+      "embed": {
+        "title": "Umieść na stronie",
+        "text": "Ta mapa jako część twojej strony.",
+        "how": "Wklej kod na stronie w miejscu, gdzie ma być mapa.",
+        "copy": "Kopiuj kod",
+        "copied": "Skopiowano kod",
+        "inside": "Wklej kod na swojej stronie tam, gdzie ma być mapa. Punkty są zapisane w nim, możesz je też zmieniać na stronie.",
+        "address": "Gdy strona jest w sieci, możesz wpisać jej adres w „Stały link”. WMap odczyta wtedy punkty prosto z twojej strony."
+      },
+      "file": {
+        "geojson": "Do QGIS, geojson.io, GitHuba i chmury.",
+        "kml": "Do Google My Maps i Google Earth.",
+        "title": "Pobierz plik",
+        "text": "GeoJSON lub KML.",
+        "go": "Pobierz"
+      },
+      "cloud": {
+        "busy": "Tworzę link …",
+        "failed": "Mapy nie ma jeszcze w chmurze. Dodaj co najmniej jeden punkt i zsynchronizuj ponownie."
+      },
+      "copy": {},
+      "hide": {
+        "title": "Czy ten serwer stoi u ciebie w domu?",
+        "yes": "Ukryj adres",
+        "no": "Pokaż adres",
+        "inside": "Sam plik zawiera adres twojego serwera. Usuń go i spróbuj ponownie."
+      },
+      "overlay": {
+        "title": "Dołączyć obrazy tła?",
+        "text": "Obrazy pod twoją mapą pochodzą z {host}. Jeśli je dołączysz, wszyscy zobaczą ten adres. Jeśli serwer stoi u ciebie w domu, lepiej je pominąć.",
+        "without": "Udostępnij bez obrazów tła",
+        "with": "Udostępnij z obrazami tła"
+      },
+      "valid": "Ważny",
+      "days": "{n} dni",
+      "year": "1 rok",
+      "renew": "Przedłuża się, gdy ktoś go używa",
+      "once": {
+        "title": "Link jednorazowy / kod QR",
+        "text": "Pokazuje mapę taką, jaka jest teraz. Późniejsze zmiany nie docierają."
+      },
+      "forever": {
+        "title": "Stały link / kod QR",
+        "text": "Zawsze pokazuje twoją najnowszą wersję.",
+        "where": "Mapa znajduje się tutaj",
+        "none": "Nie ma jej jeszcze nigdzie? Pobierz plik i umieść go w swojej chmurze, na GitHubie lub na stronie. Wystarczy link udostępniania.",
+        "cloud": "Z twojego Nextclouda, folder „Karten”. WMap utworzył tam link tylko do tego pliku, tylko do odczytu, i sam zapisuje tam zmiany.",
+        "show": "Pokaż link / kod QR"
+      },
+      "protect": {
+        "title": "Chroń swój NAS",
+        "text": "Ukryj adres. WMap nie wie, czy ten serwer stoi u ciebie w domu.",
+        "renews": "Link jest ważny do {date}. Każde otwarcie go przedłuża.",
+        "ends": "Link wygasa {date}. W każdej chwili przedłużysz go w mapie.",
+        "open": "Każdy, kto ma link, widzi adres {host}. Za to link nie wygasa."
+      },
+      "park": {
+        "title": "Nie masz własnego miejsca?",
+        "text": "Rozwiń i umieść ją bezpośrednio w WMap",
+        "how": "Mapa jest zaszyfrowana w WMap, odczyta ją tylko ten, kto ma link. Zmiany docierają do wszystkich.",
+        "warn": "Miejsce jest ograniczone, twoja mapa zajmuje {size}. Jeśli możesz, użyj własnej chmury. Link jest ważny 30 dni. WMap liczy otwarcia przez trzy miesiące, nie przez kogo. Liczbę zobaczysz w swojej mapie.",
+        "go": "Umieść w WMap",
+        "there": "Już jest w WMap: pokaż link"
+      },
+      "fair": {
+        "title": "Czy zmieści się gdzie indziej?",
+        "big": "Ta mapa jest dość duża.",
+        "why": "Miejsce jest dla wszystkich. Umieść plik na Dysku Google, w Dropboksie lub w swojej chmurze i wpisz link u góry. Tam link też nie wygasa.",
+        "move": "Pobierz plik i przenieś",
+        "stay": "Mimo to umieść w WMap",
+        "many": {
+          "one": "Twoje mapy w WMap: {n}.",
+          "other": "Twoje mapy w WMap: {n}."
+        }
+      },
+      "links": {
+        "title": "Dołączyć prywatne adresy?",
+        "text": "Te linki prowadzą zapewne do serwera u ciebie w domu. Zobaczy je każdy, kto dostanie mapę. Dotknij linku, aby go zmienić.",
+        "note": "Opis mapy",
+        "open": "Otwórz link",
+        "without": "Udostępnij bez tych linków",
+        "with": "Udostępnij z linkami"
+      }
+    },
+    "error": {
+      "unreadable": "Nie można odczytać pliku. Działają GeoJSON, KML, KMZ i CSV.",
+      "csv": "W tabeli brakuje kolumn szerokości i długości (lat, lon)",
+      "too_big": "Mapa jest za duża (najwyżej 12 MB)",
+      "not_here": "Tej mapy nie ma na tym urządzeniu",
+      "bad_link": "Link jest niekompletny. Poproś o ponowne wysłanie."
+    },
+    "shared": {
+      "gone": "Link wygasł. Mapa zostaje na tym urządzeniu.",
+      "until": "Udostępniona do {date}, zawsze aktualna.",
+      "fresh": "Udostępniona tobie, zawsze aktualna.",
+      "over": "Ta mapa nie jest już udostępniana. Poproś o nowy link."
+    },
+    "mine": {
+      "until": "Udostępniona do {date}",
+      "over": "Już nieudostępniana",
+      "dirty": "Ostatnia zmiana nie dotarła jeszcze do innych",
+      "copy": "Zmiany docierają do wszystkich",
+      "hidden": "Pochodzi z {host}. Tylko ty to widzisz",
+      "doomed": "Na serwerze brakuje miejsca, a tę mapę mało kto otwiera. Bez przedłużenia link zniknie {date}.",
+      "since": "Utworzono {date}",
+      "link": "Link",
+      "longer": "Przedłuż",
+      "auto": "Przedłużaj automatycznie",
+      "end": "Zakończ",
+      "forget": "Ukryj",
+      "end_title": "Zakończyć udostępnianie?",
+      "end_text": "Link i kod QR przestaną działać. Kto już otworzył mapę, zachowa ostatnią wersję.",
+      "views": {
+        "one": "Otwarcia w ciągu trzech miesięcy: {n}",
+        "other": "Otwarcia w ciągu trzech miesięcy: {n}"
+      },
+      "ends": "Link wygasa {date}",
+      "renews": "Link ważny do {date}, przedłuża się przy użyciu"
+    },
+    "layer": {
+      "over": "Link wygasł, zostaje na tym urządzeniu",
+      "until": "Link wygasa {date}",
+      "renew": "Link ważny do {date}, przedłuża się przy użyciu"
+    }
+  },
   "fetch": {
     "error": {
       "address": "To nie jest prawidłowy adres",
@@ -6078,6 +6261,81 @@
       "expired": "Ta mapa nie jest już udostępniana",
       "hidden": "Mapa jest teraz niedostępna. Spróbuj później",
       "locked_in": "Nie można pobrać pliku z {host}, jest tam dostępny dopiero po otwarciu w przeglądarce"
+    }
+  },
+  "shared_maps": {
+    "title": "Udostępnione mi",
+    "over": "Wygasła, zostaje na tym urządzeniu",
+    "until": "Do {date}",
+    "fresh": "Zawsze aktualna",
+    "from": "{host}, zawsze aktualna",
+    "link": "Z linku",
+    "today": "otwarta dzisiaj",
+    "opened": "ostatnio otwarta {date}",
+    "eye": "Pokaż na głównej mapie",
+    "drop": "Znika tylko z tego urządzenia, nie u innych.",
+    "tidy": {
+      "title": "Posprzątać?",
+      "question": "Czy jeszcze ich potrzebujesz?",
+      "go": "Usuń zaznaczone",
+      "text": {
+        "one": "Karty nieotwierane od 2 miesięcy: {n}",
+        "other": "Karty nieotwierane od 2 miesięcy: {n}"
+      },
+      "done": {
+        "one": "Usunięte mapy: {n}",
+        "other": "Usunięte mapy: {n}"
+      }
+    },
+    "mine": {
+      "protected": "Adres chroniony",
+      "open": "Otwórz link"
+    }
+  },
+  "geteilt": {
+    "page_title": "Udostępnione przeze mnie – WMap",
+    "title": "Udostępnione przeze mnie",
+    "tile": "Mapy, trasy i nagrania widoczne dla innych",
+    "note": "Linków, które same zawierają wszystko, tu nie ma: nie zajmują miejsca w WMap i nie da się ich cofnąć. Nazwy i adresy zna tylko to urządzenie. To, co udostępniono z innego urządzenia, jest tam.",
+    "empty": "Nic jeszcze nie udostępniono.",
+    "unnamed": "Bez nazwy",
+    "at_wmap": "W WMap",
+    "public": "Dla wszystkich w katalogu",
+    "private": "W katalogu, tylko dla ciebie",
+    "together": "Planowana wspólnie",
+    "over": "Link wygasł",
+    "stays": "Nie wygasa",
+    "until": "Do {date}",
+    "renews": "Do {date}, przedłuża się przy użyciu",
+    "kb": "{n} KB",
+    "mb": "{n} MB",
+    "sum": {
+      "views": "otwarć w 3 miesiące",
+      "space": "miejsca w WMap",
+      "shared": {
+        "one": "aktywnych linków",
+        "other": "aktywnych linków"
+      }
+    },
+    "groups": {
+      "maps": "Mapy",
+      "tours": "Zaplanowane trasy",
+      "tracks": "Nagrania",
+      "catalogue": "W katalogu"
+    },
+    "catalogue_error": "Nie udało się teraz wczytać tego, co oferujesz w katalogu.",
+    "more": "Więcej",
+    "act": {
+      "open": "Zobacz i zmień",
+      "end": "Przestań udostępniać",
+      "unpublish": "Usuń z katalogu",
+      "forget": "Usuń z listy"
+    },
+    "end_text": "Link i kod QR przestaną działać. U ciebie nic się nie zmieni.",
+    "end_catalogue": "Zniknie z katalogu. Kto już to dodał, zachowa.",
+    "views": {
+      "one": "Otwarcia: {n}",
+      "other": "Otwarcia: {n}"
     }
   }
 }

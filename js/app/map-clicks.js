@@ -9,7 +9,7 @@ import { mountSignals } from '../map/signals.js';
 import { MY_PLACES_LAYER, mountMyPlaces } from '../map/my-places.js';
 import { places } from '../data/saved.js';
 import { mountPoiAccess } from '../map/poi-access.js';
-import { mapLayerIds, propertyTable } from '../map/layers.js';
+import { mapLayerIds, propertyTable, styledInfo } from '../map/layers.js';
 import { mountLayerMenu } from '../ui/layer-menu.js';
 import { presetOf, layerInfoAt, layerInfoHtml } from '../map/presets.js';
 import { ask, toast } from '../ui/dialogs.js';
@@ -112,8 +112,8 @@ map.on('click', (e) => {
   if (ownHit) {
     const l = mainLayers.find((x) => ownHit.layer.id.startsWith(`own-${x.id}-`));
     const p = ownHit.properties;
-    ask({ icon: 'layers', title: String(p.name ?? p.Name ?? p.title ?? l?.name ?? t('layers.object.default_name')), html: `<p class="muted">${t('layers.object.layer', { name: esc(l?.name ?? '') })}</p>${propertyTable(p)}`,
-      buttons: [{ value: 'ok', label: t('common.close'), primary: true }] });
+    ask({ icon: 'layers', title: String(p.name ?? p.Name ?? p.title ?? l?.name ?? t('layers.object.default_name')), html: `<p class="muted">${t('layers.object.layer', { name: esc(l?.name ?? '') })}</p>${l?.styled ? styledInfo(p) : propertyTable(p)}`,
+      buttons: [...(l?.styled ? [{ value: 'open', label: t('own_map.open') }] : []), { value: 'ok', label: t('common.close'), primary: true }] });
     return;
   }
   // In der Navigation: Orte antippen ja, Routen wechseln nein

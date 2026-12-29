@@ -495,10 +495,8 @@
       "loaded": "„{name}“ geladen – {count} Objekte",
       "link": {
         "title": "GeoJSON von einem Link",
-        "text": "Der Server muss den Abruf aus dem Browser erlauben (CORS). Die Daten werden einmal geladen und gespeichert.",
-        "load": "Laden",
-        "status": "Der Server antwortet mit {status}",
-        "cors": "Nicht abrufbar – vielleicht erlaubt der Server keinen Abruf aus dem Browser (CORS)"
+        "text": "Auch Freigabelinks von GitHub, Google Drive, Dropbox oder Nextcloud gehen. Die Daten werden einmal geladen und gespeichert.",
+        "load": "Laden"
       },
       "default_name": "Ebene"
     },
@@ -888,14 +886,8 @@
     "search": "Erweiterungen durchsuchen",
     "add": {
       "title": "Hinzufügen",
-      "file": "GeoJSON-Datei",
-      "folder": "Erweiterungsordner hinzufügen",
-      "folder_once": "Ordner einlesen",
-      "source": "Adresse (auch mit Passwort)",
-      "script": "Funktion per Adresse",
       "offer": "Erweiterung anbieten",
-      "howto": "So baust du eine Erweiterung",
-      "hint": "Eigene Ebenen bleiben nur auf diesem Gerät. „Erweiterung anbieten“ stellt eine Ebene oder Funktion in den Katalog – privat (nur für dich, auf allen Geräten) oder öffentlich; das braucht ein WMap-Konto."
+      "howto": "So baust du eine Erweiterung"
     },
     "filter": {
       "all": "Alle",
@@ -975,7 +967,6 @@
       "off": "„{name}“ ist aus"
     },
     "error": {
-      "status": "Anbieter antwortet mit {status}",
       "unreachable": "Anbieter nicht erreichbar (oder erlaubt keinen Abruf aus dem Browser)"
     },
     "delete": {
@@ -985,12 +976,7 @@
       "done": "Gelöscht"
     },
     "script": {
-      "hint": "Ein GitHub-Projekt, eine <code>wmap-plugin.json</code> oder eine <code>.js</code>-Datei. Sie läuft erst, wenn du sie aktivierst.",
-      "url": {
-        "title": "Adresse",
-        "placeholder": "https://github.com/name/projekt"
-      },
-      "add": "Hinzufügen",
+      "url": {},
       "bad_url": "Bitte eine https-Adresse zu einem GitHub-Projekt, einer .json- oder .js-Datei"
     },
     "offer": {
@@ -1037,7 +1023,6 @@
         "one": "{n} Funktion",
         "other": "{n} Funktionen"
       },
-      "once_hint": "Dieser Browser kann einen Ordner nur einmal einlesen, nicht merken – das können die App sowie Chrome und Edge. Neu einlesen: einfach denselben Ordner noch einmal wählen.",
       "title": "Erweiterungsordner",
       "reload": "Neu einlesen"
     },
@@ -1063,8 +1048,6 @@
       }
     },
     "look": {
-      "new": "Eigenes Theme",
-      "file": "Theme-Datei",
       "edit": "Ändern",
       "copy": "Abwandeln",
       "copy_name": "{name} (eigene Fassung)",
@@ -1607,7 +1590,8 @@
         "too_many": "Zu viele Anfragen, bitte eine Minute warten",
         "too_many_folders": "In dem Ordner sind mehr als 400 Unterordner. Nimm einen nur für WMap.",
         "status": "Die Cloud antwortet mit einem Fehler ({status})",
-        "answer": "Unter dieser Adresse antwortet keine WebDAV-Cloud"
+        "answer": "Unter dieser Adresse antwortet keine WebDAV-Cloud",
+        "share": "Den Freigabelink konnte WMap in deiner Cloud nicht anlegen. Vielleicht sind Links dort abgeschaltet"
       }
     },
     "note_cloud": "Deine Touren liegen auf deinen Geräten und in deiner Cloud. Der WMap-Server reicht sie beim Abgleich nur durch und speichert nichts. Gelöschte Dateien liegen dort noch 30 Tage im Ordner „.wmap/Papierkorb“."
@@ -1909,7 +1893,7 @@
       "time": "{from}–{to} Uhr",
       "from_health": " · aus Health Connect",
       "opened": "Geöffnete Datei – noch nicht gespeichert.",
-      "shared": "Geteilte Aufzeichnung – noch nicht gespeichert.",
+      "shared": "Geteilte Aufzeichnung, nur zum Ansehen.",
       "name_saved": "Name gespeichert",
       "need_folder": "Dafür braucht es die Tour aus dem Ordner – der ist gerade nicht erreichbar"
     },
@@ -1977,9 +1961,7 @@
       "save_track": "Als aufgezeichnete Tour speichern",
       "plan_title": "Im Planer als neue Tour öffnen – gespeichert wird erst dort",
       "open_plan": "Als geplante Tour öffnen",
-      "keep": "Bei mir speichern",
       "download_title": "Als GPX- oder FIT-Datei",
-      "download": "Herunterladen",
       "navigate": "Navigieren",
       "as_plan": "Als Planung öffnen",
       "share_title": "Die Aufzeichnung als Link teilen – mit Zeiten, Tempo und auf Wunsch Puls &amp; Co.",
@@ -5650,7 +5632,12 @@
     "account": {
       "delete_failed": "Löschen ging nicht – es wurde nichts gelöscht. Bitte später noch einmal."
     },
-    "bad_request": "nix gefunden... Anfrage falsch"
+    "bad_request": "nix gefunden... Anfrage falsch",
+    "maps": {
+      "gone": "Das wird nicht mehr geteilt",
+      "too_big": "Die Karte ist zu groß dafür",
+      "no_room": "Auf dem Server ist gerade kein Platz – bitte einen anderen Weg nehmen"
+    }
   },
   "holidays": {
     "new_year": "Neujahr",
@@ -5861,6 +5848,205 @@
       "unknown": "„{what}“ gibt es nicht"
     }
   },
+  "own_map": {
+    "page": "Eigene Karte",
+    "page_title": "Eigene Karte – WMap",
+    "panel_label": "Karte",
+    "new": "Eigene Karte anlegen",
+    "default_name": "Meine Karte",
+    "open": "Öffnen",
+    "open_in": "In WMap öffnen",
+    "open_share": "Ansehen und teilen",
+    "add": "Punkt setzen",
+    "new_point": "Neuer Punkt",
+    "tap_map": "Tippe auf die Karte, wo der Punkt hin soll",
+    "edit": "Ändern",
+    "rename": "Name und Beschreibung",
+    "empty": "Noch keine Punkte.",
+    "more": "und {n} weitere auf der Karte",
+    "unnamed": "Ohne Namen",
+    "live": "Kommt von {host} und ist immer auf dem neuesten Stand.",
+    "keep": "Behalten",
+    "kept": "Liegt jetzt bei deinen Ebenen",
+    "route": "Route",
+    "remember": "Merken",
+    "remembered": "Ort gemerkt",
+    "forgotten": "Nicht mehr gemerkt",
+    "bad_url": "Der Link ist keine gültige Adresse",
+    "copy_failed": "Kopieren ging nicht",
+    "form": {
+      "name": "Titel",
+      "text": "Beschreibung",
+      "button": "Knopf",
+      "button_hint": "z. B. Speisekarte",
+      "url": "Link dazu",
+      "icon": "Symbol",
+      "color": "Farbe",
+      "any_color": "Andere Farbe",
+      "map_name": "Name der Karte",
+      "note": "Beschreibung (freiwillig)"
+    },
+    "icon": {
+      "title": "Symbol",
+      "all": "Alle",
+      "last": "Zuletzt",
+      "search": "Suchen, z. B. Kuchen",
+      "none": "Nichts gefunden. Alle Symbole haben auch einen englischen Namen.",
+      "more": "Es gibt noch mehr. Schreib genauer, was du suchst."
+    },
+    "move": {
+      "button": "Verschieben",
+      "hint": "Zieh die Karte, bis der Punkt richtig sitzt.",
+      "here": "Hier hin"
+    },
+    "remove": {
+      "title": "„{name}“ löschen?",
+      "text": "Die Karte verschwindet von diesem Gerät. Schon geteilte Links gehen weiter."
+    },
+    "share": {
+      "button": "Teilen",
+      "title": "„{name}“ teilen",
+      "link": {
+        "title": "Link / QR-Code",
+        "live": "Zeigt immer die neueste Fassung.",
+        "too_long": "Für einen QR-Code ist der Link zu lang. Nimm dafür den dauerhaften Link.",
+        "copy": "Kopieren",
+        "copied": "Link kopiert",
+        "save_qr": "QR-Code speichern"
+      },
+      "url": {
+        "checking": "Prüfe …",
+        "found": {
+          "one": "Gefunden, {n} Punkt",
+          "other": "Gefunden, {n} Punkte"
+        },
+        "later": "Nach einer Änderung lädst du die Datei neu hoch und ersetzt die alte. Link und QR-Code bleiben gleich."
+      },
+      "embed": {
+        "title": "Auf Webseite einbinden",
+        "text": "Diese Karte als Teil deiner Webseite.",
+        "how": "Füge den Code dort in deine Webseite ein, wo die Karte stehen soll.",
+        "copy": "Code kopieren",
+        "copied": "Code kopiert",
+        "inside": "Füge den Code dort in deine Webseite ein, wo die Karte stehen soll. Die Punkte stehen direkt darin, du kannst sie auch auf der Webseite ändern.",
+        "address": "Ist die Seite online, kannst du ihre Adresse unter „Dauerhafter Link“ eintragen. WMap liest die Punkte dann direkt von deiner Webseite."
+      },
+      "file": {
+        "geojson": "Für QGIS, geojson.io, GitHub und zum Ablegen in der Cloud.",
+        "kml": "Für Google My Maps und Google Earth.",
+        "title": "Datei herunterladen",
+        "text": "GeoJSON oder KML.",
+        "go": "Herunterladen"
+      },
+      "cloud": {
+        "busy": "Lege den Freigabelink an …",
+        "failed": "Die Karte ist noch nicht in deiner Cloud. Setz mindestens einen Punkt und versuch es noch einmal."
+      },
+      "copy": {},
+      "hide": {
+        "title": "Steht der Server bei dir zu Hause?",
+        "yes": "Adresse verschleiern",
+        "no": "Adresse zeigen",
+        "inside": "In der Datei selbst steht die Adresse deines Servers. Nimm sie dort heraus und versuch es noch einmal."
+      },
+      "overlay": {
+        "title": "Hintergrundbilder mitgeben?",
+        "text": "Die Bilder unter deiner Karte kommen von {host}. Gibst du sie mit, sehen alle diese Adresse. Steht der Server bei dir zu Hause, lass sie besser weg.",
+        "without": "Ohne Hintergrundbilder teilen",
+        "with": "Mit Hintergrundbildern teilen"
+      },
+      "valid": "Gültig",
+      "days": "{n} Tage",
+      "year": "1 Jahr",
+      "renew": "Verlängert sich, wenn ihn jemand nutzt",
+      "once": {
+        "title": "Einmaliger Link / QR-Code",
+        "text": "Zeigt die Karte, wie sie jetzt ist. Spätere Änderungen kommen nicht an."
+      },
+      "forever": {
+        "title": "Dauerhafter Link / QR-Code",
+        "text": "Zeigt immer deine neueste Fassung.",
+        "where": "Hier liegt die Karte",
+        "none": "Noch nirgends abgelegt? Datei herunterladen und in deine Cloud, zu GitHub oder auf deine Webseite legen. Der Freigabelink reicht.",
+        "cloud": "Aus deiner Nextcloud, Ordner „Karten“. WMap hat dort einen Link nur für diese Datei angelegt, nur zum Lesen. Änderungen legt es dort selbst ab.",
+        "show": "Link / QR-Code zeigen"
+      },
+      "protect": {
+        "title": "NAS schützen",
+        "text": "Adresse verstecken. Ob dieser Server bei dir zu Hause steht, kann WMap nicht erkennen.",
+        "renews": "Der Link gilt bis {date}. Jeder Aufruf verlängert ihn wieder.",
+        "ends": "Der Link läuft am {date} ab. Verlängern geht jederzeit in der Karte.",
+        "open": "Jeder mit dem Link sieht die Adresse {host}. Dafür läuft er nicht ab."
+      },
+      "park": {
+        "title": "Kein eigener Speicherplatz?",
+        "text": "Aufklappen und direkt bei WMap ablegen",
+        "how": "Die Karte liegt verschlüsselt bei WMap, lesen kann sie nur, wer den Link hat. Änderungen kommen bei allen an.",
+        "warn": "Der Platz ist begrenzt, deine Karte braucht {size}. Nimm lieber deine eigene Cloud, wenn es geht. Der Link gilt 30 Tage. WMap zählt drei Monate lang die Aufrufe, nicht von wem. Die Zahl steht in deiner Karte.",
+        "go": "Bei WMap ablegen",
+        "there": "Liegt schon bei WMap: Link zeigen"
+      },
+      "fair": {
+        "title": "Passt sie auch woanders hin?",
+        "big": "Diese Karte ist recht groß.",
+        "why": "Der Platz ist für alle da. Leg die Datei doch in Google Drive, Dropbox oder deine Cloud und trag den Freigabelink oben ein. Dort läuft der Link auch nicht ab.",
+        "move": "Datei herunterladen und auslagern",
+        "stay": "Trotzdem bei WMap ablegen",
+        "many": {
+          "one": "{n} Karte liegt schon bei WMap.",
+          "other": "Du hast schon {n} Karten bei WMap liegen."
+        }
+      },
+      "links": {
+        "title": "Private Adressen mitgeben?",
+        "text": "Diese Links führen wohl zu einem Server bei dir zu Hause. Wer die Karte bekommt, sieht sie. Tippe einen an, um ihn zu ändern.",
+        "note": "Beschreibung der Karte",
+        "open": "Link öffnen",
+        "without": "Ohne diese Links teilen",
+        "with": "Mit Links teilen"
+      }
+    },
+    "error": {
+      "unreadable": "Die Datei ist nicht lesbar. Es gehen GeoJSON, KML, KMZ und CSV.",
+      "csv": "In der Tabelle fehlen Spalten für Breite und Länge (lat, lon)",
+      "too_big": "Die Karte ist zu groß (höchstens 12 MB)",
+      "not_here": "Diese Karte liegt nicht auf diesem Gerät",
+      "bad_link": "Der Link ist unvollständig. Lass ihn dir noch einmal schicken."
+    },
+    "shared": {
+      "gone": "Der Link ist abgelaufen. Die Karte bleibt auf diesem Gerät.",
+      "until": "Geteilt bis {date}, immer auf dem neuesten Stand.",
+      "fresh": "Mit dir geteilt, immer auf dem neuesten Stand.",
+      "over": "Diese Karte wird nicht mehr geteilt. Lass dir einen neuen Link schicken."
+    },
+    "mine": {
+      "until": "Geteilt bis {date}",
+      "over": "Nicht mehr geteilt",
+      "dirty": "Die letzte Änderung ist noch nicht bei den anderen",
+      "copy": "Änderungen kommen bei allen an",
+      "hidden": "Kommt von {host}. Das siehst nur du",
+      "doomed": "Der Platz auf dem Server ist knapp und diese Karte öffnet kaum jemand. Ohne Verlängern ist der Link am {date} weg.",
+      "since": "Angelegt am {date}",
+      "link": "Link",
+      "longer": "Verlängern",
+      "auto": "Automatisch verlängern",
+      "end": "Beenden",
+      "forget": "Ausblenden",
+      "end_title": "Nicht mehr teilen?",
+      "end_text": "Der Link und der QR-Code gehen dann nicht mehr. Wer die Karte schon geöffnet hat, behält den letzten Stand.",
+      "views": {
+        "one": "{n} Aufruf in drei Monaten",
+        "other": "{n} Aufrufe in drei Monaten"
+      },
+      "ends": "Link läuft am {date} ab",
+      "renews": "Link gilt bis {date}, verlängert sich bei Nutzung"
+    },
+    "layer": {
+      "over": "Link abgelaufen, bleibt auf diesem Gerät",
+      "until": "Link läuft am {date} ab",
+      "renew": "Link gilt bis {date}, verlängert sich bei Nutzung"
+    }
+  },
   "fetch": {
     "error": {
       "address": "Das ist keine gültige Adresse",
@@ -5877,6 +6063,81 @@
       "expired": "Diese Karte wird nicht mehr geteilt",
       "hidden": "Die Karte ist gerade nicht erreichbar. Versuch es später noch einmal",
       "locked_in": "Von {host} lässt sich die Datei nicht laden, sie ist dort nur nach dem Öffnen im Browser zu haben"
+    }
+  },
+  "shared_maps": {
+    "title": "Mit mir geteilt",
+    "over": "Abgelaufen, bleibt auf diesem Gerät",
+    "until": "Bis {date}",
+    "fresh": "Immer aktuell",
+    "from": "{host}, immer aktuell",
+    "link": "Aus einem Link",
+    "today": "heute geöffnet",
+    "opened": "zuletzt am {date} geöffnet",
+    "eye": "Auf der Hauptkarte zeigen",
+    "drop": "Verschwindet nur von diesem Gerät, nicht bei anderen.",
+    "tidy": {
+      "title": "Aufräumen?",
+      "question": "Brauchst du die noch?",
+      "go": "Ausgewählte löschen",
+      "text": {
+        "one": "{n} Karte hast du seit 2 Monaten nicht geöffnet.",
+        "other": "{n} Karten hast du seit 2 Monaten nicht geöffnet."
+      },
+      "done": {
+        "one": "{n} Karte gelöscht",
+        "other": "{n} Karten gelöscht"
+      }
+    },
+    "mine": {
+      "protected": "Adresse geschützt",
+      "open": "Link öffnen"
+    }
+  },
+  "geteilt": {
+    "page_title": "Von mir geteilt – WMap",
+    "title": "Von mir geteilt",
+    "tile": "Karten, Touren und Aufzeichnungen, die andere sehen",
+    "note": "Links, in denen alles selbst steckt, stehen hier nicht: Sie belegen bei WMap keinen Platz und lassen sich nicht zurückholen. Namen und Adressen kennt nur dieses Gerät. Was du von einem anderen Gerät geteilt hast, steht dort.",
+    "empty": "Noch nichts geteilt.",
+    "unnamed": "Ohne Namen",
+    "at_wmap": "Liegt bei WMap",
+    "public": "Für alle im Katalog",
+    "private": "Nur für dich im Katalog",
+    "together": "Gemeinsam geplant",
+    "over": "Link abgelaufen",
+    "stays": "Läuft nicht ab",
+    "until": "Bis {date}",
+    "renews": "Bis {date}, verlängert sich bei Nutzung",
+    "kb": "{n} KB",
+    "mb": "{n} MB",
+    "sum": {
+      "views": "Aufrufe in 3 Monaten",
+      "space": "Platz bei WMap",
+      "shared": {
+        "one": "Link aktiv",
+        "other": "Links aktiv"
+      }
+    },
+    "groups": {
+      "maps": "Karten",
+      "tours": "Geplante Touren",
+      "tracks": "Aufzeichnungen",
+      "catalogue": "Im Katalog"
+    },
+    "catalogue_error": "Was du im Katalog anbietest, ließ sich gerade nicht laden.",
+    "more": "Mehr",
+    "act": {
+      "open": "Ansehen und ändern",
+      "end": "Nicht mehr teilen",
+      "unpublish": "Aus dem Katalog nehmen",
+      "forget": "Aus der Liste nehmen"
+    },
+    "end_text": "Der Link und der QR-Code gehen dann nicht mehr. Bei dir bleibt alles, wie es ist.",
+    "end_catalogue": "Es verschwindet aus dem Katalog. Wer es schon übernommen hat, behält es.",
+    "views": {
+      "one": "{n} Aufruf",
+      "other": "{n} Aufrufe"
     }
   }
 }

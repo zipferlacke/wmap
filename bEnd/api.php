@@ -24,6 +24,7 @@ require_once(__DIR__."/api_tours.php");
 require_once(__DIR__."/api_plugins.php");
 require_once(__DIR__."/api_stats.php");
 require_once(__DIR__."/api_share.php");
+require_once(__DIR__."/api_maps.php");
 
 $db_helper = new DB_Helper();
 $result = $db_helper->openDatabase();
@@ -42,6 +43,7 @@ switch ($request) {
     case 'plugins': echo json_encode(plugins($requestArray, $data)); break;
     case 'stats':   echo json_encode(stats($requestArray, $data)); break;
     case 'share':   echo json_encode(share($requestArray, $data)); break;
+    case 'maps':    echo json_encode(maps($requestArray, $data)); break;
     default:        die(json_encode([1, "nix gefunden... Anfrage falsch"]));
 }
 

@@ -498,10 +498,8 @@
       "loaded": "«{name}» lastet inn – {count} objekter",
       "link": {
         "title": "GeoJSON fra en lenke",
-        "text": "Serveren må tillate henting fra nettleseren (CORS). Dataene lastes én gang og lagres.",
-        "load": "Last inn",
-        "status": "Serveren svarer med {status}",
-        "cors": "Kan ikke hentes – kanskje tillater ikke serveren henting fra nettleseren (CORS)"
+        "text": "Delingslenker fra GitHub, Google Drive, Dropbox eller Nextcloud fungerer også. Dataene lastes én gang og lagres.",
+        "load": "Last inn"
       },
       "default_name": "Lag"
     },
@@ -891,14 +889,8 @@
     "search": "Søk i utvidelser",
     "add": {
       "title": "Legg til",
-      "file": "GeoJSON-fil",
-      "folder": "Legg til utvidelsesmappe",
-      "folder_once": "Les inn mappe",
-      "source": "Adresse (også med passord)",
-      "script": "Funksjon via adresse",
       "offer": "Tilby utvidelse",
-      "howto": "Slik bygger du en utvidelse",
-      "hint": "Egne lag blir bare på denne enheten. «Tilby utvidelse» legger et lag eller en funksjon i katalogen – privat (bare for deg, på alle enheter) eller offentlig. Det krever en WMap-konto."
+      "howto": "Slik bygger du en utvidelse"
     },
     "filter": {
       "all": "Alle",
@@ -978,7 +970,6 @@
       "off": "«{name}» er av"
     },
     "error": {
-      "status": "Tilbyderen svarer med {status}",
       "unreachable": "Tilbyderen er utilgjengelig (eller tillater ikke henting fra nettleseren)"
     },
     "delete": {
@@ -988,12 +979,7 @@
       "done": "Slettet"
     },
     "script": {
-      "hint": "Et GitHub-prosjekt, en <code>wmap-plugin.json</code> eller en <code>.js</code>-fil. Den kjøres først når du aktiverer den.",
-      "url": {
-        "title": "Adresse",
-        "placeholder": "https://github.com/navn/prosjekt"
-      },
-      "add": "Legg til",
+      "url": {},
       "bad_url": "Oppgi en https-adresse til et GitHub-prosjekt, en .json- eller .js-fil"
     },
     "offer": {
@@ -1040,7 +1026,6 @@
         "one": "{n} funksjon",
         "other": "{n} funksjoner"
       },
-      "once_hint": "Denne nettleseren kan bare lese inn en mappe én gang, ikke huske den – det kan appen samt Chrome og Edge. Les inn på nytt: velg bare den samme mappen en gang til.",
       "title": "Utvidelsesmapper",
       "reload": "Les inn på nytt"
     },
@@ -1066,8 +1051,6 @@
       }
     },
     "look": {
-      "new": "Eget tema",
-      "file": "Temafil",
       "edit": "Endre",
       "copy": "Tilpass",
       "copy_name": "{name} (min versjon)",
@@ -1610,7 +1593,8 @@
         "too_many": "For mange forespørsler, vent et minutt",
         "too_many_folders": "Mappen har mer enn 400 undermapper. Bruk en bare for WMap.",
         "status": "Skyen svarer med en feil ({status})",
-        "answer": "Ingen WebDAV-sky svarer på denne adressen"
+        "answer": "Ingen WebDAV-sky svarer på denne adressen",
+        "share": "WMap kunne ikke opprette delingslenken i skyen din. Kanskje lenker er slått av der"
       }
     },
     "note_cloud": "Turene dine ligger på enhetene dine og i skyen din. WMap-serveren sender dem bare videre og lagrer ingenting. Slettede filer ligger der i 30 dager til i mappen «.wmap/Papierkorb»."
@@ -1912,7 +1896,7 @@
       "time": "kl. {from}–{to}",
       "from_health": " · fra Health Connect",
       "opened": "Åpnet fil – ikke lagret ennå.",
-      "shared": "Delt opptak – ikke lagret ennå.",
+      "shared": "Delt opptak, bare til visning.",
       "name_saved": "Navn lagret",
       "need_folder": "Til dette trengs turen fra mappen – den er ikke tilgjengelig akkurat nå"
     },
@@ -1980,9 +1964,7 @@
       "save_track": "Lagre som registrert tur",
       "plan_title": "Åpne som ny tur i planleggeren – først der lagres den",
       "open_plan": "Åpne som planlagt tur",
-      "keep": "Lagre hos meg",
       "download_title": "Som GPX- eller FIT-fil",
-      "download": "Last ned",
       "navigate": "Naviger",
       "as_plan": "Åpne som plan",
       "share_title": "Del opptaket som lenke – med tider, tempo og om du vil puls og mer",
@@ -5624,7 +5606,12 @@
     "account": {
       "delete_failed": "Sletting mislyktes – ingenting ble slettet. Prøv igjen senere."
     },
-    "bad_request": "fant ingenting... feil forespørsel"
+    "bad_request": "fant ingenting... feil forespørsel",
+    "maps": {
+      "gone": "Dette deles ikke lenger",
+      "too_big": "Kartet er for stort til det",
+      "no_room": "Det er ikke plass på serveren akkurat nå – velg en annen måte"
+    }
   },
   "holidays": {
     "new_year": "Nyttårsdag",
@@ -5835,6 +5822,205 @@
       "unknown": "«{what}» finnes ikke"
     }
   },
+  "own_map": {
+    "page": "Eget kart",
+    "page_title": "Eget kart – WMap",
+    "panel_label": "Kart",
+    "new": "Lag ditt eget kart",
+    "default_name": "Mitt kart",
+    "open": "Åpne",
+    "open_in": "Åpne i WMap",
+    "open_share": "Se og del",
+    "add": "Sett punkt",
+    "new_point": "Nytt punkt",
+    "tap_map": "Trykk på kartet der punktet skal være",
+    "edit": "Rediger",
+    "rename": "Navn og beskrivelse",
+    "empty": "Ingen punkter ennå.",
+    "more": "og {n} til på kartet",
+    "unnamed": "Uten navn",
+    "live": "Kommer fra {host} og er alltid oppdatert.",
+    "keep": "Behold",
+    "kept": "Ligger nå blant lagene dine",
+    "route": "Rute",
+    "remember": "Lagre",
+    "remembered": "Sted lagret",
+    "forgotten": "Ikke lenger lagret",
+    "bad_url": "Lenken er ikke en gyldig adresse",
+    "copy_failed": "Kunne ikke kopiere",
+    "form": {
+      "name": "Tittel",
+      "text": "Beskrivelse",
+      "button": "Knapp",
+      "button_hint": "f.eks. meny",
+      "url": "Lenke til den",
+      "icon": "Symbol",
+      "color": "Farge",
+      "any_color": "Annen farge",
+      "map_name": "Navn på kartet",
+      "note": "Beskrivelse (valgfritt)"
+    },
+    "icon": {
+      "title": "Symbol",
+      "all": "Alle",
+      "last": "Sist brukt",
+      "search": "Søk, f.eks. kake",
+      "none": "Fant ingenting. Alle symboler har også et engelsk navn.",
+      "more": "Det finnes flere. Skriv mer presist."
+    },
+    "move": {
+      "button": "Flytt",
+      "hint": "Dra kartet til punktet står riktig.",
+      "here": "Her"
+    },
+    "remove": {
+      "title": "Slette «{name}»?",
+      "text": "Kartet forsvinner fra denne enheten. Lenker du alt har delt, virker fortsatt."
+    },
+    "share": {
+      "button": "Del",
+      "title": "Del «{name}»",
+      "link": {
+        "title": "Lenke / QR-kode",
+        "live": "Viser alltid den nyeste versjonen.",
+        "too_long": "Lenken er for lang for en QR-kode. Bruk den varige lenken i stedet.",
+        "copy": "Kopier",
+        "copied": "Lenke kopiert",
+        "save_qr": "Lagre QR-kode"
+      },
+      "url": {
+        "checking": "Sjekker …",
+        "found": {
+          "one": "Funnet, {n} punkt",
+          "other": "Funnet, {n} punkter"
+        },
+        "later": "Etter en endring laster du opp filen på nytt og erstatter den gamle. Lenke og QR-kode er de samme."
+      },
+      "embed": {
+        "title": "Bygg inn på nettside",
+        "text": "Kartet som del av nettsiden din.",
+        "how": "Lim inn koden på nettsiden der kartet skal stå.",
+        "copy": "Kopier kode",
+        "copied": "Kode kopiert",
+        "inside": "Lim inn koden på nettsiden din der kartet skal være. Punktene står rett i den, så du kan også endre dem på nettsiden.",
+        "address": "Når siden er på nett, kan du skrive inn adressen under «Varig lenke». Da leser WMap punktene rett fra nettsiden din."
+      },
+      "file": {
+        "geojson": "For QGIS, geojson.io, GitHub og skyen.",
+        "kml": "For Google My Maps og Google Earth.",
+        "title": "Last ned fil",
+        "text": "GeoJSON eller KML.",
+        "go": "Last ned"
+      },
+      "cloud": {
+        "busy": "Oppretter delingslenken …",
+        "failed": "Kartet er ikke i skyen din ennå. Sett minst ett punkt og synkroniser igjen."
+      },
+      "copy": {},
+      "hide": {
+        "title": "Står serveren hjemme hos deg?",
+        "yes": "Skjul adressen",
+        "no": "Vis adressen",
+        "inside": "Selve filen inneholder adressen til serveren din. Fjern den og prøv igjen."
+      },
+      "overlay": {
+        "title": "Skal bakgrunnsbildene med?",
+        "text": "Bildene under kartet ditt kommer fra {host}. Tar du dem med, ser alle denne adressen. Står serveren hjemme hos deg, bør du utelate dem.",
+        "without": "Del uten bakgrunnsbilder",
+        "with": "Del med bakgrunnsbilder"
+      },
+      "valid": "Gyldig",
+      "days": "{n} dager",
+      "year": "1 år",
+      "renew": "Forlenges når noen bruker den",
+      "once": {
+        "title": "Engangslenke / QR-kode",
+        "text": "Viser kartet slik det er nå. Senere endringer kommer ikke med."
+      },
+      "forever": {
+        "title": "Varig lenke / QR-kode",
+        "text": "Viser alltid den nyeste versjonen din.",
+        "where": "Her ligger kartet",
+        "none": "Ikke lagt noe sted ennå? Last ned filen og legg den i skyen din, på GitHub eller på nettsiden din. Delingslenken er nok.",
+        "cloud": "Fra din Nextcloud, mappen «Karten». WMap har opprettet en lenke der bare til denne filen, kun for lesing, og lagrer selv endringer der.",
+        "show": "Vis lenke / QR-kode"
+      },
+      "protect": {
+        "title": "Beskytt NAS-en din",
+        "text": "Skjul adressen. WMap kan ikke se om serveren står hjemme hos deg.",
+        "renews": "Lenken gjelder til {date}. Hver åpning forlenger den igjen.",
+        "ends": "Lenken utløper {date}. Du kan alltid forlenge den i kartet.",
+        "open": "Alle med lenken ser adressen {host}. Til gjengjeld utløper den ikke."
+      },
+      "park": {
+        "title": "Ingen egen lagringsplass?",
+        "text": "Åpne og legg det direkte hos WMap",
+        "how": "Kartet ligger kryptert hos WMap, og bare de som har lenken, kan lese det. Endringer når alle.",
+        "warn": "Plassen er begrenset, kartet ditt trenger {size}. Bruk heller din egen sky hvis du kan. Lenken gjelder i 30 dager. WMap teller åpninger i tre måneder, ikke av hvem. Tallet står i kartet ditt.",
+        "go": "Legg hos WMap",
+        "there": "Ligger allerede hos WMap: vis lenke"
+      },
+      "fair": {
+        "title": "Kan det ligge et annet sted?",
+        "big": "Dette kartet er ganske stort.",
+        "why": "Plassen er for alle. Legg heller filen i Google Drive, Dropbox eller skyen din og lim inn delingslenken øverst. Der utløper lenken heller ikke.",
+        "move": "Last ned filen og flytt den",
+        "stay": "Legg likevel hos WMap",
+        "many": {
+          "one": "Du har allerede {n} kart hos WMap.",
+          "other": "Du har allerede {n} kart hos WMap."
+        }
+      },
+      "links": {
+        "title": "Skal private adresser med?",
+        "text": "Disse lenkene fører nok til en server hjemme hos deg. Alle som får kartet, ser dem. Trykk på en for å endre den.",
+        "note": "Beskrivelse av kartet",
+        "open": "Åpne lenke",
+        "without": "Del uten disse lenkene",
+        "with": "Del med lenkene"
+      }
+    },
+    "error": {
+      "unreadable": "Filen kan ikke leses. GeoJSON, KML, KMZ og CSV går.",
+      "csv": "Tabellen mangler kolonner for bredde og lengde (lat, lon)",
+      "too_big": "Kartet er for stort (høyst 12 MB)",
+      "not_here": "Dette kartet ligger ikke på denne enheten",
+      "bad_link": "Lenken er ufullstendig. Be om å få den sendt på nytt."
+    },
+    "shared": {
+      "gone": "Lenken er utløpt. Kartet blir på denne enheten.",
+      "until": "Delt til {date}, alltid oppdatert.",
+      "fresh": "Delt med deg, alltid oppdatert.",
+      "over": "Dette kartet deles ikke lenger. Be om en ny lenke."
+    },
+    "mine": {
+      "until": "Delt til {date}",
+      "over": "Deles ikke lenger",
+      "dirty": "Den siste endringen har ikke nådd de andre ennå",
+      "copy": "Endringer når alle",
+      "hidden": "Kommer fra {host}. Det ser bare du",
+      "doomed": "Det er lite plass på serveren, og nesten ingen åpner dette kartet. Uten forlengelse er lenken borte {date}.",
+      "since": "Opprettet {date}",
+      "link": "Lenke",
+      "longer": "Forleng",
+      "auto": "Forleng automatisk",
+      "end": "Avslutt",
+      "forget": "Skjul",
+      "end_title": "Slutte å dele?",
+      "end_text": "Lenken og QR-koden slutter å virke. De som allerede har åpnet kartet, beholder siste versjon.",
+      "views": {
+        "one": "{n} åpning på tre måneder",
+        "other": "{n} åpninger på tre måneder"
+      },
+      "ends": "Lenken utløper {date}",
+      "renews": "Lenke gjelder til {date}, forlenges ved bruk"
+    },
+    "layer": {
+      "over": "Lenke utløpt, blir på denne enheten",
+      "until": "Lenken utløper {date}",
+      "renew": "Lenke gjelder til {date}, forlenges ved bruk"
+    }
+  },
   "fetch": {
     "error": {
       "address": "Dette er ikke en gyldig adresse",
@@ -5851,6 +6037,81 @@
       "expired": "Dette kartet deles ikke lenger",
       "hidden": "Kartet kan ikke nås akkurat nå. Prøv igjen senere",
       "locked_in": "Filen kan ikke lastes fra {host}, den er bare tilgjengelig der etter åpning i nettleseren"
+    }
+  },
+  "shared_maps": {
+    "title": "Delt med meg",
+    "over": "Utløpt, blir på denne enheten",
+    "until": "Til {date}",
+    "fresh": "Alltid oppdatert",
+    "from": "{host}, alltid oppdatert",
+    "link": "Fra en lenke",
+    "today": "åpnet i dag",
+    "opened": "sist åpnet {date}",
+    "eye": "Vis på hovedkartet",
+    "drop": "Forsvinner bare fra denne enheten, ikke hos andre.",
+    "tidy": {
+      "title": "Rydde opp?",
+      "question": "Trenger du disse fortsatt?",
+      "go": "Slett valgte",
+      "text": {
+        "one": "{n} kart har du ikke åpnet på 2 måneder.",
+        "other": "{n} kart har du ikke åpnet på 2 måneder."
+      },
+      "done": {
+        "one": "{n} kart slettet",
+        "other": "{n} kart slettet"
+      }
+    },
+    "mine": {
+      "protected": "Adressen er beskyttet",
+      "open": "Åpne lenke"
+    }
+  },
+  "geteilt": {
+    "page_title": "Delt av meg – WMap",
+    "title": "Delt av meg",
+    "tile": "Kart, turer og opptak som andre kan se",
+    "note": "Lenker som selv inneholder alt, står ikke her: De bruker ingen plass hos WMap og kan ikke trekkes tilbake. Bare denne enheten kjenner navn og adresser. Det du har delt fra en annen enhet, står der.",
+    "empty": "Ingenting delt ennå.",
+    "unnamed": "Uten navn",
+    "at_wmap": "Ligger hos WMap",
+    "public": "For alle i katalogen",
+    "private": "I katalogen, bare for deg",
+    "together": "Planlagt sammen",
+    "over": "Lenke utløpt",
+    "stays": "Utløper ikke",
+    "until": "Til {date}",
+    "renews": "Til {date}, forlenges ved bruk",
+    "kb": "{n} kB",
+    "mb": "{n} MB",
+    "sum": {
+      "views": "åpninger på 3 måneder",
+      "space": "plass hos WMap",
+      "shared": {
+        "one": "aktiv lenke",
+        "other": "aktive lenker"
+      }
+    },
+    "groups": {
+      "maps": "Kart",
+      "tours": "Planlagte turer",
+      "tracks": "Opptak",
+      "catalogue": "I katalogen"
+    },
+    "catalogue_error": "Det du tilbyr i katalogen, kunne ikke lastes akkurat nå.",
+    "more": "Mer",
+    "act": {
+      "open": "Vis og endre",
+      "end": "Slutt å dele",
+      "unpublish": "Fjern fra katalogen",
+      "forget": "Fjern fra listen"
+    },
+    "end_text": "Lenken og QR-koden slutter å virke. Hos deg forblir alt som det er.",
+    "end_catalogue": "Det forsvinner fra katalogen. De som allerede har lagt det til, beholder det.",
+    "views": {
+      "one": "{n} åpning",
+      "other": "{n} åpninger"
     }
   }
 }

@@ -115,6 +115,7 @@ import { tours, toGpx, coordsOf, shapeOf, local } from './store.js';
 import { simplifyTo, distance } from '../core/geo.js';
 import { connections, mergePlaces, mergeSaved } from './saved.js';
 import { cloudBackend, forgetCloud } from './cloud.js';
+import { toGeoJson, shareable } from './map-file.js';
 import { devLog } from '../core/devlog.js';
 import { tauri } from '../core/tauri.js';
 import { parseXml } from '../core/xml.js';
@@ -360,6 +361,8 @@ const backendOf = (c) => testBackend ?? (c.cloud ? cloudBackend(c.cloud) : c.nat
 
 export const folder = {
   /** Geht hier ein Ordner auf dem Gerät? (App immer, Browser nur Chrome/Edge) – eine Cloud geht überall */
+  /** Datei einer eigenen Karte im Ordner (Karten/…) oder null */
+  async mapFile(id) { return (await load())?.maps?.[id]?.path ?? null; },
   get supported() { return supportedSet ?? (nativeHere() || browserHere); },
   set supported(v) { supportedSet = v; },
 
@@ -1270,6 +1273,7 @@ async function syncAll(c, be, decide = null) {
   const bm = at(bmPath);
   const merged = mergePlaces(bm ? await readOrNew(be, bmPath) : null);
   if (merged.changed) await writeAnyway(be, bmPath, merged.text);
+  await syncMaps(c, be, there);
 
   out.settings = await syncSettings(c, be, at(`${base}settings.json`), `${base}settings.json`);
   // Von Hand gelöscht und nach der Wartezeit immer noch weg: für alle Geräte gelöscht – auch für eins, das die
@@ -1316,6 +1320,27 @@ async function syncAll(c, be, decide = null) {
     local.set(REVIVED, (local.get(REVIVED, []) ?? []).filter((id) => !revivedHere.includes(id)));
   }
   return out;
+}
+
+/**
+ * Eigene Karten nach „Karten/<Name>.geojson“ schreiben, wenn sich etwas geändert hat; hier gelöschte gehen auch dort.
+ * Der Dateiname bleibt, auch wenn die Karte umbenannt wird: Sonst ginge ein Freigabelink darauf ins Leere.
+ * Fremde Dateien in dem Ordner rührt WMap nicht an. c.maps: Kennung → { path, hash }
+ */
+async function syncMaps(c, be, there) {
+  const all = await store('layers').all().catch(() => null);
+  if (!all) return;
+  const was = c.maps ?? {}, now = {}, used = new Set([...there].map((p) => p.toLowerCase()));
+  for (const l of all.filter((x) => x.styled && x.source?.kind === 'own' && x.data?.features?.length)) {
+    const text = toGeoJson(shareable(l)), print = hash(text);
+    let path = was[l.id]?.path;
+    if (path && was[l.id].hash === print && there.has(path)) { now[l.id] = was[l.id]; continue; }
+    if (!path) path = freePath(`${MAPS_DIR}${String(l.name).replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'Karte'}.geojson`, used);
+    used.add(path.toLowerCase());
+    if (await writeAnyway(be, path, text)) now[l.id] = { path, hash: print }; else if (was[l.id]) now[l.id] = was[l.id];
+  }
+  for (const [id, v] of Object.entries(was)) if (!now[id] && there.has(v.path)) await be.remove(v.path).catch((err) => { skipFile(v.path, err); now[id] = v; });
+  c.maps = now;
 }
 
 /**
@@ -1577,13 +1602,15 @@ const CONN_DIR = /(^|\/)Bus & Bahn\/[^/]+\.json$/i;
 const TOUR_FILE = /\.(gpx|fit)$/i;
 const isFit = (path) => /\.fit$/i.test(path);
 const BROKEN_DIR = 'Unbekannte Dateien/';
+// Eigene Karten (data/own-map.js) als GeoJSON – nur geschrieben, nie gelesen: zum Freigeben und als Sicherung
+const MAPS_DIR = 'Karten/';
 // Eigene Erweiterungen und Ebenen: liest data/plugin-folders.js, der Abgleich lässt sie in Ruhe
 export const EXT_DIR = 'Erweiterungen/';
 const BROKEN_KEEP_MS = 30 * DAY_MS;
 // Was WMap selbst in den Ordner schreibt (neben Touren und Verbindungen)
 const OWN_FILES = new Set([MANIFEST, VIEW_FILE, 'Gelöscht.json', 'Lesezeichen.json', 'Gemerkt.json', 'settings.json'].map((n) => n.toLowerCase()));
 /** Weder Tour noch von WMap – gehört nicht in den Ordner */
-const foreign = (path) => !TOUR_FILE.test(path) && !CONN_DIR.test(path) && !OWN_FILES.has(path.toLowerCase()) && !path.startsWith(BROKEN_DIR) && !path.startsWith(EXT_DIR);
+const foreign = (path) => !TOUR_FILE.test(path) && !CONN_DIR.test(path) && !OWN_FILES.has(path.toLowerCase()) && !path.startsWith(BROKEN_DIR) && !path.startsWith(MAPS_DIR) && !path.startsWith(EXT_DIR);
 // Was zu einer FIT-Datei im Verzeichnis steht (die Datei selbst bleibt, wie die Uhr sie schrieb)
 const FIT_META = ['name', 'sport', 'profile', 'color', 'hidden', 'description'];
 

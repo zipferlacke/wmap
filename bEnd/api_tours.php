@@ -65,6 +65,10 @@ function tours($requestArray, $data){
             log_event("tour_neu", null, "$status $profile");
             return [0, ["id" => $id, "status" => $status]];
 
+        case 'mine':
+            $user = need_user();
+            return $db_helper->execSql("SELECT id, name, status, LENGTH(shape) + 200 AS size FROM Tours WHERE user_id = ? ORDER BY time DESC", [$user["id"]], $request);
+
         case 'delete':
             $user = need_user();
             $db_helper->execSql("DELETE FROM Tours WHERE id = ? AND user_id = ?", [(int)($data["id"] ?? 0), $user["id"]], $request);

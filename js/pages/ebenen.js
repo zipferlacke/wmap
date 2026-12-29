@@ -3,6 +3,8 @@
  * Grundkarte ansehen, nach Messwert einfärben, Objekte antippen und alle
  * Werte lesen. Mit „Auf der Hauptkarte“ erscheint die Ebene auch dort.
  */
+import { linkNote } from '../data/map-share.js';
+import { getFile } from '../services/fetch.js';
 import { createMap, BASE_STYLES } from '../map/map.js';
 import { Sheet } from '../ui/sheet.js';
 import { mountAppNav } from '../ui/appnav.js';
@@ -53,10 +55,11 @@ function paint() {
     const [, prop] = colorExpr(l);
     const legend = prop ? `<div class="layer-legend"><span>${fmt(prop.min)}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span>${fmt(prop.max)}</span></div>` : '';
     const src = l.source?.kind === 'url' ? t('ebenen.list.source.url', { host: esc(new URL(l.source.url).hostname) }) : l.source?.kind === 'plugin' ? t('ebenen.list.source.plugin', { operator: esc(l.source.operator ?? '?') }) : t('ebenen.list.source.file');
+    const note = linkNote(l);
     return `<li class="layer" data-id="${esc(l.id)}">
       <div class="layer-head">
         ${l.raster ? '<span class="msr layer-raster">grid_on</span>' : `<label class="layer-color" title="${t('ebenen.list.color')}"><input type="color" value="${esc(l.color)}" data-act="color"></label>`}
-        <div class="layer-name"><strong>${esc(l.name)}</strong><small>${l.raster ? t('ebenen.list.tiles') : t('ebenen.list.objects', { count: l.count.toLocaleString(locale) })} · ${src}</small></div>
+        <div class="layer-name"><strong>${esc(l.name)}</strong><small>${l.raster ? t('ebenen.list.tiles') : t('ebenen.list.objects', { count: l.count.toLocaleString(locale) })} · ${src}${note ? `<br><span class="link-note">${esc(note)}</span>` : ''}</small></div>
         <button type="button" class="button" data-shape="round no-background" data-act="visible" title="${l.visible ? t('ebenen.list.hide') : t('ebenen.list.show')}"><span class="msr">${l.visible ? 'visibility' : 'visibility_off'}</span></button>
         <button type="button" class="button" data-shape="round no-background" data-act="fit" title="${t('ebenen.list.fit')}"><span class="msr">zoom_in_map</span></button>
       </div>
@@ -64,6 +67,7 @@ function paint() {
         ${l.raster ? `<label>${t('ebenen.list.opacity')} <input type="range" min="0.1" max="1" step="0.1" value="${l.opacity ?? 0.7}" data-act="opacity"></label>` : ''}
         ${nums.length ? `<label>${t('ebenen.list.color_by.title')} <select data-act="colorby"><option value="">${t('ebenen.list.color_by.single')}</option>${nums.map((p) => `<option value="${esc(p.key)}" ${l.colorBy === p.key ? 'selected' : ''}>${esc(p.key)}</option>`).join('')}</select></label>` : ''}
         <label class="layer-main"><input type="checkbox" data-act="main" ${l.onMain ? 'checked' : ''}> ${t('ebenen.list.on_main')}</label>
+        ${l.raster ? '' : `<a class="link-button" href="./karte.html?id=${encodeURIComponent(l.id)}"><span class="msr">share</span> ${t('own_map.open_share')}</a>`}
         ${l.raster ? '' : `<button type="button" class="link-button" data-act="plugin"><span class="msr">cloud_upload</span> ${t('ebenen.list.as_plugin')}</button>`}
         <button type="button" class="link-button" data-act="delete"><span class="msr">delete</span> ${t('common.delete')}</button>
       </div>
@@ -163,10 +167,8 @@ $('[data-act="url"]').addEventListener('click', async () => {
   });
   if (!url || url === 'no') return;
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(t('ebenen.add.link.status', { status: res.status }));
-    await add(await res.text(), { name: decodeURIComponent(url.split('/').pop().replace(/\.(geo)?json.*$/i, '')) || t('ebenen.add.default_name'), source: { kind: 'url', url } });
-  } catch (err) { toast(err.message.includes('NetworkError') || err.name === 'TypeError' ? t('ebenen.add.link.cors') : err.message); }
+    await add(new TextDecoder().decode((await getFile(url)).bytes), { name: decodeURIComponent(url.split('/').pop().replace(/\.(geo)?json.*$/i, '')) || t('ebenen.add.default_name'), source: { kind: 'url', url } });
+  } catch (err) { toast(err.message); }
 });
 
 /* Antippen: alle Werte des Objekts */

@@ -1478,15 +1478,56 @@ Unten in „Von anderen“: Konto-Zeile (Anmelden/Abmelden).
     dürfen, wartet er auf Zustimmung. Löst Internet die Touren ab, ist alles weg, was sich die Funktion gemerkt hatte.
   - **Prüfen:** `python3 test/extensions.py` versucht über 40 Auswege. Auf dem Gerät: `docs/erweiterungen/sicherheitstest`
     per Adresse hinzufügen, aktivieren, „Meine Touren“ › „Test“ öffnen. Nach jedem Umbau an der App-Hülle wiederholen.
-- **Hinzufügen:** GeoJSON-Datei, **ganzer Ordner** (mit Unterordnern; alle
-  `.geojson`/`.json`), Adresse (Kacheln, WMS, GeoJSON – auch mit Benutzer und
-  Passwort), Funktion per Adresse (GitHub-Projekt, `.json`, `.js`), **Erweiterung anbieten** (privat oder sofort
-  öffentlich; Konto nötig). Die Konto-Zeile steht in Entdecken.
+- **Hinzufügen:** ein Knopf (`add()` in `js/pages/plugins.js`) mit Auswahl: eigene Karte, eigenes Theme, Datei (GeoJSON, KML, KMZ,
+  CSV oder Theme, am Inhalt erkannt), Adresse (Kacheln, WMS, Karte oder Funktion, `kindOf` in `js/ui/own-source.js`, auf Wunsch mit
+  Anmeldung), Ordner auf dem Gerät oder aus der Cloud, **im Katalog anbieten** (privat oder öffentlich; Konto nötig).
 
 **Erweiterungen, ohne sie zu veröffentlichen** (`js/data/plugin-folders.js`): aus einem Ordner auf dem Gerät oder aus der Cloud –
 mit Anmeldung oder über den Link zu einem geteilten Nextcloud-Ordner (`sharedFolder`, ohne Konto, nur lesen). Wer denselben Ordner
 verbindet, hat dieselben. Alle drei Stunden sieht WMap nach Änderungen (`refresh`); will eine Funktion dann mehr, ist sie aus, bis
 der Nutzer zustimmt. Liegt der Ordner als `Erweiterungen/` im Abgleich, lässt der ihn in Ruhe.
+
+**Eigene Karten** (`karte.html`, `js/pages/karte.js`, Formate `js/data/own-map.js`): Punkte mit Titel, Beschreibung, Knopf mit
+Link, Symbol und Farbe – gespeichert als eigene Ebene (`styled`). Angelegt über das Ebenen-Menü oder die Seite Erweiterungen.
+
+- **Symbole** (`js/ui/icon-picker.js`): häufige nach Themen mit Suchwörtern in allen Sprachen (`js/data/icon-words.js`), dazu
+  die Suche über die ganze Schrift (`appdata/icons.json`, erzeugt mit `python3 tools/icon-names.py` – nach jedem Wechsel der Schrift).
+- **Teilen** (Dialog in `karte.js`): einmaliger Link, dauerhafter Link (`shareForever`: Adresse prüfen, „NAS schützen“, zugeklappt
+  „Bei WMap ablegen“), auf Webseite einbinden, Datei. Ab der fünften Karte bei WMap oder ab 300 KB fragt WMap, ob sie auch in
+  eine eigene Cloud passt (`park`).
+- **Auf der eigenen Webseite** (`karte-einbetten.js`): Die Punkte stehen als `<script type="application/geo+json" data-wmap="…">`
+  in der Seite, dahinter kommt ein iframe mit der Karte. Die Adresse der Seite geht auch als `?von=…#kennung`: `fetch.js` und
+  `fetch_lib.php` holen nur diese Punkte heraus, der Rest der Seite geht nie durch den Server.
+- **Ohne WMap-Server:** `#k=…` (alles im Link, QR-Code bis rund 100 Punkte) oder `?von=…` (Datei bei GitHub, in einer
+  Cloud oder auf einer Webseite; wird bei jedem Öffnen neu geholt). `&nur=karte` zum Einbetten.
+- **Datei holen** (`js/services/fetch.js`): erst selbst, dann in der App über das Gerät (`fetch_url`, `src-tauri/src/fetch.rs`),
+  sonst über `bEnd/fetch.php`. `fileUrl()` macht aus Freigabelinks (GitHub, Google Drive, Dropbox, Nextcloud) die Datei. Der
+  Server reicht nur Karten und Teile von Erweiterungen durch, nur https, nie Ziele im privaten Netz (jede Weiterleitung wird
+  neu geprüft), höchstens 12 MB und 30 Abrufe je Minute und Besucher.
+- **Adresse verschleiern** (`js/data/map-share.js`, `bEnd/api_maps.php`): Ist der Server kein bekannter Anbieter (`PROVIDERS`),
+  könnte er bei jemandem zu Hause stehen – WMap fragt. `#z=…`: Auf dem Server liegt nur die verschlüsselte Adresse, der
+  Schlüssel steht im Link. `fetch.php` entschlüsselt sie für den einen Abruf, reicht die Datei durch und ersetzt darin den
+  Servernamen. **Die Adresse darf nie in einer Antwort stehen, auch nicht in einem Fehler.** Dasselbe im Katalog; Kartenbilder
+  (`overlay`) eines unbekannten Servers gehen nur mit Zustimmung mit (`shareable`).
+- **Bei WMap abgelegt** `#m=…`: verschlüsselte Kopie, 30 Tage, `push` bringt Änderungen nach. Als letzte Möglichkeit gedacht.
+  Voreingestellt verlängert jeder Aufruf (`renew`), auch bei verschleierten Adressen.
+- **Aufräumen:** Tabelle `MapShares` (angelegt, Ablauf, zuletzt geöffnet) und `MapViews` (Aufrufe je Tag, drei Monate, ohne
+  Adresse). Ab 80 % der Grenze (500 MB, einstellbar) wird vorgemerkt, was am längsten niemand geöffnet hat, 30 Tage später ist es
+  weg. Der Ersteller sieht dieselben Zahlen in seiner Karte und kann verlängern.
+- **Übersicht für den Betreiber:** `bEnd/karten.php?key=…` (Schlüssel `stats` in `keys.php`): geteilte Karten und Touren mit Art, Anlagedatum, Aufrufen und Größe,
+  löschen, Grenze einstellen. Neue PHP-Dateien, die von außen erreichbar sein sollen, in `bEnd/.htaccess` eintragen.
+- **Private Adressen** in Beschreibung und Knöpfen (`js/data/private-links.js`): Heimnetz, IP-Adressen, Namen wie `myfritz.net`
+  und der Server, auf dem die Karte liegt. Vor dem Teilen zeigt `askLinks` sie als Liste (Punkt, Adresse; antippen ändert ihn,
+  danach geht es dort weiter). Ohne Zustimmung nimmt `shareable` sie aus allem, was hinausgeht, die eigene Karte behält sie.
+- **Von mir geteilt** (`geteilt.html`, `js/pages/geteilt.js`, Kachel in der Übersicht): Karten, Touren, Aufzeichnungen, gemeinsam
+  Geplantes und der eigene Katalog mit Name, Ort, Ablauf, Aufrufen und Platz bei WMap; dort beenden oder verlängern. Kurze Links
+  merkt sich `myShares` (`js/data/short-link.js`) auf dem Gerät samt `owner`, dem Recht auf Zahlen und Löschen. Dieselbe Tour
+  noch einmal geteilt ergibt denselben Link.
+- **Mit mir geteilt** (`js/pages/shared-maps.js`, Erweiterungen › Eigene): Was man öffnet, merkt sich WMap auf dem Gerät. Läuft der
+  Link ab, bleibt die letzte Fassung. Zwei Monate nicht geöffnet: Vorschlag zum Löschen.
+- **Im Abgleich:** eigene Karten als `Karten/<Name>.geojson` (nur geschrieben). Mit Nextcloud legt WMap den Freigabelink selbst an.
+- Prüfen: `python3 test/map_share.py`, `php test/fetch.php`, `cargo test` (Adressen, `fetch.rs`).
+- **Lesen:** GeoJSON (auch simplestyle), KML/KMZ, CSV. **Schreiben:** GeoJSON, KML.
 
 **Eigene Ebenen ansehen** (`ebenen.html`, aus dem Plugin-Detail „Auf der Karte
 ansehen“) – GeoJSON auf heller Karte (z. B. aus QGIS).
@@ -1596,6 +1637,7 @@ und ohne Server.
 ├─ Lesezeichen.json                  Zuhause, Arbeit, Lesezeichen mit Listen
 ├─ Gelöscht.json                     auf einem Gerät Gelöschtes (IDs, ein Jahr)
 ├─ Kartenausschnitt.json             wo die Karte zuletzt stand
+├─ Karten/                             eigene Karten als GeoJSON (nur geschrieben)
 ├─ Unbekannte Dateien/                  was keine Tour ist oder sich nicht lesen ließ – 30 Tage
 └─ Inhalt.json                       Verzeichnis: je Datei ID, Art, Fingerabdruck, Stand
 ```
@@ -2337,7 +2379,9 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
 | `offline-daten.html` | Seite „Offline“: alles, was ohne Netz auf dem Gerät liegt |
 | `offline.html?neu`, `?gebiet=ID` | Gebiete-Editor: gleich ein neues Gebiet wählen bzw. auf ein Gebiet zoomen |
 | `sync.html`, `import.html` | Sicherung & Synchronisation; GPX öffnen |
-| `plugins.html?f=layer\|extension\|own\|active`, `?id=…` | Plugins |
+| `plugins.html?f=layer\|extension\|own\|active`, `?id=…` | Erweiterungen |
+| `karte.html?neu`, `?id=…`, `#k=…`, `?von=…`, `&nur=karte` | Eigene Karte |
+| `index.html?ort=…&einbetten`, `einbinden.html` | WMap auf fremden Webseiten |
 
 **Shortcuts** (lange aufs App-Symbol – installierte Web-App, Android, Linux):
 Route planen, Aufzeichnen, Meine Touren (`shortcuts` in

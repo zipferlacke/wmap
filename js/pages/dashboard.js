@@ -62,6 +62,7 @@ async function paintTiles() {
     { href: './plugins.html', icon: 'extension', title: t('dashboard.tiles.plugins.title'), text: t('dashboard.tiles.plugins.text'), count: active ? t('dashboard.tiles.plugins.active', { n: active }) : '' },
     { href: './offline-daten.html', icon: 'download_for_offline', title: t('dashboard.tiles.offline.title'), text: t('dashboard.tiles.offline.text'), count: as.length ? t('dashboard.tiles.offline.count', { ...n(as.length), size: mb(areas.bytes()) }) : '' },
     { href: './index.html?action=survey', icon: 'edit_location_alt', title: t('dashboard.tiles.survey.title'), text: t('dashboard.tiles.survey.text'), count: qs ? t('dashboard.tiles.survey.count', n(qs)) : '', hot: qs > 0 },
+    { href: './geteilt.html', icon: 'share', title: t('geteilt.title'), text: t('geteilt.tile') },
     { href: './sync.html', icon: 'sync', title: t('dashboard.tiles.sync.title'), text: t('dashboard.tiles.sync.text'), count: sc.text, warn: sc.warn },
     { href: './settings.html', icon: 'settings', title: t('dashboard.tiles.settings.title'), text: t('dashboard.tiles.settings.text') },
   ];

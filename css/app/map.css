@@ -201,3 +201,12 @@ body.route-view:not(.navigating) .maplibregl-user-location-dot {
         color: var(--route); font: inherit; font-weight: 600; cursor: pointer;
     }
 }
+
+/* Eingebettet auf einer fremden Webseite (index.html?einbetten, karte.html?nur=karte): nur die Karte */
+html.embed {
+    :is(.appnav, .appbar, .rec, .tour-head, .layer-manage) { display: none !important; }
+    .embed-open {
+        position: absolute; right: .5rem; bottom: .5rem; z-index: 3; padding: .2rem .6rem; border-radius: var(--pill);
+        background: var(--surface); color: var(--route); font-size: var(--fs-100); text-decoration: none; box-shadow: 0 1px 4px #0003;
+    }
+}

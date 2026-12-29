@@ -1204,11 +1204,13 @@ function addCategoryIcon(map, id) {
   if (id.startsWith('hit-') && addHitIcon(map, id)) return;
   // Symbole, die dem Grundstil fehlen (swimming_pool, atm, gate …): leer
   // eintragen – gezeichnet wurde dort ohnehin nichts, nur jedes Mal gewarnt
-  if (!id.startsWith('cat-')) { map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) }); return; }
+  // Eigene Karten: own:<Symbol>:<Farbe>
+  const mine = id.match(/^own:([a-z0-9_]+):(#[0-9a-f]{6})$/);
+  if (!mine && !id.startsWith('cat-')) { map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) }); return; }
   const traffic = EXTRA_ICONS[id.slice(4)];
   const cat = byId(id.slice(4));
-  const color = traffic?.[1] ?? cat?.color ?? '#e8590c';
-  const glyph = traffic?.[0] ?? cat?.icon ?? 'location_on';
+  const color = mine?.[2] ?? traffic?.[1] ?? cat?.color ?? '#e8590c';
+  const glyph = mine?.[1] ?? traffic?.[0] ?? cat?.icon ?? 'location_on';
   const r = 2;                                    // für scharfe Darstellung
   const W = 30 * r, H = 38 * r;
   const c = Object.assign(document.createElement('canvas'), { width: W, height: H });
@@ -1427,3 +1429,6 @@ function guardGeolocate(map, geolocate) {
       .then((yes) => { if (yes) { ok = true; geolocate.trigger(); dispatchEvent(new Event('wmap:locate')); } });
   }, true);
 }
+
+/* Für die Karte auf fremden Webseiten (tools/embed/embed-src.js): dasselbe Aussehen ohne den Rest von WMap */
+export { fixStyle, germanLabels, calmLabels, colorBuildings, addHouseNumbers, rememberColors, paintTheme, DEM_SOURCE, HILLSHADE };

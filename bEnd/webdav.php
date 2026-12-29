@@ -4,11 +4,11 @@
  * Gespeichert und protokolliert wird nichts davon – weder Zugangsdaten noch Dateien (js/data/cloud.js, Vorbild: MusicTrack).
  *
  * POST mit den Kopfzeilen
- *   X-Dav-Method  PROPFIND | GET | PUT | MKCOL | MOVE | DELETE
+ *   X-Dav-Method  PROPFIND | GET | PUT | MKCOL | MOVE | DELETE | SHARE (Nextcloud: Freigabelink für eine Datei, nur lesen)
  *   X-Dav-Url     https://…
  *   X-Dav-Auth    base64(Nutzer:Passwort)
  *   X-Dav-Etag    nur PUT: die Fassung, die ersetzt werden darf. „*new“: die Datei darf es noch nicht geben. Fehlt es: egal
- *   X-Dav-Target  nur MOVE: neue Adresse auf demselben Server
+ *   X-Dav-Target  MOVE: neue Adresse auf demselben Server; SHARE: Pfad der Datei (%-kodiert)
  * Antwort: der Inhalt; bei PUT { etag, modified } (ms). Fehler: { error: Kürzel } – Texte dazu unter sync.cloud.error
  *
  * Grenzen: nur von der eigenen Seite und der App, nur https auf dem normalen Port, keine Ziele im eigenen Netz, höchstens MAX_BYTES,
@@ -47,7 +47,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") !== "POST") fail(405, "bad_request");
 if (!$app && ($_SERVER["HTTP_SEC_FETCH_SITE"] ?? "same-origin") !== "same-origin") fail(403, "bad_request");
 
 $method = $_SERVER["HTTP_X_DAV_METHOD"] ?? "";
-if (!in_array($method, ["PROPFIND", "GET", "PUT", "MKCOL", "MOVE", "DELETE"], true)) fail(400, "bad_request");
+if (!in_array($method, ["PROPFIND", "GET", "PUT", "MKCOL", "MOVE", "DELETE", "SHARE"], true)) fail(400, "bad_request");
 $url = $_SERVER["HTTP_X_DAV_URL"] ?? "";
 $parts = parse_url($url);
 if (!$parts || ($parts["scheme"] ?? "") !== "https" || empty($parts["host"])) fail(400, "https");
@@ -63,6 +63,9 @@ if ($method === "MOVE") {
     $origin = "https://".$parts["host"].(isset($parts["port"]) ? ":443" : "")."/";
     if (stripos($target, $origin) !== 0 || preg_match('/[\x00-\x20\x7f]/', $target)) fail(400, "address");
 }
+
+// Freigeben: nur an der Schnittstelle von Nextcloud dafür, und nur zum Lesen
+if ($method === "SHARE" && (!str_ends_with($parts["path"] ?? "", "/ocs/v2.php/apps/files_sharing/api/v1/shares") || isset($parts["query"]) || $target === "")) fail(400, "bad_request");
 
 // Wie oft? Dieselbe Tabelle wie proxy.php. Ohne Datenbank geht es ohne Grenze weiter
 $count = null;
@@ -150,8 +153,14 @@ if ($method === "PUT") {
 }
 if ($method === "MOVE") array_push($headers, "Destination: $target", "Overwrite: F");
 
-[$status, $answer, $got] = dav($method, $url, $headers, $body);
-$writing = !in_array($method, ["PROPFIND", "GET"], true);
+if ($method === "SHARE") {
+    array_push($headers, "OCS-APIRequest: true", "Accept: application/json", "Content-Type: application/x-www-form-urlencoded");
+    $url .= "?format=json";
+    $body = http_build_query(["path" => rawurldecode($target), "shareType" => "3", "permissions" => "1"]);
+}
+
+[$status, $answer, $got] = dav($method === "SHARE" ? "POST" : $method, $url, $headers, $body);
+$writing = !in_array($method, ["PROPFIND", "GET", "SHARE"], true);
 if ($status === 0) fail(502, "offline");
 if ($status === 401 || ($status === 403 && !$writing)) { if ($count) $count("davno", 1); fail(401, "denied"); }
 if ($status === 503 && (($got["x-nextcloud-maintenance-mode"] ?? "") === "1" || stripos($answer, "maintenance mode") !== false)) fail(502, "maintenance");

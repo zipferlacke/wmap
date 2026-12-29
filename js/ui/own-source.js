@@ -11,6 +11,7 @@
  * Neue Ebenen liegen gleich auf der Hauptkarte (onMain).
  */
 import { layers, newLayer, rasterLayer, basicAuth } from '../map/layers.js';
+import { getFile, native } from '../services/fetch.js';
 import { ask } from './dialogs.js';
 import { t } from '../core/i18n.js';
 
@@ -20,6 +21,18 @@ import { t } from '../core/i18n.js';
  * durchsichtiges PNG – bei Luftbildern ein Bruchteil der Daten.
  */
 export const wms = (url, layer, format = 'image/png') => `${url}${url.includes('?') ? '&' : '?'}SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=${layer}&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=${format}&TRANSPARENT=TRUE`;
+
+/** Mit Benutzer und Passwort: nur vom Gerät selbst, nie über den WMap-Server */
+async function withLogin(url, auth) {
+  let status, text;
+  try { const res = await fetch(url, { headers: { Authorization: auth } }); status = res.status; text = res.ok ? await res.text() : ''; } catch (err) {
+    const r = await native(url, { headers: { Authorization: auth }, open: true });
+    if (!r) throw err;
+    status = r.status; text = new TextDecoder().decode(r.bytes);
+  }
+  if (status < 200 || status >= 300) throw new Error(status === 401 || status === 403 ? t('layers_menu.own_source.error.denied') : t('layers_menu.own_source.error.status', { status }));
+  return text;
+}
 
 /** → die neue Ebene oder null */
 /** Was steckt hinter der Adresse? */
@@ -56,9 +69,7 @@ export async function addOwnSource({ toast = () => {}, index = 0, script = null 
   try {
     let l;
     if (v.kind === 'geojson') {
-      const res = await fetch(v.url, auth ? { headers: { Authorization: auth } } : {});
-      if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? t('layers_menu.own_source.error.denied') : t('layers_menu.own_source.error.status', { status: res.status }));
-      l = newLayer(await res.text(), { name, source, index });
+      l = newLayer(auth ? await withLogin(v.url, auth) : new TextDecoder().decode((await getFile(v.url)).bytes), { name, source, index });
     } else {
       if (v.kind === 'wms' && !v.layer) { toast(t('layers_menu.own_source.error.no_layer')); return null; }
       const tiles = v.kind === 'wms' ? wms(v.url.split('?')[0], v.layer) : v.url;

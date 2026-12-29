@@ -15,6 +15,7 @@
  *   checkCloud(zugang)            geht er? → Zugang
  *   browse(zugang, pfad)          Unterordner [Name] – für die Auswahl (ui/cloud-connect.js), von ganz oben
  *   createFolder(zugang, pfad)    Ordner anlegen, von ganz oben
+ *   shareFile(zugang, pfad)       Freigabelink für eine Datei (nur Nextcloud, nur lesen), Pfad ab dem gewählten Ordner
  *
  * Damit nichts verloren geht:
  *   - Fehlt beim Auflisten auch nur ein Unterordner, scheitert das Ganze: Eine unvollständige Liste hielte der Abgleich
@@ -89,6 +90,7 @@ export function sharedFolder(link, password = '') {
 const b64 = (text) => { let s = ''; for (const b of new TextEncoder().encode(text)) s += String.fromCharCode(b); return btoa(s); };
 
 const PROPS = '<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/><d:getetag/><d:getlastmodified/><d:getcontentlength/></d:prop></d:propfind>';
+const FORM = 'application/x-www-form-urlencoded', SHARES = '/ocs/v2.php/apps/files_sharing/api/v1/shares';
 const CODES = { 401: 'denied', 403: 'readonly', 404: 'missing', 409: 'no_parent', 412: 'changed', 423: 'locked', 507: 'full' };
 
 /** Dasselbe wie bEnd/webdav.php, nur direkt vom Gerät → Bytes; null: kann diese App nicht */
@@ -170,6 +172,23 @@ const webdav = (cloud) => ({
   // Nextcloud ändert mit einer Datei auch das ETag aller Ordner darüber: Unverändertes muss man nicht noch einmal ansehen
   deepEtag: cloud.type === 'nextcloud',
 });
+
+/** Freigabelink bei Nextcloud: jeder mit dem Link, nur lesen, nur diese Datei → Adresse */
+export async function shareFile(cloud, path) {
+  if (cloud.type !== 'nextcloud') throw new CloudError('share');
+  const server = cloud.root.replace(/\/remote\.php\/.*$/, ''), full = `/${join(cloud.path, path)}`;
+  const body = String(new URLSearchParams({ path: full, shareType: '3', permissions: '1' }));
+  const head = { 'OCS-APIRequest': 'true', Accept: 'application/json', Authorization: `Basic ${b64(`${cloud.user}:${cloud.password}`)}` };
+  let r = await native(`${server}${SHARES}?format=json`, { method: 'POST', headers: { ...head, 'Content-Type': FORM }, body, open: true }).catch(() => { throw new CloudError('offline'); });
+  if (!r) {
+    const res = await fetch(PROXY, { method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS), headers: { 'X-Dav-Method': 'SHARE', 'X-Dav-Url': `${server}${SHARES}`, 'X-Dav-Target': encodeURIComponent(full), 'X-Dav-Auth': b64(`${cloud.user}:${cloud.password}`) } }).catch(() => { throw new CloudError('offline'); });
+    r = { status: res.status, bytes: new Uint8Array(await res.arrayBuffer()) };
+  }
+  let url = '';
+  try { url = JSON.parse(new TextDecoder().decode(r.bytes)).ocs.data.url; } catch { /* keine brauchbare Antwort */ }
+  if (typeof url !== 'string' || !url.startsWith('https://')) throw new CloudError(r.status === 401 ? 'denied' : 'share');
+  return url;
+}
 
 const driverOf = (cloud) => webdav(cloud);
 

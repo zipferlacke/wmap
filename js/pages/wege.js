@@ -1346,9 +1346,7 @@ function paintTrack(tk, note = '') {
       <button type="button" class="button primary" data-do="take"><span class="msr">download_done</span> ${t('wege.incoming.take')}</button>` : `
       <p class="muted"><span class="msr spin">progress_activity</span> ${t('wege.incoming.note')}</p>`) : tk.imported ? `
       <button type="button" class="button primary" data-do="keep"><span class="msr">directions_walk</span> ${t('wege.actions.save_track')}</button>
-      <button type="button" class="button" data-do="plan" title="${t('wege.actions.plan_title')}"><span class="msr">edit_road</span> ${t('wege.actions.open_plan')}</button>` : tk.shared ? `
-      <button type="button" class="button primary" data-do="keep"><span class="msr">bookmark_add</span> ${t('wege.actions.keep')}</button>
-      <button type="button" class="button" data-do="gpx" title="${t('wege.actions.download_title')}"><span class="msr">download</span> ${t('wege.actions.download')}</button>` : `
+      <button type="button" class="button" data-do="plan" title="${t('wege.actions.plan_title')}"><span class="msr">edit_road</span> ${t('wege.actions.open_plan')}</button>` : tk.shared ? '' : `
       <a class="button primary" data-do="start" href="./index.html?track=${encodeURIComponent(tk.id)}&start"><span class="msr">navigation</span> ${t('wege.actions.navigate')}</a>
       <button type="button" class="button" data-do="share" title="${t('wege.actions.share_title')}"><span class="msr">share</span> ${t('wege.actions.share')}</button>
       <button type="button" class="button" data-do="edit" title="${t('wege.edit.button_title')}"><span class="msr">content_cut</span> ${t('wege.edit.button')}</button>
@@ -1765,11 +1763,11 @@ async function shareTrack(tk) {
   const code = await encodeTrack(tk, keep);
   if (how === 'short') {
     let url;
-    try { url = await shortLink('weg', code); } catch (err) { toast(err.message || t('wege.share.short_failed')); return; }
+    try { url = await shortLink('weg', code, { name: title, from: tk.id }); } catch (err) { toast(err.message || t('wege.share.short_failed')); return; }
     share({ title, text, url, note: t('wege.share.short_note') }, toast);
     return;
   }
-  share({ title, text, url: `${pageUrl('wege.html')}#weg=${code}`, short: () => shortLink('weg', code) }, toast);
+  share({ title, text, url: `${pageUrl('wege.html')}#weg=${code}`, short: () => shortLink('weg', code, { name: title, from: tk.id }) }, toast);
 }
 
 /** Als GPX oder FIT: herunterladen – oder (`send`) über das Teilen-Menü des Geräts an jemanden schicken */
