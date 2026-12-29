@@ -115,9 +115,9 @@ with Browser(420, 900) as b:
     check('7. langes Tippen weiter unten: die Zeile bleibt stehen', abs(after - before) < 6 and bar7 and bar7[3] == [rid], [rid, before, after, bar7, b.js('return location.search')])
     b.js("document.querySelector('[data-list=compare-cancel]')?.click()")
     time.sleep(.3)
-    # 8. Oben nur zwei Knöpfe; Link in der Suche
-    tools = b.js("return [...document.querySelectorAll('.wege-tools > *')].map((x) => x.innerText.replace(/\\s+/g, ' ').trim())")
-    check('8. oben nur Aufzeichnen und GPX/FIT importieren', tools == ['radio_button_checked Aufzeichnen', 'upload_file GPX/FIT importieren'], tools)
+    # 8. Oben nur Suche, Filter und „+“; Link in der Suche
+    tools = b.js("return [document.querySelector('.wege-top').children.length, !!document.querySelector('.wege-top [data-list=filter]'), [...document.querySelectorAll('#wege-add > *')].map((x) => x.textContent.replace(/\\s+/g, ' ').trim())]")
+    check('8. hinter „+“ nur Aufzeichnen und GPX/FIT importieren', tools[1] and tools[2] == ['radio_button_checked Aufzeichnen', 'upload_file GPX/FIT importieren'], tools)
     hidden0 = b.js("return document.querySelector('.wege-open-link').hidden")
     b.js("const i = document.querySelector('.wege-search input'); i.value = 'Schau: ' + location.origin + location.pathname.replace(/wege\\.html$/, '') + 'tour.html#k=abc.def.ghi'; i.dispatchEvent(new Event('input', { bubbles: true }))")
     time.sleep(.4)

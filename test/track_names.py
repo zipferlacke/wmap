@@ -25,6 +25,14 @@ return ['Zepp20240503181502', 'Activity_1234.fit', 'Morning Run', '2024-05-03 18
 """
 NAMES = "return [...document.querySelectorAll('tr[data-id]')].map((x) => [x.dataset.id, x.querySelector('.w-name strong').innerText])"
 
+def pick(b, field, value):
+    """Im Dialog „Sortieren und filtern“ wählen"""
+    b.js("document.querySelector('[data-list=filter]').click()")
+    time.sleep(.6)
+    b.js("const d = document.querySelector('dialog.wege-filter[open]'); [...d.querySelectorAll('[data-pick]')].find((x) => x.dataset.pick === arguments[0] && x.dataset.v === arguments[1]).click(); d.querySelector('[value=ok]').click()", field, value)
+    time.sleep(.6)
+
+
 with Browser(width=420, height=900) as b:
     checks = {}
     b.open('wege.html', wait=3)
@@ -39,20 +47,21 @@ with Browser(width=420, height=900) as b:
     print('Namen:', names)
     checks['2. Namen aus Art, Ort und Tageszeit; „Morgenrunde“ bleibt'] = (names.get('n3') == 'Morgenrunde'
         and all(names.get(k, '').startswith('Lauf ') and ' am ' in names[k] for k in ['n1', 'n2', 'n4']))
-    b.js("const s = document.querySelector('[data-view=sort]'); s.value = 'length'; s.dispatchEvent(new Event('change', { bubbles: true }))")
+    pick(b, 'sort', 'length')
     time.sleep(.4)
     first = b.js(NAMES)[0][0]
-    b.js("document.querySelector('[data-view-dir]').click()")
+    pick(b, 'sort', 'length')
     time.sleep(.3)
     flipped = b.js(NAMES)[0][0]
-    b.js("const s = document.querySelector('[data-view=tag]'); s.value = 'Rennen'; s.dispatchEvent(new Event('change', { bubbles: true }))")
+    pick(b, 'tag', 'Rennen')
     time.sleep(.4)
     tagged = [x[0] for x in b.js(NAMES)]
     print('längste:', first, 'umgedreht:', flipped, 'Tag Rennen:', tagged)
     checks['3. nach Länge (n4 zuerst), Pfeil dreht um, Tag filtert'] = first == 'n4' and flipped != 'n4' and tagged == ['n1']
-    b.js("document.querySelector('[data-view-reset]').click()")
+    b.js("document.querySelector('[data-view-clear=tag]').click()")
     time.sleep(.3)
-    b.js("const s = document.querySelector('[data-view=sort]'); s.value = 'date'; s.dispatchEvent(new Event('change', { bubbles: true }))")
+    b.js("document.querySelector('[data-view-clear=sort]').click()")
+    time.sleep(.3)
     b.long_press('.wege-table tr[data-id] .w-name')
     b.js("document.querySelector('[data-list=pick-all]').click()")
     time.sleep(.3)

@@ -181,7 +181,6 @@ html.pip-mode {
     .folder-actions { display: flex; flex-wrap: wrap; gap: .4rem; .button { cursor: pointer; } }
     .folder-note { color: var(--muted); }
 }
-.wege-tools .wege-folder { flex-basis: 100%; }
 .appnav-menu hr { border: 0; border-top: 1px solid var(--line); margin: .3rem .4rem; }
 .appnav-menu { max-height: calc(100dvh - 5rem); overflow-y: auto; }
 

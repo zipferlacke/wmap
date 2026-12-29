@@ -8,15 +8,16 @@
  *                  Farbe ihrer Art (Gehen, Rad, Rudern … – oder einer eigenen,
  *                  data/track-look.js), je älter, desto blasser. Auf der Karte
  *                  liegt, was in den eingestellten Zeitraum fällt; Jahre und
- *                  einzelne Wege lassen sich ein- und ausblenden (Auge). Der
+ *                  einzelne Wege lassen sich ein- und ausblenden (Auge am
+ *                  Jahr, ⋮ an der Zeile, im Weg selbst). Der
  *                  gewählte Weg zeigt Tempo, Höhe und Puls; dort wählt man
  *                  Art und Farbe, „offline verfügbar“ und navigiert ihn
  *                  erneut. GPX- und FIT-Dateien lassen sich auf die Seite ziehen.
  *   Bus & Bahn     gemerkte Verbindungen (data/saved.js): kommende oben,
  *                  vergangene zugeklappt darunter; im Detail alle Abschnitte
  *
- * Das Panel (Rechner links, Handy unten) zeigt die Liste – Suche oben,
- * Tabelle je Gruppe – oder eine Tour/einen Weg im Detail. Kopfzeile siehe
+ * Das Panel (Rechner links, Handy unten) zeigt die Liste – oben Suche, Filter
+ * (pages/wege-filter.js) und „+“, darunter eine Tabelle je Gruppe – oder eine Tour/einen Weg im Detail. Kopfzeile siehe
  * ui/map-page.js: ← Übersicht bzw. Liste, ✕ zur Karte, Griff zum Einklappen.
  *
  * Vergleichen: in Aufgezeichnet lange auf eine Zeile tippen, weitere ankreuzen – Zahlen, Verläufe und Entwicklung
@@ -61,6 +62,7 @@ import { legBadge, changesText, transitLegsHtml } from '../ui/transit-legs.js';
 import { healthAvailable, refreshHealthValues, peekHealth, appName } from '../services/health.js';
 import { paintCompare } from './wege-compare.js';
 import { openEdit } from './wege-edit.js';
+import { openFilter, setShow } from './wege-filter.js';
 import { undoEdit } from '../data/track-edit.js';
 import { COLOR_MODES, colorModes, lineColor } from '../data/track-color.js';
 import { sameRoutes, SAME_LEVELS } from '../data/same-route.js';
@@ -82,6 +84,9 @@ const iconOf = (tk) => sportIcon(sportOf(tk));
 const originOf = (tk) => [sportName(sportOf(tk)), tk.kind === 'health' ? appName(tk.source?.app) : tk.kind === 'nav' ? t('wege.origin.nav') : ''].filter(Boolean).join(' · ');
 const yearOf = (tk) => new Date(tk.start).getFullYear();
 
+/** In der Liste, unter ihrem Monat: „Fr., 18.“ */
+const DAY = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric' });
+const MONTH = new Intl.DateTimeFormat(locale, { month: 'long' });
 const DATE = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short' });
 const SHORT = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 const LONG = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -152,8 +157,8 @@ function bboxOfTour(tk) {
 const norm = (s) => String(s ?? '').toLowerCase();
 
 /*
- * Kopfzeile über den Aufzeichnungen: sortieren (Datum, Länge, Dauer, Tempo, Name – nochmal tippen dreht um) und
- * filtern (Art, Tag, Zeitraum). Gemerkt in wmap.wegeView. Nach Datum bleiben die Jahre, sonst eine Liste
+ * Sortieren (Datum, Länge, Dauer, Tempo, Name) und filtern (Art, Tag, Zeitraum) – hinter dem Knopf neben der Suche.
+ * Gemerkt in wmap.wegeView. Nach Datum bleiben Jahre und Monate, sonst eine Liste
  */
 const VIEW_KEY = 'wmap.wegeView';
 const SORTS = {
@@ -185,25 +190,28 @@ function visible() {
   return list.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * view.dir; });
 }
 
-/** Kopfzeile: Sortieren und Filtern – nur die Arten und Tags, die es gibt */
-function viewHead() {
-  const sports = [...new Set(all.map(sportKey))];
-  const tags = allTags();
-  const opt = (v, label, cur) => `<option value="${esc(v)}" ${String(cur) === String(v) ? 'selected' : ''}>${esc(label)}</option>`;
-  return `<div class="wege-head" role="toolbar" aria-label="${t('wege.view.toolbar')}">
-    <label class="head-pick"><span class="msr">sort</span><select data-view="sort" aria-label="${t('wege.view.sort.label')}">
-      ${Object.entries(SORTS).map(([k, [label]]) => opt(k, label, view.sort)).join('')}</select></label>
-    <button type="button" class="chip head-dir" data-view-dir title="${view.dir < 0 ? t('wege.view.dir.down') : t('wege.view.dir.up')}">
-      <span class="msr">${view.dir < 0 ? 'arrow_downward' : 'arrow_upward'}</span></button>
-    <label class="head-pick${view.sport ? ' on' : ''}"><span class="msr">directions_run</span><select data-view="sport" aria-label="${t('wege.view.sport.label')}">
-      ${opt('', t('wege.view.sport.all'), view.sport)}${sports.map((k) => opt(k, sportName(k === '-' ? null : k), view.sport)).join('')}</select></label>
-    ${tags.length || view.tag ? `<label class="head-pick${view.tag ? ' on' : ''}"><span class="msr">sell</span><select data-view="tag" aria-label="${t('wege.view.tag.label')}">
-      ${opt('', t('wege.view.tag.all'), view.tag)}${tags.map((k) => opt(k, k, view.tag)).join('')}</select></label>` : ''}
-    <label class="head-pick${view.since ? ' on' : ''}"><span class="msr">date_range</span><select data-view="since" aria-label="${t('wege.view.since.label')}">
-      ${Object.entries(SINCE).map(([k, label]) => opt(k, label, view.since)).join('')}</select></label>
-    ${filtered() ? `<button type="button" class="chip" data-view-reset><span class="msr">filter_alt_off</span> ${t('wege.view.reset')}</button>` : ''}
-    ${picking ? `<button type="button" class="chip" data-list="pick-all"><span class="msr">select_all</span> ${t('wege.pick.all')}</button>` : ''}
-  </div>`;
+/** Was von der Voreinstellung abweicht, als Chips zum Wegnehmen */
+function viewChips() {
+  const show = trackShow.get();
+  const chip = (key, icon, label) => `<button type="button" class="chip" data-view-clear="${key}" aria-pressed="true" title="${t('wege.view.clear')}"><span class="msr">${icon}</span>${esc(label)}<span class="msr">close</span></button>`;
+  return [
+    view.sort !== 'date' || view.dir > 0 ? chip('sort', view.dir < 0 ? 'arrow_downward' : 'arrow_upward', SORTS[view.sort]?.[0] ?? SORTS.date[0]) : '',
+    view.sport ? chip('sport', sportIcon(view.sport === '-' ? null : view.sport), sportName(view.sport === '-' ? null : view.sport)) : '',
+    view.tag ? chip('tag', 'sell', view.tag) : '',
+    view.since ? chip('since', 'date_range', SINCE[view.since] ?? '') : '',
+    show !== 'all' ? chip('show', 'visibility', trackShow.label()) : '',
+  ].join('');
+}
+/** Andere Auswahl: merken, neu zeichnen – auf- und zugeklappt wie von sich aus */
+function viewChanged() {
+  saveView();
+  for (const key of folds.keys()) if (key.startsWith(`${tab}:`)) folds.delete(key);
+  paintGroups();
+  fitView();
+}
+function pickFilter() {
+  const sports = [...new Set(all.map(sportKey))].map((k) => { const id = k === '-' ? null : k; return [k, sportName(id), sportIcon(id)]; });
+  openFilter({ view, sorts: Object.entries(SORTS).map(([k, [label]]) => [k, label]), sports, tags: allTags(), since: Object.entries(SINCE).sort(([a], [b]) => (a ? 1 : 0) - (b ? 1 : 0)), count: () => visible().length, onChange: viewChanged });
 }
 /** Was davon auf der Karte liegt (Zeitraum, Auge am Jahr und am Weg); mit Suche: alle Treffer */
 const onMap = () => (norm(query.wege).trim() ? visible() : visible().filter((tk) => shownOnMap(tk)));
@@ -269,20 +277,19 @@ function showList({ push = false, quiet = false } = {}) {
       <a role="tab" href="?tab=bahn" data-tab="bahn" aria-selected="${isBahn}"><span class="msr">directions_transit</span> ${t('wege.tabs.transit')} <small>${conns.length}</small></a>
       <a role="tab" href="?tab=orte" data-tab="orte" aria-selected="${isOrte}"><span class="msr">bookmarks</span> ${t('wege.tabs.places')} <small>${ownPlaces.length}</small></a>
     </nav>
-    <p class="muted tab-hint">${isOrte ? t('wege.hint.places')
-      : isBahn ? t('wege.hint.transit')
-      : isPlan ? t('wege.hint.planned')
-        : `${t('wege.hint.recorded')}${all.length ? ` <span class="msr">visibility</span> ${t('wege.hint.on_map', { label: esc(trackShow.label()) })}` : ''}`}</p>
-    ${isBahn || isOrte ? '' : `<div class="wege-tools">${isPlan ? `
-      <a class="button" href="./tour.html"><span class="msr">add_road</span> ${t('wege.tools.plan')}</a>
-      <label class="button"><span class="msr">upload_file</span> ${t('wege.tools.import')}<input type="file" accept=".gpx,.fit,application/gpx+xml" multiple hidden data-file="gpx-tour"></label>` : `
-      <a class="button" href="./index.html?action=record"><span class="msr">radio_button_checked</span> ${t('wege.tools.record')}</a>
-      <label class="button"><span class="msr">upload_file</span> ${t('wege.tools.import')}<input type="file" accept=".gpx,.fit,application/gpx+xml" multiple hidden data-file="gpx"></label>`}
-    </div>`}
-    <form class="wege-search tour-search" role="search">
-      <span class="msr">search</span>
-      <input type="search" placeholder="${isOrte ? t('wege.search.places') : isBahn ? t('wege.search.transit') : isPlan ? t('wege.search.planned') : t('wege.search.recorded')}" value="${esc(query[tab])}" aria-label="${t('wege.search.label')}">
-    </form>
+    <div class="wege-top">
+      <form class="wege-search tour-search" role="search">
+        <span class="msr">search</span>
+        <input type="search" placeholder="${t('wege.search.label')}" value="${esc(query[tab])}" aria-label="${t('wege.search.label')}">
+      </form>
+      ${tab === 'wege' && all.length ? `<button type="button" class="wege-round" data-list="filter" title="${t('wege.view.toolbar')}"><span class="msr">tune</span></button>` : ''}
+      ${isBahn || isOrte ? '' : `<button type="button" class="wege-round" popovertarget="wege-add" title="${t('wege.tools.add')}"><span class="msr">add</span></button>
+      <div class="weg-pop weg-more" id="wege-add" popover>${isPlan ? `
+        <a href="./tour.html"><span class="msr">add_road</span> ${t('wege.tools.plan')}</a>` : `
+        <a href="./index.html?action=record"><span class="msr">radio_button_checked</span> ${t('wege.tools.record')}</a>`}
+        <label><span class="msr">upload_file</span> ${t('wege.tools.import')}<input type="file" accept=".gpx,.fit,application/gpx+xml" multiple hidden data-file="${isPlan ? 'gpx-tour' : 'gpx'}"></label>
+      </div>`}
+    </div>
     <button type="button" class="wege-open-link" data-list="open-typed" hidden><span class="msr">link</span><span>${t('wege.search.open_link')}</span><span class="msr">chevron_right</span></button>
     ${(isOrte ? (ownPlaces.length || sharedList ? [1] : []) : isBahn ? conns : isPlan ? planned : [...all, ...coming]).length ? '' : empty}
     ${isBahn || isOrte ? '' : `<a class="wege-sync-hint wege-dup-hint" href="./sync.html#doppelt" hidden>
@@ -291,11 +298,13 @@ function showList({ push = false, quiet = false } = {}) {
     ${tab === 'wege' && all.length ? '<div class="wege-head-box"></div>' : ''}
     ${tab === 'wege' && picking ? `<div class="compare-bar" role="region" aria-label="${t('wege.pick.label')}">
       <span class="compare-count"></span>
+      <button type="button" class="button" data-list="pick-all"><span class="msr">select_all</span> ${t('wege.pick.all')}</button>
       <button type="button" class="button" data-list="compare-cancel">${t('common.cancel')}</button>
       <button type="button" class="button" data-list="pick-tag"><span class="msr">sell</span> ${t('wege.pick.tag')}</button>
       <button type="button" class="button primary" data-list="compare-go"><span class="msr">compare_arrows</span> ${t('wege.pick.compare')}</button>
     </div>` : ''}
     <div class="wege-groups"></div>
+    <div class="weg-pop weg-more" id="row-menu" popover></div>
     <a class="wege-sync-hint" href="./sync.html">
       <span class="msr">sync</span>
       <span>${t('wege.sync_hint')}</span>
@@ -438,6 +447,9 @@ content.addEventListener('click', (e) => {
   }
 });
 
+/** ⋮ an der Zeile: Menü, ohne die Tour zu öffnen */
+const dots = (tk) => `<button type="button" class="row-more" data-more="${esc(tk.id)}" aria-haspopup="menu" title="${t('wege.actions.more')}"><span class="msr">more_vert</span></button>`;
+
 function paintGroups() {
   const box = $('.wege-groups', content);
   if (!box) return;
@@ -474,6 +486,7 @@ function paintGroups() {
             <td class="w-icon"><span class="msr" data-mark="${PROFILES[tk.profile]?.mark ?? ''}" style="color:${tk.collab ? COLLAB_BLUE : g.color}">${PROFILES[tk.profile]?.icon ?? g.icon}</span></td>
             <td class="w-name"><strong>${esc(tk.name || t('wege.default_tour'))}</strong>${tk.collab ? collabChip(tk.collab) : ''}<small>${esc([PROFILES[tk.profile]?.label, tk.fixed ? t('wege.planned.fixed') : '', tk.updated ? SHORT.format(tk.updated) : ''].filter(Boolean).join(' · '))}</small></td>
             <td class="w-num">${tk.stats?.length ? fmtDistance(tk.stats.length) : '–'}<small>${tk.stats?.ascent ? t('wege.planned.ascent', { v: tk.stats.ascent }) : ''}</small></td>
+            <td class="w-more">${dots(tk)}</td>
           </tr>`).join('')}</tbody></table>
       </details>`;
     }).join('') + (planned.length && !list.length ? `<p class="muted">${t('wege.none_for', { q: esc(query.geplant) })}</p>` : ''));
@@ -481,7 +494,8 @@ function paintGroups() {
     const list = visible();
     const searching = !!norm(query.wege).trim() || filtered();
     const head = $('.wege-head-box', content);
-    if (head) setHtml(head, viewHead());
+    if (head) setHtml(head, viewChips());
+    $('[data-list="filter"]', content)?.setAttribute('aria-pressed', String(!!head?.childElementCount));
     const byYear = new Map();
     // Noch nicht eingelesen: mit Namen und Datum schon dabei, solange nicht nach Art, Tag oder Zeitraum gefiltert ist
     const words = norm(query.wege).trim();
@@ -489,8 +503,8 @@ function paintGroups() {
     const rowWait = (x) => `
           <tr data-incoming="${esc(x.key)}" tabindex="0" class="incoming">
             <td class="w-icon"><span class="msr">${x.read ? 'inbox' : x.from === 'health' ? 'monitor_heart' : 'draft'}</span></td>
-            <td class="w-name"><strong>${esc(x.name)}</strong><small>${esc(DATE.format(x.start))} · ${x.read ? t('wege.incoming.waiting') : t('wege.incoming.reading')}</small></td>
-            <td class="w-num">${x.length ? fmtDistance(x.length) : ''}</td><td class="w-eye"></td>
+            <td class="w-name"><strong>${esc(x.name)}</strong><small>${esc(DAY.format(x.start))} · ${x.read ? t('wege.incoming.waiting') : t('wege.incoming.reading')}</small></td>
+            <td class="w-num">${x.length ? fmtDistance(x.length) : ''}</td><td class="w-more"></td>
           </tr>`;
     if (wait.length && view.sort === 'date') for (const x of [...list, ...wait].sort((a, b) => (b.start - a.start) * -view.dir)) { const y = yearOf(x); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(x); }
     else for (const tk of list) { const y = yearOf(tk); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(tk); }
@@ -499,13 +513,11 @@ function paintGroups() {
     const rowOf = (tk) => `
           <tr data-id="${esc(tk.id)}" tabindex="0" class="${shownOnMap(tk) ? '' : 'off-map'}">
             <td class="w-icon"><span class="msr" style="color:${colorOf(tk)}">${iconOf(tk)}</span></td>
-            <td class="w-name"><strong>${esc(tk.name || t('wege.default_way'))}</strong><small>${esc([view.sort === 'date' ? DATE.format(tk.start) : SHORT.format(tk.start), originOf(tk)].filter(Boolean).join(' · '))}${
+            <td class="w-name"><strong>${esc(tk.name || t('wege.default_way'))}</strong><small>${esc([view.sort === 'date' ? DAY.format(tk.start) : SHORT.format(tk.start), originOf(tk)].filter(Boolean).join(' · '))}${
               hasValues(tk) ? mark('monitor_heart', t('wege.row.health')) : ''}${tk.pin ? mark('offline_pin', t('wege.row.pinned')) : ''}${
-              tk.stub ? mark('folder', t('wege.row.stub')) : ''}</small>${tagLine(tk)}</td>
-            <td class="w-num">${view.sort === 'speed' ? tempo(tk, moving(tk) > 0 ? tk.length / moving(tk) : 0) : fmtDistance(tk.length)}<small>${fmtTime(moving(tk))}</small></td>
-            <td class="w-eye">${picking ? `<input type="checkbox" class="row-pick" data-pick="${esc(tk.id)}" ${picking.has(tk.id) ? 'checked' : ''} aria-label="${t('wege.row.compare')}">`
-              : `<button type="button" class="row-eye" data-eye="${esc(tk.id)}" aria-pressed="${shownOnMap(tk)}"
-              title="${shownOnMap(tk) ? t('wege.row.hide') : t('wege.row.show')}"><span class="msr">${shownOnMap(tk) ? 'visibility' : 'visibility_off'}</span></button>`}</td>
+              tk.stub ? mark('folder', t('wege.row.stub')) : ''}${shownOnMap(tk) ? '' : mark('visibility_off', t('wege.look.hidden'))}</small>${tagLine(tk)}</td>
+            <td class="w-num">${view.sort === 'speed' ? tempo(tk, moving(tk) > 0 ? tk.length / moving(tk) : 0) : fmtDistance(tk.length)}<small>${fmtDuration(moving(tk))}</small></td>
+            <td class="w-more">${picking ? `<input type="checkbox" class="row-pick" data-pick="${esc(tk.id)}" ${picking.has(tk.id) ? 'checked' : ''} aria-label="${t('wege.row.compare')}">` : dots(tk)}</td>
           </tr>`;
     // Nicht nach Datum: eine Liste, oben die Summe
     if (view.sort !== 'date') {
@@ -517,16 +529,25 @@ function paintGroups() {
       paintMap();
       return;
     }
+    // Im Jahr nach Monaten, mit Strecke
+    const months = (rows) => {
+      const by = new Map();
+      for (const x of rows) { const m = new Date(x.start).getMonth(); if (!by.has(m)) by.set(m, []); by.get(m).push(x); }
+      return [...by.values()].map((xs) => {
+        const sum = xs.reduce((a, x) => a + (x.key ? 0 : x.length), 0);
+        return `<tr class="w-month"><th colspan="4" scope="colgroup"><span>${MONTH.format(xs[0].start)}</span><span>${sum ? km(sum) : ''}</span></th></tr>${xs.map((x) => (x.key ? rowWait(x) : rowOf(x))).join('')}`;
+      }).join('');
+    };
     setHtml(box, [...byYear].map(([y, rows]) => {
       const ts = rows.filter((x) => !x.key), waits = rows.length - ts.length;
       const sum = ts.reduce((a, tk) => a + tk.length, 0), time = ts.reduce((a, tk) => a + moving(tk), 0);
       const shown = ts.filter((tk) => shownOnMap(tk)).length;
       return `<details class="wege-year${shown || waits ? '' : ' off-map'}" ${fold(y, shown || waits, searching)}>
-        <summary><button type="button" class="year-eye" data-year="${y}" aria-pressed="${shown > 0}"
-            title="${shown ? t('wege.recorded.year_hide', { y }) : t('wege.recorded.year_show', { y })}"><span class="msr">${shown ? 'visibility' : 'visibility_off'}</span></button>
-          <strong>${y}</strong>
-          <small>${t('wege.recorded.sum', { n: ts.length, km: km(sum), time: fmtTime(time) })}${shown && shown < ts.length ? t('wege.recorded.shown', { n: shown }) : ''}${waits ? t('wege.incoming.sum', { n: waits }) : ''}</small></summary>
-        <table class="wege-table"><tbody>${rows.map((x) => (x.key ? rowWait(x) : rowOf(x))).join('')}</tbody></table>
+        <summary><strong>${y}</strong>
+          <small>${t('wege.recorded.sum', { n: ts.length, km: km(sum), time: fmtDuration(time) })}${shown && shown < ts.length ? t('wege.recorded.shown', { n: shown }) : ''}${waits ? t('wege.incoming.sum', { n: waits }) : ''}</small>
+          <button type="button" class="year-eye" data-year="${y}" aria-pressed="${shown > 0}"
+            title="${shown ? t('wege.recorded.year_hide', { y }) : t('wege.recorded.year_show', { y })}"><span class="msr">${shown ? 'visibility' : 'visibility_off'}</span></button></summary>
+        <table class="wege-table"><tbody>${months(rows)}</tbody></table>
       </details>`;
     }).join('') + (all.length && !list.length ? `<p class="muted">${t('wege.recorded.none')}</p>` : ''));
     paintPicking();
@@ -534,17 +555,6 @@ function paintGroups() {
   paintMap();
 }
 
-content.addEventListener('change', (e) => {
-  const k = e.target.closest('[data-view]')?.dataset.view;
-  if (!k || selected) return;
-  view[k] = e.target.value;
-  // Name: A–Z zuerst, Zahlen: das Größte zuerst
-  if (k === 'sort') view.dir = e.target.value === 'name' ? 1 : -1;
-  saveView();
-  for (const key of folds.keys()) if (key.startsWith(`${tab}:`)) folds.delete(key);   // andere Auswahl, andere Gruppen
-  paintGroups();
-  fitView();
-});
 content.addEventListener('input', (e) => {
   if (!e.target.matches('.wege-search input')) return;
   query[tab] = e.target.value;
@@ -572,22 +582,22 @@ content.addEventListener('click', (e) => {
     fitView();
     return;
   }
-  // Auge an der Zeile: diesen einen Weg ein- bzw. ausblenden (öffnet ihn nicht)
-  const rowEye = e.target.closest('.row-eye');
-  if (rowEye) {
-    e.stopPropagation();
-    const item = all.find((x) => x.id === rowEye.dataset.eye);
-    if (item) tracks.put({ ...withShown(item, !shownOnMap(item)), updated: Date.now() }).then(load).then(() => { paintGroups(); });
-    return;
-  }
+  const more = e.target.closest('.row-more');
+  if (more) { openRowMenu(more); return; }
+  const rowDo = e.target.closest('[data-row-do]');
+  if (rowDo) { rowAction(rowDo.dataset.rowDo, rowDo.parentElement.dataset.id); return; }
   const tk = e.target.closest('.ent-tabs [role="tab"]');
   if (tk) {
     e.preventDefault();
     if (tk.dataset.tab !== tab) { tab = tk.dataset.tab; showList({ push: true }); fitView(); }
     return;
   }
-  if (e.target.closest('[data-view-dir]')) { view.dir = -view.dir; saveView(); paintGroups(); return; }
-  if (e.target.closest('[data-view-reset]')) { Object.assign(view, { sport: '', tag: '', since: '' }); saveView(); paintGroups(); fitView(); return; }
+  const clear = e.target.closest('[data-view-clear]')?.dataset.viewClear;
+  if (clear) {
+    if (clear === 'show') setShow('all'); else if (clear === 'sort') Object.assign(view, { sort: 'date', dir: -1 }); else view[clear] = '';
+    viewChanged();
+    return;
+  }
   const listDo = e.target.closest('[data-list]')?.dataset.list;
   // Alle sichtbaren (Filter, Suche) zum Vergleich ankreuzen – nochmal: keinen
   if (listDo === 'pick-all' && picking) {
@@ -596,6 +606,7 @@ content.addEventListener('click', (e) => {
     paintGroups();
     return;
   }
+  if (listDo === 'filter') { pickFilter(); return; }
   if (listDo === 'open-typed') { openLinkText(query[tab]); return; }
   if (listDo === 'compare-cancel') { picking = null; showList(); return; }
   if (listDo === 'compare-go' && picking?.size > 1) { openCompare([...picking], { push: true }); return; }
@@ -637,6 +648,71 @@ content.addEventListener('click', (e) => {
     return;
   }
 });
+
+/* ── Menü an der Zeile ────────────────────────────────────────────────────── */
+
+const itemOf = (id) => (tab === 'geplant' ? planned : all).find((x) => x.id === id);
+function openRowMenu(button) {
+  const tk = itemOf(button.dataset.more), menu = $('#row-menu', content);
+  if (!tk || !menu) return;
+  const item = (act, icon, label, cls = '') => `<button type="button" class="${cls}" data-row-do="${act}"><span class="msr">${icon}</span> ${label}</button>`;
+  const isTrack = 'start' in tk, shown = isTrack && shownOnMap(tk);
+  menu.innerHTML = (isTrack ? item('eye', shown ? 'visibility_off' : 'visibility', shown ? t('wege.row.hide') : t('wege.row.show')) : '')
+    + item('rename', 'edit', t('wege.row.rename'))
+    + item('share', 'share', t('wege.actions.share'))
+    + (isTrack ? item('compare', 'compare_arrows', t('wege.actions.compare')) : '')
+    + item('delete', 'delete', t('common.delete'), 'danger');
+  menu.dataset.id = tk.id;
+  menu.opener = button;
+  menu.showPopover();
+}
+content.addEventListener('scroll', () => { const m = $('#row-menu', content); if (m?.matches(':popover-open')) m.hidePopover(); }, { passive: true });
+
+async function rowAction(act, id) {
+  $('#row-menu', content)?.hidePopover();
+  const tk = itemOf(id);
+  if (!tk) return;
+  const isTrack = 'start' in tk;
+  if (act === 'eye') {
+    await tracks.put({ ...withShown(tk, !shownOnMap(tk)), updated: Date.now() });
+    await load();
+    refreshList();
+  } else if (act === 'rename') {
+    const v = await ask({ icon: 'edit', title: t('wege.row.rename'), html: `<input type="text" name="name" maxlength="120" aria-label="${t('wege.view.sort.name')}" value="${esc(tk.name ?? '')}">`,
+      buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('common.save'), primary: true }], read: (dlg) => ({ name: dlg.querySelector('input').value.trim() }) });
+    if (!v?.name || v.name === tk.name) return;
+    // Selbst benannt: WMap vergibt keinen Namen mehr (data/auto-name.js)
+    if (isTrack) await tracks.put({ ...(itemOf(id) ?? tk), name: v.name, nameAuto: v.name, updated: Date.now() }); else tours.save({ ...tk, name: v.name });
+    await load();
+    refreshList();
+  } else if (act === 'share') {
+    if (!isTrack) { shareTour(tk); return; }
+    // Liegt sie nur im Ordner: erst ganz holen
+    const full = await tracks.full(tk).catch(() => null);
+    if (full) shareTrack(full); else toast(t('wege.track.need_folder'));
+  } else if (act === 'compare') {
+    picking = new Set([id]);
+    const y = content.scrollTop;
+    showList({ quiet: true });
+    content.scrollTop = y;
+    toast(t('wege.pick.more'));
+  } else if (act === 'delete' && await askDelete(tk)) {
+    await load();
+    refreshList();
+    fitView();
+  }
+}
+const shareTour = (tk) => share({ title: tk.name, text: tk.name, url: async () => `${pageUrl('tour.html')}#t=${await encodeShare(tk)}` }, toast);
+/** Nachfragen und löschen → gelöscht? */
+async function askDelete(tk) {
+  const isTrack = 'start' in tk;
+  const v = await ask({ icon: 'delete', title: t('wege.delete.title', { name: tk.name || (isTrack ? t('wege.default_way') : t('wege.default_tour')) }), text: isTrack ? t('wege.delete.track') : t('wege.delete.tour'),
+    buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('common.delete'), primary: true }] });
+  if (v !== 'yes') return false;
+  if (isTrack) await tracks.remove(tk.id); else tours.remove(tk.id);
+  return true;
+}
+
 content.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   if (e.target.matches('tr[data-incoming]')) openIncoming(e.target.dataset.incoming);
@@ -805,6 +881,7 @@ async function importFiles(files, kind) {
 content.addEventListener('change', async (e) => {
   const inp = e.target.closest('[data-file]');
   if (!inp?.files?.length) return;
+  inp.closest('[popover]')?.hidePopover();
   await importFiles([...inp.files], inp.dataset.file);
   inp.value = '';
 });
@@ -1438,7 +1515,7 @@ function paintLapTable(tk) {
 content.addEventListener('toggle', (e) => {
   const pop = e.target;
   if (!pop.matches?.('.weg-pop') || e.newState !== 'open') return;
-  const b = $(`[popovertarget="${pop.id}"]`, content)?.getBoundingClientRect();
+  const b = (pop.opener ?? $(`[popovertarget="${pop.id}"]`, content))?.getBoundingClientRect();
   if (!b) return;
   const w = pop.offsetWidth, h = pop.offsetHeight, gap = 6;
   const below = b.bottom + gap + h <= innerHeight - gap;
@@ -1592,17 +1669,13 @@ content.addEventListener('click', async (e) => {
   } else if (act === 'share' && 'start' in tk) {
     shareTrack(tk);
   } else if (act === 'share') {
-    share({ title: tk.name, text: tk.name, url: async () => `${pageUrl('tour.html')}#t=${await encodeShare(tk)}` }, toast);
+    shareTour(tk);
   } else if (act === 'gpx' && 'start' in tk) {
     downloadTrack(tk);
   } else if (act === 'gpx') {
     download(`${(tk.name || t('wege.file_default')).replace(/[^\wäöüß]+/gi, '-')}.gpx`, 'start' in tk ? trackGpx(tk) : toGpx(tk, coordsOf(tk.shape)));
   } else if (act === 'delete') {
-    const isTrack = 'start' in tk;
-    const v = await ask({ icon: 'delete', title: t('wege.delete.title', { name: tk.name || (isTrack ? t('wege.default_way') : t('wege.default_tour')) }), text: isTrack ? t('wege.delete.track') : t('wege.delete.tour'),
-      buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'yes', label: t('common.delete'), primary: true }] });
-    if (v !== 'yes') return;
-    if (isTrack) await tracks.remove(tk.id); else tours.remove(tk.id);
+    if (!await askDelete(tk)) return;
     await load();
     backToList();
     fitView();

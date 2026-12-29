@@ -1594,7 +1594,12 @@
         "label": "Tagg",
         "all": "Alla taggar"
       },
-      "reset": "Alla"
+      "reset": "Återställ",
+      "clear": "Ta bort filter",
+      "done": {
+        "one": "Visa {n} tur",
+        "other": "Visa {n} turer"
+      }
     },
     "pick": {
       "all": "Markera alla",
@@ -1648,7 +1653,8 @@
     "tools": {
       "plan": "Planera tur",
       "record": "Spela in",
-      "import": "Importera GPX/FIT"
+      "import": "Importera GPX/FIT",
+      "add": "Ny"
     },
     "tabs": {
       "planned": "Planerade",
@@ -1656,18 +1662,7 @@
       "transit": "Buss &amp; tåg",
       "places": "Platser"
     },
-    "hint": {
-      "places": "Platser: dina bokmärken i listor – varje lista går att dela, allt på kartan.",
-      "transit": "Buss & tåg: sparade förbindelser – kommande överst, tidigare hopfällda under.",
-      "planned": "Planerade: turer du fortfarande vill cykla eller gå – från planeraren, övertagna eller importerade.",
-      "recorded": "Inspelade: turer du faktiskt har cyklat eller gått.",
-      "on_map": "På kartan: <strong>{label}</strong> – ögat vid året visar och döljer. <a href=\"./settings.html\">Ändra</a>"
-    },
     "search": {
-      "places": "Sök – namn, lista, plats …",
-      "transit": "Sök – plats, linje, datum …",
-      "planned": "Sök – namn, beskrivning, länk …",
-      "recorded": "Sök – namn, plats, tagg, länk …",
       "label": "Sök",
       "open_link": "Öppna länk"
     },
@@ -1727,7 +1722,8 @@
       "stub": "Ligger i mappen – hämtas när du öppnar den",
       "compare": "Till jämförelsen",
       "hide": "Dölj på kartan",
-      "show": "Visa på kartan"
+      "show": "Visa på kartan",
+      "rename": "Byt namn"
     },
     "recorded": {
       "sum": {

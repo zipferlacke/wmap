@@ -1680,7 +1680,14 @@
         "label": "Tag",
         "all": "Wszystkie tagi"
       },
-      "reset": "Wszystkie"
+      "reset": "Resetuj",
+      "clear": "Usuń filtr",
+      "done": {
+        "one": "Pokaż {n} trasę",
+        "few": "Pokaż {n} trasy",
+        "many": "Pokaż {n} tras",
+        "other": "Pokaż {n} trasy"
+      }
     },
     "pick": {
       "all": "Zaznacz wszystkie",
@@ -1738,7 +1745,8 @@
     "tools": {
       "plan": "Zaplanuj trasę",
       "record": "Nagrywaj",
-      "import": "Importuj GPX/FIT"
+      "import": "Importuj GPX/FIT",
+      "add": "Nowa"
     },
     "tabs": {
       "planned": "Zaplanowane",
@@ -1746,18 +1754,7 @@
       "transit": "Komunikacja",
       "places": "Miejsca"
     },
-    "hint": {
-      "places": "Miejsca: twoje zakładki w listach – każdą listę można udostępnić, wszystko na mapie.",
-      "transit": "Komunikacja: zapamiętane połączenia – nadchodzące na górze, minione zwinięte pod spodem.",
-      "planned": "Zaplanowane: trasy, które dopiero chcesz przejechać lub przejść – z planera, przejęte lub zaimportowane.",
-      "recorded": "Nagrane: trasy, które naprawdę przejechałeś lub przeszedłeś.",
-      "on_map": "Na mapie: <strong>{label}</strong> – oko przy roku pokazuje i ukrywa. <a href=\"./settings.html\">Zmień</a>"
-    },
     "search": {
-      "places": "Szukaj – nazwa, lista, miejsce …",
-      "transit": "Szukaj – miejsce, linia, data …",
-      "planned": "Szukaj – nazwa, opis, link …",
-      "recorded": "Szukaj – nazwa, miejsce, tag, link …",
       "label": "Szukaj",
       "open_link": "Otwórz link"
     },
@@ -1825,7 +1822,8 @@
       "stub": "Leży w folderze – zostanie pobrana przy otwarciu",
       "compare": "Do porównania",
       "hide": "Ukryj na mapie",
-      "show": "Pokaż na mapie"
+      "show": "Pokaż na mapie",
+      "rename": "Zmień nazwę"
     },
     "recorded": {
       "sum": {

@@ -270,12 +270,19 @@ body.readonly {
     small { color: var(--muted); font-size: var(--fs-200); }
 }
 
-/* Oben in Meine Touren: Tour planen / Aufzeichnen und GPX importieren */
-.wege-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    > .button { flex: 1 1 9rem; justify-content: center; cursor: pointer; background: var(--surface-2); }
+/* Oben in Meine Touren: Suche, Filter, „+“ */
+.wege-top {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: center; gap: .4rem;
+    background: var(--surface); box-shadow: 0 0 0 .4rem var(--surface);
+    .wege-search { flex: 1; min-width: 0; input { padding: .5rem 0; } }
+}
+.wege-round {
+    display: grid; place-items: center; flex: none; width: 2.3rem; height: 2.3rem; padding: 0;
+    border: 0; border-radius: 50%; background: var(--surface-2); color: inherit; cursor: pointer;
+    .msr { font-size: 1.25rem; }
+    &:hover { background: color-mix(in srgb, var(--route) 14%, var(--surface-2)); }
+    &[aria-pressed="true"] { background: color-mix(in srgb, var(--route) 18%, var(--surface)); color: var(--route); }
 }
 /* Unten: Hinweis auf „Sicherung & Abgleich“ */
 /* Hinweis auf doppelte Touren – über der Liste */
@@ -427,8 +434,6 @@ label.button.primary { background: var(--route); color: #fff; cursor: pointer; .
 body.wege-page { overflow: hidden; }
 .wege-page #map { position: fixed; inset: 0; }
 
-.wege-search { position: sticky; top: 0; z-index: 2; box-shadow: 0 0 0 .4rem var(--surface); }
-
 /* Jahr (bzw. Gruppe) als Aufklapp-Zeile – mit Pfeil, damit man sieht, dass sie aufgeht */
 .wege-year {
     & + .wege-year { margin-top: .4rem; }
@@ -559,9 +564,9 @@ body.wege-page { overflow: hidden; }
     p { max-width: 15rem; margin: .4rem 0 0; font-size: var(--fs-100); }
     &.weg-more {
         padding: .3rem;
-        button {
-            display: flex; align-items: center; gap: .6rem; width: 100%; padding: .5rem .7rem; border: 0; border-radius: .5rem;
-            background: none; color: inherit; font: inherit; font-size: var(--fs-200); text-align: left; cursor: pointer;
+        button, a, label {
+            display: flex; align-items: center; gap: .6rem; box-sizing: border-box; width: 100%; padding: .5rem .7rem; border: 0; border-radius: .5rem;
+            background: none; color: inherit; font: inherit; font-size: var(--fs-200); text-align: left; text-decoration: none; cursor: pointer;
             .msr { color: var(--muted); font-size: 1.2rem; }
             &:hover, &:focus-visible { background: var(--surface-2); outline: none; }
             &.danger, &.danger .msr { color: light-dark(#c92a2a, #ff8787); }
@@ -691,7 +696,6 @@ body.wege-page { overflow: hidden; }
 }
 
 .wege-panel .ent-tabs small { color: var(--muted); font-size: var(--fs-100); font-weight: 400; margin-left: .15rem; }
-.wege-panel .tab-hint { margin-top: -.25rem; }
 .wege-panel .tour-text { white-space: pre-line; }
 
 /* ── Entdecken ────────────────────────────────────────────────────────────── */
@@ -991,19 +995,38 @@ body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { dis
 }
 .wege-table .w-name small { display: block; }
 .wege-table .w-mark[title^="Mit Gesundheitsdaten"] { color: light-dark(#e03131, #ff8787); }
-/* Auge an der Zeile: diesen einen Weg auf der Karte ein- bzw. ausblenden */
-.wege-table .w-eye { width: 2rem; padding-left: 0; }
-.wege-table .row-eye {
-    display: grid; place-items: center;
-    width: 2rem; height: 2rem; padding: 0;
-    border: 0; border-radius: 50%;
-    background: none; color: var(--route); cursor: pointer;
-    .msr { font-size: 1.15rem; }
-    &:hover { background: color-mix(in srgb, var(--route) 14%, transparent); }
-    &[aria-pressed="false"] { color: var(--muted); }
+/* ⋮ an der Zeile (im Modus „Vergleichen“ das Kästchen) */
+.wege-table .w-more { width: 2rem; padding: 0; text-align: right; }
+.wege-table .row-more {
+    display: grid; place-items: center; width: 2rem; height: 2.4rem; margin-right: -.4rem; padding: 0;
+    border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer;
+    .msr { font-size: 1.25rem; }
+    &:hover { background: var(--surface-2); }
 }
-/* Hinweis oben samt „Auf der Karte“ in einem Absatz */
-.wege-panel .tab-hint { .msr { font-size: 1.05rem; vertical-align: -.2rem; margin-left: .2rem; } a { color: var(--route); } }
+/* Übersicht: Jahr als Überschrift, darunter die Monate, Symbol der Art im Kreis */
+.wege-groups {
+    .wege-year {
+        & + .wege-year { margin-top: .6rem; }
+        summary {
+            padding: .3rem 0; background: none; border-radius: .5rem;
+            strong { font-size: 1.15rem; }
+            small { flex: 1; min-width: 0; margin: 0; }
+            .year-eye { margin: -.3rem 0; }
+            &:hover { background: none; strong { color: var(--route); } }
+        }
+    }
+    .wege-table {
+        td { padding: .4rem .3rem; &:first-child { padding-left: 0; } }
+        .w-icon { width: 2.3rem; }
+        .w-icon .msr { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-size: 1.15rem; background: color-mix(in srgb, currentColor 12%, transparent); }
+        .w-month {
+            cursor: default; border-top: 0;
+            &:hover { background: none; }
+            th { padding: .55rem 0 .2rem; color: var(--muted); font-size: var(--fs-100); font-weight: 600; text-align: left; }
+            th span + span { float: right; }
+        }
+    }
+}
 /* Geteilter Link in der Suche: darunter „Link öffnen“ */
 .wege-open-link {
     display: flex; align-items: center; gap: .6rem; width: 100%; padding: .55rem .75rem; border: 0; border-radius: .9rem;
@@ -1138,18 +1161,22 @@ body.readonly .tour-mapbar .edit-only, body.readonly #tour-more .edit-only { dis
 .cmp-all summary { display: flex; align-items: center; gap: .4rem; cursor: pointer; font-weight: 600; .msr { color: var(--route); } }
 .cmp-charts { display: grid; gap: .75rem; }
 
-/* Aufgezeichnet: Kopfzeile zum Sortieren und Filtern (Auswahlfelder als Chips) */
-.wege-head {
-    display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .4rem 0;
-    .chip { min-height: 2rem; }
+/* Aufgezeichnet: was gefiltert ist, als Chips zum Wegnehmen; Dialog „Sortieren und filtern“ (pages/wege-filter.js) */
+.wege-head-box {
+    display: flex; flex-wrap: wrap; gap: .35rem;
+    &:empty { display: none; }
+    .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--route) 14%, transparent); border-color: transparent; color: var(--route); padding: .2rem .55rem; font-size: var(--fs-200); .msr { font-size: 1rem; color: inherit; } }
 }
-.wege-head .head-pick {
-    display: inline-flex; width: auto; flex: none; margin: 0; align-items: center; gap: .2rem; padding: 0 .2rem 0 .5rem; min-height: 2rem;
-    border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: var(--fs-200);
-    > .msr { font-size: 1.1rem; color: var(--muted); }
-    select { width: auto; min-height: 0; height: auto; border: 0; background: transparent; color: inherit; font: inherit; padding: .2rem .1rem; max-width: 11rem; }
-    &.on { border-color: var(--route); background: color-mix(in srgb, var(--route) 12%, var(--surface)); > .msr { color: var(--route); } }
+dialog.wege-filter {
+    h4 { margin: .7rem 0 .3rem; color: var(--muted); font-size: var(--fs-200); font-weight: 600; &:first-child { margin-top: 0; } }
+    .chip-row { display: flex; flex-wrap: wrap; gap: .35rem; overflow: visible; padding: 0; }
+    .chip {
+        display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .7rem; border: 0; border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); cursor: pointer;
+        .msr { font-size: 1.05rem; }
+        &[aria-pressed="true"] { background: color-mix(in srgb, var(--route) 18%, transparent); color: var(--route); font-weight: 600; .msr { color: inherit; } }
+    }
 }
+.compare-bar .button { flex: 0 1 auto; padding: .3rem .6rem; font-size: var(--fs-200); .msr { font-size: 1.1rem; } }
 .wege-sum { margin: .2rem 0 .4rem; }
 /* Tags an der Zeile und im Weg */
 .w-tags { display: flex; flex-wrap: wrap; gap: .2rem; margin-top: .15rem;

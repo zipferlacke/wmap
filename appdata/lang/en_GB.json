@@ -1594,7 +1594,12 @@
         "label": "Tag",
         "all": "All tags"
       },
-      "reset": "All"
+      "reset": "Reset",
+      "clear": "Remove filter",
+      "done": {
+        "one": "Show {n} tour",
+        "other": "Show {n} tours"
+      }
     },
     "pick": {
       "all": "Select all",
@@ -1648,7 +1653,8 @@
     "tools": {
       "plan": "Plan tour",
       "record": "Record",
-      "import": "Import GPX/FIT"
+      "import": "Import GPX/FIT",
+      "add": "New"
     },
     "tabs": {
       "planned": "Planned",
@@ -1656,18 +1662,7 @@
       "transit": "Bus &amp; train",
       "places": "Places"
     },
-    "hint": {
-      "places": "Places: your bookmarks in lists – each list shareable, everything on the map.",
-      "transit": "Bus & train: saved connections – upcoming ones on top, past ones collapsed below.",
-      "planned": "Planned: tours you still want to ride or walk – from the planner, adopted or imported.",
-      "recorded": "Recorded: tracks you have actually ridden or walked.",
-      "on_map": "On the map: <strong>{label}</strong> – the eye next to the year shows and hides. <a href=\"./settings.html\">Change</a>"
-    },
     "search": {
-      "places": "Search – name, list, place …",
-      "transit": "Search – place, line, date …",
-      "planned": "Search – name, description, link …",
-      "recorded": "Search – name, place, tag, link …",
       "label": "Search",
       "open_link": "Open link"
     },
@@ -1727,7 +1722,8 @@
       "stub": "Is in the folder – fetched when opened",
       "compare": "For comparison",
       "hide": "Hide on the map",
-      "show": "Show on the map"
+      "show": "Show on the map",
+      "rename": "Rename"
     },
     "recorded": {
       "sum": {

@@ -1021,20 +1021,19 @@ Die ersten zwei:
 | Gruppen | Zu Fuß · Rad · Auto | Jahre, jede Tour in der Farbe ihrer Art |
 | Zahlen | Strecke, Anstieg | Strecke, Zeit in Bewegung, Tempo, Puls |
 
-- **Kopfzeile in Aufgezeichnet:** sortieren nach Datum, Länge, Dauer, Tempo
-  oder Name (der Pfeil daneben dreht um) und filtern nach Art, Tag und
-  Zeitraum (letzte 30/90 Tage, letztes Jahr, dieses Jahr), „Alle“ setzt
-  zurück; gemerkt (`wmap.wegeView`). Nach Datum bleiben die Jahre, sonst eine
-  Liste mit der Summe oben. Im Auswahlmodus kreuzt **Alle auswählen**
-  alle sichtbaren an – erst filtern, dann alle vergleichen. Der Hinweis
-  „Aufgezeichnet: …“ und „Auf der Karte: … Ändern“ stehen in einer Zeile ganz
-  oben (mehr Platz für die Touren).
+- **Sortieren und Filtern** (Knopf neben der Suche, `js/pages/wege-filter.js`):
+  nach Datum, Länge, Dauer, Tempo oder Name (dieselbe Wahl noch einmal dreht
+  um), nach Art, Tag und Zeitraum, dazu was auf der Karte liegt. Jede Wahl
+  gilt sofort; gemerkt (`wmap.wegeView`). Was von der Voreinstellung
+  abweicht, steht als Chip zum Wegnehmen über der Liste. Nach Datum ist die
+  Liste nach Jahren und darin nach Monaten geteilt, sonst eine Liste mit der
+  Summe oben. Im Auswahlmodus kreuzt **Alle auswählen** alle sichtbaren an –
+  erst filtern, dann alle vergleichen.
 - **Auswählen per langem Tippen:** lange auf eine Zeile (Maus halten) wählt
   sie aus statt sie zu öffnen – die Liste geht in den Auswahlmodus, weitere
   kreuzt ein kurzer Tipp an; wer beim Halten scrollt, wählt nichts. Die
   Liste springt dabei nicht nach oben – die Zeile bleibt unter dem Finger. Die
-  Leiste („2 gewählt“, Abbrechen) steht unter der Kopfzeile mit Sortieren und
-  Filtern: **Vergleichen** (ab zwei) und **Tag** – gibt allen ausgewählten
+  Leiste („2 gewählt“, Abbrechen) steht unter der Suche: **Vergleichen** (ab zwei) und **Tag** – gibt allen ausgewählten
   einen Tag (vorhandene zum Antippen; Abbrechen setzt keinen). Die Suche
   findet Touren auch über ihre Tags.
 - **Immer aktuell:** Kommen im Hintergrund Touren dazu oder ändern sich
@@ -1058,9 +1057,9 @@ Die ersten zwei:
 - **Tags:** im Weg direkt unter dem Datum (Chips, „+ Tag“) – z. B. „Rennen“,
   „Vorbereitung“; vorhandene werden vorgeschlagen. Sie stehen an der Zeile,
   filtern die Liste und stehen in der GPX-Datei (`<wmap:track tags="…"/>`).
-- **Oben:** nur Tour planen bzw. Aufzeichnen und GPX/FIT importieren (mehrere
+- **Oben:** Suche, Filter und „+“ – darin Tour planen bzw. Aufzeichnen und GPX/FIT importieren (mehrere
   Dateien bzw. solche, die es als Tour schon gibt: mit der Rückfrage aus
-  [15](#mehrere-dateien-eine-frage-für-alle)), darunter die Suche (Name, Ort, Jahr, Monat, Profil, Tag …;
+  [15](#mehrere-dateien-eine-frage-für-alle)). Die Suche (Name, Ort, Jahr, Monat, Profil, Tag …;
   steht ein WMap-Link darin, erscheint „Link öffnen“, Enter öffnet ihn),
   dann je Gruppe eine Tabelle – Jahre bzw. Gruppen als Aufklapp-Zeile mit
   Pfeil. Überfahren einer Zeile hebt die Linie auf der Karte hervor.
@@ -1078,11 +1077,12 @@ Die ersten zwei:
     Monat voll, dann in Monatsschritten bis 0,4 ab zwei Jahren.
   - **Zeile:** Symbol der Art in ihrer Farbe, Name, darunter Datum · Art ·
     Herkunft (ohne Uhrzeit) und kleine Symbole: Gesundheitsdaten (Puls,
-    Frequenz, Leistung), offline verfügbar, liegt im Ordner. Rechts das
-    **Auge der Zeile**: diese eine Tour auf der Karte aus- bzw. einblenden.
+    Frequenz, Leistung), offline verfügbar, liegt im Ordner. ausgeblendet. Rechts
+    **⋮**: auf der Karte aus- bzw. einblenden, umbenennen, teilen,
+    vergleichen, löschen (geplante: umbenennen, teilen, löschen).
   - **Auf der Karte** liegt, was in den eingestellten Zeitraum fällt
     (Einstellungen → Daten: alle · dieses Jahr · letzte 365 · letzte 30
-    Tage). Das **Auge am Jahr** blendet ein Jahr ein oder aus, das Auge an
+    Tage). Das **Auge am Jahr** blendet ein Jahr ein oder aus, ⋮ an
     der Zeile (und „Auf der Karte“ in der Tour) eine einzelne – das geht
     vor; Jahre ohne Sichtbares sind
     zugeklappt, das Auge durchgestrichen. Die Suche zeigt alle Treffer.

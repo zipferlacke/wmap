@@ -1594,7 +1594,12 @@
         "label": "Tag",
         "all": "Alle Tags"
       },
-      "reset": "Alle"
+      "reset": "Zurücksetzen",
+      "clear": "Filter entfernen",
+      "done": {
+        "one": "{n} Tour zeigen",
+        "other": "{n} Touren zeigen"
+      }
     },
     "pick": {
       "all": "Alle auswählen",
@@ -1648,7 +1653,8 @@
     "tools": {
       "plan": "Tour planen",
       "record": "Aufzeichnen",
-      "import": "GPX/FIT importieren"
+      "import": "GPX/FIT importieren",
+      "add": "Neu"
     },
     "tabs": {
       "planned": "Geplant",
@@ -1656,18 +1662,7 @@
       "transit": "Bus &amp; Bahn",
       "places": "Orte"
     },
-    "hint": {
-      "places": "Orte: deine Lesezeichen in Listen – je Liste teilbar, alles auf der Karte.",
-      "transit": "Bus & Bahn: gemerkte Verbindungen – kommende oben, vergangene zugeklappt darunter.",
-      "planned": "Geplant: Touren, die du noch fahren oder laufen willst – aus dem Planer, übernommen oder importiert.",
-      "recorded": "Aufgezeichnet: Wege, die du wirklich gefahren oder gelaufen bist.",
-      "on_map": "Auf der Karte: <strong>{label}</strong> – das Auge am Jahr blendet ein und aus. <a href=\"./settings.html\">Ändern</a>"
-    },
     "search": {
-      "places": "Suchen – Name, Liste, Ort …",
-      "transit": "Suchen – Ort, Linie, Datum …",
-      "planned": "Suchen – Name, Beschreibung, Link …",
-      "recorded": "Suchen – Name, Ort, Tag, Link …",
       "label": "Suchen",
       "open_link": "Link öffnen"
     },
@@ -1727,12 +1722,13 @@
       "stub": "Liegt im Ordner – wird beim Öffnen geholt",
       "compare": "Zum Vergleich",
       "hide": "Auf der Karte ausblenden",
-      "show": "Auf der Karte zeigen"
+      "show": "Auf der Karte zeigen",
+      "rename": "Umbenennen"
     },
     "recorded": {
       "sum": {
-        "one": "{n} Weg · {km} · {time}",
-        "other": "{n} Wege · {km} · {time}"
+        "one": "{n} Tour · {km} · {time}",
+        "other": "{n} Touren · {km} · {time}"
       },
       "none": "Nichts gefunden – Filter oder Suche ändern.",
       "year_hide": "{y} auf der Karte ausblenden",

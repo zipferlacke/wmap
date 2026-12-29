@@ -1594,7 +1594,12 @@
         "label": "Étiquette",
         "all": "Toutes les étiquettes"
       },
-      "reset": "Tous"
+      "reset": "Réinitialiser",
+      "clear": "Retirer le filtre",
+      "done": {
+        "one": "Afficher {n} parcours",
+        "other": "Afficher {n} parcours"
+      }
     },
     "pick": {
       "all": "Tout sélectionner",
@@ -1648,7 +1653,8 @@
     "tools": {
       "plan": "Planifier un parcours",
       "record": "Enregistrer",
-      "import": "Importer GPX/FIT"
+      "import": "Importer GPX/FIT",
+      "add": "Nouveau"
     },
     "tabs": {
       "planned": "Planifiés",
@@ -1656,18 +1662,7 @@
       "transit": "Bus &amp; train",
       "places": "Lieux"
     },
-    "hint": {
-      "places": "Lieux : tes favoris en listes – chaque liste est partageable, tout sur la carte.",
-      "transit": "Bus & train : liaisons mémorisées – les prochaines en haut, les passées repliées en dessous.",
-      "planned": "Planifiés : parcours que tu veux encore faire à vélo ou à pied – venus du planificateur, repris ou importés.",
-      "recorded": "Enregistrés : trajets que tu as vraiment faits à vélo ou à pied.",
-      "on_map": "Sur la carte : <strong>{label}</strong> – l'œil à côté de l'année affiche et masque. <a href=\"./settings.html\">Modifier</a>"
-    },
     "search": {
-      "places": "Chercher – nom, liste, lieu …",
-      "transit": "Chercher – lieu, ligne, date …",
-      "planned": "Chercher – nom, description, lien …",
-      "recorded": "Chercher – nom, lieu, étiquette, lien …",
       "label": "Chercher",
       "open_link": "Ouvrir le lien"
     },
@@ -1727,7 +1722,8 @@
       "stub": "Est dans le dossier – récupéré à l'ouverture",
       "compare": "Pour comparer",
       "hide": "Masquer sur la carte",
-      "show": "Afficher sur la carte"
+      "show": "Afficher sur la carte",
+      "rename": "Renommer"
     },
     "recorded": {
       "sum": {

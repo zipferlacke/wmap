@@ -1597,7 +1597,12 @@
         "label": "Merke",
         "all": "Alle merker"
       },
-      "reset": "Alle"
+      "reset": "Tilbakestill",
+      "clear": "Fjern filter",
+      "done": {
+        "one": "Vis {n} tur",
+        "other": "Vis {n} turer"
+      }
     },
     "pick": {
       "all": "Velg alle",
@@ -1651,7 +1656,8 @@
     "tools": {
       "plan": "Planlegg tur",
       "record": "Ta opp",
-      "import": "Importer GPX/FIT"
+      "import": "Importer GPX/FIT",
+      "add": "Ny"
     },
     "tabs": {
       "planned": "Planlagt",
@@ -1659,18 +1665,7 @@
       "transit": "Buss &amp; tog",
       "places": "Steder"
     },
-    "hint": {
-      "places": "Steder: bokmerkene dine i lister – hver liste kan deles, alt på kartet.",
-      "transit": "Buss & tog: lagrede forbindelser – kommende øverst, tidligere sammenfoldet under.",
-      "planned": "Planlagt: turer du fortsatt vil sykle eller gå – fra planleggeren, overtatt eller importert.",
-      "recorded": "Tatt opp: turer du faktisk har syklet eller gått.",
-      "on_map": "På kartet: <strong>{label}</strong> – øyet ved året viser og skjuler. <a href=\"./settings.html\">Endre</a>"
-    },
     "search": {
-      "places": "Søk – navn, liste, sted …",
-      "transit": "Søk – sted, linje, dato …",
-      "planned": "Søk – navn, beskrivelse, lenke …",
-      "recorded": "Søk – navn, sted, merke, lenke …",
       "label": "Søk",
       "open_link": "Åpne lenke"
     },
@@ -1730,7 +1725,8 @@
       "stub": "Ligger i mappen – hentes ved åpning",
       "compare": "Til sammenligning",
       "hide": "Skjul på kartet",
-      "show": "Vis på kartet"
+      "show": "Vis på kartet",
+      "rename": "Gi nytt navn"
     },
     "recorded": {
       "sum": {
