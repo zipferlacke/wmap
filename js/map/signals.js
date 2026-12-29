@@ -34,7 +34,8 @@ const M_LAT = 111320;
 /** Grundrisse der 3D-Häuser im Blick: [{ ring: [[x, y] …] in m um o, h }] und ein Raster darüber */
 export function houseIndex(map, o) {
   const layer = map.getLayer(HOUSES);
-  if (!layer || map.getLayoutProperty(HOUSES, 'visibility') === 'none') return null;
+  // Häuser aus, Luftbild oder Umsehen: nichts verdeckt
+  if (!layer || map.wmapBuildings?.onMap() === false) return null;
   const kx = M_LAT * Math.cos((o[1] * Math.PI) / 180);
   const xy = ([lon, lat]) => [(lon - o[0]) * kx, (lat - o[1]) * M_LAT];
   const houses = [], grid = new Map();

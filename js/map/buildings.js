@@ -1295,6 +1295,8 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
     setSlow(value) { slow = value; applyFlat(); },
     /** Luftbild: { tiles: Kacheln schon auf den Dächern, houses: Ecken gezeichnet } (Tests) */
     satState: () => ({ tiles: tilesIn, houses: count, z: tex?.z ?? null }),
+    /** Stehen 3D-Häuser auf der normalen Karte – von MapLibre oder von hier? (map/signals.js, map/poi-hide.js) */
+    onMap: () => wantNative(0),
     /** So viele amtliche Kacheln stehen gerade (Tests, Hinweis im Umsehen) */
     officialCount: () => lod2Count,
     /** Design gewechselt: neu einfärben */

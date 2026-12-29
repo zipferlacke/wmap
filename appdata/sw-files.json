@@ -1,6 +1,6 @@
 {
 "version": "3.4.0",
-"build": "39e9c9bc13",
+"build": "9572babf5a",
 "files": {
 "./": "42a409670bab",
 "appdata/manifest.json": "cedeec05da74",
@@ -146,7 +146,7 @@
 "js/extensions/rights.js": "f8aded5102b6",
 "js/map/aerial-lands.js": "f752114ea16c",
 "js/map/aerial.js": "47b6235618b9",
-"js/map/buildings.js": "73fe35db9bfa",
+"js/map/buildings.js": "e1a3fdf8e384",
 "js/map/extensions.js": "a3d4a94bf805",
 "js/map/keys.js": "539bccd4dd73",
 "js/map/layers.js": "49efb9d7bbc4",
@@ -161,7 +161,7 @@
 "js/map/presets.js": "fe12171fe70f",
 "js/map/rail-lines.js": "c16331907379",
 "js/map/satellite.js": "bb534a5c2265",
-"js/map/signals.js": "f3965e528c08",
+"js/map/signals.js": "74d3a6daea7c",
 "js/map/slow-net.js": "d88fa4e54a6f",
 "js/map/street-look.js": "7f7e014b1709",
 "js/map/street-shops.js": "864c801bde7e",
