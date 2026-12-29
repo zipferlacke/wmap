@@ -35,23 +35,43 @@ function count_up($name, $n = 1){
 }
 
 /**
+ * Zufallswert des Tages für Prüfwerte aus Adressen: Ohne ihn lässt sich keine Adresse durch Ausprobieren finden. Beim ersten
+ * Aufruf am neuen Tag werden der alte und alle Prüfwerte der Vortage gelöscht (Geräte, Grenze beim Teilen, Bremse je Minute).
+ */
+function day_salt(): string {
+    global $db_helper;
+    $day = gmdate("Y-m-d");
+    $get = fn() => (string)($db_helper->execSql("SELECT salt FROM DaySalt WHERE day = ?", [$day], "salt")[1][0]["salt"] ?? "");
+    $salt = $get();
+    if ($salt !== "") return $salt;
+    foreach (["DaySalt", "DayDevices"] as $table) $db_helper->execSql("DELETE FROM $table WHERE day < ?", [$day], "salt");
+    $start = strtotime("$day UTC");
+    foreach (["Shares", "MapShares"] as $table) $db_helper->execSql("UPDATE $table SET who = NULL WHERE who IS NOT NULL AND created < CAST(? AS INTEGER)", [$start], "salt");
+    $db_helper->execSql("DELETE FROM RateLimit WHERE minute < CAST(? AS INTEGER)", [intdiv(time(), 60) - 2], "salt");
+    $db_helper->execSql("INSERT OR IGNORE INTO DaySalt (day, salt) VALUES (?, ?)", [$day, bin2hex(random_bytes(16))], "salt");
+    return $get();
+}
+/** Prüfwert des Absenders, nur heute gültig – für die Grenze beim Teilen (api_share.php, api_maps.php) */
+function sender_today(): string {
+    return hash_hmac("sha256", "teilen|".($_SERVER["REMOTE_ADDR"] ?? ""), day_salt());
+}
+
+/**
  * Verschiedene Geräte je Tag (hit:device), auch ohne Nutzungsstatistik: Prüfwert aus Adresse und Browserkennung mit einem
- * Zufallswert, der nur für diesen Tag gilt. Prüfwerte und Zufallswert der Vortage werden gelöscht, dann bleibt nur die Zahl;
+ * Zufallswert, der nur für diesen Tag gilt (day_salt()). Prüfwerte und Zufallswert der Vortage werden gelöscht, dann bleibt nur die Zahl;
  * über Tage hinweg lässt sich niemand wiedererkennen. Näherung: gleiche Geräte hinter einem Anschluss zählen einmal, wer
  * das Netz wechselt, mehrfach.
  */
 function count_device(){
     global $db_helper;
     $day = gmdate("Y-m-d");
-    $db_helper->execSql("INSERT OR IGNORE INTO DaySalt (day, salt) VALUES (?, ?)", [$day, bin2hex(random_bytes(16))], "device");
-    $salt = $db_helper->execSql("SELECT salt FROM DaySalt WHERE day = ?", [$day], "device")[1][0]["salt"] ?? null;
-    if (!$salt) return;
+    $salt = day_salt();
+    if ($salt === "") return;
     $who = hash_hmac("sha256", (is_test() ? "test|" : "").($_SERVER["REMOTE_ADDR"] ?? "")."|".($_SERVER["HTTP_USER_AGENT"] ?? ""), $salt);
     if ($db_helper->execSql("SELECT 1 AS da FROM DayDevices WHERE day = ? AND who = ?", [$day, $who], "device")[1] !== []) return;
     // Zwei Anfragen zugleich: Nur die erste legt die Zeile an und zählt
     if ($db_helper->execSql("INSERT INTO DayDevices (day, who) VALUES (?, ?)", [$day, $who], "device")[0] != 0) return;
     count_up("hit:device");
-    foreach (["DaySalt", "DayDevices"] as $table) $db_helper->execSql("DELETE FROM $table WHERE day < ?", [$day], "device");
 }
 
 function stats($requestArray, $data){

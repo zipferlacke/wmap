@@ -10,7 +10,7 @@
  *   update {id, token, code, rev, editor}  → { ok: true, rev, expires } oder, hat inzwischen jemand anders geändert,
  *                              { ok: false, rev, code, editor } (der neuere Stand – die App fragt, welcher bleibt)
  * Älteres wird bei jedem Aufruf gelöscht. Gegen Missbrauch: höchstens SHARE_PER_DAY Links je Herkunft und Tag –
- * gemerkt wird dafür nur ein Fingerabdruck aus Adresse und Datum (who), nicht die Adresse selbst.
+ * gemerkt wird dafür ein Prüfwert der Adresse (who, sender_today()), der am nächsten Tag gelöscht wird.
  */
 
 const SHARE_KINDS = ['weg', 'tour'];
@@ -34,7 +34,7 @@ function share($requestArray, $data){
             if (!in_array($kind, SHARE_KINDS, true)) return [1, "Unbekannte Art"];
             if ($code === "" || !preg_match('/^[A-Za-z0-9_-]+$/', $code)) return [1, "Der Inhalt passt nicht"];
             if (strlen($code) > MAX_SHARE) return [1, "Die Tour ist zu groß für einen kurzen Link"];
-            $who = hash('sha256', ($_SERVER["REMOTE_ADDR"] ?? "").date("Y-m-d"));
+            $who = sender_today();
             $n = $db_helper->execSql("SELECT COUNT(*) AS n FROM Shares WHERE who = ?", [$who], $request);
             if ($n[0] == 0 && (int)($n[1][0]["n"] ?? 0) >= SHARE_PER_DAY) return [1, "Heute sind schon sehr viele kurze Links entstanden – bitte den langen Link nehmen"];
             $abc = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";

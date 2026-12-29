@@ -2224,6 +2224,8 @@ In der App schickt `js/core/theme.js` beim Start einer Seite zu
 - **Erweiterungen verwalten** (Betreiber): `bEnd/stats.php`, Abschnitt „Erweiterungen“. Sperren (`status = 'blocked'`)
   nimmt eine aus dem Katalog; für den Ersteller ist sie dann privat und lässt sich nicht wieder veröffentlichen. Löschen
   entfernt sie ganz. Wer sie schon hinzugefügt hat, behält sie auf dem Gerät.
+- **Prüfwerte aus Adressen** (`day_salt()`, `sender_today()` in `api_stats.php`): Zufallswert des Tages, beides beim ersten Aufruf am
+  nächsten Tag (UTC) gelöscht. Beim Teilen gilt damit höchstens 40 Links je Anschluss und Tag.
 - **Geräte ohne Nutzungsstatistik:** `appdata/messages.php` zählt verschiedene Geräte je Tag (`hit:device`, `count_device()`):
   Prüfwert aus Adresse und Browserkennung mit Zufallswert des Tages, am nächsten Tag gelöscht. `stats.php` rechnet daraus
   „Alle Nutzer, geschätzt“ hoch. Muss in der Datenschutzerklärung stehen.

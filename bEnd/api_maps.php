@@ -93,7 +93,7 @@ function maps($requestArray, $data){
         if (strlen($code) > MAX_MAP_CODE)                           return [1, "Die Karte ist zu groß dafür"];
         if (!$room)                                                 return [1, "Auf dem Server ist gerade kein Platz – bitte einen anderen Weg nehmen"];
         $days = $kind === "karte" ? 30 : (in_array((int)($data["days"] ?? 30), MAP_DAYS, true) ? (int)$data["days"] : 30);
-        $who = hash("sha256", ($_SERVER["REMOTE_ADDR"] ?? "").date("Y-m-d"));
+        $who = sender_today();
         if ((int)($db_helper->execSql("SELECT COUNT(*) AS n FROM MapShares WHERE who = ?", [$who], $request)[1][0]["n"] ?? 0) >= MAP_PER_DAY) return [1, "Heute sind schon sehr viele kurze Links entstanden – bitte den langen Link nehmen"];
         $abc = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         $id = "";

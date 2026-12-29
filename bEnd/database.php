@@ -144,7 +144,7 @@ class DB_Helper{
 
             // ===================================
             // Shares – kurzer Link beim Teilen (api_share.php): der gepackte Inhalt des Links, 30 Tage
-            // id (steht im Link) - kind (weg | tour) - code - created (Sekunden) - who (Fingerabdruck aus Adresse und Tag)
+            // id (steht im Link) - kind (weg | tour) - code - created (Sekunden) - who (Prüfwert der Adresse, nur am Tag des Anlegens)
             // gemeinsam planen: token (Schlüssel zum Ändern, Hash) - rev (Stand) - editor (Name) - changed (Sekunden)
             // ===================================
             "CREATE TABLE IF NOT EXISTS Shares (
@@ -159,7 +159,7 @@ class DB_Helper{
             // ===================================
             // MapShares – geteilte Karten (api_maps.php), verschlüsselt: kind „ziel“ (nur die Adresse) oder „karte“
             // token (Hash, für den Ersteller) - days (Laufzeit) - renew (jeder Aufruf verlängert) - expires, last (zuletzt
-            // geöffnet), doomed (vorgemerkt zum Löschen, wenn der Platz knapp ist): Sekunden - who (Fingerabdruck, nur für die Grenze je Tag)
+            // geöffnet), doomed (vorgemerkt zum Löschen, wenn der Platz knapp ist): Sekunden - who (Prüfwert der Adresse für die Grenze je Tag, nur am Tag des Anlegens)
             // MapViews – Aufrufe je Tag, drei Monate lang; auch für geteilte Touren (Shares)
             // ===================================
             "CREATE TABLE IF NOT EXISTS MapShares (

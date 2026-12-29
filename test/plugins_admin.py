@@ -11,6 +11,7 @@ Temp-Ordner: eigener Schlüssel, eigene Datenbank. Hat das PHP hier kein SQLite,
 7. Anmeldung mit OpenStreetMap (id_token mit eigenem Schlüssel unterschrieben): nur Konten aus 'admins', der Schlüssel im
    Link gilt dann nicht mehr; fremd, abgelaufen, alt, gefälscht → kein Zugang; ohne Formularfeld ändert nichts etwas; Konto aus
    der Liste genommen → sofort draußen; Abmelden
+8. Teilen: höchstens 40 Links je Anschluss und Tag; der Prüfwert dafür ist am nächsten Tag gelöscht
 
 stats.php liegt nicht im Repository – fehlt sie, wird der Test übersprungen."""
 import base64
@@ -120,11 +121,20 @@ try:
         db('INSERT INTO Counts VALUES (?, ?, ?)', (d, 'ping:active', 10), 'stats')
     db("INSERT INTO DaySalt VALUES ('2020-01-01', 'alt')", file='stats')
     db("INSERT INTO DayDevices VALUES ('2020-01-01', 'alt')", file='stats')
+    db("INSERT INTO Shares (id, kind, code, created, who) VALUES ('gesternABC', 'tour', 'x', ?, 'alterwert')", (int(time.time()) - 86400,))
     news = lambda ua: urllib.request.urlopen(urllib.request.Request(URL + 'appdata/messages.php?lang=de', headers={'User-Agent': ua})).read()
     sizes = [len(news(ua)) for ua in ('A', 'A', 'B', 'A')]
     n = db("SELECT n FROM Counts WHERE day = ? AND name = 'hit:device'", (today,), 'stats')
     left = db('SELECT day FROM DaySalt', file='stats') + db('SELECT DISTINCT day FROM DayDevices', file='stats')
     checks['6. Geräte je Tag: jedes einmal, Vortage gelöscht'] = n == [(2,)] and set(left) == {(today,)} and min(sizes) > 1000
+
+    share = lambda: json.loads(post('bEnd/api.php', {'request': json.dumps(['share', 'put']), 'data': json.dumps({'kind': 'tour', 'code': 'abc'})})[1])
+    got = [share()[0] for _ in range(41)]
+    who = dict(db('SELECT who, COUNT(*) FROM Shares GROUP BY who'))
+    plain = hashlib.sha256(('127.0.0.1' + today).encode()).hexdigest()
+    checks['8. Teilen: 40 am Tag, Prüfwert ohne Zufallswert nicht nachzurechnen, von gestern weg'] = got == [0] * 40 + [1] and who.get(None) == 1 and len(who) == 2 and plain not in who and 'alterwert' not in who
+    maps = json.loads(post('bEnd/api.php', {'request': json.dumps(['maps', 'put']), 'data': json.dumps({'kind': 'karte', 'code': 'abc'})})[1])
+    checks['8. Karten zählen getrennt'] = maps[0] == 0
 
     with Browser(1100, 1000) as b:
         b.open(f'bEnd/stats.php?key={KEY}', 3)
