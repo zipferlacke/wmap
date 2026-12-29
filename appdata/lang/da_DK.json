@@ -6036,7 +6036,6 @@
     "error": {
       "unreadable": "Filen kan ikke læses. GeoJSON, KML, KMZ og CSV virker.",
       "csv": "Tabellen mangler kolonner for bredde og længde (lat, lon)",
-      "too_big": "Kortet er for stort (højst 12 MB)",
       "not_here": "Dette kort ligger ikke på denne enhed",
       "bad_link": "Linket er ufuldstændigt. Bed om at få det sendt igen."
     },
@@ -6114,7 +6113,7 @@
       "no_net": "Ingen forbindelse til internettet",
       "gone": "Der er ingen fil på denne adresse (længere)",
       "status": "Adressen virker ikke, serveren svarer med {status}",
-      "too_big": "Filen er for stor (højst 12 MB)",
+      "too_big": "Fra denne adresse kan WMap højst hente {mb} MB. Hent selv filen, og åbn den fra enheden, så er der ingen grænse.",
       "not_map": "Der er ingen passende fil på denne adresse. Er den delt med alle, der har linket?",
       "too_many": "For mange forespørgsler lige nu. Prøv igen om et minut",
       "expired": "Dette kort deles ikke længere",

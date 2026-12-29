@@ -6012,7 +6012,6 @@
     "error": {
       "unreadable": "Filen går inte att läsa. GeoJSON, KML, KMZ och CSV fungerar.",
       "csv": "Tabellen saknar kolumner för latitud och longitud (lat, lon)",
-      "too_big": "Kartan är för stor (högst 12 MB)",
       "not_here": "Den här kartan finns inte på enheten",
       "bad_link": "Länken är ofullständig. Be om att få den skickad igen."
     },
@@ -6090,7 +6089,7 @@
       "no_net": "Ingen anslutning till internet",
       "gone": "Det finns ingen fil på den här adressen (längre)",
       "status": "Adressen fungerar inte, servern svarar med {status}",
-      "too_big": "Filen är för stor (högst 12 MB)",
+      "too_big": "Från den här adressen kan WMap hämta högst {mb} MB. Ladda ner filen själv och öppna den från enheten, då finns ingen gräns.",
       "not_map": "Det finns ingen passande fil på den här adressen. Är den delad med alla som har länken?",
       "too_many": "För många hämtningar just nu. Försök igen om en minut",
       "expired": "Den här kartan delas inte längre",

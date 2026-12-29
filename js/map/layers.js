@@ -36,10 +36,10 @@ export const RAMP = ['#313695', '#4575b4', '#74add1', '#abd9e9', '#fee090', '#fd
 
 /* ── GeoJSON lesen ────────────────────────────────────────────────────────── */
 
-/** Text → FeatureCollection (auch einzelnes Feature oder Geometrie). */
-function readGeoJson(text) {
-  let o;
-  try { o = JSON.parse(text); } catch { throw new Error(t('layers.geojson.invalid')); }
+/** Text oder fertiges Objekt → FeatureCollection (auch einzelnes Feature oder Geometrie). */
+function readGeoJson(from) {
+  let o = from;
+  if (typeof from === 'string') try { o = JSON.parse(from); } catch { throw new Error(t('layers.geojson.invalid')); }
   if (o?.type === 'FeatureCollection') o = { type: 'FeatureCollection', features: o.features ?? [] };
   else if (o?.type === 'Feature') o = { type: 'FeatureCollection', features: [o] };
   else if (o?.type && o.coordinates) o = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: o }] };
@@ -48,7 +48,7 @@ function readGeoJson(text) {
   if (!o.features.length) throw new Error(t('layers.geojson.empty'));
   // Lage prüfen: GeoJSON ist lon, lat in Grad (WGS84)
   const [w, s, e, n] = bboxOf(o);
-  if (w < -180 || e > 180 || s < -90 || n > 90) throw new Error(t('layers.geojson.not_degrees'));
+  if (!Number.isFinite(w + s + e + n) || w < -180 || e > 180 || s < -90 || n > 90) throw new Error(t('layers.geojson.not_degrees'));
   return o;
 }
 
@@ -67,7 +67,7 @@ export function bboxOf(fc) {
 /** Eigenschaften mit Zahlen – die kann man als Farbverlauf zeigen. → [{ key, min, max }] */
 export function numericProps(fc) {
   const seen = new Map();
-  for (const f of fc.features.slice(0, 5000)) {
+  for (const f of fc.features) {
     for (const [k, v] of Object.entries(f.properties ?? {})) {
       const x = typeof v === 'number' ? v : typeof v === 'string' && /^-?\d+([.,]\d+)?$/.test(v.trim()) ? Number(v.replace(',', '.')) : NaN;
       const r = seen.get(k) ?? { key: k, min: Infinity, max: -Infinity, n: 0, bad: 0 };
@@ -78,9 +78,9 @@ export function numericProps(fc) {
   return [...seen.values()].filter((r) => r.n > 0 && r.bad <= r.n * 0.1 && r.max > r.min);
 }
 
-/** Neue Ebene aus GeoJSON-Text. */
-export function newLayer(text, { name, source, index = 0 }) {
-  const data = readGeoJson(text);
+/** Neue Ebene aus GeoJSON, als Text oder Objekt. */
+export function newLayer(from, { name, source, index = 0 }) {
+  const data = readGeoJson(from);
   // Zahlen als Text („12,5“) für die Karte in echte Zahlen wandeln
   const nums = numericProps(data);
   for (const f of data.features) {

@@ -26,7 +26,7 @@ import { t } from '../core/i18n.js';
 export const MAP_COLORS = ['#e8590c', '#e03131', '#c2255c', '#7048e8', '#1a73e8', '#0c8599', '#2f9e44', '#f08c00', '#6d4c41', '#495057'];
 export const MAP_ICONS = ['location_on', 'storefront', 'checkroom', 'toys', 'menu_book', 'chair', 'restaurant', 'local_cafe', 'local_bar', 'wc', 'local_parking', 'info',
   'flag', 'star', 'home', 'groups', 'music_note', 'child_care', 'medical_services', 'science', 'water_drop', 'landscape', 'forest', 'photo_camera', 'warning', 'bolt'];
-const MAX_ITEMS = 5000, MAX_BYTES = 12e6;
+const MAX_TEXT = 5e8;   // längeren Text kann ein Browser nicht als Ganzes lesen
 const text = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
 const hex = (v) => { const s = String(v ?? '').trim().toLowerCase(); return /^#[0-9a-f]{6}$/.test(s) ? s : /^#[0-9a-f]{3}$/.test(s) ? `#${[...s.slice(1)].map((c) => c + c).join('')}` : ''; };
 const icon = (v) => (/^[a-z][a-z0-9_]{1,39}$/.test(v ?? '') ? v : '');
@@ -63,10 +63,10 @@ export function mapLayer(fc, { name, note = '', source = { kind: 'own' }, overla
     const g = f?.geometry;
     // Sammelgeometrien aufteilen: Jeder Punkt ist einzeln antippbar
     const parts = g?.type === 'GeometryCollection' ? g.geometries : g?.type?.startsWith('Multi') ? g.coordinates.map((c) => ({ type: g.type.slice(5), coordinates: c })) : [g];
-    for (const geometry of parts) if (['Point', 'LineString', 'Polygon'].includes(geometry?.type) && simple.length < MAX_ITEMS) simple.push(styled({ geometry, properties: f.properties }));
+    for (const geometry of parts) if (['Point', 'LineString', 'Polygon'].includes(geometry?.type)) simple.push(styled({ geometry, properties: f.properties }));
   }
   const under = cleanOverlay(overlay), title = text(name, 120) || t('own_map.default_name');
-  const l = !simple.length && under ? { ...emptyMap(title), source } : newLayer(JSON.stringify({ type: 'FeatureCollection', features: simple }), { name: title, source });
+  const l = !simple.length && under ? { ...emptyMap(title), source } : newLayer({ type: 'FeatureCollection', features: simple }, { name: title, source });
   return { ...l, styled: true, note: text(note, 500), ...(under ? { overlay: under } : {}), ...(typeof colorBy === 'string' ? { colorBy: colorBy.slice(0, 60) } : {}) };
 }
 export const emptyMap = (name, note = '') => ({ id: `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, name, note: text(note, 500), source: { kind: 'own' }, created: Date.now(),
@@ -93,7 +93,7 @@ export function packMap(l) {
 function shortHash(code) { let h = 0x811c9dc5, g = 5381; for (let i = 0; i < code.length; i += 1) { h = Math.imul(h ^ code.charCodeAt(i), 0x01000193); g = Math.imul(g, 33) ^ code.charCodeAt(i); } return `${(h >>> 0).toString(36)}${(g >>> 0).toString(36)}`; }
 export async function unpackMap(code) {
   const o = await unpackJson(code);
-  const features = (Array.isArray(o?.i) ? o.i : []).slice(0, MAX_ITEMS).map(([k, pts, name, txt, s, c, url, more]) => {
+  const features = (Array.isArray(o?.i) ? o.i : []).map(([k, pts, name, txt, s, c, url, more]) => {
     const at = decodePolyline(String(pts), 5);
     return { geometry: { type: KIND[k], coordinates: k === 0 ? at[0] : k === 1 ? at : [at] }, properties: { ...(more && typeof more === 'object' ? more : {}), name, text: txt, url, icon: MAP_ICONS[s] ?? s, color: MAP_COLORS[c] ?? c } };
   });
@@ -154,7 +154,7 @@ async function inflate(data) {
     const { done, value } = await r.read();
     if (done) break;
     n += value.length;
-    if (n > MAX_BYTES * 4) { r.cancel(); throw new Error(t('own_map.error.too_big')); }
+    if (n > MAX_TEXT) { r.cancel(); throw new Error(t('own_map.error.unreadable')); }
     parts.push(value);
   }
   return new Uint8Array(await new Blob(parts).arrayBuffer());
@@ -184,7 +184,6 @@ function parseCsv(raw) {
 
 /** Bytes einer Datei → Ebene */
 export async function readMap(bytes, { file = '', source } = {}) {
-  if (bytes.length > MAX_BYTES) throw new Error(t('own_map.error.too_big'));
   const zip = bytes[0] === 0x50 && bytes[1] === 0x4b;
   const s = zip ? await kmlFromZip(bytes) : new TextDecoder().decode(bytes);
   const start = s.replace(/^\ufeff/, '').trimStart();

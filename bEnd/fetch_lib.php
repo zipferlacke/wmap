@@ -4,7 +4,7 @@
  * Netz (jede Weiterleitung wird neu geprüft), höchstens FETCH_MAX Bytes, nur Kartendateien und Erweiterungen.
  */
 
-const FETCH_MAX = 12000000;      // wie MAX_BYTES in js/data/own-map.js
+const FETCH_MAX = 12000000;      // Die Datei liegt dabei im Arbeitsspeicher; dieselbe Zahl in js/services/fetch.js
 const FETCH_HOPS = 5;
 
 /** Gehört die IP ins Internet? */

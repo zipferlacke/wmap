@@ -6083,7 +6083,6 @@
     "error": {
       "unreadable": "The file cannot be read. GeoJSON, KML, KMZ and CSV work.",
       "csv": "The table has no columns for latitude and longitude (lat, lon)",
-      "too_big": "The map is too big (12 MB at most)",
       "not_here": "This map is not on this device",
       "bad_link": "The link is incomplete. Ask for it to be sent again."
     },
@@ -6161,7 +6160,7 @@
       "no_net": "No internet connection",
       "gone": "There is no file at this address (any more)",
       "status": "This address doesn’t work, the server answers with {status}",
-      "too_big": "The file is too large (12 MB at most)",
+      "too_big": "WMap can load {mb} MB at most from this address. Download the file yourself and open it from your device, then there is no limit.",
       "not_map": "There is no suitable file at this address. Is it shared with anyone who has the link?",
       "too_many": "Too many requests right now. Try again in a minute",
       "expired": "This map is no longer shared",

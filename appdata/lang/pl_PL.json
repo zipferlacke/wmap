@@ -6207,7 +6207,6 @@
     "error": {
       "unreadable": "Nie można odczytać pliku. Działają GeoJSON, KML, KMZ i CSV.",
       "csv": "W tabeli brakuje kolumn szerokości i długości (lat, lon)",
-      "too_big": "Mapa jest za duża (najwyżej 12 MB)",
       "not_here": "Tej mapy nie ma na tym urządzeniu",
       "bad_link": "Link jest niekompletny. Poproś o ponowne wysłanie."
     },
@@ -6285,7 +6284,7 @@
       "no_net": "Brak połączenia z internetem",
       "gone": "Pod tym adresem nie ma (już) pliku",
       "status": "Ten adres nie działa, serwer odpowiada: {status}",
-      "too_big": "Plik jest za duży (najwyżej 12 MB)",
+      "too_big": "Z tego adresu WMap może pobrać najwyżej {mb} MB. Pobierz plik samodzielnie i otwórz go z urządzenia, wtedy nie ma limitu.",
       "not_map": "Pod tym adresem nie ma odpowiedniego pliku. Czy jest udostępniony każdemu, kto ma link?",
       "too_many": "Za dużo zapytań. Spróbuj ponownie za minutę",
       "expired": "Ta mapa nie jest już udostępniana",

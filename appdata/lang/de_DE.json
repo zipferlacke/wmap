@@ -6009,7 +6009,6 @@
     "error": {
       "unreadable": "Die Datei ist nicht lesbar. Es gehen GeoJSON, KML, KMZ und CSV.",
       "csv": "In der Tabelle fehlen Spalten für Breite und Länge (lat, lon)",
-      "too_big": "Die Karte ist zu groß (höchstens 12 MB)",
       "not_here": "Diese Karte liegt nicht auf diesem Gerät",
       "bad_link": "Der Link ist unvollständig. Lass ihn dir noch einmal schicken."
     },
@@ -6087,7 +6086,7 @@
       "no_net": "Keine Verbindung zum Internet",
       "gone": "Unter dieser Adresse gibt es keine Datei (mehr)",
       "status": "Diese Adresse funktioniert nicht, der Server antwortet mit {status}",
-      "too_big": "Die Datei ist zu groß (höchstens 12 MB)",
+      "too_big": "Von dieser Adresse kann WMap höchstens {mb} MB laden. Lade die Datei selbst herunter und öffne sie vom Gerät, dann gibt es keine Grenze.",
       "not_map": "Unter dieser Adresse liegt keine passende Datei. Ist sie für alle mit dem Link freigegeben?",
       "too_many": "Gerade zu viele Abrufe. Versuch es in einer Minute noch einmal",
       "expired": "Diese Karte wird nicht mehr geteilt",

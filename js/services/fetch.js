@@ -14,7 +14,7 @@ import { t } from '../core/i18n-text.js';
 
 const web = /^https?:$/.test(location.protocol) && location.hostname !== 'tauri.localhost';
 const SERVER = web ? new URL('bEnd/fetch.php', location.href.replace(/[^/]*$/, '')).href : `${PUBLIC_URL}bEnd/fetch.php`;
-const MAX_BYTES = 12e6;
+const VIA_SERVER_MB = 12, VIA_APP_MB = 30;   // FETCH_MAX in bEnd/fetch_lib.php, MAX_BYTES in src-tauri/src/fetch.rs; selbst geladen: ohne Grenze
 
 /** Große Anbieter: Endung des Servernamens → Name. Hier steht niemandes eigener Rechner dahinter */
 const PROVIDERS = {
@@ -91,7 +91,6 @@ function fromPage(bytes, url) {
   const s = all.find((x) => x.dataset.wmap === id) ?? all[0];
   return s ? new TextEncoder().encode(s.textContent) : null;
 }
-const sized = (bytes) => { if (bytes.length > MAX_BYTES) throw problem('too_big'); return bytes; };
 
 /** Anfrage an bEnd/fetch.php → Bytes */
 export async function viaServer(fields, { signal, host = '' } = {}) {
@@ -102,10 +101,10 @@ export async function viaServer(fields, { signal, host = '' } = {}) {
     if (err.name === 'AbortError' || err.name === 'TimeoutError') throw err;
     throw problem('no_net');
   }
-  if (res.ok) return Object.assign(sized(new Uint8Array(await res.arrayBuffer())), { expires: Number(res.headers.get('x-wmap-expires')) || null });
+  if (res.ok) return Object.assign(new Uint8Array(await res.arrayBuffer()), { expires: Number(res.headers.get('x-wmap-expires')) || null });
   const e = await res.json().catch(() => ({}));
   const names = ['https', 'address', 'not_found_server', 'private', 'offline', 'gone', 'status', 'too_big', 'not_map', 'too_many', 'expired', 'hidden'];
-  throw problem(names.includes(e.error) ? e.error : 'offline', { host, status: e.status ?? res.status });
+  throw problem(names.includes(e.error) ? e.error : 'offline', { host, status: e.status ?? res.status, mb: VIA_SERVER_MB });
 }
 
 /** `what`: 'map' oder 'ext' (Erweiterung) – der Server reicht nur das durch */
@@ -116,8 +115,7 @@ export async function getFile(url, { signal, what = 'map' } = {}) {
   try {
     const res = await fetch(from, { signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-cache' });
     if (res.status === 404 || res.status === 410) throw problem('gone');
-    if (Number(res.headers.get('content-length')) > MAX_BYTES) throw problem('too_big');
-    if (res.ok) { const bytes = sized(new Uint8Array(await res.arrayBuffer())); const map = isPage(bytes) ? what === 'map' && fromPage(bytes, from) : bytes; if (map) return { bytes: map, url: from }; }
+    if (res.ok) { const bytes = new Uint8Array(await res.arrayBuffer()); const map = isPage(bytes) ? what === 'map' && fromPage(bytes, from) : bytes; if (map) return { bytes: map, url: from }; }
   } catch (err) {
     if (err.name === 'AbortError' || err.name === 'TimeoutError' || err.code) throw err;
     if (navigator.onLine === false) throw problem('no_net');
@@ -131,13 +129,13 @@ export async function getFile(url, { signal, what = 'map' } = {}) {
         if (r.status >= 200 && r.status < 300) {
           const map = isPage(r.bytes) ? what === 'map' && fromPage(r.bytes, from) : r.bytes;
           if (!map) throw problem('not_map');
-          return { bytes: sized(map), url: from };
+          return { bytes: map, url: from };
         }
         throw problem('status', { status: r.status });
       }
     } catch (err) {
-      if (err.code === 'large') throw problem('too_big');
-      if (['gone', 'not_map', 'status', 'too_big'].includes(err.code)) throw err;
+      if (err.code === 'large') throw problem('too_big', { mb: VIA_APP_MB });
+      if (['gone', 'not_map', 'status'].includes(err.code)) throw err;
       throw problem('offline', { host });
     }
   }

@@ -32,7 +32,7 @@ const done = arguments[arguments.length - 1];
   const r2 = await _importFiles('test', files);
   const l2 = await mine();
   const e2 = (await extensions.all()).filter((x) => x.folder === 'test');
-  await runExtensions({ map: { loaded: () => true, once() {}, on() {}, off() {}, on() {}, off() {} }, toast: (t) => { window.__toast = t; } });
+  await runExtensions({ map: { getSource: () => ({}), once() {}, on() {}, off() {} }, toast: (t) => { window.__toast = t; } });
   await new Promise((r) => setTimeout(r, 1500));
   const out = {
     r1, r2, names: l1.map((l) => l.name).sort(), count2: l2.length,

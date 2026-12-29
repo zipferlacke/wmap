@@ -1,6 +1,6 @@
 """Eigene Karten (js/data/own-map.js, js/pages/karte.js), Einbetten (index.html?einbetten, einbinden.html, embed.js):
 
-1. Lesen: GeoJSON (auch simplestyle), KML, CSV; Farben, Symbole und Links von außen sind sauber
+1. Lesen: GeoJSON (auch simplestyle), KML, CSV; Farben, Symbole und Links von außen sind sauber; große Dateien vollständig
 2. Link: packen und auspacken ergibt dasselbe; 100 Punkte bleiben unter 3000 Zeichen; KML und GeoJSON hin und zurück
 3. Anlegen: Punkt setzen, Titel, Link-Knopf, Symbol über die Suche, Farbe, verschieben, speichern
 4. Teilen: Dialog, QR-Code, Schritte „Von einer Adresse“ samt Prüfung; fremde Karte ansehen und behalten
@@ -109,6 +109,14 @@ with sync_playwright() as p:
     g.wait_for_selector('.own-form')
     g.click('[data-color="#2f9e44"]')
     shot()
+    big = g.evaluate("""async () => {
+      const M = await import('./js/data/own-map.js'), F = await import('./js/services/fetch.js'), n = 20000, note = 'x'.repeat(700);
+      const s = JSON.stringify({ type: 'FeatureCollection', features: Array.from({ length: n }, (_, i) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [9 + (i % 200) / 200, 51 + i / n] }, properties: { name: `P${i}`, text: note, wert: i } })) });
+      const old = window.fetch; window.fetch = async (u, o) => (String(u).startsWith('https://gross.example/') ? new Response(s, { headers: { 'content-length': s.length } }) : old(u, o));
+      const l = await M.fetchMap('https://gross.example/karte.geojson'); window.fetch = old;
+      return { mb: s.length / 1e6, count: l.count, max: (await import('./js/map/layers.js')).numericProps(l.data).find((x) => x.key === 'wert').max };
+    }""")
+    check('Große Datei von einer Adresse: alle Objekte, Farbverlauf über alle Werte', big['mb'] > 12 and big['count'] == 20000 and big['max'] == 19999, big)
     before = g.evaluate("async () => (await (await import('./js/map/layers.js')).layers.all()).at(-1)?.data.features.length")
     g.click('[data-act=save]')
     g.wait_for_selector('.own-link')

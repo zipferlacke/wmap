@@ -6112,7 +6112,6 @@
     "error": {
       "unreadable": "Fichier illisible. GeoJSON, KML, KMZ et CSV sont acceptés.",
       "csv": "Il manque les colonnes de latitude et longitude (lat, lon)",
-      "too_big": "La carte est trop grosse (12 Mo au maximum)",
       "not_here": "Cette carte n'est pas sur cet appareil",
       "bad_link": "Le lien est incomplet. Demande qu'on te le renvoie."
     },
@@ -6190,7 +6189,7 @@
       "no_net": "Pas de connexion à Internet",
       "gone": "Il n’y a pas (ou plus) de fichier à cette adresse",
       "status": "Cette adresse ne fonctionne pas, le serveur répond {status}",
-      "too_big": "Le fichier est trop volumineux (12 Mo au maximum)",
+      "too_big": "Depuis cette adresse, WMap peut charger {mb} Mo au maximum. Télécharge le fichier toi-même et ouvre-le depuis ton appareil : il n'y a alors aucune limite.",
       "not_map": "Il n’y a pas de fichier adapté à cette adresse. Est-il partagé avec tous ceux qui ont le lien ?",
       "too_many": "Trop de demandes en ce moment. Réessaie dans une minute",
       "expired": "Cette carte n’est plus partagée",

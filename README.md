@@ -1503,7 +1503,8 @@ Link, Symbol und Farbe – gespeichert als eigene Ebene (`styled`). Angelegt üb
 - **Datei holen** (`js/services/fetch.js`): erst selbst, dann in der App über das Gerät (`fetch_url`, `src-tauri/src/fetch.rs`),
   sonst über `bEnd/fetch.php`. `fileUrl()` macht aus Freigabelinks (GitHub, Google Drive, Dropbox, Nextcloud) die Datei. Der
   Server reicht nur Karten und Teile von Erweiterungen durch, nur https, nie Ziele im privaten Netz (jede Weiterleitung wird
-  neu geprüft), höchstens 12 MB und 30 Abrufe je Minute und Besucher.
+  neu geprüft), höchstens 12 MB und 30 Abrufe je Minute und Besucher. Über das Gerät gehen 30 MB, selbst geladene und vom
+  Gerät geöffnete Dateien haben keine Grenze.
 - **Adresse verschleiern** (`js/data/map-share.js`, `bEnd/api_maps.php`): Ist der Server kein bekannter Anbieter (`PROVIDERS`),
   könnte er bei jemandem zu Hause stehen – WMap fragt. `#z=…`: Auf dem Server liegt nur die verschlüsselte Adresse, der
   Schlüssel steht im Link. `fetch.php` entschlüsselt sie für den einen Abruf, reicht die Datei durch und ersetzt darin den

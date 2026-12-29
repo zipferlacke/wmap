@@ -5983,7 +5983,6 @@
     "error": {
       "unreadable": "Filen kan ikke leses. GeoJSON, KML, KMZ og CSV går.",
       "csv": "Tabellen mangler kolonner for bredde og lengde (lat, lon)",
-      "too_big": "Kartet er for stort (høyst 12 MB)",
       "not_here": "Dette kartet ligger ikke på denne enheten",
       "bad_link": "Lenken er ufullstendig. Be om å få den sendt på nytt."
     },
@@ -6061,7 +6060,7 @@
       "no_net": "Ingen forbindelse til internett",
       "gone": "Det finnes ingen fil på denne adressen (lenger)",
       "status": "Adressen fungerer ikke, serveren svarer med {status}",
-      "too_big": "Filen er for stor (høyst 12 MB)",
+      "too_big": "Fra denne adressen kan WMap hente høyst {mb} MB. Last ned filen selv og åpne den fra enheten, så er det ingen grense.",
       "not_map": "Det finnes ingen passende fil på denne adressen. Er den delt med alle som har lenken?",
       "too_many": "For mange forespørsler akkurat nå. Prøv igjen om et minutt",
       "expired": "Dette kartet deles ikke lenger",
