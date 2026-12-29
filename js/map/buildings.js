@@ -29,6 +29,7 @@
  * an- oder ausgeht oder das Design wechselt – Drehen und Neigen nicht. Das Luftbild ist ein fester Block aus
  * 8×8 Kacheln um die Mitte; es wird erst ersetzt, wenn die Mitte ihn verlässt.
  */
+import { aerialImage } from './aerial.js';
 import earcut from '../../libs/earcut/earcut.js';
 import { scanStops, placeStops } from './tile-stops.js';
 
@@ -138,13 +139,25 @@ async function paintTiles(sources, z, x0, x1, y0, y1, signal, onTile) {
   await Promise.all(all.map(async ([x, y]) => {
     const lng = lngOf(x + 0.5, z), lat = latOf(y + 0.5, z);
     // Erst Sentinel-2 (nur bis Zoom 14, das passende Stück der Elternkachel) …
-    const xyz = (s) => { const pz = Math.min(z, s.maxzoom ?? 14); const k = 2 ** (z - pz);
-      return { k, part: s.tileSize / k, load: loadImage(s.tiles.replace('{z}', pz).replace('{x}', Math.floor(x / k)).replace('{y}', Math.floor(y / k))) }; };
+    const xyz = (s) => {
+      const tile = { k: 1, part: 0 };
+      // Fehlt eine Kachel, die nächstgröbere (höchstens drei Stufen)
+      const from = Math.min(z, s.maxzoom ?? 14);
+      const load = async (pz) => {
+        tile.k = 2 ** (z - pz);
+        tile.part = s.tileSize / tile.k;
+        const tx = Math.floor(x / tile.k), ty = Math.floor(y / tile.k);
+        const im = s.land ? await aerialImage(s.land, pz, tx, ty) : await loadImage(s.tiles.replace('{z}', pz).replace('{x}', tx).replace('{y}', ty));
+        return im || signal.aborted || pz <= from - 3 || pz < 1 || (s.bounds && !s.deep) ? im : load(pz - 1);
+      };
+      tile.load = load(from);
+      return tile;
+    };
     const low = xyz(base), under = low.load;
     // … darüber die amtlichen Luftbilder, deren Gebiet die Kachel berührt – außerhalb ihres Landes durchsichtig
     const regions = sources.filter((s) => s.bounds && z >= (s.minzoom ?? 0)
       && lng >= s.bounds[0] && lng <= s.bounds[2] && lat >= s.bounds[1] && lat <= s.bounds[3]);
-    // (die Schweiz kommt als gewöhnliche Kachel, die Länder als WMS)
+    // (andere Länder kommen als gewöhnliche Kachel, die Bundesländer als WMS)
     const grid = regions.map((r) => (r.tiles.includes('{z}') ? xyz(r) : null));
     const tops = regions.map((r, i) => grid[i]?.load ?? loadImage(r.tiles.replace('{bbox-epsg-3857}', tileBounds(x, y, z).join(',')).replace('WIDTH=512&HEIGHT=512', `WIDTH=${TILE}&HEIGHT=${TILE}`)));
     const [img, ...over] = await Promise.all([under, ...tops]);

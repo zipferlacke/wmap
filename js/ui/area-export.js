@@ -13,7 +13,7 @@ const MIN_ZOOM = 6;             // weiter draußen ist die Karte eine Kugel – 
 const num = (v, digits = 1) => v.toLocaleString(locale, { maximumFractionDigits: digits });
 const size = (b) => t('offline.unit.mb', { v: num(b / 1048576, b < 1e7 ? 1 : 0) });
 const length = (m) => (m >= 1000 ? `${num(m / 1000, m < 1e5 ? 1 : 0)} km` : `${num(m, 0)} m`);
-const RULE = { free: 'check_circle', name: 'check_circle', share: 'check_circle', unknown: 'warning' };
+const RULE = { free: 'check_circle', name: 'check_circle', share: 'check_circle', resale: 'warning', ask: 'warning', unknown: 'warning' };
 
 /**
  * @param o.state    { base: 'map'|'sat', trails: [Schlüssel an], relief } – wie die Karte gerade aussieht

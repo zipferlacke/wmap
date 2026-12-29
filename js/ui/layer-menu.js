@@ -1,8 +1,8 @@
 /**
  * Ebenen-Menü der Karte – Knopf mit dem Ebenen-Symbol oben rechts.
  *
- *   Grundkarte   Karte · Satellit (Sentinel-2 weltweit, in 12 Ländern und der
- *                Schweiz amtliche Luftbilder bis 20 cm – Straßen und Namen
+ *   Grundkarte   Karte · Satellit (Sentinel-2 weltweit, in 12 Bundesländern und
+ *                11 anderen Ländern amtliche Luftbilder – Straßen und Namen
  *                bleiben obenauf, Häuser mit Luftbild auf dem Dach); das
  *                Satellitenbild auch nach Jahr, dann ohne Luftbilder
  *   3D-Gebäude   aus: nur das flache Bild
@@ -19,66 +19,51 @@
 import { local } from '../data/store.js';
 import { firstRoadLayer, RELIEF, RELIEF_FOCUS } from '../map/map.js';
 import { layers as ownLayers, showLayer, hideLayer } from '../map/layers.js';
-import { wms } from './own-source.js';
+import { aerialSources, aerialProtocol, state as stateLayer } from '../map/aerial.js';
 import { esc } from '../core/geo.js';
 import { t } from '../core/i18n.js';
 
 const KEY = 'wmap.layers';
 const DEFAULT = { base: 'map', focus: false, relief: true, hiking: false, cycling: false, mtb: false, roads: false, houses: true, year: '' };
 
-/** Jahresbilder von EOX: das neueste ist die Vorgabe */
+/** Jahresbilder von EOX (nicht gewerblich) – nur, wenn jemand ein Jahr wählt */
 const YEARS = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2016];
 const eox = (year) => ({
   id: `sat-s2-${year}`, tiles: `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless${year === 2016 ? '' : `-${year}`}_3857/default/g/{z}/{y}/{x}.jpg`, tileSize: 256, maxzoom: 14,
   attribution: year === 2016 ? t('layers_menu.attribution.satellite', { year }).replace('CC BY-NC-SA 4.0', 'CC BY 4.0') : t('layers_menu.attribution.satellite', { year }),
 });
-/** Mapterhorn: Sentinel-2 weltweit (10 m), Schweiz SWISSIMAGE – WebP, auch gewerblich frei */
+/** Mapterhorn: Sentinel-2 weltweit (10 m) – WebP, auch gewerblich frei */
 const MAPTERHORN = 'https://tiles.mapterhorn.com/imagery/{z}/{x}/{y}.webp';
 
 /*
- * Luftbilder: weltweit Sentinel-2 (10 m), darüber amtliche Luftbilder der
- * Länder (20–40 cm) – alle, die offen sind und Abrufe aus dem Browser
- * erlauben (Sachsen-Anhalt sperrt sie, Hamburg hat keinen passenden Dienst).
- * Außerhalb ihres Landes liefern die Dienste nichts (durchsichtig), darunter
- * scheint das nächste bzw. Sentinel-2 durch. Hessen zeigt sein 20-cm-Bild
- * erst ab Zoom 15 – darüber springen die gröberen Übersichten (3,2 m, 50 m)
- * desselben Dienstes ein, so ist in keiner Zoomstufe ein Loch.
+ * Luftbilder (alle erst beim Heranzoomen), von unten nach oben:
+ *   sat-world  weltweit Sentinel-2 von Mapterhorn (10 m, bis Zoom 13 – fehlt eine Kachel, springt die gröbere ein)
+ *   sat-fine   was Mapterhorn schon scharf hat, fragt map/mapterhorn.js selbst ab
+ *   der Rest   Dienste der Länder und Bundesländer (map/aerial.js) – nur, wo Mapterhorn noch nichts hat. Alle, die offen
+ *              sind und Abrufe aus dem Browser erlauben (Sachsen-Anhalt sperrt sie, Hamburg hat keinen passenden Dienst).
+ *              Außerhalb ihres Landes sind sie durchsichtig. Hessen zeigt sein 20-cm-Bild erst ab Zoom 15, darüber
+ *              die gröberen Übersichten (3,2 m, 50 m) desselben Dienstes
  */
-const JPNG = 'image/vnd.jpeg-png';
 const SAT = [
-  eox(YEARS[0]),
-  { id: 'sat-ch', tiles: MAPTERHORN, tileSize: 512, minzoom: 11, maxzoom: 17, bounds: [5.95, 45.81, 10.5, 47.81],
-    attribution: t('layers_menu.attribution.sat_ch') },
-  { id: 'sat-ni', tiles: wms('https://opendata.lgln.niedersachsen.de/doorman/noauth/dop_wms', 'ni_dop20'), tileSize: 512, minzoom: 11, bounds: [6.6, 51.29, 11.6, 53.9],
-    attribution: t('layers_menu.attribution.sat_ni') },
-  { id: 'sat-nw', tiles: wms('https://www.wms.nrw.de/geobasis/wms_nw_dop', 'nw_dop_rgb'), tileSize: 512, minzoom: 11, bounds: [5.86, 50.32, 9.47, 52.53],
-    attribution: t('layers_menu.attribution.sat_nw') },
-  { id: 'sat-by', tiles: wms('https://geoservices.bayern.de/od/wms/dop/v1/dop40', 'by_dop40c'), tileSize: 512, minzoom: 11, bounds: [8.97, 47.27, 13.84, 50.56],
-    attribution: t('layers_menu.attribution.sat_by') },
-  { id: 'sat-he', tiles: wms('https://www.gds-srv.hessen.de/cgi-bin/lika-services/ogc-free-images.ows', 'el_dop5000_rgb,el_dop320_rgb,he_dop20_rgb', JPNG), tileSize: 512, minzoom: 11, bounds: [7.77, 49.39, 10.24, 51.66],
-    attribution: t('layers_menu.attribution.sat_he') },
-  { id: 'sat-th', tiles: wms('https://www.geoproxy.geoportal-th.de/geoproxy/services/DOP', 'th_dop'), tileSize: 512, minzoom: 11, bounds: [9.87, 50.2, 12.66, 51.65],
-    attribution: t('layers_menu.attribution.sat_th') },
-  { id: 'sat-sn', tiles: wms('https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest', 'sn_dop_020'), tileSize: 512, minzoom: 11, bounds: [11.87, 50.17, 15.04, 51.69],
-    attribution: t('layers_menu.attribution.sat_sn') },
-  { id: 'sat-bb', tiles: wms('https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms', 'bebb_dop20c'), tileSize: 512, minzoom: 11, bounds: [11.26, 51.36, 14.77, 53.56],
-    attribution: t('layers_menu.attribution.sat_bb') },
-  { id: 'sat-be', tiles: wms('https://gdi.berlin.de/services/wms/truedop_2024', 'truedop_2024'), tileSize: 512, minzoom: 11, bounds: [13.08, 52.33, 13.77, 52.68],
-    attribution: t('layers_menu.attribution.sat_be') },
-  { id: 'sat-mv', tiles: wms('https://www.geodaten-mv.de/dienste/adv_dop', 'mv_dop'), tileSize: 512, minzoom: 11, bounds: [10.59, 53.11, 14.42, 54.69],
-    attribution: t('layers_menu.attribution.sat_mv') },
-  { id: 'sat-rp', tiles: wms('https://geo4.service24.rlp.de/wms/rp_dop20.fcgi', 'rp_dop20', JPNG), tileSize: 512, minzoom: 11, bounds: [6.11, 48.96, 8.51, 50.95],
-    attribution: t('layers_menu.attribution.sat_rp') },
-  { id: 'sat-sl', tiles: wms('https://geoportal.saarland.de/freewms/dop2023', 'sl_dop20_rgb', JPNG), tileSize: 512, minzoom: 11, bounds: [6.35, 49.1, 7.41, 49.64],
-    attribution: t('layers_menu.attribution.sat_sl') },
-  { id: 'sat-bw', tiles: wms('https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP_20_C', 'IMAGES_DOP_20_RGB'), tileSize: 512, minzoom: 11, bounds: [7.5, 47.53, 10.5, 49.8],
-    attribution: t('layers_menu.attribution.sat_bw') },
+  { id: 'sat-world', tiles: MAPTERHORN, tileSize: 512, maxzoom: 13, attribution: t('layers_menu.attribution.sat_world') },
+  // Mapterhorn, dann Österreich, Frankreich, Niederlande …: map/aerial.js. Unter den deutschen Ländern, die sind an der Grenze sauber
+  ...aerialSources(),
+  { id: 'sat-ni', ...stateLayer('de_ni'), bounds: [6.6, 51.29, 11.6, 53.9], attribution: t('layers_menu.attribution.sat_ni') },
+  { id: 'sat-nw', ...stateLayer('de_nw'), bounds: [5.86, 50.32, 9.47, 52.53], attribution: t('layers_menu.attribution.sat_nw') },
+  { id: 'sat-by', ...stateLayer('de_by'), bounds: [8.97, 47.27, 13.84, 50.56], attribution: t('layers_menu.attribution.sat_by') },
+  { id: 'sat-he', ...stateLayer('de_he'), bounds: [7.77, 49.39, 10.24, 51.66], attribution: t('layers_menu.attribution.sat_he') },
+  { id: 'sat-th', ...stateLayer('de_th'), bounds: [9.87, 50.2, 12.66, 51.65], attribution: t('layers_menu.attribution.sat_th') },
+  { id: 'sat-sn', ...stateLayer('de_sn'), bounds: [11.87, 50.17, 15.04, 51.69], attribution: t('layers_menu.attribution.sat_sn') },
+  { id: 'sat-bb', ...stateLayer('de_bb'), bounds: [11.26, 51.36, 14.77, 53.56], attribution: t('layers_menu.attribution.sat_bb') },
+  { id: 'sat-be', ...stateLayer('de_be'), bounds: [13.08, 52.33, 13.77, 52.68], attribution: t('layers_menu.attribution.sat_be') },
+  { id: 'sat-mv', ...stateLayer('de_mv'), bounds: [10.59, 53.11, 14.42, 54.69], attribution: t('layers_menu.attribution.sat_mv') },
+  { id: 'sat-rp', ...stateLayer('de_rp'), bounds: [6.11, 48.96, 8.51, 50.95], attribution: t('layers_menu.attribution.sat_rp') },
+  { id: 'sat-sl', ...stateLayer('de_sl'), bounds: [6.35, 49.1, 7.41, 49.64], attribution: t('layers_menu.attribution.sat_sl') },
+  { id: 'sat-bw', ...stateLayer('de_bw'), bounds: [7.5, 47.53, 10.5, 49.8], attribution: t('layers_menu.attribution.sat_bw') },
 ];
 
 /** Was „Satellit“ zeigt: das Schärfste, was es gibt – oder nur das Satellitenbild eines Jahres */
 const satOf = (year) => (YEARS.includes(Number(year)) ? [eox(Number(year))] : SAT);
-/** Für den Download: überall frei nutzbar, darum Mapterhorn statt EOX (die Schweiz ist darin schon enthalten) */
-const SAT_FREE = [{ id: 'sat-world', tiles: MAPTERHORN, tileSize: 512, maxzoom: 17 }, ...SAT.filter((s) => s.bounds && s.id !== 'sat-ch')];
 
 const TRAILS = {
   hiking: { label: t('layers_menu.trails.hiking'), icon: 'hiking', url: 'hiking' },
@@ -92,6 +77,7 @@ const WMT_ATTR = t('layers_menu.attribution.trails');
 const BIG_ROADS = /(motorway|trunk|primary|secondary)/;
 
 export function mountLayerMenu(map, { toast = () => {} } = {}) {
+  aerialProtocol();
   let state = { ...DEFAULT, ...local.get(KEY, {}) };
   let shown = [];                       // eigene Ebenen auf der Karte
   let own = [];
@@ -235,7 +221,7 @@ export function mountLayerMenu(map, { toast = () => {} } = {}) {
       const { openAreaExport } = await import('./area-export.js');
       openAreaExport(map, {
         state: { base: state.base, relief: state.relief || state.focus, trails: Object.keys(TRAILS).filter((k) => state[k] || (state.focus && k === 'hiking')) },
-        sat: SAT_FREE, own, toast,
+        sat: SAT, own, toast,
         trails: Object.entries(TRAILS).map(([key, x]) => ({ key, id: `wmt-${key}`, tiles: trailTiles(x), label: x.label, icon: x.icon })),
       });
     }

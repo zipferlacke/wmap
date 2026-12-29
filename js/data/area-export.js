@@ -7,11 +7,13 @@
  *   lage.json           vier Ecken und Mitte in Grad (WGS 84), UTM und MGRS
  *   LIZENZ.md           Quellen, Lizenzen, fertige Quellenangabe
  *
- * Satellit: amtliche Luftbilder, darunter Mapterhorn (Sentinel-2) – beides darf man auch gewerblich nutzen. Die
- * Jahresbilder von EOX auf der Karte (CC BY-NC-SA) kommen nicht in den Download.
+ * Satellit: wie „Am schärfsten“ auf der Karte – amtliche Luftbilder, darunter Mapterhorn. Alles davon darf man auch
+ * gewerblich nutzen. Die Jahresbilder von EOX (CC BY-NC-SA) kommen nicht in den Download.
  */
 import { AUTH, firstRoadLayer } from '../map/map.js';
 import { showLayer } from '../map/layers.js';
+import { touches } from '../map/aerial.js';
+import { coverage, fineSources } from '../map/mapterhorn.js';
 import { TERRAIN_TILES } from '../core/config.js';
 import { toUtm, fmtMgrs } from '../core/coords.js';
 import { lookupRegion } from '../core/region.js';
@@ -274,15 +276,17 @@ const DGM = {
 const LICENSE_URL = {
   'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA': 'https://creativecommons.org/licenses/by-sa/3.0/', 'dl-de/by-2-0': 'https://www.govdata.de/dl-de/by-2-0',
   'dl-de/zero-2-0': 'https://www.govdata.de/dl-de/zero-2-0', ODbL: 'https://www.openstreetmap.org/copyright',
+  'CC BY 3.0 AU': 'https://creativecommons.org/licenses/by/3.0/au/', 'Open Government Licence – Ontario': 'https://www.ontario.ca/page/open-government-licence-ontario',
+  CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'Licence Ouverte 2.0': 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
 };
-const ruleOf = (license) => (!license ? 'unknown' : /zero|public/i.test(license) ? 'free' : /BY-SA/.test(license) ? 'share' : 'name');
+const ruleOf = (license) => (!license ? 'unknown' : /zero|public domain|CC0/i.test(license) ? 'free' : /BY-SA/.test(license) ? 'share' : 'name');
 
 /** Liefert der Dienst eines Landes hier ein Bild? Kleine Probe – im Zweifel gilt: ja (lieber ein Land zu viel genannt) */
 async function covers(x, b, signal) {
   const [w, s, e, n] = x.bounds;
   if (mx(e) < b[0] || mx(w) > b[2] || my(n) < b[1] || my(s) > b[3]) return false;
   try {
-    const r = await fetch(x.tiles.replace('{bbox-epsg-3857}', b.join(',')).replace(/WIDTH=\d+/, 'WIDTH=256').replace(/HEIGHT=\d+/, 'HEIGHT=256'), { signal });
+    const r = await fetch((x.probe ?? x.tiles).replace('{bbox-epsg-3857}', b.join(',')).replace(/WIDTH=\d+/, 'WIDTH=256').replace(/HEIGHT=\d+/, 'HEIGHT=256'), { signal });
     if (!r.ok) return true;
     const bmp = await createImageBitmap(await r.blob());
     const ctx = Object.assign(document.createElement('canvas'), { width: 256, height: 256 }).getContext('2d');
@@ -295,11 +299,11 @@ async function covers(x, b, signal) {
 
 /**
  * Was im Ausschnitt steckt: [{ what, by, license, rule, url }] – `rule`: free (nichts nötig), name (Quelle nennen),
- * share (dazu gleiche Lizenz beim Weitergeben), unknown (eigene Ebene)
+ * share (dazu gleiche Lizenz beim Weitergeben), resale (nicht verkaufen), ask (keine förmliche Lizenz), unknown (eigene Ebene)
  */
 export async function sourcesOf(b, { base, names, relief, sat, trails, own, image, heights }, signal) {
   const out = [];
-  const add = (what, by, license, url) => out.push({ what, by, license, rule: ruleOf(license), url: url ?? LICENSE_URL[license] ?? '' });
+  const add = (what, by, license, url, rule) => { if (!out.some((s) => s.what === what && s.by === by)) out.push({ what, by, license, rule: rule ?? ruleOf(license), url: url ?? LICENSE_URL[license] ?? '' }); };
   const osm = () => add(t('area_export.source.map'), '© OpenStreetMap, © OpenMapTiles, OpenFreeMap', 'ODbL');
   const at = [[0.5, 0.5], [0.05, 0.05], [0.95, 0.05], [0.05, 0.95], [0.95, 0.95]].map(([u, v]) => unm(b[0] + (b[2] - b[0]) * u, b[1] + (b[3] - b[1]) * v));
   const regions = (await Promise.all(at.map((p) => lookupRegion(p).catch(() => null)))).filter(Boolean);
@@ -307,7 +311,13 @@ export async function sourcesOf(b, { base, names, relief, sat, trails, own, imag
   const lands = new Set(regions.map((r) => r.country));
   if (image) {
     if (base === 'sat') {
-      const official = sat.filter((x) => x.bounds);
+      // Was Mapterhorn scharf hat, nennt seine Quellen selbst. Deckt es alles ab, kommt kein Dienst eines Landes dazu
+      const at4326 = [...unm(b[0], b[1]), ...unm(b[2], b[3])];
+      const fine = await fineSources(at4326).catch(() => []);
+      for (const s of fine) add(s.name, `${s.by} (Mapterhorn)`, s.license, s.url);
+      if (!fine.length && lands.has('ch')) add(t('area_export.source.swiss'), '© swisstopo (Mapterhorn)', 'Open Government Data', 'https://www.swisstopo.admin.ch');
+      const alone = (await coverage(at4326)).state === 'full';
+      const official = alone ? [] : sat.filter((x) => (x.probe ?? x.tiles).includes('{bbox-epsg-3857}'));
       const hit = await Promise.all(official.map((x) => covers(x, b, signal)));
       official.forEach((x, i) => {
         if (!hit[i]) return;
@@ -315,7 +325,7 @@ export async function sourcesOf(b, { base, names, relief, sat, trails, own, imag
         const [, what, by, license] = x.attribution.match(/^(.*?)\s?:\s(.*) \(([^()]*)\)$/) ?? [null, x.attribution, '', ''];
         add(what, by, license);
       });
-      if (lands.has('ch') || lands.has('li')) add(t('area_export.source.swiss'), '© swisstopo', 'Open Government Data', 'https://www.swisstopo.admin.ch');
+      for (const x of alone ? [] : sat) if (x.land && x.by && touches(x.land, at4326)) add(x.attribution.split(': ')[0], x.by, x.license, undefined, x.rule);
       add(t('area_export.source.satellite'), t('area_export.source.copernicus'), 'Copernicus', 'https://mapterhorn.com/attribution');
       if (names) osm();
     } else if (base === 'map') osm();

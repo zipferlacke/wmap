@@ -672,7 +672,7 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 
 - **Grundkarte**
   - **Karte** – das normale Kartenbild.
-  - **Satellit** – weltweit EOxCloudless 2025 (Sentinel-2, 10 m), darüber ab Zoom
+  - **Satellit** – weltweit Mapterhorn (Sentinel-2, 10 m), darüber ab Zoom
     11 die amtlichen Luftbilder (20–40 cm) von **Niedersachsen, NRW, Bayern,
     Hessen, Thüringen, Sachsen, Brandenburg, Berlin, Mecklenburg-Vorpommern,
     Rheinland-Pfalz, Saarland und Baden-Württemberg** (offen, Abruf aus dem
@@ -680,7 +680,8 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
     Dienst). Hessen liefert sein 20-cm-Bild erst ab Zoom 15; darunter
     springen die gröberen Übersichten desselben Dienstes (3,2 m, 50 m) ein.
     Hessen, Rheinland-Pfalz und das Saarland liefern JPEG statt PNG (ein
-    Drittel bis ein Zehntel der Daten). Straßen (etwas zurückgenommen), Flüsse und Namen liegen obenauf.
+    Drittel bis ein Zehntel der Daten). Die übrigen neun holt WMap im
+    Landesinneren als JPEG, an der Grenze als durchsichtiges PNG (`js/map/aerial.js`). Straßen (etwas zurückgenommen), Flüsse und Namen liegen obenauf.
     **Gebäude**: graue, deckende Wände, auf dem Dach das Luftbild – die
     eigene Gebäude-Ebene (map/buildings.js, siehe 3D-Häuser); weiter hinten
     bleiben Dächer grau. Die Häuser stehen sofort, das Bild kommt Kachel für
@@ -689,13 +690,21 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
     – kommt ein neues Bild, bleiben die Häuser stehen (bis 3.0.0 wartete die
     App auf alle 64 Kacheln und baute dann jedes Haus ein zweites Mal).
   - **Satellitenbild** (Auswahl unter „Satellit“): „Am schärfsten“ oder ein Jahr von EOX (2016, 2018–2025), dann
-    ohne Luftbilder. Die Schweiz kommt über Mapterhorn (SWISSIMAGE, WebP).
+    ohne Luftbilder. **Vorrang hat Mapterhorn**: `js/map/mapterhorn.js` fragt einmal am Tag, in welchen Quadraten es
+    scharfe Bilder gibt, dort je Gegend die genaue Abdeckung, und lässt den Dienst des Landes weg, wo Mapterhorn alles
+    abdeckt. Neue Länder kommen so ohne Update dazu (Stand Dezember 2026: nur die Schweiz). Österreich, Belgien, Tschechien, Spanien,
+    Frankreich, Luxemburg, die Niederlande, Polen, Portugal (Festland) und die USA (ohne Alaska und
+    Hawaii) kommen von ihren Vermessungsämtern (`js/map/aerial.js`), ab Zoom 12 und nur innerhalb grober Umrisse
+    (`aerial-lands.js`); weiße Ränder an der Grenze werden durchsichtig. Dazu Kanada (Ontario, Québec,
+    New Brunswick, Saskatchewan), Australien (New South Wales, Queensland, Tasmanien), Südafrika, Réunion und Mayotte.
+    Antwortet ein Dienst 15 s nicht, pausiert er zwei Minuten. Nicht dabei, weil keine offene Lizenz gefunden: übriges
+    Kanada und Australien, Tasmanien ab 2023, übriges Afrika.
 - **3D-Gebäude** aus: auf der Karte flache Grundrisse, auf dem Luftbild nichts (`setFlat` in map/buildings.js);
   Street View behält die Häuser.
 - **Ausschnitt herunterladen** (`js/ui/area-export.js`, `js/data/area-export.js`): der Rahmen als ZIP mit Bild (JPG,
   WebP, PNG samt Lagedateien), `hoehen.tif` (GeoTIFF aus Mapterhorn), `lage.json` (Ecken in WGS 84, UTM, MGRS) und
-  `LIZENZ.md`. Das Bild zeichnet eine zweite, versteckte Karte, höchstens 4096 Punkte je Seite. „Satellit“ nimmt
-  dort Mapterhorn statt EOX, weil dessen Jahresbilder nicht gewerblich genutzt werden dürfen. Welche Länder in
+  `LIZENZ.md`. Das Bild zeichnet eine zweite, versteckte Karte, höchstens 4096 Punkte je Seite. „Satellit“ ist
+  dort immer „Am schärfsten“: Die Jahresbilder von EOX dürfen nicht gewerblich genutzt werden. Welche Länder in
   `LIZENZ.md` stehen, zeigt eine kleine Probe bei jedem Luftbild-Dienst.
 - **Wandern & Rad** (Schwerpunkt): große Straßen (Autobahn bis Kreisstraße)
   treten auf 40 % zurück, die Wanderwege von Waymarked Trails liegen darüber,
@@ -2117,6 +2126,8 @@ In der App schickt `js/core/theme.js` beim Start einer Seite zu
   Ereignisse: `osm` (von der App gemeldet, z. B. „frage karte“, „neu hinweis“),
   `konto_neu`, `konto_geloescht`, `tour_neu`, `plugin_neu`, `bewertung`
   (trägt der Server selbst ein). `stats/summary` liefert Summen und Monate.
+  Wer die Luftbilder liefert, zählt die App als `src:aerial:<dienst>`, `srcfail:…` und `srcms:…` (Kacheln, nicht Aufrufe;
+  `mapterhorn` oder das Land wie `de_by`, `fr`).
 - **Veröffentlichen ist sofort öffentlich**, wie bei Komoot. Privat heißt:
   nur für dich, aber auf allen deinen Geräten. Löschen kann jeder nur Eigenes.
 - **Konto löschen:** `deleteKonto.html` (auch ohne App erreichbar, für den

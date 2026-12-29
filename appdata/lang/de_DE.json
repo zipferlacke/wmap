@@ -5035,7 +5035,9 @@
       "sat_rp": "Luftbild Rheinland-Pfalz: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
       "sat_sl": "Luftbild Saarland: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
       "sat_bw": "Luftbild Baden-Württemberg: © LGL-BW (dl-de/by-2-0)",
-      "sat_ch": "Luftbild Schweiz: © swisstopo, über <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
+      "sat_world": "Satellit: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a> (enthält veränderte Copernicus-Sentinel-Daten)",
+      "aerial_in": "Luftbild {land}",
+      "sat_fine": "Luftbilder: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Wanderwege",
@@ -5073,7 +5075,7 @@
     "year": {
       "title": "Satellitenbild",
       "best": "Am schärfsten",
-      "hint_best": "Luftbilder, wo es sie gibt, sonst Satellit 2025",
+      "hint_best": "Luftbilder, wo es sie gibt, sonst Satellit",
       "hint_year": "Nur Satellit, 10 m je Bildpunkt, ohne Luftbilder"
     },
     "houses": {
@@ -5635,7 +5637,9 @@
       "free": "Frei nutzbar, auch gewerblich, ohne Pflichtangabe",
       "name": "Auch gewerblich nutzbar, Quelle nennen",
       "share": "Auch gewerblich nutzbar, Quelle nennen, Bearbeitetes unter gleicher Lizenz weitergeben",
-      "unknown": "Eigene Ebene: Lizenz bitte selbst klären"
+      "unknown": "Eigene Ebene: Lizenz bitte selbst klären",
+      "resale": "Öffentlich nutzbar, aber nicht verkaufen, Quelle nennen",
+      "ask": "Kostenlos abrufbar, aber ohne förmliche Lizenz: Quelle nennen und vor gewerblicher Nutzung beim Amt nachfragen"
     },
     "license": {
       "title": "Quellen und Lizenzen",

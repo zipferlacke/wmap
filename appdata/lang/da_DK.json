@@ -5057,7 +5057,9 @@
       "sat_rp": "Luftfoto Rheinland-Pfalz: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
       "sat_sl": "Luftfoto Saarland: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
       "sat_bw": "Luftfoto Baden-Württemberg: © LGL-BW (dl-de/by-2-0)",
-      "sat_ch": "Luftfoto Schweiz: © swisstopo, via <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
+      "sat_world": "Satellit: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a> (indeholder ændrede Copernicus Sentinel-data)",
+      "aerial_in": "Luftfoto {land}",
+      "sat_fine": "Luftfotos: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Vandrestier",
@@ -5095,7 +5097,7 @@
     "year": {
       "title": "Satellitbillede",
       "best": "Skarpeste",
-      "hint_best": "Luftfotos, hvor de findes, ellers satellit 2025",
+      "hint_best": "Luftfotos, hvor de findes, ellers satellit",
       "hint_year": "Kun satellit, 10 m pr. pixel, uden luftfotos"
     },
     "houses": {
@@ -5662,7 +5664,9 @@
       "free": "Fri brug, også kommerciel, uden krav om kildeangivelse",
       "name": "Må bruges kommercielt, angiv kilden",
       "share": "Må bruges kommercielt, angiv kilden, del bearbejdninger under samme licens",
-      "unknown": "Eget lag: afklar selv licensen"
+      "unknown": "Eget lag: afklar selv licensen",
+      "resale": "Må bruges offentligt, men ikke sælges, angiv kilden",
+      "ask": "Gratis adgang, men uden formel licens: angiv kilden, og spørg myndigheden før kommerciel brug"
     },
     "license": {
       "title": "Kilder og licenser",

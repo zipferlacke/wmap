@@ -5104,7 +5104,9 @@
       "sat_rp": "Aerial imagery Rhineland-Palatinate: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
       "sat_sl": "Aerial imagery Saarland: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
       "sat_bw": "Aerial imagery Baden-Württemberg: © LGL-BW (dl-de/by-2-0)",
-      "sat_ch": "Aerial imagery Switzerland: © swisstopo, via <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
+      "sat_world": "Satellite: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a> (contains modified Copernicus Sentinel data)",
+      "aerial_in": "Aerial imagery {land}",
+      "sat_fine": "Aerial photos: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Hiking trails",
@@ -5142,7 +5144,7 @@
     "year": {
       "title": "Satellite image",
       "best": "Sharpest",
-      "hint_best": "Aerial photos where available, otherwise satellite 2025",
+      "hint_best": "Aerial photos where available, otherwise satellite",
       "hint_year": "Satellite only, 10 m per pixel, no aerial photos"
     },
     "houses": {
@@ -5709,7 +5711,9 @@
       "free": "Free to use, also commercially, no credit required",
       "name": "Commercial use allowed, credit the source",
       "share": "Commercial use allowed, credit the source, share adaptations under the same licence",
-      "unknown": "Own layer: please check the licence yourself"
+      "unknown": "Own layer: please check the licence yourself",
+      "resale": "Free for public use, not for resale, credit the source",
+      "ask": "Free to access but without a formal licence: credit the source and ask the authority before commercial use"
     },
     "license": {
       "title": "Sources and licences",

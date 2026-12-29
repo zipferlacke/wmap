@@ -5133,7 +5133,9 @@
       "sat_rp": "Photo aérienne Rhénanie-Palatinat : © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
       "sat_sl": "Photo aérienne Sarre : © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
       "sat_bw": "Photo aérienne Bade-Wurtemberg : © LGL-BW (dl-de/by-2-0)",
-      "sat_ch": "Photo aérienne Suisse : © swisstopo, via <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
+      "sat_world": "Satellite : <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a> (contient des données Copernicus Sentinel modifiées)",
+      "aerial_in": "Photo aérienne {land}",
+      "sat_fine": "Photos aériennes : <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Sentiers de randonnée",
@@ -5171,7 +5173,7 @@
     "year": {
       "title": "Image satellite",
       "best": "La plus nette",
-      "hint_best": "Photos aériennes si disponibles, sinon satellite 2025",
+      "hint_best": "Photos aériennes si disponibles, sinon satellite",
       "hint_year": "Satellite seul, 10 m par pixel, sans photos aériennes"
     },
     "houses": {
@@ -5738,7 +5740,9 @@
       "free": "Libre d’utilisation, même commerciale, sans mention obligatoire",
       "name": "Usage commercial permis, citer la source",
       "share": "Usage commercial permis, citer la source, partager les adaptations sous la même licence",
-      "unknown": "Couche personnelle : vérifie toi-même la licence"
+      "unknown": "Couche personnelle : vérifie toi-même la licence",
+      "resale": "Utilisable librement, revente interdite, cite la source",
+      "ask": "Accès gratuit mais sans licence formelle : cite la source et demande à l’administration avant tout usage commercial"
     },
     "license": {
       "title": "Sources et licences",

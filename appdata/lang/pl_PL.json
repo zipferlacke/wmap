@@ -5217,7 +5217,9 @@
       "sat_rp": "Zdjęcie lotnicze Nadrenia-Palatynat: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
       "sat_sl": "Zdjęcie lotnicze Kraj Saary: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
       "sat_bw": "Zdjęcie lotnicze Badenia-Wirtembergia: © LGL-BW (dl-de/by-2-0)",
-      "sat_ch": "Zdjęcie lotnicze Szwajcaria: © swisstopo, przez <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
+      "sat_world": "Satelita: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a> (zawiera zmodyfikowane dane Copernicus Sentinel)",
+      "aerial_in": "Zdjęcie lotnicze {land}",
+      "sat_fine": "Zdjęcia lotnicze: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Szlaki piesze",
@@ -5255,7 +5257,7 @@
     "year": {
       "title": "Zdjęcie satelitarne",
       "best": "Najostrzejsze",
-      "hint_best": "Zdjęcia lotnicze, gdzie są, poza tym satelita 2025",
+      "hint_best": "Zdjęcia lotnicze, gdzie są, poza tym satelita",
       "hint_year": "Tylko satelita, 10 m na piksel, bez zdjęć lotniczych"
     },
     "houses": {
@@ -5834,7 +5836,9 @@
       "free": "Swobodne użycie, także komercyjne, bez wymogu podania źródła",
       "name": "Także do użytku komercyjnego, podaj źródło",
       "share": "Także do użytku komercyjnego, podaj źródło, opracowania na tej samej licencji",
-      "unknown": "Własna warstwa: licencję sprawdź samodzielnie"
+      "unknown": "Własna warstwa: licencję sprawdź samodzielnie",
+      "resale": "Do użytku publicznego, bez odsprzedaży, podaj źródło",
+      "ask": "Dostęp bezpłatny, ale bez formalnej licencji: podaj źródło i zapytaj urząd przed użyciem komercyjnym"
     },
     "license": {
       "title": "Źródła i licencje",

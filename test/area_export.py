@@ -6,6 +6,7 @@
 2. rasterio (GDAL) liest Bild (JPG, PNG, WebP) und Höhen am richtigen Ort; Farben und Höhen stimmen dort
 3. Ecken in lage.json: UTM und MGRS wie pyproj und mgrs
 4. Lizenzen: nur Länder, deren Dienst hier ein Bild liefert; eigene Ebene „selbst klären“
+6. Luftbilder anderer Länder: angefragt nur im Land, weißer Rand an der Grenze durchsichtig, Quelle genannt
 5. 3D-Gebäude aus: keine Hochgezogenen, dafür Grundrisse; auf Satellit gar keine. Jahr: nur dieses Satellitenbild
 """
 import io
@@ -29,6 +30,8 @@ from rasterio.io import MemoryFile
 URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8080/wmap/'
 HALF = 20037508.342789244
 TILE = 512
+SPLIT = 9.935 * HALF / 180
+GREY = math.log(math.tan(math.pi / 4 + math.radians(42.31) / 2)) * 6378137
 checks = {}
 
 
@@ -59,6 +62,31 @@ def png(a, fmt='PNG'):
 
 
 asked = []
+# Hier hat das nachgestellte Mapterhorn scharfe Bilder: München, östlich von 11,6° nichts mehr. Das Quadrat der Liste ist größer
+FINE = (11.4, 48.0, 11.6, 48.3)
+
+
+def coverage(z, x, y):
+    """Vektorkachel (Ebene „coverage“) mit FINE als Fläche, dazu Sentinel-2 überall"""
+    def varint(n):
+        out = b''
+        while n > 127:
+            out, n = out + bytes([n & 127 | 128]), n >> 7
+        return out + bytes([n])
+    zig = lambda n: varint(n * 2 if n >= 0 else -n * 2 - 1)
+    part = lambda f, b: varint(f << 3 | 2) + varint(len(b)) + b
+    X = lambda lon: round(((lon + 180) / 360 * 2 ** z - x) * 4096)
+    Y = lambda lat: round(((1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * 2 ** z - y) * 4096)
+    clip = lambda v: int(min(4176, max(-80, v)))
+
+    def ring(x0, y0, x1, y1):
+        return varint(9) + zig(x0) + zig(y0) + varint(3 << 3 | 2) + zig(x1 - x0) + zig(0) + zig(0) + zig(y1 - y0) + zig(x0 - x1) + zig(0) + varint(15)
+    feature = lambda v, g: part(2, part(2, varint(0) + varint(v)) + varint(3 << 3) + varint(3) + part(4, g))
+    layer = varint(15 << 3) + varint(2) + part(1, b'coverage') + feature(0, ring(-80, -80, 4176, 4176))
+    box = [clip(X(FINE[0])), clip(Y(FINE[3])), clip(X(FINE[2])), clip(Y(FINE[1]))]
+    if box[0] < box[2] and box[1] < box[3]:
+        layer += feature(1, ring(*box))
+    return part(3, layer + part(3, b'source') + part(4, part(1, b'sentinel2')) + part(4, part(1, b'debayern')) + varint(5 << 3) + varint(4096))
 
 
 def tiles(r):
@@ -67,7 +95,8 @@ def tiles(r):
     head = {'access-control-allow-origin': '*'}
     if m := re.search(r'mapterhorn\.com/(imagery/)?(\d+)/(\d+)/(\d+)\.webp', u):
         z, x, y = map(int, m.groups()[1:])
-        if not m[1] and z > 14:             # so fein gibt es hier nichts → gröbere Kachel
+        lon = (x + .5) / 2 ** z * 360 - 180
+        if z > (12 if m[1] else 14) and not (m[1] and z <= 17 and FINE[0] < lon < FINE[2]):        # so fein gibt es hier nichts → gröbere Kachel
             return r.fulfill(status=404, headers=head)
         span = 2 * HALF / 2 ** z
         X, Y = mesh(x * span - HALF, HALF - y * span, span, TILE)
@@ -75,15 +104,54 @@ def tiles(r):
             return r.fulfill(status=200, headers=head, content_type='image/webp', body=png(colour(X, Y), 'WEBP'))
         v = ground(X, Y) + 32768
         return r.fulfill(status=200, headers=head, content_type='image/webp', body=png(np.stack([v // 256, v % 256, (v * 256) % 256], -1), 'WEBP'))
+    if u.endswith('/imagery/download_urls.json'):
+        return r.fulfill(status=200, headers=head, content_type='application/json', body=json.dumps({'version': 'test', 'items': [
+            {'name': 'planet.pmtiles', 'min_lon': -180, 'min_lat': -85, 'max_lon': 180, 'max_lat': 85, 'min_zoom': 0, 'max_zoom': 13},
+            {'name': '7-68-44.pmtiles', 'min_lon': 11.25, 'min_lat': 47.04, 'max_lon': 14.0625, 'max_lat': 48.92, 'min_zoom': 14, 'max_zoom': 17}]}))
+    if u.endswith('/imagery/attribution.json'):
+        return r.fulfill(status=200, headers=head, content_type='application/json', body=json.dumps([
+            {'source': 'sentinel2', 'name': 'COPERNICUS SENTINEL2', 'producer': 'Copernicus', 'license': 'COPERNICUS', 'website': 'https://x.example', 'resolution': 10.0},
+            {'source': 'debayern', 'name': 'DOP20 Bayern', 'producer': 'Bayerische Vermessungsverwaltung', 'license': 'CC BY 4.0', 'website': 'https://y.example', 'resolution': 0.2}]))
+    if m := re.search(r'imagery/coverage/(\d+)/(\d+)/(\d+)\.mvt', u):
+        return r.fulfill(status=200, headers=head, content_type='application/x-protobuf', body=coverage(*map(int, m.groups())))
     if 'REQUEST=GetMap' in u:
         q = parse_qs(urlparse(u).query)
         w = int(q['WIDTH'][0])
+        jpeg = q['FORMAT'][0] == 'image/jpeg'
         a = np.zeros((w, w, 4))
-        if 'niedersachsen' in u:            # deckt alles ab, dieselben Farben
+        if 'niedersachsen' in u:            # deckt den Westen ab, dieselben Farben; im Osten scheint das Satellitenbild durch
             b = list(map(float, q['BBOX'][0].split(',')))
             X, Y = mesh(b[0], b[3], b[2] - b[0], w)
-            a = np.concatenate([colour(X, Y), np.full((w, w, 1), 255.)], -1)
+            a = np.concatenate([colour(X, Y), np.where((X < SPLIT) | jpeg, 255., 0.)[..., None]], -1)
+        if jpeg and 'nw_dop' in u:           # ein Dienst, der kein JPEG kann
+            return r.fulfill(status=200, headers=head, content_type='text/xml', body='<ServiceExceptionReport/>')
+        if jpeg:                            # kann nicht durchsichtig sein: außerhalb weiß
+            a[a[..., 3] == 0] = 255
+            return r.fulfill(status=200, headers=head, content_type='image/jpeg', body=png(a[..., :3], 'JPEG'))
         return r.fulfill(status=200, headers=head, content_type='image/png', body=png(a))
+    if m := re.search(r'nationalmap\.gov/.*/tile/(\d+)/(\d+)/(\d+)', u):   # Detroit: südlich von 42,31° grau
+        z, y, x = map(int, m.groups())
+        span = 2 * HALF / 2 ** z
+        X, Y = mesh(x * span - HALF, HALF - y * span, span, 256)
+        a = colour(X, Y)
+        a[Y < GREY] = 174
+        return r.fulfill(status=200, headers=head, content_type='image/jpeg', body=png(a, 'JPEG'))
+    if 'Inventaire_Ecoforestier' in u:      # füllt südlich der Grenze (45,01° N) mit grellem Grün
+        q = parse_qs(urlparse(u).query)
+        z, x, y = int(q['TILEMATRIX'][0]), int(q['TILECOL'][0]), int(q['TILEROW'][0])
+        span = 2 * HALF / 2 ** z
+        X, Y = mesh(x * span - HALF, HALF - y * span, span, 256)
+        a = colour(X, Y)
+        a[Y < 5621000 - 1500] = (0, 255, 0)
+        return r.fulfill(status=200, headers=head, content_type='image/jpeg', body=png(a, 'JPEG'))
+    if 'geopf.fr' in u:                     # ganze Kachel, jenseits der Grenze (Rhein, 7,8° O) weiß wie beim echten Dienst
+        q = parse_qs(urlparse(u).query)
+        z, x, y = int(q['TILEMATRIX'][0]), int(q['TILECOL'][0]), int(q['TILEROW'][0])
+        span = 2 * HALF / 2 ** z
+        X, Y = mesh(x * span - HALF, HALF - y * span, span, 256)
+        a = colour(X, Y)
+        a[X > 7.8 * HALF / 180] = 255
+        return r.fulfill(status=200, headers=head, content_type='image/jpeg', body=png(a, 'JPEG'))
     if 'openfreemap' in u and '/styles/' in u:
         return r.fulfill(status=200, headers=head, content_type='application/json', body=json.dumps({
             'version': 8, 'glyphs': 'https://tiles.openfreemap.org/f/{fontstack}/{range}.pbf',
@@ -127,7 +195,7 @@ with sync_playwright() as p:
 
     # 5
     s = g.evaluate(look)
-    check('5. Am schärfsten: Luftbilder über dem neuesten Satellitenbild', 'sat-s2-2025' in s['sat'] and 'sat-ni' in s['sat'] and 'sat-ch' in s['sat'], s)
+    check('5. Am schärfsten: Luftbilder über dem Satellitenbild von Mapterhorn, kein EOX', s['sat'][0] == 'sat-world' and not any('eox.at' in u for u in asked) and 'sat-ni' in s['sat'] and 'sat-fine' in s['sat'], s)
     menu('.layer-menu select[name=year]', '2018')
     s = g.evaluate(look)
     check('5. Jahr 2018: nur dieses Satellitenbild', s['sat'] == ['sat-s2-2018'], s)
@@ -224,6 +292,68 @@ with sync_playwright() as p:
     pick('base', 'map')
     f = load()
     check('4. Karte: OpenStreetMap genannt', 'OpenStreetMap' in f['LIZENZ.md'].decode())
+    ni = [u for u in asked if 'niedersachsen' in u and 'WIDTH=512' in u]
+    check('6. Bundesland: im Land JPEG', any('image/jpeg' in u for u in ni), ni[:2])
+    g.evaluate(f"{M}.jumpTo({{ center: [6.96, 50.94], zoom: 14 }})")
+    g.wait_for_timeout(3000)
+    nw = [u for u in asked if 'nw_dop' in u and 'WIDTH=512' in u]
+    check('6. Kein JPEG beim Dienst: PNG springt ein', any('image/jpeg' in u for u in nw) and any('image/png' in u for u in nw), nw[:2])
+    # 6: Straßburg – links Frankreich, rechts Deutschland (hier nur das Satellitenbild)
+    check('6. In Niedersachsen fragt niemand die Nachbarn', not any(h in u for u in asked for h in ('geopf.fr', 'pdok.nl', 'wien.gv.at', 'ngi.be', 'cuzk')))
+    g.evaluate(f"{M}.jumpTo({{ center: [7.8, 48.58], zoom: 14 }})")
+    g.wait_for_timeout(4000)
+    pick('base', 'sat')
+    pick('format', 'png')
+    pick('what', 'image')
+    f = load()
+    with rast(f, 'bild.png') as r:
+        a = r.read()[:3].astype(float)
+        X = r.transform.c + (np.arange(r.width) + .5) * r.transform.a
+        Y = r.transform.f + (np.arange(r.height) + .5) * r.transform.e
+        X, Y = np.meshgrid(X, Y)
+        diff = np.abs(a - np.moveaxis(colour(X, Y), -1, 0)).max(0)
+        cut = 7.8 * HALF / 180
+        check('6. Grenze: kein weißer Rand, beide Seiten richtig', X.min() < cut < X.max() and np.percentile(diff, 99) < 12, np.percentile(diff, 99))
+    check('6. Frankreich angefragt und genannt', any('geopf.fr' in u for u in asked) and 'IGN, BD ORTHO' in f['LIZENZ.md'].decode() and 'Licence Ouverte 2.0' in f['LIZENZ.md'].decode())
+    g.evaluate(f"{M}.jumpTo({{ center: [-83.03, 42.301], zoom: 14 }})")
+    g.wait_for_timeout(4000)
+    f = load()
+    with rast(f, 'bild.png') as r:
+        a = r.read()[:3].astype(float)
+        Y = r.transform.f + (np.arange(r.height) + .5) * r.transform.e
+        X, Y = np.meshgrid(r.transform.c + (np.arange(r.width) + .5) * r.transform.a, Y)
+        diff = np.abs(a - np.moveaxis(colour(X, Y), -1, 0)).max(0)
+        check('6. USA: graue Füllung an der Grenze weg', Y.min() < GREY < Y.max() and np.percentile(diff, 99) < 12, np.percentile(diff, 99))
+    check('6. USA genannt', 'USGS' in f['LIZENZ.md'].decode())
+    g.evaluate(f"{M}.jumpTo({{ center: [-72.5, 45.0], zoom: 13 }})")
+    g.wait_for_timeout(4000)
+    f = load()
+    with rast(f, 'bild.png') as r:
+        a = r.read()[:3].astype(float)
+        green = ((a[1] > 230) & (a[0] < 40) & (a[2] < 40)).mean()
+        check('6. Québec: am Umriss abgeschnitten, kein Grün', any('Inventaire_Ecoforestier' in u for u in asked) and green < .001, green)
+    check('6. Québec mit Namen genannt', 'Kanada (Québec)' in f['LIZENZ.md'].decode())
+    # 7: Mapterhorn hat Vorrang – ganz abgedeckt: der Dienst des Landes bleibt ungefragt; am Rand beide; ohne Abdeckung nur er
+    check('7. Ohne feine Bilder keine Abfrage der Abdeckung', not any('.mvt' in u for u in asked), [u for u in asked if '.mvt' in u][:2])
+    g.evaluate("localStorage.setItem('wmap.stats.asked', '1'); localStorage.removeItem('wmap.usage')")
+    for name, lon, by, mh in (('ganz', 11.5, False, True), ('Rand', 11.6, True, True), ('ohne', 11.72, True, False)):
+        asked.clear()
+        g.evaluate(f"{M}.jumpTo({{ center: [{lon}, 48.14], zoom: 16 }})")
+        g.wait_for_timeout(5000)
+        got = any('geoservices.bayern' in u for u in asked), any(re.search(r'mapterhorn\.com/imagery/1[4-9]/', u) for u in asked)
+        check(f'7. Mapterhorn {name}', got == (by, mh), got)
+        if name == 'ganz':
+            f = load()
+            text = f['LIZENZ.md'].decode()
+            check('7. Quelle von Mapterhorn genannt', 'DOP20 Bayern' in text and 'Luftbild Bayern' not in text)
+            with rast(f, 'bild.png') as r:
+                a = r.read()[:3].astype(float)
+                X, Y = np.meshgrid(r.transform.c + (np.arange(r.width) + .5) * r.transform.a, r.transform.f + (np.arange(r.height) + .5) * r.transform.e)
+                diff = np.abs(a - np.moveaxis(colour(X, Y), -1, 0)).max(0)
+                check('7. Bild am richtigen Ort', np.percentile(diff, 99) < 12, np.percentile(diff, 99))
+    g.wait_for_timeout(5500)
+    use = g.evaluate("JSON.parse(localStorage.getItem('wmap.usage') ?? '{}')")
+    check('7. Gezählt: wer liefert', all(use.get(k, 0) > 0 for k in ('src:aerial:mapterhorn', 'src:aerial:de_by', 'srcms:aerial:de_by')), use)
     g.click('.area-export [data-x=close]')
     check('Zugemacht: Rahmen weg', not g.locator('.area-frame').count() and not g.evaluate("document.body.classList.contains('exporting')"))
     check('keine JS-Fehler', not errors, errors)
