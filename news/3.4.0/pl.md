@@ -12,6 +12,14 @@ W filtrze są sortowanie, rodzaj, tag, okres i to, co widać na mapie. Pod „+�
 
 ![Przejrzystsza lista tras](touren.webp)
 
+### Mapa pojawia się szybciej, także przy słabej sieci
+
+To, co jest już na urządzeniu, pojawia się od razu. Przy słabej sieci najpierw wczytuje się płaska mapa, potem cała reszta.
+
+Najpierw widzisz ogólną mapę z większymi drogami i nazwami miejscowości, potem wszystkie ulice i sklepy, a na końcu rzeźbę terenu. Budynki 3D i widok pochylony wracają same, gdy sieć znów jest dobra. Kafelki rzadziej pobierają się podwójnie, a zapisane pozostają ważne po aktualizacji mapy.
+
+![Mapa pojawia się szybciej, także przy słabej sieci](netz.webp)
+
 ### Zdjęcia lotnicze w 14 kolejnych krajach
 
 Po przybliżeniu „Satelita” pokazuje teraz ostre urzędowe zdjęcia lotnicze także w 14 krajach poza Niemcami.

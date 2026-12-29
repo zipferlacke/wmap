@@ -15,6 +15,7 @@ import { geo, geolocationApi } from '../core/native.js';
 import { smoothGeolocation } from '../core/smooth.js';
 import { enhanceDot } from './location-dot.js';
 import { mountBuildings } from './buildings.js';
+import { mountSlowNet, slowNet } from './slow-net.js';
 import { tiltGestures } from './tilt-gestures.js';
 import { POI_ICON, addPoiIcon } from './poi-icons.js';
 import { t } from '../core/i18n.js';
@@ -110,6 +111,7 @@ export function createMap(container, {
   });
 
   retryFailedSources(map);
+  mountSlowNet(map);
   drapeTogether(map);
 
   map.on('style.load', () => {
@@ -275,8 +277,8 @@ let asking = null;
 
 /** Einmal je Sitzung im Mobilfunknetz fragen. → Promise<boolean> */
 function allow3d() {
-  // Ohne Netz keine Höhendaten – sie werden nicht offline gespeichert
-  if (dataSaver() || !navigator.onLine) return Promise.resolve(false);
+  // Ohne Netz keine Höhendaten – sie werden nicht offline gespeichert. Bei schlechtem Netz bleibt die Karte flach
+  if (dataSaver() || slowNet() || !navigator.onLine) return Promise.resolve(false);
   if (!isCellular()) return Promise.resolve(true);
   let answer = null;
   try { answer = sessionStorage.getItem('wmap.3d.cellular'); } catch { /* egal */ }
@@ -348,9 +350,11 @@ function autoThreeD(map) {
     terrainOff = true;
     setTimeout(() => { terrainOff = false; }, 60000);           // später noch mal versuchen
   });
-  window.addEventListener('online', async () => {
+  const back = async () => {
     if (map.getPitch() >= 15 && !terrainOff && await allow3d()) terrain(true);
-  });
+  };
+  window.addEventListener('online', back);
+  window.addEventListener('wmap:net', back);
 
   map.on('pitchstart', (e) => { if (e.originalEvent) manualPitch = true; });
   map.on('terrain', () => {

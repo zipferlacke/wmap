@@ -12,6 +12,14 @@ The filter holds sorting, type, tag, period and what is shown on the map. “+�
 
 ![Tidier list of tours](touren.webp)
 
+### Map appears faster, even on a poor connection
+
+What is already on your device appears at once. On a poor connection the flat map comes first, everything else after it.
+
+First you see a rough map with larger roads and place names, then all roads and shops, and finally the relief. 3D buildings and the tilted view return by themselves once the connection is good again. Tiles are downloaded twice less often, and saved ones stay valid after a map update.
+
+![Map appears faster, even on a poor connection](netz.webp)
+
 ### Aerial photos in 14 more countries
 
 When you zoom in, “Satellite” now also shows sharp official aerial photos in 14 countries outside Germany.

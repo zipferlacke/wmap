@@ -22,6 +22,26 @@
     },
     {
       "title": {
+        "de": "Karte schneller da, auch bei schlechtem Netz",
+        "da": "Kortet er der hurtigere, også med dårligt net",
+        "en": "Map appears faster, even on a poor connection",
+        "fr": "La carte s’affiche plus vite, même avec un mauvais réseau",
+        "nb": "Kartet kommer raskere, også med dårlig nett",
+        "pl": "Mapa pojawia się szybciej, także przy słabej sieci",
+        "sv": "Kartan visas snabbare, även med dåligt nät"
+      },
+      "text": {
+        "de": "Was schon auf dem Gerät liegt, erscheint sofort. Bei schlechtem Netz kommt zuerst die flache Karte, alles andere danach.",
+        "da": "Det, der allerede ligger på enheden, vises med det samme. Med dårligt net kommer det flade kort først og resten bagefter.",
+        "en": "What is already on your device appears at once. On a poor connection the flat map comes first, everything else after it.",
+        "fr": "Ce qui est déjà sur l’appareil apparaît aussitôt. Avec un mauvais réseau, la carte à plat arrive d’abord, le reste ensuite.",
+        "nb": "Det som allerede ligger på enheten, vises med en gang. Med dårlig nett kommer det flate kartet først og resten etterpå.",
+        "pl": "To, co jest już na urządzeniu, pojawia się od razu. Przy słabej sieci najpierw wczytuje się płaska mapa, potem cała reszta.",
+        "sv": "Det som redan finns på enheten visas direkt. Med dåligt nät kommer den platta kartan först och allt annat efteråt."
+      }
+    },
+    {
+      "title": {
         "de": "Luftbilder in 14 weiteren Ländern",
         "da": "Luftfotos i 14 flere lande",
         "en": "Aerial photos in 14 more countries",

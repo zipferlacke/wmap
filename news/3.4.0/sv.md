@@ -12,6 +12,14 @@ I filtret finns sortering, typ, tagg, period och vad kartan visar. Under ”+”
 
 ![Tydligare lista över turer](touren.webp)
 
+### Kartan visas snabbare, även med dåligt nät
+
+Det som redan finns på enheten visas direkt. Med dåligt nät kommer den platta kartan först och allt annat efteråt.
+
+Först ser du en grov karta med större vägar och ortnamn, sedan alla vägar och butiker och till sist reliefen. 3D-byggnader och den lutade vyn kommer tillbaka av sig själva när nätet är bra igen. Kartrutor hämtas mer sällan två gånger, och sparade gäller fortfarande efter en uppdatering av kartan.
+
+![Kartan visas snabbare, även med dåligt nät](netz.webp)
+
 ### Flygbilder i 14 länder till
 
 När du zoomar in visar ”Satellit” nu även skarpa officiella flygbilder i 14 länder utanför Tyskland.

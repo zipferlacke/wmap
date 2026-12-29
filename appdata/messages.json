@@ -15,6 +15,7 @@
             "news": true,
             "changes": [
                 "Übersicht der Touren aufgeräumt: Unter „Meine Touren“ stehen oben nur noch Suche, Filter und „+“. Aufgezeichnete Touren sind nach Jahren und Monaten sortiert.",
+                "Karte schneller da, auch bei schlechtem Netz: Was schon auf dem Gerät liegt, erscheint sofort. Bei schlechtem Netz kommt zuerst die flache Karte, alles andere danach.",
                 "Luftbilder in 14 weiteren Ländern: Beim Heranzoomen zeigt „Satellit“ jetzt auch in 14 Ländern außerhalb Deutschlands scharfe amtliche Luftbilder.",
                 "Satellitenbild nach Jahr: Unter „Ebenen“ wählst du bei „Satellit“ das Jahr, von 2016 bis 2025. „Am schärfsten“ zeigt wie bisher Luftbilder, wo es sie gibt.",
                 "Eigene Karten teilen: Lege eine Karte mit eigenen Punkten an, zum Beispiel für den Dorfflohmarkt, und teile sie als Link oder QR-Code.",

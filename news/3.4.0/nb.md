@@ -12,6 +12,14 @@ I filteret ligger sortering, type, merke, periode og det kartet viser. Under «+
 
 ![Ryddigere oversikt over turer](touren.webp)
 
+### Kartet kommer raskere, også med dårlig nett
+
+Det som allerede ligger på enheten, vises med en gang. Med dårlig nett kommer det flate kartet først og resten etterpå.
+
+Først ser du et grovt kart med større veier og stedsnavn, så alle veier og butikker og til slutt relieffet. 3D-bygninger og den skrå visningen kommer tilbake av seg selv når nettet er bra igjen. Kartfliser hentes sjeldnere to ganger, og lagrede gjelder fortsatt etter en oppdatering av kartet.
+
+![Kartet kommer raskere, også med dårlig nett](netz.webp)
+
 ### Flybilder i 14 flere land
 
 Når du zoomer inn, viser «Satellitt» nå også skarpe offisielle flybilder i 14 land utenfor Tyskland.

@@ -12,6 +12,14 @@ Hinter dem Filter liegen Sortieren, Art, Tag, Zeitraum und was auf der Karte zu 
 
 ![Übersicht der Touren aufgeräumt](touren.webp)
 
+### Karte schneller da, auch bei schlechtem Netz
+
+Was schon auf dem Gerät liegt, erscheint sofort. Bei schlechtem Netz kommt zuerst die flache Karte, alles andere danach.
+
+Erst siehst du eine grobe Karte mit größeren Straßen und Ortsnamen, dann alle Straßen und Geschäfte, zuletzt das Relief. 3D-Gebäude und die geneigte Ansicht kommen von selbst zurück, sobald das Netz wieder gut ist. Kacheln werden seltener doppelt geladen, und Gespeichertes gilt auch nach einem neuen Kartenstand weiter.
+
+![Karte schneller da, auch bei schlechtem Netz](netz.webp)
+
 ### Luftbilder in 14 weiteren Ländern
 
 Beim Heranzoomen zeigt „Satellit“ jetzt auch in 14 Ländern außerhalb Deutschlands scharfe amtliche Luftbilder.

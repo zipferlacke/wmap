@@ -783,7 +783,7 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
   let ctl = null, timer = null;
   let tex = null;                         // Mercator-Bereich der Textur
   let tilesIn = 0;                        // so viele Luftbild-Kacheln liegen schon darin (Tests)
-  let sat = false, flat = false, sources = [];
+  let sat = false, flat = false, off = false, slow = false, sources = [];
 
   const layer = {
     id: ID, type: 'custom', renderingMode: '3d',
@@ -1010,6 +1010,14 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
   }
   native();
   map.addLayer(layer, first);
+  function applyFlat() {
+    if ((off || slow) === flat) return;
+    flat = off || slow;
+    footprints();
+    native();
+    built = null;
+    schedule(true);
+  }
 
   return {
     /** Luftbild auf den Dächern an/aus */
@@ -1026,14 +1034,9 @@ export function mountBuildings(map, { darkMode = () => false } = {}) {
       schedule(true);
     },
     /** Häuser ganz aus (true) – nur in Street View stehen sie weiter */
-    setFlat(value) {
-      if (value === flat) return;
-      flat = value;
-      footprints();
-      native();
-      built = null;
-      schedule(true);
-    },
+    setFlat(value) { off = value; applyFlat(); },
+    /** Schlechtes Netz: vorerst flach (map/slow-net.js) – die Wahl des Nutzers bleibt gemerkt */
+    setSlow(value) { slow = value; applyFlat(); },
     /** Luftbild: { tiles: Kacheln schon auf den Dächern, houses: Ecken gezeichnet } (Tests) */
     satState: () => ({ tiles: tilesIn, houses: count, z: tex?.z ?? null }),
     /** Design gewechselt: neu einfärben */

@@ -12,6 +12,14 @@ I filteret ligger sortering, type, tag, periode og det, kortet viser. Under „+
 
 ![Ryddeligere oversigt over ture](touren.webp)
 
+### Kortet er der hurtigere, også med dårligt net
+
+Det, der allerede ligger på enheden, vises med det samme. Med dårligt net kommer det flade kort først og resten bagefter.
+
+Først ser du et groft kort med større veje og stednavne, så alle veje og butikker og til sidst relieffet. 3D-bygninger og den skrå visning kommer tilbage af sig selv, når nettet er godt igen. Kortfelter hentes sjældnere to gange, og gemte gælder stadig efter en opdatering af kortet.
+
+![Kortet er der hurtigere, også med dårligt net](netz.webp)
+
 ### Luftfotos i 14 flere lande
 
 Når du zoomer ind, viser »Satellit« nu også skarpe officielle luftfotos i 14 lande uden for Tyskland.

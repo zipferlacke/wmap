@@ -2361,6 +2361,15 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   Kacheln von OpenFreeMap liegen dort ohne Version im Pfad – OpenFreeMap
   baut die Karte wöchentlich neu, das Gebiet passt trotzdem
   (`sw-app.js`, `js/data/offline-areas.js`).
+- **Gespeichertes zuerst:** Kartenstil und TileJSON kommen aus dem Speicher und werden im Hintergrund erneuert
+  (`savedFirst`). Angesehene Kacheln gelten auch unter den letzten fünf Ständen der Karte weiter (`planetVersions`); bei
+  gutem Netz kommt der heutige Stand fürs nächste Mal nach. Dieselbe Kachel ist nur einmal unterwegs, auch wenn MapLibre
+  sie ab Zoom 15 mehrfach anfragt.
+- **Schlechtes Netz** (`js/sw/tile-queue.js`, `js/map/slow-net.js`): Bei gutem Netz lädt alles gleichzeitig. Kommen die
+  Kartenkacheln langsamer als 190 kB/s (gut wieder ab 320), geht es der Reihe nach: eine grobe Kachel (Zoom 12) über den
+  ganzen Ausschnitt, dann die feinen, dann die Höhen, zuletzt das Vorladen einer Strecke. Solange bleibt die Karte flach:
+  keine 3D-Häuser, kein Neigen von selbst; in der Navigation bleibt es, wie es war. Häuser machen nur etwa ein Fünftel
+  einer Kachel aus und lassen sich nicht weglassen – eine Kachel mit Höhen ist dagegen ein Mehrfaches der Karte.
 - Suche, Routing und Overpass gehen nur mit Netz.
 
 ## 21. Was wo gespeichert wird

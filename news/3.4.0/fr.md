@@ -12,6 +12,14 @@ Le filtre regroupe le tri, le type, l’étiquette, la période et ce que montre
 
 ![Liste des parcours plus claire](touren.webp)
 
+### La carte s’affiche plus vite, même avec un mauvais réseau
+
+Ce qui est déjà sur l’appareil apparaît aussitôt. Avec un mauvais réseau, la carte à plat arrive d’abord, le reste ensuite.
+
+Tu vois d’abord une carte grossière avec les grandes routes et les noms de lieux, puis toutes les rues et les commerces, enfin le relief. Les bâtiments 3D et la vue inclinée reviennent d’eux-mêmes dès que le réseau est bon. Les tuiles sont moins souvent chargées deux fois, et celles enregistrées restent valables après une mise à jour de la carte.
+
+![La carte s’affiche plus vite, même avec un mauvais réseau](netz.webp)
+
 ### Photos aériennes dans 14 autres pays
 
 En zoomant, « Satellite » montre maintenant aussi des photos aériennes officielles nettes dans 14 pays hors d’Allemagne.

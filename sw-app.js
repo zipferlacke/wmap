@@ -47,8 +47,9 @@
 // Prüfsumme über diese Datei und alles, was sie einbindet (appdata/version.py). Sie muss sich hier ändern, sobald sich
 // etwas davon ändert: Ist nur eine eingebundene Datei neu, startet Chromium den neuen Service Worker nicht
 // („ServiceWorker cannot be started“)
-// Stand: 140df7ec35
+// Stand: c2638aeb85
 import './js/sw/sync.js';
+import { fetchInTurn, isSlow } from './js/sw/tile-queue.js';
 
 const APP_PREFIX = 'wmap-app-';
 const STATE = 'wmap-state';
@@ -348,7 +349,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (TILE_HOSTS.includes(url.hostname)) {
-    e.respondWith(immutable(url) ? cacheFirst(req) : networkFirst(req, TILES));
+    e.respondWith(immutable(url) ? cacheFirst(e) : savedFirst(e));
   } else if (url.origin === self.location.origin) {
     if (url.pathname.includes('/bEnd/')) return;                     // Server-API: nur Netz
     if (/\/(appdata\/messages\.(json|php)$|news\/)/.test(url.pathname)) e.respondWith(versionFile(req));
@@ -435,35 +436,125 @@ async function networkFirst(req, name) {
     // Eigene Dateien immer beim Server nachprüfen: Sonst liefert der HTTP-Cache
     // des Browsers eine alte app.js zur neuen index.html – und nichts passt
     const own = new URL(req.url).origin === self.location.origin;
-    const res = await fetch(req, own ? { cache: 'no-cache' } : name === TILES ? NO_STORE : undefined);
+    const res = await fetch(req, own ? { cache: 'no-cache' } : undefined);
     if (res.ok || res.type === 'opaque') cache.put(req, res.clone()).catch(() => {});
     return res;
   } catch (err) {
     // Aufruf mit Parametern (?sim, ?q=…) findet die gespeicherte Seite trotzdem
-    // Stil und TileJSON der Karte liegen auch in den Offline-Gebieten
     const hit = await cache.match(req, { ignoreVary: true })
-      ?? (req.mode === 'navigate' ? await cache.match(req, { ignoreSearch: true, ignoreVary: true }) : null)
-      ?? (name === TILES ? await caches.match(req, { ignoreVary: true }) : null);
+      ?? (req.mode === 'navigate' ? await cache.match(req, { ignoreSearch: true, ignoreVary: true }) : null);
     if (hit) return hit;
     throw err;
   }
 }
 
+/**
+ * Stil und TileJSON der Karte: gespeichert sofort, im Hintergrund frisch fürs nächste Mal. Bei schlechtem Netz wartete
+ * die Karte sonst auf eine Antwort, obwohl alles schon hier liegt
+ */
+async function savedFirst(e) {
+  const req = e.request;
+  const cache = await caches.open(TILES);
+  const hit = await cache.match(req, { ignoreVary: true }) ?? await caches.match(req, { ignoreVary: true });
+  const old = hit?.clone();
+  const fresh = (hit ? fetchInTurn(req.clone(), 3, NO_STORE) : fetch(req, NO_STORE)).then(async (res) => {
+    if (res.ok) {
+      await cache.put(req, res.clone());
+      if (req.url === PLANET) {
+        if (old && !(await planetVersions()).length) await noteVersion(old);
+        await noteVersion(res.clone());
+      }
+    }
+    return res;
+  });
+  if (!hit) return fresh;
+  e.waitUntil(fresh.catch(() => {}));
+  return hit;
+}
+
+/*
+ * Die Kacheln von OpenFreeMap tragen den Stand der Daten in der Adresse (…/planet/20261227_080001_pt/14/…) und bekommen
+ * etwa jede Woche einen neuen. Gespeichertes gilt darum auch unter den letzten Ständen – sonst wäre der ganze Speicher
+ * jede Woche wertlos. Neueste zuerst.
+ */
+const PLANET = 'https://tiles.openfreemap.org/planet';
+const PLANET_TILE = /^(https:\/\/tiles\.openfreemap\.org\/planet\/)([^/]+)(\/\d+\/.*)$/;
+const KEEP_VERSIONS = 5;
+let versions = null;
+
+const planetVersions = () => (versions ??= caches.open(STATE).then((c) => c.match('planet')).then((r) => r?.json() ?? []).catch(() => []));
+async function noteVersion(res) {
+  const v = (await res.json().catch(() => null))?.tiles?.[0]?.match(/\/planet\/([^/]+)\/\{z\}/)?.[1];
+  const known = await planetVersions();
+  if (!v || known[0] === v) return;
+  const list = [v, ...known.filter((x) => x !== v)].slice(0, KEEP_VERSIONS);
+  versions = Promise.resolve(list);
+  await (await caches.open(STATE)).put('planet', new Response(JSON.stringify(list), { headers: { 'Content-Type': 'application/json' } }));
+}
+
+/** Rang in der Warteschlange (js/sw/tile-queue.js); null: keine Kachel (Schriften, Symbole) – nie warten lassen */
+function rankOf(url) {
+  if (url.startsWith('https://tiles.mapterhorn.com/')) return 2;
+  const tile = url.match(PLANET_TILE);
+  return tile ? (Number(tile[3].split('/')[1]) <= 12 ? 0 : 1) : null;
+}
+
 let puts = 0;
 
-async function cacheFirst(req) {
+async function cacheFirst(e) {
+  const req = e.request;
   const cache = await caches.open(TILES);
   // Auch in den Caches der vorgeladenen Navigationen und der Offline-Gebiete suchen
   const hit = await caches.match(req, { ignoreVary: true })
     ?? (areaKey(req.url) !== req.url ? await caches.match(areaKey(req.url), { ignoreVary: true }) : undefined);
   if (hit) return hit;
+  const tile = req.url.match(PLANET_TILE);
+  const known = tile ? await planetVersions() : [];
+  for (const v of known) {
+    const old = v !== tile[2] && await cache.match(`${tile[1]}${v}${tile[3]}`, { ignoreVary: true });
+    if (!old) continue;
+    // Bei gutem Netz den heutigen Stand fürs nächste Mal holen
+    if (!isSlow() && navigator.onLine) e.waitUntil(loadTile(req, cache, 3).catch(() => {}));
+    return old;
+  }
   let res;
   try {
-    res = await fetch(req, NO_STORE);
+    res = await loadTile(req, cache);
+    // Der gespeicherte Stand ist auf dem Server schon weg: den neuesten nehmen
+    if (res.status === 404 && known[0] && known[0] !== tile[2]) res = await loadTile(new Request(`${tile[1]}${known[0]}${tile[3]}`), cache);
   } catch {
     // Netz weg oder Aussetzer: sauber als fehlende Kachel melden
     return new Response(null, { status: 504, statusText: 'Offline' });
   }
+  return res;
+}
+
+/**
+ * Kachel holen und ablegen. Ab Zoom 15 schneidet MapLibre mehrere Kacheln aus derselben Datei und fragt sie für jede
+ * einzeln an – unterwegs ist sie trotzdem nur einmal
+ */
+const loading = new Map();
+async function loadTile(req, cache, rank) {
+  let job = loading.get(req.url);
+  if (!job) {
+    const stop = new AbortController();
+    job = { users: 0, stop };
+    job.done = fetchTile(new Request(req, { signal: stop.signal }), cache, rank).finally(() => { if (loading.get(req.url) === job) loading.delete(req.url); });
+    loading.set(req.url, job);
+  }
+  // Abbrechen erst, wenn sie keiner mehr braucht
+  job.users += 1;
+  req.signal?.addEventListener('abort', () => {
+    job.users -= 1;
+    if (job.users) return;
+    if (loading.get(req.url) === job) loading.delete(req.url);
+    job.stop.abort();
+  }, { once: true });
+  return (await job.done).clone();
+}
+
+async function fetchTile(req, cache, rank = rankOf(req.url)) {
+  const res = rank == null ? await fetch(req, NO_STORE) : await fetchInTurn(req, rank, NO_STORE);
   if (res.ok) {
     await cache.put(req, res.clone()).catch(() => {});
     if (++puts % 250 === 0) trim(cache);
@@ -486,6 +577,7 @@ self.addEventListener('message', (e) => {
   const reply = (p) => e.waitUntil(p.then((r) => port?.postMessage(r), (err) => port?.postMessage({ error: String(err) })));
   // Version kommt vom Service Worker: Sie gehört zu den Dateien in seinem Speicher (js/core/updater.js). `own`: Er lädt
   // Updates selbst (bis 3.2.0 tat das ein neuer Service Worker)
+  if (type === 'net') e.source?.postMessage({ type: 'net', slow: isSlow() });
   if (type === 'version') reply(version());
   if (type === 'update') reply(update());
   if (type === 'apply') reply(apply());
@@ -586,7 +678,7 @@ async function prefetch(urls, port, { cache: into, left = urls.length } = {}) {
         const known = await caches.match(u, { ignoreVary: true });
         if (known) await putRoom(cache, u, known, name);
         else {
-          const res = await fetch(u, NO_STORE);
+          const res = await fetchInTurn(new Request(u), 3, NO_STORE);
           if (res.ok) { await putRoom(cache, u, res, name); loaded += 1; } else if (res.status !== 404) failed += 1;
         }
       } catch { failed += 1; }
