@@ -67,6 +67,8 @@
         }
       }
     </script>
+    <!-- Eingebettet auf einer fremden Seite (?einbetten, einbinden.html): ohne Menüleiste, ohne eigene Daten -->
+    <script>if (/[?&]einbetten\b/.test(location.search)) document.documentElement.classList.add('embed');</script>
     <link rel="stylesheet" href="./css/index.css">
     <script src="./js/core/updater.js"></script>
     <script type="module" src="./js/core/maplibre.js"></script>
@@ -152,6 +154,8 @@
         <button id="search-here" class="button floating-pill" hidden>
             <span class="msr">refresh</span> <span data-i18n="search.here">In diesem Bereich suchen</span>
         </button>
+
+        <a class="embed-open" target="_blank" rel="noopener" hidden></a>
 
         <!-- Unten: Dialog aus wuefl-libs, nicht modal – die Karte bleibt bedienbar -->
         <dialog id="sheet" class="dialog sheet" aria-labelledby="sheet-title">

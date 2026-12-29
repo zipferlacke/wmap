@@ -1529,6 +1529,16 @@ Link, Symbol und Farbe – gespeichert als eigene Ebene (`styled`). Angelegt üb
 - Prüfen: `python3 test/map_share.py`, `php test/fetch.php`, `cargo test` (Adressen, `fetch.rs`).
 - **Lesen:** GeoJSON (auch simplestyle), KML/KMZ, CSV. **Schreiben:** GeoJSON, KML.
 
+**WMap auf fremden Webseiten** (`einbinden.html`):
+
+- **Anfahrt:** `index.html?ort=lon,lat&name=…&einbetten` (`=sat`: mit Satellit) als iframe – Karte mit Suche und Route, ohne
+  Menüleiste, Erweiterungen, Neuigkeiten und eigene Daten (`EMBED` in `js/app/core.js`, `html.embed` im CSS).
+- **Entwickler:** `embed.js` – `WMap.add(map, { satellite, buildings, relief, trails, dark, buttons })` gibt einer MapLibre-Karte
+  das Aussehen von WMap; `wmap.relief = false` schaltet um. **Gebaut** aus `js/map/map.js`, `satellite.js`, `aerial.js` …: nach
+  Änderungen dort `sh tools/embed/build.sh` (Quelltext und Ersatzteile in `tools/embed/`). Die Jahresbilder von EOX (nicht
+  gewerblich) sind darum nicht dabei.
+- Prüfen: `python3 test/own_map.py`.
+
 **Eigene Ebenen ansehen** (`ebenen.html`, aus dem Plugin-Detail „Auf der Karte
 ansehen“) – GeoJSON auf heller Karte (z. B. aus QGIS).
 

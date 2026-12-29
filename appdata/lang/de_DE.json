@@ -6047,6 +6047,36 @@
       "renew": "Link gilt bis {date}, verlängert sich bei Nutzung"
     }
   },
+  "embed": {
+    "page_title": "WMap auf deiner Webseite",
+    "title": "WMap auf deiner Webseite",
+    "preview": "Vorschau",
+    "copy": "Code kopieren",
+    "route": {
+      "tab": "Anfahrt",
+      "text": "Eine fertige Karte mit Suche und Route zu dir. Such deinen Ort aus und kopiere den Code in deine Webseite.",
+      "address": "Adresse oder Ort",
+      "name": "Name auf der Karte",
+      "satellite": "Mit Satellitenbild beginnen",
+      "nothing": "Nichts gefunden",
+      "own": "Mehrere Punkte auf einer Karte? Leg eine <a href=\"./karte.html?neu\">eigene Karte</a> an und teile sie mit „Auf Webseite einbinden“."
+    },
+    "dev": {
+      "tab": "Für Entwickler",
+      "text": "Für alle, die selbst mit <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a> bauen: Karte, Satellit, Gebäude und Relief kommen von WMap. Eigene Ebenen und den Zugang dazu regelst du auf deiner Seite.",
+      "on": "an",
+      "button": "Knopf",
+      "layers": {
+        "satellite": "Satellit",
+        "buildings": "3D-Gebäude",
+        "relief": "Relief",
+        "trails": "Wanderwege"
+      },
+      "switch": "Selbst umschalten",
+      "switch_text": "Im Skript jederzeit: <code>wmap.relief = false</code>. Genauso <code>satellite</code>, <code>buildings</code>, <code>trails</code> und <code>dark</code>.",
+      "credits": "Die Quellenangaben unten an der Karte müssen zu sehen bleiben. Die Kacheln kommen kostenlos von OpenFreeMap, Mapterhorn und den Vermessungsämtern, ohne Garantie."
+    }
+  },
   "fetch": {
     "error": {
       "address": "Das ist keine gültige Adresse",

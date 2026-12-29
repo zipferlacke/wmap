@@ -6245,6 +6245,36 @@
       "renew": "Link ważny do {date}, przedłuża się przy użyciu"
     }
   },
+  "embed": {
+    "page_title": "WMap na twojej stronie",
+    "title": "WMap na twojej stronie",
+    "preview": "Podgląd",
+    "copy": "Kopiuj kod",
+    "route": {
+      "tab": "Dojazd",
+      "text": "Gotowa mapa z wyszukiwaniem i trasą do ciebie. Wybierz miejsce i skopiuj kod na swoją stronę.",
+      "address": "Adres lub miejsce",
+      "name": "Nazwa na mapie",
+      "satellite": "Zacznij od zdjęcia satelitarnego",
+      "nothing": "Nic nie znaleziono",
+      "own": "Kilka punktów na jednej mapie? Utwórz <a href=\"./karte.html?neu\">własną mapę</a> i udostępnij ją przez „Umieść na stronie”."
+    },
+    "dev": {
+      "tab": "Dla programistów",
+      "text": "Dla budujących z <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a>: mapa, satelita, budynki i rzeźba terenu pochodzą z WMap. Własne warstwy i dostęp do nich ustawiasz u siebie.",
+      "on": "wł.",
+      "button": "Przycisk",
+      "layers": {
+        "satellite": "Satelita",
+        "buildings": "Budynki 3D",
+        "relief": "Rzeźba terenu",
+        "trails": "Szlaki"
+      },
+      "switch": "Własne przełączanie",
+      "switch_text": "W skrypcie w każdej chwili: <code>wmap.relief = false</code>. Tak samo <code>satellite</code>, <code>buildings</code>, <code>trails</code> i <code>dark</code>.",
+      "credits": "Podpisy źródeł na dole mapy muszą pozostać widoczne. Kafelki pochodzą bezpłatnie z OpenFreeMap, Mapterhorn i urzędów geodezji, bez gwarancji."
+    }
+  },
   "fetch": {
     "error": {
       "address": "To nie jest prawidłowy adres",

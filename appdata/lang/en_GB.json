@@ -6121,6 +6121,36 @@
       "renew": "Link valid until {date}, extends with use"
     }
   },
+  "embed": {
+    "page_title": "WMap on your website",
+    "title": "WMap on your website",
+    "preview": "Preview",
+    "copy": "Copy code",
+    "route": {
+      "tab": "Directions",
+      "text": "A ready-made map with search and directions to you. Pick your place and copy the code into your website.",
+      "address": "Address or place",
+      "name": "Name on the map",
+      "satellite": "Start with satellite image",
+      "nothing": "Nothing found",
+      "own": "Several points on one map? Create <a href=\"./karte.html?neu\">your own map</a> and share it with “Embed on a website”."
+    },
+    "dev": {
+      "tab": "For developers",
+      "text": "For anyone building with <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a>: map, satellite, buildings and relief come from WMap. You handle your own layers and access to them on your site.",
+      "on": "on",
+      "button": "Button",
+      "layers": {
+        "satellite": "Satellite",
+        "buildings": "3D buildings",
+        "relief": "Relief",
+        "trails": "Hiking trails"
+      },
+      "switch": "Switching it yourself",
+      "switch_text": "In your script at any time: <code>wmap.relief = false</code>. Likewise <code>satellite</code>, <code>buildings</code>, <code>trails</code> and <code>dark</code>.",
+      "credits": "The credits at the bottom of the map must stay visible. The tiles come free of charge from OpenFreeMap, Mapterhorn and the surveying offices, without guarantee."
+    }
+  },
   "fetch": {
     "error": {
       "address": "This is not a valid address",

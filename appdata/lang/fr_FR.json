@@ -6150,6 +6150,36 @@
       "renew": "Lien valable jusqu’au {date}, prolongé à l’usage"
     }
   },
+  "embed": {
+    "page_title": "WMap sur ton site",
+    "title": "WMap sur ton site",
+    "preview": "Aperçu",
+    "copy": "Copier le code",
+    "route": {
+      "tab": "Accès",
+      "text": "Une carte prête avec recherche et itinéraire jusqu'à toi. Choisis ton lieu et copie le code dans ton site.",
+      "address": "Adresse ou lieu",
+      "name": "Nom sur la carte",
+      "satellite": "Commencer par l'image satellite",
+      "nothing": "Rien trouvé",
+      "own": "Plusieurs points sur une carte ? Crée <a href=\"./karte.html?neu\">ta carte</a> et partage-la avec « Intégrer à un site »."
+    },
+    "dev": {
+      "tab": "Pour développeurs",
+      "text": "Pour qui construit avec <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a> : carte, satellite, bâtiments et relief viennent de WMap. Tes calques et leur accès se règlent sur ton site.",
+      "on": "activé",
+      "button": "Bouton",
+      "layers": {
+        "satellite": "Satellite",
+        "buildings": "Bâtiments 3D",
+        "relief": "Relief",
+        "trails": "Sentiers"
+      },
+      "switch": "Commuter toi-même",
+      "switch_text": "Dans ton script à tout moment : <code>wmap.relief = false</code>. De même <code>satellite</code>, <code>buildings</code>, <code>trails</code> et <code>dark</code>.",
+      "credits": "Les mentions en bas de la carte doivent rester visibles. Les tuiles viennent gratuitement d'OpenFreeMap, de Mapterhorn et des services cadastraux, sans garantie."
+    }
+  },
   "fetch": {
     "error": {
       "address": "Cette adresse n’est pas valide",

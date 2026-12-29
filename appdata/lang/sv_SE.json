@@ -6050,6 +6050,36 @@
       "renew": "Länk gäller till {date}, förlängs vid användning"
     }
   },
+  "embed": {
+    "page_title": "WMap på din webbplats",
+    "title": "WMap på din webbplats",
+    "preview": "Förhandsvisning",
+    "copy": "Kopiera kod",
+    "route": {
+      "tab": "Vägbeskrivning",
+      "text": "En färdig karta med sökning och rutt till dig. Välj din plats och kopiera koden till din webbplats.",
+      "address": "Adress eller plats",
+      "name": "Namn på kartan",
+      "satellite": "Börja med satellitbild",
+      "nothing": "Inget hittades",
+      "own": "Flera punkter på en karta? Skapa <a href=\"./karte.html?neu\">en egen karta</a> och dela den med ”Bädda in på webbplats”."
+    },
+    "dev": {
+      "tab": "För utvecklare",
+      "text": "För alla som bygger med <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a>: karta, satellit, byggnader och relief kommer från WMap. Egna lager och åtkomsten till dem sköter du på din sida.",
+      "on": "på",
+      "button": "Knapp",
+      "layers": {
+        "satellite": "Satellit",
+        "buildings": "3D-byggnader",
+        "relief": "Relief",
+        "trails": "Vandringsleder"
+      },
+      "switch": "Växla själv",
+      "switch_text": "I skriptet när som helst: <code>wmap.relief = false</code>. Likaså <code>satellite</code>, <code>buildings</code>, <code>trails</code> och <code>dark</code>.",
+      "credits": "Källangivelserna nederst på kartan måste synas. Rutorna kommer gratis från OpenFreeMap, Mapterhorn och lantmäterierna, utan garanti."
+    }
+  },
   "fetch": {
     "error": {
       "address": "Det är ingen giltig adress",

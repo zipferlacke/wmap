@@ -19,7 +19,7 @@ import { appNews } from './ui/news.js';
 import { autoSync } from './data/auto-sync.js';
 import { folder } from './data/folder.js';
 import { savedNav } from './data/offline.js';
-import { $, CAR, debounce, map, myPosition, q, state } from './app/core.js';
+import { $, CAR, EMBED, debounce, map, myPosition, q, state } from './app/core.js';
 import { fly } from './app/map-clicks.js';
 import { openSurvey } from './app/mitmachen.js';
 import { nav, navTour, resumeNav } from './app/nav.js';
@@ -83,7 +83,7 @@ let unsent = null;   // gespeichert, aber noch nicht im Ordner
 const saveView = ({ now = false } = {}) => {
   // Im Auto nicht: der Ausschnitt dort ist ein anderer als am Handy. In Street View auch nicht – Neigung bis 150°
   // und Zoom 21 sind keine Kartenansicht (beim Beenden wird die vorherige Ansicht ohnehin wieder gespeichert)
-  if (nav.active || CAR || document.body.classList.contains('street-view')) return;
+  if (nav.active || CAR || EMBED || document.body.classList.contains('street-view')) return;
   // Nur ein geänderter Ausschnitt bekommt eine neue Zeit: Laden, Wechsel des Tabs und Verlassen ohne Bewegung
   // lassen den gespeicherten stehen – über den Ordner gilt auf allen Geräten der, der zuletzt bewegt wurde
   const key = viewKey();
@@ -119,10 +119,10 @@ function keysDialog() {
 const appNav = mountAppNav();
 // Hauptnavigation wie auf den anderen Seiten: Rechner links, Handy unten
 document.body.classList.add('map-page');
-mountAppBar();
+if (!EMBED) mountAppBar();
 map.resize();
 // Erweiterungen (JavaScript-Plugins), die man auf der Plugin-Seite aktiviert hat
-runExtensions({ map, toast, appNav }).catch(() => {});
+if (!EMBED) runExtensions({ map, toast, appNav }).catch(() => {});
 // „Fliegen“ im Menü: hier auf der Karte ohne Neuladen starten
 appNav.el.querySelector('a[href*="action=fly"]')?.addEventListener('click', (e) => { e.preventDefault(); fly.start(); });
 const recording = setupRecording({ map, toast,
@@ -347,16 +347,22 @@ async function answerRequest(from) {
 // Autobildschirm (Android Auto): Vorlagen des Autos statt Oberfläche, keine Dialoge
 if (CAR) import('./car/car.js');
 if (map.loaded()) fromUrl(); else map.once('load', fromUrl);
-if (!CAR) { if (map.loaded()) resumeNav(); else map.once('load', resumeNav); }
+if (!CAR && !EMBED) { if (map.loaded()) resumeNav(); else map.once('load', resumeNav); }
 // Willkommen, Neues nach einem Update, Nachrichten – nur beim normalen Start,
 // nicht wenn ein Link etwas öffnet und nicht vor einer unterbrochenen
 // Navigation („Navigation fortsetzen?“). Gleich jetzt, nicht erst wenn die
 // Karte fertig geladen ist (bei schwachem Netz käme es sonst mitten in der Bedienung)
-if (!CAR) {
+if (!CAR && !EMBED) {
   const linked = /[?&](view|q|from|to|reach|action|ort|route|anfrage|geo|sim|tour|track)\b/.test(location.search);
   appNews({ dialogs: !linked && !nav.active && !savedNav() });
 }
 map.once('idle', () => {
   // Ordner und Health Connect still abgleichen (wenn eingeschaltet) – nicht während einer Navigation
-  if (!CAR && !nav.active) autoSync();
+  if (!CAR && !EMBED && !nav.active) autoSync();
 });
+if (EMBED) {
+  const a = $('.embed-open');
+  a.href = location.href.replace(/&einbetten(=sat)?\b/, '').replace(/\?einbetten(=sat)?&?/, '?').replace(/\?$/, '');
+  a.textContent = t('own_map.open_in');
+  a.hidden = false;
+}

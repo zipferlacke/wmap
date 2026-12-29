@@ -6021,6 +6021,36 @@
       "renew": "Lenke gjelder til {date}, forlenges ved bruk"
     }
   },
+  "embed": {
+    "page_title": "WMap på nettsiden din",
+    "title": "WMap på nettsiden din",
+    "preview": "Forhåndsvisning",
+    "copy": "Kopier kode",
+    "route": {
+      "tab": "Veibeskrivelse",
+      "text": "Et ferdig kart med søk og rute til deg. Velg stedet ditt og kopier koden inn på nettsiden.",
+      "address": "Adresse eller sted",
+      "name": "Navn på kartet",
+      "satellite": "Start med satellittbilde",
+      "nothing": "Fant ingenting",
+      "own": "Flere punkter på ett kart? Lag <a href=\"./karte.html?neu\">ditt eget kart</a> og del det med «Bygg inn på nettside»."
+    },
+    "dev": {
+      "tab": "For utviklere",
+      "text": "For alle som bygger med <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a>: kart, satellitt, bygninger og relieff kommer fra WMap. Egne lag og tilgangen til dem styrer du på din side.",
+      "on": "på",
+      "button": "Knapp",
+      "layers": {
+        "satellite": "Satellitt",
+        "buildings": "3D-bygninger",
+        "relief": "Relieff",
+        "trails": "Turstier"
+      },
+      "switch": "Bytt selv",
+      "switch_text": "I skriptet når som helst: <code>wmap.relief = false</code>. Likeså <code>satellite</code>, <code>buildings</code>, <code>trails</code> og <code>dark</code>.",
+      "credits": "Kildehenvisningene nederst på kartet må være synlige. Flisene kommer gratis fra OpenFreeMap, Mapterhorn og kartverkene, uten garanti."
+    }
+  },
   "fetch": {
     "error": {
       "address": "Dette er ikke en gyldig adresse",

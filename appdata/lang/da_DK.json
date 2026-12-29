@@ -6074,6 +6074,36 @@
       "renew": "Link gælder til {date}, forlænges ved brug"
     }
   },
+  "embed": {
+    "page_title": "WMap på din hjemmeside",
+    "title": "WMap på din hjemmeside",
+    "preview": "Forhåndsvisning",
+    "copy": "Kopiér kode",
+    "route": {
+      "tab": "Rutevejledning",
+      "text": "Et færdigt kort med søgning og rute til dig. Vælg dit sted, og kopiér koden til din hjemmeside.",
+      "address": "Adresse eller sted",
+      "name": "Navn på kortet",
+      "satellite": "Begynd med satellitbillede",
+      "nothing": "Intet fundet",
+      "own": "Flere punkter på ét kort? Lav <a href=\"./karte.html?neu\">dit eget kort</a>, og del det med „Indsæt på hjemmeside“."
+    },
+    "dev": {
+      "tab": "For udviklere",
+      "text": "Til alle, der selv bygger med <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a>: kort, satellit, bygninger og relief kommer fra WMap. Dine egne lag og adgangen til dem styrer du på din side.",
+      "on": "til",
+      "button": "Knap",
+      "layers": {
+        "satellite": "Satellit",
+        "buildings": "3D-bygninger",
+        "relief": "Relief",
+        "trails": "Vandrestier"
+      },
+      "switch": "Skift selv",
+      "switch_text": "I dit script når som helst: <code>wmap.relief = false</code>. Ligesådan <code>satellite</code>, <code>buildings</code>, <code>trails</code> og <code>dark</code>.",
+      "credits": "Kildeangivelserne nederst på kortet skal forblive synlige. Fliserne kommer gratis fra OpenFreeMap, Mapterhorn og landmålingen, uden garanti."
+    }
+  },
   "fetch": {
     "error": {
       "address": "Det er ikke en gyldig adresse",
