@@ -31,7 +31,7 @@ LOADED = "window.__done=false;const m=window.__wmap.map;const f=()=>{if(m.areTil
 STATE = """const m=window.__wmap.map;const s=m.wmapStreet;const w=s.where;
 return {on:s.active,cls:document.body.classList.contains('street-view'),where:w,pitch:+m.getPitch().toFixed(1),zoom:+m.getZoom().toFixed(2),
   sat:m.getLayoutProperty('sat-world','visibility')??'none',pattern:m.getLayer('road_area_pattern')?(m.getLayoutProperty('road_area_pattern','visibility')??'visible')!=='none'&&!!m.getPaintProperty('road_area_pattern','fill-pattern'):'fehlt',
-  model:Array.isArray(m.getPaintProperty('road_minor','line-width'))&&m.getPaintProperty('road_minor','line-width')[0]==='interpolate'&&JSON.stringify(m.getPaintProperty('road_minor','line-width')).includes('minor'),
+  model:!!m.getLayer('sv-road-6')&&m.getPaintProperty('sv-road-6','line-width')[0]==='interpolate',
   hud:!!document.querySelector('.street-hud'),search:getComputedStyle(document.querySelector('#search')).display!=='none',drag:m.dragPan.isEnabled(),maxPitch:m.getMaxPitch(),
   saved:JSON.parse(localStorage.getItem('wmap.layers')||'{}').base??'map',center:m.getCenter().toArray()}"""
 # Zeiger-Ereignisse auf der Karte nachbilden (Finger): [[id, x, y], …] je Schritt

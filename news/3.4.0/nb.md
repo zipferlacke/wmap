@@ -30,7 +30,7 @@ De lastes når nettet er bra, og erstatter de enkle klossene, også på flyfotoe
 
 I gatevisningen har husene nå vinduer, dører og butikkvinduer. De er tegnet og stemmer ikke med virkeligheten.
 
-Derfor står det alltid en merknad øverst i bildet. Garasjer og skur har ingen vinduer.
+Derfor står det alltid en merknad øverst i bildet. Garasjer og skur har ingen vinduer. Navnet på butikker står over butikkvinduet, og større veier har midtlinje.
 
 ![Gatevisning med fasader](umsehen.webp)
 
@@ -123,3 +123,4 @@ WMap viser store GeoJSON-filer i sin helhet, planlagte turer beholder hvert punk
 - **Fix 5:** I visningen av en tur som er tatt opp, lå høyre kant under kartets knapper på telefonen. Nå er det plass til dem.
 - **Fix 6:** Når lagringen var full, slettet WMap de eldste turene som var tatt opp, uten å spørre. Nå spør det først.
 - **Fix 7:** I gatevisningen manglet takformene fra OpenStreetMap, og alle tak var flate.
+- **Fix 8:** I gatevisningen var veien altfor bred foran deg og for smal lenger unna, husene svevde, og skiltene satt for lavt.

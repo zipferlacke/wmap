@@ -30,7 +30,7 @@ De laddas när nätet är bra och ersätter de enkla klossarna, även på flygbi
 
 I gatuvyn har husen nu fönster, dörrar och skyltfönster. De är ritade och stämmer inte med verkligheten.
 
-Därför står det alltid en anmärkning överst i bilden. Garage och skjul har inga fönster.
+Därför står det alltid en anmärkning överst i bilden. Garage och skjul har inga fönster. Butikernas namn står ovanför skyltfönstret, och större vägar har en mittlinje.
 
 ![Gatuvy med fasader](umsehen.webp)
 
@@ -123,3 +123,4 @@ WMap visar stora GeoJSON-filer i sin helhet, planerade turer behåller varje pun
 - **Fix 5:** I vyn för en inspelad tur låg dess högra kant under kartans knappar på telefonen. Nu finns det plats för dem.
 - **Fix 6:** När lagringsutrymmet var fullt tog WMap bort de äldsta inspelade turerna utan att fråga. Nu frågar det först.
 - **Fix 7:** I gatuvyn saknades takformerna från OpenStreetMap och alla tak var platta.
+- **Fix 8:** I gatuvyn var vägen alldeles för bred framför en och för smal längre bort, husen svävade och skyltarna satt för lågt.

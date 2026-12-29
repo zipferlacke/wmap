@@ -30,7 +30,7 @@ De hentes, når nettet er godt, og erstatter de enkle klodser, også på luftfot
 
 I gadevisningen har husene nu vinduer, døre og butiksruder. De er tegnet og svarer ikke til virkeligheden.
 
-Derfor står der altid en note øverst i billedet. Garager og skure har ingen vinduer.
+Derfor står der altid en note øverst i billedet. Garager og skure har ingen vinduer. Butikkernes navne står over butiksruden, og større veje har en midterlinje.
 
 ![Gadevisning med facader](umsehen.webp)
 
@@ -123,3 +123,4 @@ WMap viser store GeoJSON-filer i deres helhed, planlagte ture beholder hvert pun
 - **Fix 5:** I visningen af en optaget tur lå dens højre kant under kortets knapper på telefonen. Nu er der plads til dem.
 - **Fix 6:** Når lageret var fuldt, slettede WMap de ældste optagede ture uden at spørge. Nu spørger det først.
 - **Fix 7:** I gadevisningen manglede tagformerne fra OpenStreetMap, og alle tage var flade.
+- **Fix 8:** I gadevisningen var vejen alt for bred foran en og for smal længere væk, husene svævede, og skiltene sad for lavt.

@@ -90,6 +90,11 @@ vec3 facade(vec3 wall, float kind) {
   float far = smoothstep(0.18, 0.5, max(w.x, w.y));
   vec3 c = wall;
   if (kind < 0.75) {
+    // Oben die Blende in der Farbe des Geschäfts, darunter Schaufenster in neutralem Stein
+    vec3 band = wall;
+    wall = vec3(0.80, 0.77, 0.72) * clamp(light * 1.1, 0.5, 1.0);
+    c = mix(wall, band, smoothstep(0.79 - w.y, 0.79 + w.y, v));
+    f.y *= 1.06;
     c = mix(c, frame, box(f, vec2(0.04, 0.10), vec2(0.96, 0.80), w));
     c = mix(c, glass, box(f, vec2(0.07, 0.14), vec2(0.93, 0.77), w));
     return mix(c, mix(wall, glass, 0.55), far);
@@ -395,18 +400,28 @@ export async function collectBuildings(map, pace = NO_PACE, near = null, shops =
     if (list.length < 2) continue;
     list.sort((a, b) => solids[b].height - solids[a].height || solids[b].area - solids[a].area).forEach((i, k) => { rank[i] = k; });
   }
-  // Street View: ein Geschäft im Haus färbt dessen Erdgeschoss – der niedrigste Körper am Boden, in dem es liegt
+  // Street View: ein Geschäft im Haus gibt ihm Schaufenster und Blende – jedem Körper am Boden, in dem es liegt (Hausteile
+  // überlappen sich), das erste zählt
   const shopOf = new Map();
   for (const sh of shops) {
-    let best = -1;
     for (const j of grid.get(cellOf(sh.point[0], sh.point[1])) ?? []) {
-      if (j >= solids.length) continue;
+      if (j >= solids.length || shopOf.has(j)) continue;
       const o = solids[j];
       if (o.min > 0 || o.height < 2.5 || !inBox(sh.point, o.box) || !inRing(sh.point, o.rings[0])) continue;
-      if (best < 0 || o.area < solids[best].area) best = j;
+      shopOf.set(j, sh.color);
     }
-    if (best >= 0 && !shopOf.has(best)) shopOf.set(best, sh.color);
   }
+  // Dasselbe Haus liegt oft mehrfach da (Stücke aus Kacheln verschiedener Stufen): Steckt die Mitte des einen im anderen, gilt
+  // die Blende für beide – sonst verdeckt eine Wand ohne sie die mit
+  const holds = (o, p) => inBox(p, o.box) && inRing(p, o.rings[0]);
+  for (const [i, color] of [...shopOf]) {
+    for (const j of members.get(find(i)) ?? []) {
+      if (!shopOf.has(j) && !solids[j].min && (holds(solids[i], solids[j].center) || holds(solids[j], solids[i].center))) shopOf.set(j, color);
+    }
+  }
+  // Ein Haus über einer Kachelgrenze: alle Stücke bekommen die Blende
+  const shopById = new Map([...shopOf].filter(([i]) => solids[i].idKey).map(([i, c]) => [solids[i].idKey, c]));
+  solids.forEach((s, i) => { if (s.idKey && !shopOf.has(i) && shopById.has(s.idKey)) shopOf.set(i, shopById.get(s.idKey)); });
   return solids.map((s, i) => {
     const g = groups.get(find(i));
     const own = g.split ? samples(s.box, s.center) : g;
@@ -421,9 +436,11 @@ const mercX = (lng) => (180 + lng) / 360;
 const mercY = (lat) => (180 - (180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))) / 360;
 
 /**
- * Ein Haus → Float32Array: je Ecke x, y, z (relativ zum Ursprung), u, v, r, g, b, a
- *   a = 0: Dach mit Luftbild (nur `sat`), sonst die Farbe
+ * Ein Meter in Mercator an dieser Breite. Der Ursprung liegt bis 40 km weg; 0,3° Unterschied machen bei 600 m Höhe
+ * schon fast 3 m aus.
  */
+const unitAt = (lat) => 1 / (2 * Math.PI * 6371008.8 * Math.cos((lat * Math.PI) / 180));
+
 /** Fensterachsen und Stockwerke einer Wand (m) → { cols, rows } oder null: zu schmal oder zu niedrig */
 function wallGrid(len, height) {
   if (len < 1.7 || height < 2.3) return null;
@@ -432,7 +449,11 @@ function wallGrid(len, height) {
 /** Garage, Schuppen, Trafohaus: ohne Fenster */
 const isShed = (area, height) => area < 45 && height < 4;
 
-function houseMesh(hs, origin, unit, { sat, darkMode, facade = false }) {
+/**
+ * Ein Haus → Float32Array: je Ecke x, y, z (relativ zum Ursprung), u, v, r, g, b, a
+ *   a = 0: Dach mit Luftbild (nur `sat`), sonst die Farbe
+ */
+function houseMesh(hs, origin, unit = unitAt(hs.rings[0][0][1]), { sat, darkMode, facade = false }) {
   const look = (c) => (darkMode ? dark(c) : c);
   const high = hs.height >= 40;
   // Farbe aus OSM (Street View) – leicht mit dem üblichen Ton gemischt, reines Weiß oder Rot wirkt sonst grell
@@ -651,15 +672,16 @@ function mixOfficial(tiles, houses, { map, near, shops }) {
   }
   return {
     houses: houses.filter((hs) => !covered(hs)),
+    banded: (p) => list.some((x) => x.shop && inBox(p, x.box)),
     async mesh(origin, opts, cache, next, pace) {
-      const unit = origin.meterInMercatorCoordinateUnits(), parts = [];
+      const parts = [];
       for (const x of list) {
         if (pace.due()) await pace.rest();
         const [x0, y0, x1, y1] = x.box, dx = (x1 - x0) * 0.15, dy = (y1 - y0) * 0.15;
         const g = [x.c, [x0 + dx, y0 + dy], [x1 - dx, y0 + dy], [x0 + dx, y1 - dy], [x1 - dx, y1 - dy]].map(ground);
         const low = Math.min(...g), ref = g.reduce((p, q) => p + q, 0) / g.length;
         const key = `amtlich|${x.h.id}|${low.toFixed(2)}|${ref.toFixed(2)}|${x.shop ?? ''}`;
-        const part = cache.get(key) ?? officialMesh(x.h, { ...opts, origin, unit, k: Math.cos((x.c[1] * Math.PI) / 180), ground: low, ref, tone: tint(x.c), shop: x.shop });
+        const part = cache.get(key) ?? officialMesh(x.h, { ...opts, origin, unit: unitAt(x.c[1]), k: Math.cos((x.c[1] * Math.PI) / 180), ground: low, ref, tone: tint(x.c), shop: x.shop });
         next.set(key, part);
         parts.push(part);
       }
@@ -917,7 +939,7 @@ const TREE_GREEN = ['#4f7f3c', '#5c8a43', '#466f36', '#6a8f45'].map(hex);
  * (gleiche Fläche, Bodenhöhe, Rang, Farbe), wird übernommen statt neu gerechnet.
  */
 async function buildMesh(houses, origin, opts, cache = new Map(), pace = NO_PACE, street = null, official = null) {
-  const unit = origin.meterInMercatorCoordinateUnits();
+  const unit = unitAt(opts.lat);
   const next = new Map();
   const parts = [];
   let total = 0;
@@ -933,7 +955,7 @@ async function buildMesh(houses, origin, opts, cache = new Map(), pace = NO_PACE
   for (const hs of houses) {
     if (pace.due()) await pace.rest();
     const key = `${hs.key}|${hs.ground.toFixed(2)}|${(hs.ref ?? hs.ground).toFixed(2)}|${hs.rank}|${hs.tint}|${hs.shop ?? ''}|${hs.colour ?? ''}|${hs.shape?.id ?? ''}`;
-    const part = cache.get(key) ?? next.get(key) ?? houseMesh(hs, origin, unit, opts);
+    const part = cache.get(key) ?? next.get(key) ?? houseMesh(hs, origin, undefined, opts);
     next.set(key, part);
     parts.push(part);
     total += part.length;
@@ -1101,6 +1123,7 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
   let gen = 0;
   let cache = new Map(), cacheFor = '';
   let inside = () => false;               // Grundrisse vom letzten Bau
+  let banded = () => false;               // … und wo über dem Erdgeschoss eine farbige Blende sitzt
   let focus = null;                       // Street View: { point, radius } – nur Häuser im Umkreis
   // Street View: Geschäfte (Erdgeschoss färben), Haltestellen, Mauern, Dächer auf Pfosten, Bäume
   const NONE = { shops: [], stops: [], walls: [], roofs: [], trees: [], shapes: [], key: '' };
@@ -1109,7 +1132,7 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
   async function make(o) {
     const mine = ++gen;
     const pace = pacer(() => mine === gen && !!gl);
-    const opts = { sat, darkMode: darkMode(), facade: !!focus && !sat };
+    const opts = { sat, darkMode: darkMode(), facade: !!focus && !sat, lat: spot()[1] };
     const zone = new maplibregl.MercatorCoordinate(Math.floor(o.x * 1024) / 1024, Math.floor(o.y * 1024) / 1024, 0);
     const look = `${zone.x}|${zone.y}|${opts.sat}|${opts.darkMode}|${opts.facade}`;
     if (look !== cacheFor) { cache = new Map(); cacheFor = look; }
@@ -1128,9 +1151,12 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
         shown.filter((x) => x.shelter).map((x) => x.point), focus ? things.shapes : []);
       inside = direct ? (p) => insideTiles(map, p) : houseIndex(houses);
       const mix = tiles.length ? mixOfficial(tiles, houses, { map, near: focus, shops: focus ? things.shops : [] }) : null;
+      const own = mix?.houses ?? houses;
+      const signed = houseIndex(own.filter((h) => h.shop && h.height > SHOP_FLOOR + EAVE));
+      banded = (p) => signed(p) || !!mix?.banded(p);
       const street = focus ? { things, ground: groundOf(map) }
         : stops?.length ? { things: { ...NONE, stops }, ground: groundOf(map) } : null;
-      const { data, next, glass } = await buildMesh(mix?.houses ?? houses, zone, opts, cache, pace, street, mix);
+      const { data, next, glass } = await buildMesh(own, zone, opts, cache, pace, street, mix);
       if (mine !== gen || look !== cacheFor) return;
       cache = next;
       upload(data, zone, glass);
@@ -1275,6 +1301,8 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
     rebuild: () => { built = null; schedule(true); },
     /** Steht der Punkt [lon, lat] in einem Haus? (aus dem letzten Bau) */
     inside: (p) => inside(p),
+    /** Hat das Haus dort eine Blende für den Namen eines Geschäfts? */
+    banded: (p) => banded(p),
     /** Street View: nur Häuser im Umkreis ({ point: [lon, lat], radius: m }), null: alle. Gilt ab dem nächsten Bau;
      *  der Punkt darf sich danach ändern (wird gelesen, nicht kopiert) */
     setFocus(f) { const was = !!focus; focus = f; if (!f) things = NONE; if (was !== !!f) { footprints(); built = null; schedule(true); } },

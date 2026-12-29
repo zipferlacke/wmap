@@ -43,6 +43,8 @@ body.flying :is(#search, #sheet, .appnav, .maplibregl-ctrl-top-right, .maplibreg
 body.street-view :is(#search, .appnav, .appbar, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-left, .fly-hud) {
     display: none !important;
 }
+/* Leiste und Reiter sind aus: die Karte füllt das ganze Fenster */
+body.street-view #map { inset: 0 !important; width: 100% !important; height: 100% !important; }
 body.street-view .maplibregl-canvas-container { cursor: pointer; touch-action: none; }
 /* Namen der Geschäfte an der Fassade (map/street-shops.js) – Lage je Bild per transform, Größe nach Entfernung;
    „looked“: gerade angeschaut (Dialog kommt gleich) */
@@ -70,8 +72,22 @@ body.street-view .maplibregl-canvas-container { cursor: pointer; touch-action: n
         .more { font-size: 1.2em; margin-left: -.1em; }
         &:active { filter: brightness(.9); }
     }
-    /* An der Wand (map/street-shops.js): perspektivisch verzerrt – kein Schatten, der schwebt */
-    &.on-wall { transform-origin: 0 0; box-shadow: none; border-radius: .2em; max-width: none; }
+    /* An der Wand (map/street-shops.js): nur Schrift auf der farbigen Blende über dem Schaufenster, perspektivisch
+       verzerrt. „board“: Haus ohne Blende – dann ein Schild in der Farbe des Geschäfts */
+    &.on-wall {
+        transform-origin: 0 0; max-width: none; padding: .1em .25em; border-radius: 0; box-shadow: none;
+        font-weight: 700; letter-spacing: .02em;
+        &:not(.landmark) { .msr, .pic { display: none; } }
+        &:not(.landmark, .board) { background: none; }
+        &.looked { outline: 0; text-decoration: underline; text-underline-offset: .12em; }
+    }
+    /* Ohne Wand oder zu weit weg zum Lesen: nur ein Punkt mit Symbol */
+    &:not(.on-wall, .stop) {
+        width: 24px; height: 24px; padding: 0 0 0 4px; gap: 0; border: 1.5px solid #fff; border-radius: 50%;
+        font-size: 11px !important; color: transparent;
+        .msr { color: #fff; font-size: 13px; }
+        .pic { display: none; }
+    }
 }
 /* Dialog eines Geschäfts offen: der Hinweis unten macht ihm Platz */
 body.street-view:has(#sheet[open]) .street-hud { display: none; }

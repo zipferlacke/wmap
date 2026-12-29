@@ -384,6 +384,15 @@
       "nb": "I gatevisningen manglet takformene fra OpenStreetMap, og alle tak var flate.",
       "pl": "W widoku ulicy brakowało kształtów dachów z OpenStreetMap i wszystkie dachy były płaskie.",
       "sv": "I gatuvyn saknades takformerna från OpenStreetMap och alla tak var platta."
+    },
+    {
+      "de": "Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief.",
+      "da": "I gadevisningen var vejen alt for bred foran en og for smal længere væk, husene svævede, og skiltene sad for lavt.",
+      "en": "When looking around, the road was far too wide in front of you and too narrow further away, houses floated and signs sat too low.",
+      "fr": "Dans la vue de rue, la route était bien trop large devant soi et trop étroite plus loin, les maisons flottaient et les enseignes étaient trop basses.",
+      "nb": "I gatevisningen var veien altfor bred foran deg og for smal lenger unna, husene svevde, og skiltene satt for lavt.",
+      "pl": "W widoku ulicy droga tuż przed tobą była o wiele za szeroka, a dalej za wąska, domy unosiły się nad ziemią, a szyldy wisiały za nisko.",
+      "sv": "I gatuvyn var vägen alldeles för bred framför en och för smal längre bort, husen svävade och skyltarna satt för lågt."
     }
   ]
 }

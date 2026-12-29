@@ -30,7 +30,7 @@ Wczytują się, gdy sieć jest dobra, i zastępują proste bryły, także na zdj
 
 W widoku ulicy domy mają teraz okna, drzwi i witryny. Są narysowane i nie odpowiadają rzeczywistości.
 
-Dlatego u góry obrazu zawsze jest o tym informacja. Garaże i szopy pozostają bez okien.
+Dlatego u góry obrazu zawsze jest o tym informacja. Garaże i szopy pozostają bez okien. Nazwy sklepów są napisane nad witryną, a większe drogi mają linię środkową.
 
 ![Widok ulicy z elewacjami](umsehen.webp)
 
@@ -123,3 +123,4 @@ WMap pokazuje duże pliki GeoJSON w całości, planowane trasy zachowują każdy
 - **Fix 5:** W widoku nagranej trasy jej prawy brzeg był na telefonie zasłonięty przyciskami mapy. Teraz jest tam wolne miejsce.
 - **Fix 6:** Gdy pamięć była pełna, WMap usuwał najstarsze nagrane trasy bez pytania. Teraz najpierw pyta.
 - **Fix 7:** W widoku ulicy brakowało kształtów dachów z OpenStreetMap i wszystkie dachy były płaskie.
+- **Fix 8:** W widoku ulicy droga tuż przed tobą była o wiele za szeroka, a dalej za wąska, domy unosiły się nad ziemią, a szyldy wisiały za nisko.

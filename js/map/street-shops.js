@@ -1,8 +1,9 @@
 /**
  * Street View: Geschäfte und Haltestellen in der Nähe (map/street.js).
  *
- *   Geschäfte   ihr Haus bekommt ein Erdgeschoss in der Farbe ihrer Art (map/buildings.js setStreetThings), der Name
- *               steht darüber an der Fassade – nur, was man sieht (kein Haus dazwischen), bis 200 m (fern kleiner)
+ *   Geschäfte   ihr Haus bekommt Schaufenster und darüber eine Blende in der Farbe ihrer Art (map/buildings.js
+ *               setStreetThings), der Name steht als Schrift darauf – nur, was man sieht (kein Haus dazwischen). Zu weit
+ *               zum Lesen oder ohne Wand: bis 80 m ein Punkt mit Symbol
  *   Bauwerke    Schloss, Kirche, Museum, Denkmal …: der Name höher an der Fassade, ohne Farbe; Hinschauen bis 80 m
  *   Hinschauen  liegt ein Geschäft bis 35 m nah in der Bildmitte (±7°), geht nach 0,8 s unten sein Dialog auf
  *               (`onOpen`); schaut man weg, geht er wieder zu (`onClose`). Selbst geschlossen: kommt erst wieder, wenn
@@ -24,12 +25,13 @@ import { meters, closest, isStopPoi, isShelterPoi, stopOf, placeStops } from './
 const RAD = Math.PI / 180;
 const NEAR = 250;              // so weit werden Geschäfte gesammelt (m) – so weit stehen auch Häuser (street.js)
 const SHOW = 200;              // so weit stehen Namen (m)
+const SHOW_DOT = 80;           // … und die Punkte der Geschäfte ohne lesbares Schild
 const LOOK_AT = { dist: 35, landmark: 80, off: 7, dwell: 800, leave: 700 };
-const LABEL_UP = 3.9;          // schwebender Name über dem Boden (m) – über dem farbigen Erdgeschoss
+const LABEL_UP = 3.9;          // Punkt über dem Boden (m) – über dem farbigen Erdgeschoss
 const LANDMARK_UP = 9;         // Bauwerke: höher an der Fassade
 const STOP_UP = 3.2;           // Haltestelle: Knopf über dem Schild (Mast 2,6 m)
 // An der Wand: Schild auf dem farbigen Erdgeschoss (bis 3,6 m), Bauwerke höher; Höhe des Schilds (m)
-const SIGN = { bottom: 2.55, landmark: 6, height: 0.8, minPx: 10 };
+const SIGN = { bottom: 2.93, landmark: 6, height: 0.62, minPx: 9 };
 const SIGN_PX = 32;            // Schriftgröße, in der das Schild gesetzt und dann verzerrt wird
 const DETAIL_R = 200;          // Felder mit Details aus Overpass, die näher als das liegen (m)
 const CELL_Z = 16;             // Raster der Overpass-Abfragen: eine Kachel dieser Stufe (Darmstadt: 400 × 400 m)
@@ -88,7 +90,7 @@ function categoryOf(p) {
  * @param opts.onClose  () Dialog wieder schließen
  * @param opts.isOpen   () → ist der Dialog gerade offen?
  */
-export function streetShops(map, { inside = () => false, onOpen = () => {}, onClose = () => {}, isOpen = () => false } = {}) {
+export function streetShops(map, { banded = () => true, inside = () => false, onOpen = () => {}, onClose = () => {}, isOpen = () => false } = {}) {
   let shops = [];                 // { key, name, point, z, color, feat, el }
   let at = null, at0 = 0;         // wo und wann zuletzt gesammelt
   let box = null;
@@ -213,7 +215,9 @@ export function streetShops(map, { inside = () => false, onOpen = () => {}, onCl
             const out = offset(s.point, [mx + n[0] * 2, my + n[1] * 2]);
             if (inside(out)) continue;                    // Nachbarhaus davor – keine Straßenseite
             best = d;
-            s.wall = { a: ring[i - 1], b: ring[i], n, len };
+            // `at`: gleich hinter der Wand, wo das Schild hängt – gehört sie zu einem Haus mit Blende?
+            const q = Math.max(0.1, Math.min(0.9, t));
+            s.wall = { a: ring[i - 1], b: ring[i], n, len, at: offset(s.point, [ax + (bx - ax) * q - n[0] * 0.5, ay + (by - ay) * q - n[1] * 0.5]) };
           }
         }
       }
@@ -368,7 +372,9 @@ export function streetShops(map, { inside = () => false, onOpen = () => {}, onCl
     if (!at || now - at0 > 1500 || Math.hypot(...meters(at, cam.pos)) > 15) { collect(cam.pos); at = cam.pos; at0 = now; }
     const check = now - checked > 250;
     if (check) { checked = now; seen = new Set(); }
-    const W = innerWidth, H = innerHeight;
+    // Größe und Lage des Bilds, nicht des Fensters – sonst sitzen die Schilder zu tief
+    const view = map.getCanvas().getBoundingClientRect(), W = view.width, H = view.height;
+    box.style.inset = `${view.top}px auto auto ${view.left}px`; box.style.width = `${W}px`; box.style.height = `${H}px`;
     const f = (H / 2) / Math.tan((cam.fov / 2) * RAD);
     const p = cam.look * RAD, b = cam.bearing * RAD;
     // Blickrichtung, rechts, oben (Ost, Nord, Höhe)
@@ -393,7 +399,8 @@ export function streetShops(map, { inside = () => false, onOpen = () => {}, onCl
       if (measure > 0 && (s.z == null || now - s.zAt > 5000)) { measure -= 1; s.zAt = now; s.z = map.queryTerrainElevation(s.point) ?? s.z; }
       const sign = s.wall && s.signW && d <= SHOW && wallSign(s, cam, project);
       if (sign) {
-        if (check && sign.facing && visible(cam.pos, { point: sign.front }, sign.dist)) seen.add(s.key);
+        // Steckt die Wand in einem Nachbarhaus, sieht man das Schild nicht
+        if (check && sign.facing && !inside(sign.front) && visible(cam.pos, { point: sign.front }, sign.dist)) seen.add(s.key);
         if (!seen.has(s.key) || !sign.facing) { s.el.hidden = true; continue; }
         const xs = sign.quad.map((q) => q[0]), ys = sign.quad.map((q) => q[1]);
         const r = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
@@ -403,6 +410,7 @@ export function streetShops(map, { inside = () => false, onOpen = () => {}, onCl
           placed.push(r);
           s.el.hidden = false;
           s.el.classList.add('on-wall');
+          if (check) s.el.classList.toggle('board', !s.landmark && !banded(s.wall.at));
           s.el.style.fontSize = `${SIGN_PX}px`;
           s.el.style.transform = quadMatrix(sign.quad, s.signW, s.signH);
           s.el.style.zIndex = String(1000 - Math.round(d));
@@ -417,7 +425,7 @@ export function streetShops(map, { inside = () => false, onOpen = () => {}, onCl
       const z = v[0] * fw[0] + v[1] * fw[1] + v[2] * fw[2];
       if (check && !sign && d <= SHOW && z > 1 && visible(cam.pos, s, d)) seen.add(s.key);
       if (!seen.has(s.key) || z <= 1) { s.el.hidden = true; continue; }
-      if (sign && !sign.facing) { s.el.hidden = true; continue; }
+      if ((sign && !sign.facing) || (!s.stop && !s.landmark && d > SHOW_DOT)) { s.el.hidden = true; continue; }
       const x = W / 2 + ((v[0] * rt[0] + v[1] * rt[1]) / z) * f;
       const y = H / 2 - ((v[0] * up[0] + v[1] * up[1] + v[2] * up[2]) / z) * f;
       if (x < -200 || x > W + 200 || y < -50 || y > H + 50) { s.el.hidden = true; continue; }

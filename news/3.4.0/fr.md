@@ -30,7 +30,7 @@ Elles se chargent dès que le réseau est bon et remplacent les simples blocs, a
 
 Dans la vue de rue, les maisons ont maintenant des fenêtres, des portes et des vitrines. Elles sont dessinées et ne correspondent pas à la réalité.
 
-Une note en haut de l’image le rappelle toujours. Les garages et les abris restent sans fenêtres.
+Une note en haut de l’image le rappelle toujours. Les garages et les abris restent sans fenêtres. Le nom des magasins est écrit au-dessus de la vitrine, et les grandes routes ont une ligne médiane.
 
 ![Vue de rue avec façades](umsehen.webp)
 
@@ -123,3 +123,4 @@ WMap affiche les gros fichiers GeoJSON en entier, les parcours planifiés garden
 - **Fix 5:** Dans la vue d’un parcours enregistré, son bord droit se trouvait sous les boutons de la carte sur téléphone. Il y a maintenant de la place.
 - **Fix 6:** Quand le stockage était plein, WMap supprimait les plus anciens parcours enregistrés sans demander. Il demande maintenant d’abord.
 - **Fix 7:** Dans la vue de rue, les formes de toit d’OpenStreetMap manquaient et tous les toits étaient plats.
+- **Fix 8:** Dans la vue de rue, la route était bien trop large devant soi et trop étroite plus loin, les maisons flottaient et les enseignes étaient trop basses.

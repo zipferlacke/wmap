@@ -2375,6 +2375,10 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
 - **Gezeichnete Fassaden** (nur Umsehen, `facade` im Shader von `buildings.js`): Fenster, Türen und Schaufenster entstehen
   auf der Grafikkarte aus Fensterachsen und Stockwerken je Wand. Sie sind erfunden, das steht im Bild immer dabei
   (`street.drawn`).
+- **Boden im Umsehen** (`js/map/street-look.js`): Straßen, Wege und Gehwege sind eigene Ebenen mit fester Breite in Metern
+  (`ROADS`). Eine Breite nach `class` in einer Ebene rechnet MapLibre je Kachel für deren Zoomstufe – auf Augenhöhe wäre die
+  Straße damit vor den Füßen zu breit und hinten zu schmal. Rund um Häuser liegt Pflaster (`sv-apron`).
+- **Höhen der eigenen Häuser** (`unitAt` in `buildings.js`): Meter in Mercator gelten nur für ihre Breite, darum je Haus gerechnet.
 - **Schlechtes Netz** (`js/sw/tile-queue.js`, `js/map/slow-net.js`): Bei gutem Netz lädt alles gleichzeitig. Kommen die
   Kartenkacheln langsamer als 190 kB/s (gut wieder ab 320), geht es der Reihe nach: eine grobe Kachel (Zoom 12) über den
   ganzen Ausschnitt, dann die feinen, dann die Höhen, zuletzt das Vorladen einer Strecke. Solange bleibt die Karte flach:

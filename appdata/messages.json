@@ -36,7 +36,8 @@
                 "Fix 4: Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie.",
                 "Fix 5: In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.",
                 "Fix 6: War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.",
-                "Fix 7: Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach."
+                "Fix 7: Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.",
+                "Fix 8: Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief."
             ]
         },
         {

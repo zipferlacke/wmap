@@ -30,7 +30,7 @@ They load once the connection is good and replace the plain blocks, also on aeri
 
 When looking around, houses now have windows, doors and shop windows. They are drawn and do not match reality.
 
-A note at the top of the view always says so. Garages and sheds stay without windows.
+A note at the top of the view always says so. Garages and sheds stay without windows. Shop names are written above the shop window, and larger roads have a centre line.
 
 ![Look around with façades](umsehen.webp)
 
@@ -123,3 +123,4 @@ WMap shows large GeoJSON files completely, planned tours keep every point, and t
 - **Fix 5:** In the view of a recorded tour, its right edge was hidden under the map buttons on phones. There is now room for them.
 - **Fix 6:** When storage was full, WMap deleted the oldest recorded tours without asking. It now asks first.
 - **Fix 7:** When looking around, roof shapes from OpenStreetMap were missing and all roofs were flat.
+- **Fix 8:** When looking around, the road was far too wide in front of you and too narrow further away, houses floated and signs sat too low.

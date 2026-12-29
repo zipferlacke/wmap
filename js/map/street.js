@@ -452,11 +452,13 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       before.look = modelLook(map);
       before.cameraPoint = fixCameraPoint();
       document.body.classList.add('street-view');
+      map.resize();                    // jetzt über das ganze Fenster (css/app/layers.css)
       // Häuser nur im Umkreis – der Punkt wird mitgelesen, während man geht
       focus.point = pos;
       map.wmapBuildings?.setFocus(focus);
       shops = streetShops(map, {
         inside: (p) => !!map.wmapBuildings?.inside?.(p),
+        banded: (p) => map.wmapBuildings?.banded?.(p) ?? true,
         onOpen: (f) => poi?.open(f), onClose: () => poi?.close(), isOpen: () => !!poi?.isOpen(),
       });
       top = Object.assign(document.createElement('div'), { className: 'street-top', role: 'status' });
@@ -503,6 +505,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       map.wmapBuildings?.setFocus(null);
       for (const id of before.symbols) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'visible');
       document.body.classList.remove('street-view');
+      map.resize();
       if (before.fov != null) map.setVerticalFieldOfView(before.fov);
       if (before.clamped != null) map.setCenterClampedToGround(before.clamped);
       if (!before.terrain) map.setTerrain(null);

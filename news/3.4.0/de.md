@@ -30,7 +30,7 @@ Sie laden nach, sobald das Netz gut ist, und ersetzen die einfachen Klötze, auc
 
 Im Umsehen haben Häuser jetzt Fenster, Türen und Schaufenster. Sie sind gezeichnet und nicht wie in echt.
 
-Oben im Bild steht deshalb immer ein Hinweis. Garagen und Schuppen bleiben ohne Fenster.
+Oben im Bild steht deshalb immer ein Hinweis. Garagen und Schuppen bleiben ohne Fenster. Namen von Geschäften stehen als Schrift über dem Schaufenster, und größere Straßen haben eine Mittellinie.
 
 ![Umsehen mit Fassaden](umsehen.webp)
 
@@ -123,3 +123,4 @@ Große GeoJSON-Dateien zeigt WMap vollständig, geplante Touren behalten jeden P
 - **Fix 5:** In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.
 - **Fix 6:** War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.
 - **Fix 7:** Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.
+- **Fix 8:** Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief.
