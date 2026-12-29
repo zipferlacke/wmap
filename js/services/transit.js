@@ -62,7 +62,7 @@ export async function linesAt([lon, lat], name, { ref = null, background = false
   const q = `[out:json][timeout:25];${mine}make grenze;out;
     (${name ? `nwr(${at(150)})[name="${quote(name)}"]${stop};` : ''}nwr(${at(30)})${stop};)->.s;
     (rel(bn.s)${rel};rel(bw.s)${rel};)->.b;(.b; - .a;)->.c;.c out tags;`;
-  const els = await run(q, signal, { background, feature });
+  const els = await run(q, signal, { background, feature, share: true });
   const cut = els.findIndex((e) => e.type === 'grenze');
   const pick = (list) => list.filter((e) => e.type === 'relation').map((e) => ({ id: e.id, ...e.tags }));
   const here = pick(els.slice(0, cut));
@@ -262,7 +262,7 @@ export function mountTransitLine(map) {
   async function show(id, { from = null, feature = null } = {}) {
     ctl?.abort();
     ctl = new AbortController();
-    const els = await run(`[out:json][timeout:25];rel(${id})->.r;.r out geom;node(r.r);out qt;way(r.r:"platform");out tags center qt;`, ctl.signal, { feature });
+    const els = await run(`[out:json][timeout:25];rel(${id})->.r;.r out geom;node(r.r);out qt;way(r.r:"platform");out tags center qt;`, ctl.signal, { feature, share: true });
     const rel = els.find((e) => e.type === 'relation' && e.id === id);
     if (!rel) throw new Error(t('services.transit.not_found'));
     const tags = rel.tags ?? {};

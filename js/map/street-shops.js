@@ -300,7 +300,7 @@ export function streetShops(map, { inside = () => false, onOpen = () => {}, onCl
       + `way[building~"^(roof|shelter|carport)$"]${B};way[amenity=shelter]${B};node[natural=tree]${B};way[natural=tree_row]${B};`
       + `way[building]["roof:shape"]${B};way["building:part"]["roof:shape"]${B};way[building]["roof:colour"]${B};`
       + `nwr[name][image]${B};nwr[name][wikimedia_commons]${B};);out geom tags 8000;`,
-    null, { background: true });
+    null, { background: true, share: true });
     const num = (v, d) => { const k = parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(k) && k > 0 ? k : d; };
     const line = (e) => (e.geometry ?? []).filter(Boolean).map((g) => [+g.lon.toFixed(7), +g.lat.toFixed(7)]);
     const walls = [], roofs = [], trees = [], shapes = [], pics = [];

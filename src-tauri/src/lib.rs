@@ -188,11 +188,18 @@ fn allow_geolocation(app: &tauri::App) -> tauri::Result<()> {
   Ok(())
 }
 
-/// Nur diese Server (js/core/config.js API.overpass) – kein allgemeiner Abruf aus der Seite
-const OVERPASS: [&str; 3] = [
+/// Nur diese Server (js/core/config.js API.overpass, js/services/overpass-regions.js) – kein allgemeiner Abruf aus der Seite
+const OVERPASS: [&str; 10] = [
   "https://overpass-api.de/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  "https://ovp.dresel.systems/api/interpreter",
+  "https://ovp.dresel.systems/api-na/interpreter",
+  "https://ovp.dresel.systems/api-ca/interpreter",
+  "https://ovp.dresel.systems/api-sa/interpreter",
+  "https://ovp.dresel.systems/api-as/interpreter",
+  "https://ovp.dresel.systems/api-af/interpreter",
+  "https://ovp.dresel.systems/api-oc/interpreter",
 ];
 
 /// Overpass-Anfrage aus den Apps (js/services/overpass.js). Die Regeln der

@@ -37,12 +37,14 @@ export function mountPoiAccess(map, { source = () => map.getLayer('poi_r1')?.sou
     for (let x = x0; x <= x1; x += 1) for (let y = y0; y <= y1; y += 1) if (!cells.has(`${x},${y}`)) missing.push([x, y]);
     if (!missing.length) return;
     const mx = missing.map((m) => m[0]), my = missing.map((m) => m[1]);
-    const [ax, ay, bx, by] = [Math.min(...mx), Math.min(...my), Math.max(...mx) + 1, Math.max(...my) + 1];
+    // Auf 0,05° gerundet: So stellen viele dieselbe Abfrage, und der WMap-Server hat die Antwort schon (bEnd/overpass.php)
+    const [ax, ay] = [Math.floor(Math.min(...mx) / 5) * 5, Math.floor(Math.min(...my) / 5) * 5];
+    const [bx, by] = [Math.ceil((Math.max(...mx) + 1) / 5) * 5, Math.ceil((Math.max(...my) + 1) / 5) * 5];
     const f = (n) => (n * CELL).toFixed(2);
     busy = true;
     try {
       // Nur der Zugang und die Lage (center) – keine Formen
-      const els = await run(`[out:json][timeout:20];nwr[amenity~"^(${KINDS})$"][access](${f(ay)},${f(ax)},${f(by)},${f(bx)});out tags center qt;`, null, { background: true });
+      const els = await run(`[out:json][timeout:20];nwr[amenity~"^(${KINDS})$"][access](${f(ay)},${f(ax)},${f(by)},${f(bx)});out tags center qt;`, null, { background: true, share: true });
       for (let x = ax; x < bx; x += 1) for (let y = ay; y < by; y += 1) { cells.delete(`${x},${y}`); cells.set(`${x},${y}`, []); }
       const fresh = [];
       for (const e of els) {

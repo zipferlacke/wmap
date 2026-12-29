@@ -129,8 +129,14 @@ zur zuvor besuchten Seite zu gehen.
   `overpass` in `src-tauri/src/lib.rs`, nur die Server aus
   `API.overpass`) mit User-Agent `WMap/<Version> (+https://wuefl.de/wmap)`
   und Referer `https://app.wuefl.de/wmap/`. Eine E-Mail braucht es nicht.
-  Für eine App für alle raten die Regeln langfristig zu einem eigenen
-  Overpass-Server.
+  **Reihenfolge** (`API.overpass`, `serverOrder` in `js/services/overpass.js`): zuerst private.coffee und
+  dresel.systems, je Seitenaufruf gelost, dann VK Maps, zuletzt overpass-api.de – dessen Betreiber (FOSSGIS)
+  erlaubt [10 Anfragen je Minute für alle Nutzer einer App zusammen](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/).
+  dresel.systems hat je Erdteil eine Datenbank, ist auf dem Stand vom Vortag und antwortet außerhalb leer statt mit
+  einem Fehler: `overpass-regions.js` fragt es nur, wo es sicher passt, und nicht für „Mitmachen“ (`fresh`).
+  **Zwischenspeicher** (`bEnd/overpass.php`, `share`): Ampeln, Zugang von Parkplätzen, Details für Street View, Linien und
+  bekannte Wege nach Nummer hebt der WMap-Server einen Tag auf (`bEnd/data/overpass/`, höchstens 300 MB). Fällt er aus,
+  fragt die App selbst. Alles andere hängt am genauen Ausschnitt und geht weiter direkt an die Server.
 - **Kartenbild:** OpenFreeMap „Liberty“ mit deutschen Namen (`name:de` vor
   `name`; bei nicht-lateinischer Schrift steht der deutsche Name vorn und das
   Original darunter). Gebäude haben Farben nach Nutzung; Dächer sind eine eigene
@@ -2384,7 +2390,7 @@ Weg zum Ziel. Gilt am Handy und im Auto; nach einem Neustart der App mitten in d
 - **Fahren ohne Route wie in der Navigation:** Pfeil statt Punkt, beim
   Fahren (ab ~7 km/h) auf der Straße (nächste Autostraße aus den
   Kartenkacheln, passend zur Fahrtrichtung), die Karte folgt geneigt; immer sichtbar Tempo,
-  Tempolimit (Valhalla `/locate`, höchstens alle 10 s) und der
+  Tempolimit (aus OpenStreetMap, Felder von 0,05° über Overpass und den Zwischenspeicher, `js/car/speed-limits.js`) und der
   Straßenname (`js/car/drive.js`). Beim Navigieren kommen Tempo und Limit
   von der Navigation.
 - **Orte antippen** auf der Karte (Parkplatz, Laden, Treffer) oder aus der

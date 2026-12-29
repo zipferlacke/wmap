@@ -33,7 +33,8 @@ const pauses = {
 
 // Weiterleitung neben der Seite; in der App (Tauri) unter PUBLIC_URL – wie services/api.js
 const web = typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && location.hostname !== 'tauri.localhost';
-const PROXY = web ? new URL('bEnd/proxy.php', location.href.replace(/[^/]*$/, '')).href : `${PUBLIC_URL}bEnd/proxy.php`;
+export const backend = (file) => (web ? new URL(`bEnd/${file}`, location.href.replace(/[^/]*$/, '')).href : `${PUBLIC_URL}bEnd/${file}`);
+const PROXY = backend('proxy.php');
 const viaWmap = (b) => b.startsWith('wmap:');
 const url = (b) => (viaWmap(b) ? `${PROXY}/${b.slice(5)}` : b);
 

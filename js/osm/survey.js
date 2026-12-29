@@ -452,7 +452,7 @@ async function poisNear({ line, stops, mode }, signal) {
   const parkArea = mode === 'car' ? (stops.length ? around(stops, 150) : null) : around(line, 30);
   if (parkArea) parts.push(`nwr(${parkArea})[amenity=parking];`);
   if (!parts.length) return [];
-  return overpass(`[out:json][timeout:25];(${parts.join('')});out tags center meta 300;`, signal);
+  return overpass(`[out:json][timeout:25];(${parts.join('')});out tags center meta 300;`, signal, { fresh: true });
 }
 
 const pointOf = (el) => (el.type === 'node' ? [el.lon, el.lat] : el.center ? [el.center.lon, el.center.lat] : null);

@@ -227,14 +227,14 @@ export async function tourLine(id, { signal, kind = null } = {}) {
       // sonst weiter mit Overpass
     }
   }
-  const [rel] = await run(`[out:json][timeout:60];relation(${id});out geom;`, signal);
+  const [rel] = await run(`[out:json][timeout:60];relation(${id});out geom;`, signal, { share: true });
   if (!rel) throw new Error(t('services.known_tours.error.not_found'));
   let ways = waysOf(rel);
   if (!ways.length) {
     const order = rel.members.filter((m) => m.type === 'relation').map((m) => m.ref);
     if (!order.length) throw new Error(t('services.known_tours.error.no_course'));
     if (order.length > 60) throw new Error(t('services.known_tours.error.too_long'));
-    const kids = await run(`[out:json][timeout:90];relation(${id});rel(r);out geom;`, signal);
+    const kids = await run(`[out:json][timeout:90];relation(${id});rel(r);out geom;`, signal, { share: true });
     const lines = order.map((ref) => kids.find((k) => k.id === ref)).filter(Boolean).map(waysOf).filter((w) => w.length).map(joinWays);
     if (!lines.length) throw new Error(t('services.known_tours.error.no_course'));
     ways = lines;

@@ -10,7 +10,7 @@ const CREDITS = [
   { what: t('credits.heights.what'), name: 'Mapterhorn', url: 'https://mapterhorn.com' },
   { what: t('credits.search.what'), name: 'Photon (komoot)', url: 'https://photon.komoot.io' },
   { what: t('credits.routing.what'), name: t('credits.routing.name'), url: 'https://valhalla.github.io/valhalla/' },
-  { what: t('credits.places.what'), name: 'Overpass API', url: 'https://overpass-api.de' },
+  { what: t('credits.places.what'), list: [['private.coffee', 'https://overpass.private.coffee', ''], ['dresel.systems', 'https://ovp.dresel.systems', ''], ['VK Maps', 'https://maps.mail.ru/osm/tools/overpass/', ''], ['FOSSGIS', 'https://overpass-api.de', '']], note: 'Overpass API' },
   { what: t('credits.trails.what'), name: 'Waymarked Trails', url: 'https://waymarkedtrails.org', note: t('credits.trails.note') },
   { what: t('credits.satellite.what'), list: [['Mapterhorn', 'https://mapterhorn.com/attribution', 'Copernicus Sentinel, SWISSIMAGE © swisstopo'], [t('credits.satellite.name'), 'https://cloudless.eox.at', t('credits.satellite.note')]] },
   { what: t('credits.geology_de.what'), name: t('credits.geology_de.name'), url: 'https://www.bgr.bund.de', note: t('credits.geology_de.note') },
