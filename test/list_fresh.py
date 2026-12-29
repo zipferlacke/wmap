@@ -64,7 +64,7 @@ with Browser(1200, 850) as b:
     print('Zeiten:', fmt)
     check('4. Dauer: unter 1 h mit Sekunden, ab 1 h auf die Minute', fmt == ['42 s', '1 min', '5 min 35 s', '35 min 12 s', '59 min 59 s', '1 h', '1 h 2 min', '1 h 30 min'], fmt)
     row = b.js("return document.querySelector('.wege-table tr[data-id] .w-num small')?.textContent")
-    check('4. in der Liste mit Sekunden (Testweg 6:30 min)', row and ' s' in row, row)
+    check('4. in der Liste auf die Minute (Testweg 6:30 min)', row == '7 min', row)
     # aufräumen
     b.d.execute_async_script("""const done = arguments[0]; import('./js/data/tracks.js').then(async ({ tracks }) => {
       for (const id of ['fresh1', 'fresh2', 'fresh3']) await tracks.remove(id).catch(() => {}); done(1); })""")

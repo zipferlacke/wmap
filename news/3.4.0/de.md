@@ -86,6 +86,12 @@ Den Code dafür gibt es unter „Erweiterungen“, ganz unten. Wer selbst mit Ma
 
 Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flach, auch auf dem Satellitenbild.
 
+### Viele Grenzen weg
+
+Eigene Karten, Offline-Gebiete und geplante Touren dürfen jetzt so groß sein, wie du willst.
+
+Große GeoJSON-Dateien zeigt WMap vollständig, geplante Touren behalten jeden Punkt, und der kurze Link einer Aufzeichnung enthält die genaue Strecke. Lange Trefferlisten gehen mit „Mehr anzeigen“ weiter. In Ordnern und in deiner Cloud findet WMap Dateien auch in tiefen Unterordnern, bei einem Ordner auf dem Gerät erst mit der neuen App.
+
 ## Behobene Fehler
 
 - **Fix 1:** „Ordner ändern“ holte erst alles aus dem alten Ordner, bevor man einen neuen wählen konnte. Mit der neuen App steht auch der Pfad des Ordners dabei.
@@ -93,3 +99,4 @@ Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flac
 - **Fix 3:** Orte einer Kategorie und Buslinien ließen sich oft nicht laden, weil die Server ausgelastet waren. Es gibt jetzt einen weiteren Server und einen Zwischenspeicher.
 - **Fix 4:** Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie.
 - **Fix 5:** In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.
+- **Fix 6:** War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.

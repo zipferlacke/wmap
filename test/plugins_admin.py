@@ -12,6 +12,7 @@ Temp-Ordner: eigener Schlüssel, eigene Datenbank. Hat das PHP hier kein SQLite,
    Link gilt dann nicht mehr; fremd, abgelaufen, alt, gefälscht → kein Zugang; ohne Formularfeld ändert nichts etwas; Konto aus
    der Liste genommen → sofort draußen; Abmelden
 8. Teilen: höchstens 40 Links je Anschluss und Tag; der Prüfwert dafür ist am nächsten Tag gelöscht
+9. Touren im Katalog: langer Verlauf bleibt ganz, die Liste liefert auf Wunsch den groben
 
 stats.php liegt nicht im Repository – fehlt sie, wird der Test übersprungen."""
 import base64
@@ -135,6 +136,14 @@ try:
     checks['8. Teilen: 40 am Tag, Prüfwert ohne Zufallswert nicht nachzurechnen, von gestern weg'] = got == [0] * 40 + [1] and who.get(None) == 1 and len(who) == 2 and plain not in who and 'alterwert' not in who
     maps = json.loads(post('bEnd/api.php', {'request': json.dumps(['maps', 'put']), 'data': json.dumps({'kind': 'karte', 'code': 'abc'})})[1])
     checks['8. Karten zählen getrennt'] = maps[0] == 0
+    # 9. Touren: ganzer Verlauf auf dem Server, in der Liste auf Wunsch nur der grobe
+    tour = lambda what, data: json.loads(post('bEnd/api.php', {'request': json.dumps(['tours', what]), 'data': json.dumps(data)}, {'Authorization': f'Bearer {TOKEN}'})[1])
+    whole = '_p~iF~ps|U' + '??' * 200000
+    made = tour('save', {'name': 'Lang', 'profile': 'tour', 'shape': whole, 'outline': '_p~iF~ps|U_ulL', 'length': 5, 'ascent': 1, 'bbox': [9, 51, 10, 52], 'publish': True})
+    old = tour('save', {'name': 'Alt', 'profile': 'tour', 'shape': '_p~iF~ps|U', 'length': 5, 'ascent': 1, 'bbox': [9, 51, 10, 52], 'publish': True})
+    shapes = lambda more: {x['name']: x['shape'] for x in tour('list', {'bbox': [9, 51, 10, 52], **more})[1]}
+    checks['9. Tour mit langem Verlauf gespeichert und ganz geholt'] = made[0] == 0 and tour('get', {'id': made[1]['id']})[1]['shape'] == whole
+    checks['9. Liste: grob auf Wunsch, ohne groben Verlauf der ganze'] = shapes({'outline': True}) == {'Lang': '_p~iF~ps|U_ulL', 'Alt': '_p~iF~ps|U'} and shapes({})['Lang'] == whole and old[0] == 0
 
     with Browser(1100, 1000) as b:
         b.open(f'bEnd/stats.php?key={KEY}', 3)

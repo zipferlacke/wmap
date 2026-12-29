@@ -1161,7 +1161,7 @@ Die ersten zwei:
     - **Teilen:** die Aufzeichnung selbst, nicht nur ihr Verlauf – Strecke,
       Zeiten und Tempo, dazu nach Wahl Puls, Frequenz, Leistung (Haken im
       Dialog). Als **Link** (`wege.html#weg=…`, alles gepackt in der Adresse,
-      lange Wege auf 500 Punkte ausgedünnt, `js/data/track-share.js`): wer ihn
+      lange Wege auf 500 Punkte ausgedünnt; der kurze Link trägt alle, `js/data/track-share.js`): wer ihn
       öffnet, sieht die Tour mit Diagrammen und kann sie „Bei mir speichern“.
       Oder als **GPX-Datei** (Teilen-Menü des Geräts, sonst speichern).
     - **Vergleichen:** zurück in die Liste, diese Tour schon angekreuzt.
@@ -1760,8 +1760,8 @@ und ohne Server.
   eine Tour nicht mehr an (`QuotaExceededError`), macht WMap Platz und
   speichert noch einmal. Mit Ordner werden die zehn ältesten Touren zur
   Karteikarte (`shelveOldest` – nur, wenn ihre Datei im Ordner denselben
-  Stand hat), gelöscht wird nichts. Ohne Ordner weichen die fünf ältesten
-  – nie etwas als „offline verfügbar“ Markiertes; was aus Health Connect
+  Stand hat), gelöscht wird nichts. Ohne Ordner fragt WMap, ob die fünf ältesten weichen
+  sollen; bei „Behalten“ bleibt eine laufende Aufzeichnung angehalten liegen. Gelöscht wird nie etwas als „offline verfügbar“ Markiertes; was aus Health Connect
   kam, holt der nächste Import nicht wieder. Eine Meldung sagt, was
   geschehen ist.
 - **Von Hand im Ordner:** eine Datei in die Ordnung gelegt → wird
@@ -2325,7 +2325,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   `wmap-tiles-v1` (bis 8000 Kacheln, älteste zuerst raus). Geholt werden
   Kacheln mit `cache: 'no-store'`: am HTTP-Cache des Browsers vorbei, sonst
   lagen sie ein zweites Mal auf dem Gerät (Desktop-App: 263 MB zusätzlich).
-- Vor der Navigation werden bis zu 2500 Kacheln entlang der Route geladen –
+- Vor der Navigation werden alle Kacheln entlang der Route geladen –
   jede Navigation in einen eigenen Cache `wmap-nav-<Zeit>`. Nach **10 Tagen**
   wird er gelöscht; reicht der Platz vorher nicht, weicht zuerst die
   **älteste** Navigation. Schon vorhandene Kacheln werden übernommen statt
@@ -2353,8 +2353,8 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   (Punkte tippen) aufs Gerät laden. Vorher steht die Größe da – geschätzt
   aus einer Stichprobe echter Kacheln, in der Stadt sind sie viel größer als
   auf dem Land. Detail „Alles“ (bis Zoom 14) oder „Übersicht“ (bis 11), auf
-  Wunsch das Gelände bis Zoom 13 für Schummerung und 3D; höchstens 60 000
-  Kacheln je Gebiet. Jedes Gebiet hat einen eigenen Cache
+  Wunsch das Gelände bis Zoom 13 für Schummerung und 3D. Eine Obergrenze gibt es
+  nicht; reicht der freie Speicher nicht, steht es bei der Größe. Jedes Gebiet hat einen eigenen Cache
   `wmap-area-<id>-<Zeit>` und bleibt, bis man es löscht. In der Liste:
   hinzoomen, **Neu laden** (in einen neuen Cache, der alte bleibt bis zum
   Ende nutzbar), **Weiter laden** nach Abbruch, umbenennen, löschen. Die

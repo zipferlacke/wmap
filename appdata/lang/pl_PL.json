@@ -117,7 +117,8 @@
         "nov": "listopad",
         "dec": "grudzień"
       }
-    }
+    },
+    "show_more": "Pokaż więcej ({n})"
   },
   "settings": {
     "look": {
@@ -874,7 +875,6 @@
         "rect": "Przeciągnij rogi prostokąta, by go dopasować.",
         "free": "Dotknij mapy, by ustawić punkty – dotknięcie blisko krawędzi wstawia tam punkt. Punkty można przeciągać; dotknięcie zaznacza, dwukrotne usuwa."
       },
-      "too_big": "Za duży – wybierz mniejszy obszar lub „Przegląd”.",
       "calculating": "Kafelki: {count} – obliczam rozmiar …",
       "estimate": "<strong>ok. {size}</strong> · kafelki: {tiles}",
       "tight": "Wolne jest tylko {size} – to chyba nie wystarczy.",
@@ -921,7 +921,6 @@
       },
       "error": {
         "browser": "Mapy offline nie działają w tej przeglądarce",
-        "too_big": "Obszar jest za duży",
         "map_not_loaded": "Mapa jeszcze nie wczytana",
         "storage_full": "Pamięć jest pełna – wybierz mniejszy obszar lub tylko przegląd"
       }
@@ -1287,7 +1286,7 @@
         "menu": "pozycja w menu mapy (ikony: Material Symbols)",
         "info": "krótki komunikat na dole; okno z <code>title</code>, <code>text</code> i tabelą <code>rows</code>",
         "position": "lokalizacja; WMap najpierw pyta użytkownika",
-        "storage": "mała pamięć tylko dla tej funkcji, do 1 MB",
+        "storage": "mała pamięć tylko dla tej funkcji, do 10 MB",
         "tours": "nagrane lub zaplanowane trasy; <code>getTour(id)</code> ze wszystkimi punktami",
         "edit": "zmiana; <code>deleteTour</code> pyta użytkownika",
         "open": "otwarcie trasy w WMap; powiadomienie o zmianach tras"
@@ -1674,7 +1673,6 @@
         "large": "Plik jest większy niż 30 MB",
         "maintenance": "Trwają prace konserwacyjne w chmurze",
         "too_many": "Za dużo zapytań, odczekaj minutę",
-        "too_many_folders": "Folder ma ponad 400 podfolderów. Wybierz osobny tylko dla WMap.",
         "status": "Chmura odpowiada błędem ({status})",
         "answer": "Pod tym adresem nie odpowiada chmura WebDAV",
         "share": "WMap nie mógł utworzyć linku w twojej chmurze. Być może linki są tam wyłączone"
@@ -4322,6 +4320,12 @@
       "pedal": "Kadencja",
       "step": "Tempo kroków",
       "other": "Częstotliwość"
+    },
+    "full": {
+      "title": "Pamięć pełna",
+      "text": "Na tym urządzeniu nie ma już miejsca na trasy. Czy WMap ma usunąć te najstarsze trasy? Tego nie można cofnąć. Jeśli je zachowasz, nowa trasa nie zostanie zapisana, dopóki nie będzie miejsca.",
+      "keep": "Zachowaj",
+      "delete": "Usuń ({n})"
     }
   },
   "backup": {
@@ -4400,7 +4404,10 @@
     "route": {
       "shared_point": "Udostępniony punkt"
     },
-    "button": "Udostępnij"
+    "button": "Udostępnij",
+    "long": {
+      "note": "W długim linku trasa jest uproszczona. Krótki link zawiera wszystkie punkty."
+    }
   },
   "places": {
     "kinds": {
@@ -5905,7 +5912,8 @@
     "reading": "Rozpoznawanie dań …",
     "reading_hint": "Za pierwszym razem do minuty. Menu możesz już obejrzeć w zakładce „Oryginał”.",
     "recognized": "Odczytano przez rozpoznawanie tekstu: nazwy i składniki mogą zawierać błędy, niektórych dań może brakować – obowiązuje oryginał.",
-    "zoom": "Dotknij, aby powiększyć"
+    "zoom": "Dotknij, aby powiększyć",
+    "read_rest": "Odczytaj wszystkie strony (pozostało: {n})"
   },
   "photos": {
     "nearby": "Zdjęcia z okolicy",
@@ -6041,9 +6049,9 @@
       "type": "Nie ma rodzaju „{type}”",
       "layer": "Mapa nie przyjmuje tej warstwy",
       "layer_id": "Warstwa potrzebuje id z liter i cyfr",
-      "too_many": "Najwyżej 20 warstw",
+      "too_many": "Najwyżej 100 warstw",
       "point": "center musi być [długość, szerokość]",
-      "storage": "Pamięć rozszerzenia jest pełna (1 MB)",
+      "storage": "Pamięć rozszerzenia jest pełna (10 MB)",
       "name": "Brakuje nazwy",
       "only_recorded": "Działa tylko z nagranymi trasami",
       "unknown": "„{what}” nie istnieje"
@@ -6064,7 +6072,6 @@
     "edit": "Edytuj",
     "rename": "Nazwa i opis",
     "empty": "Nie ma jeszcze punktów.",
-    "more": "i jeszcze {n} na mapie",
     "unnamed": "Bez nazwy",
     "live": "Pochodzi z {host} i jest zawsze aktualna.",
     "keep": "Zachowaj",

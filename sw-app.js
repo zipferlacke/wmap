@@ -47,7 +47,7 @@
 // Prüfsumme über diese Datei und alles, was sie einbindet (appdata/version.py). Sie muss sich hier ändern, sobald sich
 // etwas davon ändert: Ist nur eine eingebundene Datei neu, startet Chromium den neuen Service Worker nicht
 // („ServiceWorker cannot be started“)
-// Stand: dc07373482
+// Stand: 140df7ec35
 import './js/sw/sync.js';
 
 const APP_PREFIX = 'wmap-app-';
@@ -493,7 +493,7 @@ self.addEventListener('message', (e) => {
   if (type === 'repair') reply(repair());
   if (type === 'drop') reply(drop());
   if (type === 'app-files') e.waitUntil(storeApp(urls));
-  if (type === 'prefetch') e.waitUntil(prefetch(urls, port));
+  if (type === 'prefetch') e.waitUntil(prefetch(urls, port, e.data));
   if (type === 'area') e.waitUntil(areaBatch(e.data.cache, urls, port));
 });
 
@@ -566,11 +566,14 @@ async function putRoom(cache, u, res, keep) {
   }
 }
 
-/** Kacheln vorladen, 6 gleichzeitig; meldet den Fortschritt über den Port. */
-async function prefetch(urls, port) {
+/**
+ * Kacheln vorladen, 6 gleichzeitig; meldet den Fortschritt über den Port. Lange Strecken kommen in Stapeln:
+ * `into` ist der gemeinsame Cache, `left`, wie viele Adressen mit diesem Stapel noch fehlen
+ */
+async function prefetch(urls, port, { cache: into, left = urls.length } = {}) {
   await dropOldNavs();
-  const name = `${NAV}${Date.now()}`;
-  await makeRoom(urls.length * TILE_BYTES, name);
+  const name = into?.startsWith(NAV) ? into : `${NAV}${Date.now()}`;
+  await makeRoom(left * TILE_BYTES, name);
   const cache = await caches.open(name);
   let done = 0, loaded = 0, failed = 0;
   const queue = urls.slice();

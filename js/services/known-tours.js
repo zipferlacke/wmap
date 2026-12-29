@@ -212,8 +212,9 @@ const waysOf = (rel) => rel.members.filter((m) => m.type === 'way' && m.geometry
 
 /**
  * Verlauf einer Route. Ein Gesamtweg (Superroute) besteht aus Etappen – dann
- * werden deren Verläufe der Reihe nach aneinandergehängt (bis 60 Etappen).
+ * werden deren Verläufe der Reihe nach aneinandergehängt (bis MAX_STAGES Etappen).
  */
+const MAX_STAGES = 300;
 const lineCache = new Map();
 
 export async function tourLine(id, { signal, kind = null } = {}) {
@@ -233,7 +234,7 @@ export async function tourLine(id, { signal, kind = null } = {}) {
   if (!ways.length) {
     const order = rel.members.filter((m) => m.type === 'relation').map((m) => m.ref);
     if (!order.length) throw new Error(t('services.known_tours.error.no_course'));
-    if (order.length > 60) throw new Error(t('services.known_tours.error.too_long'));
+    if (order.length > MAX_STAGES) throw new Error(t('services.known_tours.error.too_long'));
     const kids = await run(`[out:json][timeout:90];relation(${id});rel(r);out geom;`, signal, { share: true });
     const lines = order.map((ref) => kids.find((k) => k.id === ref)).filter(Boolean).map(waysOf).filter((w) => w.length).map(joinWays);
     if (!lines.length) throw new Error(t('services.known_tours.error.no_course'));

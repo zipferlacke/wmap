@@ -86,6 +86,12 @@ Koden finner du nederst under «Utvidelser». Bygger du selv med MapLibre, får 
 
 Den nye bryteren «3D-bygninger» under «Lag» gjør kartet helt flatt, også på satellittbildet.
 
+### Mange grenser fjernet
+
+Egne kart, frakoblede områder og planlagte turer kan nå være så store du vil.
+
+WMap viser store GeoJSON-filer i sin helhet, planlagte turer beholder hvert punkt, og den korte lenken til et opptak inneholder den nøyaktige ruten. Lange trefflister fortsetter med «Vis flere». I mapper og i skyen din finner WMap også filer i dype undermapper; for en mappe på enheten kreves den nye appen.
+
 ## Feilrettinger
 
 - **Fix 1:** Når man byttet mappe, ble alt først hentet fra den gamle før man kunne velge en ny. Med den nye appen vises også stien til mappen.
@@ -93,3 +99,4 @@ Den nye bryteren «3D-bygninger» under «Lag» gjør kartet helt flatt, også p
 - **Fix 3:** Steder i en kategori og busslinjer lot seg ofte ikke laste fordi serverne var overbelastet. Nå finnes det en server til og et mellomlager.
 - **Fix 4:** Manglet én enkelt fil i mappen under synkroniseringen, stoppet alt. Nå hoppes den over, og siden nevner den.
 - **Fix 5:** I visningen av en tur som er tatt opp, lå høyre kant under kartets knapper på telefonen. Nå er det plass til dem.
+- **Fix 6:** Når lagringen var full, slettet WMap de eldste turene som var tatt opp, uten å spørre. Nå spør det først.

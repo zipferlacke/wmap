@@ -70,7 +70,7 @@ class DB_Helper{
 
             // ===================================
             // Touren anderer – privat oder öffentlich
-            // id - user_id - name - description - profile - shape (Polyline5) - length - ascent - bbox - status - time
+            // id - user_id - name - description - profile - shape (Polyline5) - outline (grober Verlauf für Listen) - length - ascent - bbox - status - time
             // ===================================
             "CREATE TABLE IF NOT EXISTS Tours (
                 id                  INTEGER     PRIMARY KEY AUTOINCREMENT,
@@ -79,6 +79,7 @@ class DB_Helper{
                 description         TEXT,
                 profile             TEXT,
                 shape               TEXT,
+                outline             TEXT,
                 length              FLOAT,
                 ascent              FLOAT,
                 west                FLOAT,
@@ -265,6 +266,12 @@ class DB_Helper{
         foreach (["token" => "TEXT", "rev" => "INTEGER DEFAULT 1", "editor" => "TEXT", "changed" => "INTEGER", "owner" => "TEXT"] as $col => $type) {
             if (in_array($col, $cols, true)) continue;
             $result = $this->execSql("ALTER TABLE Shares ADD COLUMN $col $type", [], "openDatabase");
+            if($result[0] == 1)                     {return($result);}
+        }
+        // Grober Verlauf für Listen (api_tours.php)
+        $cols = array_column($this->execSql("PRAGMA table_info(Tours)", [], "openDatabase")[1], "name");
+        if (!in_array("outline", $cols, true)) {
+            $result = $this->execSql("ALTER TABLE Tours ADD COLUMN outline TEXT", [], "openDatabase");
             if($result[0] == 1)                     {return($result);}
         }
         // Aus der Passkey-Zeit: Users ohne osm_id → Spalte nachrüsten

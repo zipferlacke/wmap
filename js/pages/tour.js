@@ -684,7 +684,7 @@ function named(def) {
 async function takeLine(line, def) {
   remember();
   tour.points = simplifyTo(line, 20);
-  tour.shape = shapeOf(line.length > 1500 ? simplifyTo(line, 1500) : line);
+  tour.shape = shapeOf(line);
   tour.fixed = true;
   tour.stages = [];
   named(def);
@@ -866,7 +866,7 @@ rounds = setupRounds({
   onTake(r) {
     remember();
     tour.points = simplifyTo(r.coords, 12);
-    tour.shape = shapeOf(r.coords.length > 1500 ? simplifyTo(r.coords, 1500) : r.coords);
+    tour.shape = shapeOf(r.coords);
     tour.fixed = true;
     tour.stages = [];
     recompute({ fit: true }).then(fitRoute);
@@ -998,7 +998,7 @@ function snapshotTour(preview) {
   return {
     ...tour,
     name: tour.name || t('tour.new_name'),
-    shape: route ? shapeOf(simplifyTo(route.coords, 1500)) : null,
+    shape: route ? shapeOf(route.coords) : null,
     stats: route ? { length: route.length, time: route.time, ascent: route.ascent, descent: route.descent } : null,
     preview: preview === undefined ? tour.preview ?? null : preview,
   };
@@ -1115,7 +1115,8 @@ async function shareTour() {
   if (!how) return;
   const code = await encodeShare({ ...tour, name });
   if (how === 'view') {
-    share({ title: t('tour.share.title'), text: t('tour.share.message', { name }), url: `${pageUrl('tour.html')}#t=${code}`, short: () => shortLink('tour', code, { name, from: tour.id ?? null }) }, toast);
+    const long = await encodeShare({ ...tour, name }, { brief: true });
+    share({ title: t('tour.share.title'), text: t('tour.share.message', { name }), url: `${pageUrl('tour.html')}#t=${long}`, note: long === code ? '' : t('share.long.note'), short: () => shortLink('tour', code, { name, from: tour.id ?? null }) }, toast);
     return;
   }
   // Abgelaufen: ein neuer Link

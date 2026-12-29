@@ -38,7 +38,6 @@ import { t } from '../core/i18n.js';
 const kv = store('kv');
 const KEY = 'plugin-folders';               // { id, list: [{ id, name, slot? , handle? }] }
 export const MANIFEST = 'wmap-plugin.json';
-const MAX_DEPTH = 5;
 
 const core = typeof window !== 'undefined' ? window.__TAURI__?.core : null;
 const fsa = typeof window !== 'undefined' && 'showDirectoryPicker' in window;
@@ -79,13 +78,13 @@ async function filesOf(folder) {
       .map((f) => ({ path: f.path, at: f.lastModified ?? f.modified, text: async () => (await call('read', { slot: folder.slot, path: f.path })).text }));
   }
   const out = [];
-  const walk = async (dir, prefix, depth) => {
+  const walk = async (dir, prefix) => {
     for await (const [name, h] of dir.entries()) {
       if (name.startsWith('.')) continue;
-      if (h.kind === 'directory') { if (depth < MAX_DEPTH) await walk(h, `${prefix}${name}/`, depth + 1); } else if (wanted(name)) out.push({ path: prefix + name, text: async () => (await h.getFile()).text() });
+      if (h.kind === 'directory') await walk(h, `${prefix}${name}/`); else if (wanted(name)) out.push({ path: prefix + name, text: async () => (await h.getFile()).text() });
     }
   };
-  await walk(folder.handle, '', 0);
+  await walk(folder.handle, '');
   return out;
 }
 

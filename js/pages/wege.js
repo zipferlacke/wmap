@@ -40,7 +40,7 @@ import { askMerge } from '../ui/merge-ask.js';
 import { readFiles, fileOf } from '../data/import-files.js';
 import { importAsk, importSummary } from '../ui/import-ask.js';
 import { devLog } from '../core/devlog.js';
-import { encodeTrack, decodeTrack, without } from '../data/track-share.js';
+import { encodeTrack, decodeTrack, without, LINK_POINTS } from '../data/track-share.js';
 import { tours, shapeOf, coordsOf, encodeShare, toGpx, download, local } from '../data/store.js';
 import { metrics, laps, lapLine, lineOf, timeAt, PAUSE_MIN } from '../data/track-stats.js';
 import { PROFILES } from '../core/config.js';
@@ -1760,14 +1760,15 @@ async function shareTrack(tk) {
   if (how !== 'link' && how !== 'short') return;
   const facts = [fmtDistance(tk.length), fmtTime(moving(tk))].join(' · ');
   const title = tk.name || t('wege.default_tour'), text = t('wege.share.message', { title, facts });
-  const code = await encodeTrack(tk, keep);
+  // Der kurze Link trägt alle Punkte, der lange bleibt kurz genug für Chats
+  const short = async () => shortLink('weg', await encodeTrack(tk, keep, { all: true }), { name: title, from: tk.id });
   if (how === 'short') {
     let url;
-    try { url = await shortLink('weg', code, { name: title, from: tk.id }); } catch (err) { toast(err.message || t('wege.share.short_failed')); return; }
+    try { url = await short(); } catch (err) { toast(err.message || t('wege.share.short_failed')); return; }
     share({ title, text, url, note: t('wege.share.short_note') }, toast);
     return;
   }
-  share({ title, text, url: `${pageUrl('wege.html')}#weg=${code}`, short: () => shortLink('weg', code, { name: title, from: tk.id }) }, toast);
+  share({ title, text, url: `${pageUrl('wege.html')}#weg=${await encodeTrack(tk, keep)}`, short, note: trackCoords(tk).length > LINK_POINTS ? t('share.long.note') : '' }, toast);
 }
 
 /** Als GPX oder FIT: herunterladen – oder (`send`) über das Teilen-Menü des Geräts an jemanden schicken */

@@ -86,6 +86,12 @@ Le code se trouve tout en bas de « Extensions ». Si tu construis toi-même ave
 
 Le nouveau réglage « Bâtiments 3D » dans « Couches » rend la carte toute plate, même sur l’image satellite.
 
+### Beaucoup de limites en moins
+
+Tes cartes, tes zones hors ligne et tes parcours planifiés peuvent maintenant être aussi grands que tu veux.
+
+WMap affiche les gros fichiers GeoJSON en entier, les parcours planifiés gardent chaque point et le lien court d’un enregistrement contient le tracé exact. Les longues listes de résultats continuent avec « Afficher plus ». Dans les dossiers et dans ton cloud, WMap trouve aussi les fichiers des sous-dossiers profonds ; pour un dossier sur l’appareil, il faut la nouvelle appli.
+
 ## Corrections
 
 - **Fix 1:** Changer de dossier récupérait d’abord tout l’ancien avant de pouvoir en choisir un nouveau. Avec la nouvelle appli, le chemin du dossier est aussi affiché.
@@ -93,3 +99,4 @@ Le nouveau réglage « Bâtiments 3D » dans « Couches » rend la carte toute p
 - **Fix 3:** Les lieux d’une catégorie et les lignes de bus ne se chargeaient souvent pas, car les serveurs étaient saturés. Un serveur et un cache s’y ajoutent.
 - **Fix 4:** S’il manquait un seul fichier du dossier pendant la synchronisation, tout s’arrêtait. Il est maintenant ignoré, et la page l’indique.
 - **Fix 5:** Dans la vue d’un parcours enregistré, son bord droit se trouvait sous les boutons de la carte sur téléphone. Il y a maintenant de la place.
+- **Fix 6:** Quand le stockage était plein, WMap supprimait les plus anciens parcours enregistrés sans demander. Il demande maintenant d’abord.

@@ -152,7 +152,7 @@ export async function activate(wmap) {
                 <tr><th><code>wmap.addMenuItem(icon, text, fn)</code></th><td data-i18n-html="plugin_howto.extension.api.menu">Eintrag im Menü der Karte (Symbole: Material Symbols)</td></tr>
                 <tr><th><code>wmap.toast(text), .showInfo({ … })</code></th><td data-i18n-html="plugin_howto.extension.api.info">kurze Meldung unten; Dialog mit <code>title</code>, <code>text</code> und Tabelle <code>rows</code></td></tr>
                 <tr><th><code>wmap.getPosition()</code></th><td data-i18n-html="plugin_howto.extension.api.position">Standort; WMap fragt den Nutzer vorher</td></tr>
-                <tr><th><code>wmap.storage.get(k), .set(k, v)</code></th><td data-i18n-html="plugin_howto.extension.api.storage">kleiner Speicher nur für diese Funktion, bis 1 MB</td></tr>
+                <tr><th><code>wmap.storage.get(k), .set(k, v)</code></th><td data-i18n-html="plugin_howto.extension.api.storage">kleiner Speicher nur für diese Funktion, bis 10 MB</td></tr>
                 <tr><th><code>wmap.getTours(), .getPlannedTours(), .getTour(id)</code></th><td data-i18n-html="plugin_howto.extension.api.tours">aufgezeichnete bzw. geplante Touren; <code>getTour(id)</code> mit allen Punkten</td></tr>
                 <tr><th><code>wmap.renameTour(id, name), .hideTour(id), .deleteTour(id)</code></th><td data-i18n-html="plugin_howto.extension.api.edit">ändern; <code>deleteTour</code> fragt den Nutzer</td></tr>
                 <tr><th><code>wmap.openTour(id), .onToursChanged(fn)</code></th><td data-i18n-html="plugin_howto.extension.api.open">Tour in WMap öffnen; Bescheid, wenn sich Touren ändern</td></tr>

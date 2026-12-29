@@ -304,17 +304,17 @@ function handleBackend(root) {
     },
     async list() {
       const out = [];
-      const walk = async (dir, prefix, depth) => {
+      const walk = async (dir, prefix) => {
         for await (const [name, h] of dir.entries()) {
           if (name.startsWith('.')) continue;
           const path = prefix + name;
-          if (h.kind === 'directory') { if (depth < 5) await walk(h, `${path}/`, depth + 1); }
+          if (h.kind === 'directory') await walk(h, `${path}/`);
           // Steht in der Liste, lässt sich aber nicht öffnen (gerade verschoben, Platzhalter der Cloud): bleibt mit in
           // der Liste – ohne sie hielte der Abgleich die Tour für gelöscht
           else out.push({ path, lastModified: await h.getFile().then((f) => f.lastModified, (err) => { if (err?.name === 'NotAllowedError') throw err; return 0; }) });
         }
       };
-      await walk(root, '', 0);
+      await walk(root, '');
       return out;
     },
     async read(path) {

@@ -22,7 +22,7 @@ import { rightsOf, symbol } from './rights.js';
 
 const kv = store('kv');
 const DATA = (id) => `extdata:${id}`;
-const MAX_DATA = 1e6, MAX_LAYERS = 20, MAX_GEOJSON = 10e6;
+const MAX_DATA = 10e6, MAX_LAYERS = 100;
 /** Was sich eine Erweiterung gemerkt hat, wegwerfen */
 export const forget = (id) => kv.remove(DATA(id)).catch(() => {});
 
@@ -49,9 +49,7 @@ function layerSpec(id, o, hosts) {
   }
   const data = o.geojson;
   if (!data || typeof data !== 'object' || !/^(Feature|FeatureCollection)$/.test(data.type)) fail('geojson');
-  const raw = JSON.stringify(data);
-  if (raw.length > MAX_GEOJSON) fail('too_big');
-  const source = { type: 'geojson', data: JSON.parse(raw), attribution: esc(str(o.attribution, 200)) };
+  const source = { type: 'geojson', data: JSON.parse(JSON.stringify(data)), attribution: esc(str(o.attribution, 200)) };
   const range = { ...(zoom(o.minzoom) !== undefined ? { minzoom: zoom(o.minzoom) } : {}), ...(zoom(o.maxzoom) !== undefined ? { maxzoom: zoom(o.maxzoom) } : {}) };
   if (o.type !== undefined) {
     if (!Object.hasOwn(TYPES, String(o.type))) fail('type', { type: str(o.type, 20) });

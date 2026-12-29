@@ -117,7 +117,8 @@
         "nov": "November",
         "dec": "Dezember"
       }
-    }
+    },
+    "show_more": "Mehr anzeigen ({n})"
   },
   "settings": {
     "look": {
@@ -824,7 +825,6 @@
         "rect": "Die Ecken des Rechtecks ziehen, um es anzupassen.",
         "free": "Auf die Karte tippen, um Punkte zu setzen – ein Tipp nahe einer Kante setzt den Punkt dort ein. Punkte lassen sich ziehen; antippen markiert, doppelt tippen löscht."
       },
-      "too_big": "Zu groß – kleineres Gebiet oder „Übersicht“ wählen.",
       "calculating": "{count} Kacheln – Größe wird berechnet …",
       "estimate": "<strong>ca. {size}</strong> · {tiles} Kacheln",
       "tight": "Frei sind nur {size} – das reicht wohl nicht.",
@@ -871,7 +871,6 @@
       },
       "error": {
         "browser": "Offline-Karten gehen in diesem Browser nicht",
-        "too_big": "Das Gebiet ist zu groß",
         "map_not_loaded": "Karte noch nicht geladen",
         "storage_full": "Der Speicher ist voll – kleineres Gebiet oder nur Übersicht wählen"
       }
@@ -1231,7 +1230,7 @@
         "menu": "Eintrag im Menü der Karte (Symbole: Material Symbols)",
         "info": "kurze Meldung unten; Dialog mit <code>title</code>, <code>text</code> und Tabelle <code>rows</code>",
         "position": "Standort; WMap fragt den Nutzer vorher",
-        "storage": "kleiner Speicher nur für diese Funktion, bis 1 MB",
+        "storage": "kleiner Speicher nur für diese Funktion, bis 10 MB",
         "tours": "aufgezeichnete bzw. geplante Touren; <code>getTour(id)</code> mit allen Punkten",
         "edit": "ändern; <code>deleteTour</code> fragt den Nutzer",
         "open": "Tour in WMap öffnen; Bescheid, wenn sich Touren ändern"
@@ -1588,7 +1587,6 @@
         "large": "Die Datei ist größer als 30 MB",
         "maintenance": "Die Cloud wird gerade gewartet",
         "too_many": "Zu viele Anfragen, bitte eine Minute warten",
-        "too_many_folders": "In dem Ordner sind mehr als 400 Unterordner. Nimm einen nur für WMap.",
         "status": "Die Cloud antwortet mit einem Fehler ({status})",
         "answer": "Unter dieser Adresse antwortet keine WebDAV-Cloud",
         "share": "Den Freigabelink konnte WMap in deiner Cloud nicht anlegen. Vielleicht sind Links dort abgeschaltet"
@@ -4192,6 +4190,12 @@
       "pedal": "Trittfrequenz",
       "step": "Schrittfrequenz",
       "other": "Frequenz"
+    },
+    "full": {
+      "title": "Speicher voll",
+      "text": "Auf diesem Gerät ist kein Platz mehr für Touren. Soll WMap diese ältesten Touren löschen? Das lässt sich nicht rückgängig machen. Behältst du sie, wird die neue Tour nicht gespeichert, bis wieder Platz ist.",
+      "keep": "Behalten",
+      "delete": "Löschen ({n})"
     }
   },
   "backup": {
@@ -4268,7 +4272,10 @@
     "route": {
       "shared_point": "Geteilter Punkt"
     },
-    "button": "Teilen"
+    "button": "Teilen",
+    "long": {
+      "note": "Im langen Link ist die Strecke vereinfacht. Der kurze Link enthält jeden Punkt."
+    }
   },
   "places": {
     "kinds": {
@@ -5704,7 +5711,8 @@
     "reading": "Gerichte werden erkannt …",
     "reading_hint": "Beim ersten Mal bis zu einer Minute. Unter „Original“ kannst du die Karte schon ansehen.",
     "recognized": "Per Texterkennung gelesen: Namen und Zutaten können Lesefehler haben, einzelne Gerichte fehlen – maßgeblich ist das Original.",
-    "zoom": "Antippen vergrößert"
+    "zoom": "Antippen vergrößert",
+    "read_rest": "Alle Seiten lesen ({n} fehlen noch)"
   },
   "photos": {
     "nearby": "Fotos aus der Umgebung",
@@ -5840,9 +5848,9 @@
       "type": "Die Art „{type}“ gibt es nicht",
       "layer": "Die Karte nimmt diese Ebene nicht an",
       "layer_id": "Die Ebene braucht eine id aus Buchstaben und Ziffern",
-      "too_many": "Höchstens 20 Ebenen",
+      "too_many": "Höchstens 100 Ebenen",
       "point": "center muss [Länge, Breite] sein",
-      "storage": "Der Speicher der Erweiterung ist voll (1 MB)",
+      "storage": "Der Speicher der Erweiterung ist voll (10 MB)",
       "name": "Der Name fehlt",
       "only_recorded": "Das geht nur mit aufgezeichneten Touren",
       "unknown": "„{what}“ gibt es nicht"
@@ -5863,7 +5871,6 @@
     "edit": "Ändern",
     "rename": "Name und Beschreibung",
     "empty": "Noch keine Punkte.",
-    "more": "und {n} weitere auf der Karte",
     "unnamed": "Ohne Namen",
     "live": "Kommt von {host} und ist immer auf dem neuesten Stand.",
     "keep": "Behalten",

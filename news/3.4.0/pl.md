@@ -86,6 +86,12 @@ Kod znajdziesz na samym dole „Rozszerzeń”. Jeśli budujesz sam z MapLibre, 
 
 Nowy przełącznik „Budynki 3D” w „Warstwy” sprawia, że mapa jest całkiem płaska, także na zdjęciu satelitarnym.
 
+### Wiele limitów usuniętych
+
+Własne mapy, obszary offline i planowane trasy mogą być teraz tak duże, jak chcesz.
+
+WMap pokazuje duże pliki GeoJSON w całości, planowane trasy zachowują każdy punkt, a krótki link do nagrania zawiera dokładny przebieg. Długie listy wyników ciągną się dalej po „Pokaż więcej”. W folderach i w twojej chmurze WMap znajduje też pliki w głębokich podfolderach; dla folderu na urządzeniu potrzebna jest nowa aplikacja.
+
 ## Poprawki
 
 - **Fix 1:** Zmiana folderu najpierw pobierała wszystko ze starego, zanim można było wybrać nowy. W nowej aplikacji widać też ścieżkę folderu.
@@ -93,3 +99,4 @@ Nowy przełącznik „Budynki 3D” w „Warstwy” sprawia, że mapa jest całk
 - **Fix 3:** Miejsca z kategorii i linie autobusowe często się nie wczytywały, bo serwery były przeciążone. Doszedł kolejny serwer i pamięć podręczna.
 - **Fix 4:** Gdy podczas synchronizacji brakowało jednego pliku w folderze, wszystko się przerywało. Teraz jest pomijany, a strona podaje jego nazwę.
 - **Fix 5:** W widoku nagranej trasy jej prawy brzeg był na telefonie zasłonięty przyciskami mapy. Teraz jest tam wolne miejsce.
+- **Fix 6:** Gdy pamięć była pełna, WMap usuwał najstarsze nagrane trasy bez pytania. Teraz najpierw pyta.

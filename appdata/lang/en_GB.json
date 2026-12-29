@@ -117,7 +117,8 @@
         "nov": "November",
         "dec": "December"
       }
-    }
+    },
+    "show_more": "Show more ({n})"
   },
   "settings": {
     "look": {
@@ -824,7 +825,6 @@
         "rect": "Drag the corners of the rectangle to adjust it.",
         "free": "Tap the map to place points – a tap near an edge inserts the point there. Points can be dragged; tapping selects, double-tapping deletes."
       },
-      "too_big": "Too big – choose a smaller area or “Overview”.",
       "calculating": "{count} tiles – calculating size …",
       "estimate": "<strong>approx. {size}</strong> · {tiles} tiles",
       "tight": "Only {size} is free – that probably isn’t enough.",
@@ -871,7 +871,6 @@
       },
       "error": {
         "browser": "Offline maps don’t work in this browser",
-        "too_big": "The area is too big",
         "map_not_loaded": "Map not loaded yet",
         "storage_full": "Storage is full – choose a smaller area or only Overview"
       }
@@ -1231,7 +1230,7 @@
         "menu": "entry in the map menu (icons: Material Symbols)",
         "info": "short message at the bottom; dialog with <code>title</code>, <code>text</code> and a table <code>rows</code>",
         "position": "location; WMap asks the user first",
-        "storage": "small storage for this feature only, up to 1 MB",
+        "storage": "small storage for this feature only, up to 10 MB",
         "tours": "recorded or planned tours; <code>getTour(id)</code> with all points",
         "edit": "change them; <code>deleteTour</code> asks the user",
         "open": "open a tour in WMap; notice when tours change"
@@ -1588,7 +1587,6 @@
         "large": "The file is larger than 30 MB",
         "maintenance": "The cloud is under maintenance",
         "too_many": "Too many requests, please wait a minute",
-        "too_many_folders": "The folder has more than 400 subfolders. Use one just for WMap.",
         "status": "The cloud answered with an error ({status})",
         "answer": "There is no WebDAV cloud at this address",
         "share": "WMap couldn’t create the share link in your cloud. Links may be turned off there"
@@ -4183,6 +4181,12 @@
       "pedal": "Pedal cadence",
       "step": "Step cadence",
       "other": "Cadence"
+    },
+    "full": {
+      "title": "Storage full",
+      "text": "There is no room left for tours on this device. Should WMap delete these oldest tours? This cannot be undone. If you keep them, the new tour is not saved until there is room again.",
+      "keep": "Keep",
+      "delete": "Delete ({n})"
     }
   },
   "backup": {
@@ -4259,7 +4263,10 @@
     "route": {
       "shared_point": "Shared point"
     },
-    "button": "Share"
+    "button": "Share",
+    "long": {
+      "note": "The long link carries a simplified route. The short link contains every point."
+    }
   },
   "places": {
     "kinds": {
@@ -5778,7 +5785,8 @@
     "reading": "Recognising dishes …",
     "reading_hint": "Up to a minute the first time. You can already view the menu under “Original”.",
     "recognized": "Read by text recognition: names and ingredients may contain errors and some dishes may be missing – the original is what counts.",
-    "zoom": "Tap to enlarge"
+    "zoom": "Tap to enlarge",
+    "read_rest": "Read all pages ({n} still missing)"
   },
   "photos": {
     "nearby": "Photos nearby",
@@ -5914,9 +5922,9 @@
       "type": "There is no type “{type}”",
       "layer": "The map does not accept this layer",
       "layer_id": "The layer needs an id of letters and digits",
-      "too_many": "20 layers at most",
+      "too_many": "100 layers at most",
       "point": "center must be [longitude, latitude]",
-      "storage": "The extension’s storage is full (1 MB)",
+      "storage": "The extension’s storage is full (10 MB)",
       "name": "The name is missing",
       "only_recorded": "This only works with recorded tours",
       "unknown": "“{what}” does not exist"
@@ -5937,7 +5945,6 @@
     "edit": "Edit",
     "rename": "Name and description",
     "empty": "No points yet.",
-    "more": "and {n} more on the map",
     "unnamed": "Unnamed",
     "live": "Comes from {host} and is always up to date.",
     "keep": "Keep",

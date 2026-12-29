@@ -13,20 +13,20 @@
         &[aria-current="page"] { color: var(--route); .msr { background: color-mix(in srgb, var(--route) 14%, transparent); } }
     }
     @media (min-width: 701px) {
-        top: 0; bottom: 0; left: 0; width: 5.5rem;
+        top: 0; bottom: 0; left: 0; width: 6.5rem;
         flex-direction: column; justify-content: center;
         padding: calc(1rem + var(--safe-top)) .35rem 1rem;
         box-shadow: 1px 0 0 var(--line);
     }
     @media (max-width: 700px) {
         left: 0; right: 0; bottom: 0;
-        justify-content: space-around;
+        justify-content: space-around; gap: 0;
         padding: .3rem .25rem calc(.3rem + var(--safe-bottom));
         box-shadow: 0 -1px 0 var(--line);
-        a { flex: 1; .msr { padding: .1rem .7rem; } }
+        a { flex: 1 1 auto; padding-inline: 0; .msr { padding: .1rem .7rem; } }
     }
 }
-@media (min-width: 701px) { body.has-appbar:not(.map-page) { padding-left: 5.5rem; } }
+@media (min-width: 701px) { body.has-appbar:not(.map-page) { padding-left: 6.5rem; } }
 @media (max-width: 700px) { body.has-appbar:not(.map-page) { padding-bottom: calc(4.2rem + var(--safe-bottom)); } }
 
 /* Kartenseite: die Karte beginnt neben bzw. über der Leiste. Am Handy legen
@@ -34,7 +34,7 @@
    ist sie weg */
 body.map-page.has-appbar:not(.navigating) {
     @media (min-width: 701px) {
-        --rail: 5.5rem;
+        --rail: 6.5rem;
         #map { left: var(--rail); }
     }
     @media (max-width: 700px) {

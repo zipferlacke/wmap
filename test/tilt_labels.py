@@ -26,7 +26,7 @@ def check(name, cond, info=''):
 PRELOAD = """() => {
   const own = window.fetch;
   window.fetch = (url, opts) => {
-    if (!String(url).includes('/interpreter')) return own(url, opts);
+    if (!/\/interpreter|overpass\.php/.test(String(url))) return own(url, opts);
     const q = decodeURIComponent(String(opts?.body ?? url));
     const elements = q.includes('traffic_signals') ? JSON.parse(sessionStorage.getItem('sig') ?? '[]') : [];
     return Promise.resolve(new Response(JSON.stringify({ elements }), { status: 200, headers: { 'Content-Type': 'application/json' } }));

@@ -200,7 +200,7 @@ export function setupStages({ map, box, button, getRoute, getTour, timeFor, toas
         profile: tour.profile,
         points: simplifyTo(line, 8),
         fixed: true,
-        shape: shapeOf(simplifyTo(line, 1500)),
+        shape: shapeOf(line),
         stats: { length: s.len, time: s.time, ascent: s.up, descent: s.down },
         preview: null,
       });

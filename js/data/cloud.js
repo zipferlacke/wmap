@@ -35,8 +35,6 @@ const web = /^https?:$/.test(location.protocol) && location.hostname !== 'tauri.
 const PROXY = web ? new URL('bEnd/webdav.php', location.href.replace(/[^/]*$/, '')).href : `${PUBLIC_URL}bEnd/webdav.php`;
 const TIMEOUT_MS = 60000;
 const PARALLEL = 5;
-const MAX_DEPTH = 6;               // wie beim Ordner auf dem Gerät: tiefer sucht WMap nicht
-const MAX_FOLDERS = 400;
 const TRASH = '.wmap/Papierkorb';
 const TRASH_MS = 30 * 24 * 3600 * 1000;
 const FULL_MS = 60 * 60 * 1000;    // so oft wenigstens jeden Ordner wirklich ansehen
@@ -255,12 +253,11 @@ function makeBackend(cloud) {
     const trust = drv.deepEtag && Date.now() - full < FULL_MS;
     const files = [], next = new Map();
     let count = 0;
-    const take = async (path, etag, depth) => {
+    const take = async (path, etag) => {
       const old = trust && etag ? dirs.get(path) : null;
       let d = old?.etag === etag ? old : null;
       if (!d) {
         count += 1;
-        if (count > MAX_FOLDERS) throw new CloudError('too_many_folders');
         d = await drv.dir(at(path));
       }
       next.set(path, d);
@@ -268,12 +265,12 @@ function makeBackend(cloud) {
       for (const x of d.entries) {
         if (x.name.startsWith('.')) continue;
         const p = join(path, x.name);
-        if (x.dir) { if (depth < MAX_DEPTH) below.push([p, x.etag, depth + 1]); } else files.push({ path: p, lastModified: x.modified, etag: x.etag });
+        if (x.dir) below.push([p, x.etag]); else files.push({ path: p, lastModified: x.modified, etag: x.etag });
       }
       return below;
     };
     // Mehrere Ordner zugleich; der erste Fehler bricht alles ab
-    let queue = await take('', null, 1);
+    let queue = await take('', null);
     while (queue.length) {
       const now = queue.splice(0, PARALLEL);
       queue.push(...(await Promise.all(now.map((x) => take(...x)))).flat());

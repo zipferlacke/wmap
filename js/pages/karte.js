@@ -21,6 +21,7 @@ import { trapBack } from '../core/back.js';
 import { local, download } from '../data/store.js';
 import { places } from '../data/saved.js';
 import { layers, showLayer, hideLayer, mapLayerIds, styledInfo } from '../map/layers.js';
+import { pagedList } from '../ui/paged-list.js';
 import { MAP_COLORS, MAP_ICONS, emptyMap, mapLayer, touchMap, packMap, unpackMap, fetchMap, fetchShared, readMap, sameSource, isShared, renewed, shareable, toGeoJson, toKml } from '../data/own-map.js';
 import { createShare, pushShare, setShare, endShare, shareInfo, shareUrl, readShare, isGone } from '../data/map-share.js';
 import { provider, fileUrl } from '../services/fetch.js';
@@ -70,15 +71,16 @@ function paintList() {
   $('.tour-name').textContent = m.name;
   document.title = `${m.name} – WMap`;
   if (EMBED) { sheetEl.close(); return; }
-  const rows = features().map(({ geometry, properties: p }, i) => `<li><button type="button" data-open="${i}"><span class="msr own-dot" style="--dot:${p.color}">${geometry.type === 'Point' ? esc(p.icon) : geometry.type === 'LineString' ? 'timeline' : 'pentagon'}</span>
-    <span><strong>${esc(p.name || t('own_map.unnamed'))}</strong>${p.text ? `<small>${esc(p.text)}</small>` : ''}</span><span class="msr">chevron_right</span></button></li>`);
+  const all = features(), row = ({ geometry, properties: p }, i) => `<li><button type="button" data-open="${i}"><span class="msr own-dot" style="--dot:${p.color}">${geometry.type === 'Point' ? esc(p.icon) : geometry.type === 'LineString' ? 'timeline' : 'pentagon'}</span>
+    <span><strong>${esc(p.name || t('own_map.unnamed'))}</strong>${p.text ? `<small>${esc(p.text.slice(0, 200))}</small>` : ''}</span><span class="msr">chevron_right</span></button></li>`;
   show(`<div class="own-head"><h2>${esc(m.name)}</h2>${canEdit() ? `<button type="button" class="button" data-shape="round no-background" data-act="rename" title="${t('own_map.rename')}"><span class="msr">edit</span></button>` : ''}</div>
     ${m.note ? `<p class="own-note">${esc(m.note)}</p>` : ''}
     <div class="own-bar">${!mine ? button('keep', 'bookmark_add', t('own_map.keep'), 'primary') : canEdit() ? button('add', 'add_location_alt', t('own_map.add'), 'primary') : ''}
       ${button('share', 'share', t('own_map.share.button'))}${mine ? button('delete', 'delete', t('common.delete')) : ''}</div>
     ${fromText() ? `<p class="muted">${esc(fromText())}</p>` : ''}
     ${m.share && mine ? '<section class="own-shared" aria-live="polite"></section>' : ''}
-    ${rows.length ? `<ul class="own-list">${rows.slice(0, 300).join('')}</ul>${rows.length > 300 ? `<p class="muted">${t('own_map.more', { n: rows.length - 300 })}</p>` : ''}` : `<p class="muted own-empty">${t('own_map.empty')}</p>`}`);
+    ${all.length ? `<ul class="own-list"></ul>` : `<p class="muted own-empty">${t('own_map.empty')}</p>`}`);
+  if (all.length) pagedList($('.own-list'), all, row, 300);
   if (m.share && mine) paintShared();
 }
 /** Woher eine geteilte Karte kommt und wie lange der Link noch gilt */
@@ -150,9 +152,9 @@ function paintEdit() {
   const { geometry } = f(), p = draft;
   const recent = [...new Set([p.icon, ...(local.get('wmap.icons.last', []) ?? []), ...MAP_ICONS])].slice(0, 5);
   show(`<div class="own-head"><button type="button" class="button" data-shape="round no-background" data-act="cancel" title="${t('common.cancel')}"><span class="msr">close</span></button><h2>${esc(f().properties.name || t('own_map.new_point'))}</h2></div>
-    <form class="own-form"><label>${t('own_map.form.name')}<input type="text" name="name" maxlength="120" value="${esc(p.name)}"></label>
-      <label>${t('own_map.form.text')}<textarea name="text" rows="3" maxlength="2000">${esc(p.text)}</textarea></label>
-      <div class="own-two"><label>${t('own_map.form.button')}<input type="text" name="url_text" maxlength="40" value="${esc(p.url_text ?? '')}" placeholder="${t('own_map.form.button_hint')}"></label>
+    <form class="own-form"><label>${t('own_map.form.name')}<input type="text" name="name" value="${esc(p.name)}"></label>
+      <label>${t('own_map.form.text')}<textarea name="text" rows="3">${esc(p.text)}</textarea></label>
+      <div class="own-two"><label>${t('own_map.form.button')}<input type="text" name="url_text" value="${esc(p.url_text ?? '')}" placeholder="${t('own_map.form.button_hint')}"></label>
         <label>${t('own_map.form.url')}<input type="text" inputmode="url" name="url" maxlength="1000" value="${esc(p.url)}" placeholder="https://…"></label></div>
       ${geometry.type === 'Point' ? `<p class="own-label">${t('own_map.form.icon')}</p><div class="own-chips own-icons">${recent.map((n) => `<button type="button" class="chip" data-icon="${esc(n)}" aria-pressed="${n === p.icon}" title="${esc(n)}"><span class="msr">${esc(n)}</span></button>`).join('')}
         <button type="button" class="chip" data-act="icons"><span class="msr">search</span> ${t('own_map.icon.all')}</button></div>` : ''}
@@ -254,8 +256,8 @@ async function askLinks() {
   if (!found.length || m.linksAsked === print) return true;
   const v = await ask({
     icon: 'shield', title: t('own_map.share.links.title'), className: 'stacked',
-    html: `<p>${t('own_map.share.links.text')}</p><div class="own-private">${found.slice(0, 50).map((x, n) => `<div><button type="button" data-n="${n}"><strong>${esc(x.i < 0 ? t('own_map.share.links.note') : x.name || t('own_map.unnamed'))}</strong><small>${esc(x.url)}</small></button>
-      <a href="${esc(/^https?:/i.test(x.url) ? x.url : `https://${x.url}`)}" target="_blank" rel="noopener noreferrer" title="${t('own_map.share.links.open')}" aria-label="${t('own_map.share.links.open')}"><span class="msr">open_in_new</span></a></div>`).join('')}</div>${found.length > 50 ? `<p class="muted">${t('own_map.more', { n: found.length - 50 })}</p>` : ''}`,
+    html: `<p>${t('own_map.share.links.text')}</p><div class="own-private">${found.map((x, n) => `<div><button type="button" data-n="${n}"><strong>${esc(x.i < 0 ? t('own_map.share.links.note') : x.name || t('own_map.unnamed'))}</strong><small>${esc(x.url)}</small></button>
+      <a href="${esc(/^https?:/i.test(x.url) ? x.url : `https://${x.url}`)}" target="_blank" rel="noopener noreferrer" title="${t('own_map.share.links.open')}" aria-label="${t('own_map.share.links.open')}"><span class="msr">open_in_new</span></a></div>`).join('')}</div>`,
     buttons: [{ value: 'without', label: t('own_map.share.links.without'), primary: true }, { value: 'with', label: t('own_map.share.links.with') }],
     setup: (dlg, done) => dlg.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) done({ at: found[Number(b.dataset.n)].i }); }),
   });
@@ -474,7 +476,7 @@ async function startShare(kind, content, opts) {
 /* ── Bedienen ─────────────────────────────────────────────────────────────── */
 
 async function nameDialog() {
-  const v = await ask({ icon: 'edit', title: t('own_map.rename'), html: `<div class="plugin-form"><label>${t('own_map.form.map_name')}<input type="text" name="name" maxlength="120" value="${esc(m.name)}"></label><label>${t('own_map.form.note')}<textarea name="note" rows="2" maxlength="500">${esc(m.note ?? '')}</textarea></label></div>`,
+  const v = await ask({ icon: 'edit', title: t('own_map.rename'), html: `<div class="plugin-form"><label>${t('own_map.form.map_name')}<input type="text" name="name" value="${esc(m.name)}"></label><label>${t('own_map.form.note')}<textarea name="note" rows="2">${esc(m.note ?? '')}</textarea></label></div>`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('common.save'), primary: true }], read: (dlg) => ({ name: dlg.querySelector('input').value.trim(), note: dlg.querySelector('textarea').value.trim() }) });
   if (!v || v === 'no') return false;
   Object.assign(m, { name: v.name || m.name, note: v.note });

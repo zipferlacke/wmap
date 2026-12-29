@@ -5,6 +5,7 @@
  */
 
 const FETCH_MAX = 12000000;      // Die Datei liegt dabei im Arbeitsspeicher; dieselbe Zahl in js/services/fetch.js
+const EXTENSION_MAX = 10000000;  // MAX_CODE in js/extensions/manage.js
 const FETCH_HOPS = 5;
 
 /** Gehört die IP ins Internet? */
@@ -112,7 +113,7 @@ function map_in_page(string $body, string $id = ""): ?string {
 /** Teil einer Erweiterung: ihre Beschreibung (JSON mit script) oder ein JavaScript – nie eine Webseite */
 function is_extension_file(string $url, string $body): bool {
     $path = parse_url($url, PHP_URL_PATH) ?? "";
-    if (strlen($body) > 2000000 || !mb_check_encoding($body, "UTF-8")) return false;
+    if (strlen($body) > EXTENSION_MAX || !mb_check_encoding($body, "UTF-8")) return false;
     if (preg_match('/\.json$/i', $path)) return is_array($o = json_decode($body, true, 32)) && is_string($o["script"] ?? null);
     return preg_match('/\.m?js$/i', $path) && !str_starts_with(ltrim($body), "<");
 }

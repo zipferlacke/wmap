@@ -1,7 +1,7 @@
 <?php
 /**
  * Touren, die andere teilen – mit Bewertungen.
- *   list {bbox?:[w,s,e,n], q?, mine?}  öffentliche (+ eigene) Touren, mit Sternen
+ *   list {bbox?:[w,s,e,n], q?, mine?, outline?}  öffentliche (+ eigene) Touren, mit Sternen; outline: nur der grobe Verlauf
  *   get {id}                            eine Tour samt Kommentaren
  *   save {id?, name, description, profile, shape, length, ascent, bbox, publish}
  *   delete {id}                         nur eigene
@@ -31,7 +31,8 @@ function tours($requestArray, $data){
             }
             $q = clean($data["q"] ?? "", 80);
             if ($q !== "") { $where[] = "(t.name LIKE ? OR t.description LIKE ?)"; array_push($args, "%$q%", "%$q%"); }
-            $sql = "SELECT t.id, t.name, t.description, t.profile, t.shape, t.length, t.ascent, t.status, t.time, u.name AS author, t.user_id = ? AS mine, $avg
+            $shape = !empty($data["outline"]) ? "COALESCE(t.outline, t.shape) AS shape" : "t.shape";
+            $sql = "SELECT t.id, t.name, t.description, t.profile, $shape, t.length, t.ascent, t.status, t.time, u.name AS author, t.user_id = ? AS mine, $avg
                     FROM Tours t JOIN Users u ON u.id = t.user_id WHERE ".implode(" AND ", $where)." ORDER BY stars DESC NULLS LAST, t.time DESC LIMIT 150";
             return $db_helper->execSql($sql, array_merge([$uid], $args), $request);
 
@@ -39,7 +40,7 @@ function tours($requestArray, $data){
             $r = $db_helper->execSql("SELECT t.*, u.name AS author, t.user_id = ? AS mine, $avg FROM Tours t JOIN Users u ON u.id = t.user_id WHERE t.id = ? AND (t.status = 'public' OR t.user_id = ?)", [$uid, (int)($data["id"] ?? 0), $uid], $request);
             if ($r[0] != 0 || !count($r[1]))            return [1, "Tour nicht gefunden"];
             $tour = $r[1][0];
-            unset($tour["user_id"]);
+            unset($tour["user_id"], $tour["outline"]);
             $tour["ratings"] = $db_helper->execSql("SELECT r.stars, r.comment, r.time, u.name AS author FROM Ratings r JOIN Users u ON u.id = r.user_id WHERE r.tour_id = ? ORDER BY r.time DESC LIMIT 50", [$tour["id"]], $request)[1];
             return [0, $tour];
 
@@ -47,27 +48,29 @@ function tours($requestArray, $data){
             $user = need_user();
             $name = clean($data["name"] ?? "", 120);
             $shape = (string)($data["shape"] ?? "");
+            $outline = (string)($data["outline"] ?? "");
+            if (strlen($outline) > 20000 || !preg_match('/^[\x3f-\x7e]+$/', $outline)) $outline = null;
             $bbox = $data["bbox"] ?? null;
             if ($name === "")                           return [1, "Die Tour braucht einen Namen"];
             if ($shape === "" || strlen($shape) > MAX_SHAPE || !preg_match('/^[\x3f-\x7e]+$/', $shape)) return [1, "Der Verlauf fehlt oder ist zu lang"];
             if (!is_array($bbox) || count($bbox) != 4)  return [1, "Lage der Tour fehlt"];
             $profile = in_array($data["profile"] ?? "", PROFILES_OK, true) ? $data["profile"] : "hike";
             $status = !empty($data["publish"]) ? "public" : "private";
-            $vals = [$name, clean($data["description"] ?? "", 2000), $profile, $shape, (float)($data["length"] ?? 0), (float)($data["ascent"] ?? 0), ...array_map('floatval', $bbox), $status];
+            $vals = [$name, clean($data["description"] ?? "", 2000), $profile, $shape, $outline, (float)($data["length"] ?? 0), (float)($data["ascent"] ?? 0), ...array_map('floatval', $bbox), $status];
             if (!empty($data["id"])) {
                 $own = $db_helper->execSql("SELECT id FROM Tours WHERE id = ? AND user_id = ?", [(int)$data["id"], $user["id"]], $request)[1];
                 if (!count($own))                       return [1, "Das ist nicht deine Tour"];
-                $db_helper->execSql("UPDATE Tours SET name=?, description=?, profile=?, shape=?, length=?, ascent=?, west=?, south=?, east=?, north=?, status=?, updated=CURRENT_TIMESTAMP WHERE id=?", [...$vals, (int)$data["id"]], $request);
+                $db_helper->execSql("UPDATE Tours SET name=?, description=?, profile=?, shape=?, outline=?, length=?, ascent=?, west=?, south=?, east=?, north=?, status=?, updated=CURRENT_TIMESTAMP WHERE id=?", [...$vals, (int)$data["id"]], $request);
                 return [0, ["id" => (int)$data["id"], "status" => $status]];
             }
-            $db_helper->execSql("INSERT INTO Tours (name, description, profile, shape, length, ascent, west, south, east, north, status, user_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [...$vals, $user["id"]], $request);
+            $db_helper->execSql("INSERT INTO Tours (name, description, profile, shape, outline, length, ascent, west, south, east, north, status, user_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", [...$vals, $user["id"]], $request);
             $id = $db_helper->lastId();
             log_event("tour_neu", null, "$status $profile");
             return [0, ["id" => $id, "status" => $status]];
 
         case 'mine':
             $user = need_user();
-            return $db_helper->execSql("SELECT id, name, status, LENGTH(shape) + 200 AS size FROM Tours WHERE user_id = ? ORDER BY time DESC", [$user["id"]], $request);
+            return $db_helper->execSql("SELECT id, name, status, LENGTH(shape) + COALESCE(LENGTH(outline), 0) + 200 AS size FROM Tours WHERE user_id = ? ORDER BY time DESC", [$user["id"]], $request);
 
         case 'delete':
             $user = need_user();

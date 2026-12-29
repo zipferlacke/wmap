@@ -321,12 +321,12 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
       val slot = args.slot
       work(invoke, slot) { t ->
         val out = JSArray()
-        fun walk(id: String, prefix: String, depth: Int) {
+        fun walk(id: String, prefix: String) {
             for ((name, c) in children(t, id)) {
                 if (name.startsWith(".")) continue
                 val path = prefix + name
                 if (c.dir) {
-                    if (depth < 5) walk(c.id, "$path/", depth + 1)
+                    walk(c.id, "$path/")
                 } else if (args.all || name.endsWith(".gpx", true) || name.endsWith(".fit", true) || name.endsWith(".json", true) || name.endsWith(".geojson", true) || name.endsWith(".js", true) || name.endsWith(".mjs", true)) {
                     ids["$slot\u0000$path"] = c.id
                     out.put(JSObject().put("path", path).put("modified", c.modified))
@@ -334,7 +334,7 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
             }
         }
         forget(slot)
-        walk(DocumentsContract.getTreeDocumentId(t), "", 0)
+        walk(DocumentsContract.getTreeDocumentId(t), "")
         invoke.resolve(JSObject().put("files", out))
       }
     }

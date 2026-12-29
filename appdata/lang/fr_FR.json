@@ -117,7 +117,8 @@
         "nov": "novembre",
         "dec": "décembre"
       }
-    }
+    },
+    "show_more": "Afficher plus ({n})"
   },
   "settings": {
     "look": {
@@ -824,7 +825,6 @@
         "rect": "Fais glisser les coins du rectangle pour l'ajuster.",
         "free": "Touche la carte pour placer des points – un toucher près d'un bord y insère le point. Les points se déplacent en les faisant glisser ; un toucher les sélectionne, un double toucher les supprime."
       },
-      "too_big": "Trop grande – choisis une zone plus petite ou « Aperçu ».",
       "calculating": "{count} tuiles – calcul de la taille …",
       "estimate": "<strong>env. {size}</strong> · {tiles} tuiles",
       "tight": "Il ne reste que {size} de libre – ça ne suffira sans doute pas.",
@@ -871,7 +871,6 @@
       },
       "error": {
         "browser": "Les cartes hors ligne ne fonctionnent pas dans ce navigateur",
-        "too_big": "La zone est trop grande",
         "map_not_loaded": "La carte n'est pas encore chargée",
         "storage_full": "Le stockage est plein – choisis une zone plus petite ou seulement l'aperçu"
       }
@@ -1231,7 +1230,7 @@
         "menu": "entrée dans le menu de la carte (icônes : Material Symbols)",
         "info": "court message en bas ; fenêtre avec <code>title</code>, <code>text</code> et un tableau <code>rows</code>",
         "position": "position ; WMap demande d'abord à l'utilisateur",
-        "storage": "petit stockage réservé à cette fonction, jusqu'à 1 Mo",
+        "storage": "petit stockage réservé à cette fonction, jusqu'à 10 Mo",
         "tours": "parcours enregistrés ou planifiés ; <code>getTour(id)</code> avec tous les points",
         "edit": "les modifier ; <code>deleteTour</code> demande à l'utilisateur",
         "open": "ouvrir un parcours dans WMap ; avis quand les parcours changent"
@@ -1588,7 +1587,6 @@
         "large": "Le fichier dépasse 30 Mo",
         "maintenance": "Le cloud est en maintenance",
         "too_many": "Trop de requêtes, attends une minute",
-        "too_many_folders": "Le dossier contient plus de 400 sous-dossiers. Prends-en un réservé à WMap.",
         "status": "Le cloud répond par une erreur ({status})",
         "answer": "Aucun cloud WebDAV ne répond à cette adresse",
         "share": "WMap n’a pas pu créer le lien de partage dans ton cloud. Les liens y sont peut-être désactivés"
@@ -4198,6 +4196,12 @@
       "pedal": "Cadence de pédalage",
       "step": "Cadence de pas",
       "other": "Cadence"
+    },
+    "full": {
+      "title": "Stockage plein",
+      "text": "Il n'y a plus de place pour les parcours sur cet appareil. WMap doit-il supprimer ces parcours, les plus anciens ? C'est irréversible. Si tu les gardes, le nouveau parcours ne sera pas enregistré tant qu'il n'y a pas de place.",
+      "keep": "Garder",
+      "delete": "Supprimer ({n})"
     }
   },
   "backup": {
@@ -4274,7 +4278,10 @@
     "route": {
       "shared_point": "Point partagé"
     },
-    "button": "Partager"
+    "button": "Partager",
+    "long": {
+      "note": "Dans le lien long, le tracé est simplifié. Le lien court contient tous les points."
+    }
   },
   "places": {
     "kinds": {
@@ -5807,7 +5814,8 @@
     "reading": "Reconnaissance des plats …",
     "reading_hint": "Jusqu’à une minute la première fois. La carte est déjà visible sous « Original ».",
     "recognized": "Lu par reconnaissance de texte : les noms et ingrédients peuvent contenir des erreurs, certains plats peuvent manquer – seul l’original fait foi.",
-    "zoom": "Toucher pour agrandir"
+    "zoom": "Toucher pour agrandir",
+    "read_rest": "Lire toutes les pages ({n} restantes)"
   },
   "photos": {
     "nearby": "Photos à proximité",
@@ -5943,9 +5951,9 @@
       "type": "Le type « {type} » n'existe pas",
       "layer": "La carte n'accepte pas ce calque",
       "layer_id": "Le calque a besoin d'une id en lettres et chiffres",
-      "too_many": "20 calques au maximum",
+      "too_many": "100 calques au maximum",
       "point": "center doit être [longitude, latitude]",
-      "storage": "Le stockage de l'extension est plein (1 Mo)",
+      "storage": "Le stockage de l'extension est plein (10 Mo)",
       "name": "Le nom manque",
       "only_recorded": "Cela ne marche qu'avec les parcours enregistrés",
       "unknown": "« {what} » n'existe pas"
@@ -5966,7 +5974,6 @@
     "edit": "Modifier",
     "rename": "Nom et description",
     "empty": "Aucun point pour l'instant.",
-    "more": "et {n} autres sur la carte",
     "unnamed": "Sans nom",
     "live": "Vient de {host}, toujours à jour.",
     "keep": "Garder",

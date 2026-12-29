@@ -12,7 +12,7 @@
  *   toGeoJson / toKml      Datei
  * Lesen: GeoJSON, KML/KMZ (Google My Maps, Google Earth), CSV mit Spalten für Breite und Länge.
  *
- * Was von außen kommt, geht durch styled(): Farben nur #rrggbb, Symbole nur a–z, Text gekürzt. Angezeigt wird es
+ * Was von außen kommt, geht durch styled(): Farben nur #rrggbb, Symbole nur a–z, Text ohne Steuerzeichen. Angezeigt wird es
  * überall mit esc().
  */
 import { layers, newLayer, bboxOf } from '../map/layers.js';
@@ -27,7 +27,7 @@ export const MAP_COLORS = ['#e8590c', '#e03131', '#c2255c', '#7048e8', '#1a73e8'
 export const MAP_ICONS = ['location_on', 'storefront', 'checkroom', 'toys', 'menu_book', 'chair', 'restaurant', 'local_cafe', 'local_bar', 'wc', 'local_parking', 'info',
   'flag', 'star', 'home', 'groups', 'music_note', 'child_care', 'medical_services', 'science', 'water_drop', 'landscape', 'forest', 'photo_camera', 'warning', 'bolt'];
 const MAX_TEXT = 5e8;   // längeren Text kann ein Browser nicht als Ganzes lesen
-const text = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
+const text = (v) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim();
 const hex = (v) => { const s = String(v ?? '').trim().toLowerCase(); return /^#[0-9a-f]{6}$/.test(s) ? s : /^#[0-9a-f]{3}$/.test(s) ? `#${[...s.slice(1)].map((c) => c + c).join('')}` : ''; };
 const icon = (v) => (/^[a-z][a-z0-9_]{1,39}$/.test(v ?? '') ? v : '');
 
@@ -41,9 +41,9 @@ const first = (p, keys) => keys.find((k) => p[k] !== undefined && p[k] !== null 
 /** Eigenschaften in die gemeinsame Form bringen; auch simplestyle (GitHub, geojson.io: marker-color, title …) */
 function styled(f) {
   const p = f.properties ?? {}, n = first(p, NAMES), d = first(p, TEXTS), u = LINKS.find((k) => web(p[k]));
-  const rest = Object.fromEntries(Object.entries(p).filter(([k, v]) => k !== n && k !== d && k !== u && k !== 'url_text' && !LOOKS.includes(k) && v !== null && v !== '' && typeof v !== 'object').slice(0, 60)
-    .map(([k, v]) => [k.slice(0, 60), typeof v === 'string' ? text(v, 1000) : v]));
-  return { type: 'Feature', geometry: f.geometry, properties: { ...rest, name: text(n && p[n], 120), text: text(d && p[d], 2000), url: u ? web(p[u]) : '', ...(u && p.url_text ? { url_text: text(p.url_text, 40) } : {}),
+  const rest = Object.fromEntries(Object.entries(p).filter(([k, v]) => k !== n && k !== d && k !== u && k !== 'url_text' && !LOOKS.includes(k) && v !== null && v !== '' && typeof v !== 'object')
+    .map(([k, v]) => [k, typeof v === 'string' ? text(v) : v]));
+  return { type: 'Feature', geometry: f.geometry, properties: { ...rest, name: text(n && p[n]), text: text(d && p[d]), url: u ? web(p[u]) : '', ...(u && p.url_text ? { url_text: text(p.url_text) } : {}),
     icon: icon(p.icon) || icon(p['marker-symbol']) || 'location_on', color: hex(p.color) || hex(p['marker-color']) || hex(p.stroke) || hex(p.fill) || MAP_COLORS[0] } };
 }
 /** Was außer Name, Text und Aussehen noch dabei ist */
@@ -53,7 +53,7 @@ export const extraProps = (p) => Object.fromEntries(Object.entries(p).filter(([k
 export function cleanOverlay(o) {
   const tiles = String(o?.tiles ?? '').trim();
   if (!/^https:\/\/[^\s"'<>]{8,1500}$/.test(tiles) || !(/\{z\}/.test(tiles) && /\{x\}/.test(tiles) && /\{-?y\}/.test(tiles)) && !tiles.includes('{bbox-epsg-3857}')) return null;
-  return { tiles, attribution: text(o.attribution, 200).replace(/[<>]/g, '') };
+  return { tiles, attribution: text(o.attribution).replace(/[<>]/g, '') };
 }
 
 /** FeatureCollection → Ebene */
@@ -65,11 +65,11 @@ export function mapLayer(fc, { name, note = '', source = { kind: 'own' }, overla
     const parts = g?.type === 'GeometryCollection' ? g.geometries : g?.type?.startsWith('Multi') ? g.coordinates.map((c) => ({ type: g.type.slice(5), coordinates: c })) : [g];
     for (const geometry of parts) if (['Point', 'LineString', 'Polygon'].includes(geometry?.type)) simple.push(styled({ geometry, properties: f.properties }));
   }
-  const under = cleanOverlay(overlay), title = text(name, 120) || t('own_map.default_name');
+  const under = cleanOverlay(overlay), title = text(name) || t('own_map.default_name');
   const l = !simple.length && under ? { ...emptyMap(title), source } : newLayer({ type: 'FeatureCollection', features: simple }, { name: title, source });
-  return { ...l, styled: true, note: text(note, 500), ...(under ? { overlay: under } : {}), ...(typeof colorBy === 'string' ? { colorBy: colorBy.slice(0, 60) } : {}) };
+  return { ...l, styled: true, note: text(note), ...(under ? { overlay: under } : {}), ...(typeof colorBy === 'string' ? { colorBy } : {}) };
 }
-export const emptyMap = (name, note = '') => ({ id: `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, name, note: text(note, 500), source: { kind: 'own' }, created: Date.now(),
+export const emptyMap = (name, note = '') => ({ id: `l${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, name, note: text(note), source: { kind: 'own' }, created: Date.now(),
   data: { type: 'FeatureCollection', features: [] }, color: MAP_COLORS[0], colorBy: null, onMain: true, visible: true, count: 0, bbox: null, styled: true });
 export function touchMap(l) {
   l.count = l.data.features.length;

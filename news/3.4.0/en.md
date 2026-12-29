@@ -86,6 +86,12 @@ You get the code at the very bottom of “Extensions”. If you build with MapLi
 
 The new “3D buildings” switch under “Layers” makes the map completely flat, on the satellite image too.
 
+### Many limits removed
+
+Your own maps, offline areas and planned tours can now be as large as you like.
+
+WMap shows large GeoJSON files completely, planned tours keep every point, and the short link of a recording contains the exact route. Long result lists continue with “Show more”. In folders and in your cloud, WMap also finds files in deep subfolders; for a folder on the device this needs the new app.
+
 ## Fixes
 
 - **Fix 1:** Changing the folder first fetched everything from the old one before you could choose a new one. With the new app the folder’s path is shown too.
@@ -93,3 +99,4 @@ The new “3D buildings” switch under “Layers” makes the map completely fl
 - **Fix 3:** Places in a category and bus lines often failed to load because the servers were busy. There is now another server and a cache.
 - **Fix 4:** If a single file in the folder was missing during sync, everything stopped. It is now skipped, and the page names it.
 - **Fix 5:** In the view of a recorded tour, its right edge was hidden under the map buttons on phones. There is now room for them.
+- **Fix 6:** When storage was full, WMap deleted the oldest recorded tours without asking. It now asks first.

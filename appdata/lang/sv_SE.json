@@ -117,7 +117,8 @@
         "nov": "november",
         "dec": "december"
       }
-    }
+    },
+    "show_more": "Visa fler ({n})"
   },
   "settings": {
     "look": {
@@ -824,7 +825,6 @@
         "rect": "Dra i rektangelns hörn för att justera den.",
         "free": "Tryck på kartan för att sätta punkter – ett tryck nära en kant sätter in punkten där. Punkter går att dra; tryck markerar, dubbeltryck raderar."
       },
-      "too_big": "För stort – välj ett mindre område eller ”Översikt”.",
       "calculating": "{count} rutor – beräknar storlek …",
       "estimate": "<strong>ca {size}</strong> · {tiles} rutor",
       "tight": "Bara {size} är ledigt – det räcker nog inte.",
@@ -871,7 +871,6 @@
       },
       "error": {
         "browser": "Offlinekartor fungerar inte i den här webbläsaren",
-        "too_big": "Området är för stort",
         "map_not_loaded": "Kartan är inte laddad ännu",
         "storage_full": "Lagringsutrymmet är fullt – välj ett mindre område eller bara översikt"
       }
@@ -1231,7 +1230,7 @@
         "menu": "post i kartans meny (ikoner: Material Symbols)",
         "info": "kort meddelande längst ned; dialog med <code>title</code>, <code>text</code> och tabell <code>rows</code>",
         "position": "position; WMap frågar användaren först",
-        "storage": "litet minne bara för den här funktionen, upp till 1 MB",
+        "storage": "litet minne bara för den här funktionen, upp till 10 MB",
         "tours": "inspelade eller planerade turer; <code>getTour(id)</code> med alla punkter",
         "edit": "ändra dem; <code>deleteTour</code> frågar användaren",
         "open": "öppna en tur i WMap; besked när turer ändras"
@@ -1588,7 +1587,6 @@
         "large": "Filen är större än 30 MB",
         "maintenance": "Molnet underhålls just nu",
         "too_many": "För många förfrågningar, vänta en minut",
-        "too_many_folders": "Mappen har fler än 400 undermappar. Använd en bara för WMap.",
         "status": "Molnet svarar med ett fel ({status})",
         "answer": "Inget WebDAV-moln svarar på den här adressen",
         "share": "WMap kunde inte skapa delningslänken i ditt moln. Länkar kanske är avstängda där"
@@ -4169,6 +4167,12 @@
       "pedal": "Trampfrekvens",
       "step": "Stegfrekvens",
       "other": "Frekvens"
+    },
+    "full": {
+      "title": "Lagringsutrymmet är fullt",
+      "text": "Det finns ingen plats kvar för turer på den här enheten. Ska WMap ta bort de här äldsta turerna? Det går inte att ångra. Behåller du dem sparas inte den nya turen förrän det finns plats igen.",
+      "keep": "Behåll",
+      "delete": "Ta bort ({n})"
     }
   },
   "backup": {
@@ -4245,7 +4249,10 @@
     "route": {
       "shared_point": "Delad punkt"
     },
-    "button": "Dela"
+    "button": "Dela",
+    "long": {
+      "note": "I den långa länken är sträckan förenklad. Den korta länken innehåller alla punkter."
+    }
   },
   "places": {
     "kinds": {
@@ -5707,7 +5714,8 @@
     "reading": "Rätterna känns igen …",
     "reading_hint": "Upp till en minut första gången. Du kan redan se menyn under ”Original”.",
     "recognized": "Läst med textigenkänning: namn och ingredienser kan innehålla fel och enstaka rätter kan saknas – originalet gäller.",
-    "zoom": "Tryck för att förstora"
+    "zoom": "Tryck för att förstora",
+    "read_rest": "Läs alla sidor ({n} återstår)"
   },
   "photos": {
     "nearby": "Foton från omgivningen",
@@ -5843,9 +5851,9 @@
       "type": "Typen ”{type}” finns inte",
       "layer": "Kartan godtar inte det här lagret",
       "layer_id": "Lagret behöver ett id av bokstäver och siffror",
-      "too_many": "Högst 20 lager",
+      "too_many": "Högst 100 lager",
       "point": "center måste vara [longitud, latitud]",
-      "storage": "Tilläggets minne är fullt (1 MB)",
+      "storage": "Tilläggets minne är fullt (10 MB)",
       "name": "Namnet saknas",
       "only_recorded": "Det går bara med inspelade turer",
       "unknown": "”{what}” finns inte"
@@ -5866,7 +5874,6 @@
     "edit": "Ändra",
     "rename": "Namn och beskrivning",
     "empty": "Inga punkter ännu.",
-    "more": "och {n} till på kartan",
     "unnamed": "Utan namn",
     "live": "Kommer från {host} och är alltid aktuell.",
     "keep": "Behåll",

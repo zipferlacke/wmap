@@ -161,6 +161,7 @@ class RecordUi {
       this.#toast(t('record.toast.saved', { name: saved.name }), { action: { label: t('record.toast.view'), run: () => { location.href = `./wege.html?id=${encodeURIComponent(saved.id)}`; } } });
     } catch (err) {
       this.#toast(t('record.toast.save_failed', { reason: err.message }));
+      if (recorder.active && recorder.kind === 'rec') this.show();
     }
   }
 

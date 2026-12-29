@@ -18,7 +18,7 @@ import { hashOf } from './box.js';
 import { forget } from './api.js';
 
 const DAY = 24 * 3600e3;
-const MAX_CODE = 2e6;
+const MAX_CODE = 10e6;   // EXTENSION_MAX in bEnd/fetch_lib.php
 
 /** Eingetippte Adresse → Adresse der Beschreibungsdatei oder des Codes; null: keine brauchbare */
 export function sourceUrl(typed) {

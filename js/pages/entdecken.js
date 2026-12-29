@@ -463,12 +463,11 @@ async function takeKnown(route, button) {
     button.innerHTML = `<span class="msr spin">progress_activity</span> ${t('entdecken.known.opening')}`;
     try {
       const { line } = await originalRoute(route.id, kind);
-      const coords = line.length > 1500 ? simplifyTo(line, 1500) : line;
       const length = cumulative(line).at(-1);
       const e = await effort(line, kind).catch(() => null);
       tour = tours.save({
         id: `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, known: route.id, name: route.name,
-        description: [route.network, route.ref].filter(Boolean).join(' · '), profile: KINDS[kind].profile, points: simplifyTo(line, 20), shape: shapeOf(coords), fixed: true,
+        description: [route.network, route.ref].filter(Boolean).join(' · '), profile: KINDS[kind].profile, points: simplifyTo(line, 20), shape: shapeOf(line), fixed: true,
         stats: { length, time: e?.time ?? 0, ascent: e?.ascent ?? 0, descent: e?.descent ?? 0 },
       });
     } catch (err) { toast(t('entdecken.known.load_failed', { error: err.message })); return; } finally { button.disabled = false; button.innerHTML = html; }
@@ -497,7 +496,7 @@ async function showAndere() {
   page.open();
   const b = map.getBounds();
   try {
-    andereList = await api(['tours', 'list'], { bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] });
+    andereList = await api(['tours', 'list'], { bbox: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], outline: true });
   } catch (err) {
     $('.known-status', content).textContent = err.message;
     return;

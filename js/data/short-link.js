@@ -26,7 +26,7 @@ const PAGE = { weg: ['wege.html', 'weg'], tour: ['tour.html', 't'] };
 const MINE = 'wmap.shared';
 export const myShares = {
   all: () => local.get(MINE, []) ?? [],
-  add: (s) => local.set(MINE, [s, ...myShares.all().filter((x) => x.id !== s.id)].slice(0, 200)),
+  add: (s) => local.set(MINE, [s, ...myShares.all().filter((x) => x.id !== s.id)]),
   patch: (id, more) => local.set(MINE, myShares.all().map((x) => (x.id === id ? { ...x, ...more } : x))),
   forget: (id) => local.set(MINE, myShares.all().filter((x) => x.id !== id)),
   info: (s) => api(['share', 'mine'], { id: s.id, owner: s.owner }),

@@ -96,7 +96,7 @@ function row(x) {
 
 /** Zahlen vom Server, je Link einzeln: Jeder hat sein eigenes Recht */
 async function numbers() {
-  await Promise.all(items.filter((x) => x.info && !isOver(x)).slice(0, 60).map(async (x) => {
+  await Promise.all(items.filter((x) => x.info && !isOver(x)).map(async (x) => {
     try {
       const i = await x.info();
       Object.assign(x, { views: sum(i.views), expires: i.expires, size: i.size, ...(i.renew === undefined ? {} : { renew: i.renew }) });

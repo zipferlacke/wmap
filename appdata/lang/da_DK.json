@@ -117,7 +117,8 @@
         "nov": "november",
         "dec": "december"
       }
-    }
+    },
+    "show_more": "Vis flere ({n})"
   },
   "settings": {
     "look": {
@@ -824,7 +825,6 @@
         "rect": "Træk i rektanglets hjørner for at tilpasse det.",
         "free": "Tryk på kortet for at sætte punkter – et tryk tæt på en kant sætter punktet ind dér. Punkter kan trækkes; et tryk markerer, dobbelttryk sletter."
       },
-      "too_big": "For stort – vælg et mindre område eller „Oversigt“.",
       "calculating": "{count} felter – størrelsen beregnes …",
       "estimate": "<strong>ca. {size}</strong> · {tiles} felter",
       "tight": "Der er kun {size} ledigt – det rækker nok ikke.",
@@ -871,7 +871,6 @@
       },
       "error": {
         "browser": "Offlinekort fungerer ikke i denne browser",
-        "too_big": "Området er for stort",
         "map_not_loaded": "Kortet er ikke indlæst endnu",
         "storage_full": "Lageret er fuldt – vælg et mindre område eller kun oversigt"
       }
@@ -1231,7 +1230,7 @@
         "menu": "punkt i kortets menu (ikoner: Material Symbols)",
         "info": "kort besked nederst; dialog med <code>title</code>, <code>text</code> og tabel <code>rows</code>",
         "position": "position; WMap spørger brugeren først",
-        "storage": "lille lager kun til denne funktion, op til 1 MB",
+        "storage": "lille lager kun til denne funktion, op til 10 MB",
         "tours": "optagede eller planlagte ture; <code>getTour(id)</code> med alle punkter",
         "edit": "ændre dem; <code>deleteTour</code> spørger brugeren",
         "open": "åbne en tur i WMap; besked, når ture ændres"
@@ -1588,7 +1587,6 @@
         "large": "Filen er større end 30 MB",
         "maintenance": "Clouden er under vedligeholdelse",
         "too_many": "For mange forespørgsler, vent et minut",
-        "too_many_folders": "Mappen har mere end 400 undermapper. Brug en kun til WMap.",
         "status": "Clouden svarer med en fejl ({status})",
         "answer": "Der svarer ingen WebDAV-cloud på denne adresse",
         "share": "WMap kunne ikke oprette delingslinket i din cloud. Måske er links slået fra der"
@@ -4167,6 +4165,12 @@
       "pedal": "Pedalfrekvens",
       "step": "Skridtfrekvens",
       "other": "Frekvens"
+    },
+    "full": {
+      "title": "Lageret er fuldt",
+      "text": "Der er ikke mere plads til ture på denne enhed. Skal WMap slette disse ældste ture? Det kan ikke fortrydes. Beholder du dem, gemmes den nye tur ikke, før der er plads igen.",
+      "keep": "Behold",
+      "delete": "Slet ({n})"
     }
   },
   "backup": {
@@ -4243,7 +4247,10 @@
     "route": {
       "shared_point": "Delt punkt"
     },
-    "button": "Del"
+    "button": "Del",
+    "long": {
+      "note": "I det lange link er ruten forenklet. Det korte link indeholder alle punkter."
+    }
   },
   "places": {
     "kinds": {
@@ -5731,7 +5738,8 @@
     "reading": "Retterne genkendes …",
     "reading_hint": "Op til et minut første gang. Du kan allerede se menukortet under „Original“.",
     "recognized": "Læst med tekstgenkendelse: navne og ingredienser kan indeholde fejl, og enkelte retter kan mangle – originalen gælder.",
-    "zoom": "Tryk for at forstørre"
+    "zoom": "Tryk for at forstørre",
+    "read_rest": "Læs alle sider ({n} mangler)"
   },
   "photos": {
     "nearby": "Fotos fra området",
@@ -5867,9 +5875,9 @@
       "type": "Typen „{type}“ findes ikke",
       "layer": "Kortet accepterer ikke dette lag",
       "layer_id": "Laget skal have en id af bogstaver og tal",
-      "too_many": "Højst 20 lag",
+      "too_many": "Højst 100 lag",
       "point": "center skal være [længde, bredde]",
-      "storage": "Udvidelsens lager er fuldt (1 MB)",
+      "storage": "Udvidelsens lager er fuldt (10 MB)",
       "name": "Navnet mangler",
       "only_recorded": "Det går kun med optagede ture",
       "unknown": "„{what}“ findes ikke"
@@ -5890,7 +5898,6 @@
     "edit": "Rediger",
     "rename": "Navn og beskrivelse",
     "empty": "Ingen punkter endnu.",
-    "more": "og {n} mere på kortet",
     "unnamed": "Uden navn",
     "live": "Kommer fra {host} og er altid opdateret.",
     "keep": "Behold",

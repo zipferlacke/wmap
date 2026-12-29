@@ -86,6 +86,12 @@ Koden hittar du längst ned under ”Tillägg”. Bygger du själv med MapLibre 
 
 Den nya knappen ”3D-byggnader” under ”Lager” gör kartan helt platt, även på satellitbilden.
 
+### Många gränser borta
+
+Egna kartor, offlineområden och planerade turer får nu vara så stora du vill.
+
+WMap visar stora GeoJSON-filer i sin helhet, planerade turer behåller varje punkt och den korta länken till en inspelning innehåller den exakta sträckan. Långa träfflistor fortsätter med ”Visa fler”. I mappar och i ditt moln hittar WMap även filer i djupa undermappar; för en mapp på enheten krävs den nya appen.
+
 ## Rättningar
 
 - **Fix 1:** När man bytte mapp hämtades först allt från den gamla innan man kunde välja en ny. Med den nya appen visas även mappens sökväg.
@@ -93,3 +99,4 @@ Den nya knappen ”3D-byggnader” under ”Lager” gör kartan helt platt, äv
 - **Fix 3:** Platser i en kategori och busslinjer gick ofta inte att ladda eftersom servrarna var överbelastade. Nu finns ytterligare en server och en cache.
 - **Fix 4:** Saknades en enda fil i mappen vid synkroniseringen avbröts allt. Nu hoppas den över, och sidan nämner den.
 - **Fix 5:** I vyn för en inspelad tur låg dess högra kant under kartans knappar på telefonen. Nu finns det plats för dem.
+- **Fix 6:** När lagringsutrymmet var fullt tog WMap bort de äldsta inspelade turerna utan att fråga. Nu frågar det först.

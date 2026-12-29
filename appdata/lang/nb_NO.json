@@ -117,7 +117,8 @@
         "nov": "november",
         "dec": "desember"
       }
-    }
+    },
+    "show_more": "Vis flere ({n})"
   },
   "settings": {
     "look": {
@@ -827,7 +828,6 @@
         "rect": "Dra i hjørnene på rektangelet for å justere det.",
         "free": "Trykk på kartet for å sette punkter – et trykk nær en kant setter inn punktet der. Punkter kan dras; trykk markerer, dobbelttrykk sletter."
       },
-      "too_big": "For stort – velg et mindre område eller «Oversikt».",
       "calculating": "{count} ruter – beregner størrelse …",
       "estimate": "<strong>ca. {size}</strong> · {tiles} ruter",
       "tight": "Bare {size} er ledig – det rekker nok ikke.",
@@ -874,7 +874,6 @@
       },
       "error": {
         "browser": "Frakoblede kart fungerer ikke i denne nettleseren",
-        "too_big": "Området er for stort",
         "map_not_loaded": "Kartet er ikke lastet ennå",
         "storage_full": "Lagringsplassen er full – velg et mindre område eller bare oversikt"
       }
@@ -1234,7 +1233,7 @@
         "menu": "oppføring i kartmenyen (symboler: Material Symbols)",
         "info": "kort melding nederst; dialog med <code>title</code>, <code>text</code> og tabell <code>rows</code>",
         "position": "posisjon; WMap spør brukeren først",
-        "storage": "lite lager bare for denne funksjonen, opptil 1 MB",
+        "storage": "lite lager bare for denne funksjonen, opptil 10 MB",
         "tours": "registrerte eller planlagte turer; <code>getTour(id)</code> med alle punkter",
         "edit": "endre dem; <code>deleteTour</code> spør brukeren",
         "open": "åpne en tur i WMap; beskjed når turer endres"
@@ -1591,7 +1590,6 @@
         "large": "Filen er større enn 30 MB",
         "maintenance": "Skyen er under vedlikehold",
         "too_many": "For mange forespørsler, vent et minutt",
-        "too_many_folders": "Mappen har mer enn 400 undermapper. Bruk en bare for WMap.",
         "status": "Skyen svarer med en feil ({status})",
         "answer": "Ingen WebDAV-sky svarer på denne adressen",
         "share": "WMap kunne ikke opprette delingslenken i skyen din. Kanskje lenker er slått av der"
@@ -4169,6 +4167,12 @@
       "pedal": "Trinnfrekvens",
       "step": "Skrittfrekvens",
       "other": "Frekvens"
+    },
+    "full": {
+      "title": "Lagringen er full",
+      "text": "Det er ikke mer plass til turer på denne enheten. Skal WMap slette disse eldste turene? Det kan ikke angres. Beholder du dem, lagres ikke den nye turen før det er plass igjen.",
+      "keep": "Behold",
+      "delete": "Slett ({n})"
     }
   },
   "backup": {
@@ -4245,7 +4249,10 @@
     "route": {
       "shared_point": "Delt punkt"
     },
-    "button": "Del"
+    "button": "Del",
+    "long": {
+      "note": "I den lange lenken er ruten forenklet. Den korte lenken inneholder alle punkter."
+    }
   },
   "places": {
     "kinds": {
@@ -5678,7 +5685,8 @@
     "reading": "Rettene gjenkjennes …",
     "reading_hint": "Opptil ett minutt første gang. Du kan allerede se menyen under «Original».",
     "recognized": "Lest med tekstgjenkjenning: navn og ingredienser kan ha feil, og enkelte retter kan mangle – originalen gjelder.",
-    "zoom": "Trykk for å forstørre"
+    "zoom": "Trykk for å forstørre",
+    "read_rest": "Les alle sider ({n} mangler)"
   },
   "photos": {
     "nearby": "Bilder fra området",
@@ -5814,9 +5822,9 @@
       "type": "Typen «{type}» finnes ikke",
       "layer": "Kartet godtar ikke dette laget",
       "layer_id": "Laget trenger en id av bokstaver og tall",
-      "too_many": "Høyst 20 lag",
+      "too_many": "Høyst 100 lag",
       "point": "center må være [lengde, bredde]",
-      "storage": "Lageret til utvidelsen er fullt (1 MB)",
+      "storage": "Lageret til utvidelsen er fullt (10 MB)",
       "name": "Navnet mangler",
       "only_recorded": "Det går bare med registrerte turer",
       "unknown": "«{what}» finnes ikke"
@@ -5837,7 +5845,6 @@
     "edit": "Rediger",
     "rename": "Navn og beskrivelse",
     "empty": "Ingen punkter ennå.",
-    "more": "og {n} til på kartet",
     "unnamed": "Uten navn",
     "live": "Kommer fra {host} og er alltid oppdatert.",
     "keep": "Behold",
