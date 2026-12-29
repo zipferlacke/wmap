@@ -3,8 +3,9 @@ WMap ist eine Karte für unterwegs: Orte suchen, Routen planen, navigieren, Tour
 Karte
 • Klare Karte mit deutschen Namen, hell oder dunkel nach Gerät
 • 3D-Gelände und Gebäude, Höhen bis auf den Meter, ganz herausgezoomt die Erde als Globus
-• Satellit: Luftbilder für große Teile Deutschlands, weltweit Sentinel-2. Gebäude in 3D, mit Luftbild auf dem Dach
+• Satellit: scharfe Luftbilder in Deutschland und 14 weiteren Ländern, sonst Satellitenbild
 • Wander-, Rad- und Mountainbike-Wege von Waymarked Trails, Relief, Ampeln
+• Eigene Karten mit Punkten anlegen und als Link oder QR-Code teilen
 
 Suchen und Route
 • Adressen, Orte und Kategorien wie Café, Tankstelle oder Spielplatz, im Ausschnitt oder entlang der Route
@@ -12,11 +13,11 @@ Suchen und Route
 • Lesezeichen mit eigenen Namen und Listen, Zuhause und Arbeit stehen in der Suche ganz oben
 • Erreichbar: wie weit Sie in 5 bis 60 Minuten kommen und was es dort gibt
 
-Nur Deutschland:
-• Bus & Bahn: Route, Abfahrten (Fahrplan, wo möglich Echtzeit), Fahrtverlauf, Linie suchen
-• Ladesäulen mit Belegung „x von y frei“
-• Verkehrslage: Baustellen, Sperrungen, Meldungen
-• Spritpreise an Tankstellen
+Unterwegs (je nach Land):
+• Bus & Bahn: Route, Abfahrten (wo möglich Echtzeit), Fahrtverlauf, Linie suchen
+• Ladesäulen, in Deutschland mit Belegung „x von y frei“
+• Baustellen und Sperrungen
+• Spritpreise in mehreren Ländern
 
 Navigation
 • Sprachansagen zum richtigen Zeitpunkt, Fahrspuren, Tempolimit und Ankunftszeit
@@ -28,14 +29,12 @@ Android Auto
 • Karte, Suche und Navigation auf dem Bildschirm im Auto, Ansagen über die Lautsprecher
 • Ihre fürs Auto geplanten Touren, Lesezeichen und letzten Ziele, dazu Parkplätze, Tankstellen und Ladesäulen in der Nähe
 • Am Handy geplant, im Auto gefahren: Ort, Route oder Tour mit einem Tipp ans Auto senden
-• Auch ohne Route: Tempo, Tempolimit und Straßenname
 
 Touren
 • Tour planen für Wandern, Spazieren, Rennrad, Tourenrad, Gravel, Mountainbike oder Auto, auf Wunsch in Tagesetappen
 • Bekannte Wege übernehmen und neu planen, dabei liegt das Original im Hintergrund
 • Wege aufzeichnen mit Zeit, Strecke, Tempo und Höhenmetern, dazu Jahresübersicht – auch bei ausgeschaltetem Bildschirm
 • Auswerten: Diagramme für Höhe, Tempo, Puls, Frequenz und Leistung, Runden mit schnellster und langsamster
-• Trainings vergleichen und Fortschritte sehen
 • Trainings mit Route aus Health Connect übernehmen, etwa von der Uhr
 • GPX- und FIT-Dateien öffnen, als GPX oder FIT speichern, Touren per Link teilen oder veröffentlichen
 
@@ -46,11 +45,11 @@ Offline
 Karten-Gebiete laden Sie vorab aufs Gerät, die Größe steht vorher da. Die Seite „Offline“ zeigt alles, was ohne Netz verfügbar ist: Gebiete, Touren und die Karten der Navigation.
 
 Ihre Daten
-Touren und Aufzeichnungen liegen auf Ihrem Gerät. Wenn Sie möchten, verbinden Sie einen Ordner, etwa Nextcloud, Dropbox oder Proton Drive. Dort liegt jede Tour als GPX-Datei, die jede andere App lesen kann, und alle Ihre Geräte gleichen sich darüber ab. Ein Konto brauchen Sie nur zum Veröffentlichen und für Plugins. Angemeldet wird mit Ihrem OpenStreetMap-Konto, ein eigenes Passwort gibt es nicht.
+Touren und Aufzeichnungen liegen auf Ihrem Gerät. Wenn Sie möchten, verbinden Sie einen Ordner oder Ihre Cloud, etwa Nextcloud, Dropbox oder Proton Drive. Dort liegt jede Tour als GPX-Datei, die jede andere App lesen kann, und alle Ihre Geräte gleichen sich darüber ab. Ein Konto brauchen Sie nur zum Veröffentlichen und zum Anbieten von Erweiterungen. Angemeldet wird mit Ihrem OpenStreetMap-Konto, ein eigenes Passwort gibt es nicht.
 
 Mitmachen
 Fehlende Öffnungszeiten oder neue Orte tragen Sie direkt in OpenStreetMap ein. Unterwegs fragt WMap kurz nach, etwa „Gibt es die Bäckerei noch?“ – ein Tipp genügt. Das hilft allen.
 
 WMap gibt es auch im Browser unter app.wuefl.de/wmap sowie für Linux, Windows und macOS.
 
-Hinweis: WMap ist ein privates Projekt. Es vertritt keine Behörde und hat keine Verbindung zu staatlichen Stellen. Die Daten stammen aus offenen Quellen: Kartendaten von OpenStreetMap (openstreetmap.org), Verkehrsmeldungen von der Autobahn GmbH des Bundes (verkehr.autobahn.de), Fahrpläne über NVBW, RMV und EFA-BW (efa-bw.de).
+Hinweis: WMap ist ein privates Projekt. Es vertritt keine Behörde und hat keine Verbindung zu staatlichen Stellen. Die Daten stammen aus offenen Quellen: Kartendaten von OpenStreetMap (openstreetmap.org), Verkehrsmeldungen von der Autobahn GmbH des Bundes (verkehr.autobahn.de), Fahrpläne über NVBW, RMV, EFA-BW (efa-bw.de) und Transitous.
