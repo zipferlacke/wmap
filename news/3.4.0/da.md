@@ -1,0 +1,94 @@
+# WMap 3.4.0
+
+Denne version rydder op i „Mine ture“, viser skarpe luftfotos i 14 lande mere og lader dig lave og dele dine egne kort. Dertil kommer temaer, en direkte vej til din cloud og udvidelser, du selv kan bygge.
+
+## Nyheder
+
+### Ryddeligere oversigt over ture
+
+Øverst i „Mine ture“ er der nu kun søgning, filter og „+“. Optagede ture er sorteret efter år og måned.
+
+I filteret ligger sortering, type, tag, periode og det, kortet viser. Under „+“ ligger optagelse, planlægning og import. De tre prikker ved hver tur skjuler den på kortet, omdøber, deler eller sletter den.
+
+![Ryddeligere oversigt over ture](touren.webp)
+
+### Luftfotos i 14 flere lande
+
+Når du zoomer ind, viser »Satellit« nu også skarpe officielle luftfotos i 14 lande uden for Tyskland.
+
+Det er Belgien, Frankrig, Luxembourg, Nederlandene, Polen, Portugal, Schweiz, Spanien, Tjekkiet, USA og Østrig, uden fjerne områder som oversøiske territorier eller Alaska. Dertil kommer Sydafrika, i Canada Ontario, Québec, New Brunswick og Saskatchewan, i Australien New South Wales, Queensland og Tasmanien samt Réunion og Mayotte. Det høje nord i Ontario og Québec er ikke med. Alle andre steder, og når du zoomer ud, ser du satellitbilledet som før.
+
+### Satellitbillede efter år
+
+Under »Lag« vælger du året for »Satellit«, fra 2016 til 2025. »Skarpeste« viser som før luftfotos, hvor de findes.
+
+Satellitbilledet under »Skarpeste« har nu en anden kilde og kan se lidt anderledes ud. Et bestemt år viser kun satellitbilledet med cirka 10 meter pr. pixel; 2017 findes ikke.
+
+### Del dine egne kort
+
+Lav et kort med dine egne punkter, for eksempel til et loppemarked, og del det som link eller QR-kode.
+
+Hvert punkt har titel, beskrivelse, farve, et af over 3000 symboler og, hvis du vil, en knap med link. Du finder det under „Lag“ og „Udvidelser“. Kortet ligger i selve linket eller kommer fra din cloud, GitHub eller din hjemmeside og er så altid opdateret. Står serveren hjemme hos dig, kan du skjule dens adresse. Det, andre deler med dig, ligger under „Udvidelser“. Delte optagelser af en tur er nu kun til visning. Kort fra Google My Maps, KML, CSV og GeoJSON kan åbnes.
+
+![Del dine egne kort](teilen.webp)
+
+### Alt, hvad du deler, på én side
+
+„Delt af mig“ viser alle kort, ture og optagelser, som andre ser via et link fra dig, og hvor ofte de åbnes.
+
+Du finder siden i oversigten. Dér står også, hvor længe et link gælder, og hvor meget plads det bruger hos WMap. Med de tre prikker stopper du delingen. Listen viser det, du har delt fra denne enhed. Ældre korte links er ikke med.
+
+![Alt, hvad du deler, på én side](geteilt.webp)
+
+### Temaer til appen
+
+Under „Udvidelser“ › „Temaer“ vælger du et andet udseende eller laver dit eget, hver for sig til lys og mørk.
+
+Farver, hjørner, afstande, skrifttype og rutens farve kan indstilles. Giv dit tema videre som link eller fil, eller tilbyd det i kataloget.
+
+![Temaer til appen](themes.webp)
+
+### Cloud uden omvej
+
+Med den nye app synkroniserer WMap direkte med din cloud, også hvis den kun kan nås hjemme.
+
+Dine loginoplysninger og ture går så ikke længere via WMap-serveren. I browseren er den stadig nødvendig, men intet gemmes der. Dine egne kort ligger nu også i din synkronisering, i mappen „Karten“.
+
+### Skipister og jernbaner
+
+Under „Lag“ kan du nu vise skipister, løjper, skiture og kælkebaner samt jernbaner med en farve for hver type.
+
+Tog, smalspor, metro og letbane kan skelnes, tunneler er stiplede.
+
+### Hent udsnit af kortet
+
+Den synlige del af kortet fås nu som ZIP: som billede, med højdedata eller begge dele, plus koordinater og licenser.
+
+Du finder det nederst under »Lag«. En ramme viser, hvad der hentes. Vælg kort eller satellit, sæt flueben ved lag, også dine egne, og indstil nøjagtighed og format. Højderne er en GeoTIFF i meter. I »lage.json« står hjørnerne i grader, UTM og MGRS, så programmer som QGIS placerer alt rigtigt. Før du henter, ser du, hvordan du må bruge dataene. Jo større udsnit, desto grovere billede.
+
+![Hent udsnit af kortet](ausschnitt.webp)
+
+### Udvidelser, hjemmelavede og sikre
+
+Plugins hedder nu udvidelser: Byg dine egne, hent dem fra GitHub, og erstat endda faner i Mine ture.
+
+Hver af dem kører afskærmet. Før du aktiverer den, viser WMap, hvad den må. Den, der ser dine ture, har ikke internet. Ældre udvidelser med egen kode skal tilpasses. Du behøver ikke offentliggøre dem: Læg dem i en mappe på enheden eller i din cloud, så har alle, der forbinder den, de samme.
+
+![Udvidelser, hjemmelavede og sikre](erweiterungen.webp)
+
+### WMap på din hjemmeside
+
+Vis et kort på din hjemmeside med søgning og rute til dig.
+
+Koden finder du nederst under „Udvidelser“. Bygger du selv med MapLibre, får du der også kort, satellit, 3D-bygninger og relief til dit eget kort.
+
+### Slå 3D-bygninger fra
+
+Den nye kontakt »3D-bygninger« under »Lag« gør kortet helt fladt, også på satellitbilledet.
+
+## Fejlrettelser
+
+- **Fix 1:** Når man skiftede mappe, blev alt først hentet fra den gamle, før man kunne vælge en ny. Med den nye app vises mappens sti også.
+- **Fix 2:** Kom der en tur til under synkroniseringen, hoppede listen, og år blev foldet ud eller ind.
+- **Fix 3:** Steder i en kategori og buslinjer kunne ofte ikke hentes, fordi serverne var overbelastede. Der er nu endnu en server og et mellemlager.
+- **Fix 4:** Manglede en enkelt fil i mappen under synkroniseringen, stoppede det hele. Nu springes den over, og siden nævner den.

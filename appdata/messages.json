@@ -9,6 +9,30 @@
     "messages": [],
     "changelog": [
         {
+            "version": "3.4.0",
+            "date": "2026-12-27",
+            "appVersion": "2.3.1",
+            "news": true,
+            "changes": [
+                "Übersicht der Touren aufgeräumt: Unter „Meine Touren“ stehen oben nur noch Suche, Filter und „+“. Aufgezeichnete Touren sind nach Jahren und Monaten sortiert.",
+                "Luftbilder in 14 weiteren Ländern: Beim Heranzoomen zeigt „Satellit“ jetzt auch in 14 Ländern außerhalb Deutschlands scharfe amtliche Luftbilder.",
+                "Satellitenbild nach Jahr: Unter „Ebenen“ wählst du bei „Satellit“ das Jahr, von 2016 bis 2025. „Am schärfsten“ zeigt wie bisher Luftbilder, wo es sie gibt.",
+                "Eigene Karten teilen: Lege eine Karte mit eigenen Punkten an, zum Beispiel für den Dorfflohmarkt, und teile sie als Link oder QR-Code.",
+                "Alles, was du teilst, auf einer Seite: „Von mir geteilt“ zeigt alle Karten, Touren und Aufzeichnungen, die andere über einen Link von dir sehen, und wie oft sie geöffnet werden.",
+                "Themes für die App: Unter „Erweiterungen“ › „Themes“ wählst du ein anderes Aussehen oder baust dein eigenes, getrennt für hell und dunkel.",
+                "Cloud ohne Umweg: Mit der neuen App gleicht WMap direkt mit deiner Cloud ab, auch wenn sie nur zu Hause erreichbar ist.",
+                "Skipisten und Bahnstrecken: Unter „Ebenen“ blendest du jetzt Skipisten mit Loipen, Skitouren und Rodelbahnen ein, außerdem Bahnstrecken mit einer Farbe je Art.",
+                "Ausschnitt herunterladen: Den sichtbaren Teil der Karte gibt es jetzt als ZIP: als Bild, mit Höhendaten oder beides, dazu Koordinaten und Lizenzen.",
+                "Erweiterungen, selbst gebaut und sicher: Aus Plugins werden Erweiterungen: Du kannst eigene bauen, von GitHub laden und sogar Reiter in „Meine Touren“ ersetzen.",
+                "WMap auf deiner Webseite: Zeig auf deiner Webseite eine Karte mit Suche und Route zu dir, zum Beispiel für die Anfahrt.",
+                "3D-Gebäude ausschalten: Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flach, auch auf dem Satellitenbild.",
+                "Fix 1: „Ordner ändern“ holte erst alles aus dem alten Ordner, bevor man einen neuen wählen konnte. Mit der neuen App steht auch der Pfad des Ordners dabei.",
+                "Fix 2: Kam beim Abgleich eine Tour dazu, sprang die Liste und Jahre klappten auf oder zu.",
+                "Fix 3: Orte einer Kategorie und Buslinien ließen sich oft nicht laden, weil die Server ausgelastet waren. Es gibt jetzt einen weiteren Server und einen Zwischenspeicher.",
+                "Fix 4: Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie."
+            ]
+        },
+        {
             "version": "3.3.0",
             "date": "2026-12-27",
             "appVersion": "2.3.1",

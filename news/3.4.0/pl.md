@@ -1,0 +1,94 @@
+# WMap 3.4.0
+
+Ta wersja porządkuje „Moje trasy”, pokazuje ostre zdjęcia lotnicze w 14 kolejnych krajach i pozwala tworzyć i udostępniać własne mapy. Do tego motywy, bezpośrednie połączenie z twoją chmurą i rozszerzenia, które zbudujesz samodzielnie.
+
+## Nowości
+
+### Przejrzystsza lista tras
+
+U góry „Moich tras” są teraz tylko wyszukiwanie, filtr i „+”. Nagrane trasy są ułożone według lat i miesięcy.
+
+W filtrze są sortowanie, rodzaj, tag, okres i to, co widać na mapie. Pod „+” są nagrywanie, planowanie i import. Trzy kropki przy każdej trasie ukrywają ją na mapie, zmieniają nazwę, udostępniają lub usuwają.
+
+![Przejrzystsza lista tras](touren.webp)
+
+### Zdjęcia lotnicze w 14 kolejnych krajach
+
+Po przybliżeniu „Satelita” pokazuje teraz ostre urzędowe zdjęcia lotnicze także w 14 krajach poza Niemcami.
+
+Są to Austria, Belgia, Czechy, Francja, Hiszpania, Holandia, Luksemburg, Polska, Portugalia, Szwajcaria i USA, bez odległych obszarów, takich jak terytoria zamorskie czy Alaska. Do tego dochodzą RPA, w Kanadzie Ontario, Quebec, Nowy Brunszwik i Saskatchewan, w Australii Nowa Południowa Walia, Queensland i Tasmania oraz Reunion i Majotta. Daleka północ Ontario i Quebecu nie jest objęta. Wszędzie indziej i po oddaleniu widzisz jak dotąd zdjęcie satelitarne.
+
+### Zdjęcie satelitarne według roku
+
+W „Warstwy” wybierasz rok dla „Satelita”, od 2016 do 2025. „Najostrzejsze” pokazuje jak dotąd zdjęcia lotnicze tam, gdzie są.
+
+Zdjęcie satelitarne w „Najostrzejsze” ma teraz inne źródło i może wyglądać nieco inaczej. Konkretny rok pokazuje tylko zdjęcie satelitarne, około 10 metrów na piksel; roku 2017 nie ma.
+
+### Udostępnianie własnych map
+
+Utwórz mapę z własnymi punktami, na przykład na pchli targ, i udostępnij ją jako link lub kod QR.
+
+Każdy punkt ma tytuł, opis, kolor, jeden z ponad 3000 symboli i opcjonalnie przycisk z linkiem. Znajdziesz to w „Warstwach” i „Rozszerzeniach”. Mapa mieści się w samym linku albo pochodzi z twojej chmury, GitHuba lub twojej strony i jest wtedy zawsze aktualna. Jeśli serwer stoi u ciebie w domu, możesz ukryć jego adres. To, co udostępniają ci inni, znajdziesz w „Rozszerzeniach”. Udostępnione nagrania tras można teraz tylko oglądać. Można otwierać mapy z Google My Maps, KML, CSV i GeoJSON.
+
+![Udostępnianie własnych map](teilen.webp)
+
+### Wszystko, co udostępniasz, na jednej stronie
+
+„Udostępnione przeze mnie” pokazuje mapy, trasy i nagrania, które inni widzą przez twój link, oraz jak często są otwierane.
+
+Stronę znajdziesz w przeglądzie. Widać tam też, jak długo link jest ważny i ile miejsca zajmuje w WMap. Trzy kropki pozwalają zakończyć udostępnianie. Lista zawiera to, co udostępniono z tego urządzenia. Starszych krótkich linków na niej nie ma.
+
+![Wszystko, co udostępniasz, na jednej stronie](geteilt.webp)
+
+### Motywy aplikacji
+
+W „Rozszerzenia” › „Motywy” wybierzesz inny wygląd lub stworzysz własny, osobno dla trybu jasnego i ciemnego.
+
+Można ustawić kolory, narożniki, odstępy, czcionkę i kolor trasy. Własny motyw przekażesz jako link lub plik albo udostępnisz w katalogu.
+
+![Motywy aplikacji](themes.webp)
+
+### Chmura bez pośrednika
+
+W nowej aplikacji WMap synchronizuje się bezpośrednio z twoją chmurą, nawet jeśli jest dostępna tylko w domu.
+
+Dane logowania i trasy nie przechodzą już wtedy przez serwer WMap. W przeglądarce nadal jest potrzebny, ale nic się tam nie zapisuje. Twoje mapy też są teraz w synchronizacji, w folderze „Karten”.
+
+### Trasy narciarskie i linie kolejowe
+
+W „Warstwach” włączysz teraz trasy zjazdowe, biegowe, skiturowe i saneczkowe oraz linie kolejowe z osobnym kolorem dla każdego rodzaju.
+
+Kolej, wąskotorówka, metro i tramwaj są od siebie odróżnione, tunele są przerywane.
+
+### Pobieranie wycinka mapy
+
+Widoczna część mapy jest teraz dostępna jako ZIP: jako obraz, z danymi wysokości lub jedno i drugie, ze współrzędnymi i licencjami.
+
+Znajdziesz to na samym dole w „Warstwy”. Ramka pokazuje, co zostanie pobrane. Wybierz mapę lub satelitę, zaznacz warstwy, także własne, i ustaw dokładność oraz format. Wysokości to GeoTIFF w metrach. W „lage.json” są narożniki w stopniach, UTM i MGRS, dzięki czemu programy takie jak QGIS umieszczają wszystko poprawnie. Przed pobraniem widzisz, jak możesz używać danych. Im większy wycinek, tym mniej dokładny obraz.
+
+![Pobieranie wycinka mapy](ausschnitt.webp)
+
+### Rozszerzenia, własne i bezpieczne
+
+Wtyczki to teraz rozszerzenia: twórz własne, wczytuj je z GitHuba, a nawet zastępuj karty w Moich trasach.
+
+Każde działa w izolacji. Przed włączeniem WMap pokazuje, co mu wolno. To, które widzi twoje trasy, nie ma internetu. Starsze rozszerzenia z własnym kodem trzeba dostosować. Nie musisz ich publikować: umieść je w folderze na urządzeniu lub w swojej chmurze, a każdy, kto go połączy, będzie miał te same.
+
+![Rozszerzenia, własne i bezpieczne](erweiterungen.webp)
+
+### WMap na twojej stronie
+
+Pokaż na swojej stronie mapę z wyszukiwaniem i trasą do ciebie.
+
+Kod znajdziesz na samym dole „Rozszerzeń”. Jeśli budujesz sam z MapLibre, dostaniesz tam też mapę, satelitę, budynki 3D i rzeźbę terenu do własnej mapy.
+
+### Wyłączanie budynków 3D
+
+Nowy przełącznik „Budynki 3D” w „Warstwy” sprawia, że mapa jest całkiem płaska, także na zdjęciu satelitarnym.
+
+## Poprawki
+
+- **Fix 1:** Zmiana folderu najpierw pobierała wszystko ze starego, zanim można było wybrać nowy. W nowej aplikacji widać też ścieżkę folderu.
+- **Fix 2:** Gdy podczas synchronizacji dochodziła trasa, lista przeskakiwała, a lata rozwijały się lub zwijały.
+- **Fix 3:** Miejsca z kategorii i linie autobusowe często się nie wczytywały, bo serwery były przeciążone. Doszedł kolejny serwer i pamięć podręczna.
+- **Fix 4:** Gdy podczas synchronizacji brakowało jednego pliku w folderze, wszystko się przerywało. Teraz jest pomijany, a strona podaje jego nazwę.

@@ -47,7 +47,7 @@
 // Prüfsumme über diese Datei und alles, was sie einbindet (appdata/version.py). Sie muss sich hier ändern, sobald sich
 // etwas davon ändert: Ist nur eine eingebundene Datei neu, startet Chromium den neuen Service Worker nicht
 // („ServiceWorker cannot be started“)
-// Stand: 4bb473d043
+// Stand: 4805af8450
 import './js/sw/sync.js';
 
 const APP_PREFIX = 'wmap-app-';

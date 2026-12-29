@@ -1,0 +1,94 @@
+# WMap 3.4.0
+
+This version tidies up “My tours”, shows sharp aerial images in 14 more countries and lets you create and share your own maps. It also brings themes, a direct route to your cloud and extensions you can build yourself.
+
+## What’s new
+
+### Tidier list of tours
+
+“My tours” now only has search, filter and “+” at the top. Recorded tours are sorted by year and month.
+
+The filter holds sorting, type, tag, period and what is shown on the map. “+” holds recording, planning and importing. The three dots on each tour hide it on the map, rename, share or delete it.
+
+![Tidier list of tours](touren.webp)
+
+### Aerial photos in 14 more countries
+
+When you zoom in, “Satellite” now also shows sharp official aerial photos in 14 countries outside Germany.
+
+These are Austria, Belgium, Czechia, France, Luxembourg, the Netherlands, Poland, Portugal, Spain, Switzerland and the USA, each without distant areas such as overseas territories or Alaska. South Africa is included too, along with Ontario, Québec, New Brunswick and Saskatchewan in Canada, New South Wales, Queensland and Tasmania in Australia, and Réunion and Mayotte. The far north of Ontario and Québec is not covered. Everywhere else, and when zoomed out, you see the satellite image as before.
+
+### Satellite image by year
+
+Under “Layers” you choose the year for “Satellite”, from 2016 to 2025. “Sharpest” shows aerial photos where available, as before.
+
+The satellite image under “Sharpest” now has a different source and may look slightly different. A specific year shows only the satellite image at about 10 metres per pixel; 2017 is not available.
+
+### Share your own maps
+
+Create a map with your own points, for example for a village flea market, and share it as a link or QR code.
+
+Each point has a title, description, colour, one of more than 3000 icons and, if you like, a button with a link. You find it under “Layers” and “Extensions”. The map is contained in the link itself or comes from your cloud, GitHub or your website and then always stays up to date. If the server is in your home, you can hide its address. What others share with you is under “Extensions” › “Own”. Shared recordings of a tour are now view only. Maps from Google My Maps, KML, CSV and GeoJSON can be opened.
+
+![Share your own maps](teilen.webp)
+
+### Everything you share on one page
+
+“Shared by me” shows all maps, tours and recordings others can see through a link from you, and how often they are opened.
+
+You find the page in the overview. It also says how long a link is still valid and how much space it takes at WMap. Use the three dots to stop sharing. It lists what you shared from this device. Older short links are not included.
+
+![Everything you share on one page](geteilt.webp)
+
+### Themes for the app
+
+Under “Extensions” › “Themes” you can pick another look or build your own, separately for light and dark.
+
+You can set colours, corners, spacing, font and the colour of the route. Pass on your own theme as a link or file, or offer it in the catalogue.
+
+![Themes for the app](themes.webp)
+
+### Cloud without a detour
+
+With the new app, WMap syncs directly with your cloud, even if it can only be reached at home.
+
+Your login and tours then no longer pass through the WMap server. The browser still needs it, but nothing is stored there. Your own maps are now part of your sync too, in the folder “Karten”.
+
+### Ski slopes and railway lines
+
+Under “Layers” you can now show ski slopes with cross-country trails, ski tours and sledging runs, plus railway lines with a colour per type.
+
+Rail, narrow gauge, metro and tram are easy to tell apart, tunnels are dashed.
+
+### Download a map section
+
+The visible part of the map is now available as a ZIP: as an image, with elevation data or both, plus coordinates and licences.
+
+You find it at the very bottom of “Layers”. A frame shows what will be downloaded. Choose map or satellite, tick layers, including your own, and set detail and format. Elevation comes as a GeoTIFF in metres. “lage.json” holds the corners in degrees, UTM and MGRS, so programs such as QGIS place everything correctly. Before downloading you see how you may use the data. The larger the section, the coarser the image.
+
+![Download a map section](ausschnitt.webp)
+
+### Extensions, home-made and safe
+
+Plugins are now extensions: build your own, load them from GitHub and even replace tabs in My tours.
+
+Each one runs in isolation. Before you activate it, WMap shows what it may do. Whatever can see your tours cannot use the internet. Older extensions with their own code need to be adapted. You don't have to publish them: put them in a folder on your device or in your cloud, and everyone who connects it has the same ones.
+
+![Extensions, home-made and safe](erweiterungen.webp)
+
+### WMap on your website
+
+Show a map on your website with search and directions to you.
+
+You get the code at the very bottom of “Extensions”. If you build with MapLibre yourself, you also find map, satellite, 3D buildings and relief for your own map there.
+
+### Switch off 3D buildings
+
+The new “3D buildings” switch under “Layers” makes the map completely flat, on the satellite image too.
+
+## Fixes
+
+- **Fix 1:** Changing the folder first fetched everything from the old one before you could choose a new one. With the new app the folder’s path is shown too.
+- **Fix 2:** When a tour was added during syncing, the list jumped and years opened or closed.
+- **Fix 3:** Places in a category and bus lines often failed to load because the servers were busy. There is now another server and a cache.
+- **Fix 4:** If a single file in the folder was missing during sync, everything stopped. It is now skipped, and the page names it.

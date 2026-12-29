@@ -1,0 +1,94 @@
+# WMap 3.4.0
+
+Diese Version räumt „Meine Touren“ auf, zeigt in 14 weiteren Ländern scharfe Luftbilder und lässt dich eigene Karten anlegen und teilen. Dazu kommen Themes, ein direkter Weg zu deiner Cloud und Erweiterungen, die du selbst bauen kannst.
+
+## Neuerungen
+
+### Übersicht der Touren aufgeräumt
+
+Unter „Meine Touren“ stehen oben nur noch Suche, Filter und „+“. Aufgezeichnete Touren sind nach Jahren und Monaten sortiert.
+
+Hinter dem Filter liegen Sortieren, Art, Tag, Zeitraum und was auf der Karte zu sehen ist. Hinter „+“ liegen Aufzeichnen, Planen und Importieren. Die drei Punkte an jeder Tour blenden sie auf der Karte aus, benennen sie um, teilen oder löschen sie.
+
+![Übersicht der Touren aufgeräumt](touren.webp)
+
+### Luftbilder in 14 weiteren Ländern
+
+Beim Heranzoomen zeigt „Satellit“ jetzt auch in 14 Ländern außerhalb Deutschlands scharfe amtliche Luftbilder.
+
+Das sind Belgien, Frankreich, Luxemburg, die Niederlande, Österreich, Polen, Portugal, die Schweiz, Spanien, Tschechien und die USA, jeweils ohne weit entfernte Gebiete wie Übersee oder Alaska. Dazu kommen Südafrika, in Kanada Ontario, Québec, New Brunswick und Saskatchewan, in Australien New South Wales, Queensland und Tasmanien sowie Réunion und Mayotte. Im hohen Norden von Ontario und Québec fehlen sie. Überall sonst und weiter herausgezoomt siehst du wie bisher das Satellitenbild.
+
+### Satellitenbild nach Jahr
+
+Unter „Ebenen“ wählst du bei „Satellit“ das Jahr, von 2016 bis 2025. „Am schärfsten“ zeigt wie bisher Luftbilder, wo es sie gibt.
+
+Das Satellitenbild bei „Am schärfsten“ hat jetzt eine andere Quelle und kann etwas anders aussehen. Ein bestimmtes Jahr zeigt nur das Satellitenbild mit etwa 10 Metern je Bildpunkt; 2017 gibt es nicht.
+
+### Eigene Karten teilen
+
+Lege eine Karte mit eigenen Punkten an, zum Beispiel für den Dorfflohmarkt, und teile sie als Link oder QR-Code.
+
+Jeder Punkt hat Titel, Beschreibung, Farbe, ein Symbol aus über 3000 und auf Wunsch einen Knopf mit Link. Du findest es unter „Ebenen“ und unter „Erweiterungen“. Die Karte steckt im Link selbst oder kommt aus deiner Cloud, von GitHub oder deiner Webseite und bleibt dann immer aktuell. Steht der Server bei dir zu Hause, verschleierst du seine Adresse. Was andere mit dir teilen, findest du unter „Erweiterungen“ › „Eigene“. Geteilte Aufzeichnungen einer Tour sind jetzt nur noch zum Ansehen. Karten aus Google My Maps, KML, CSV und GeoJSON lassen sich öffnen.
+
+![Eigene Karten teilen](teilen.webp)
+
+### Alles, was du teilst, auf einer Seite
+
+„Von mir geteilt“ zeigt alle Karten, Touren und Aufzeichnungen, die andere über einen Link von dir sehen, und wie oft sie geöffnet werden.
+
+Du findest die Seite in der Übersicht. Dort steht auch, wie lange ein Link noch gilt und wie viel Platz er bei WMap belegt. Einen Link beendest du mit den drei Punkten. Aufgelistet ist, was du von diesem Gerät aus geteilt hast. Ältere kurze Links stehen nicht dabei.
+
+![Alles, was du teilst, auf einer Seite](geteilt.webp)
+
+### Themes für die App
+
+Unter „Erweiterungen“ › „Themes“ wählst du ein anderes Aussehen oder baust dein eigenes, getrennt für hell und dunkel.
+
+Farben, Ecken, Abstände, Schriftart und die Farbe der Route lassen sich einstellen. Ein eigenes Theme gibst du als Link oder Datei weiter oder bietest es im Katalog an.
+
+![Themes für die App](themes.webp)
+
+### Cloud ohne Umweg
+
+Mit der neuen App gleicht WMap direkt mit deiner Cloud ab, auch wenn sie nur zu Hause erreichbar ist.
+
+Deine Zugangsdaten und Touren gehen dann nicht mehr über den WMap-Server. Im Browser geht es nicht ohne ihn, gespeichert wird dort nichts. Eigene Karten liegen jetzt auch in deinem Abgleich, im Ordner „Karten“.
+
+### Skipisten und Bahnstrecken
+
+Unter „Ebenen“ blendest du jetzt Skipisten mit Loipen, Skitouren und Rodelbahnen ein, außerdem Bahnstrecken mit einer Farbe je Art.
+
+Bahn, Schmalspur, U- und Stadtbahn sowie Straßenbahn sind getrennt zu erkennen, Tunnel gestrichelt.
+
+### Ausschnitt herunterladen
+
+Den sichtbaren Teil der Karte gibt es jetzt als ZIP: als Bild, mit Höhendaten oder beides, dazu Koordinaten und Lizenzen.
+
+Du findest es ganz unten unter „Ebenen“. Ein Rahmen zeigt, was geladen wird. Du wählst Karte oder Satellit, hakst Ebenen an, auch eigene, und stellst Genauigkeit und Format ein. Die Höhen sind ein GeoTIFF in Metern. In „lage.json“ stehen die Ecken in Grad, UTM und MGRS, sodass Programme wie QGIS alles richtig einordnen. Vor dem Herunterladen siehst du, wie du die Daten nutzen darfst. Je größer der Ausschnitt, desto gröber wird das Bild.
+
+![Ausschnitt herunterladen](ausschnitt.webp)
+
+### Erweiterungen, selbst gebaut und sicher
+
+Aus Plugins werden Erweiterungen: Du kannst eigene bauen, von GitHub laden und sogar Reiter in „Meine Touren“ ersetzen.
+
+Jede läuft abgeschottet. Vor dem Aktivieren steht da, was sie darf. Wer deine Touren sieht, kommt nicht ins Internet. Du musst sie nicht veröffentlichen: Leg sie in einen Ordner auf dem Gerät oder in deiner Cloud, und alle, die ihn verbinden, haben dieselben. Ältere Erweiterungen mit eigenem Programmcode müssen angepasst werden.
+
+![Erweiterungen, selbst gebaut und sicher](erweiterungen.webp)
+
+### WMap auf deiner Webseite
+
+Zeig auf deiner Webseite eine Karte mit Suche und Route zu dir, zum Beispiel für die Anfahrt.
+
+Den Code dafür gibt es unter „Erweiterungen“, ganz unten. Wer selbst mit MapLibre baut, bekommt dort auch Karte, Satellit, 3D-Gebäude und Relief für die eigene Karte.
+
+### 3D-Gebäude ausschalten
+
+Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flach, auch auf dem Satellitenbild.
+
+## Behobene Fehler
+
+- **Fix 1:** „Ordner ändern“ holte erst alles aus dem alten Ordner, bevor man einen neuen wählen konnte. Mit der neuen App steht auch der Pfad des Ordners dabei.
+- **Fix 2:** Kam beim Abgleich eine Tour dazu, sprang die Liste und Jahre klappten auf oder zu.
+- **Fix 3:** Orte einer Kategorie und Buslinien ließen sich oft nicht laden, weil die Server ausgelastet waren. Es gibt jetzt einen weiteren Server und einen Zwischenspeicher.
+- **Fix 4:** Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie.

@@ -1,0 +1,94 @@
+# WMap 3.4.0
+
+Den här versionen städar upp ”Mina turer”, visar skarpa flygbilder i 14 länder till och låter dig skapa och dela egna kartor. Dessutom kommer teman, en direkt väg till ditt moln och tillägg som du kan bygga själv.
+
+## Nyheter
+
+### Tydligare lista över turer
+
+Överst i ”Mina turer” finns nu bara sök, filter och ”+”. Inspelade turer är sorterade efter år och månad.
+
+I filtret finns sortering, typ, tagg, period och vad kartan visar. Under ”+” finns inspelning, planering och import. De tre prickarna vid varje tur döljer den på kartan, byter namn på, delar eller tar bort den.
+
+![Tydligare lista över turer](touren.webp)
+
+### Flygbilder i 14 länder till
+
+När du zoomar in visar ”Satellit” nu även skarpa officiella flygbilder i 14 länder utanför Tyskland.
+
+Det är Belgien, Frankrike, Luxemburg, Nederländerna, Polen, Portugal, Schweiz, Spanien, Tjeckien, USA och Österrike, utan avlägsna områden som utomeuropeiska territorier eller Alaska. Dessutom Sydafrika, i Kanada Ontario, Québec, New Brunswick och Saskatchewan, i Australien New South Wales, Queensland och Tasmanien samt Réunion och Mayotte. Längst i norr i Ontario och Québec saknas de. Överallt annars, och när du zoomar ut, ser du satellitbilden som förut.
+
+### Satellitbild efter år
+
+Under ”Lager” väljer du året för ”Satellit”, från 2016 till 2025. ”Skarpaste” visar som förut flygbilder där de finns.
+
+Satellitbilden under ”Skarpaste” har nu en annan källa och kan se lite annorlunda ut. Ett visst år visar bara satellitbilden med ungefär 10 meter per pixel; 2017 finns inte.
+
+### Dela egna kartor
+
+Skapa en karta med egna punkter, till exempel för en loppmarknad, och dela den som länk eller QR-kod.
+
+Varje punkt har titel, beskrivning, färg, en av över 3000 symboler och, om du vill, en knapp med länk. Du hittar det under ”Lager” och ”Tillägg”. Kartan ligger i själva länken eller kommer från ditt moln, GitHub eller din webbplats och är då alltid aktuell. Står servern hemma hos dig kan du dölja adressen. Det som andra delar med dig finns under ”Tillägg”. Delade inspelningar av en tur går nu bara att titta på. Kartor från Google My Maps, KML, CSV och GeoJSON går att öppna.
+
+![Dela egna kartor](teilen.webp)
+
+### Allt du delar på en sida
+
+”Delat av mig” visar alla kartor, turer och inspelningar som andra ser via en länk från dig, och hur ofta de öppnas.
+
+Du hittar sidan i översikten. Där står också hur länge en länk gäller och hur mycket plats den tar hos WMap. Med de tre prickarna slutar du dela. Listan visar det du delat från den här enheten. Äldre korta länkar är inte med.
+
+![Allt du delar på en sida](geteilt.webp)
+
+### Teman för appen
+
+Under ”Tillägg” › ”Teman” väljer du ett annat utseende eller bygger ditt eget, var för sig för ljust och mörkt.
+
+Färger, hörn, avstånd, typsnitt och ruttens färg går att ställa in. Dela ditt tema som länk eller fil, eller erbjud det i katalogen.
+
+![Teman för appen](themes.webp)
+
+### Molnet utan omväg
+
+Med den nya appen synkar WMap direkt med ditt moln, även om det bara går att nå hemma.
+
+Dina inloggningsuppgifter och turer går då inte längre via WMap-servern. I webbläsaren behövs den fortfarande, men inget sparas där. Dina egna kartor finns nu också i synken, i mappen ”Karten”.
+
+### Skidbackar och järnvägar
+
+Under ”Lager” kan du nu visa skidbackar, spår, skidturer och pulkabackar samt järnvägar med en färg per typ.
+
+Tåg, smalspår, tunnelbana och spårvagn går att skilja åt, tunnlar är streckade.
+
+### Ladda ner utsnitt av kartan
+
+Den synliga delen av kartan finns nu som ZIP: som bild, med höjddata eller både och, plus koordinater och licenser.
+
+Du hittar det längst ner under ”Lager”. En ram visar vad som laddas ner. Välj karta eller satellit, kryssa i lager, även egna, och ställ in noggrannhet och format. Höjderna är en GeoTIFF i meter. I ”lage.json” står hörnen i grader, UTM och MGRS, så att program som QGIS placerar allt rätt. Innan du laddar ner ser du hur du får använda datan. Ju större utsnitt, desto grövre bild.
+
+![Ladda ner utsnitt av kartan](ausschnitt.webp)
+
+### Tillägg, egna och säkra
+
+Plugins heter nu tillägg: bygg egna, hämta dem från GitHub och ersätt till och med flikar i Mina turer.
+
+Varje tillägg körs isolerat. Innan du aktiverar det visar WMap vad det får göra. Det som ser dina turer har inget internet. Äldre tillägg med egen kod måste anpassas. Du behöver inte publicera dem: lägg dem i en mapp på enheten eller i ditt moln, så har alla som ansluter den samma.
+
+![Tillägg, egna och säkra](erweiterungen.webp)
+
+### WMap på din webbplats
+
+Visa en karta på din webbplats med sökning och rutt till dig.
+
+Koden hittar du längst ned under ”Tillägg”. Bygger du själv med MapLibre får du där också karta, satellit, 3D-byggnader och relief till din egen karta.
+
+### Stäng av 3D-byggnader
+
+Den nya knappen ”3D-byggnader” under ”Lager” gör kartan helt platt, även på satellitbilden.
+
+## Rättningar
+
+- **Fix 1:** När man bytte mapp hämtades först allt från den gamla innan man kunde välja en ny. Med den nya appen visas även mappens sökväg.
+- **Fix 2:** När en tur tillkom under synkningen hoppade listan, och år öppnades eller stängdes.
+- **Fix 3:** Platser i en kategori och busslinjer gick ofta inte att ladda eftersom servrarna var överbelastade. Nu finns ytterligare en server och en cache.
+- **Fix 4:** Saknades en enda fil i mappen vid synkroniseringen avbröts allt. Nu hoppas den över, och sidan nämner den.
