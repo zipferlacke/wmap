@@ -32,6 +32,8 @@ W widoku ulicy domy mają teraz okna, drzwi i witryny. Są narysowane i nie odpo
 
 Dlatego u góry obrazu zawsze jest o tym informacja. Garaże i szopy pozostają bez okien. Nazwy sklepów są napisane nad witryną, a większe drogi mają linię środkową.
 
+Na komputerze możesz też latać: spacja w górę, Shift w dół, można też patrzeć pionowo w dół. Zastępuje to „Lot” w menu. Naciśnij dwa razy W i przytrzymaj, aby poruszać się szybciej. Nie da się już przechodzić przez ściany domów. Widać też płoty i żywopłoty, jeśli są w OpenStreetMap.
+
 ![Widok ulicy z elewacjami](umsehen.webp)
 
 ### Zdjęcia lotnicze w 14 kolejnych krajach

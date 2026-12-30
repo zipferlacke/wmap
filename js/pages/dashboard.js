@@ -50,7 +50,7 @@ async function paintTiles() {
   const ps = tours.all();
   const year = new Date().getFullYear();
   const thisYear = ws.filter((w) => new Date(w.start).getFullYear() === year);
-  // Nur Ansichten – Tour planen, Aufzeichnen, Fliegen und Erreichbarkeit gibt es in Karte bzw. Touren
+  // Nur Ansichten – Tour planen, Aufzeichnen und Erreichbarkeit gibt es in Karte bzw. Touren
   const active = ls.filter((l) => l.onMain && l.visible).length + xs.filter((x) => x.active).length;
   const as = areas.all();
   const qs = contribute.get() ? questions.list().length : 0;

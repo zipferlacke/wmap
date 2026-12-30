@@ -74,7 +74,6 @@
       "main": "Navigation principale",
       "my_tours": "Mes parcours",
       "plan_tour": "Planifier un parcours",
-      "fly": "Survoler",
       "menu": "Menu"
     },
     "weekdays": {
@@ -3008,9 +3007,7 @@
         "space": "Barre d’espace",
         "up": "plus haut",
         "down": "plus bas",
-        "esc": "vue normale – en navigation : retour à ta position",
-        "fly_key": "Voler",
-        "fly": "Menu → Voler : la souris oriente le regard, W vole vers le centre de l’image, Échap termine"
+        "esc": "vue normale – en navigation : retour à ta position"
       }
     },
     "share_location": {
@@ -3070,10 +3067,6 @@
       "text": "La vue 3D télécharge des données de relief et d’altitude. Sur le réseau mobile, cela peut consommer beaucoup de données. L’activer maintenant ?",
       "no": "Rester en 2D",
       "yes": "Activer la 3D"
-    },
-    "fly": {
-      "locked": "<b>Souris</b> regarder autour · <b>W/S</b> avancer/reculer · <b>A/D</b> sur le côté · <b>Espace/Maj</b> monter/descendre · <b>Échap</b> terminer",
-      "free": "Le pointeur près du bord oriente le regard · <b>Clic</b> dans la carte : la souris regarde librement · <b>W/S/A/D</b> voler · <b>Échap</b> terminer"
     }
   },
   "street": {
@@ -3085,7 +3078,7 @@
     "close": "Carte",
     "hint": {
       "touch": "<b>Un doigt</b> pour tourner · <b>pincer</b> pour avancer/reculer · <b>2× toucher</b> pour s'y rendre",
-      "locked": "<b>Souris</b> pour regarder · <b>W/A/S/D</b> pour marcher · <b>Maj</b> pour courir · <b>Échap</b> pour libérer la souris",
+      "locked": "<b>Souris</b> pour regarder · <b>W/A/S/D</b> pour marcher · <b>2× W</b> maintenu : courir · <b>Espace</b>/<b>Maj</b> voler vers le haut/bas · <b>Échap</b> pour libérer la souris",
       "free": "<b>Clic dans l'image</b> : la souris regarde · <b>W/A/S/D</b> pour marcher · <b>Double-clic</b> pour s'y rendre"
     }
   },

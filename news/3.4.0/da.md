@@ -32,6 +32,8 @@ I gadevisningen har husene nu vinduer, døre og butiksruder. De er tegnet og sva
 
 Derfor står der altid en note øverst i billedet. Garager og skure har ingen vinduer. Butikkernes navne står over butiksruden, og større veje har en midterlinje.
 
+På computeren kan du også flyve: mellemrum op, Shift ned, og du kan kigge lige ned. Det erstatter „Flyv“ i menuen. Tryk to gange på W og hold tasten nede for at komme hurtigere frem. Du kan ikke længere gå gennem husmure. Hegn og hække vises nu også, hvis de findes i OpenStreetMap.
+
 ![Gadevisning med facader](umsehen.webp)
 
 ### Luftfotos i 14 flere lande

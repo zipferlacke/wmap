@@ -32,6 +32,8 @@ I gatuvyn har husen nu fönster, dörrar och skyltfönster. De är ritade och st
 
 Därför står det alltid en anmärkning överst i bilden. Garage och skjul har inga fönster. Butikernas namn står ovanför skyltfönstret, och större vägar har en mittlinje.
 
+På datorn kan du också flyga: mellanslag uppåt, Skift nedåt, och du kan titta rakt ner. Det ersätter ”Flyg” i menyn. Tryck två gånger på W och håll kvar för att komma fram snabbare. Det går inte längre att gå genom husväggar. Staket och häckar syns nu också, om de finns i OpenStreetMap.
+
 ![Gatuvy med fasader](umsehen.webp)
 
 ### Flygbilder i 14 länder till

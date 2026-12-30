@@ -74,7 +74,6 @@
       "main": "Huvudnavigering",
       "my_tours": "Mina turer",
       "plan_tour": "Planera tur",
-      "fly": "Flyg",
       "menu": "Meny"
     },
     "weekdays": {
@@ -3008,9 +3007,7 @@
         "space": "Mellanslag",
         "up": "högre",
         "down": "lägre",
-        "esc": "normal vy – i navigeringen: till din egen position",
-        "fly_key": "Flyga",
-        "fly": "Meny → Flyga: musen tittar, W flyger mot bildens mitt, Esc avslutar"
+        "esc": "normal vy – i navigeringen: till din egen position"
       }
     },
     "share_location": {
@@ -3070,10 +3067,6 @@
       "text": "3D-vyn laddar ner terräng- och höjddata. I mobilnätet kan det förbruka märkbart mycket data. Aktivera nu?",
       "no": "Stanna i 2D",
       "yes": "Aktivera 3D"
-    },
-    "fly": {
-      "locked": "<b>Mus</b> titta runt · <b>W/S</b> framåt/bakåt · <b>A/D</b> i sidled · <b>Mellanslag/Shift</b> upp/ner · <b>Esc</b> avsluta",
-      "free": "Pekare mot kanten styr blicken · <b>Klick</b> i kartan: musen tittar fritt · <b>W/S/A/D</b> flyga · <b>Esc</b> avsluta"
     }
   },
   "street": {
@@ -3085,7 +3078,7 @@
     "close": "Karta",
     "hint": {
       "touch": "<b>Ett finger</b> vrida · <b>Zoomgest</b> framåt/bakåt · <b>Tryck 2×</b> gå dit",
-      "locked": "<b>Mus</b> titta runt · <b>W/A/S/D</b> gå · <b>Shift</b> springa · <b>Esc</b> frigör musen",
+      "locked": "<b>Mus</b> titta runt · <b>W/A/S/D</b> gå · <b>2× W</b> och håll: spring · <b>Mellanslag</b>/<b>Shift</b> flyg upp/ned · <b>Esc</b> frigör musen",
       "free": "<b>Klicka i bilden</b>: musen tittar · <b>W/A/S/D</b> gå · <b>Dubbelklick</b> gå dit"
     }
   },

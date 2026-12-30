@@ -268,6 +268,7 @@ export function streetShops(map, { banded = () => true, inside = () => false, on
   /*
    * Was die Kacheln nicht kennen, aus Overpass – je Feld einmal (gemerkt in Cache Storage, 30 Tage):
    *   Mauern   barrier=wall/city_wall/retaining_wall, historic=citywalls – Höhe und Breite aus OSM, sonst üblich
+   *   Zäune, Hecken  barrier=fence/hedge – aus Holz mit Latten (fence_type, material)
    *   Dächer   building=roof/shelter/carport, Unterstände als Fläche (amenity=shelter): Dach auf Pfosten statt Klotz
    *   Bäume    natural=tree, Baumreihen (alle 8 m ein Baum)
    *   Formen   Häuser und Hausteile mit roof:shape oder roof:colour – Satteldach, Walmdach …, Dach- und Hausfarbe
@@ -293,14 +294,14 @@ export function streetShops(map, { banded = () => true, inside = () => false, on
       return v && Date.now() - v.at < KEEP_MS ? v.data : null;
     } catch { return null; }
   }
-  // v3: mit Dachformen und Bildern
-  const storeUrl = (key) => new URL(`__street/v3/${CELL_Z}/${key}.json`, location.href).href;
+  // v4: mit Zäunen und Hecken
+  const storeUrl = (key) => new URL(`__street/v4/${CELL_Z}/${key}.json`, location.href).href;
 
   async function fromOverpass(key) {
     const [x, y] = key.split('/').map(Number), n = 2 ** CELL_Z;
     const lon = (i) => (i / n) * 360 - 180, lat = (j) => Math.atan(Math.sinh(Math.PI * (1 - (2 * j) / n))) / RAD;
     const B = `(${lat(y + 1).toFixed(6)},${lon(x).toFixed(6)},${lat(y).toFixed(6)},${lon(x + 1).toFixed(6)})`;
-    const els = await overpass(`[out:json][timeout:20];(way[barrier~"^(wall|city_wall|retaining_wall)$"]${B};way[historic=citywalls]${B};`
+    const els = await overpass(`[out:json][timeout:20];(way[barrier~"^(wall|city_wall|retaining_wall|fence|hedge)$"]${B};way[historic=citywalls]${B};`
       + `way[building~"^(roof|shelter|carport)$"]${B};way[amenity=shelter]${B};node[natural=tree]${B};way[natural=tree_row]${B};`
       + `way[building]["roof:shape"]${B};way["building:part"]["roof:shape"]${B};way[building]["roof:colour"]${B};`
       + `nwr[name][image]${B};nwr[name][wikimedia_commons]${B};);out geom tags 8000;`,
@@ -323,6 +324,12 @@ export function streetShops(map, { banded = () => true, inside = () => false, on
           shapes.push({ id: e.id, ring, shape: tags['roof:shape'] ?? 'flat', height: tags['roof:height'] ? num(tags['roof:height'], null) : null,
             orientation: tags['roof:orientation'] ?? null, colour: tags['building:colour'] ?? null, roofColour: tags['roof:colour'] ?? null });
         }
+        continue;
+      }
+      if (e.type === 'way' && ['fence', 'hedge'].includes(tags.barrier)) {
+        const hedge = tags.barrier === 'hedge';
+        walls.push({ line: line(e), kind: tags.barrier, height: Math.min(4, num(tags.height, hedge ? 1.6 : 1.2)), width: hedge ? Math.min(3, num(tags.width, 0.8)) : 0.1,
+          wood: /wood|picket|split_rail|slat|pole/.test(`${tags.fence_type} ${tags.material}`) });
         continue;
       }
       const kind = tags.historic === 'citywalls' ? 'city_wall' : tags.barrier;

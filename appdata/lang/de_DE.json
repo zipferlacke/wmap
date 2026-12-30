@@ -74,7 +74,6 @@
       "main": "Hauptnavigation",
       "my_tours": "Meine Touren",
       "plan_tour": "Tour planen",
-      "fly": "Fliegen",
       "menu": "Menü"
     },
     "weekdays": {
@@ -3037,9 +3036,7 @@
         "space": "Leertaste",
         "up": "höher",
         "down": "tiefer",
-        "esc": "normale Ansicht – in der Navigation: zum eigenen Standort",
-        "fly_key": "Fliegen",
-        "fly": "Menü → Fliegen: die Maus schaut, W fliegt zur Bildmitte, Esc beendet"
+        "esc": "normale Ansicht – in der Navigation: zum eigenen Standort"
       }
     },
     "share_location": {
@@ -3099,10 +3096,6 @@
       "text": "Die 3D-Ansicht lädt Gelände- und Höhendaten nach. Im Mobilfunknetz kann das spürbar Datenvolumen kosten. Jetzt aktivieren?",
       "no": "Bei 2D bleiben",
       "yes": "3D aktivieren"
-    },
-    "fly": {
-      "locked": "<b>Maus</b> umsehen · <b>W/S</b> vor/zurück · <b>A/D</b> seitlich · <b>Leertaste/Shift</b> hoch/runter · <b>Esc</b> beenden",
-      "free": "Zeiger zum Rand lenkt den Blick · <b>Klick</b> in die Karte: Maus schaut frei · <b>W/S/A/D</b> fliegen · <b>Esc</b> beenden"
     }
   },
   "street": {
@@ -3114,7 +3107,7 @@
     "close": "Karte",
     "hint": {
       "touch": "<b>Ein Finger</b> drehen · <b>Zoomgeste</b> vor/zurück · <b>2× tippen</b> hingehen",
-      "locked": "<b>Maus</b> umsehen · <b>W/A/S/D</b> gehen · <b>Shift</b> laufen · <b>Esc</b> Maus frei",
+      "locked": "<b>Maus</b> umsehen · <b>W/A/S/D</b> gehen · <b>2× W</b> halten: rennen · <b>Leertaste</b>/<b>Shift</b> hoch/runter fliegen · <b>Esc</b> Maus frei",
       "free": "<b>Klick ins Bild</b>: die Maus schaut · <b>W/A/S/D</b> gehen · <b>Doppelklick</b> hingehen"
     }
   },

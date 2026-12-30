@@ -234,7 +234,7 @@ with Browser(412, 900) as b:
     b.open('index.html?street=9.93512,51.53455,270,82', 4)
     settle()
     p = st()['where']['point']
-    ActionChains(b.d).key_down(Keys.SHIFT).key_down('w').pause(12).key_up('w').key_up(Keys.SHIFT).perform()
+    ActionChains(b.d, duration=0).key_down('w').key_up('w').key_down('w').pause(12).key_up('w').perform()
     time.sleep(.5)
     s10 = st()
     q = s10['where']['point']
@@ -260,7 +260,7 @@ with Browser(412, 900) as b:
     b.open('index.html?street=9.93512,51.53455,355,90', 4)
     settle()
     p = st()['where']['point']
-    ActionChains(b.d).key_down(Keys.SHIFT).key_down('w').pause(30).key_up('w').key_up(Keys.SHIFT).perform()
+    ActionChains(b.d, duration=0).key_down('w').key_up('w').key_down('w').pause(30).key_up('w').perform()
     time.sleep(4)
     q = st()['where']['point']
     # Häuser im Umkreis von 60 m um den neuen Standpunkt sind geladen

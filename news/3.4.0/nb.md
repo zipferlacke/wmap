@@ -32,6 +32,8 @@ I gatevisningen har husene nå vinduer, dører og butikkvinduer. De er tegnet og
 
 Derfor står det alltid en merknad øverst i bildet. Garasjer og skur har ingen vinduer. Navnet på butikker står over butikkvinduet, og større veier har midtlinje.
 
+På datamaskinen kan du også fly: mellomrom opp, Shift ned, og du kan se rett ned. Dette erstatter «Fly» i menyen. Trykk to ganger på W og hold tasten inne for å komme raskere fram. Du kan ikke lenger gå gjennom husvegger. Gjerder og hekker vises nå også, hvis de finnes i OpenStreetMap.
+
 ![Gatevisning med fasader](umsehen.webp)
 
 ### Flybilder i 14 flere land

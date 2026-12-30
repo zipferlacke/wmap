@@ -32,6 +32,8 @@ When looking around, houses now have windows, doors and shop windows. They are d
 
 A note at the top of the view always says so. Garages and sheds stay without windows. Shop names are written above the shop window, and larger roads have a centre line.
 
+On a computer you can also fly: space bar goes up, Shift goes down, and you can look straight down. This replaces “Fly” in the menu. Press W twice and hold it to go faster. You can no longer pass through house walls. Fences and hedges now appear too, where OpenStreetMap has them.
+
 ![Look around with façades](umsehen.webp)
 
 ### Aerial photos in 14 more countries

@@ -74,7 +74,6 @@
       "main": "Hovednavigasjon",
       "my_tours": "Mine turer",
       "plan_tour": "Planlegg tur",
-      "fly": "Fly",
       "menu": "Meny"
     },
     "weekdays": {
@@ -3011,9 +3010,7 @@
         "space": "Mellomrom",
         "up": "høyere",
         "down": "lavere",
-        "esc": "vanlig visning – i navigasjon: til din egen posisjon",
-        "fly_key": "Fly",
-        "fly": "Meny → Fly: musen ser seg rundt, W flyr mot midten av bildet, Esc avslutter"
+        "esc": "vanlig visning – i navigasjon: til din egen posisjon"
       }
     },
     "share_location": {
@@ -3073,10 +3070,6 @@
       "text": "3D-visningen laster ned terreng- og høydedata. I mobilnettet kan det bruke merkbart mye data. Slå på nå?",
       "no": "Bli i 2D",
       "yes": "Slå på 3D"
-    },
-    "fly": {
-      "locked": "<b>Mus</b> se deg rundt · <b>W/S</b> fremover/bakover · <b>A/D</b> sideveis · <b>Mellomrom/Shift</b> opp/ned · <b>Esc</b> avslutt",
-      "free": "Pekeren mot kanten styrer blikket · <b>Klikk</b> i kartet: musen ser fritt · <b>W/S/A/D</b> fly · <b>Esc</b> avslutt"
     }
   },
   "street": {
@@ -3088,7 +3081,7 @@
     "close": "Kart",
     "hint": {
       "touch": "<b>Én finger</b> snu · <b>Zoombevegelse</b> fremover/bakover · <b>Trykk 2×</b> gå dit",
-      "locked": "<b>Mus</b> se deg rundt · <b>W/A/S/D</b> gå · <b>Shift</b> løp · <b>Esc</b> frigjør musen",
+      "locked": "<b>Mus</b> se deg rundt · <b>W/A/S/D</b> gå · <b>2× W</b> og hold: løp · <b>Mellomrom</b>/<b>Shift</b> fly opp/ned · <b>Esc</b> frigjør musen",
       "free": "<b>Klikk i bildet</b>: musen ser seg rundt · <b>W/A/S/D</b> gå · <b>Dobbeltklikk</b> gå dit"
     }
   },

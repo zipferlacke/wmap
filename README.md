@@ -23,7 +23,7 @@ gewollt?“) und als Grundlage für Erklärungen in der App.
 5. [Navigation](#5-navigation)
 6. [Ebenen: Satellit, Wege, Plugins](#6-ebenen-satellit-wege-plugins)
 7. [3D, Gelände und Höhen](#7-3d-gelände-und-höhen)
-8. [Tastatur, Fliegen und Street View](#8-tastatur-fliegen-und-street-view)
+8. [Tastatur und Street View](#8-tastatur-und-street-view)
 9. [Übersicht (Dashboard)](#9-übersicht-dashboard)
 10. [Meine Touren: Geplant, Aufgezeichnet, Bus & Bahn, Orte](#10-meine-touren-geplant-aufgezeichnet-bus--bahn-orte)
 11. [Tour planen](#11-tour-planen)
@@ -48,14 +48,14 @@ gewollt?“) und als Grundlage für Erklärungen in der App.
 
 | Bildschirm | Wozu | Datei |
 |---|---|---|
-| **Karte** | Start. Suchen, Route, Navigation, Aufzeichnen, Fliegen | `index.html` |
+| **Karte** | Start. Suchen, Route, Navigation, Aufzeichnen | `index.html` |
 | **Übersicht** | Kacheln zu allen Ansichten, Gespeichertes, Dank | `dashboard.html` |
 
 Man startet immer mit der Karte.
 
 - **Seiten mit Karte** (Karte, Meine Touren, Entdecken, Tour planen) haben
   oben rechts das **Menü** (neun Punkte): oben die Schnellwege – Übersicht,
-  Karte, Meine Touren, Tour planen, Entdecken, Erweiterungen, Fliegen –, nach einem
+  Karte, Meine Touren, Tour planen, Entdecken, Erweiterungen –, nach einem
   Strich die Einträge der Seite (auf der Karte z. B. Aufzeichnen, Standort
   teilen/anfragen, Tastatur, Einstellungen). Mitmachen steht nicht
   im Menü, sondern in der Übersicht und im Hinweis nach einer Fahrt.
@@ -854,7 +854,7 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 - **Funkloch:** Scheitern Höhenkacheln dreimal, geht das Gelände aus und wird
   nach einer Minute wieder versucht.
 
-## 8. Tastatur, Fliegen und Street View
+## 8. Tastatur und Street View
 
 **Tastatur** (solange kein Eingabefeld den Fokus hat):
 
@@ -870,32 +870,13 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 Das Tempo beginnt **langsam** und wird beim Halten schneller – sanft
 ansteigend bis zum **Sechsfachen nach 2,5 s**.
 
-**Fliegen** (Menü → Fliegen, Übersicht → Fliegen, `?action=fly`):
-
-- Die Karte neigt sich auf mindestens 65° und zoomt auf mindestens 14,5.
-- **Maus und Tasten gleichzeitig** – beides wird in einer Schleife zu einem
-  Bild verrechnet.
-- **Ohne Klick:** Die Bildmitte dreht sich zum Mauszeiger hin – je näher am
-  Rand, desto schneller (bis 70°/s zur Seite, 40°/s nach oben/unten); in der
-  Mitte (12 %) ruht sie.
-- **Nach einem Klick in die Karte** verschwindet der Zeiger (Pointer Lock):
-  Maus nach links/rechts dreht die Blickrichtung, nach oben/unten neigt sie.
-  Der Klick öffnet dabei nichts auf der Karte.
-- **W fliegt genau dorthin:** Schaut man steil nach unten, geht es abwärts
-  (näher heran), schaut man zum Horizont, geradeaus. A/D seitlich,
-  Leertaste/Shift hoch/runter.
-- Ein Hinweis unten zeigt die Tasten; Suchfeld und Knöpfe treten zurück.
-- Q/E drehen, R/F neigen auch im Flug. Das Tempo richtet sich nach der Höhe:
-  weit oben schneller, nah am Boden langsamer.
-- **Esc beendet** das Fliegen (mit gesperrtem Zeiger gibt Esc zuerst die Maus
-  frei – das beendet den Flug ebenfalls).
-
 **Street View** (`js/map/street.js`; dritte Kachel im Ebenen-Menü neben Karte
 und Satellit, Menü → Street View, am Ort „Umsehen“, `?action=street`): als
-Mensch auf der Straße stehen und umhergehen – **nicht in Häuser**: Wer gegen
-ein Haus läuft, bleibt 40 cm davor stehen oder rutscht an der Wand entlang
-(Grundrisse aus dem letzten Bau der Gebäude-Ebene, `inside` in
-`js/map/buildings.js`; Brückenteile und Durchfahrten zählen nicht).
+Mensch auf der Straße stehen, umhergehen und fliegen – **nicht in Häuser**: Wer
+gegen ein Haus läuft oder fliegt, bleibt 60 cm davor stehen oder rutscht an der
+Wand entlang; über dem Dach geht es weiter (Oberkante der gezeichneten Häuser,
+`top` in `js/map/buildings.js`; Brückenteile und Durchfahrten zählen nicht).
+Mauern, Zäune, Hecken und Bäume halten nicht auf.
 
 - Kamera auf **Augenhöhe** (1,7 m über dem Gelände, folgt Hängen weich), Blick
   82°, bis 60° in den Himmel, Blickwinkel 60°. Der **Boden als Modell**
@@ -906,9 +887,15 @@ ein Haus läuft, bleibt 40 cm davor stehen oder rutscht an der Wand entlang
   zweibahnigen Straße) gut halb so breit – sonst deckten sie den Grünstreifen zu. Suche und Knöpfe weg, unten ein Hinweis mit dem Knopf „Karte“.
 - **Rechner:** Ein Klick ins Bild fängt die Maus (Pointer Lock, Punkt in der
   Mitte) – sie dreht den Blick ohne Ziehen, gleichzeitig gehen W/A/S/D
-  (Shift laufen, 1,6 → 6 m/s); Q/E (←/→) drehen, R/F hoch/runter schauen,
+  (1,6 m/s); zweimal W und halten rennt (6 m/s), bis man loslässt. Q/E (←/→)
+  drehen, R/F hoch/runter schauen,
   Mausrad vor/zurück, Doppelklick geht zur Bildmitte. Esc gibt die Maus frei,
   ein zweites Esc beendet.
+- **Fliegen** (nur mit Tastatur): Leertaste hoch, Shift runter, bis 80 m über dem
+  Boden; losgelassen bleibt man auf der Höhe. Vorwärts 15 m/s, mit zweimal W
+  60 m/s, hoch und runter 14 m/s (schnell 28). Der Blick geht in der Luft bis
+  senkrecht nach unten und hebt sich nach dem Landen von selbst. Runter geht es bis zum Boden oder aufs Dach. Ab 12 m Höhe stehen
+  Häuser im Umkreis von 450 m, unter 6 m wieder 250 m.
 - Beschriftungen und Symbole der Karte sind in Street View aus (auch später
   dazukommende wie Ampeln): MapLibre zeichnet sie über alles, auch durch
   Hauswände.
@@ -952,6 +939,7 @@ ein Haus läuft, bleibt 40 cm davor stehen oder rutscht an der Wand entlang
   die Sitzung – so antwortet ein überlasteter Server); nach einem Fehler 60 s
   Ruhe:
   - **Mauern** (`barrier=wall`, Stadtmauer, Stützmauer) mit Höhe aus OSM.
+  - **Zäune** (`barrier=fence`, aus Holz mit Latten) und **Hecken** (`barrier=hedge`).
   - **Dächer auf Pfosten** (`building=roof`, Unterstände) statt Klotz – dort
     kein zweites Häuschen.
   - **Bäume** und Baumreihen (alle 8 m ein Baum); Krone aus `diameter_crown`,
@@ -992,7 +980,7 @@ Zweiter Hauptbildschirm (`dashboard.html`), ohne Karte, mit Navigationsleiste.
   „Offline“, siehe [20](#20-offline-und-datenverbrauch)), Mitmachen,
   **Sicherung & Synchronisation**
   (verbundener Ordner und letzter Abgleich, rot bei einem Fehler),
-  Einstellungen. Tour planen, Aufzeichnen, Fliegen und Erreichbarkeit gibt
+  Einstellungen. Tour planen, Aufzeichnen und Erreichbarkeit gibt
   es in Karte bzw. Touren.
 - **Gespeichert auf diesem Gerät:**
   - Karten für die Navigation: jede vorgeladene Navigation mit Datum, Anzahl

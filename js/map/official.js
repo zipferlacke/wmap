@@ -28,7 +28,7 @@ export const WALL = 0, ROOF = 1, BRIDGE = 2;
 /** Lage (Einheiten bezogen auf ORIGIN) → Mercator 0…1 bzw. Länge/Breite */
 export const toMerc = (x, y) => [(x + ORIGIN.x + WORLD) / (2 * WORLD), (WORLD - y - ORIGIN.y) / (2 * WORLD)];
 export const toLngLat = (x, y) => [((x + ORIGIN.x) / WORLD) * 180, (Math.atan(Math.exp(((y + ORIGIN.y) / WORLD) * Math.PI)) * 360) / Math.PI - 90];
-const fromLngLat = ([lng, lat]) => [(lng / 180) * WORLD - ORIGIN.x, (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) * WORLD - ORIGIN.y];
+export const fromLngLat = ([lng, lat]) => [(lng / 180) * WORLD - ORIGIN.x, (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) * WORLD - ORIGIN.y];
 
 /**
  * Kachel lesen → [{ id, tris: Float32Array (je Dreieck 9 Werte: x, y, z – z in Metern ab 0), kinds: Uint8Array, box }]

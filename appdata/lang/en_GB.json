@@ -74,7 +74,6 @@
       "main": "Main navigation",
       "my_tours": "My tours",
       "plan_tour": "Plan tour",
-      "fly": "Fly",
       "menu": "Menu"
     },
     "weekdays": {
@@ -3008,9 +3007,7 @@
         "space": "Space bar",
         "up": "higher",
         "down": "lower",
-        "esc": "normal view – during navigation: to your own location",
-        "fly_key": "Fly",
-        "fly": "Menu → Fly: the mouse looks, W flies to the centre of the view, Esc ends"
+        "esc": "normal view – during navigation: to your own location"
       }
     },
     "share_location": {
@@ -3070,10 +3067,6 @@
       "text": "The 3D view downloads terrain and elevation data. On a mobile network this can use a noticeable amount of data. Activate now?",
       "no": "Stay in 2D",
       "yes": "Activate 3D"
-    },
-    "fly": {
-      "locked": "<b>Mouse</b> look around · <b>W/S</b> forwards/backwards · <b>A/D</b> sideways · <b>Space/Shift</b> up/down · <b>Esc</b> end",
-      "free": "Pointer to the edge steers the view · <b>Click</b> the map: mouse looks freely · <b>W/S/A/D</b> fly · <b>Esc</b> end"
     }
   },
   "street": {
@@ -3085,7 +3078,7 @@
     "close": "Map",
     "hint": {
       "touch": "<b>One finger</b> turn · <b>Pinch</b> forwards/backwards · <b>Double-tap</b> go there",
-      "locked": "<b>Mouse</b> look around · <b>W/A/S/D</b> walk · <b>Shift</b> run · <b>Esc</b> free the mouse",
+      "locked": "<b>Mouse</b> look around · <b>W/A/S/D</b> walk · <b>2× W</b> and hold: run · <b>Space</b>/<b>Shift</b> fly up/down · <b>Esc</b> free the mouse",
       "free": "<b>Click the image</b>: the mouse looks · <b>W/A/S/D</b> walk · <b>Double-click</b> go there"
     }
   },

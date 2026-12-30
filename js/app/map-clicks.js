@@ -81,7 +81,7 @@ export const street = streetView(map, {
   },
 });
 map.wmapStreet = street;
-addEventListener('wmap:street', (e) => { if (fly.active) fly.stop(); street.start(e.detail ?? null); });
+addEventListener('wmap:street', (e) => { street.start(e.detail ?? null); });
 // Ampeln ab Zoom 15 – nur wo eine steht (map/signals.js)
 mountSignals(map);
 // Geneigt: Orte hinter einem Haus nicht durch die Wand zeigen (map/poi-hide.js)
@@ -92,8 +92,6 @@ mountMyPlaces(map);
 mountPoiAccess(map);
 
 map.on('click', (e) => {
-  // Beim Fliegen sperrt ein Klick nur die Maus (map/keys.js) – nichts öffnen
-  if (fly.active) return;
   // Street View mit gefangener Maus: der Klick fängt nur die Maus
   if (street.active && document.pointerLockElement) return;
   // Bus & Bahn: Abschnitt der Verbindung angetippt → hervorheben, Beschreibung zeigen
@@ -179,7 +177,7 @@ map.on('mouseleave', 'route-main', () => {
   elevation.showAt(null);
 });
 
-export const { fly } = keyboardControl(map, {
+keyboardControl(map, {
   onManual: () => nav.pauseFollow(),
   onEscape: () => { if (!nav.active) return false; nav.resumeFollow(); return true; },
 });

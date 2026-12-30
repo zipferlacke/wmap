@@ -1,20 +1,3 @@
-/* ── Fliegen (keys.js): die Maus schaut, Hinweis unten ─────────────────────── */
-.fly-hud {
-    position: fixed; z-index: 30;
-    left: 50%; bottom: calc(1.25rem + var(--safe-bottom)); translate: -50% 0;
-    display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; justify-content: center;
-    max-width: calc(100vw - 2rem);
-    padding: .55rem 1rem; border-radius: var(--pill);
-    background: rgb(20 24 30 / .78); color: #fff;
-    font-size: var(--fs-200); backdrop-filter: blur(6px);
-    b { font-weight: 700; }
-    .msr { font-size: 1.1rem; }
-}
-body.flying :is(#search, #sheet, .appnav, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-left) {
-    opacity: .25; transition: opacity .3s;
-    &:hover { opacity: 1; }
-}
-
 /* ── Street View (street.js): nur das Bild, unten Hinweis und Knopf „Karte“ (.button aus wuefl-libs) ── */
 .street-hud {
     position: fixed; z-index: 30;
@@ -40,7 +23,7 @@ body.flying :is(#search, #sheet, .appnav, .maplibregl-ctrl-top-right, .maplibreg
     small { font-size: var(--fs-200); opacity: .9; }
     &:empty { display: none; }
 }
-body.street-view :is(#search, .appnav, .appbar, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-left, .fly-hud) {
+body.street-view :is(#search, .appnav, .appbar, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-left) {
     display: none !important;
 }
 /* Leiste und Reiter sind aus: die Karte füllt das ganze Fenster */

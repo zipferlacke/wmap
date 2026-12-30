@@ -32,7 +32,7 @@
 import { aerialImage } from './aerial.js';
 import earcut from '../../libs/earcut/earcut.js';
 import { scanStops, placeStops } from './tile-stops.js';
-import { officialBuildings, toMerc, toLngLat, WALL, ROOF } from './official.js';
+import { officialBuildings, toMerc, toLngLat, WALL, ROOF, fromLngLat } from './official.js';
 
 const ID = 'wmap-buildings';
 const MIN_ZOOM = 14;
@@ -62,7 +62,7 @@ void main() { v_uv = (a_pos.xy + u_texOff) * u_texScale; v_wall = a_uv; v_color 
  * Gezeichnete Fassaden (nur Umsehen): Welche Wand Fenster bekommt, steht in der Deckkraft ihrer Farbe – WINDOWS, WITH_DOOR
  * (Tür in Spalte 0 des Erdgeschosses) oder DISPLAY (Schaufenster). a_uv zählt dann Fensterachsen und Stockwerke; in v steckt
  * dazu die Zahl der Stockwerke (wallV), darüber – im Giebel – bleibt die Wand leer. Weit weg gehen die Fenster in einen
- * dunkleren Ton über, sonst flimmern sie.
+ * dunkleren Ton über, sonst flimmern sie. Vorhänge, Rollläden und Spiegelung würfelt der Shader je Fenster.
  */
 const WINDOWS = 0.9, WITH_DOOR = 0.8, DISPLAY = 0.7;
 const wallV = (floor, rows) => floor + 8 + rows * 64;
@@ -106,9 +106,24 @@ vec3 facade(vec3 wall, float kind) {
     c = mix(c, glass, box(f, vec2(0.39, 0.42), vec2(0.61, 0.66), w));
     return mix(c, wall, far);
   }
-  c = mix(c, wall * 0.8, box(f, vec2(0.25, 0.24), vec2(0.75, 0.28), w));
-  c = mix(c, frame, box(f, vec2(0.28, 0.28), vec2(0.72, 0.80), w));
-  c = mix(c, glass, box(f, vec2(0.31, 0.31), vec2(0.485, 0.77), w) + box(f, vec2(0.515, 0.31), vec2(0.69, 0.77), w));
+  // Putz leicht gekörnt, Sockel dunkler, dünne Fuge je Stockwerk
+  vec2 grain = floor(at * vec2(95.0, 110.0));
+  c *= 1.0 + (fract(sin(dot(grain, vec2(41.3, 289.1))) * 9573.21) - 0.5) * 0.05 * (1.0 - smoothstep(0.004, 0.012, max(w.x, w.y)));
+  if (cell.y == 0.0) c *= mix(0.8, 1.0, smoothstep(0.13 - w.y, 0.13 + w.y, f.y));
+  else c *= 1.0 - 0.1 * (1.0 - smoothstep(0.012, 0.012 + w.y * 2.0, f.y));
+  // Schatten der Laibung um das Fenster, Fensterbank mit Schatten darunter
+  c = mix(c, wall * 0.72, box(f, vec2(0.265, 0.265), vec2(0.735, 0.82), w + 0.012));
+  c = mix(c, wall * 0.62, box(f, vec2(0.25, 0.20), vec2(0.75, 0.245), w + 0.01));
+  c = mix(c, frame * 0.96, box(f, vec2(0.24, 0.24), vec2(0.76, 0.275), w));
+  c = mix(c, frame, box(f, vec2(0.28, 0.275), vec2(0.72, 0.80), w));
+  // Scheiben: oben Schatten vom Sturz, schräge Spiegelung des Himmels, dahinter manchmal Vorhänge oder ein halber Rollladen
+  float r2 = fract(r * 17.31), r3 = fract(r * 61.7), side = abs(f.x - 0.5);
+  vec3 pane = mix(glass, vec3(0.66, 0.76, 0.84) * light, 0.35 * smoothstep(0.0, 0.05, sin((f.x * 0.8 + f.y + r) * 7.0)));
+  if (r2 > 0.45) pane = mix(pane, vec3(0.86, 0.84, 0.79) * light * (0.82 + 0.12 * sin(f.x * 190.0)), smoothstep(0.115, 0.13, side) * 0.8);
+  if (r3 > 0.78) pane = mix(pane, vec3(0.74, 0.73, 0.70) * light * (0.9 + 0.1 * sin(f.y * 210.0)), smoothstep(0.0, 0.01, f.y - 0.77 + (r3 - 0.7)));
+  pane *= 1.0 - 0.45 * smoothstep(0.68, 0.77, f.y);
+  // Zwei Flügel, darüber ein Oberlicht
+  c = mix(c, pane, box(f, vec2(0.305, 0.305), vec2(0.488, 0.615), w) + box(f, vec2(0.512, 0.305), vec2(0.695, 0.615), w) + box(f, vec2(0.305, 0.64), vec2(0.695, 0.775), w));
   return mix(c, mix(wall, glass, 0.2), far);
 }
 void main() {
@@ -671,6 +686,7 @@ function mixOfficial(tiles, houses, { map, near, shops }) {
     if (best) best.shop ??= sh.color;
   }
   return {
+    list,
     houses: houses.filter((hs) => !covered(hs)),
     banded: (p) => list.some((x) => x.shop && inBox(p, x.box)),
     async mesh(origin, opts, cache, next, pace) {
@@ -680,6 +696,7 @@ function mixOfficial(tiles, houses, { map, near, shops }) {
         const [x0, y0, x1, y1] = x.box, dx = (x1 - x0) * 0.15, dy = (y1 - y0) * 0.15;
         const g = [x.c, [x0 + dx, y0 + dy], [x1 - dx, y0 + dy], [x0 + dx, y1 - dy], [x1 - dx, y1 - dy]].map(ground);
         const low = Math.min(...g), ref = g.reduce((p, q) => p + q, 0) / g.length;
+        x.ref = ref;
         const key = `amtlich|${x.h.id}|${low.toFixed(2)}|${ref.toFixed(2)}|${x.shop ?? ''}`;
         const part = cache.get(key) ?? officialMesh(x.h, { ...opts, origin, unit: unitAt(x.c[1]), k: Math.cos((x.c[1] * Math.PI) / 180), ground: low, ref, tone: tint(x.c), shop: x.shop });
         next.set(key, part);
@@ -836,7 +853,7 @@ function shapedMesh(pts, plan, { unit, windows, zRef, origin, zBase, wall, roof,
 /**
  * Sammelt Dreiecke wie houseMesh. `box`: Quader um einen Punkt (Mercator), ausgerichtet nach `dir` (Grad, die
  * Länge u läuft in diese Richtung, die Breite v quer dazu) – Maße in Metern, Höhen über NN. Glas extra (halb
- * durchsichtig gezeichnet). → { box, slab, pack }
+ * durchsichtig gezeichnet). → { box, slab, blob, done, glass }
  */
 function pieces(origin, unit, darkMode) {
   const look = (c) => (darkMode ? dark(c) : c);
@@ -867,6 +884,22 @@ function pieces(origin, unit, darkMode) {
       solid.push([p[0], p[1], lo, c2], [q[0], q[1], lo, c2], [q[0], q[1], hi, c2], [p[0], p[1], lo, c2], [q[0], q[1], hi, c2], [p[0], p[1], hi, c2]);
     }
   }
+  /** Rundliche Krone: sechseckiger Körper mit Spitzen oben und unten, jede Seite in eigener Helligkeit */
+  function blob(at, radius, z0, z1, color, turn) {
+    const cx = mercX(at[0]), cy = mercY(at[1]), h = z1 - z0, col = look(color);
+    const ring = (k, up) => Array.from({ length: 6 }, (_, i) => {
+      const a = ((i + turn) * Math.PI) / 3;
+      return [cx + Math.sin(a) * radius * k * unit, cy - Math.cos(a) * radius * k * unit, (z0 + h * up) * unit];
+    });
+    const low = ring(0.72, 0.12), mid = ring(1, 0.42), top = ring(0.7, 0.8), tip = [cx, cy, z1 * unit];
+    const tri = (a, b, c, k) => { const c2 = col.map((v) => v * k); for (const q of [a, b, c]) solid.push([...q, c2]); };
+    for (let i = 0; i < 6; i += 1) {
+      const j = (i + 1) % 6, side = 0.07 * Math.cos(((i + turn + 0.5) * Math.PI) / 3 - 3.9);
+      tri(low[i], low[j], mid[j], 0.74 + side); tri(low[i], mid[j], mid[i], 0.74 + side);
+      tri(mid[i], mid[j], top[j], 0.9 + side); tri(mid[i], top[j], top[i], 0.9 + side);
+      tri(top[i], top[j], tip, 1.04 + side);
+    }
+  }
   const pack = (list) => {
     const arr = new Float32Array(list.length * 9);
     let o = 0;
@@ -876,7 +909,7 @@ function pieces(origin, unit, darkMode) {
     }
     return arr;
   };
-  return { box, slab, done: () => ({ solid: pack(solid), glass: pack(glass) }), glass };
+  return { box, slab, blob, done: () => ({ solid: pack(solid), glass: pack(glass) }), glass };
 }
 
 const bearingOf = (a, b) => (Math.atan2((b[0] - a[0]) * Math.cos((a[1] * Math.PI) / 180), b[1] - a[1]) * 180) / Math.PI;
@@ -885,9 +918,9 @@ const metersOf = (a, b) => Math.hypot((b[0] - a[0]) * 111320 * Math.cos((a[1] * 
 /**
  * Street View: alles außer Häusern → { solid, glass }
  *   stops   { point, dir, away, shelter }  Mast mit gelbem Schild; mit Häuschen (Dach, Bank, Glas) nur bei shelter
- *   walls   { line, height, width }        Mauern und Stadtmauern, Stück für Stück entlang der Linie
+ *   walls   { line, height, width, kind, wood }  Mauern, Hecken (kind=hedge) und Zäune (kind=fence), Stück für Stück
  *   roofs   { ring, height }               Dach auf Pfosten (Haltestellen, Unterstände – building=roof)
- *   trees   { point, height, crown? }      Stamm und Krone (zwei gedrehte Quader wirken runder)
+ *   trees   { point, height, crown? }      Stamm und rundliche Krone
  */
 function streetMesh({ stops = [], walls = [], roofs = [], trees = [] }, ground, origin, unit, darkMode) {
   const k = pieces(origin, unit, darkMode);
@@ -906,13 +939,25 @@ function streetMesh({ stops = [], walls = [], roofs = [], trees = [] }, ground, 
     k.box(st.point, d, u, u + 0.08, ...v(0.3, 0.38), g - SINK, g + 2.9, '#7a7f87');          // Mast
     k.box(st.point, d, u - 0.25, u + 0.33, ...v(0.3, 0.36), g + 2.35, g + 2.9, '#f2c230');   // Schild
   }
+  // Am Hang in Stücken, sonst steckt ein langes Stück im Boden
+  let spare = 12000;                       // Quader höchstens
   for (const w of walls) {
-    const color = w.height >= 4 ? '#a8957a' : '#9c9488';
+    const green = w.kind === 'hedge', fence = w.kind === 'fence', part = fence ? 2.5 : 8;
+    const color = green ? TREE_GREEN[tint(w.line[0]) % TREE_GREEN.length] : w.height >= 4 ? '#a8957a' : '#9c9488';
     for (let i = 1; i < w.line.length; i += 1) {
-      const a = w.line[i - 1], b = w.line[i], len = metersOf(a, b);
+      const a = w.line[i - 1], b = w.line[i], len = metersOf(a, b), dir = bearingOf(a, b), n = Math.ceil(len / part);
       if (len < 0.05) continue;
-      const g = Math.min(ground(a), ground(b));
-      k.box(a, bearingOf(a, b), 0, len, -w.width / 2, w.width / 2, g - SINK, g + w.height, color);
+      const at = (q) => [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q];
+      for (let j = 0; j < n && spare > 0; j += 1) {
+        spare -= !fence ? 1 : w.wood ? 9 : 3;
+        const p = at(j / n), l = len / n, g = Math.min(ground(p), ground(at((j + 1) / n)));
+        if (!fence) { k.box(p, dir, 0, l, -w.width / 2, w.width / 2, g - SINK, g + w.height, color); continue; }
+        // Zaun: Pfosten und zwei Riegel, aus Holz mit Latten davor
+        const wood = w.wood ? '#8d6f4e' : '#7f868c';
+        k.box(p, dir, -0.04, 0.04, -0.04, 0.04, g - SINK, g + w.height, wood);
+        for (const up of [0.25, 0.85]) k.box(p, dir, 0, l, -0.015, 0.015, g + w.height * up - 0.035, g + w.height * up + 0.035, wood);
+        if (w.wood) for (let u = 0.25; u < l - 0.1; u += 0.42) k.box(p, dir, u, u + 0.12, 0.015, 0.035, g + 0.08, g + w.height * 0.97, '#a08058');
+      }
     }
   }
   for (const r of roofs) {
@@ -927,8 +972,7 @@ function streetMesh({ stops = [], walls = [], roofs = [], trees = [] }, ground, 
     const g = ground(t.point), h = t.height, c = Math.min(t.crown || h * 0.4, 6) / 2;
     const tone = TREE_GREEN[tint(t.point) % TREE_GREEN.length];
     k.box(t.point, 0, -0.12, 0.12, -0.12, 0.12, g - SINK, g + h * 0.6, '#6b5440');
-    k.box(t.point, 0, -c, c, -c, c, g + h * 0.5, g + h, tone);
-    k.box(t.point, 45, -c * 0.85, c * 0.85, -c * 0.85, c * 0.85, g + h * 0.55, g + h * 0.95, tone.map((x) => x * 0.9));
+    k.blob(t.point, c * 1.15, g + h * 0.32, g + h, tone, (tint(t.point) % 7) / 7);
   }
   return k.done();
 }
@@ -988,6 +1032,45 @@ function houseIndex(houses) {
   }
   return (p) => (grid.get(Math.floor(p[0] / CELL) * 1e6 + Math.floor(p[1] / CELL)) ?? [])
     .some(([b, rings]) => inBox(p, b) && inRing(p, rings[0]) && !rings.slice(1).some((hole) => inRing(p, hole)));
+}
+
+/** Oberkante der gezeichneten Häuser am Punkt [lon, lat] (m über NN), −Infinity ohne Haus: Karte und amtliche (`list`) */
+function topIndex(houses, list = []) {
+  const CELL = 0.0005, grid = new Map();
+  const put = (b, top) => {
+    for (let x = Math.floor(b[0] / CELL); x <= Math.floor(b[2] / CELL); x += 1) {
+      for (let y = Math.floor(b[1] / CELL); y <= Math.floor(b[3] / CELL); y += 1) {
+        const c = x * 1e6 + y;
+        if (grid.has(c)) grid.get(c).push([b, top]); else grid.set(c, [[b, top]]);
+      }
+    }
+  };
+  for (const h of houses) {
+    if (h.min > 0 || h.height < 2) continue;
+    const top = (h.ref ?? h.ground) + h.height;
+    put(ringBox(h.rings[0]), (p) => (inRing(p, h.rings[0]) && !h.rings.slice(1).some((hole) => inRing(p, hole)) ? top : -Infinity));
+  }
+  for (const x of list) put(x.box, (p) => roofAt(x.h, p) + (x.ref ?? 0));
+  return (p) => {
+    let top = -Infinity;
+    for (const [b, f] of grid.get(Math.floor(p[0] / CELL) * 1e6 + Math.floor(p[1] / CELL)) ?? []) if (inBox(p, b)) top = Math.max(top, f(p));
+    return top;
+  };
+}
+/** Höhe des amtlichen Dachs über dem Boden am Punkt: das Dachdreieck darüber */
+function roofAt(h, p) {
+  const [x, y] = fromLngLat(p), t = h.tris;
+  let top = -Infinity;
+  for (let i = 0; i < h.kinds.length; i += 1) {
+    if (h.kinds[i] !== ROOF) continue;
+    const o = i * 9, x0 = t[o], y0 = t[o + 1], ax = t[o + 3] - x0, ay = t[o + 4] - y0, bx = t[o + 6] - x0, by = t[o + 7] - y0;
+    const det = ax * by - bx * ay;
+    if (Math.abs(det) < 1e-6) continue;
+    const u = ((x - x0) * by - bx * (y - y0)) / det, v = (ax * (y - y0) - (x - x0) * ay) / det;
+    if (u < -0.001 || v < -0.001 || u + v > 1.001) continue;
+    top = Math.max(top, t[o + 2] + u * (t[o + 5] - t[o + 2]) + v * (t[o + 8] - t[o + 2]));
+  }
+  return top;
 }
 
 /**
@@ -1123,6 +1206,7 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
   let gen = 0;
   let cache = new Map(), cacheFor = '';
   let inside = () => false;               // Grundrisse vom letzten Bau
+  let top = () => -Infinity;              // … und wie hoch die gezeichneten Häuser sind (nur Umsehen)
   let banded = () => false;               // … und wo über dem Erdgeschoss eine farbige Blende sitzt
   let focus = null;                       // Street View: { point, radius } – nur Häuser im Umkreis
   // Street View: Geschäfte (Erdgeschoss färben), Haltestellen, Mauern, Dächer auf Pfosten, Bäume
@@ -1159,6 +1243,7 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
       const { data, next, glass } = await buildMesh(own, zone, opts, cache, pace, street, mix);
       if (mine !== gen || look !== cacheFor) return;
       cache = next;
+      top = focus ? topIndex(own, mix?.list) : () => -Infinity;
       upload(data, zone, glass);
       // Erst jetzt MapLibres Häuser aus- oder einblenden – so ist zwischendurch nichts leer
       lod2Count = tiles.length;
@@ -1303,6 +1388,8 @@ export function mountBuildings(map, { darkMode = () => false, official = null } 
     rebuild: () => { built = null; schedule(true); },
     /** Steht der Punkt [lon, lat] in einem Haus? (aus dem letzten Bau) */
     inside: (p) => inside(p),
+    /** Oberkante des gezeichneten Hauses am Punkt (m über NN), −Infinity ohne Haus – nur im Umsehen */
+    top: (p) => top(p),
     /** Hat das Haus dort eine Blende für den Namen eines Geschäfts? */
     banded: (p) => banded(p),
     /** Street View: nur Häuser im Umkreis ({ point: [lon, lat], radius: m }), null: alle. Gilt ab dem nächsten Bau;

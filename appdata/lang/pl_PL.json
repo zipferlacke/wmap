@@ -74,7 +74,6 @@
       "main": "Nawigacja główna",
       "my_tours": "Moje trasy",
       "plan_tour": "Zaplanuj trasę",
-      "fly": "Lot",
       "menu": "Menu"
     },
     "weekdays": {
@@ -3133,9 +3132,7 @@
         "space": "Spacja",
         "up": "wyżej",
         "down": "niżej",
-        "esc": "widok normalny – podczas nawigacji: do własnej lokalizacji",
-        "fly_key": "Lot",
-        "fly": "Menu → Lot: mysz rozgląda się, W leci do środka obrazu, Esc kończy"
+        "esc": "widok normalny – podczas nawigacji: do własnej lokalizacji"
       }
     },
     "share_location": {
@@ -3195,10 +3192,6 @@
       "text": "Widok 3D doładowuje dane o terenie i wysokościach. W sieci komórkowej może to zużyć sporo transferu. Włączyć teraz?",
       "no": "Zostań przy 2D",
       "yes": "Włącz 3D"
-    },
-    "fly": {
-      "locked": "<b>Mysz</b> rozglądanie się · <b>W/S</b> przód/tył · <b>A/D</b> na boki · <b>Spacja/Shift</b> w górę/w dół · <b>Esc</b> zakończ",
-      "free": "Wskaźnik przy krawędzi kieruje wzrok · <b>Kliknięcie</b> w mapę: mysz rozgląda się swobodnie · <b>W/S/A/D</b> lot · <b>Esc</b> zakończ"
     }
   },
   "street": {
@@ -3210,7 +3203,7 @@
     "close": "Mapa",
     "hint": {
       "touch": "<b>Jeden palec</b> obraca · <b>szczypanie</b> do przodu/do tyłu · <b>dwa stuknięcia</b> – idź tam",
-      "locked": "<b>Mysz</b> rozglądanie się · <b>W/A/S/D</b> chodzenie · <b>Shift</b> bieg · <b>Esc</b> zwolnij mysz",
+      "locked": "<b>Mysz</b> rozglądanie się · <b>W/A/S/D</b> chodzenie · <b>2× W</b> i przytrzymaj: bieg · <b>Spacja</b>/<b>Shift</b> lot w górę/w dół · <b>Esc</b> zwolnij mysz",
       "free": "<b>Kliknij w obraz</b>: mysz się rozgląda · <b>W/A/S/D</b> chodzenie · <b>Dwukrotne kliknięcie</b> – idź tam"
     }
   },

@@ -32,6 +32,8 @@ Im Umsehen haben Häuser jetzt Fenster, Türen und Schaufenster. Sie sind gezeic
 
 Oben im Bild steht deshalb immer ein Hinweis. Garagen und Schuppen bleiben ohne Fenster. Namen von Geschäften stehen als Schrift über dem Schaufenster, und größere Straßen haben eine Mittellinie.
 
+Am Rechner kannst du dabei fliegen: Leertaste hoch, Shift runter, und du kannst senkrecht nach unten schauen. Das bisherige „Fliegen“ im Menü gibt es dafür nicht mehr. Zweimal W und halten macht dich schneller. Durch Hauswände geht es nicht mehr. Zäune und Hecken sind jetzt auch zu sehen, soweit sie in OpenStreetMap stehen.
+
 ![Umsehen mit Fassaden](umsehen.webp)
 
 ### Luftbilder in 14 weiteren Ländern

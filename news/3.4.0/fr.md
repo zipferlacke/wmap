@@ -32,6 +32,8 @@ Dans la vue de rue, les maisons ont maintenant des fenêtres, des portes et des 
 
 Une note en haut de l’image le rappelle toujours. Les garages et les abris restent sans fenêtres. Le nom des magasins est écrit au-dessus de la vitrine, et les grandes routes ont une ligne médiane.
 
+Sur ordinateur, tu peux aussi voler : espace pour monter, Maj pour descendre, et tu peux regarder droit vers le bas. Cela remplace « Survoler » dans le menu. Appuie deux fois sur W et maintiens la touche pour aller plus vite. On ne traverse plus les murs des maisons. Les clôtures et les haies sont aussi visibles, si elles figurent dans OpenStreetMap.
+
 ![Vue de rue avec façades](umsehen.webp)
 
 ### Photos aériennes dans 14 autres pays
