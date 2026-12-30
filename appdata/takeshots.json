@@ -3,6 +3,16 @@
     "light": "_light",
     "dark": ""
   },
+  "languages": {
+    "de-DE": "de",
+    "en-GB": "en",
+    "en-US": "en",
+    "fr-FR": "fr",
+    "da-DK": "da",
+    "no-NO": "nb",
+    "pl-PL": "pl",
+    "sv-SE": "sv"
+  },
   "formats": {
     "narrow": [
       412,
@@ -28,6 +38,16 @@
       1200,
       630,
       2
+    ],
+    "store-wide": [
+      1920,
+      1080,
+      1
+    ],
+    "feature": [
+      1024,
+      500,
+      1
     ]
   },
   "offline": false,
@@ -340,7 +360,16 @@
   ],
   "brand": {
     "name": "WMap",
-    "claim": "Karte, Routen, Navigation und Tourenplanung – offen ohne Konto, auf allen Geräten.",
+    "claim": {
+      "de-DE": "Karte, Routen, Navigation und Tourenplanung – offen ohne Konto, auf allen Geräten.",
+      "en-GB": "Maps, routes, navigation and tour planning – open, no account, on all your devices.",
+      "en-US": "Maps, routes, navigation and tour planning – open, no account, on all your devices.",
+      "fr-FR": "Carte, itinéraires, navigation et parcours – ouvert, sans compte, sur tous vos appareils.",
+      "da-DK": "Kort, ruter, navigation og turplanlægning – åbent, uden konto, på alle enheder.",
+      "no-NO": "Kart, ruter, navigasjon og turplanlegging – åpent, uten konto, på alle enheter.",
+      "pl-PL": "Mapa, trasy, nawigacja i planowanie wycieczek – otwarta, bez konta, na wszystkich urządzeniach.",
+      "sv-SE": "Karta, rutter, navigering och turplanering – öppet, utan konto, på alla enheter."
+    },
     "logo": "wmap-512.png",
     "colors": {
       "from": "#76cc47",
@@ -1535,6 +1564,1140 @@
           ]
         }
       ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/1-titel.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 8,
+          "right": 8,
+          "top": 0,
+          "bottom": 6,
+          "align": "center",
+          "gap": 3.5,
+          "items": [
+            {
+              "type": "logo",
+              "size": 30
+            },
+            {
+              "type": "text",
+              "style": "title",
+              "text": "{name}",
+              "size": 17.5
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": "{claim}",
+              "size": 6.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/2-karte.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Karte",
+                "en-GB": "Map",
+                "en-US": "Map",
+                "fr-FR": "Carte",
+                "da-DK": "Kort",
+                "no-NO": "Kart",
+                "pl-PL": "Mapa",
+                "sv-SE": "Karta"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Die Welt in 3D",
+                "en-GB": "The world in 3D",
+                "en-US": "The world in 3D",
+                "fr-FR": "Le monde en 3D",
+                "da-DK": "Verden i 3D",
+                "no-NO": "Verden i 3D",
+                "pl-PL": "Świat w 3D",
+                "sv-SE": "Världen i 3D"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Gelände, Gebäude und Relief – hell oder dunkel, mit Satellitenbild und Wanderwegen zum Zuschalten.",
+                "en-GB": "Terrain, buildings and relief – light or dark, with satellite images and hiking trails you can switch on.",
+                "en-US": "Terrain, buildings and relief – light or dark, with satellite images and hiking trails you can switch on.",
+                "fr-FR": "Terrain, bâtiments et relief – en clair ou en sombre, avec images satellite et sentiers à activer.",
+                "da-DK": "Terræn, bygninger og relief – lyst eller mørkt, med satellitbilleder og vandrestier, du kan slå til.",
+                "no-NO": "Terreng, bygninger og relieff – lyst eller mørkt, med satellittbilder og turstier du kan slå på.",
+                "pl-PL": "Teren, budynki i rzeźba terenu – w trybie jasnym lub ciemnym, ze zdjęciami satelitarnymi i szlakami do włączenia.",
+                "sv-SE": "Terräng, byggnader och relief – ljust eller mörkt, med satellitbilder och vandringsleder att slå på."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "images/screenshot-narrow-1.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/3-route.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Route",
+                "en-GB": "Route",
+                "en-US": "Route",
+                "fr-FR": "Itinéraire",
+                "da-DK": "Rute",
+                "no-NO": "Rute",
+                "pl-PL": "Trasa",
+                "sv-SE": "Rutt"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Zu Fuß, mit Rad oder Auto",
+                "en-GB": "On foot, by bike or by car",
+                "en-US": "On foot, by bike or by car",
+                "fr-FR": "À pied, à vélo ou en voiture",
+                "da-DK": "Til fods, på cykel eller i bil",
+                "no-NO": "Til fots, på sykkel eller med bil",
+                "pl-PL": "Pieszo, rowerem lub autem",
+                "sv-SE": "Till fots, med cykel eller bil"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Routen mit Höhenprofil und Alternativen – für jedes Verkehrsmittel die passende Strecke.",
+                "en-GB": "Routes with elevation profile and alternatives – the right way for every means of transport.",
+                "en-US": "Routes with elevation profile and alternatives – the right way for every means of transport.",
+                "fr-FR": "Itinéraires avec profil d’altitude et alternatives – le bon trajet pour chaque mode de transport.",
+                "da-DK": "Ruter med højdeprofil og alternativer – den rette vej til hvert transportmiddel.",
+                "no-NO": "Ruter med høydeprofil og alternativer – riktig vei for hvert transportmiddel.",
+                "pl-PL": "Trasy z profilem wysokości i alternatywami – właściwa droga dla każdego środka transportu.",
+                "sv-SE": "Rutter med höjdprofil och alternativ – rätt väg för varje färdsätt."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "images/screenshot-narrow-4_light.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/4-navigation.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Navigation",
+                "en-GB": "Navigation",
+                "en-US": "Navigation",
+                "fr-FR": "Navigation",
+                "da-DK": "Navigation",
+                "no-NO": "Navigasjon",
+                "pl-PL": "Nawigacja",
+                "sv-SE": "Navigering"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Ansage für Ansage ans Ziel",
+                "en-GB": "Turn by turn to your destination",
+                "en-US": "Turn by turn to your destination",
+                "fr-FR": "Guidé jusqu’à destination",
+                "da-DK": "Trin for trin til målet",
+                "no-NO": "Steg for steg til målet",
+                "pl-PL": "Krok po kroku do celu",
+                "sv-SE": "Steg för steg till målet"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Mit Sprachansagen, Fahrspuren und Karten, die auch offline bleiben.",
+                "en-GB": "With voice guidance, lanes and maps that also stay available offline.",
+                "en-US": "With voice guidance, lanes and maps that also stay available offline.",
+                "fr-FR": "Avec instructions vocales, voies de circulation et cartes disponibles même hors ligne.",
+                "da-DK": "Med stemmevejledning, vognbaner og kort, der også er der offline.",
+                "no-NO": "Med taleveiledning, kjørefelt og kart som også er der uten nett.",
+                "pl-PL": "Z komunikatami głosowymi, pasami ruchu i mapami dostępnymi także offline.",
+                "sv-SE": "Med röstvägledning, körfält och kartor som även finns kvar offline."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "images/screenshot-narrow-5.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/5-auto.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Android Auto",
+                "en-GB": "Android Auto",
+                "en-US": "Android Auto",
+                "fr-FR": "Android Auto",
+                "da-DK": "Android Auto",
+                "no-NO": "Android Auto",
+                "pl-PL": "Android Auto",
+                "sv-SE": "Android Auto"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "WMap im Auto",
+                "en-GB": "WMap in your car",
+                "en-US": "WMap in your car",
+                "fr-FR": "WMap en voiture",
+                "da-DK": "WMap i bilen",
+                "no-NO": "WMap i bilen",
+                "pl-PL": "WMap w samochodzie",
+                "sv-SE": "WMap i bilen"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Karte, Suche und Navigation auf dem Bildschirm im Auto – mit Ansagen, Tempolimit, deinen Touren und Parkplätzen in der Nähe.",
+                "en-GB": "Map, search and navigation on your car’s screen – with voice guidance, speed limit, your tours and parking nearby.",
+                "en-US": "Map, search and navigation on your car’s screen – with voice guidance, speed limit, your tours and parking nearby.",
+                "fr-FR": "Carte, recherche et navigation sur l’écran de la voiture – avec instructions vocales, limitation de vitesse, vos parcours et les parkings à proximité.",
+                "da-DK": "Kort, søgning og navigation på bilens skærm – med stemmevejledning, fartgrænse, dine ture og parkering i nærheden.",
+                "no-NO": "Kart, søk og navigasjon på skjermen i bilen – med taleveiledning, fartsgrense, turene dine og parkering i nærheten.",
+                "pl-PL": "Mapa, wyszukiwanie i nawigacja na ekranie samochodu – z komunikatami głosowymi, limitem prędkości, twoimi trasami i parkingami w pobliżu.",
+                "sv-SE": "Karta, sök och navigering på bilens skärm – med röstvägledning, hastighetsgräns, dina turer och parkering i närheten."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "display",
+          "screen": "images/screenshot-auto_light.png",
+          "left": 4,
+          "right": 4,
+          "top": 42
+        },
+        {
+          "type": "display",
+          "screen": "images/screenshot-auto.png",
+          "left": 4,
+          "right": 4,
+          "top": 67
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/6-touren.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Touren",
+                "en-GB": "Tours",
+                "en-US": "Tours",
+                "fr-FR": "Parcours",
+                "da-DK": "Ture",
+                "no-NO": "Turer",
+                "pl-PL": "Trasy",
+                "sv-SE": "Turer"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Aufzeichnen und auswerten",
+                "en-GB": "Record and analyse",
+                "en-US": "Record and analyse",
+                "fr-FR": "Enregistrer et analyser",
+                "da-DK": "Optag og analysér",
+                "no-NO": "Registrer og analyser",
+                "pl-PL": "Nagrywaj i analizuj",
+                "sv-SE": "Spela in och analysera"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Tempo, Puls, Höhe und Runden zu jeder Tour – auch von der Uhr über Health Connect.",
+                "en-GB": "Speed, heart rate, elevation and laps for every tour – also from your watch via Health Connect.",
+                "en-US": "Speed, heart rate, elevation and laps for every tour – also from your watch via Health Connect.",
+                "fr-FR": "Vitesse, fréquence cardiaque, altitude et tours pour chaque parcours – aussi depuis votre montre via Health Connect.",
+                "da-DK": "Fart, puls, højde og omgange for hver tur – også fra uret via Health Connect.",
+                "no-NO": "Fart, puls, høyde og runder for hver tur – også fra klokken via Health Connect.",
+                "pl-PL": "Prędkość, tętno, wysokość i okrążenia każdej trasy – także z zegarka przez Health Connect.",
+                "sv-SE": "Fart, puls, höjd och varv för varje tur – även från klockan via Health Connect."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "images/screenshot-narrow-9_light.png",
+          "width": 66,
+          "bleed": {
+            "bottom": 16
+          }
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/7-bahn.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Bus & Bahn",
+                "en-GB": "Bus & train",
+                "en-US": "Bus & train",
+                "fr-FR": "Bus & train",
+                "da-DK": "Bus & tog",
+                "no-NO": "Buss og tog",
+                "pl-PL": "Autobus i kolej",
+                "sv-SE": "Buss & tåg"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Vom Dorfbus bis zum ICE",
+                "en-GB": "From village bus to express train",
+                "en-US": "From village bus to express train",
+                "fr-FR": "Du bus de village au train rapide",
+                "da-DK": "Fra landsbybus til lyntog",
+                "no-NO": "Fra bygdebuss til hurtigtog",
+                "pl-PL": "Od autobusu na wsi po ekspres",
+                "sv-SE": "Från bybuss till snabbtåg"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Verbindungen in Deutschland und vielen anderen Ländern – mit Umstiegen, Steigen und Echtzeit, wo es sie gibt.",
+                "en-GB": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
+                "en-US": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
+                "fr-FR": "Liaisons en Allemagne et dans de nombreux autres pays – avec correspondances, quais et temps réel lorsqu’il est disponible.",
+                "da-DK": "Forbindelser i Tyskland og mange andre lande – med skift, spor og realtid, hvor det findes.",
+                "no-NO": "Forbindelser i Tyskland og mange andre land – med bytter, spor og sanntid der det finnes.",
+                "pl-PL": "Połączenia w Niemczech i wielu innych krajach – z przesiadkami, peronami i czasem rzeczywistym, gdzie jest dostępny.",
+                "sv-SE": "Förbindelser i Tyskland och många andra länder – med byten, spår och realtid där det finns."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "images/screenshot-narrow-12_light.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/8-planen.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Tour planen",
+                "en-GB": "Plan a tour",
+                "en-US": "Plan a tour",
+                "fr-FR": "Planifier un parcours",
+                "da-DK": "Planlæg en tur",
+                "no-NO": "Planlegg en tur",
+                "pl-PL": "Planowanie trasy",
+                "sv-SE": "Planera en tur"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Deine Tour, dein Weg",
+                "en-GB": "Your tour, your way",
+                "en-US": "Your tour, your way",
+                "fr-FR": "Votre parcours, votre chemin",
+                "da-DK": "Din tur, din vej",
+                "no-NO": "Din tur, din vei",
+                "pl-PL": "Twoja trasa, twoja droga",
+                "sv-SE": "Din tur, din väg"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Wandern, Rennrad, Gravel oder Mountainbike: Punkte setzen, Höhenprofil sehen, in Etappen teilen.",
+                "en-GB": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
+                "en-US": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
+                "fr-FR": "Randonnée, vélo de route, gravel ou VTT : placez des points, voyez le profil d’altitude, divisez en étapes.",
+                "da-DK": "Vandring, racercykel, gravel eller mountainbike: Sæt punkter, se højdeprofilen, del op i etaper.",
+                "no-NO": "Fottur, landeveissykkel, gravel eller terrengsykkel: Sett punkter, se høydeprofilen, del opp i etapper.",
+                "pl-PL": "Pieszo, na szosie, gravelu lub rowerze górskim: stawiaj punkty, sprawdzaj profil wysokości, dziel na etapy.",
+                "sv-SE": "Vandring, landsväg, gravel eller mountainbike: sätt punkter, se höjdprofilen, dela upp i etapper."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "images/screenshot-narrow-11.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/1-titel.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 10,
+          "right": 10,
+          "top": 0,
+          "bottom": 4,
+          "align": "center",
+          "gap": 2.4,
+          "items": [
+            {
+              "type": "logo",
+              "size": 26
+            },
+            {
+              "type": "text",
+              "style": "title",
+              "text": "{name}",
+              "size": 19
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": "{claim}",
+              "size": 4,
+              "width": 70
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/2-karte.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Karte",
+                "en-GB": "Map",
+                "en-US": "Map",
+                "fr-FR": "Carte",
+                "da-DK": "Kort",
+                "no-NO": "Kart",
+                "pl-PL": "Mapa",
+                "sv-SE": "Karta"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Die Welt in 3D",
+                "en-GB": "The world in 3D",
+                "en-US": "The world in 3D",
+                "fr-FR": "Le monde en 3D",
+                "da-DK": "Verden i 3D",
+                "no-NO": "Verden i 3D",
+                "pl-PL": "Świat w 3D",
+                "sv-SE": "Världen i 3D"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Gelände, Gebäude und Relief – hell oder dunkel, mit Satellitenbild und Wanderwegen zum Zuschalten.",
+                "en-GB": "Terrain, buildings and relief – light or dark, with satellite images and hiking trails you can switch on.",
+                "en-US": "Terrain, buildings and relief – light or dark, with satellite images and hiking trails you can switch on.",
+                "fr-FR": "Terrain, bâtiments et relief – en clair ou en sombre, avec images satellite et sentiers à activer.",
+                "da-DK": "Terræn, bygninger og relief – lyst eller mørkt, med satellitbilleder og vandrestier, du kan slå til.",
+                "no-NO": "Terreng, bygninger og relieff – lyst eller mørkt, med satellittbilder og turstier du kan slå på.",
+                "pl-PL": "Teren, budynki i rzeźba terenu – w trybie jasnym lub ciemnym, ze zdjęciami satelitarnymi i szlakami do włączenia.",
+                "sv-SE": "Terräng, byggnader och relief – ljust eller mörkt, med satellitbilder och vandringsleder att slå på."
+              },
+              "size": 2.8
+            }
+          ],
+          "left": 6,
+          "right": 66
+        },
+        {
+          "type": "tablet",
+          "screen": "images/screenshot-wide-1.png",
+          "top": 10,
+          "bottom": 10,
+          "left": 38,
+          "right": 4
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/3-route.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Route",
+                "en-GB": "Route",
+                "en-US": "Route",
+                "fr-FR": "Itinéraire",
+                "da-DK": "Rute",
+                "no-NO": "Rute",
+                "pl-PL": "Trasa",
+                "sv-SE": "Rutt"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Zu Fuß, mit Rad oder Auto",
+                "en-GB": "On foot, by bike or by car",
+                "en-US": "On foot, by bike or by car",
+                "fr-FR": "À pied, à vélo ou en voiture",
+                "da-DK": "Til fods, på cykel eller i bil",
+                "no-NO": "Til fots, på sykkel eller med bil",
+                "pl-PL": "Pieszo, rowerem lub autem",
+                "sv-SE": "Till fots, med cykel eller bil"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Routen mit Höhenprofil und Alternativen – für jedes Verkehrsmittel die passende Strecke.",
+                "en-GB": "Routes with elevation profile and alternatives – the right way for every means of transport.",
+                "en-US": "Routes with elevation profile and alternatives – the right way for every means of transport.",
+                "fr-FR": "Itinéraires avec profil d’altitude et alternatives – le bon trajet pour chaque mode de transport.",
+                "da-DK": "Ruter med højdeprofil og alternativer – den rette vej til hvert transportmiddel.",
+                "no-NO": "Ruter med høydeprofil og alternativer – riktig vei for hvert transportmiddel.",
+                "pl-PL": "Trasy z profilem wysokości i alternatywami – właściwa droga dla każdego środka transportu.",
+                "sv-SE": "Rutter med höjdprofil och alternativ – rätt väg för varje färdsätt."
+              },
+              "size": 2.8
+            }
+          ],
+          "left": 6,
+          "right": 66
+        },
+        {
+          "type": "tablet",
+          "screen": "images/screenshot-wide-4_light.png",
+          "top": 10,
+          "bottom": 10,
+          "left": 38,
+          "right": 4
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/4-navigation.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Navigation",
+                "en-GB": "Navigation",
+                "en-US": "Navigation",
+                "fr-FR": "Navigation",
+                "da-DK": "Navigation",
+                "no-NO": "Navigasjon",
+                "pl-PL": "Nawigacja",
+                "sv-SE": "Navigering"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Ansage für Ansage ans Ziel",
+                "en-GB": "Turn by turn to your destination",
+                "en-US": "Turn by turn to your destination",
+                "fr-FR": "Guidé jusqu’à destination",
+                "da-DK": "Trin for trin til målet",
+                "no-NO": "Steg for steg til målet",
+                "pl-PL": "Krok po kroku do celu",
+                "sv-SE": "Steg för steg till målet"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Mit Sprachansagen, Fahrspuren und Karten, die auch offline bleiben.",
+                "en-GB": "With voice guidance, lanes and maps that also stay available offline.",
+                "en-US": "With voice guidance, lanes and maps that also stay available offline.",
+                "fr-FR": "Avec instructions vocales, voies de circulation et cartes disponibles même hors ligne.",
+                "da-DK": "Med stemmevejledning, vognbaner og kort, der også er der offline.",
+                "no-NO": "Med taleveiledning, kjørefelt og kart som også er der uten nett.",
+                "pl-PL": "Z komunikatami głosowymi, pasami ruchu i mapami dostępnymi także offline.",
+                "sv-SE": "Med röstvägledning, körfält och kartor som även finns kvar offline."
+              },
+              "size": 2.8
+            }
+          ],
+          "left": 66,
+          "right": 6
+        },
+        {
+          "type": "tablet",
+          "screen": "images/screenshot-wide-5.png",
+          "top": 10,
+          "bottom": 10,
+          "left": 4,
+          "right": 38
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/5-auto.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 6,
+          "right": 30,
+          "top": 7,
+          "bottom": 66,
+          "valign": "top",
+          "gap": 1.6,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Android Auto",
+                "en-GB": "Android Auto",
+                "en-US": "Android Auto",
+                "fr-FR": "Android Auto",
+                "da-DK": "Android Auto",
+                "no-NO": "Android Auto",
+                "pl-PL": "Android Auto",
+                "sv-SE": "Android Auto"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "WMap im Auto",
+                "en-GB": "WMap in your car",
+                "en-US": "WMap in your car",
+                "fr-FR": "WMap en voiture",
+                "da-DK": "WMap i bilen",
+                "no-NO": "WMap i bilen",
+                "pl-PL": "WMap w samochodzie",
+                "sv-SE": "WMap i bilen"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Karte, Suche und Navigation auf dem Bildschirm im Auto – mit Ansagen, Tempolimit, deinen Touren und Parkplätzen in der Nähe.",
+                "en-GB": "Map, search and navigation on your car’s screen – with voice guidance, speed limit, your tours and parking nearby.",
+                "en-US": "Map, search and navigation on your car’s screen – with voice guidance, speed limit, your tours and parking nearby.",
+                "fr-FR": "Carte, recherche et navigation sur l’écran de la voiture – avec instructions vocales, limitation de vitesse, vos parcours et les parkings à proximité.",
+                "da-DK": "Kort, søgning og navigation på bilens skærm – med stemmevejledning, fartgrænse, dine ture og parkering i nærheden.",
+                "no-NO": "Kart, søk og navigasjon på skjermen i bilen – med taleveiledning, fartsgrense, turene dine og parkering i nærheten.",
+                "pl-PL": "Mapa, wyszukiwanie i nawigacja na ekranie samochodu – z komunikatami głosowymi, limitem prędkości, twoimi trasami i parkingami w pobliżu.",
+                "sv-SE": "Karta, sök och navigering på bilens skärm – med röstvägledning, hastighetsgräns, dina turer och parkering i närheten."
+              },
+              "size": 2.8
+            }
+          ]
+        },
+        {
+          "type": "display",
+          "screen": "images/screenshot-auto.png",
+          "right": 3,
+          "top": 5,
+          "width": 34
+        },
+        {
+          "type": "display",
+          "screen": "images/screenshot-auto_light.png",
+          "left": 6,
+          "right": 6,
+          "bottom": 7,
+          "width": 82
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/6-touren.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Touren",
+                "en-GB": "Tours",
+                "en-US": "Tours",
+                "fr-FR": "Parcours",
+                "da-DK": "Ture",
+                "no-NO": "Turer",
+                "pl-PL": "Trasy",
+                "sv-SE": "Turer"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Aufzeichnen und auswerten",
+                "en-GB": "Record and analyse",
+                "en-US": "Record and analyse",
+                "fr-FR": "Enregistrer et analyser",
+                "da-DK": "Optag og analysér",
+                "no-NO": "Registrer og analyser",
+                "pl-PL": "Nagrywaj i analizuj",
+                "sv-SE": "Spela in och analysera"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Tempo, Puls, Höhe und Runden zu jeder Tour – auch von der Uhr über Health Connect.",
+                "en-GB": "Speed, heart rate, elevation and laps for every tour – also from your watch via Health Connect.",
+                "en-US": "Speed, heart rate, elevation and laps for every tour – also from your watch via Health Connect.",
+                "fr-FR": "Vitesse, fréquence cardiaque, altitude et tours pour chaque parcours – aussi depuis votre montre via Health Connect.",
+                "da-DK": "Fart, puls, højde og omgange for hver tur – også fra uret via Health Connect.",
+                "no-NO": "Fart, puls, høyde og runder for hver tur – også fra klokken via Health Connect.",
+                "pl-PL": "Prędkość, tętno, wysokość i okrążenia każdej trasy – także z zegarka przez Health Connect.",
+                "sv-SE": "Fart, puls, höjd och varv för varje tur – även från klockan via Health Connect."
+              },
+              "size": 2.8
+            }
+          ],
+          "left": 6,
+          "right": 66
+        },
+        {
+          "type": "tablet",
+          "screen": "images/screenshot-wide-9_light.png",
+          "top": 10,
+          "bottom": 10,
+          "left": 38,
+          "right": 4
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/7-bahn.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Bus & Bahn",
+                "en-GB": "Bus & train",
+                "en-US": "Bus & train",
+                "fr-FR": "Bus & train",
+                "da-DK": "Bus & tog",
+                "no-NO": "Buss og tog",
+                "pl-PL": "Autobus i kolej",
+                "sv-SE": "Buss & tåg"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Vom Dorfbus bis zum ICE",
+                "en-GB": "From village bus to express train",
+                "en-US": "From village bus to express train",
+                "fr-FR": "Du bus de village au train rapide",
+                "da-DK": "Fra landsbybus til lyntog",
+                "no-NO": "Fra bygdebuss til hurtigtog",
+                "pl-PL": "Od autobusu na wsi po ekspres",
+                "sv-SE": "Från bybuss till snabbtåg"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Verbindungen in Deutschland und vielen anderen Ländern – mit Umstiegen, Steigen und Echtzeit, wo es sie gibt.",
+                "en-GB": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
+                "en-US": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
+                "fr-FR": "Liaisons en Allemagne et dans de nombreux autres pays – avec correspondances, quais et temps réel lorsqu’il est disponible.",
+                "da-DK": "Forbindelser i Tyskland og mange andre lande – med skift, spor og realtid, hvor det findes.",
+                "no-NO": "Forbindelser i Tyskland og mange andre land – med bytter, spor og sanntid der det finnes.",
+                "pl-PL": "Połączenia w Niemczech i wielu innych krajach – z przesiadkami, peronami i czasem rzeczywistym, gdzie jest dostępny.",
+                "sv-SE": "Förbindelser i Tyskland och många andra länder – med byten, spår och realtid där det finns."
+              },
+              "size": 2.8
+            }
+          ],
+          "left": 6,
+          "right": 66
+        },
+        {
+          "type": "tablet",
+          "screen": "images/screenshot-wide-12_light.png",
+          "top": 10,
+          "bottom": 10,
+          "left": 38,
+          "right": 4
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/8-planen.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Tour planen",
+                "en-GB": "Plan a tour",
+                "en-US": "Plan a tour",
+                "fr-FR": "Planifier un parcours",
+                "da-DK": "Planlæg en tur",
+                "no-NO": "Planlegg en tur",
+                "pl-PL": "Planowanie trasy",
+                "sv-SE": "Planera en tur"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Deine Tour, dein Weg",
+                "en-GB": "Your tour, your way",
+                "en-US": "Your tour, your way",
+                "fr-FR": "Votre parcours, votre chemin",
+                "da-DK": "Din tur, din vej",
+                "no-NO": "Din tur, din vei",
+                "pl-PL": "Twoja trasa, twoja droga",
+                "sv-SE": "Din tur, din väg"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Wandern, Rennrad, Gravel oder Mountainbike: Punkte setzen, Höhenprofil sehen, in Etappen teilen.",
+                "en-GB": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
+                "en-US": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
+                "fr-FR": "Randonnée, vélo de route, gravel ou VTT : placez des points, voyez le profil d’altitude, divisez en étapes.",
+                "da-DK": "Vandring, racercykel, gravel eller mountainbike: Sæt punkter, se højdeprofilen, del op i etaper.",
+                "no-NO": "Fottur, landeveissykkel, gravel eller terrengsykkel: Sett punkter, se høydeprofilen, del opp i etapper.",
+                "pl-PL": "Pieszo, na szosie, gravelu lub rowerze górskim: stawiaj punkty, sprawdzaj profil wysokości, dziel na etapy.",
+                "sv-SE": "Vandring, landsväg, gravel eller mountainbike: sätt punkter, se höjdprofilen, dela upp i etapper."
+              },
+              "size": 2.8
+            }
+          ],
+          "left": 66,
+          "right": 6
+        },
+        {
+          "type": "tablet",
+          "screen": "images/screenshot-wide-11.png",
+          "top": 10,
+          "bottom": 10,
+          "left": 4,
+          "right": 38
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/featureGraphic.png",
+      "formats": [
+        "feature"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "left": 6,
+          "right": 6,
+          "top": 0,
+          "bottom": 0,
+          "align": "left",
+          "valign": "center",
+          "gap": 2.4,
+          "items": [
+            {
+              "type": "logo",
+              "size": 30
+            }
+          ]
+        },
+        {
+          "type": "stack",
+          "left": 40,
+          "right": 6,
+          "top": 0,
+          "bottom": 0,
+          "align": "left",
+          "valign": "center",
+          "gap": 2.4,
+          "items": [
+            {
+              "type": "text",
+              "style": "title",
+              "text": "{name}",
+              "size": 16
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "size": 6.4,
+              "text": {
+                "de-DE": "Karte, Navigation und Touren – offen, ohne Konto",
+                "en-GB": "Maps, navigation and tours – open, no account",
+                "en-US": "Maps, navigation and tours – open, no account",
+                "fr-FR": "Carte, navigation et parcours – ouvert, sans compte",
+                "da-DK": "Kort, navigation og ture – åbent, uden konto",
+                "no-NO": "Kart, navigasjon og turer – åpent, uten konto",
+                "pl-PL": "Mapa, nawigacja i trasy – otwarta, bez konta",
+                "sv-SE": "Karta, navigering och turer – öppet, utan konto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "wmap-512.png",
+      "out": "store/{lang}/images/icon.png"
     }
   ]
 }
