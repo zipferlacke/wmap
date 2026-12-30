@@ -1,4 +1,5 @@
 <de-DE>
+Titel: WMap
 Kurzbeschreibung: Karte, Navigation, Touren – offen, ohne Konto, mit Bus & Bahn und Android Auto
 Vollständige Beschreibung:
 WMap ist eine Karte für unterwegs: Orte suchen, Routen planen, navigieren, Touren planen und aufzeichnen, Wanderwege entdecken. Alles beruht auf offenen Daten von OpenStreetMap. Sie brauchen kein Konto, es gibt kein Abo und keine Werbung, und Ihre Wege bleiben auf Ihrem Gerät.
@@ -59,6 +60,7 @@ Hinweis: WMap ist ein privates Projekt. Es vertritt keine Behörde und hat keine
 </de-DE>
 
 <en-GB>
+Titel: WMap
 Kurzbeschreibung: Map, navigation, tours – open, no account, offline, Android Auto
 Vollständige Beschreibung:
 WMap is a map for when you're out and about: search for places, plan routes, navigate, plan and record tours, discover hiking trails. Everything is built on open OpenStreetMap data. You don't need an account, there's no subscription and no advertising, and your routes stay on your device.
@@ -119,6 +121,7 @@ Note: WMap is a private project. It represents no authority and has no governmen
 </en-GB>
 
 <en-US>
+Titel: WMap
 Kurzbeschreibung: Map, navigation, tours – open, no account, offline, Android Auto
 Vollständige Beschreibung:
 WMap is a map for when you're out and about: search for places, plan routes, navigate, plan and record tours, discover hiking trails. Everything is built on open OpenStreetMap data. You don't need an account, there's no subscription and no ads, and your routes stay on your device.
@@ -179,6 +182,7 @@ Note: WMap is a private project. It represents no authority and has no governmen
 </en-US>
 
 <fr-FR>
+Titel: WMap
 Kurzbeschreibung: Carte, navigation, parcours – libre, sans compte, hors ligne, Android Auto
 Vollständige Beschreibung:
 WMap est une carte pour vos déplacements : chercher des lieux, planifier des itinéraires, naviguer, planifier et enregistrer des parcours, découvrir des sentiers. Tout repose sur les données ouvertes d'OpenStreetMap. Ni compte, ni abonnement, ni publicité : vos trajets restent sur votre appareil.
@@ -239,6 +243,7 @@ Remarque : WMap est un projet privé, sans lien avec une autorité. Sources ouve
 </fr-FR>
 
 <da-DK>
+Titel: WMap
 Kurzbeschreibung: Kort, navigation, ture – åbent, uden konto, offline og Android Auto
 Vollständige Beschreibung:
 WMap er et kort til turen: find steder, planlæg ruter, naviger, planlæg og optag ture, opdag vandrestier. Alt bygger på åbne data fra OpenStreetMap. Du behøver ingen konto, der er intet abonnement og ingen reklamer, og dine ruter bliver på din enhed.
@@ -300,6 +305,7 @@ Bemærk: WMap er et privat projekt. Det repræsenterer ingen myndighed og har in
 </da-DK>
 
 <no-NO>
+Titel: WMap
 Kurzbeschreibung: Kart, navigasjon, turer – åpent, uten konto, frakoblet og Android Auto
 Vollständige Beschreibung:
 WMap er et kart for underveis: finn steder, planlegg ruter, naviger, planlegg og ta opp turer, oppdag turstier. Alt bygger på åpne data fra OpenStreetMap. Du trenger ingen konto, det finnes ikke noe abonnement og ingen reklame, og rutene dine blir på enheten din.
@@ -361,6 +367,7 @@ Merk: WMap er et privat prosjekt. Det representerer ingen myndighet og har ingen
 </no-NO>
 
 <pl-PL>
+Titel: WMap
 Kurzbeschreibung: Mapa, nawigacja, trasy – otwarta, bez konta, offline i Android Auto
 Vollständige Beschreibung:
 WMap to mapa w drogę: szukaj miejsc, planuj dojazd, nawiguj, planuj i nagrywaj trasy, odkrywaj szlaki. Wszystko opiera się na otwartych danych OpenStreetMap. Nie potrzebujesz konta, nie ma abonamentu ani reklam, a Twoje trasy zostają na Twoim urządzeniu.
@@ -421,6 +428,7 @@ Uwaga: WMap to projekt prywatny, niezwiązany z żadnym urzędem ani organem pa�
 </pl-PL>
 
 <sv-SE>
+Titel: WMap
 Kurzbeschreibung: Karta, navigering, turer – öppet, utan konto, offline och Android Auto
 Vollständige Beschreibung:
 WMap är en karta för när du är på språng: sök platser, planera rutter, navigera, planera och spela in turer, upptäck vandringsleder. Allt bygger på öppna data från OpenStreetMap. Du behöver inget konto, det finns ingen prenumeration och ingen reklam, och dina rutter stannar på din enhet.
