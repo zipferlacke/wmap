@@ -5,18 +5,22 @@
  *   bild.jgw|wld|pgw, bild.prj, bild.….aux.xml   Lage des Bildes für QGIS und andere (EPSG:3857)
  *   hoehen.tif          Höhe in Metern je Punkt (GeoTIFF, Float32, EPSG:3857, −9999: keine Angabe)
  *   lage.json           vier Ecken und Mitte in Grad (WGS 84), UTM und MGRS
- *   LIZENZ.md           Quellen, Lizenzen, fertige Quellenangabe
+ *   LIZENZ.md           Quellen, Lizenzen, fertige Quellenangabe – auf Wunsch auch klein unten im Bild
+ *
+ * Dieselbe Karte zeichnet die Vorschau (previewMap/dress): Was dort zu sehen ist, steht auch im Bild.
  *
  * Satellit: wie „Am schärfsten“ auf der Karte – amtliche Luftbilder, darunter Mapterhorn. Alles davon darf man auch
  * gewerblich nutzen. Die Jahresbilder von EOX (CC BY-NC-SA) kommen nicht in den Download.
  */
 import { AUTH, firstRoadLayer } from '../map/map.js';
 import { showLayer } from '../map/layers.js';
+import { showRails } from '../map/rail-lines.js';
 import { touches } from '../map/aerial.js';
 import { coverage, fineSources } from '../map/mapterhorn.js';
 import { TERRAIN_TILES } from '../core/config.js';
 import { toUtm, fmtMgrs } from '../core/coords.js';
 import { lookupRegion } from '../core/region.js';
+import { LICENSE_URL, licenseOf, ownerPart, ruleOf } from '../core/licenses.js';
 import { makeZip } from './zip.js';
 import { t } from '../core/i18n.js';
 
@@ -28,21 +32,46 @@ const unm = (x, y) => [(x * 180) / HALF, (Math.atan(Math.sinh(y / R)) * 180) / M
 /** Längen in EPSG:3857 sind um 1/cos(Breite) zu groß */
 const stretch = (b) => 1 / Math.cos((unm(0, (b[1] + b[3]) / 2)[1] * Math.PI) / 180);
 
-/** Ecken [West, Süd, Ost, Nord] in Grad → in EPSG:3857 */
-export const mercBounds = ([w, s, e, n]) => [mx(w), my(s), mx(e), my(n)];
+/** Punkt in Grad ↔ in EPSG:3857 */
+export const toMerc = ([lon, lat]) => [mx(lon), my(lat)];
+export const fromMerc = ([x, y]) => unm(x, y);
 /** Breite und Höhe am Boden in Metern */
 export const groundSize = (b) => { const k = stretch(b); return [(b[2] - b[0]) / k, (b[3] - b[1]) / k]; };
 
 /* ── Genauigkeit ──────────────────────────────────────────────────────────── */
 
-const MAX_IMAGE = 4096;                     // mehr zeichnet am Handy nicht jede Grafikkarte auf einmal
+const MAX_ONCE = 4096;                      // mehr zeichnet nicht jede Grafikkarte auf einmal
+const PIECE = 2048;                         // größere Bilder entstehen aus Stücken
+const MAX_SIDE = 8192;
+const MAX_ZOOM = 19;                        // 0,19 m je Bildpunkt in Mitteleuropa, feiner sind die Luftbilder nicht
+/** So viele Bildpunkte fasst eine Zeichenfläche: iPhone und iPad 16,7 Millionen, andere Handys knapp gerechnet */
+const maxPixels = () => (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) ? 16.7e6 : matchMedia('(pointer: coarse)').matches ? 36e6 : 67e6);
 const MAX_HEIGHTS = 3000;
-const STEPS = [0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
-/** Drei Stufen (Meter je Bildpunkt), grob nach fein – die feinste, die noch geht, zuletzt */
-export function steps(b, kind) {
+const STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+/** Meter in EPSG:3857 je Bildpunkt, wenn das Bild aus Kacheln (256 Punkte) dieser Zoomstufe besteht */
+const zoomRes = (z) => (2 * HALF) / 256 / 2 ** z;
+/** Meter am Boden je Bildpunkt */
+export const zoomStep = (b, z) => zoomRes(z) / stretch(b);
+/** Bild in dieser Zoomstufe: Bildpunkte und wie viele Kacheln darin stecken */
+export function imageSize(b, z) {
+  const g = grid(b, zoomStep(b, z)), span = (2 * HALF) / 2 ** z;
+  const n = (lo, hi) => Math.floor(hi / span) - Math.floor(lo / span) + 1;
+  return { w: g.w, h: g.h, tiles: n(g.b[0], g.b[2]) * n(g.b[1], g.b[3]) };
+}
+/** Zoomstufen fürs Bild { min, max, start }. Schrift bräche an den Rändern der Stücke – mit ihr bleibt es bei einem */
+export function zooms(b, { text }) {
+  const w = b[2] - b[0], h = b[3] - b[1], side = text ? MAX_ONCE : MAX_SIDE, area = maxPixels();
+  const fits = (z) => Math.max(w, h) / zoomRes(z) <= side && (w * h) / zoomRes(z) ** 2 <= area;
+  let max = MAX_ZOOM;
+  while (max > 0 && !fits(max)) max -= 1;
+  let start = max;
+  while (start > 0 && Math.max(w, h) / zoomRes(start) > 2500) start -= 1;
+  return { min: Math.max(0, max - 5), max, start };
+}
+/** Höhen: drei Stufen (Meter je Punkt), grob nach fein – die feinste, die noch geht, zuletzt */
+export function steps(b) {
   const long = Math.max(...groundSize(b));
-  const max = kind === 'image' ? MAX_IMAGE : MAX_HEIGHTS;
-  const from = STEPS.findIndex((m) => m >= (kind === 'image' ? 0.25 : 1) && long / m <= max);
+  const from = STEPS.findIndex((m) => long / m <= MAX_HEIGHTS);
   return from < 0 ? [] : STEPS.slice(from, from + 3).reverse();
 }
 /** Raster: ganze Bildpunkte, die Mitte bleibt */
@@ -64,13 +93,13 @@ export function estimate(b, { image, format = 'jpg', base, heights }) {
 /* ── Bild ─────────────────────────────────────────────────────────────────── */
 
 /** Stil der Hauptkarte ohne alles, was die App selbst darauf legt (Route, Treffer, Standort) und ohne 3D */
-function flatStyle(map, { base, names, relief, sat, trails }) {
+function flatStyle(map, { base, names, relief, sat, trails, ext }) {
   const s = map.getStyle();
   const road = firstRoadLayer(map);
-  const isBase = (l) => l.type === 'background' || ['vector', 'raster'].includes(s.sources[l.source]?.type) && !/^(sat-|wmt-|own-)/.test(l.source);
+  const isBase = (l) => l.type === 'background' || ['vector', 'raster'].includes(s.sources[l.source]?.type) && !/^(sat-|wmt-|own-|ext-)/.test(l.source);
   let layers = [];
   if (base === 'map' || (base === 'sat' && names)) {
-    layers = s.layers.filter((l) => isBase(l) && !['fill-extrusion', 'custom'].includes(l.type) && l.layout?.visibility !== 'none' && !/^(route|hl-|highlight|reach|traffic|nav-|poi-dot)/.test(l.id));
+    layers = s.layers.filter((l) => isBase(l) && !['fill-extrusion', 'custom'].includes(l.type) && l.layout?.visibility !== 'none' && !/^(route|hl-|highlight|reach|traffic|nav-|poi-dot|rails-)/.test(l.id));
     layers = layers.map((l) => (l.id === 'building' ? { ...l, maxzoom: 24 } : l));
   }
   const sources = Object.fromEntries(Object.entries(s.sources).filter(([id]) => layers.some((l) => l.source === id)));
@@ -95,50 +124,105 @@ function flatStyle(map, { base, names, relief, sat, trails }) {
     sources[x.id] = { type: 'raster', tileSize: 256, maxzoom: 17, tiles: [x.tiles] };
     layers.push({ id: x.id, type: 'raster', source: x.id, paint: { 'raster-opacity': 0.85, 'raster-fade-duration': 0 } });
   }
+  for (const x of ext.flatMap((e) => e.layers)) {
+    sources[x.id] = x.source;
+    for (const l of x.layers) layers.push({ ...l, layout: { ...l.layout, visibility: 'visible' } });
+  }
   return { version: 8, glyphs: s.glyphs, ...(s.sprite ? { sprite: s.sprite } : {}), sources, layers };
 }
 
+/** Zweite Karte: flach, genordet, nur mit dem, was ins Bild soll. `main` ist die Karte der App */
+export function previewMap(main, want, options) {
+  const m = new maplibregl.Map({
+    style: flatStyle(main, want), maxZoom: 24, attributionControl: false, fadeDuration: 0, renderWorldCopies: false,
+    transformRequest: (url) => { for (const [prefix, auth] of AUTH) if (url.startsWith(prefix)) return { url, headers: { Authorization: auth } }; return undefined; },
+    ...options,
+  });
+  // Symbole, die WMap zur Laufzeit nachliefert
+  m.setMissingStyleImageResolver((id) => {
+    const img = main.getImage(id);
+    if (img && !m.hasImage(id)) m.addImage(id, img.data, { pixelRatio: img.pixelRatio, sdf: img.sdf });
+  });
+  return m;
+}
+/** Bahnstrecken und eigene Ebenen: Sie legen ihre Quellen selbst an, der Stil muss dafür geladen sein */
+function extras(main, m, { rails, own }) {
+  if (rails) {
+    const tiles = main.getStyle().sources.openmaptiles;
+    if (tiles && !m.getSource('openmaptiles')) m.addSource('openmaptiles', tiles);
+    showRails(m, true, m.getStyle().layers.find((l) => l.type === 'symbol')?.id);
+  }
+  for (const l of own) showLayer(m, { ...l, visible: true });
+}
+/** Vorschau auf eine neue Auswahl umstellen */
+export function dress(main, m, want) {
+  const set = () => { m.setStyle(flatStyle(main, want)); extras(main, m, want); };
+  if (m.wmapReady) { set(); return; }
+  m.wmapNext = set;                    // erst laden lassen, dann nur die letzte Auswahl
+  if (m.wmapWaits) return;
+  m.wmapWaits = true;
+  m.once('load', () => { m.wmapReady = true; m.wmapNext(); });
+}
+
 const LOAD_MS = 120000;
-async function drawImage(map, g, want, signal) {
+async function drawImage(map, g, want, { signal, onPiece, credit }) {
+  const once = Math.max(g.w, g.h) <= MAX_ONCE;
+  const pw = once ? g.w : Math.min(g.w, PIECE), ph = once ? g.h : Math.min(g.h, PIECE);
   const box = Object.assign(document.createElement('div'), { ariaHidden: 'true' });
-  box.style.cssText = `position:fixed;left:-20000px;top:0;width:${g.w}px;height:${g.h}px;pointer-events:none`;
+  box.style.cssText = `position:fixed;left:-20000px;top:0;width:${pw}px;height:${ph}px;pointer-events:none`;
   document.body.append(box);
   let m = null;
   try {
-    const [lon, lat] = unm((g.b[0] + g.b[2]) / 2, (g.b[1] + g.b[3]) / 2);
-    m = new maplibregl.Map({
-      container: box, style: flatStyle(map, want), center: [lon, lat], zoom: Math.log2((2 * HALF) / 512 / g.res),
-      minZoom: -2, maxZoom: 24, interactive: false, attributionControl: false, pixelRatio: 1, fadeDuration: 0, renderWorldCopies: false,
-      maxCanvasSize: [MAX_IMAGE, MAX_IMAGE], canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
-      transformRequest: (url) => { for (const [prefix, auth] of AUTH) if (url.startsWith(prefix)) return { url, headers: { Authorization: auth } }; return undefined; },
-    });
-    // Symbole, die WMap zur Laufzeit nachliefert
-    m.setMissingStyleImageResolver((id) => {
-      const img = map.getImage(id);
-      if (img && !m.hasImage(id)) m.addImage(id, img.data, { pixelRatio: img.pixelRatio, sdf: img.sdf });
+    const centre = (px, py) => unm(g.b[0] + (px + pw / 2) * g.res, g.b[3] - (py + ph / 2) * g.res);
+    m = previewMap(map, want, {
+      container: box, center: centre(0, 0), zoom: Math.log2((2 * HALF) / 512 / g.res), minZoom: -2, interactive: false, pixelRatio: 1,
+      maxCanvasSize: [MAX_ONCE, MAX_ONCE], canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
     });
     const failed = new Set();
     m.on('error', (e) => { if (e.sourceId) failed.add(e.sourceId); });
-    await new Promise((resolve, reject) => {
+    /** Warten, bis alles gezeichnet ist */
+    const quiet = (start) => new Promise((resolve, reject) => {
       const late = setTimeout(() => reject(new Error(t('area_export.error.timeout'))), LOAD_MS);
       signal?.addEventListener('abort', () => reject(signal.reason), { once: true });
-      m.once('load', () => {
-        for (const l of want.own) showLayer(m, { ...l, visible: true });
-        // Ruhe erst nach den eigenen Ebenen abwarten
-        m.once('idle', () => { clearTimeout(late); resolve(); });
-        m.triggerRepaint();
-      });
+      start(() => { m.once('idle', () => { clearTimeout(late); resolve(); }); m.triggerRepaint(); });
     });
-    const src = m.getCanvas();
-    if (src.width !== g.w || src.height !== g.h) throw new Error(t('area_export.error.too_big'));
     const out = Object.assign(document.createElement('canvas'), { width: g.w, height: g.h });
     const ctx = out.getContext('2d');
+    if (!ctx) throw new Error(t('area_export.error.too_big'));
     if (want.format !== 'png') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, g.w, g.h); }
-    ctx.drawImage(src, 0, 0);
+    const spots = [];
+    for (let y = 0; y < g.h; y += ph) for (let x = 0; x < g.w; x += pw) spots.push([x, y]);
+    for (const [i, [x, y]] of spots.entries()) {
+      onPiece?.(i + 1, spots.length);
+      await quiet((go) => {
+        if (i) { m.jumpTo({ center: centre(x, y) }); go(); } else m.once('load', () => { extras(map, m, want); go(); });
+      });
+      signal?.throwIfAborted();
+      const src = m.getCanvas();
+      if (src.width !== pw || src.height !== ph) throw new Error(t('area_export.error.too_big'));
+      ctx.drawImage(src, x, y);
+    }
+    if (credit) stamp(ctx, g, credit);
     const blob = await new Promise((r) => { out.toBlob(r, MIME[want.format], 0.9); });
     if (!blob || blob.type !== MIME[want.format]) throw new Error(t('area_export.error.too_big'));
     return { bytes: new Uint8Array(await blob.arrayBuffer()), failed: [...failed] };
   } finally { m?.remove(); box.remove(); }
+}
+/** Quellenangabe klein auf hellem Streifen unten im Bild */
+function stamp(ctx, g, text) {
+  const size = Math.round(Math.min(28, Math.max(9, g.w / 75))), pad = Math.round(size * 0.4);
+  ctx.font = `${size}px system-ui, sans-serif`;
+  const lines = [''];
+  for (const word of text.split(' ')) {
+    const next = `${lines.at(-1)} ${word}`.trim();
+    if (lines.at(-1) && ctx.measureText(next).width > g.w - 2 * pad) lines.push(word); else lines[lines.length - 1] = next;
+  }
+  const h = Math.round(lines.length * size * 1.3 + pad);
+  ctx.fillStyle = 'rgb(255 255 255 / .78)';
+  ctx.fillRect(0, g.h - h, g.w, h);
+  ctx.fillStyle = '#1c1f24';
+  ctx.textBaseline = 'top';
+  lines.forEach((l, i) => ctx.fillText(l, pad, g.h - h + pad * 0.7 + i * size * 1.3));
 }
 const MIME = { jpg: 'image/jpeg', webp: 'image/webp', png: 'image/png' };
 const WORLD = { jpg: 'jgw', webp: 'wld', png: 'pgw' };
@@ -273,14 +357,6 @@ const DGM = {
   'Nordrhein-Westfalen': ['© Geobasis NRW', 'dl-de/zero-2-0'], 'Rheinland-Pfalz': ['© GeoBasis-DE/LVermGeoRP', 'dl-de/by-2-0'], Saarland: ['© GeoBasis DE/LVGL-SL', 'dl-de/by-2-0'],
   Sachsen: ['© GeoSN', 'dl-de/by-2-0'], 'Sachsen-Anhalt': ['© LVermGeo Sachsen-Anhalt', 'dl-de/by-2-0'], 'Schleswig-Holstein': ['© GeoBasis-DE/LVermGeo SH', 'CC BY 4.0'], Thüringen: ['© GDI-Th', 'dl-de/by-2-0'],
 };
-const LICENSE_URL = {
-  'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY-SA': 'https://creativecommons.org/licenses/by-sa/3.0/', 'dl-de/by-2-0': 'https://www.govdata.de/dl-de/by-2-0',
-  'dl-de/zero-2-0': 'https://www.govdata.de/dl-de/zero-2-0', ODbL: 'https://www.openstreetmap.org/copyright',
-  'CC BY 3.0 AU': 'https://creativecommons.org/licenses/by/3.0/au/', 'Open Government Licence – Ontario': 'https://www.ontario.ca/page/open-government-licence-ontario',
-  CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'Licence Ouverte 2.0': 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/',
-};
-const ruleOf = (license) => (!license ? 'unknown' : /zero|public domain|CC0/i.test(license) ? 'free' : /BY-SA/.test(license) ? 'share' : 'name');
-
 /** Liefert der Dienst eines Landes hier ein Bild? Kleine Probe – im Zweifel gilt: ja (lieber ein Land zu viel genannt) */
 async function covers(x, b, signal) {
   const [w, s, e, n] = x.bounds;
@@ -298,13 +374,18 @@ async function covers(x, b, signal) {
 }
 
 /**
- * Was im Ausschnitt steckt: [{ what, by, license, rule, url }] – `rule`: free (nichts nötig), name (Quelle nennen),
- * share (dazu gleiche Lizenz beim Weitergeben), resale (nicht verkaufen), ask (keine förmliche Lizenz), unknown (eigene Ebene)
+ * Was im Ausschnitt steckt: [{ what, by, license, rule, url, of }] – `of`: wozu es gehört (base, names, relief, heights,
+ * Schlüssel der Ebene), `rule`: free (nichts nötig), name (Quelle nennen),
+ * share (dazu gleiche Lizenz beim Weitergeben), resale (nicht verkaufen), ask (keine förmliche Lizenz), nc (nicht gewerblich), nd (nicht verändern),
+ * unknown (Lizenz prüfen: private Ebene oder nicht erkannt)
  */
-export async function sourcesOf(b, { base, names, relief, sat, trails, own, image, heights }, signal) {
+export async function sourcesOf(b, { base, names, relief, sat, trails, own, rails, ext, image, heights }, signal) {
   const out = [];
-  const add = (what, by, license, url, rule) => { if (!out.some((s) => s.what === what && s.by === by)) out.push({ what, by, license, rule: rule ?? ruleOf(license), url: url ?? LICENSE_URL[license] ?? '' }); };
-  const osm = () => add(t('area_export.source.map'), '© OpenStreetMap, © OpenMapTiles, OpenFreeMap', 'ODbL');
+  const add = (of, what, by, license, url, rule) => {
+    const known = out.find((s) => s.what === what && s.by === by);
+    if (known) known.of.add(of); else out.push({ of: new Set([of]), what, by, license, rule: rule ?? ruleOf(license), url: url ?? LICENSE_URL[license] ?? '' });
+  };
+  const osm = (of) => add(of, t('area_export.source.map'), '© OpenStreetMap, © OpenMapTiles, OpenFreeMap', 'ODbL');
   const at = [[0.5, 0.5], [0.05, 0.05], [0.95, 0.05], [0.05, 0.95], [0.95, 0.95]].map(([u, v]) => unm(b[0] + (b[2] - b[0]) * u, b[1] + (b[3] - b[1]) * v));
   const regions = (await Promise.all(at.map((p) => lookupRegion(p).catch(() => null)))).filter(Boolean);
   const states = new Set(regions.filter((r) => r.country === 'de').map((r) => r.state));
@@ -314,8 +395,8 @@ export async function sourcesOf(b, { base, names, relief, sat, trails, own, imag
       // Was Mapterhorn scharf hat, nennt seine Quellen selbst. Deckt es alles ab, kommt kein Dienst eines Landes dazu
       const at4326 = [...unm(b[0], b[1]), ...unm(b[2], b[3])];
       const fine = await fineSources(at4326).catch(() => []);
-      for (const s of fine) add(s.name, `${s.by} (Mapterhorn)`, s.license, s.url);
-      if (!fine.length && lands.has('ch')) add(t('area_export.source.swiss'), '© swisstopo (Mapterhorn)', 'Open Government Data', 'https://www.swisstopo.admin.ch');
+      for (const s of fine) add('base', s.name, `${s.by} (Mapterhorn)`, s.license, s.url);
+      if (!fine.length && lands.has('ch')) add('base', t('area_export.source.swiss'), '© swisstopo (Mapterhorn)', 'Open Government Data', 'https://www.swisstopo.admin.ch');
       const alone = (await coverage(at4326)).state === 'full';
       const official = alone ? [] : sat.filter((x) => (x.probe ?? x.tiles).includes('{bbox-epsg-3857}'));
       const hit = await Promise.all(official.map((x) => covers(x, b, signal)));
@@ -323,25 +404,34 @@ export async function sourcesOf(b, { base, names, relief, sat, trails, own, imag
         if (!hit[i]) return;
         // „Luftbild Niedersachsen: © LGLN (CC BY 4.0)“
         const [, what, by, license] = x.attribution.match(/^(.*?)\s?:\s(.*) \(([^()]*)\)$/) ?? [null, x.attribution, '', ''];
-        add(what, by, license);
+        add('base', what, by, license);
       });
-      for (const x of alone ? [] : sat) if (x.land && x.by && touches(x.land, at4326)) add(x.attribution.split(': ')[0], x.by, x.license, undefined, x.rule);
-      add(t('area_export.source.satellite'), t('area_export.source.copernicus'), 'Copernicus', 'https://mapterhorn.com/attribution');
-      if (names) osm();
-    } else if (base === 'map') osm();
-    for (const x of trails) add(x.label, '© waymarkedtrails.org, OpenStreetMap', 'CC BY-SA', 'https://waymarkedtrails.org');
-    for (const l of own) add(l.name, (l.raster?.attribution ?? l.source?.attribution ?? '').replace(/<[^>]+>/g, ''), '');
+      for (const x of alone ? [] : sat) if (x.land && x.by && touches(x.land, at4326)) add('base', x.attribution.split(': ')[0], x.by, x.license, undefined, x.rule);
+      add('base', t('area_export.source.satellite'), t('area_export.source.copernicus'), 'Copernicus', 'https://mapterhorn.com/attribution');
+      if (names) osm('names');
+    } else if (base === 'map') osm('base');
+    for (const x of trails) add(x.key, x.label, '© waymarkedtrails.org, OpenStreetMap', 'CC BY-SA', 'https://waymarkedtrails.org');
+    if (rails) add('rails', t('layers_menu.rails.title'), '© OpenStreetMap', 'ODbL');
+    const free = (of, what, text) => { const plain = String(text ?? '').replace(/<[^>]+>/g, ''), license = licenseOf(plain); add(of, what, ownerPart(plain), license); };
+    for (const l of own) {
+      free(`own:${l.id}`, l.name, l.raster?.attribution || l.attribution || l.source?.attribution);
+      if (l.overlay?.attribution) free(`own:${l.id}`, l.name, l.overlay.attribution);
+    }
+    for (const x of ext) for (const c of x.credits) free(`ext:${x.id}`, x.name, c);
   }
-  if (heights || (image && relief)) {
+  for (const of of [image && relief && 'relief', heights && 'heights'].filter(Boolean)) {
     const known = [...states].filter((s) => DGM[s]);
-    for (const s of known) add(t('area_export.source.heights_in', { land: s }), `${DGM[s][0]} (Mapterhorn)`, DGM[s][1]);
-    if (!known.length || lands.size > 1 || known.length < states.size) add(t('area_export.source.heights'), 'Mapterhorn', t('area_export.source.open'), 'https://mapterhorn.com/attribution');
+    for (const s of known) add(of, t('area_export.source.heights_in', { land: s }), `${DGM[s][0]} (Mapterhorn)`, DGM[s][1]);
+    if (!known.length || lands.size > 1 || known.length < states.size) add(of, t('area_export.source.heights'), 'Mapterhorn', t('area_export.source.open'), 'https://mapterhorn.com/attribution');
   }
   return out;
 }
 
 /** Fertige Quellenangabe in einer Zeile */
 export const creditLine = (sources) => [...new Set(sources.filter((s) => s.by || s.license).map((s) => `${s.what}: ${[s.by, s.license && `(${s.license})`].filter(Boolean).join(' ')}`))].join('; ');
+
+/** Kurz, für den Streifen im Bild */
+const stampLine = (sources) => [...new Set(sources.filter((s) => s.by).map((s) => (s.license ? `${s.by} (${s.license})` : s.by)))].join(' · ');
 
 function licenseText(sources, note) {
   return `# ${t('area_export.license.title')}\n\n${t('area_export.license.intro')}\n\n${sources.map((s) => `## ${s.what}\n\n- ${t('area_export.license.by')}: ${s.by || t('area_export.license.unknown')}\n- ${t('area_export.license.license')}: ${s.license || t('area_export.license.unknown')}${s.url ? ` – <${s.url}>` : ''}\n- ${t(`area_export.rule.${s.rule}`)}\n`).join('\n')}\n## ${t('area_export.license.credit')}\n\n> ${creditLine(sources)}\n${note ? `\n${note}\n` : ''}`;
@@ -350,8 +440,8 @@ function licenseText(sources, note) {
 /* ── Alles zusammen ───────────────────────────────────────────────────────── */
 
 /**
- * `want`: { image: m|0, heights: m|0, format, base: 'map'|'sat'|'none', names, relief, sat: [Quellen], trails: [{ id, tiles,
- * label }], own: [Ebenen], labels: [Namen fürs JSON] } → { blob, missing: [Quellen mit Fehlern] }
+ * `want`: { image: m|0, heights: m|0, format, base: 'map'|'sat'|'none', names, relief, sat: [Quellen], trails: [{ key, id, tiles,
+ * label }], own: [Ebenen], rails, ext: [extLayers()], stamp, labels: [Namen fürs JSON] } → { blob, missing: [Quellen mit Fehlern] }
  */
 export async function exportArea(map, b, want, { onProgress = () => {}, signal } = {}) {
   const files = [];
@@ -368,7 +458,8 @@ export async function exportArea(map, b, want, { onProgress = () => {}, signal }
   sources.catch(() => {});
   if (want.image) {
     onProgress('image');
-    const r = await drawImage(map, main, want, signal);
+    const credit = want.stamp ? stampLine((await sources).filter((s) => !(s.of.size === 1 && s.of.has('heights')))) : '';
+    const r = await drawImage(map, main, want, { signal, credit, onPiece: (i, n) => { if (n > 1) onProgress('image', i / n, `${i}/${n}`); } });
     missing = r.failed;
     const name = `bild.${want.format}`;
     files.push({ path: name, data: r.bytes }, { path: `bild.${WORLD[want.format]}`, data: worldFile(main) }, { path: 'bild.prj', data: WKT }, { path: `${name}.aux.xml`, data: auxFile(main) });

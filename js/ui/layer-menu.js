@@ -14,13 +14,16 @@
  *                Straßen zurück und das Relief hervor. Alles Weitere (holen, eigene Quelle, Deckkraft) unter
  *                „Verwalten“
  *   Herunterladen  der Ausschnitt als ZIP (ui/area-export.js)
- * An und aus geht alles mit Chips; ein Hinweis bzw. die Legende steht nur bei dem, was an ist.
+ * Das Popup hängt am Knopf. Es zeigt höchstens fünf dieser Ebenen: was an ist, dann die zuletzt benutzten. Gibt es
+ * mehr, führt „Alle Ebenen“ zu einer Liste mit Suche, nach Herkunft sortiert (an, eigene, Erweiterungen). Ein Hinweis
+ * bzw. die Legende steht nur bei dem, was an ist.
  *
  * Die Wahl bleibt gespeichert (localStorage „wmap.layers“).
  */
 import { readLayers, saveLayers } from '../data/builtin-layers.js';
 import { RELIEF, RELIEF_FOCUS, underRoute } from '../map/map.js';
 import { layers as ownLayers, showLayer, hideLayer } from '../map/layers.js';
+import { extLayers, showExt } from '../extensions/on-map.js';
 import { aerialProtocol } from '../map/aerial.js';
 import { SAT, YEARS, satOf, showSatellite } from '../map/satellite.js';
 import { showRails, RAIL_KINDS } from '../map/rail-lines.js';
@@ -29,19 +32,18 @@ import { refreshLive, isShared } from '../data/own-map.js';
 import { esc } from '../core/geo.js';
 import { t } from '../core/i18n.js';
 
-const DEFAULT = { base: 'map', relief: true, hiking: false, cycling: false, mtb: false, slopes: false, rails: false, houses: true, year: '', added: [] };
+const DEFAULT = { base: 'map', relief: true, hiking: false, cycling: false, mtb: false, slopes: false, rails: false, houses: true, year: '', added: [], recent: [] };
+const ROWS = 5;                         // so viele Ebenen stehen gleich im Popup
+const GROUP = 3;                        // so viele je Herkunft in „Alle Ebenen“, der Rest auf Wunsch
 
 const TRAILS = {
   hiking: { label: t('layers_menu.trails.hiking'), icon: 'hiking', url: 'hiking' },
   cycling: { label: t('layers_menu.trails.cycling'), icon: 'directions_bike', url: 'cycling' },
   mtb: { label: t('layers_menu.trails.mtb'), icon: 'landscape', url: 'mtb' },
-  slopes: { label: t('layers_menu.trails.slopes'), icon: 'downhill_skiing', url: 'slopes', hint: t('layers_menu.trails.slopes_hint') },
+  slopes: { label: t('layers_menu.trails.slopes'), icon: 'downhill_skiing', url: 'slopes' },
 };
 /* Mitgelieferte Ebenen, wie sie im Menü heißen (data/builtin-layers.js) */
-const EXTRA = {
-  ...Object.fromEntries(Object.entries(TRAILS).map(([k, x]) => [k, { ...x, hint: x.hint ?? t('layers_menu.trails.hint') }])),
-  rails: { label: t('layers_menu.rails.title'), icon: 'train', hint: '' },
-};
+const EXTRA = { ...TRAILS, rails: { label: t('layers_menu.rails.title'), icon: 'train' } };
 const trailTiles = (x) => `https://tile.waymarkedtrails.org/${x.url}/{z}/{x}/{y}.png`;
 const WMT_ATTR = t('layers_menu.attribution.trails');
 
@@ -132,87 +134,144 @@ export function mountLayerMenu(map, { toast = () => {}, street = false } = {}) {
   box.setAttribute('aria-label', t('layers_menu.title'));
   document.body.append(box);
 
+  let page = 'main';                    // 'main' | 'all'
+  let query = '', wide = new Set();     // „Alle Ebenen“: Suche und aufgeklappte Gruppen
+  let picked = [];                      // Ebenen im Popup; bleiben stehen, solange es offen ist
+  let items = [];
   function toggle(open = box.hidden) {
     box.hidden = !open;
-    if (open) paint();
+    if (!open) return;
+    page = 'main'; query = ''; wide = new Set(); picked = [];
+    paint();
   }
   document.addEventListener('click', (e) => {
-    if (!box.hidden && !box.contains(e.target) && !e.target.closest('.layer-ctrl') && !e.target.closest('dialog')) toggle(false);
+    if (!box.hidden && !e.composedPath().includes(box) && !e.target.closest('.layer-ctrl') && !e.target.closest('dialog')) toggle(false);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) toggle(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) { if (page === 'all') { page = 'main'; paint(); } else toggle(false); } });
+  addEventListener('resize', () => { if (!box.hidden) place(); });
 
-  const chip = (name, on, icon, label, hint = '') => `<label class="export-chip" ${hint ? `title="${hint}"` : ''}><input type="checkbox" name="${name}" ${on ? 'checked' : ''}><span class="msr">${icon}</span> ${label}</label>`;
-  const chips = (label, list) => `<div class="export-chips" role="group" aria-label="${label}">${list.join('')}</div>`;
-  const base = (key, label) => `<button type="button" data-base="${key}" aria-pressed="${state.base === key}"><span class="layer-thumb thumb-${key}"></span>${label}</button>`;
-  /** Woher eine eigene Ebene kommt – im Tooltip */
-  const ownHint = (l) => esc(l.source?.kind === 'plugin' ? t('layers_menu.own.plugin_by', { operator: l.source.operator ?? '?' }) : l.raster?.auth ? t('layers_menu.own.private') : l.raster ? t('layers_menu.own.tiles') : t('layers_menu.own.objects', { count: l.count ?? '' }));
+  /** Neben den Knopf; passt es darunter nicht hin, rückt es nach oben */
+  function place() {
+    const b = document.querySelector('.layer-ctrl')?.getBoundingClientRect();
+    if (!b) return;
+    const edge = 8 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-top')) || 0);
+    box.style.right = `${innerWidth - b.left + 6}px`;
+    box.style.maxHeight = `${innerHeight - edge - 8}px`;
+    box.style.top = `${Math.max(edge, Math.min(b.top, innerHeight - box.offsetHeight - 8))}px`;
+  }
 
-  async function paint() {
+  /** Alles, was man zur Karte dazuschalten kann: Mitgeliefertes, eigene Ebenen, Ebenen von Erweiterungen */
+  async function collect() {
     try { own = (await ownLayers.all()).filter((l) => !isShared(l) || l.onMain); } catch { own = []; }
-    const notes = own.filter((l) => linkNote(l));
-    const extra = [
-      ...state.added.map((k) => chip(k, state[k], EXTRA[k].icon, EXTRA[k].label, EXTRA[k].hint)),
-      ...own.map((l) => chip(`own:${l.id}`, l.onMain && l.visible, l.raster ? 'grid_on' : 'scatter_plot', `<span class="chip-name">${esc(l.name)}</span>`, ownHint(l))),
+    items = [
+      ...state.added.map((k) => ({ key: k, kind: k === 'rails' ? 'rails' : 'trail', mine: false, label: EXTRA[k].label, icon: EXTRA[k].icon, from: 'WMap', on: !!state[k],
+        ...(TRAILS[k] ? { id: `wmt-${k}`, tiles: trailTiles(TRAILS[k]) } : {}) })),
+      ...own.map((l) => ({ key: `own:${l.id}`, kind: 'own', mine: !['plugin', 'preset'].includes(l.source?.kind), label: l.name, icon: l.raster ? 'grid_on' : 'scatter_plot', from: l.operator || l.source?.operator || '', on: !!(l.onMain && l.visible), layer: l })),
+      ...extLayers().map((x) => ({ key: `ext:${x.id}`, kind: 'ext', mine: false, label: x.name, icon: 'extension', from: x.operator, on: x.on, ext: x })),
     ];
-    box.innerHTML = `
-      <header><strong>${t('layers_menu.title')}</strong><button type="button" class="button" data-shape="round no-background" data-l="close" title="${t('common.close')}"><span class="msr">close</span></button></header>
+  }
+
+  const row = (key, on, icon, label, hint = '') => `<label class="layer-row"><span class="msr">${icon}</span><span><strong>${label}</strong>${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" data-shape="toggle" name="${esc(key)}" ${on ? 'checked' : ''}></label>`;
+  const chip = (key, on, icon, label) => `<label class="export-chip"><input type="checkbox" name="${key}" ${on ? 'checked' : ''}><span class="msr">${icon}</span>${label}</label>`;
+  const itemRow = (x, from = false) => row(x.key, x.on, x.icon, esc(x.label), from ? esc(x.from) : '');
+  const base = (key, label) => `<button type="button" data-base="${key}" aria-pressed="${state.base === key}"><span class="layer-thumb thumb-${key}"></span>${label}</button>`;
+  const link = (icon, label, attr, extra = '') => `<${attr.startsWith('href') ? 'a' : 'button type="button"'} class="layer-row layer-go" ${attr}><span class="msr">${icon}</span><span><strong>${label}</strong></span>${extra}<span class="msr">chevron_right</span></${attr.startsWith('href') ? 'a' : 'button'}>`;
+
+  function mainHtml() {
+    if (!picked.length) {
+      const recent = (x) => { const i = state.recent.indexOf(x.key); return i < 0 ? 999 : i; };
+      picked = [...items].sort((a, b) => b.on - a.on || recent(a) - recent(b)).slice(0, ROWS).map((x) => x.key);
+    }
+    const list = picked.map((k) => items.find((x) => x.key === k)).filter(Boolean);
+    const more = items.filter((x) => x.on && !picked.includes(x.key)).length;
+    const notes = own.filter((l) => l.onMain && linkNote(l));
+    return `
       <div class="layer-bases">
         ${base('map', t('layers_menu.base.map'))}
         ${base('sat', t('layers_menu.base.sat'))}
-        ${street && !embed ? `<button type="button" data-l="street"><span class="layer-thumb thumb-street"><span class="msr">streetview</span></span><span>${t('layers_menu.base.street')} <small class="layer-beta">${t('layers_menu.base.beta')}</small></span></button>` : ''}
+        ${street && !embed ? `<button type="button" data-l="street"><span class="layer-thumb thumb-street"><span class="msr">streetview</span><small class="layer-beta">${t('layers_menu.base.beta')}</small></span>${t('layers_menu.base.street')}</button>` : ''}
       </div>
       ${state.base === 'sat' ? `<label class="settings-select layer-year"><span><strong>${t('layers_menu.year.title')}</strong><small>${t(state.year ? 'layers_menu.year.hint_year' : 'layers_menu.year.hint_best')}</small></span>
         <select name="year"><option value="">${t('layers_menu.year.best')}</option>${YEARS.map((y) => `<option value="${y}" ${String(y) === String(state.year) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>` : ''}
-      <h4>${t('layers_menu.groups.map')}</h4>
-      ${chips(t('layers_menu.groups.map'), [
-    chip('relief', state.relief, 'terrain', t('layers_menu.relief.title'), t('layers_menu.relief.hint')),
-    chip('houses', state.houses, 'apartment', t('layers_menu.houses.title'), t('layers_menu.houses.hint')),
-  ])}
-      <h4>${t('layers_menu.own.title')}</h4>
-      ${extra.length ? chips(t('layers_menu.own.title'), extra) : `<p class="layer-note">${t('layers_menu.own.none')}</p>`}
-      ${state.rails ? `<p class="layer-note rail-kinds">${RAIL_KINDS.map((k) => `<span><i style="--c:${k.color}"></i>${t(`layers_menu.rails.${k.key}`)}</span>`).join(' ')}</p>` : ''}
-      ${outdoor() ? `<p class="layer-note">${t('layers_menu.trails.note')}</p>` : ''}
-      ${notes.map((l) => `<p class="layer-note">${esc(l.name)}: <span class="link-note">${esc(linkNote(l))}</span></p>`).join('')}
-      <div class="layer-actions">
-        <a class="button layer-manage" href="./karte.html?neu"><span class="msr">add_location_alt</span> ${t('own_map.new')}</a>
-        <a class="button layer-manage" href="./plugins.html${own.length ? '?f=own' : '?f=layer'}"><span class="msr">tune</span> ${t('layers_menu.manage')}</a>
-      </div>
-      <button type="button" class="layer-export" data-l="export"><span class="msr">download</span><span><strong>${t('area_export.title')}</strong><small>${t('area_export.hint')}</small></span><span class="msr">chevron_right</span></button>`;
+      <div class="export-chips layer-look">${chip('relief', state.relief, 'terrain', t('layers_menu.relief.title'))}${chip('houses', state.houses, 'apartment', t('layers_menu.houses.title'))}</div>
+      <div class="layer-part">${list.map((x) => itemRow(x)).join('') || `<p class="layer-note">${t('layers_menu.own.none')}</p>`}
+        ${state.rails && picked.includes('rails') ? `<p class="layer-note rail-kinds">${RAIL_KINDS.map((k) => `<span><i style="--c:${k.color}"></i>${t(`layers_menu.rails.${k.key}`)}</span>`).join(' ')}</p>` : ''}
+        ${outdoor() ? `<p class="layer-note">${t('layers_menu.trails.note')}</p>` : ''}
+        ${notes.map((l) => `<p class="layer-note">${esc(l.name)}: <span class="link-note">${esc(linkNote(l))}</span></p>`).join('')}
+        ${items.length > ROWS ? link('layers', t('layers_menu.all'), 'data-l="all"', `<small>${more ? t('layers_menu.more_on', { n: more }) : items.length}</small>`) : ''}</div>
+      <div class="layer-part">
+        ${embed ? '' : `${link('add_location_alt', t('own_map.new'), 'href="./karte.html?neu"')}
+        ${link('tune', t('layers_menu.manage'), `href="./plugins.html${own.length ? '?f=own' : '?f=layer'}"`)}`}
+        ${link('download', t('area_export.title'), 'data-l="export"')}</div>`;
+  }
+  function allList() {
+    const q = query.trim().toLowerCase();
+    if (q) return items.filter((x) => `${x.label} ${x.from}`.toLowerCase().includes(q)).map((x) => itemRow(x, true)).join('') || `<p class="layer-note">${t('layers_menu.no_match')}</p>`;
+    const by = (a, b) => a.label.localeCompare(b.label);
+    const group = (key, title, list) => {
+      if (!list.length) return '';
+      const few = key === 'on' || wide.has(key) || list.length <= GROUP + 1 ? list : list.slice(0, GROUP);
+      return `<h4>${title}<small>${list.length}</small></h4>${few.map((x) => itemRow(x, true)).join('')}${few.length < list.length ? `<button type="button" class="link-button" data-wide="${key}">${t('layers_menu.show_more', { n: list.length - few.length })}</button>` : ''}`;
+    };
+    const off = items.filter((x) => !x.on).sort(by);
+    return group('on', t('layers_menu.groups.on'), items.filter((x) => x.on).sort(by)) + group('own', t('layers_menu.groups.own'), off.filter((x) => x.mine)) + group('ext', t('layers_menu.groups.ext'), off.filter((x) => !x.mine));
+  }
+  const allHtml = () => `
+      <header><button type="button" class="button" data-shape="round no-background" data-l="back" title="${t('common.back')}"><span class="msr">arrow_back</span></button><strong>${t('layers_menu.all')}</strong></header>
+      <input type="search" name="q" placeholder="${t('layers_menu.search', { n: items.length })}" value="${esc(query)}">
+      <div class="layer-all">${allList()}</div>`;
+
+  async function paint() {
+    await collect();
+    const y = box.scrollTop;
+    box.classList.toggle('all', page === 'all');
+    box.innerHTML = page === 'all' ? allHtml() : mainHtml();
+    box.scrollTop = y;
+    place();
   }
 
   box.addEventListener('click', async (e) => {
     const base = e.target.closest('[data-base]')?.dataset.base;
     if (base) { state.base = base; save(); applyBase(); applyOutdoor(); paint().then(() => box.querySelector(`[data-base="${base}"]`)?.focus({ preventScroll: true })); return; }
+    const group = e.target.closest('[data-wide]')?.dataset.wide;
+    if (group) { wide.add(group); box.querySelector('.layer-all').innerHTML = allList(); place(); return; }
     const act = e.target.closest('[data-l]')?.dataset.l;
-    if (act === 'close') toggle(false);
+    if (act === 'all' || act === 'back') { page = act === 'all' ? 'all' : 'main'; query = ''; if (act === 'back') picked = []; paint(); }
     if (act === 'export') {
       toggle(false);
       const { openAreaExport } = await import('./area-export.js');
-      openAreaExport(map, {
-        state: { base: state.base, relief: state.relief, trails: Object.keys(TRAILS).filter((k) => state[k]) },
-        sat: SAT, own, toast,
-        trails: Object.entries(TRAILS).filter(([key]) => state.added.includes(key)).map(([key, x]) => ({ key, id: `wmt-${key}`, tiles: trailTiles(x), label: x.label, icon: x.icon })),
-      });
+      const dialog = openAreaExport(map, { state: { base: state.base, relief: state.relief }, sat: SAT, layers: items, toast });
+      if (window.__wmap) window.__wmap.areaExport = dialog;
     }
     if (act === 'street') { toggle(false); dispatchEvent(new CustomEvent('wmap:street')); }
   });
+  box.addEventListener('input', (e) => {
+    if (e.target.name === 'q') { query = e.target.value; box.querySelector('.layer-all').innerHTML = allList(); place(); }
+  });
   box.addEventListener('change', async (e) => {
-    const t = e.target;
-    if (!t.name) return;
-    if (t.name.startsWith('own:')) {
-      const l = own.find((x) => x.id === t.name.slice(4));
-      if (!l) return;
-      l.onMain = t.checked;
-      if (t.checked) l.visible = true;
+    const { name, checked, type, value } = e.target;
+    if (!name || name === 'q') return;
+    const item = items.find((x) => x.key === name);
+    if (item) state.recent = [name, ...state.recent.filter((k) => k !== name)].slice(0, 20);
+    if (item?.kind === 'own') {
+      const l = item.layer;
+      l.onMain = checked;
+      if (checked) l.visible = true;
+      save();
       await ownLayers.put(l);
       await applyOwn();
-      return;
+    } else if (item?.kind === 'ext') {
+      showExt(item.ext.id, checked);
+      save();
+    } else {
+      state[name] = type === 'checkbox' ? checked : value;
+      save();
+      applyAll();
     }
-    state[t.name] = t.type === 'checkbox' ? t.checked : t.value;
-    save();
-    applyAll();
-    // Neu gezeichnet: der Fokus bleibt auf dem Chip bzw. der Auswahl
-    paint().then(() => box.querySelector(`[name="${t.name}"]`)?.focus({ preventScroll: true }));
+    // In „Alle Ebenen“ bleibt die Liste stehen, damit nichts unter dem Finger wegrutscht
+    if (page === 'all') { item.on = checked; return; }
+    // Neu gezeichnet: der Fokus bleibt auf dem Schalter bzw. der Auswahl
+    paint().then(() => box.querySelector(`[name="${CSS.escape(name)}"]`)?.focus({ preventScroll: true }));
   });
 
   // Behaltene Karten mit eigener Adresse: einmal je Start nachsehen, ob es etwas Neues gibt

@@ -129,6 +129,7 @@ export async function activate(wmap) {
   const r = await fetch('https://pegel.example.org/pegel.geojson');
   await wmap.addLayer({
     id: 'pegel', geojson: await r.json(), color: '#1971c2',
+    attribution: '© Wasseramt, CC BY 4.0',
     onClick: ({ properties }) =&gt;
       wmap.showInfo({ title: properties.name, rows: properties }),
   });
@@ -147,7 +148,7 @@ export async function activate(wmap) {
             <div class="table-wrap"><table>
                 <tr><th><code>export function activate(wmap)</code></th><td data-i18n-html="plugin_howto.extension.api.activate">läuft beim Öffnen der Karte</td></tr>
                 <tr><th><code>export function tab(wmap, main)</code></th><td data-i18n-html="plugin_howto.extension.api.tab">füllt den eigenen Reiter; <code>main</code> ist ein leeres Element</td></tr>
-                <tr><th><code>wmap.addLayer({ id, … }), .removeLayer(id)</code></th><td data-i18n-html="plugin_howto.extension.api.layer"><code>geojson</code> mit <code>color</code> oder mit <code>type</code>, <code>paint</code>, <code>layout</code> wie in MapLibre; oder <code>tiles</code>; dazu <code>onClick</code></td></tr>
+                <tr><th><code>wmap.addLayer({ id, … }), .removeLayer(id)</code></th><td data-i18n-html="plugin_howto.extension.api.layer"><code>geojson</code> mit <code>color</code> oder mit <code>type</code>, <code>paint</code>, <code>layout</code> wie in MapLibre; oder <code>tiles</code>; dazu <code>onClick</code>; ohne <code>attribution</code> (Quelle) geht es nur aus dem eigenen Ordner</td></tr>
                 <tr><th><code>wmap.getView(), .onMove(fn), .flyTo({ center, zoom })</code></th><td data-i18n-html="plugin_howto.extension.api.view">Kartenausschnitt lesen und bewegen; bewegen nur ohne Touren</td></tr>
                 <tr><th><code>wmap.addMenuItem(icon, text, fn)</code></th><td data-i18n-html="plugin_howto.extension.api.menu">Eintrag im Menü der Karte (Symbole: Material Symbols)</td></tr>
                 <tr><th><code>wmap.toast(text), .showInfo({ … })</code></th><td data-i18n-html="plugin_howto.extension.api.info">kurze Meldung unten; Dialog mit <code>title</code>, <code>text</code> und Tabelle <code>rows</code></td></tr>

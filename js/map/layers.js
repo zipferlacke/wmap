@@ -148,7 +148,7 @@ export function showLayer(map, layer, { before } = {}) {
   }
   const [color, byValue] = colorExpr(layer);
   const o = layer.opacity ?? 1;
-  map.addSource(src, { type: 'geojson', data: layer.data, promoteId: undefined });
+  map.addSource(src, { type: 'geojson', data: layer.data, promoteId: undefined, ...(layer.attribution ? { attribution: esc(layer.attribution) } : {}) });
   const geom = (types) => ['in', ['geometry-type'], ['literal', types]];
   map.addLayer({ id: fill, type: 'fill', source: src, filter: geom(['Polygon', 'MultiPolygon']),
     paint: { 'fill-color': color, 'fill-opacity': 0.35 * o } }, before);

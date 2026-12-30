@@ -994,7 +994,6 @@
         "script": "Funktion (JavaScript)"
       },
       "link": "Link (https)",
-      "attribution": "Kildeangivelse",
       "data_date": "Dataenes stand",
       "publish": "Udbyd offentligt – ellers kun til dig",
       "published": "Udgivet – for alle i kataloget",
@@ -1211,7 +1210,7 @@
         "code": "{\n  \"name\": \"Vandstand\",\n  \"description\": \"Viser vandstanden i åen.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Vandstand', () => wmap.toast('OK'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    attribution: '© Wasseramt, CC BY 4.0',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Vandstand', () => wmap.toast('OK'));\n}"
       },
       "box": "Hver funktion kører afskærmet: Den kan ikke nå noget i WMap og får kun det, der står i dens <code>wmap-plugin.json</code>, og som brugeren tillader.",
       "rights": {
@@ -1227,7 +1226,7 @@
         "title": "Hvad der findes",
         "activate": "kører, når kortet åbnes",
         "tab": "udfylder sin egen fane; <code>main</code> er et tomt element",
-        "layer": "<code>geojson</code> med <code>color</code> eller med <code>type</code>, <code>paint</code>, <code>layout</code> som i MapLibre; eller <code>tiles</code>; desuden <code>onClick</code>",
+        "layer": "<code>geojson</code> med <code>color</code> eller med <code>type</code>, <code>paint</code>, <code>layout</code> som i MapLibre; eller <code>tiles</code>; desuden <code>onClick</code>; uden <code>attribution</code> (kilde) kun fra din egen mappe",
         "view": "læse og flytte kortudsnittet; flytte kun uden ture",
         "menu": "punkt i kortets menu (ikoner: Material Symbols)",
         "info": "kort besked nederst; dialog med <code>title</code>, <code>text</code> og tabel <code>rows</code>",
@@ -5187,9 +5186,7 @@
       "hiking": "Vandrestier",
       "cycling": "Cykelstier",
       "mtb": "Mountainbike",
-      "hint": "afmærkede ruter, Waymarked Trails",
       "slopes": "Skipister & løjper",
-      "slopes_hint": "også skiture og kælkebaner, Waymarked Trails",
       "note": "Afmærkede ruter fra Waymarked Trails. Store veje træder tilbage, relieffet træder frem."
     },
     "title": "Lag",
@@ -5200,15 +5197,9 @@
       "beta": "Beta"
     },
     "relief": {
-      "title": "Relief",
-      "hint": "Skygger på skråninger – også på fladt kort set oppefra"
+      "title": "Relief"
     },
     "own": {
-      "title": "Egne lag & udvidelser",
-      "plugin_by": "Udvidelse fra {operator}",
-      "private": "privat kilde",
-      "tiles": "Kortfliser",
-      "objects": "{count} objekter",
       "none": "Ingen endnu. Under „Administrer“ finder du vandrestier, jernbaner, luftfotos og mere."
     },
     "manage": "Administrer",
@@ -5220,8 +5211,7 @@
       "hint_year": "Kun satellit, 10 m pr. pixel, uden luftfotos"
     },
     "houses": {
-      "title": "3D-bygninger",
-      "hint": "Fra: kun det flade billede"
+      "title": "3D-bygninger"
     },
     "rails": {
       "title": "Jernbaner",
@@ -5231,8 +5221,15 @@
       "tram": "Letbane"
     },
     "groups": {
-      "map": "På kortet"
-    }
+      "on": "Til",
+      "own": "Dine egne",
+      "ext": "Udvidelser"
+    },
+    "all": "Alle lag",
+    "more_on": "{n} mere slået til",
+    "search": "Søg i {n} lag",
+    "no_match": "Intet passende lag",
+    "show_more": "Vis {n} mere"
   },
   "news": {
     "message_title": "Nyhed",
@@ -5643,7 +5640,8 @@
       "tile_link": "Fliselinks skal indeholde {z}/{x}/{y} – WMS-links {bbox-epsg-3857}",
       "script": "En funktion er en wmap-plugin.json eller en JavaScript-fil",
       "not_yours": "Det er ikke din udvidelse",
-      "not_found": "Udvidelse ikke fundet eller privat"
+      "not_found": "Udvidelse ikke fundet eller privat",
+      "needs_credit": "Kataloget kræver en kildeangivelse (copyright og licens)"
     },
     "share": {
       "unknown_kind": "Ukendt type",
@@ -5744,33 +5742,24 @@
   },
   "area_export": {
     "title": "Hent udsnit",
-    "hint": "Billede og højdedata som ZIP",
-    "what": {
-      "both": "Billede + højde",
-      "image": "Kun billede",
-      "heights": "Kun højde"
-    },
     "base": "Grundkort i billedet",
     "none": "Intet",
     "layers": "Lag i billedet",
     "names": "Veje og navne",
-    "own": "eget lag",
-    "plugin": "Udvidelse",
-    "detail": "Nøjagtighed pr. pixel",
     "image": "Billede",
-    "heights": "Højde",
+    "heights": "Højdedata",
     "format": "Format",
-    "rules": "Sådan må du bruge det",
     "checking": "Kilder undersøges …",
     "copy": "Kopiér kildeangivelse",
     "copied": "Kildeangivelse kopieret",
     "corners": "Hjørner",
     "corner": {
       "top_right": "Øverst til højre",
-      "bottom_left": "Nederst til venstre"
+      "bottom_left": "Nederst til venstre",
+      "top_left": "Øverst til venstre",
+      "bottom_right": "Nederst til højre"
     },
     "go": "Hent",
-    "closer": "Zoom tættere på",
     "progress": {
       "image": "Billedet tegnes …",
       "heights": "Højdedata hentes … {pct} %",
@@ -5782,7 +5771,9 @@
       "failed": "Mislykkedes: {error}",
       "timeout": "Kortet var for længe om at indlæse",
       "too_big": "For stort til denne enhed, vælg grovere",
-      "heights": "Højdedata er ikke tilgængelige lige nu"
+      "heights": "Højdedata er ikke tilgængelige lige nu",
+      "corner": "Hjørnet ville ligge på den forkerte side",
+      "coords": "WMap forstår ikke disse koordinater"
     },
     "source": {
       "map": "Kort",
@@ -5797,9 +5788,11 @@
       "free": "Fri brug, også kommerciel, uden krav om kildeangivelse",
       "name": "Må bruges kommercielt, angiv kilden",
       "share": "Må bruges kommercielt, angiv kilden, del bearbejdninger under samme licens",
-      "unknown": "Eget lag: afklar selv licensen",
+      "unknown": "Tjek licensen",
       "resale": "Må bruges offentligt, men ikke sælges, angiv kilden",
-      "ask": "Gratis adgang, men uden formel licens: angiv kilden, og spørg myndigheden før kommerciel brug"
+      "ask": "Gratis adgang, men uden formel licens: angiv kilden, og spørg myndigheden før kommerciel brug",
+      "nc": "Ikke til kommerciel brug, angiv kilden",
+      "nd": "Del ikke ændrede versioner, angiv kilden"
     },
     "license": {
       "title": "Kilder og licenser",
@@ -5808,7 +5801,29 @@
       "license": "Licens",
       "unknown": "ikke angivet",
       "credit": "Færdig kildeangivelse"
-    }
+    },
+    "heights_detail": "Højdedatas nøjagtighed",
+    "quality": "Billedkvalitet",
+    "zoom_level": "Zoomniveau {z}",
+    "coarse": "grov",
+    "fine": "fin",
+    "pixels": "{m} m pr. pixel · {w} × {h} pixels",
+    "tiles": "sat sammen af ca. {n} fliser",
+    "limit": "Et mindre udsnit giver flere detaljer",
+    "limit_names": "Et mindre udsnit eller ingen veje og navne giver flere detaljer",
+    "add": "Tilføj lag",
+    "no_credit": "Ikke angivet",
+    "degrees": "Grader",
+    "north": "N",
+    "south": "S",
+    "east": "Ø",
+    "west": "V",
+    "corners_hint": "Tryk på et hjørne for at angive det nøjagtigt. Alle fire står også i ZIP-filen.",
+    "stamp": "Skriv det nederst på billedet",
+    "stamp_hint": "Står også altid i LIZENZ.md",
+    "zoom_in": "Zoom ind",
+    "zoom_out": "Zoom ud",
+    "fit": "Hent rammen hertil"
   },
   "extensions": {
     "by": "Fra udvidelsen „{name}“",
@@ -5873,7 +5888,8 @@
       "storage": "Udvidelsens lager er fuldt (10 MB)",
       "name": "Navnet mangler",
       "only_recorded": "Det går kun med optagede ture",
-      "unknown": "„{what}“ findes ikke"
+      "unknown": "„{what}“ findes ikke",
+      "attribution": "Laget skal have en kildeangivelse: attribution i addLayer() eller i wmap-plugin.json. Uden den kun fra din egen mappe."
     }
   },
   "own_map": {
@@ -6195,5 +6211,12 @@
       "one": "{n} åbning",
       "other": "{n} åbninger"
     }
+  },
+  "licenses": {
+    "by": "Copyright: Hvem har lavet dataene?",
+    "license": "Licens",
+    "choose": "Vælg",
+    "other": "Anden, eller egne data uden licens",
+    "needed": "Kataloget kræver copyright og licens"
   }
 }

@@ -3,6 +3,7 @@
  * Grundkarte ansehen, nach Messwert einfärben, Objekte antippen und alle
  * Werte lesen. Mit „Auf der Hauptkarte“ erscheint die Ebene auch dort.
  */
+import { licenseFields, creditFrom } from '../core/licenses.js';
 import { linkNote } from '../data/map-share.js';
 import { getFile } from '../services/fetch.js';
 import { createMap, BASE_STYLES } from '../map/map.js';
@@ -118,7 +119,7 @@ $('.layer-list').addEventListener('change', (e) => {
  * Ebene als Plugin auf den WMap-Server: privat (nur für dich, auf allen
  * Geräten) oder sofort öffentlich. Bis 2 MB.
  */
-async function asPlugin(l) {
+async function asPlugin(l, before = null) {
   const text = JSON.stringify(l.data);
   if (text.length > 2e6) { toast(t('ebenen.plugin.too_big')); return; }
   const { ensureLogin, konto } = await import('../services/konto.js');
@@ -130,13 +131,17 @@ async function asPlugin(l) {
         <label>${t('ebenen.plugin.name')}<input type="text" name="name" maxlength="120" value="${esc(l.name)}"></label>
         <label>${t('ebenen.plugin.description.title')}<textarea name="description" rows="2" maxlength="2000" placeholder="${t('ebenen.plugin.description.placeholder')}"></textarea></label>
         <label>${t('ebenen.plugin.operator')}<input type="text" name="operator" maxlength="120" value="${esc(konto.user()?.name ?? '')}"></label>
+        ${licenseFields()}
         <label>${t('ebenen.plugin.data_date')}<input type="month" name="data_date"></label>
         <label class="plugin-public"><input type="checkbox" name="publish"> ${t('ebenen.plugin.publish')}</label>
       </div>`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('ebenen.plugin.upload'), primary: true }],
+    setup: (dlg) => { for (const [k, x] of Object.entries(before ?? {})) { const el = dlg.querySelector(`.plugin-form [name="${k}"]`); if (el) el[el.type === 'checkbox' ? 'checked' : 'value'] = x; } },
     read: (dlg) => Object.fromEntries([...dlg.querySelectorAll('.plugin-form [name]')].map((i) => [i.name, i.type === 'checkbox' ? i.checked : i.value.trim()])),
   });
   if (!v || v === 'no') return;
+  v.attribution = creditFrom(v, v.publish);
+  if (v.attribution === null) { toast(t('licenses.needed')); return asPlugin(l, v); }
   try {
     const r = await api(['plugins', 'save'], { ...v, source_type: 'stored', data: text });
     toast(r.status === 'public' ? t('ebenen.plugin.published') : t('ebenen.plugin.private'));

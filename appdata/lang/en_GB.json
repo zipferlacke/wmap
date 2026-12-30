@@ -994,7 +994,6 @@
         "script": "Feature (JavaScript)"
       },
       "link": "Link (https)",
-      "attribution": "Attribution",
       "data_date": "Data as of",
       "publish": "Offer publicly – otherwise only for you",
       "published": "Published – for everyone in the catalogue",
@@ -1211,7 +1210,7 @@
         "code": "{\n  \"name\": \"Water levels\",\n  \"description\": \"Shows water levels on the river.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Water levels', () => wmap.toast('OK'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    attribution: '© Wasseramt, CC BY 4.0',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Water levels', () => wmap.toast('OK'));\n}"
       },
       "box": "Each feature runs in isolation: it cannot reach anything in WMap and only gets what its <code>wmap-plugin.json</code> lists and the user allows.",
       "rights": {
@@ -1227,7 +1226,7 @@
         "title": "What is available",
         "activate": "runs when the map opens",
         "tab": "fills its own tab; <code>main</code> is an empty element",
-        "layer": "<code>geojson</code> with <code>color</code> or with <code>type</code>, <code>paint</code>, <code>layout</code> as in MapLibre; or <code>tiles</code>; plus <code>onClick</code>",
+        "layer": "<code>geojson</code> with <code>color</code> or with <code>type</code>, <code>paint</code>, <code>layout</code> as in MapLibre; or <code>tiles</code>; plus <code>onClick</code>; without <code>attribution</code> (credit) it only works from your own folder",
         "view": "read and move the map view; moving only without tours",
         "menu": "entry in the map menu (icons: Material Symbols)",
         "info": "short message at the bottom; dialog with <code>title</code>, <code>text</code> and a table <code>rows</code>",
@@ -5234,9 +5233,7 @@
       "hiking": "Hiking trails",
       "cycling": "Cycle routes",
       "mtb": "Mountain biking",
-      "hint": "waymarked routes, Waymarked Trails",
       "slopes": "Ski slopes & trails",
-      "slopes_hint": "also ski tours and sledging runs, Waymarked Trails",
       "note": "Marked routes from Waymarked Trails. Major roads fade, relief stands out."
     },
     "title": "Layers",
@@ -5247,15 +5244,9 @@
       "beta": "Beta"
     },
     "relief": {
-      "title": "Relief",
-      "hint": "Shading on slopes – even when viewed flat from above"
+      "title": "Relief"
     },
     "own": {
-      "title": "Your layers & extensions",
-      "plugin_by": "Extension by {operator}",
-      "private": "private source",
-      "tiles": "Map tiles",
-      "objects": "{count} objects",
       "none": "None yet. Under “Manage” you'll find hiking trails, railway lines, aerial imagery and more."
     },
     "manage": "Manage",
@@ -5267,8 +5258,7 @@
       "hint_year": "Satellite only, 10 m per pixel, no aerial photos"
     },
     "houses": {
-      "title": "3D buildings",
-      "hint": "Off: just the flat image"
+      "title": "3D buildings"
     },
     "rails": {
       "title": "Railway lines",
@@ -5278,8 +5268,15 @@
       "tram": "Tram"
     },
     "groups": {
-      "map": "On the map"
-    }
+      "on": "On",
+      "own": "Your own",
+      "ext": "Extensions"
+    },
+    "all": "All layers",
+    "more_on": "{n} more on",
+    "search": "Search {n} layers",
+    "no_match": "No matching layer",
+    "show_more": "Show {n} more"
   },
   "news": {
     "message_title": "News",
@@ -5690,7 +5687,8 @@
       "tile_link": "Tile links need {z}/{x}/{y} – WMS links need {bbox-epsg-3857}",
       "script": "A feature is a wmap-plugin.json or a JavaScript file",
       "not_yours": "That isn't your extension",
-      "not_found": "Extension not found or private"
+      "not_found": "Extension not found or private",
+      "needs_credit": "The catalogue needs a credit (copyright and licence)"
     },
     "share": {
       "unknown_kind": "Unknown type",
@@ -5791,33 +5789,24 @@
   },
   "area_export": {
     "title": "Download section",
-    "hint": "Image and elevation data as ZIP",
-    "what": {
-      "both": "Image + elevation",
-      "image": "Image only",
-      "heights": "Elevation only"
-    },
     "base": "Base map in the image",
     "none": "None",
     "layers": "Layers in the image",
     "names": "Roads and names",
-    "own": "own layer",
-    "plugin": "Extension",
-    "detail": "Detail per pixel",
     "image": "Image",
-    "heights": "Elevation",
+    "heights": "Elevation data",
     "format": "Format",
-    "rules": "How you may use it",
     "checking": "Checking sources …",
     "copy": "Copy credits",
     "copied": "Credits copied",
     "corners": "Corners",
     "corner": {
       "top_right": "Top right",
-      "bottom_left": "Bottom left"
+      "bottom_left": "Bottom left",
+      "top_left": "Top left",
+      "bottom_right": "Bottom right"
     },
     "go": "Download",
-    "closer": "Zoom in closer",
     "progress": {
       "image": "Drawing the image …",
       "heights": "Loading elevation data … {pct}%",
@@ -5829,7 +5818,9 @@
       "failed": "Failed: {error}",
       "timeout": "The map took too long to load",
       "too_big": "Too large for this device, please choose less detail",
-      "heights": "Elevation data is currently unavailable"
+      "heights": "Elevation data is currently unavailable",
+      "corner": "That corner would be on the wrong side",
+      "coords": "WMap does not understand these coordinates"
     },
     "source": {
       "map": "Map",
@@ -5844,9 +5835,11 @@
       "free": "Free to use, also commercially, no credit required",
       "name": "Commercial use allowed, credit the source",
       "share": "Commercial use allowed, credit the source, share adaptations under the same licence",
-      "unknown": "Own layer: please check the licence yourself",
+      "unknown": "Check the licence",
       "resale": "Free for public use, not for resale, credit the source",
-      "ask": "Free to access but without a formal licence: credit the source and ask the authority before commercial use"
+      "ask": "Free to access but without a formal licence: credit the source and ask the authority before commercial use",
+      "nc": "No commercial use, credit the source",
+      "nd": "Do not share altered versions, credit the source"
     },
     "license": {
       "title": "Sources and licences",
@@ -5855,7 +5848,29 @@
       "license": "Licence",
       "unknown": "not given",
       "credit": "Ready-made credit line"
-    }
+    },
+    "heights_detail": "Detail of the elevation data",
+    "quality": "Image quality",
+    "zoom_level": "Zoom level {z}",
+    "coarse": "coarse",
+    "fine": "fine",
+    "pixels": "{m} m per pixel · {w} × {h} pixels",
+    "tiles": "put together from about {n} tiles",
+    "limit": "A smaller section allows more detail",
+    "limit_names": "A smaller section, or leaving out roads and names, allows more detail",
+    "add": "Add layer",
+    "no_credit": "Not given",
+    "degrees": "Degrees",
+    "north": "N",
+    "south": "S",
+    "east": "E",
+    "west": "W",
+    "corners_hint": "Tap a corner to enter it exactly. All four are also in the ZIP.",
+    "stamp": "Write it at the bottom of the image",
+    "stamp_hint": "It is always in LIZENZ.md as well",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "fit": "Bring the frame here"
   },
   "extensions": {
     "by": "From the extension “{name}”",
@@ -5920,7 +5935,8 @@
       "storage": "The extension’s storage is full (10 MB)",
       "name": "The name is missing",
       "only_recorded": "This only works with recorded tours",
-      "unknown": "“{what}” does not exist"
+      "unknown": "“{what}” does not exist",
+      "attribution": "The layer needs a credit: attribution in addLayer() or in wmap-plugin.json. Without it, only from your own folder."
     }
   },
   "own_map": {
@@ -6242,5 +6258,12 @@
       "one": "{n} visit",
       "other": "{n} visits"
     }
+  },
+  "licenses": {
+    "by": "Copyright: who made the data?",
+    "license": "Licence",
+    "choose": "Please choose",
+    "other": "Other, or own data without a licence",
+    "needed": "The catalogue needs copyright and licence"
   }
 }

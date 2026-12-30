@@ -9,6 +9,7 @@
  * kein Link, und die Karte bewegt sie nicht (sonst läse eine zweite Erweiterung mit Internet den Ausschnitt mit).
  * Auf der Seite „Meine Touren“ bekommt eine Erweiterung mit Internet keine Karte: Der Ausschnitt verriete die Tour.
  */
+import { added, removed } from './on-map.js';
 import { store } from '../data/db.js';
 import { tracks, trackCoords, trackGeometry, elapsed } from '../data/tracks.js';
 import { sportOf, shownOnMap, withShown } from '../data/track-look.js';
@@ -123,8 +124,10 @@ export function createHost({ ext, map = null, page = 'map', addMenu = null, open
       if (!map.getLayer(l.id)) { undraw(id); own.delete(id); fail('layer'); }
       if (x.clicks) clickers.set(l.id, (d) => box?.event(`click-${id}`, d));
     }
+    added(ext, map, mapId(id), x);
   };
   const undraw = (id) => {
+    removed(ext, mapId(id));
     for (const l of own.get(id)?.layers ?? []) { clickers.delete(l.id); if (map.getLayer(l.id)) map.removeLayer(l.id); }
     if (map.getSource(mapId(id))) map.removeSource(mapId(id));
   };
@@ -149,9 +152,12 @@ export function createHost({ ext, map = null, page = 'map', addMenu = null, open
       needMap();
       if (!isId(o?.id)) fail('layer_id');
       if (!own.has(o.id) && own.size >= MAX_LAYERS) fail('too_many');
-      const spec = layerSpec(mapId(o.id), o, rights.internet);
+      // Ohne Quellenangabe nur aus dem eigenen Ordner; sonst gilt die der Ebene oder die der Erweiterung
+      const credit = str(o.attribution, 200).trim() || str(ext.attribution, 200).trim();
+      if (!credit && !ext.folder) fail('attribution');
+      const spec = layerSpec(mapId(o.id), { ...o, attribution: credit }, rights.internet);
       undraw(o.id);
-      own.set(o.id, { ...spec, clicks: o.clicks === true });
+      own.set(o.id, { ...spec, credit, clicks: o.clicks === true });
       try { draw(o.id); } catch (err) { undraw(o.id); own.delete(o.id); throw err; }
     },
     removeLayer(id) { needMap(); if (own.has(id)) { undraw(id); own.delete(id); } },

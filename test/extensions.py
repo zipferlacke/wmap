@@ -88,7 +88,7 @@ POINT = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properti
 RAW = 'https://raw.githubusercontent.com/wer/pegel/HEAD/'
 MAP_EXT = """export async function activate(wmap) {
   const r = await fetch('https://pegel.example.de/daten.json');
-  await wmap.addLayer({ id: 'pegel', geojson: await r.json(), onClick: ({ properties }) => wmap.showInfo({ title: properties.name }) });
+  await wmap.addLayer({ id: 'pegel', attribution: '© Pegelamt, CC BY 4.0', geojson: await r.json(), onClick: ({ properties }) => wmap.showInfo({ title: properties.name }) });
   wmap.addMenuItem('water', 'Pegel', () => wmap.toast('hallo'));
 }"""
 TOUR_EXT = """export async function tab(wmap, main) {
@@ -208,9 +208,9 @@ with sync_playwright() as p:
     # 4 · Rechte
     ask = lambda code, rights: g.evaluate(BOX, {'code': f"export async function activate(wmap) {{ {code} }}", 'rights': rights})
     r = [ask("await wmap.getTours();", {'internet': ['a.example.de']}), ask("await wmap.deleteTour('x');", {}), ask("await wmap.flyTo({ center: [1, 2] });", {'tours': True}),
-         ask("await wmap.addLayer({ id: 'k', tiles: 'https://b.example.de/{z}/{x}/{y}.png' });", {'internet': ['a.example.de']}), ask("await wmap.addLayer({ id: 'k', tiles: 'https://a.example.de/{z}/{x}/{y}.png' });", {'tours': True})]
+         ask("await wmap.addLayer({ id: 'k', tiles: 'https://b.example.de/{z}/{x}/{y}.png' });", {'internet': ['a.example.de']}), ask("await wmap.addLayer({ id: 'k', tiles: 'https://a.example.de/{z}/{x}/{y}.png', attribution: '© A' });", {'tours': True})]
     check('Ohne Recht: abgelehnt', all(x.startswith('FEHLER') for x in r), r)
-    r = [ask("await wmap.flyTo({ center: [1, 2] });", {}), ask("await wmap.addLayer({ id: 'k', tiles: 'https://a.example.de/{z}/{x}/{y}.png' });", {'internet': ['a.example.de']}), ask("await wmap.getTours(); await wmap.getPlannedTours();", {'tours': True}),
+    r = [ask("await wmap.flyTo({ center: [1, 2] });", {}), ask("await wmap.addLayer({ id: 'k', tiles: 'https://a.example.de/{z}/{x}/{y}.png', attribution: '© A' });", {'internet': ['a.example.de']}), ask("await wmap.getTours(); await wmap.getPlannedTours();", {'tours': True}),
          ask("await wmap.storage.set('a', { b: 1 }); if ((await wmap.storage.get('a')).b !== 1) throw new Error('weg'); const v = await wmap.getView(); if (v.bounds.length !== 4) throw new Error('view');", {})]
     check('Mit Recht: geht', r == ['lief'] * 4, r)
 

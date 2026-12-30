@@ -88,7 +88,7 @@ Bahn, Schmalspur, U- und Stadtbahn sowie Straßenbahn sind getrennt zu erkennen,
 
 Den sichtbaren Teil der Karte gibt es jetzt als ZIP: als Bild, mit Höhendaten oder beides, dazu Koordinaten und Lizenzen.
 
-Du findest es ganz unten unter „Ebenen“. Ein Rahmen zeigt, was geladen wird. Du wählst Karte oder Satellit, hakst Ebenen an, auch eigene, und stellst Genauigkeit und Format ein. Die Höhen sind ein GeoTIFF in Metern. In „lage.json“ stehen die Ecken in Grad, UTM und MGRS, sodass Programme wie QGIS alles richtig einordnen. Vor dem Herunterladen siehst du, wie du die Daten nutzen darfst. Je größer der Ausschnitt, desto gröber wird das Bild.
+Du findest es ganz unten unter „Ebenen“. Den Rahmen ziehst du an den Ecken zurecht, an jeder stehen ihre Koordinaten, auf Wunsch gibst du sie genau ein. An ist, was du gerade auf der Karte hast, weitere Ebenen kommen dazu und erscheinen sofort in der Vorschau. Bei jeder steht, von wem sie ist und wie du sie nutzen darfst, und dasselbe steht auch in der ZIP und auf Wunsch unten im Bild. Die Bildqualität stellst du über die Zoomstufe ein: Je größer der Ausschnitt, desto gröber ist die feinste Stufe. Die Höhendaten sind ein GeoTIFF in Metern, und alle vier Ecken liegen in Grad, UTM und MGRS bei, sodass Programme wie QGIS alles richtig einordnen.
 
 ![Ausschnitt herunterladen](ausschnitt.webp)
 
@@ -109,6 +109,8 @@ Den Code dafür gibt es unter „Erweiterungen“, ganz unten. Wer selbst mit Ma
 ### Ebenen übersichtlicher
 
 Unter „Ebenen“ stehen jetzt nur noch „Karte“, „Satellit“ und „Umsehen“ (Beta), Relief, 3D-Gebäude und was du selbst hinzugefügt hast.
+
+Das Menü liegt jetzt direkt neben dem Knopf, sodass du die Karte beim Umschalten siehst. Hast du viele Ebenen, zeigt es nur die eingeschalteten und zuletzt benutzten. „Alle Ebenen“ öffnet die ganze Liste mit Suche.
 
 Wanderwege, Radwege, Mountainbike, Skipisten und Bahnstrecken aktivierst du unter „Erweiterungen“, danach schaltest du sie im Ebenen-Menü an und aus. Was bei dir an war, bleibt an. „Wandern & Rad“ ist kein eigener Schalter mehr: Mit Wanderwegen, Radwegen oder Mountainbike treten große Straßen von selbst zurück.
 
@@ -142,3 +144,4 @@ Mit „3D-Gebäude“ unter „Ebenen“ schaltest du die Häuser aus. Die Karte
 - **Fix 8:** Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief.
 - **Fix 9:** Weiter herausgezoomt fehlten die Nummern von Autobahnen und Bundesstraßen.
 - **Fix 10:** Farbige Linien wie Baustellen auf der Autobahn und Touren lagen über Straßennummern und Ortsnamen. Jetzt bleibt die Beschriftung lesbar.
+- **Fix 11:** In der Android-App sprach die Navigation immer mit deutscher Stimme, auch in anderen Sprachen. Mit der neuen App spricht sie in der Sprache von WMap.

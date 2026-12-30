@@ -63,6 +63,8 @@ function plugins($requestArray, $data){
                 if ($type === "script" && !preg_match('#\.(m?js|json)(\?.*)?$#', $url)) return [1, "Eine Funktion ist eine wmap-plugin.json oder eine JavaScript-Datei"];
             }
             $status = !empty($data["publish"]) ? "public" : "private";
+            // Im Katalog nutzen es andere: Sie müssen wissen, von wem die Daten sind
+            if ($status === "public" && $type !== "theme" && clean($data["attribution"] ?? "", 300) === "") return [1, "Für den Katalog fehlt die Quellenangabe (Copyright und Lizenz)"];
             $vals = [$name, clean($data["description"] ?? "", 2000), clean($data["operator"] ?? "", 120), clean($data["contact"] ?? "", 200), $url, $type, $geo, clean($data["attribution"] ?? "", 300), clean($data["data_date"] ?? "", 30), $status];
             if (!empty($data["id"])) {
                 $own = $db_helper->execSql("SELECT id, status FROM Plugins WHERE id = ? AND user_id = ?", [(int)$data["id"], $user["id"]], $request)[1];

@@ -994,7 +994,6 @@
         "script": "Fonction (JavaScript)"
       },
       "link": "Lien (https)",
-      "attribution": "Mention de la source",
       "data_date": "Date des données",
       "publish": "Proposer publiquement – sinon seulement pour toi",
       "published": "Publié – pour tous dans le catalogue",
@@ -1211,7 +1210,7 @@
         "code": "{\n  \"name\": \"Niveaux d'eau\",\n  \"description\": \"Affiche les niveaux de la rivière.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Niveaux d\\'eau', () => wmap.toast('OK'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    attribution: '© Wasseramt, CC BY 4.0',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Niveaux d\\'eau', () => wmap.toast('OK'));\n}"
       },
       "box": "Chaque fonction est isolée : elle n'accède à rien dans WMap et ne reçoit que ce que son <code>wmap-plugin.json</code> indique et que l'utilisateur autorise.",
       "rights": {
@@ -1227,7 +1226,7 @@
         "title": "Ce qui existe",
         "activate": "s'exécute à l'ouverture de la carte",
         "tab": "remplit son onglet ; <code>main</code> est un élément vide",
-        "layer": "<code>geojson</code> avec <code>color</code> ou avec <code>type</code>, <code>paint</code>, <code>layout</code> comme dans MapLibre ; ou <code>tiles</code> ; plus <code>onClick</code>",
+        "layer": "<code>geojson</code> avec <code>color</code> ou avec <code>type</code>, <code>paint</code>, <code>layout</code> comme dans MapLibre ; ou <code>tiles</code> ; plus <code>onClick</code> ; sans <code>attribution</code> (source), seulement depuis ton propre dossier",
         "view": "lire et déplacer la vue ; déplacer seulement sans parcours",
         "menu": "entrée dans le menu de la carte (icônes : Material Symbols)",
         "info": "court message en bas ; fenêtre avec <code>title</code>, <code>text</code> et un tableau <code>rows</code>",
@@ -5263,9 +5262,7 @@
       "hiking": "Sentiers de randonnée",
       "cycling": "Pistes cyclables",
       "mtb": "VTT",
-      "hint": "itinéraires balisés, Waymarked Trails",
       "slopes": "Pistes de ski et de fond",
-      "slopes_hint": "aussi ski de randonnée et luge, Waymarked Trails",
       "note": "Itinéraires balisés de Waymarked Trails. Les grandes routes s’estompent, le relief ressort."
     },
     "title": "Couches",
@@ -5276,15 +5273,9 @@
       "beta": "Bêta"
     },
     "relief": {
-      "title": "Relief",
-      "hint": "Ombres sur les pentes – même vu à plat du dessus"
+      "title": "Relief"
     },
     "own": {
-      "title": "Couches personnelles et extensions",
-      "plugin_by": "Extension de {operator}",
-      "private": "source privée",
-      "tiles": "Tuiles de carte",
-      "objects": "{count} objets",
       "none": "Aucune pour l’instant. Sous « Gérer », tu trouves les sentiers, les voies ferrées, des photos aériennes et plus encore."
     },
     "manage": "Gérer",
@@ -5296,8 +5287,7 @@
       "hint_year": "Satellite seul, 10 m par pixel, sans photos aériennes"
     },
     "houses": {
-      "title": "Bâtiments 3D",
-      "hint": "Désactivé : image plate uniquement"
+      "title": "Bâtiments 3D"
     },
     "rails": {
       "title": "Voies ferrées",
@@ -5307,8 +5297,15 @@
       "tram": "Tram"
     },
     "groups": {
-      "map": "Sur la carte"
-    }
+      "on": "Actives",
+      "own": "Les tiennes",
+      "ext": "Extensions"
+    },
+    "all": "Toutes les couches",
+    "more_on": "{n} autres actives",
+    "search": "Chercher parmi {n} couches",
+    "no_match": "Aucune couche correspondante",
+    "show_more": "Afficher {n} de plus"
   },
   "news": {
     "message_title": "Nouveauté",
@@ -5719,7 +5716,8 @@
       "tile_link": "Les liens de tuiles nécessitent {z}/{x}/{y} – les liens WMS {bbox-epsg-3857}",
       "script": "Une fonction est un wmap-plugin.json ou un fichier JavaScript",
       "not_yours": "Ce n'est pas ton extension",
-      "not_found": "Extension introuvable ou privée"
+      "not_found": "Extension introuvable ou privée",
+      "needs_credit": "Le catalogue exige une source (copyright et licence)"
     },
     "share": {
       "unknown_kind": "Type inconnu",
@@ -5820,33 +5818,24 @@
   },
   "area_export": {
     "title": "Télécharger l’extrait",
-    "hint": "Image et altitudes en ZIP",
-    "what": {
-      "both": "Image + altitude",
-      "image": "Image seule",
-      "heights": "Altitude seule"
-    },
     "base": "Fond de carte de l’image",
     "none": "Aucun",
     "layers": "Couches de l’image",
     "names": "Routes et noms",
-    "own": "couche personnelle",
-    "plugin": "Extension",
-    "detail": "Précision par pixel",
     "image": "Image",
-    "heights": "Altitude",
+    "heights": "Données d’altitude",
     "format": "Format",
-    "rules": "Ce que tu peux en faire",
     "checking": "Vérification des sources …",
     "copy": "Copier les crédits",
     "copied": "Crédits copiés",
     "corners": "Coins",
     "corner": {
       "top_right": "En haut à droite",
-      "bottom_left": "En bas à gauche"
+      "bottom_left": "En bas à gauche",
+      "top_left": "En haut à gauche",
+      "bottom_right": "En bas à droite"
     },
     "go": "Télécharger",
-    "closer": "Zoome davantage",
     "progress": {
       "image": "Création de l’image …",
       "heights": "Chargement des altitudes … {pct} %",
@@ -5858,7 +5847,9 @@
       "failed": "Échec : {error}",
       "timeout": "La carte a mis trop de temps à charger",
       "too_big": "Trop grand pour cet appareil, choisis moins de détail",
-      "heights": "Les altitudes sont actuellement indisponibles"
+      "heights": "Les altitudes sont actuellement indisponibles",
+      "corner": "Ce coin serait du mauvais côté",
+      "coords": "WMap ne comprend pas ces coordonnées"
     },
     "source": {
       "map": "Carte",
@@ -5873,9 +5864,11 @@
       "free": "Libre d’utilisation, même commerciale, sans mention obligatoire",
       "name": "Usage commercial permis, citer la source",
       "share": "Usage commercial permis, citer la source, partager les adaptations sous la même licence",
-      "unknown": "Couche personnelle : vérifie toi-même la licence",
+      "unknown": "Vérifier la licence",
       "resale": "Utilisable librement, revente interdite, cite la source",
-      "ask": "Accès gratuit mais sans licence formelle : cite la source et demande à l’administration avant tout usage commercial"
+      "ask": "Accès gratuit mais sans licence formelle : cite la source et demande à l’administration avant tout usage commercial",
+      "nc": "Pas d’usage commercial, citer la source",
+      "nd": "Ne pas partager de version modifiée, citer la source"
     },
     "license": {
       "title": "Sources et licences",
@@ -5884,7 +5877,29 @@
       "license": "Licence",
       "unknown": "non indiqué",
       "credit": "Mention prête à l’emploi"
-    }
+    },
+    "heights_detail": "Précision des données d’altitude",
+    "quality": "Qualité de l’image",
+    "zoom_level": "Niveau de zoom {z}",
+    "coarse": "grossier",
+    "fine": "fin",
+    "pixels": "{m} m par pixel · {w} × {h} pixels",
+    "tiles": "assemblée à partir d’environ {n} tuiles",
+    "limit": "Une zone plus petite permet plus de détails",
+    "limit_names": "Une zone plus petite ou sans routes ni noms permet plus de détails",
+    "add": "Ajouter une couche",
+    "no_credit": "Non indiqué",
+    "degrees": "Degrés",
+    "north": "N",
+    "south": "S",
+    "east": "E",
+    "west": "O",
+    "corners_hint": "Touche un coin pour le saisir exactement. Les quatre figurent aussi dans le ZIP.",
+    "stamp": "L’écrire en bas de l’image",
+    "stamp_hint": "Figure aussi toujours dans LIZENZ.md",
+    "zoom_in": "Zoom avant",
+    "zoom_out": "Zoom arrière",
+    "fit": "Ramener le cadre ici"
   },
   "extensions": {
     "by": "De l'extension « {name} »",
@@ -5949,7 +5964,8 @@
       "storage": "Le stockage de l'extension est plein (10 Mo)",
       "name": "Le nom manque",
       "only_recorded": "Cela ne marche qu'avec les parcours enregistrés",
-      "unknown": "« {what} » n'existe pas"
+      "unknown": "« {what} » n'existe pas",
+      "attribution": "La couche doit indiquer sa source : attribution dans addLayer() ou dans wmap-plugin.json. Sans elle, seulement depuis ton propre dossier."
     }
   },
   "own_map": {
@@ -6271,5 +6287,12 @@
       "one": "{n} ouverture",
       "other": "{n} ouvertures"
     }
+  },
+  "licenses": {
+    "by": "Copyright : à qui sont les données ?",
+    "license": "Licence",
+    "choose": "À choisir",
+    "other": "Autre, ou données personnelles sans licence",
+    "needed": "Le catalogue exige le copyright et la licence"
   }
 }

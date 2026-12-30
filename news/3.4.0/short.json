@@ -451,6 +451,15 @@
       "nb": "Fargede linjer som veiarbeid på motorveien og turer lå over veinumre og stedsnavn. Nå er teksten alltid lesbar.",
       "pl": "Kolorowe linie, takie jak roboty na autostradzie i trasy, zakrywały numery dróg i nazwy miejscowości. Teraz napisy są czytelne.",
       "sv": "Färgade linjer som vägarbeten på motorvägen och turer låg över vägnummer och ortnamn. Nu går texten alltid att läsa."
+    },
+    {
+      "de": "In der Android-App sprach die Navigation immer mit deutscher Stimme, auch in anderen Sprachen. Mit der neuen App spricht sie in der Sprache von WMap.",
+      "da": "I Android-appen talte navigationen altid med tysk stemme, også på andre sprog. Med den nye app taler den samme sprog som WMap.",
+      "en": "In the Android app, navigation always spoke with a German voice, even in other languages. With the new app it speaks the language WMap is set to.",
+      "fr": "Dans l’appli Android, la navigation parlait toujours avec une voix allemande, même dans d’autres langues. Avec la nouvelle appli, elle parle la langue de WMap.",
+      "nb": "I Android-appen snakket navigasjonen alltid med tysk stemme, også på andre språk. Med den nye appen snakker den samme språk som WMap.",
+      "pl": "W aplikacji na Androida nawigacja zawsze mówiła niemieckim głosem, także w innych językach. W nowej aplikacji mówi w języku WMap.",
+      "sv": "I Android-appen talade navigeringen alltid med tysk röst, även på andra språk. Med den nya appen talar den samma språk som WMap."
     }
   ]
 }

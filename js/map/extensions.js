@@ -20,7 +20,7 @@ const kv = store('kv');
 const KEY = 'extensions';
 
 export const extensions = {
-  /** → [{ id, name, description, operator, version, url, code, hash, rights, active, pending, pluginId, folder, path }] */
+  /** → [{ id, name, description, operator, attribution, version, url, code, hash, rights, active, pending, pluginId, folder, path }] */
   async all() { return (await kv.get(KEY).catch(() => null))?.list ?? []; },
   async get(id) { return (await this.all()).find((x) => x.id === id) ?? null; },
   async save(list) { await kv.put({ id: KEY, list }); },

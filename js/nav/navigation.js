@@ -41,12 +41,12 @@ const STILL_RADIUS = 12;
 const VOICE_KEY = 'wmap.voice';
 
 /**
- * Welche Stimme klingt gut? Deutsch zuerst; die großen Anbieter (Google,
+ * Welche Stimme klingt gut? Die Sprache der App samt Land zuerst; die großen Anbieter (Google,
  * Microsoft, Apple) und „natürliche“ Stimmen vor den einfachen Systemstimmen –
  * eSpeak klingt blechern und wirkt schnell verzerrt.
  */
 function voiceScore(v) {
-  let s = v.lang === locale ? 20 : 10;
+  let s = v.lang?.replace('_', '-') === locale ? 20 : 10;
   if (/google|microsoft|natural|neural|online|premium|enhanced|siri|anna|petra|katja|conrad|helena/i.test(v.name)) s += 8;
   if (/espeak|mbrola|pico/i.test(v.name)) s -= 12;
   if (v.default) s += 1;
@@ -61,10 +61,11 @@ const speech = {
   muted: (() => { try { return localStorage.getItem('wmap.muted') === '1'; } catch { return false; } })(),
   voice: null,
 
-  /** Deutsche Stimmen, die beste zuerst. */
+  /** Stimmen in der Sprache der App, die beste zuerst. Norwegisch heißt je nach Gerät nb oder no */
   voices() {
+    const short = locale.split('-')[0], wanted = short === 'nb' ? ['nb', 'no'] : [short];
     return (window.speechSynthesis?.getVoices() ?? [])
-      .filter((v) => v.lang?.toLowerCase().replace('_', '-').startsWith(locale.split('-')[0]))
+      .filter((v) => wanted.includes(v.lang?.toLowerCase().split(/[-_]/)[0]))
       .sort((a, b) => voiceScore(b) - voiceScore(a));
   },
   pickVoice() {
@@ -79,7 +80,8 @@ const speech = {
   },
   say(text, { force = false } = {}) {
     if ((this.muted && !force) || !text) return;
-    if (androidSpeech()) { try { window.WMapAndroid.speak(text); } catch { /* ältere App */ } return; }
+    // Apps vor 3.4.0 kennen nur speak() mit deutscher Stimme
+    if (androidSpeech()) { try { if (window.WMapAndroid.speakIn) window.WMapAndroid.speakIn(text, locale); else window.WMapAndroid.speak(text); } catch { /* ältere App */ } return; }
     if (!window.speechSynthesis) return;
     const go = () => {
       const u = new SpeechSynthesisUtterance(text);

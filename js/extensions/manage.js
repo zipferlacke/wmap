@@ -86,9 +86,9 @@ export async function approve(x, { update = false } = {}) {
 /** Fassung übernehmen; hatte die alte Touren und die neue Internet, vergisst WMap, was sie sich gemerkt hat */
 export async function take(x, next) {
   if (mustForget(rightsOf(x), next.rights)) await forget(x.id);
-  const { name, description, operator, version, rights, code, hash } = next;
+  const { name, description, operator, attribution, version, rights, code, hash } = next;
   const changed = wantsMore(rightsOf(x), rights);
-  await extensions.patch(x.id, { ...(name ? { name } : {}), ...(description ? { description } : {}), ...(operator && !x.pluginId ? { operator } : {}), version, rights, code, hash, pending: null, bad: null, checked: Date.now(),
+  await extensions.patch(x.id, { ...(name ? { name } : {}), ...(description ? { description } : {}), ...(operator && !x.pluginId ? { operator } : {}), ...(attribution ? { attribution } : {}), version, rights, code, hash, pending: null, bad: null, checked: Date.now(),
     ...(changed ? { position: false } : {}) });
 }
 /** Nachsehen, ob es etwas Neues gibt → 'same' | 'taken' | 'asks' */

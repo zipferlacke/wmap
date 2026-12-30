@@ -88,7 +88,7 @@ Train, voie étroite, métro et tram se distinguent, les tunnels sont en pointil
 
 La partie visible de la carte est disponible en ZIP : en image, avec les altitudes ou les deux, plus les coordonnées et les licences.
 
-Tu le trouves tout en bas de « Couches ». Un cadre montre ce qui sera téléchargé. Choisis carte ou satellite, coche des couches, même les tiennes, et règle la précision et le format. Les altitudes sont un GeoTIFF en mètres. « lage.json » contient les coins en degrés, UTM et MGRS, pour que des logiciels comme QGIS placent tout correctement. Avant de télécharger, tu vois comment utiliser les données. Plus l’extrait est grand, plus l’image est grossière.
+Tu le trouves tout en bas de « Couches ». Tire les coins du cadre pour l’ajuster. Chaque coin affiche ses coordonnées, que tu peux aussi saisir exactement. Ce qui est affiché sur ta carte est déjà choisi, et les couches ajoutées apparaissent aussitôt dans l’aperçu. Chaque couche indique d’où elle vient et comment tu peux l’utiliser ; c’est aussi écrit dans le ZIP et, si tu veux, en bas de l’image. La qualité de l’image se règle par le niveau de zoom : plus la zone est grande, plus le niveau le plus fin est grossier. Les données d’altitude sont un GeoTIFF en mètres, et les quatre coins sont fournis en degrés, UTM et MGRS, pour que des logiciels comme QGIS placent tout correctement.
 
 ![Télécharger un extrait](ausschnitt.webp)
 
@@ -109,6 +109,8 @@ Le code se trouve tout en bas de « Extensions ». Si tu construis toi-même ave
 ### Menu des couches plus clair
 
 « Couches » ne contient plus que « Carte », « Satellite » et « Explorer » (bêta), le relief, les bâtiments 3D et ce que tu as ajouté toi-même.
+
+Le menu s’ouvre maintenant juste à côté de son bouton : tu vois la carte pendant que tu choisis. Si tu as beaucoup de couches, il ne montre que celles qui sont actives et les dernières utilisées. « Toutes les couches » ouvre la liste complète avec une recherche.
 
 Tu actives les sentiers de randonnée, les pistes cyclables, le VTT, les pistes de ski et les voies ferrées dans « Extensions », puis tu les affiches ou les masques dans le menu des couches. Ce qui était affiché le reste. « Rando et vélo » n’a plus son propre interrupteur : avec les sentiers, les pistes cyclables ou le VTT, les grandes routes s’estompent d’elles-mêmes.
 
@@ -142,3 +144,4 @@ Avec « Bâtiments 3D » dans « Couches », tu masques les maisons. La carte es
 - **Fix 8:** Dans la vue de rue, la route était bien trop large devant soi et trop étroite plus loin, les maisons flottaient et les enseignes étaient trop basses.
 - **Fix 9:** En dézoomant davantage, les numéros des autoroutes et des routes nationales manquaient.
 - **Fix 10:** Les lignes de couleur, comme les travaux sur l’autoroute et les itinéraires, recouvraient les numéros de route et les noms de lieux. Les inscriptions restent maintenant lisibles.
+- **Fix 11:** Dans l’appli Android, la navigation parlait toujours avec une voix allemande, même dans d’autres langues. Avec la nouvelle appli, elle parle la langue de WMap.

@@ -41,7 +41,8 @@
                 "Fix 7: Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.",
                 "Fix 8: Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief.",
                 "Fix 9: Weiter herausgezoomt fehlten die Nummern von Autobahnen und Bundesstraßen.",
-                "Fix 10: Farbige Linien wie Baustellen auf der Autobahn und Touren lagen über Straßennummern und Ortsnamen. Jetzt bleibt die Beschriftung lesbar."
+                "Fix 10: Farbige Linien wie Baustellen auf der Autobahn und Touren lagen über Straßennummern und Ortsnamen. Jetzt bleibt die Beschriftung lesbar.",
+                "Fix 11: In der Android-App sprach die Navigation immer mit deutscher Stimme, auch in anderen Sprachen. Mit der neuen App spricht sie in der Sprache von WMap."
             ]
         },
         {

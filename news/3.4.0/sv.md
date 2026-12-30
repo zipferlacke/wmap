@@ -88,7 +88,7 @@ Tåg, smalspår, tunnelbana och spårvagn går att skilja åt, tunnlar är strec
 
 Den synliga delen av kartan finns nu som ZIP: som bild, med höjddata eller både och, plus koordinater och licenser.
 
-Du hittar det längst ner under ”Lager”. En ram visar vad som laddas ner. Välj karta eller satellit, kryssa i lager, även egna, och ställ in noggrannhet och format. Höjderna är en GeoTIFF i meter. I ”lage.json” står hörnen i grader, UTM och MGRS, så att program som QGIS placerar allt rätt. Innan du laddar ner ser du hur du får använda datan. Ju större utsnitt, desto grövre bild.
+Du hittar det längst ner under ”Lager”. Dra i ramens hörn för att anpassa den. Varje hörn visar sina koordinater, och du kan också ange dem exakt. Det du har på kartan just nu är valt, och fler lager syns direkt i förhandsvisningen. Vid varje lager står vem som har gjort det och hur du får använda det; samma sak står i ZIP-filen och, om du vill, längst ned på bilden. Bildkvaliteten ställer du in med zoomnivån: Ju större utsnitt, desto grövre är den finaste nivån. Höjddatan är en GeoTIFF i meter, och alla fyra hörnen följer med i grader, UTM och MGRS, så att program som QGIS placerar allt rätt.
 
 ![Ladda ner utsnitt av kartan](ausschnitt.webp)
 
@@ -109,6 +109,8 @@ Koden hittar du längst ned under ”Tillägg”. Bygger du själv med MapLibre 
 ### Tydligare lagermeny
 
 Under ”Lager” finns nu bara ”Karta”, ”Satellit” och ”Titta runt” (beta), relief, 3D-byggnader och det du själv har lagt till.
+
+Menyn ligger nu precis bredvid knappen, så att du ser kartan medan du växlar. Har du många lager visar den bara de som är på och de du använde senast. ”Alla lager” öppnar hela listan med sökning.
 
 Vandringsleder, cykelleder, mountainbike, skidbackar och järnvägar aktiverar du under ”Tillägg”, sedan slår du på och av dem i lagermenyn. Det som var på hos dig förblir på. ”Vandring & cykel” har inte längre ett eget reglage: med vandringsleder, cykelleder eller mountainbike tonas stora vägar ned av sig själva.
 
@@ -142,3 +144,4 @@ Med ”3D-byggnader” under ”Lager” stänger du av husen. Då är kartan he
 - **Fix 8:** I gatuvyn var vägen alldeles för bred framför en och för smal längre bort, husen svävade och skyltarna satt för lågt.
 - **Fix 9:** Längre utzoomat saknades numren på motorvägar och riksvägar.
 - **Fix 10:** Färgade linjer som vägarbeten på motorvägen och turer låg över vägnummer och ortnamn. Nu går texten alltid att läsa.
+- **Fix 11:** I Android-appen talade navigeringen alltid med tysk röst, även på andra språk. Med den nya appen talar den samma språk som WMap.

@@ -994,7 +994,6 @@
         "script": "Funktion (JavaScript)"
       },
       "link": "Länk (https)",
-      "attribution": "Källangivelse",
       "data_date": "Datans datum",
       "publish": "Erbjud offentligt – annars bara för dig",
       "published": "Publicerat – för alla i katalogen",
@@ -1211,7 +1210,7 @@
         "code": "{\n  \"name\": \"Vattennivåer\",\n  \"description\": \"Visar vattennivåer i ån.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Vattennivåer', () => wmap.toast('OK'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    attribution: '© Wasseramt, CC BY 4.0',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Vattennivåer', () => wmap.toast('OK'));\n}"
       },
       "box": "Varje funktion körs isolerat: den når ingenting i WMap och får bara det som står i dess <code>wmap-plugin.json</code> och som användaren tillåter.",
       "rights": {
@@ -1227,7 +1226,7 @@
         "title": "Vad som finns",
         "activate": "körs när kartan öppnas",
         "tab": "fyller den egna fliken; <code>main</code> är ett tomt element",
-        "layer": "<code>geojson</code> med <code>color</code> eller med <code>type</code>, <code>paint</code>, <code>layout</code> som i MapLibre; eller <code>tiles</code>; dessutom <code>onClick</code>",
+        "layer": "<code>geojson</code> med <code>color</code> eller med <code>type</code>, <code>paint</code>, <code>layout</code> som i MapLibre; eller <code>tiles</code>; dessutom <code>onClick</code>; utan <code>attribution</code> (källa) bara från din egen mapp",
         "view": "läsa och flytta kartvyn; flytta bara utan turer",
         "menu": "post i kartans meny (ikoner: Material Symbols)",
         "info": "kort meddelande längst ned; dialog med <code>title</code>, <code>text</code> och tabell <code>rows</code>",
@@ -5163,9 +5162,7 @@
       "hiking": "Vandringsleder",
       "cycling": "Cykelleder",
       "mtb": "Mountainbike",
-      "hint": "markerade rutter, Waymarked Trails",
       "slopes": "Skidbackar & spår",
-      "slopes_hint": "även skidturer och pulkabackar, Waymarked Trails",
       "note": "Markerade leder från Waymarked Trails. Stora vägar tonas ned, reliefen framträder."
     },
     "title": "Lager",
@@ -5176,15 +5173,9 @@
       "beta": "Beta"
     },
     "relief": {
-      "title": "Reliefskuggning",
-      "hint": "Skuggor i sluttningar – även rakt uppifrån"
+      "title": "Reliefskuggning"
     },
     "own": {
-      "title": "Egna lager & tillägg",
-      "plugin_by": "Tillägg från {operator}",
-      "private": "privat källa",
-      "tiles": "Kartrutor",
-      "objects": "{count} objekt",
       "none": "Inga ännu. Under ”Hantera” finns vandringsleder, järnvägar, flygbilder och mer."
     },
     "manage": "Hantera",
@@ -5196,8 +5187,7 @@
       "hint_year": "Endast satellit, 10 m per pixel, utan flygbilder"
     },
     "houses": {
-      "title": "3D-byggnader",
-      "hint": "Av: bara den platta bilden"
+      "title": "3D-byggnader"
     },
     "rails": {
       "title": "Järnvägar",
@@ -5207,8 +5197,15 @@
       "tram": "Spårvagn"
     },
     "groups": {
-      "map": "På kartan"
-    }
+      "on": "På",
+      "own": "Egna",
+      "ext": "Tillägg"
+    },
+    "all": "Alla lager",
+    "more_on": "{n} till är på",
+    "search": "Sök bland {n} lager",
+    "no_match": "Inget lager passar",
+    "show_more": "Visa {n} till"
   },
   "news": {
     "message_title": "Nyhet",
@@ -5619,7 +5616,8 @@
       "tile_link": "Kartrutelänkar behöver {z}/{x}/{y} – WMS-länkar {bbox-epsg-3857}",
       "script": "En funktion är en wmap-plugin.json eller en JavaScript-fil",
       "not_yours": "Det här är inte ditt tillägg",
-      "not_found": "Tillägget hittades inte eller är privat"
+      "not_found": "Tillägget hittades inte eller är privat",
+      "needs_credit": "Katalogen kräver en källhänvisning (copyright och licens)"
     },
     "share": {
       "unknown_kind": "Okänd typ",
@@ -5720,33 +5718,24 @@
   },
   "area_export": {
     "title": "Ladda ner utsnitt",
-    "hint": "Bild och höjddata som ZIP",
-    "what": {
-      "both": "Bild + höjd",
-      "image": "Endast bild",
-      "heights": "Endast höjd"
-    },
     "base": "Grundkarta i bilden",
     "none": "Ingen",
     "layers": "Lager i bilden",
     "names": "Vägar och namn",
-    "own": "eget lager",
-    "plugin": "Tillägg",
-    "detail": "Noggrannhet per pixel",
     "image": "Bild",
-    "heights": "Höjd",
+    "heights": "Höjddata",
     "format": "Format",
-    "rules": "Så får du använda det",
     "checking": "Källor kontrolleras …",
     "copy": "Kopiera källhänvisning",
     "copied": "Källhänvisning kopierad",
     "corners": "Hörn",
     "corner": {
       "top_right": "Uppe till höger",
-      "bottom_left": "Nere till vänster"
+      "bottom_left": "Nere till vänster",
+      "top_left": "Uppe till vänster",
+      "bottom_right": "Nere till höger"
     },
     "go": "Ladda ner",
-    "closer": "Zooma in mer",
     "progress": {
       "image": "Bilden ritas …",
       "heights": "Höjddata hämtas … {pct} %",
@@ -5758,7 +5747,9 @@
       "failed": "Misslyckades: {error}",
       "timeout": "Kartan tog för lång tid att ladda",
       "too_big": "För stort för den här enheten, välj grövre",
-      "heights": "Höjddata är inte tillgängliga just nu"
+      "heights": "Höjddata är inte tillgängliga just nu",
+      "corner": "Hörnet skulle hamna på fel sida",
+      "coords": "WMap förstår inte koordinaterna"
     },
     "source": {
       "map": "Karta",
@@ -5773,9 +5764,11 @@
       "free": "Fri användning, även kommersiell, utan krav på källa",
       "name": "Får användas kommersiellt, ange källan",
       "share": "Får användas kommersiellt, ange källan, dela bearbetningar under samma licens",
-      "unknown": "Eget lager: kontrollera licensen själv",
+      "unknown": "Kontrollera licensen",
       "resale": "Får användas offentligt men inte säljas, ange källan",
-      "ask": "Fri åtkomst men utan formell licens: ange källan och fråga myndigheten före kommersiell användning"
+      "ask": "Fri åtkomst men utan formell licens: ange källan och fråga myndigheten före kommersiell användning",
+      "nc": "Ej kommersiellt bruk, ange källan",
+      "nd": "Dela inte ändrade versioner, ange källan"
     },
     "license": {
       "title": "Källor och licenser",
@@ -5784,7 +5777,29 @@
       "license": "Licens",
       "unknown": "ej angivet",
       "credit": "Färdig källhänvisning"
-    }
+    },
+    "heights_detail": "Höjddatas noggrannhet",
+    "quality": "Bildkvalitet",
+    "zoom_level": "Zoomnivå {z}",
+    "coarse": "grov",
+    "fine": "fin",
+    "pixels": "{m} m per pixel · {w} × {h} pixlar",
+    "tiles": "sammansatt av cirka {n} rutor",
+    "limit": "Ett mindre utsnitt ger fler detaljer",
+    "limit_names": "Ett mindre utsnitt eller utan vägar och namn ger fler detaljer",
+    "add": "Lägg till lager",
+    "no_credit": "Ej angivet",
+    "degrees": "Grader",
+    "north": "N",
+    "south": "S",
+    "east": "Ö",
+    "west": "V",
+    "corners_hint": "Tryck på ett hörn för att ange det exakt. Alla fyra finns också i ZIP-filen.",
+    "stamp": "Skriv det längst ned på bilden",
+    "stamp_hint": "Står också alltid i LIZENZ.md",
+    "zoom_in": "Zooma in",
+    "zoom_out": "Zooma ut",
+    "fit": "Flytta ramen hit"
   },
   "extensions": {
     "by": "Från tillägget ”{name}”",
@@ -5849,7 +5864,8 @@
       "storage": "Tilläggets minne är fullt (10 MB)",
       "name": "Namnet saknas",
       "only_recorded": "Det går bara med inspelade turer",
-      "unknown": "”{what}” finns inte"
+      "unknown": "”{what}” finns inte",
+      "attribution": "Lagret behöver en källhänvisning: attribution i addLayer() eller i wmap-plugin.json. Utan den bara från din egen mapp."
     }
   },
   "own_map": {
@@ -6171,5 +6187,12 @@
       "one": "{n} öppning",
       "other": "{n} öppningar"
     }
+  },
+  "licenses": {
+    "by": "Copyright: Vem har gjort datan?",
+    "license": "Licens",
+    "choose": "Välj",
+    "other": "Annan, eller egen data utan licens",
+    "needed": "Katalogen kräver copyright och licens"
   }
 }

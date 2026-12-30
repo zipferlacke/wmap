@@ -88,7 +88,7 @@ Tog, smalspor, T-bane og trikk kan skilles fra hverandre, tunneler er stiplet.
 
 Den synlige delen av kartet fås nå som ZIP: som bilde, med høydedata eller begge deler, pluss koordinater og lisenser.
 
-Du finner det nederst under «Lag». En ramme viser hva som lastes ned. Velg kart eller satellitt, kryss av lag, også dine egne, og still inn nøyaktighet og format. Høydene er en GeoTIFF i meter. I «lage.json» står hjørnene i grader, UTM og MGRS, så programmer som QGIS plasserer alt riktig. Før du laster ned, ser du hvordan du kan bruke dataene. Jo større utsnitt, desto grovere bilde.
+Du finner det nederst under «Lag». Dra i hjørnene på rammen for å tilpasse den. Hvert hjørne viser koordinatene sine, og du kan også angi dem nøyaktig. Det du har på kartet akkurat nå, er valgt, og flere lag vises med en gang i forhåndsvisningen. Ved hvert lag står det hvem som har laget det, og hvordan du kan bruke det; det samme står i ZIP-filen og, om du vil, nederst på bildet. Bildekvaliteten stiller du inn med zoomnivået: Jo større utsnitt, desto grovere er det fineste nivået. Høydedataene er en GeoTIFF i meter, og alle fire hjørnene følger med i grader, UTM og MGRS, så programmer som QGIS plasserer alt riktig.
 
 ![Last ned utsnitt av kartet](ausschnitt.webp)
 
@@ -109,6 +109,8 @@ Koden finner du nederst under «Utvidelser». Bygger du selv med MapLibre, får 
 ### Mer oversiktlig lagmeny
 
 Under «Lag» står nå bare «Kart», «Satellitt» og «Se deg rundt» (beta), relieff, 3D-bygninger og det du selv har lagt til.
+
+Menyen ligger nå rett ved siden av knappen, så du ser kartet mens du bytter. Har du mange lag, viser den bare dem som er på, og dem du brukte sist. «Alle lag» åpner hele listen med søk.
 
 Turstier, sykkelruter, terrengsykkel, skibakker og jernbaner aktiverer du under «Utvidelser», og så slår du dem av og på i lagmenyen. Det som var på hos deg, forblir på. «Tur og sykkel» har ikke lenger sin egen bryter: Med turstier, sykkelruter eller terrengsykkel tones store veier ned av seg selv.
 
@@ -142,3 +144,4 @@ Med «3D-bygninger» under «Lag» slår du av husene. Da er kartet helt flatt, 
 - **Fix 8:** I gatevisningen var veien altfor bred foran deg og for smal lenger unna, husene svevde, og skiltene satt for lavt.
 - **Fix 9:** Zoomet man lenger ut, manglet numrene på motorveier og riksveier.
 - **Fix 10:** Fargede linjer som veiarbeid på motorveien og turer lå over veinumre og stedsnavn. Nå er teksten alltid lesbar.
+- **Fix 11:** I Android-appen snakket navigasjonen alltid med tysk stemme, også på andre språk. Med den nye appen snakker den samme språk som WMap.
