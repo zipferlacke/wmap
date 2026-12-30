@@ -12,11 +12,17 @@ Adressen steht `{base}`. Die Ansichten steuert die App über Link-Parameter an
 ```bash
 takeshots wmap                    # Docker-Server (Port 8080) muss laufen
 takeshots wmap --eigener-server   # startet selbst einen Server auf 8765
+takeshots wmap --playstore        # nur Store-Bilder und die Screenshots darin, alle Sprachen
+takeshots wmap --sprache de       # nur Deutsch: Manifest, Werbebilder, Store de-DE
 ```
+
+`shots`, `compose` und beides zusammen nehmen dieselbe Auswahl: `--playstore`, `--werbung`, `--sprache`,
+`--ohne-sprache`, `--hell`, `--dunkel`, `--bild`, `--format`, `--liste` (siehe takeShots/README.md).
 
 Ergebnis in `appdata/images/`: `screenshot-{narrow,wide}-{1..13}{,_light}.png`
 (1–6 stehen in `appdata/manifest.json`), daraus die Werbebilder in
-`appdata/werbung/`.
+`appdata/werbung/`. Die anderen Sprachen liegen in `appdata/images/<Sprache>/` und sind wie die Store-Bilder
+(`appdata/store/<Sprache>/images/`) nicht im Git.
 
 | Nr. | Ansicht |
 |---|---|

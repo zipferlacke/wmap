@@ -54,8 +54,8 @@
   "liveThemes": true,
   "shots": [
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/tools/demo.html",
-      "out": "../test/out/takeshots-demo-{format}{theme}.png",
+      "setup": true,
+      "url": "{base}tools/demo.html",
       "steps": [
         [
           "until",
@@ -72,19 +72,12 @@
         [
           "wait",
           500
-        ],
-        [
-          "shot"
         ]
-      ],
-      "formats": [
-        "narrow",
-        "wide"
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?view=9.9365,51.5343,16.3,55,-25",
-      "out": "images/screenshot-{format}-1{theme}.png",
+      "url": "{base}index.html?view=9.9365,51.5343,16.3,55,-25",
+      "out": "images/{langdir}screenshot-{format}-1{theme}.png",
       "steps": [
         [
           "wait",
@@ -100,8 +93,17 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?view=9.9365,51.5343,15.4&q=Parkplatz",
-      "out": "images/screenshot-{format}-2{theme}.png",
+      "url": {
+        "de-DE": "{base}index.html?view=9.9365,51.5343,15.4&q=Parkplatz",
+        "en-GB": "{base}index.html?view=9.9365,51.5343,15.4&q=Car%20park",
+        "en-US": "{base}index.html?view=9.9365,51.5343,15.4&q=Car%20park",
+        "fr-FR": "{base}index.html?view=9.9365,51.5343,15.4&q=Parking",
+        "da-DK": "{base}index.html?view=9.9365,51.5343,15.4&q=Parkeringsplads",
+        "no-NO": "{base}index.html?view=9.9365,51.5343,15.4&q=Parkeringsplass",
+        "pl-PL": "{base}index.html?view=9.9365,51.5343,15.4&q=Parking",
+        "sv-SE": "{base}index.html?view=9.9365,51.5343,15.4&q=Parkering"
+      },
+      "out": "images/{langdir}screenshot-{format}-2{theme}.png",
       "steps": [
         [
           "wait",
@@ -137,8 +139,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?ort=10.10363,51.4814&name=Kulturscheune",
-      "out": "images/screenshot-{format}-3{theme}.png",
+      "url": "{base}index.html?ort=10.10363,51.4814&name=Kulturscheune",
+      "out": "images/{langdir}screenshot-{format}-3{theme}.png",
       "steps": [
         [
           "wait",
@@ -154,8 +156,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?view=9.9365,51.5343,10&from=G%C3%B6ttingen&to=Hann.%20M%C3%BCnden&profile=bike",
-      "out": "images/screenshot-{format}-4{theme}.png",
+      "url": "{base}index.html?view=9.9365,51.5343,10&from=G%C3%B6ttingen&to=Hann.%20M%C3%BCnden&profile=bike",
+      "out": "images/{langdir}screenshot-{format}-4{theme}.png",
       "steps": [
         [
           "wait",
@@ -171,8 +173,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?sim&view=9.9365,51.5343,13&from=G%C3%B6ttingen%20Weender%20Tor&to=Bovenden&profile=car",
-      "out": "images/screenshot-{format}-5{theme}.png",
+      "url": "{base}index.html?sim&view=9.9365,51.5343,13&from=G%C3%B6ttingen%20Weender%20Tor&to=Bovenden&profile=car",
+      "out": "images/{langdir}screenshot-{format}-5{theme}.png",
       "steps": [
         [
           "wait",
@@ -196,8 +198,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?view=9.9365,51.5343,12&reach=9.9365,51.5343",
-      "out": "images/screenshot-{format}-6{theme}.png",
+      "url": "{base}index.html?view=9.9365,51.5343,12&reach=9.9365,51.5343",
+      "out": "images/{langdir}screenshot-{format}-6{theme}.png",
       "steps": [
         [
           "wait",
@@ -221,8 +223,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/entdecken.html?view=10.6,51.78,10.3",
-      "out": "images/screenshot-{format}-7{theme}.png",
+      "url": "{base}entdecken.html?view=10.6,51.78,10.3",
+      "out": "images/{langdir}screenshot-{format}-7{theme}.png",
       "steps": [
         [
           "wait",
@@ -238,8 +240,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/dashboard.html",
-      "out": "images/screenshot-{format}-8{theme}.png",
+      "url": "{base}dashboard.html",
+      "out": "images/{langdir}screenshot-{format}-8{theme}.png",
       "steps": [
         [
           "wait",
@@ -255,8 +257,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/wege.html?id=demo-rad",
-      "out": "images/screenshot-{format}-9{theme}.png",
+      "url": "{base}wege.html?id=demo-rad",
+      "out": "images/{langdir}screenshot-{format}-9{theme}.png",
       "steps": [
         [
           "wait",
@@ -281,8 +283,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/wege.html",
-      "out": "images/screenshot-{format}-10{theme}.png",
+      "url": "{base}wege.html",
+      "out": "images/{langdir}screenshot-{format}-10{theme}.png",
       "steps": [
         [
           "wait",
@@ -298,8 +300,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/tour.html?id=demo-t-weser",
-      "out": "images/screenshot-{format}-11{theme}.png",
+      "url": "{base}tour.html?id=demo-t-weser",
+      "out": "images/{langdir}screenshot-{format}-11{theme}.png",
       "steps": [
         [
           "wait",
@@ -324,8 +326,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?view=9.7,51.42,9.5&from=G%C3%B6ttingen%20Bahnhof&to=Kassel-Wilhelmsh%C3%B6he&profile=transit",
-      "out": "images/screenshot-{format}-12{theme}.png",
+      "url": "{base}index.html?view=9.7,51.42,9.5&from=G%C3%B6ttingen%20Bahnhof&to=Kassel-Wilhelmsh%C3%B6he&profile=transit",
+      "out": "images/{langdir}screenshot-{format}-12{theme}.png",
       "steps": [
         [
           "wait",
@@ -341,8 +343,8 @@
       ]
     },
     {
-      "url": "http://localhost:8080/web/wuefl_products/wmap/offline-daten.html",
-      "out": "images/screenshot-{format}-13{theme}.png",
+      "url": "{base}offline-daten.html",
+      "out": "images/{langdir}screenshot-{format}-13{theme}.png",
       "steps": [
         [
           "wait",
@@ -452,7 +454,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-1.png",
+          "screen": "images/{langdir}screenshot-narrow-1.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -498,7 +500,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-2_light.png",
+          "screen": "images/{langdir}screenshot-narrow-2_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -544,7 +546,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-4_light.png",
+          "screen": "images/{langdir}screenshot-narrow-4_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -590,7 +592,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-5.png",
+          "screen": "images/{langdir}screenshot-narrow-5.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -688,7 +690,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-9_light.png",
+          "screen": "images/{langdir}screenshot-narrow-9_light.png",
           "width": 66,
           "bleed": {
             "bottom": 16
@@ -734,7 +736,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-7_light.png",
+          "screen": "images/{langdir}screenshot-narrow-7_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -780,7 +782,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-12_light.png",
+          "screen": "images/{langdir}screenshot-narrow-12_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -826,7 +828,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-11.png",
+          "screen": "images/{langdir}screenshot-narrow-11.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -872,7 +874,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-6_light.png",
+          "screen": "images/{langdir}screenshot-narrow-6_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -918,7 +920,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-13.png",
+          "screen": "images/{langdir}screenshot-narrow-13.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -964,14 +966,14 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-8.png",
+          "screen": "images/{langdir}screenshot-wide-8.png",
           "left": 5,
           "top": 36,
           "width": 128
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-1_light.png",
+          "screen": "images/{langdir}screenshot-narrow-1_light.png",
           "right": 6,
           "top": 39,
           "width": 50
@@ -1047,7 +1049,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-1.png",
+          "screen": "images/{langdir}screenshot-wide-1.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -1088,7 +1090,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-2_light.png",
+          "screen": "images/{langdir}screenshot-wide-2_light.png",
           "top": 10,
           "bottom": 10,
           "left": 4,
@@ -1129,7 +1131,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-4_light.png",
+          "screen": "images/{langdir}screenshot-wide-4_light.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -1170,7 +1172,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-5.png",
+          "screen": "images/{langdir}screenshot-wide-5.png",
           "top": 10,
           "bottom": 10,
           "left": 4,
@@ -1261,7 +1263,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-9_light.png",
+          "screen": "images/{langdir}screenshot-wide-9_light.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -1302,7 +1304,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-7_light.png",
+          "screen": "images/{langdir}screenshot-wide-7_light.png",
           "top": 10,
           "bottom": 10,
           "left": 4,
@@ -1343,7 +1345,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-12_light.png",
+          "screen": "images/{langdir}screenshot-wide-12_light.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -1384,7 +1386,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-11.png",
+          "screen": "images/{langdir}screenshot-wide-11.png",
           "top": 10,
           "bottom": 10,
           "left": 4,
@@ -1425,7 +1427,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-6_light.png",
+          "screen": "images/{langdir}screenshot-wide-6_light.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -1466,7 +1468,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-13.png",
+          "screen": "images/{langdir}screenshot-wide-13.png",
           "top": 10,
           "bottom": 10,
           "left": 4,
@@ -1507,7 +1509,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-8.png",
+          "screen": "images/{langdir}screenshot-wide-8.png",
           "left": 55,
           "right": 3,
           "top": 14,
@@ -1515,14 +1517,14 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-5.png",
+          "screen": "images/{langdir}screenshot-narrow-5.png",
           "left": 36,
           "top": 6,
           "height": 76
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-1_light.png",
+          "screen": "images/{langdir}screenshot-narrow-1_light.png",
           "left": 45,
           "top": 18,
           "height": 76
@@ -1665,7 +1667,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-1.png",
+          "screen": "images/{langdir}screenshot-narrow-1.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -1674,7 +1676,80 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/3-route.png",
+      "out": "store/{lang}/images/phoneScreenshots/3-suche.png",
+      "formats": [
+        "promo-narrow"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 7,
+          "left": 8,
+          "right": 8,
+          "bottom": 66,
+          "valign": "top",
+          "align": "left",
+          "gap": 2,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Suche",
+                "en-GB": "Search",
+                "en-US": "Search",
+                "fr-FR": "Recherche",
+                "da-DK": "Søgning",
+                "no-NO": "Søk",
+                "pl-PL": "Wyszukiwanie",
+                "sv-SE": "Sök"
+              },
+              "size": 2.6
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Finden, was in der Nähe ist",
+                "en-GB": "Find what’s nearby",
+                "en-US": "Find what’s nearby",
+                "fr-FR": "Trouver ce qui est à proximité",
+                "da-DK": "Find det, der er i nærheden",
+                "no-NO": "Finn det som er i nærheten",
+                "pl-PL": "Znajdź, co jest w pobliżu",
+                "sv-SE": "Hitta det som finns nära"
+              },
+              "size": 7.8
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Parkplätze, Bäckereien, Ladesäulen: alles aus OpenStreetMap, mit Öffnungszeiten und direkt auf der Karte.",
+                "en-GB": "Car parks, bakeries, charging stations: everything from OpenStreetMap, with opening hours and right on the map.",
+                "en-US": "Car parks, bakeries, charging stations: everything from OpenStreetMap, with opening hours and right on the map.",
+                "fr-FR": "Parkings, boulangeries, bornes de recharge : tout vient d’OpenStreetMap, avec les horaires et directement sur la carte.",
+                "da-DK": "Parkeringspladser, bagerier, ladestandere: alt fra OpenStreetMap, med åbningstider og direkte på kortet.",
+                "no-NO": "Parkeringsplasser, bakerier, ladestasjoner: alt fra OpenStreetMap, med åpningstider og rett på kartet.",
+                "pl-PL": "Parkingi, piekarnie, stacje ładowania: wszystko z OpenStreetMap, z godzinami otwarcia i prosto na mapie.",
+                "sv-SE": "Parkeringar, bagerier, laddstationer: allt från OpenStreetMap, med öppettider och direkt på kartan."
+              },
+              "size": 3.8
+            }
+          ]
+        },
+        {
+          "type": "phone",
+          "screen": "images/{langdir}screenshot-narrow-2_light.png",
+          "width": 78,
+          "bleed": {
+            "bottom": 30
+          }
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/phoneScreenshots/4-route.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1738,7 +1813,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-4_light.png",
+          "screen": "images/{langdir}screenshot-narrow-4_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -1747,7 +1822,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/4-navigation.png",
+      "out": "store/{lang}/images/phoneScreenshots/5-navigation.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1811,7 +1886,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-5.png",
+          "screen": "images/{langdir}screenshot-narrow-5.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -1820,7 +1895,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/5-auto.png",
+      "out": "store/{lang}/images/phoneScreenshots/6-auto.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1899,7 +1974,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/6-touren.png",
+      "out": "store/{lang}/images/phoneScreenshots/7-touren.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1963,7 +2038,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-9_light.png",
+          "screen": "images/{langdir}screenshot-narrow-9_light.png",
           "width": 66,
           "bleed": {
             "bottom": 16
@@ -1972,7 +2047,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/7-bahn.png",
+      "out": "store/{lang}/images/phoneScreenshots/8-entdecken.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1991,14 +2066,14 @@
               "type": "text",
               "style": "caption",
               "text": {
-                "de-DE": "Bus & Bahn",
-                "en-GB": "Bus & train",
-                "en-US": "Bus & train",
-                "fr-FR": "Bus & train",
-                "da-DK": "Bus & tog",
-                "no-NO": "Buss og tog",
-                "pl-PL": "Autobus i kolej",
-                "sv-SE": "Buss & tåg"
+                "de-DE": "Entdecken",
+                "en-GB": "Discover",
+                "en-US": "Discover",
+                "fr-FR": "Découvrir",
+                "da-DK": "Opdag",
+                "no-NO": "Oppdag",
+                "pl-PL": "Odkrywaj",
+                "sv-SE": "Upptäck"
               },
               "size": 2.6
             },
@@ -2006,14 +2081,14 @@
               "type": "text",
               "style": "heading",
               "text": {
-                "de-DE": "Vom Dorfbus bis zum ICE",
-                "en-GB": "From village bus to express train",
-                "en-US": "From village bus to express train",
-                "fr-FR": "Du bus de village au train rapide",
-                "da-DK": "Fra landsbybus til lyntog",
-                "no-NO": "Fra bygdebuss til hurtigtog",
-                "pl-PL": "Od autobusu na wsi po ekspres",
-                "sv-SE": "Från bybuss till snabbtåg"
+                "de-DE": "Wanderwege und Radfernwege",
+                "en-GB": "Hiking trails and cycle routes",
+                "en-US": "Hiking trails and cycle routes",
+                "fr-FR": "Sentiers et véloroutes",
+                "da-DK": "Vandrestier og cykelruter",
+                "no-NO": "Turstier og sykkelruter",
+                "pl-PL": "Szlaki piesze i rowerowe",
+                "sv-SE": "Vandringsleder och cykelleder"
               },
               "size": 7.8
             },
@@ -2021,14 +2096,14 @@
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Verbindungen in Deutschland und vielen anderen Ländern – mit Umstiegen, Steigen und Echtzeit, wo es sie gibt.",
-                "en-GB": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
-                "en-US": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
-                "fr-FR": "Liaisons en Allemagne et dans de nombreux autres pays – avec correspondances, quais et temps réel lorsqu’il est disponible.",
-                "da-DK": "Forbindelser i Tyskland og mange andre lande – med skift, spor og realtid, hvor det findes.",
-                "no-NO": "Forbindelser i Tyskland og mange andre land – med bytter, spor og sanntid der det finnes.",
-                "pl-PL": "Połączenia w Niemczech i wielu innych krajach – z przesiadkami, peronami i czasem rzeczywistym, gdzie jest dostępny.",
-                "sv-SE": "Förbindelser i Tyskland och många andra länder – med byten, spår och realtid där det finns."
+                "de-DE": "Markierte Touren in der Umgebung finden, in Tagesetappen teilen und nachplanen.",
+                "en-GB": "Find marked trails nearby, split them into daily stages and plan your own from them.",
+                "en-US": "Find marked trails nearby, split them into daily stages and plan your own from them.",
+                "fr-FR": "Trouvez les parcours balisés à proximité, divisez-les en étapes et planifiez les vôtres.",
+                "da-DK": "Find markerede ture i nærheden, del dem op i dagsetaper og planlæg dem selv.",
+                "no-NO": "Finn merkede turer i nærheten, del dem opp i dagsetapper og planlegg dem selv.",
+                "pl-PL": "Znajdź oznakowane szlaki w okolicy, podziel je na etapy dzienne i zaplanuj własną trasę.",
+                "sv-SE": "Hitta markerade leder i närheten, dela upp dem i dagsetapper och planera dem själv."
               },
               "size": 3.8
             }
@@ -2036,80 +2111,7 @@
         },
         {
           "type": "phone",
-          "screen": "images/screenshot-narrow-12_light.png",
-          "width": 78,
-          "bleed": {
-            "bottom": 30
-          }
-        }
-      ]
-    },
-    {
-      "out": "store/{lang}/images/phoneScreenshots/8-planen.png",
-      "formats": [
-        "promo-narrow"
-      ],
-      "elements": [
-        {
-          "type": "stack",
-          "top": 7,
-          "left": 8,
-          "right": 8,
-          "bottom": 66,
-          "valign": "top",
-          "align": "left",
-          "gap": 2,
-          "items": [
-            {
-              "type": "text",
-              "style": "caption",
-              "text": {
-                "de-DE": "Tour planen",
-                "en-GB": "Plan a tour",
-                "en-US": "Plan a tour",
-                "fr-FR": "Planifier un parcours",
-                "da-DK": "Planlæg en tur",
-                "no-NO": "Planlegg en tur",
-                "pl-PL": "Planowanie trasy",
-                "sv-SE": "Planera en tur"
-              },
-              "size": 2.6
-            },
-            {
-              "type": "text",
-              "style": "heading",
-              "text": {
-                "de-DE": "Deine Tour, dein Weg",
-                "en-GB": "Your tour, your way",
-                "en-US": "Your tour, your way",
-                "fr-FR": "Votre parcours, votre chemin",
-                "da-DK": "Din tur, din vej",
-                "no-NO": "Din tur, din vei",
-                "pl-PL": "Twoja trasa, twoja droga",
-                "sv-SE": "Din tur, din väg"
-              },
-              "size": 7.8
-            },
-            {
-              "type": "text",
-              "style": "body",
-              "text": {
-                "de-DE": "Wandern, Rennrad, Gravel oder Mountainbike: Punkte setzen, Höhenprofil sehen, in Etappen teilen.",
-                "en-GB": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
-                "en-US": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
-                "fr-FR": "Randonnée, vélo de route, gravel ou VTT : placez des points, voyez le profil d’altitude, divisez en étapes.",
-                "da-DK": "Vandring, racercykel, gravel eller mountainbike: Sæt punkter, se højdeprofilen, del op i etaper.",
-                "no-NO": "Fottur, landeveissykkel, gravel eller terrengsykkel: Sett punkter, se høydeprofilen, del opp i etapper.",
-                "pl-PL": "Pieszo, na szosie, gravelu lub rowerze górskim: stawiaj punkty, sprawdzaj profil wysokości, dziel na etapy.",
-                "sv-SE": "Vandring, landsväg, gravel eller mountainbike: sätt punkter, se höjdprofilen, dela upp i etapper."
-              },
-              "size": 3.8
-            }
-          ]
-        },
-        {
-          "type": "phone",
-          "screen": "images/screenshot-narrow-11.png",
+          "screen": "images/{langdir}screenshot-narrow-7_light.png",
           "width": 78,
           "bleed": {
             "bottom": 30
@@ -2213,7 +2215,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-1.png",
+          "screen": "images/{langdir}screenshot-wide-1.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -2222,7 +2224,75 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/3-route.png",
+      "out": "store/{lang}/images/tenInchScreenshots/3-suche.png",
+      "formats": [
+        "store-wide"
+      ],
+      "elements": [
+        {
+          "type": "stack",
+          "top": 0,
+          "bottom": 0,
+          "items": [
+            {
+              "type": "text",
+              "style": "caption",
+              "text": {
+                "de-DE": "Suche",
+                "en-GB": "Search",
+                "en-US": "Search",
+                "fr-FR": "Recherche",
+                "da-DK": "Søgning",
+                "no-NO": "Søk",
+                "pl-PL": "Wyszukiwanie",
+                "sv-SE": "Sök"
+              }
+            },
+            {
+              "type": "text",
+              "style": "heading",
+              "text": {
+                "de-DE": "Finden, was in der Nähe ist",
+                "en-GB": "Find what’s nearby",
+                "en-US": "Find what’s nearby",
+                "fr-FR": "Trouver ce qui est à proximité",
+                "da-DK": "Find det, der er i nærheden",
+                "no-NO": "Finn det som er i nærheten",
+                "pl-PL": "Znajdź, co jest w pobliżu",
+                "sv-SE": "Hitta det som finns nära"
+              }
+            },
+            {
+              "type": "text",
+              "style": "body",
+              "text": {
+                "de-DE": "Parkplätze, Bäckereien, Ladesäulen: alles aus OpenStreetMap, mit Öffnungszeiten und direkt auf der Karte.",
+                "en-GB": "Car parks, bakeries, charging stations: everything from OpenStreetMap, with opening hours and right on the map.",
+                "en-US": "Car parks, bakeries, charging stations: everything from OpenStreetMap, with opening hours and right on the map.",
+                "fr-FR": "Parkings, boulangeries, bornes de recharge : tout vient d’OpenStreetMap, avec les horaires et directement sur la carte.",
+                "da-DK": "Parkeringspladser, bagerier, ladestandere: alt fra OpenStreetMap, med åbningstider og direkte på kortet.",
+                "no-NO": "Parkeringsplasser, bakerier, ladestasjoner: alt fra OpenStreetMap, med åpningstider og rett på kartet.",
+                "pl-PL": "Parkingi, piekarnie, stacje ładowania: wszystko z OpenStreetMap, z godzinami otwarcia i prosto na mapie.",
+                "sv-SE": "Parkeringar, bagerier, laddstationer: allt från OpenStreetMap, med öppettider och direkt på kartan."
+              },
+              "size": 2.8
+            }
+          ],
+          "left": 66,
+          "right": 6
+        },
+        {
+          "type": "tablet",
+          "screen": "images/{langdir}screenshot-wide-2_light.png",
+          "top": 10,
+          "bottom": 10,
+          "left": 4,
+          "right": 38
+        }
+      ]
+    },
+    {
+      "out": "store/{lang}/images/tenInchScreenshots/4-route.png",
       "formats": [
         "store-wide"
       ],
@@ -2281,7 +2351,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-4_light.png",
+          "screen": "images/{langdir}screenshot-wide-4_light.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -2290,7 +2360,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/4-navigation.png",
+      "out": "store/{lang}/images/tenInchScreenshots/5-navigation.png",
       "formats": [
         "store-wide"
       ],
@@ -2349,7 +2419,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-5.png",
+          "screen": "images/{langdir}screenshot-wide-5.png",
           "top": 10,
           "bottom": 10,
           "left": 4,
@@ -2358,7 +2428,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/5-auto.png",
+      "out": "store/{lang}/images/tenInchScreenshots/6-auto.png",
       "formats": [
         "store-wide"
       ],
@@ -2435,7 +2505,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/6-touren.png",
+      "out": "store/{lang}/images/tenInchScreenshots/7-touren.png",
       "formats": [
         "store-wide"
       ],
@@ -2494,7 +2564,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-9_light.png",
+          "screen": "images/{langdir}screenshot-wide-9_light.png",
           "top": 10,
           "bottom": 10,
           "left": 38,
@@ -2503,7 +2573,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/7-bahn.png",
+      "out": "store/{lang}/images/tenInchScreenshots/8-entdecken.png",
       "formats": [
         "store-wide"
       ],
@@ -2517,110 +2587,42 @@
               "type": "text",
               "style": "caption",
               "text": {
-                "de-DE": "Bus & Bahn",
-                "en-GB": "Bus & train",
-                "en-US": "Bus & train",
-                "fr-FR": "Bus & train",
-                "da-DK": "Bus & tog",
-                "no-NO": "Buss og tog",
-                "pl-PL": "Autobus i kolej",
-                "sv-SE": "Buss & tåg"
+                "de-DE": "Entdecken",
+                "en-GB": "Discover",
+                "en-US": "Discover",
+                "fr-FR": "Découvrir",
+                "da-DK": "Opdag",
+                "no-NO": "Oppdag",
+                "pl-PL": "Odkrywaj",
+                "sv-SE": "Upptäck"
               }
             },
             {
               "type": "text",
               "style": "heading",
               "text": {
-                "de-DE": "Vom Dorfbus bis zum ICE",
-                "en-GB": "From village bus to express train",
-                "en-US": "From village bus to express train",
-                "fr-FR": "Du bus de village au train rapide",
-                "da-DK": "Fra landsbybus til lyntog",
-                "no-NO": "Fra bygdebuss til hurtigtog",
-                "pl-PL": "Od autobusu na wsi po ekspres",
-                "sv-SE": "Från bybuss till snabbtåg"
+                "de-DE": "Wanderwege und Radfernwege",
+                "en-GB": "Hiking trails and cycle routes",
+                "en-US": "Hiking trails and cycle routes",
+                "fr-FR": "Sentiers et véloroutes",
+                "da-DK": "Vandrestier og cykelruter",
+                "no-NO": "Turstier og sykkelruter",
+                "pl-PL": "Szlaki piesze i rowerowe",
+                "sv-SE": "Vandringsleder och cykelleder"
               }
             },
             {
               "type": "text",
               "style": "body",
               "text": {
-                "de-DE": "Verbindungen in Deutschland und vielen anderen Ländern – mit Umstiegen, Steigen und Echtzeit, wo es sie gibt.",
-                "en-GB": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
-                "en-US": "Connections in Germany and many other countries – with changes, platforms and live times where available.",
-                "fr-FR": "Liaisons en Allemagne et dans de nombreux autres pays – avec correspondances, quais et temps réel lorsqu’il est disponible.",
-                "da-DK": "Forbindelser i Tyskland og mange andre lande – med skift, spor og realtid, hvor det findes.",
-                "no-NO": "Forbindelser i Tyskland og mange andre land – med bytter, spor og sanntid der det finnes.",
-                "pl-PL": "Połączenia w Niemczech i wielu innych krajach – z przesiadkami, peronami i czasem rzeczywistym, gdzie jest dostępny.",
-                "sv-SE": "Förbindelser i Tyskland och många andra länder – med byten, spår och realtid där det finns."
-              },
-              "size": 2.8
-            }
-          ],
-          "left": 6,
-          "right": 66
-        },
-        {
-          "type": "tablet",
-          "screen": "images/screenshot-wide-12_light.png",
-          "top": 10,
-          "bottom": 10,
-          "left": 38,
-          "right": 4
-        }
-      ]
-    },
-    {
-      "out": "store/{lang}/images/tenInchScreenshots/8-planen.png",
-      "formats": [
-        "store-wide"
-      ],
-      "elements": [
-        {
-          "type": "stack",
-          "top": 0,
-          "bottom": 0,
-          "items": [
-            {
-              "type": "text",
-              "style": "caption",
-              "text": {
-                "de-DE": "Tour planen",
-                "en-GB": "Plan a tour",
-                "en-US": "Plan a tour",
-                "fr-FR": "Planifier un parcours",
-                "da-DK": "Planlæg en tur",
-                "no-NO": "Planlegg en tur",
-                "pl-PL": "Planowanie trasy",
-                "sv-SE": "Planera en tur"
-              }
-            },
-            {
-              "type": "text",
-              "style": "heading",
-              "text": {
-                "de-DE": "Deine Tour, dein Weg",
-                "en-GB": "Your tour, your way",
-                "en-US": "Your tour, your way",
-                "fr-FR": "Votre parcours, votre chemin",
-                "da-DK": "Din tur, din vej",
-                "no-NO": "Din tur, din vei",
-                "pl-PL": "Twoja trasa, twoja droga",
-                "sv-SE": "Din tur, din väg"
-              }
-            },
-            {
-              "type": "text",
-              "style": "body",
-              "text": {
-                "de-DE": "Wandern, Rennrad, Gravel oder Mountainbike: Punkte setzen, Höhenprofil sehen, in Etappen teilen.",
-                "en-GB": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
-                "en-US": "Hiking, road bike, gravel or mountain bike: set points, see the elevation profile, split into stages.",
-                "fr-FR": "Randonnée, vélo de route, gravel ou VTT : placez des points, voyez le profil d’altitude, divisez en étapes.",
-                "da-DK": "Vandring, racercykel, gravel eller mountainbike: Sæt punkter, se højdeprofilen, del op i etaper.",
-                "no-NO": "Fottur, landeveissykkel, gravel eller terrengsykkel: Sett punkter, se høydeprofilen, del opp i etapper.",
-                "pl-PL": "Pieszo, na szosie, gravelu lub rowerze górskim: stawiaj punkty, sprawdzaj profil wysokości, dziel na etapy.",
-                "sv-SE": "Vandring, landsväg, gravel eller mountainbike: sätt punkter, se höjdprofilen, dela upp i etapper."
+                "de-DE": "Markierte Touren in der Umgebung finden, in Tagesetappen teilen und nachplanen.",
+                "en-GB": "Find marked trails nearby, split them into daily stages and plan your own from them.",
+                "en-US": "Find marked trails nearby, split them into daily stages and plan your own from them.",
+                "fr-FR": "Trouvez les parcours balisés à proximité, divisez-les en étapes et planifiez les vôtres.",
+                "da-DK": "Find markerede ture i nærheden, del dem op i dagsetaper og planlæg dem selv.",
+                "no-NO": "Finn merkede turer i nærheten, del dem opp i dagsetapper og planlegg dem selv.",
+                "pl-PL": "Znajdź oznakowane szlaki w okolicy, podziel je na etapy dzienne i zaplanuj własną trasę.",
+                "sv-SE": "Hitta markerade leder i närheten, dela upp dem i dagsetapper och planera dem själv."
               },
               "size": 2.8
             }
@@ -2630,7 +2632,7 @@
         },
         {
           "type": "tablet",
-          "screen": "images/screenshot-wide-11.png",
+          "screen": "images/{langdir}screenshot-wide-7_light.png",
           "top": 10,
           "bottom": 10,
           "left": 4,
