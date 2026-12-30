@@ -41,7 +41,7 @@ export function readManifest(conf) {
   for (const [k, v] of Object.entries(br?.namen ?? br?.names ?? {})) if (tabId(k) && text(v, 30)) names[tabId(k)] = text(v, 30);
   const bar = br && typeof br === 'object' ? { order: list(br.reihenfolge ?? br.order), hide: list(br.ausblenden ?? br.hide), names } : null;
   return {
-    name: text(o.name, 80), description: text(o.description ?? o.beschreibung, 500), operator: text(o.operator ?? o.von, 80), version: text(String(o.version ?? ''), 20),
+    name: text(o.name, 80), description: text(o.description ?? o.beschreibung, 500), operator: text(o.operator ?? o.von, 80), attribution: text(o.attribution ?? o.quelle, 200), version: text(String(o.version ?? ''), 20),
     script: typeof o.script === 'string' && o.script ? o.script : 'main.js',
     rights: { tours, internet, tab: tb && typeof tb === 'object' ? { name: text(tb.name, 30) || text(o.name, 30), icon: symbol(tb.symbol ?? tb.icon), replaces: tabId(tb.ersetzt ?? tb.replaces) } : null, bar },
     bad: tours && wanted.length ? 'both' : wanted.length > 10 || wanted.some((h) => !host(h)) ? 'hosts' : null,

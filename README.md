@@ -637,11 +637,11 @@ eigene Standort liegt im unteren Drittel, damit man voraus sieht.
   vorher, wenn man schnell ist; jetzt bei „near“ (Auto 60 m, Rad 30 m, Fuß
   15 m) bzw. 6 s vorher.
 - Nach einem Manöver, wenn das nächste weit ist: „2 Kilometer der Route folgen.“
-- Die Stimme ist wählbar (Einstellungen → Stimme); deutsche Stimmen der großen
+- Text und Stimme sind in der Sprache der App. Die Stimme ist wählbar (Einstellungen → Stimme); Stimmen der großen
   Anbieter werden bevorzugt.
 - **Android-App:** Das WebView kennt keine Web-Sprachausgabe
   (`speechSynthesis`) – dort spricht Android selbst (TextToSpeech über
-  `window.WMapAndroid.speak`, `tools/android/MainActivity.kt`); Musik wird
+  `window.WMapAndroid.speakIn(text, Sprache)`, `tools/android/MainActivity.kt`); Musik wird
   währenddessen leiser. Stimme und Tempo aus den Android-Einstellungen
   („Sprachausgabe“).
 
@@ -708,14 +708,22 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
     Kanada und Australien, Tasmanien ab 2023, übriges Afrika.
 - **3D-Gebäude** aus: auf der Karte flache Grundrisse, auf dem Luftbild nichts (`setFlat` in map/buildings.js);
   Street View behält die Häuser.
-- **Ausschnitt herunterladen** (`js/ui/area-export.js`, `js/data/area-export.js`): der Rahmen als ZIP mit Bild (JPG,
-  WebP, PNG samt Lagedateien), `hoehen.tif` (GeoTIFF aus Mapterhorn), `lage.json` (Ecken in WGS 84, UTM, MGRS) und
-  `LIZENZ.md`. Das Bild zeichnet eine zweite, versteckte Karte, höchstens 4096 Punkte je Seite. „Satellit“ ist
-  dort immer „Am schärfsten“: Die Jahresbilder von EOX dürfen nicht gewerblich genutzt werden. Welche Länder in
-  `LIZENZ.md` stehen, zeigt eine kleine Probe bei jedem Luftbild-Dienst.
-  - **Umsehen** (Beta) – startet Street View in der Kartenmitte; nur auf der Hauptkarte.
-- Darunter Knöpfe zum Antippen, Hinweise und Legende nur zu dem, was an ist: **Auf der Karte** (Relief, 3D-Gebäude) und
-  **Eigene Ebenen & Erweiterungen**.
+- **Umsehen** (Beta) – startet Street View in der Kartenmitte; nur auf der Hauptkarte.
+- Das Menü ist ein Popup neben dem Knopf: Grundkarte, Relief und 3D-Gebäude (Chips) und höchstens fünf weitere Ebenen (was an ist,
+  dann die zuletzt benutzten). Ab der sechsten führt **Alle Ebenen** zur ganzen Liste mit Suche: an, eigene,
+  Erweiterungen. Ebenen, die eine Erweiterung selbst zeichnet, stehen mit darin (`js/extensions/on-map.js`), ein
+  Schalter je Erweiterung.
+- **Ausschnitt herunterladen** (`js/ui/area-export.js`, `js/data/area-export.js`): Dialog mit Vorschau. Der Rahmen hat vier
+  Ecken zum Ziehen oder genauen Eingeben (Grad, UTM, MGRS). Die Vorschau zeichnet derselbe Stil wie das Bild. Heraus kommt
+  eine ZIP mit Bild (JPG, WebP, PNG samt Lagedateien), `hoehen.tif` (GeoTIFF aus Mapterhorn), `lage.json` (Ecken in
+  WGS 84, UTM, MGRS) und `LIZENZ.md`; die Quellen stehen auf Wunsch auch klein unten im Bild.
+  - Bildqualität = Zoomstufe der Kacheln, höchstens 19. Mit Schrift (Karte, Straßen und Namen) höchstens 4096 Punkte je
+    Seite, ohne bis 8192, aus Stücken zu 2048 zusammengesetzt; dazu eine Grenze je Gerät (iPhone 16,7 Millionen Punkte).
+  - „Satellit“ ist dort immer „Am schärfsten“: Die Jahresbilder von EOX dürfen nicht gewerblich genutzt werden. Welche
+    Länder in `LIZENZ.md` stehen, zeigt eine kleine Probe bei jedem Luftbild-Dienst.
+- **Quellenangabe** (`js/core/licenses.js`): Pflicht im Katalog (Copyright und Lizenz) und für Ebenen von Erweiterungen,
+  die nicht aus dem eigenen Ordner kommen. Private Ebenen ohne Angabe oder ohne erkannte Lizenz zeigen beim
+  Herunterladen „Lizenz prüfen“.
 - **Mitgelieferte Ebenen** (`js/data/builtin-layers.js`): Wanderwege, Radwege, Mountainbike, Skipisten & Loipen (alles
   Waymarked Trails) und Bahnstrecken. Aktiviert werden sie unter „Erweiterungen“, erst dann stehen
   sie im Ebenen-Menü zum An- und Ausschalten. Was bis 3.3.0 eingeschaltet war, ist aktiviert. Mit Wander-, Rad- oder

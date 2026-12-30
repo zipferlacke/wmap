@@ -116,7 +116,7 @@ async function importFiles(folderId, files, { index = 0 } = {}) {
     const m = readManifest(conf);
     newExts.push({
       id: `f-${folderId}-${path}`, name: m.name || base(path).replace(/\.m?js$/i, ''), operator: m.operator || t('plugins.folder.operator'),
-      description: m.description, version: m.version, rights: m.rights, bad: m.bad, code, hash: await hashOf(code), folder: folderId, path, active: false,
+      description: m.description, attribution: m.attribution, version: m.version, rights: m.rights, bad: m.bad, code, hash: await hashOf(code), folder: folderId, path, active: false,
     });
   };
 

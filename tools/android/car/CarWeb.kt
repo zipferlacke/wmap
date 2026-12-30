@@ -85,6 +85,7 @@ class CarWeb(private val ctx: CarContext, private val onEvent: (String, Any?) ->
   private var nextId = 0
 
   private var tts: TextToSpeech? = null
+  private var ttsLang = ""                 // Sprache der letzten Ansage
   @Volatile private var ttsReady = false
   private val speechAttrs = AudioAttributes.Builder()
     .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
@@ -359,7 +360,6 @@ class CarWeb(private val ctx: CarContext, private val onEvent: (String, Any?) ->
     tts = TextToSpeech(ctx) { status ->
       val t = tts ?: return@TextToSpeech
       if (status != TextToSpeech.SUCCESS) return@TextToSpeech
-      t.language = Locale.GERMANY
       t.setAudioAttributes(speechAttrs)
       t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
         override fun onStart(id: String?) { audio.requestAudioFocus(focus) }
@@ -382,9 +382,16 @@ class CarWeb(private val ctx: CarContext, private val onEvent: (String, Any?) ->
       shared.edit().putString(key, value).apply()
     }
 
-    @JavascriptInterface fun speak(text: String): Boolean {
+    @JavascriptInterface fun speak(text: String): Boolean = speakIn(text, "de-DE")
+
+    /** Ansage in der Sprache der App („pl-PL“); hat das Gerät sie nicht, bleibt die Stimme, die in Android eingestellt ist */
+    @JavascriptInterface fun speakIn(text: String, lang: String): Boolean {
       val t = tts ?: return false
       if (!ttsReady) return false
+      if (lang != ttsLang) {
+        if (t.setLanguage(Locale.forLanguageTag(lang)) < TextToSpeech.LANG_AVAILABLE) t.defaultVoice?.let { t.voice = it }
+        ttsLang = lang
+      }
       t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "wmap-car")
       return true
     }

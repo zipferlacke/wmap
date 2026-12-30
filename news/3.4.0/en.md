@@ -88,7 +88,7 @@ Rail, narrow gauge, metro and tram are easy to tell apart, tunnels are dashed.
 
 The visible part of the map is now available as a ZIP: as an image, with elevation data or both, plus coordinates and licences.
 
-You find it at the very bottom of “Layers”. A frame shows what will be downloaded. Choose map or satellite, tick layers, including your own, and set detail and format. Elevation comes as a GeoTIFF in metres. “lage.json” holds the corners in degrees, UTM and MGRS, so programs such as QGIS place everything correctly. Before downloading you see how you may use the data. The larger the section, the coarser the image.
+You find it at the very bottom of “Layers”. Drag the corners of the frame to fit. Each corner shows its coordinates, and you can also enter them exactly. Whatever is on your map right now is selected, and further layers appear in the preview as soon as you add them. Every layer shows who made it and how you may use it; the same is in the ZIP and, if you like, at the bottom of the image. You set the image quality by zoom level: the larger the section, the coarser the finest level. Elevation data comes as a GeoTIFF in metres, and all four corners are included in degrees, UTM and MGRS, so programs such as QGIS place everything correctly.
 
 ![Download a map section](ausschnitt.webp)
 
@@ -110,6 +110,8 @@ You get the code at the very bottom of “Extensions”. If you build with MapLi
 
 “Layers” now only holds “Map”, “Satellite” and “Look around” (beta), relief, 3D buildings and whatever you have added yourself.
 
+The menu now sits right next to its button, so you can see the map while you switch. If you have many layers, it only shows those that are on and those you used last. “All layers” opens the full list with a search.
+
 You activate hiking trails, cycle routes, mountain biking, ski slopes and railway lines under “Extensions”, then switch them on and off in the layers menu. Whatever you had on stays on. “Hiking & cycling” no longer has its own switch: with hiking trails, cycle routes or mountain biking, major roads fade by themselves.
 
 ### Closures and roadworks always there
@@ -130,12 +132,6 @@ Move over the elevation chart and it also shows what the colour means at that po
 
 With “3D buildings” under “Layers” you turn the houses off. The map is then completely flat, on the satellite image too.
 
-### Many limits removed
-
-Your own maps, offline areas and planned tours can now be as large as you like.
-
-WMap shows large GeoJSON files completely, planned tours keep every point, and the short link of a recording contains the exact route. Long result lists continue with “Show more”. In folders and in your cloud, WMap also finds files in deep subfolders; for a folder on the device this needs the new app.
-
 ## Fixes
 
 - **Fix 1:** Changing the folder first fetched everything from the old one before you could choose a new one. With the new app the folder’s path is shown too.
@@ -148,3 +144,4 @@ WMap shows large GeoJSON files completely, planned tours keep every point, and t
 - **Fix 8:** When looking around, the road was far too wide in front of you and too narrow further away, houses floated and signs sat too low.
 - **Fix 9:** Zoomed out further, the numbers of motorways and main roads were missing.
 - **Fix 10:** Coloured lines such as motorway roadworks and tours covered road numbers and place names. Labels now stay readable.
+- **Fix 11:** In the Android app, navigation always spoke with a German voice, even in other languages. With the new app it speaks the language WMap is set to.

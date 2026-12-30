@@ -17,6 +17,7 @@
  *
  * Aufruf: plugins.html · ?f=layer|theme|extension|own|active · ?id=…
  */
+import { licenseFields, creditFrom } from '../core/licenses.js';
 import { mountAppBar } from '../ui/appbar.js';
 import { api } from '../services/api.js';
 import { konto, ensureLogin } from '../services/konto.js';
@@ -271,7 +272,7 @@ async function toggle(i) {
     Object.assign(i.layer, { onMain: on, visible: on || i.layer.visible });
     await layers.put(i.layer);
   } else if (i.kind === 'extension') {
-    let x = i.ext ?? i.installed ?? { id: `s${i.server.id}`, name: i.name, url: i.url, operator: i.operator, pluginId: i.server.id };
+    let x = i.ext ?? i.installed ?? { id: `s${i.server.id}`, name: i.name, url: i.url, operator: i.operator, attribution: i.attribution, pluginId: i.server.id };
     if (on) {
       try {
         if (!x.code) x = { ...x, ...await got(sourceUrl(x.url) ?? x.url, x), source: sourceUrl(x.url) ?? x.url };
@@ -299,7 +300,7 @@ async function toggle(i) {
 /** Erweiterung von ihrer Adresse holen; Name und Anbieter aus dem Katalog gehen vor */
 async function got(url, known = {}) {
   const n = await fetchExtension(url);
-  return { ...n, name: known.name || n.name || new URL(url).pathname.split('/').pop(), operator: known.operator || n.operator || ownerOf(url), description: n.description, checked: Date.now() };
+  return { ...n, name: known.name || n.name || new URL(url).pathname.split('/').pop(), operator: known.operator || n.operator || ownerOf(url), attribution: known.attribution || n.attribution, description: n.description, checked: Date.now() };
 }
 const ownerOf = (url) => { const u = new URL(url); return u.hostname === 'raw.githubusercontent.com' ? `${u.pathname.split('/')[1]} (GitHub)` : u.hostname; };
 
@@ -313,7 +314,7 @@ async function installLayer(i) {
     else {
       const text = p.source_type === 'stored' ? JSON.stringify(await api(['plugins', 'data'], { id: p.id }))
         : new TextDecoder().decode((await (readShare(p.source_url) ? openShare(readShare(p.source_url)) : getFile(p.source_url))).bytes);
-      l = newLayer(text, { name: p.name, source, index: Date.now() % 8 });
+      l = { ...newLayer(text, { name: p.name, source, index: Date.now() % 8 }), attribution: p.attribution };
     }
     l.onMain = true;
     await layers.put(l);
@@ -403,7 +404,7 @@ async function addLook(l) {
   showDetail(`t${l.id}`);
 }
 
-async function offer() {
+async function offer(before = null) {
   if (!await ensureLogin(t('plugins.offer.login_reason'))) return;
   const v = await ask({
     icon: 'publish', title: t('plugins.add.offer'),
@@ -415,14 +416,17 @@ async function offer() {
         <label>${t('plugins.offer.contact')}<input type="text" name="contact" maxlength="200"></label>
         <label>${t('plugins.offer.kind.title')}<select name="source_type"><option value="geojson">${t('plugins.offer.kind.geojson')}</option><option value="raster">${t('plugins.offer.kind.raster')}</option><option value="script">${t('plugins.offer.kind.script')}</option></select></label>
         <label>${t('plugins.offer.link')}<input type="text" name="source_url" inputmode="url" placeholder="https://…"></label>
-        <label>${t('plugins.offer.attribution')}<input type="text" name="attribution" maxlength="300" placeholder="© …"></label>
+        ${licenseFields()}
         <label>${t('plugins.offer.data_date')}<input type="month" name="data_date"></label>
         <label class="plugin-public"><input type="checkbox" name="publish"> ${t('plugins.offer.publish')}</label>
       </div>`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('common.save'), primary: true }],
+    setup: (dlg) => { for (const [k, x] of Object.entries(before ?? {})) { const el = dlg.querySelector(`.plugin-form [name="${k}"]`); if (el) el[el.type === 'checkbox' ? 'checked' : 'value'] = x; } },
     read: (dlg) => Object.fromEntries([...dlg.querySelectorAll('.plugin-form [name]')].map((x) => [x.name, x.type === 'checkbox' ? x.checked : x.value.trim()])),
   });
   if (!v || v === 'no') return;
+  v.attribution = creditFrom(v, v.publish);
+  if (v.attribution === null) { toast(t('licenses.needed')); return offer(v); }
   try {
     if (v.source_type === 'script') {
       v.source_url = sourceUrl(v.source_url) ?? '';

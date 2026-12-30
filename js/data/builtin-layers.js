@@ -19,6 +19,7 @@ export function readLayers() {
   // Sperrungen und Baustellen gehören seit 3.4.0 fest zur Karte (app/roads-layer.js)
   delete state.roads;
   state.added = Array.isArray(state.added) ? state.added.filter((k) => BUILTIN.includes(k)) : BUILTIN.filter((k) => state[k]);
+  state.recent = Array.isArray(state.recent) ? state.recent : [];
   return state;
 }
 

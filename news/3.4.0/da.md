@@ -88,7 +88,7 @@ Tog, smalspor, metro og letbane kan skelnes, tunneler er stiplede.
 
 Den synlige del af kortet fås nu som ZIP: som billede, med højdedata eller begge dele, plus koordinater og licenser.
 
-Du finder det nederst under »Lag«. En ramme viser, hvad der hentes. Vælg kort eller satellit, sæt flueben ved lag, også dine egne, og indstil nøjagtighed og format. Højderne er en GeoTIFF i meter. I »lage.json« står hjørnerne i grader, UTM og MGRS, så programmer som QGIS placerer alt rigtigt. Før du henter, ser du, hvordan du må bruge dataene. Jo større udsnit, desto grovere billede.
+Du finder det nederst under »Lag«. Træk i rammens hjørner for at tilpasse den. Hvert hjørne viser sine koordinater, og du kan også angive dem nøjagtigt. Det, du har på kortet lige nu, er valgt, og flere lag vises med det samme i forhåndsvisningen. Ved hvert lag står, hvem der har lavet det, og hvordan du må bruge det; det samme står i ZIP-filen og, hvis du vil, nederst på billedet. Billedkvaliteten indstiller du med zoomniveauet: Jo større udsnit, desto grovere er det fineste niveau. Højdedata er en GeoTIFF i meter, og alle fire hjørner følger med i grader, UTM og MGRS, så programmer som QGIS placerer alt rigtigt.
 
 ![Hent udsnit af kortet](ausschnitt.webp)
 
@@ -110,6 +110,8 @@ Koden finder du nederst under „Udvidelser“. Bygger du selv med MapLibre, få
 
 Under „Lag“ står nu kun „Kort“, „Satellit“ og „Se dig omkring“ (beta), relief, 3D-bygninger og det, du selv har tilføjet.
 
+Menuen ligger nu lige ved siden af knappen, så du kan se kortet, mens du skifter. Har du mange lag, viser den kun dem, der er slået til, og dem, du brugte sidst. „Alle lag“ åbner hele listen med søgning.
+
 Vandrestier, cykelstier, mountainbike, skipister og jernbaner aktiverer du under „Udvidelser“, og derefter slår du dem til og fra i lag-menuen. Det, der var slået til hos dig, bliver slået til. „Vandring & cykel“ har ikke længere sin egen kontakt: Med vandrestier, cykelstier eller mountainbike træder store veje af sig selv tilbage.
 
 ### Spærringer og vejarbejde altid med
@@ -130,12 +132,6 @@ Når du bevæger dig over højdeprofilen, ser du også, hvad farven betyder på 
 
 Med »3D-bygninger« under »Lag« slår du husene fra. Så er kortet helt fladt, også på satellitbilledet.
 
-### Mange grænser fjernet
-
-Dine egne kort, offlineområder og planlagte ture må nu være så store, du vil.
-
-WMap viser store GeoJSON-filer i deres helhed, planlagte ture beholder hvert punkt, og det korte link til en optagelse indeholder den nøjagtige rute. Lange resultatlister fortsætter med „Vis flere“. I mapper og i din cloud finder WMap også filer i dybe undermapper; for en mappe på enheden kræver det den nye app.
-
 ## Fejlrettelser
 
 - **Fix 1:** Når man skiftede mappe, blev alt først hentet fra den gamle, før man kunne vælge en ny. Med den nye app vises mappens sti også.
@@ -148,3 +144,4 @@ WMap viser store GeoJSON-filer i deres helhed, planlagte ture beholder hvert pun
 - **Fix 8:** I gadevisningen var vejen alt for bred foran en og for smal længere væk, husene svævede, og skiltene sad for lavt.
 - **Fix 9:** Zoomede man længere ud, manglede numrene på motorveje og hovedveje.
 - **Fix 10:** Farvede linjer som vejarbejde på motorvejen og ture lå over vejnumre og stednavne. Nu kan teksten altid læses.
+- **Fix 11:** I Android-appen talte navigationen altid med tysk stemme, også på andre sprog. Med den nye app taler den samme sprog som WMap.

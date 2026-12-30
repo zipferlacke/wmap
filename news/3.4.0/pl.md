@@ -88,7 +88,7 @@ Kolej, wąskotorówka, metro i tramwaj są od siebie odróżnione, tunele są pr
 
 Widoczna część mapy jest teraz dostępna jako ZIP: jako obraz, z danymi wysokości lub jedno i drugie, ze współrzędnymi i licencjami.
 
-Znajdziesz to na samym dole w „Warstwy”. Ramka pokazuje, co zostanie pobrane. Wybierz mapę lub satelitę, zaznacz warstwy, także własne, i ustaw dokładność oraz format. Wysokości to GeoTIFF w metrach. W „lage.json” są narożniki w stopniach, UTM i MGRS, dzięki czemu programy takie jak QGIS umieszczają wszystko poprawnie. Przed pobraniem widzisz, jak możesz używać danych. Im większy wycinek, tym mniej dokładny obraz.
+Znajdziesz to na samym dole w „Warstwy”. Przeciągnij narożniki ramki, aby ją dopasować. Przy każdym widać współrzędne, możesz je też podać dokładnie. Wybrane jest to, co masz teraz na mapie, a dodane warstwy od razu pojawiają się w podglądzie. Przy każdej warstwie widać, od kogo pochodzi i jak możesz jej używać; to samo jest w pliku ZIP i, jeśli chcesz, na dole obrazu. Jakość obrazu ustawiasz poziomem powiększenia: im większy wycinek, tym mniej dokładny jest najwyższy poziom. Dane wysokości to GeoTIFF w metrach, a wszystkie cztery narożniki są zapisane w stopniach, UTM i MGRS, dzięki czemu programy takie jak QGIS umieszczają wszystko poprawnie.
 
 ![Pobieranie wycinka mapy](ausschnitt.webp)
 
@@ -110,6 +110,8 @@ Kod znajdziesz na samym dole „Rozszerzeń”. Jeśli budujesz sam z MapLibre, 
 
 W „Warstwach” są teraz tylko „Mapa”, „Satelita” i „Rozejrzyj się” (beta), rzeźba terenu, budynki 3D i to, co sam dodasz.
 
+Menu jest teraz tuż obok przycisku, więc podczas przełączania widzisz mapę. Jeśli masz dużo warstw, pokazuje tylko włączone i ostatnio używane. „Wszystkie warstwy” otwiera pełną listę z wyszukiwaniem.
+
 Szlaki piesze, rowerowe, rower górski, trasy narciarskie i linie kolejowe aktywujesz w „Rozszerzeniach”, a potem włączasz i wyłączasz w menu warstw. To, co było włączone, zostaje włączone. „Piesze i rower” nie ma już osobnego przełącznika: przy szlakach pieszych, rowerowych lub rowerze górskim duże drogi same przygasają.
 
 ### Zamknięcia i roboty drogowe zawsze na mapie
@@ -130,12 +132,6 @@ Po najechaniu na wykres wysokości widać też, co oznacza kolor w tym miejscu, 
 
 Przyciskiem „Budynki 3D” w „Warstwy” wyłączasz domy. Mapa jest wtedy całkiem płaska, także na zdjęciu satelitarnym.
 
-### Wiele limitów usuniętych
-
-Własne mapy, obszary offline i planowane trasy mogą być teraz tak duże, jak chcesz.
-
-WMap pokazuje duże pliki GeoJSON w całości, planowane trasy zachowują każdy punkt, a krótki link do nagrania zawiera dokładny przebieg. Długie listy wyników ciągną się dalej po „Pokaż więcej”. W folderach i w twojej chmurze WMap znajduje też pliki w głębokich podfolderach; dla folderu na urządzeniu potrzebna jest nowa aplikacja.
-
 ## Poprawki
 
 - **Fix 1:** Zmiana folderu najpierw pobierała wszystko ze starego, zanim można było wybrać nowy. W nowej aplikacji widać też ścieżkę folderu.
@@ -148,3 +144,4 @@ WMap pokazuje duże pliki GeoJSON w całości, planowane trasy zachowują każdy
 - **Fix 8:** W widoku ulicy droga tuż przed tobą była o wiele za szeroka, a dalej za wąska, domy unosiły się nad ziemią, a szyldy wisiały za nisko.
 - **Fix 9:** Po większym oddaleniu mapy brakowało numerów autostrad i dróg krajowych.
 - **Fix 10:** Kolorowe linie, takie jak roboty na autostradzie i trasy, zakrywały numery dróg i nazwy miejscowości. Teraz napisy są czytelne.
+- **Fix 11:** W aplikacji na Androida nawigacja zawsze mówiła niemieckim głosem, także w innych językach. W nowej aplikacji mówi w języku WMap.

@@ -7,6 +7,7 @@
 5. Nummern von Autobahnen bei Zoom 7, von Autobahnen und Bundesstraßen bei Zoom 9,5
 6. Planer: keine Umsehen-Kachel; Farbe der Linie im Blatt (nicht bei leerer Tour), Tippen färbt die Linie und bleibt
 7. Unter „Erweiterungen“ aktivieren und deaktivieren
+9. Ab sechs Ebenen: fünf im Popup, alle in der Liste mit Suche
 8. Farbige Linien und Flächen (Wege, Bahnstrecken, Route, Verkehr, Sperrungen) liegen unter der Beschriftung
 
 Aufruf: python3 test/layers.py [http://127.0.0.1:8080/wmap/] – braucht playwright
@@ -36,7 +37,7 @@ with sync_playwright() as p:
     g.on('pageerror', lambda e: errs.append(str(e)))
     saved = lambda: json.loads(g.evaluate("localStorage.getItem('wmap.layers')"))
     on = lambda n: g.evaluate("(n) => document.querySelector(`.layer-menu [name=${n}]`).checked", n)
-    tap = lambda n: (g.click(f'.layer-menu .export-chip:has([name={n}])'), g.wait_for_timeout(400))
+    tap = lambda n: (g.click(f'.layer-menu .layer-row:has([name={n}])'), g.wait_for_timeout(400))
     refs = "() => window.__wmap.map.queryRenderedFeatures({ layers: ['highway-shield-non-us'] }).map((f) => f.properties.ref)"
 
     g.goto(URL + 'index.html?view=9.93,51.53,9.5,0')
@@ -60,6 +61,22 @@ with sync_playwright() as p:
     tap('rails')
     tap('hiking')
     check('3. ohne Wege kein Hinweis', g.locator('.layer-menu .layer-note').count() == 0, g.locator('.layer-menu .layer-note').all_inner_texts())
+
+    check('9. zwei Ebenen: keine Liste', g.locator('.layer-menu [data-l=all]').count() == 0)
+    g.evaluate("""async () => { const { layers, newLayer } = await import('./js/map/layers.js');
+      for (let i = 0; i < 6; i += 1) await layers.put({ ...newLayer(JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [9.93, 51.53] } }] }), { name: `Punkte ${i}`, source: { kind: 'file' } }), id: `t${i}` }); }""")
+    g.keyboard.press('Escape')
+    g.click('.layer-ctrl button')
+    g.wait_for_timeout(400)
+    check('9. viele Ebenen: fünf im Popup, der Rest in der Liste', g.locator('.layer-part .layer-row input').count() == 5 and '8' in g.inner_text('.layer-menu [data-l=all]'), g.inner_text('.layer-menu'))
+    g.click('.layer-menu [data-l=all]')
+    g.fill('.layer-menu [name=q]', 'punkte 4')
+    check('9. Suche', g.locator('.layer-all .layer-row').count() == 1)
+    g.click('.layer-all .layer-row')
+    g.wait_for_timeout(500)
+    g.click('.layer-menu [data-l=back]')
+    g.wait_for_timeout(400)
+    check('9. dazugeschaltet: auf der Karte und im Popup', g.evaluate("!!window.__wmap.map.getLayer('own-t4-point')") and 'Punkte 4' in g.inner_text('.layer-part >> nth=0'), g.inner_text('.layer-menu'))
 
     try:
         g.wait_for_function(f"() => {{ const r = ({refs})(); return r.some((x) => /^A/.test(x)) && r.some((x) => /^B/.test(x)); }}", timeout=15000)

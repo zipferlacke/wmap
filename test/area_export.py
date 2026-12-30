@@ -187,7 +187,7 @@ with sync_playwright() as p:
     look = f"() => {{ const m = {M}; const vis = (id) => !!m.getLayer(id) && m.getLayoutProperty(id, 'visibility') !== 'none'; return {{ d3: vis('building-3d'), flat: vis('building'), max: m.getLayer('building').maxzoom, sat: m.getStyle().layers.filter((l) => l.id.startsWith('sat-') && vis(l.id)).map((l) => l.id) }} }}"
 
     def menu(sel, value=None):
-        if not g.locator('.layer-menu:not([hidden]):not(.area-export)').count():
+        if not g.locator('.layer-menu:not([hidden])').count():
             g.click('.layer-ctrl button')
         g.wait_for_timeout(400)
         g.click(sel) if value is None else g.select_option(sel, value)
@@ -218,11 +218,51 @@ with sync_playwright() as p:
     g.wait_for_timeout(2500)
     if len(sys.argv) > 2:
         g.screenshot(path=f'{sys.argv[2]}/auswahl.png')
-        g.evaluate("document.querySelector('.area-export').scrollTop = 9999")
+    text = g.inner_text('.export-body')
+    check('4. Quellen je Ebene: Niedersachsen, Satellit, eigene Ebene', '© LGLN' in text and 'Copernicus' in text and 'Lizenz prüfen' in text and 'GDI-Th' not in text, text)
+    # 8: Dialog, Rahmen, Ecken
+    DLG = "window.__wmap.areaExport"
+    frame = lambda: g.evaluate(f'{DLG}.bounds()')
+    a = frame()
+    box = g.locator('.export-frame .bottom_right').bounding_box()
+    g.mouse.move(box['x'] + 8, box['y'] + 8); g.mouse.down(); g.mouse.move(box['x'] - 42, box['y'] - 32, steps=4); g.mouse.up()
+    z = frame()
+    check('8. Ecke gezogen: nur sie bewegt sich', z[0] == a[0] and z[3] == a[3] and z[2] < a[2] and z[1] > a[1], (a, z))
+    check('8. vier Koordinaten am Rahmen und darunter', len([x for x in g.locator('.export-frame i small').all_inner_texts() if '° N' in x]) == 4 and len(g.locator('[data-edit] b').all_inner_texts()) == 4)
+    g.evaluate("document.querySelector('[data-edit=top_left]').click()")
+    g.fill('.export-corners input', '51.5362, 9.9291'); g.press('.export-corners input', 'Enter')
+    check('8. Ecke genau eingegeben', '51,53620° N' in g.inner_text('[data-edit=top_left]') and '9,92910° O' in g.inner_text('[data-edit=top_left]'), g.inner_text('[data-edit=top_left]'))
+    g.evaluate("document.querySelector('[data-edit=top_left]').click()")
+    g.fill('.export-corners input', '51,53650° N 9,92900° O'); g.press('.export-corners input', 'Enter')
+    check('8. auch in der angezeigten Schreibweise', '51,53650° N' in g.inner_text('[data-edit=top_left]') and '9,92900° O' in g.inner_text('[data-edit=top_left]'), g.inner_text('[data-edit=top_left]'))
+    has = lambda n: g.evaluate(f"(n) => {DLG}.map.getStyle().layers.some((l) => l.id.startsWith(n))", n)
+    check('8. eigene Ebene in der Vorschau', has('own-'))
+    g.evaluate("document.querySelector('.export-layers [value^=\"own:\"]').click()")
+    g.wait_for_timeout(500)
+    check('8. ausgeschaltet: auch dort weg', not has('own-'))
+    g.click('.export-add'); g.click('.export-rest [data-add^="own:"]')
+    g.wait_for_timeout(500)
+    check('8. wieder dazu', has('own-'))
+    zoom = lambda: g.evaluate("(() => { const e = document.querySelector('.export-body [name=zoom]'); return [+e.min, +e.max, +e.value]; })()")
+    check('8. Zoomstufe wählbar', zoom()[0] < zoom()[2] <= zoom()[1], zoom())
+    if len(sys.argv) > 2:
+        g.wait_for_timeout(1200)
+        g.screenshot(path=f'{sys.argv[2]}/dialog.png')
+        g.evaluate("document.querySelector('.export-body').scrollTop = 9999")
         g.wait_for_timeout(300)
-        g.screenshot(path=f'{sys.argv[2]}/unten.png')
-    names = g.locator('.export-sources li > span:last-child').all_inner_texts()
-    check('4. Quellen: Niedersachsen, Satellit, Höhen, eigene Ebene', len(names) == 4 and 'Luftbild Niedersachsen' in names[0] and 'selbst klären' in ' '.join(names) and 'Thüringen' not in ' '.join(names), names)
+        g.screenshot(path=f'{sys.argv[2]}/dialog2.png')
+    g.evaluate("(() => { const e = document.querySelector('.export-body [name=stamp]'); if (e.checked) e.click(); })()")
+
+    def go_to(lon, lat, zoom):
+        g.evaluate(f"{DLG}.map.jumpTo({{ center: [{lon}, {lat}], zoom: {zoom} }})")
+        g.wait_for_timeout(300)
+        g.click('.export-tools [data-x=fit]')
+        g.wait_for_timeout(1500)
+
+    def what(*parts):
+        for k in ('image', 'heights'):
+            g.evaluate("([k, on]) => { const e = document.querySelector(`.export-body [name=${k}]`); if (e.checked !== on) e.click(); }", [k, k in parts])
+        g.wait_for_timeout(1200)
 
     def load():
         with g.expect_download(timeout=150000) as d:
@@ -281,10 +321,10 @@ with sync_playwright() as p:
     text = f['LIZENZ.md'].decode()
     check('4. LIZENZ.md', '© LGLN' in text and 'Bohrpunkte' in text and 'Copernicus' in text and 'EOX' not in text and '{' not in text, text)
     check('4. Kein EOX im Download', not any('eox.at' in u for u in asked[-40:]))
-    pick('what', 'heights')
+    what('heights')
     f = load()
     check('1. Nur Höhe', sorted(f) == ['LIZENZ.md', 'hoehen.tif', 'lage.json'], list(f))
-    pick('what', 'image')
+    what('image')
     pick('base', 'none')
     f = load()
     with rast(f, 'bild.webp') as r:
@@ -294,17 +334,41 @@ with sync_playwright() as p:
     check('4. Karte: OpenStreetMap genannt', 'OpenStreetMap' in f['LIZENZ.md'].decode())
     ni = [u for u in asked if 'niedersachsen' in u and 'WIDTH=512' in u]
     check('6. Bundesland: im Land JPEG', any('image/jpeg' in u for u in ni), ni[:2])
-    g.evaluate(f"{M}.jumpTo({{ center: [6.96, 50.94], zoom: 14 }})")
+    pick('base', 'sat')
+    go_to(6.96, 50.94, 14)
     g.wait_for_timeout(3000)
     nw = [u for u in asked if 'nw_dop' in u and 'WIDTH=512' in u]
     check('6. Kein JPEG beim Dienst: PNG springt ein', any('image/jpeg' in u for u in nw) and any('image/png' in u for u in nw), nw[:2])
+    # 9: ohne Schrift über 4096 Punkte, aus Stücken zusammengesetzt; Quellenangabe unten im Bild
+    what('image')
+    pick('format', 'jpg')
+    go_to(9.935, 51.534, 13.4)
+    before = zoom()
+    g.evaluate("document.querySelector('.export-layers [value=names]').click()")
+    g.wait_for_timeout(800)
+    for k in ('relief', 'own:'):
+        g.evaluate("(k) => document.querySelector(`.export-layers [value^=\"${k}\"]`)?.click()", k)
+    g.evaluate("(() => { const e = document.querySelector('.export-body [name=zoom]'); e.value = e.max; e.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('.export-body [name=stamp]').click(); })()")
+    g.wait_for_timeout(1500)
+    check('9. ohne Straßen und Namen geht eine Stufe mehr', zoom()[1] > before[1], (before, zoom()))
+    f = load()
+    with rast(f, 'bild.jpg') as r:
+        w, h = r.width, r.height
+        a = r.read()[:3, ::5, ::5].astype(float)      # jeder fünfte Punkt reicht und spart Speicher
+        X, Y = np.meshgrid(r.transform.c + (np.arange(0, w, 5) + .5) * r.transform.a, r.transform.f + (np.arange(0, h, 5) + .5) * r.transform.e)
+        diff = np.abs(a - np.moveaxis(colour(X, Y), -1, 0)).max(0)
+        cut = int(len(a[0]) * .9)
+        check('9. aus Stücken: überall am richtigen Ort', max(w, h) > 4096 and np.percentile(diff[:cut], 99) < 12, (w, h, np.percentile(diff[:cut], 99)))
+        check('9. Quellenangabe unten im Bild', np.percentile(diff[-3:], 50) > 40 and json.loads(f['lage.json'])['image']['width_px'] == w, np.percentile(diff[-3:], 50))
+    g.evaluate("document.querySelector('.export-body [name=stamp]').click()")
+    g.click('.export-rest [data-add=names]')
     # 6: Straßburg – links Frankreich, rechts Deutschland (hier nur das Satellitenbild)
     check('6. In Niedersachsen fragt niemand die Nachbarn', not any(h in u for u in asked for h in ('geopf.fr', 'pdok.nl', 'wien.gv.at', 'ngi.be', 'cuzk')))
-    g.evaluate(f"{M}.jumpTo({{ center: [7.8, 48.58], zoom: 14 }})")
+    go_to(7.8, 48.58, 14)
     g.wait_for_timeout(4000)
     pick('base', 'sat')
     pick('format', 'png')
-    pick('what', 'image')
+    what('image')
     f = load()
     with rast(f, 'bild.png') as r:
         a = r.read()[:3].astype(float)
@@ -315,7 +379,7 @@ with sync_playwright() as p:
         cut = 7.8 * HALF / 180
         check('6. Grenze: kein weißer Rand, beide Seiten richtig', X.min() < cut < X.max() and np.percentile(diff, 99) < 12, np.percentile(diff, 99))
     check('6. Frankreich angefragt und genannt', any('geopf.fr' in u for u in asked) and 'IGN, BD ORTHO' in f['LIZENZ.md'].decode() and 'Licence Ouverte 2.0' in f['LIZENZ.md'].decode())
-    g.evaluate(f"{M}.jumpTo({{ center: [-83.03, 42.301], zoom: 14 }})")
+    go_to(-83.03, 42.31, 14)
     g.wait_for_timeout(4000)
     f = load()
     with rast(f, 'bild.png') as r:
@@ -325,7 +389,7 @@ with sync_playwright() as p:
         diff = np.abs(a - np.moveaxis(colour(X, Y), -1, 0)).max(0)
         check('6. USA: graue Füllung an der Grenze weg', Y.min() < GREY < Y.max() and np.percentile(diff, 99) < 12, np.percentile(diff, 99))
     check('6. USA genannt', 'USGS' in f['LIZENZ.md'].decode())
-    g.evaluate(f"{M}.jumpTo({{ center: [-72.5, 45.0], zoom: 13 }})")
+    go_to(-72.5, 45.012, 13)
     g.wait_for_timeout(4000)
     f = load()
     with rast(f, 'bild.png') as r:
@@ -339,7 +403,7 @@ with sync_playwright() as p:
     for name, lon, by, mh in (('ganz', 11.5, False, True), ('Rand', 11.6, True, True), ('ohne', 11.72, True, False)):
         g.wait_for_timeout(2000)     # Kacheln des vorigen Ausschnitts sind sonst noch unterwegs
         asked.clear()
-        g.evaluate(f"{M}.jumpTo({{ center: [{lon}, 48.14], zoom: 16 }})")
+        go_to(lon, 48.14, 16)
         g.wait_for_timeout(5000)
         got = any('geoservices.bayern' in u for u in asked), any(re.search(r'mapterhorn\.com/imagery/1[4-9]/', u) for u in asked)
         check(f'7. Mapterhorn {name}', got == (by, mh), got)
@@ -356,7 +420,8 @@ with sync_playwright() as p:
     use = g.evaluate("JSON.parse(localStorage.getItem('wmap.usage') ?? '{}')")
     check('7. Gezählt: wer liefert', all(use.get(k, 0) > 0 for k in ('src:aerial:mapterhorn', 'src:aerial:de_by', 'srcms:aerial:de_by')), use)
     g.click('.area-export [data-x=close]')
-    check('Zugemacht: Rahmen weg', not g.locator('.area-frame').count() and not g.evaluate("document.body.classList.contains('exporting')"))
+    g.wait_for_timeout(300)
+    check('Zugemacht: Dialog weg', not g.locator('.area-export').count())
     check('keine JS-Fehler', not errors, errors)
     b.close()
 sys.exit(0 if all(checks.values()) else 1)
