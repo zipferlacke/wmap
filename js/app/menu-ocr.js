@@ -1,14 +1,14 @@
 /**
  * Speisekarten lesen, deren Text nur als Bild oder Zeichnung in der PDF steckt: Seiten zeichnen, Text im Browser erkennen
  * (Tesseract, libs/tesseract/ – erst hier geladen, nichts verlässt das Gerät), Preise genau aus dem PDF-Text, soweit es ihn gibt.
- *   recognize(doc, pages, { progress(0…1), signal })  doc: PDF.js, pages wie bei readMenu (menu-pdf.js)
- *     → { sections, partial } oder null
+ *   recognize(doc, pages, { progress(0…1), signal, all })  doc: PDF.js, pages wie bei readMenu (menu-pdf.js)
+ *     → { sections, partial, unread: so viele Seiten fehlen noch (ohne `all` liest es nur FIRST_PAGES) } oder null
  */
 import { layout } from './menu-layout.js';
 
 // Als Text, damit die Dateien (rund 5 MB) nicht im Vorrat des Service Workers landen
 const LIB = '../../libs/tesseract/';
-const MAX_PAGES = 8;
+const FIRST_PAGES = 8;
 const LINE = 34;            // Höhe der Preise in Bildpunkten, bei der die Erkennung am besten liest
 const PAGE_PIXELS = 28e6, TILE_PIXELS = 9e6;
 const AMOUNT = /\d{1,3}[.,]\d{2}(?!\d)/g;
@@ -39,7 +39,7 @@ function isDark(ctx, w, h) {
   return median(all) < 110;
 }
 
-export async function recognize(doc, pages, { progress = () => {}, signal } = {}) {
+export async function recognize(doc, pages, { progress = () => {}, signal, all = false } = {}) {
   const base = new URL(LIB, import.meta.url).href;
   const { createWorker, default: T } = await import(`${base}tesseract.js`);
   const workers = [];
@@ -54,7 +54,7 @@ export async function recognize(doc, pages, { progress = () => {}, signal } = {}
         .then(async (w) => { await w.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '150' }); return w; }));
     }
     const jobs = [], results = [];
-    const n = Math.min(doc.numPages, MAX_PAGES);
+    const n = all ? doc.numPages : Math.min(doc.numPages, FIRST_PAGES);
     for (let p = 1; p <= n; p += 1) {
       const page = await doc.getPage(p), one = page.getViewport({ scale: 1 }), prices = pricesOf(pages[p - 1].items);
       const best = prices.length >= 5 ? LINE / median(prices.map((x) => (x.y2 - x.y) / 0.72)) : 2200 / one.width;
@@ -104,7 +104,8 @@ export async function recognize(doc, pages, { progress = () => {}, signal } = {}
     };
     await Promise.all(workers.map(work));
     if (signal?.aborted) return null;
-    return merge(results.map((r) => layout(r.lines, r.heads, r.prices)), doc.numPages > n);
+    const list = merge(results.map((r) => layout(r.lines, r.heads, r.prices)), doc.numPages > n);
+    return list && { ...list, unread: doc.numPages - n };
   } finally {
     stop();
   }

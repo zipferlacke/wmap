@@ -5,7 +5,7 @@
  * dann läuft alles weiter, nur ohne Gedächtnis. Touren wandern später nach
  * Supabase; bis dahin reicht der Browser.
  */
-import { encodePolyline, decodePolyline } from '../core/geo.js';
+import { encodePolyline, decodePolyline, simplifyTo } from '../core/geo.js';
 import { store } from './db.js';
 import { t } from '../core/i18n-text.js';
 
@@ -23,7 +23,7 @@ const SHARED = new Set([
   'wmap.tours', 'wmap.saved', 'wmap.folder.deleted', 'wmap.folder.revived', 'wmap.tracks.keep', 'wmap.sync.auto',
   'wmap.health.sync', 'wmap.health.auto', 'wmap.health.gone', 'wmap.health.asked', 'wmap.history',
   // Einstellungen, die der Ordner zwischen Geräten abgleicht (data/folder.js SETTINGS)
-  'wmap.theme', 'wmap.nav.zoom', 'wmap.nav.3d', 'wmap.voice', 'wmap.muted', 'wmap.offline', 'wmap.datasaver',
+  'wmap.theme', 'wmap.look', 'wmap.looks', 'wmap.nav.zoom', 'wmap.nav.3d', 'wmap.voice', 'wmap.muted', 'wmap.offline', 'wmap.datasaver',
   'wmap.contribute', 'wmap.osm.anon', 'wmap.routePrefs', 'wmap.profile', 'wmap.myname', 'wmap.lapsize', 'wmap.lapcols', 'wmap.chart',
   'wmap.tankerkoenig', 'wmap.units', 'wmap.clock',
 ]);
@@ -198,6 +198,7 @@ export const changed = (detail) => dispatchEvent(new CustomEvent('wmap:data', { 
 /**
  * Tour: { id, name, description, profile, points: [[lon, lat]], shape (Polyline5),
  *         stats: { length, time, ascent, descent }, preview (Data-URL), created, updated,
+ *         route: Höhen, Wegtypen und Abschnitte der Strecke (data/tour-route.js),
  *         fixed: true – Verlauf steht fest (bekannter Weg, GPX), nicht neu rechnen }
  */
 export const tours = {
@@ -222,9 +223,15 @@ export const tours = {
       if (i >= 0) list[i] = tour; else list.push(tour);
     }
     if (local.set(TOURS_KEY, list)) return tour;
-    // Voll? Dann ohne Vorschaubild versuchen – das ist der größte Posten
+    // Voll? Dann ohne Vorschaubild versuchen; reicht das nicht, ohne Höhen und Wegtypen und mit gröberem Verlauf – der
+    // Planer rechnet beides beim Öffnen neu. Ein fester Verlauf (`fixed`) bleibt, wie er ist
     const slim = list.map((t) => (t.id === tour.id ? { ...t, preview: null } : t));
     if (local.set(TOURS_KEY, slim)) return { ...tour, preview: null };
+    const rough = slim.map(({ route: _r, ...t }) => {
+      const line = t.fixed ? [] : coordsOf(t.shape);
+      return line.length > LINK_SHAPE ? { ...t, shape: shapeOf(simplifyTo(line, LINK_SHAPE)) } : t;
+    });
+    if (local.set(TOURS_KEY, rough)) return rough.find((t) => t.id === tour.id);
     throw new Error(t('tracks.error.storage_full'));
   },
   remove(id) {
@@ -234,6 +241,7 @@ export const tours = {
   newId() { return `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; },
 };
 
+const LINK_SHAPE = 1500;
 export const shapeOf = (coords) => encodePolyline(coords, 5);
 export const coordsOf = (shape) => (shape ? decodePolyline(shape, 5) : []);
 
@@ -245,7 +253,11 @@ export const coordsOf = (shape) => (shape ? decodePolyline(shape, 5) : []);
  * die Route neu rechnen. Gepackt mit deflate, damit auch lange Touren in eine
  * URL passen.
  */
-const b64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64url = (bytes) => {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
 const unb64url = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
 async function pipe(bytes, stream) {
@@ -268,12 +280,14 @@ export async function unpackJson(code) {
 
 /**
  * Tour als Link-Code. Feste Touren (bekannte Wege, GPX) tragen ihren Verlauf
- * mit (s), sonst reichen die Punkte – der Empfänger rechnet neu.
+ * mit (s), sonst reichen die Punkte – der Empfänger rechnet neu. `brief`: Verlauf auf LINK_SHAPE Punkte vereinfacht,
+ * für den langen Link.
  */
-export function encodeShare(tour) {
+export function encodeShare(tour, { brief = false } = {}) {
+  const line = tour.fixed && tour.shape ? coordsOf(tour.shape) : [];
   return packJson({
     n: tour.name, d: tour.description || undefined, p: tour.profile, w: encodePolyline(tour.points, 5),
-    s: tour.fixed && tour.shape ? tour.shape : undefined,
+    s: !line.length ? undefined : brief && line.length > LINK_SHAPE ? shapeOf(simplifyTo(line, LINK_SHAPE)) : tour.shape,
     // Hintergrund: bekannte Wege aus OSM, die der Planer unter die Tour legt
     o: tour.backgrounds?.some((b) => b.type === 'way')
       ? tour.backgrounds.filter((b) => b.type === 'way').map((b) => [b.id, b.kind, b.name]) : undefined,

@@ -11,6 +11,13 @@ export const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 export const TERRAIN_TILES = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp';
 
 /*
+ * Amtliche 3D-Gebäude in Deutschland (map/official.js, basemap.de 3D). Die Lizenz der Beta (Stand 12/2026) erlaubt das
+ * Einbinden in öffentliche Anwendungen „zu Testzwecken“ und Speichern nur zur Laufzeit. `false` schaltet sie überall ab.
+ */
+export const officialOn = true;
+export const OFFICIAL_CREDIT = `© GeoBasis-DE / BKG ${new Date().getFullYear()}`;
+
+/*
  * Bei Listen wechselt services/servers.js selbst zwischen den Servern: weiteren Server einfach dazuschreiben (dieselbe
  * Schnittstelle, Abruf aus dem Browser erlaubt). „wmap:<dienst>“ geht über den WMap-Server (bEnd/proxy.php, dort stehen
  * dessen Server und ggf. der Schlüssel).
@@ -45,12 +52,13 @@ export const API = {
   // Autobahn GmbH: Sperrungen, Baustellen, Meldungen auf Autobahnen
   autobahn: 'https://verkehr.autobahn.de/o/autobahn',
   // Overpass: Kategorien, POIs entlang der Route, Geometrien zum Hervorheben
-  // der Reihe nach gefragt, wenn einer ausgelastet ist oder nicht antwortet
-  overpass: [
-    'https://overpass-api.de/api/interpreter',
-    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
-    'https://overpass.private.coffee/api/interpreter',
-  ],
+  // `first`: teilen sich die Anfragen; `then` der Reihe nach, wenn die ausgelastet sind oder nicht antworten.
+  // overpass-api.de (FOSSGIS) zuletzt: Dort gelten 10 Anfragen je Minute für alle Nutzer von WMap zusammen.
+  // `region`: services/overpass-regions.js sucht die Datenbank des Erdteils
+  overpass: {
+    first: ['https://overpass.private.coffee/api/interpreter', 'region'],
+    then: ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter'],
+  },
 };
 
 /**
@@ -132,7 +140,7 @@ export const TANKERKOENIG_KEY = '';
 export const MAX_ROUTES = 5;
 
 /** Steht im Changeset (created_by) – bei neuen Versionen mitziehen. */
-export const APP_VERSION = '3.3.0';
+export const APP_VERSION = '3.4.0';
 
 // Öffentliche Adresse der Web-App (eigene Datei: der Service Worker braucht sie auch und kann diese hier nicht laden)
 export { PUBLIC_URL } from './public-url.js';

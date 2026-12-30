@@ -47,14 +47,22 @@ with Browser(1000, 760) as b:
     print('Karte:', json.dumps(r, ensure_ascii=False))
     checks['2. Umriss von Häusern aus Teilen (hide_3d) nicht in 3D: Wände, Dach; kein Schatten am Boden'] = r['b3d'] and r['roof'] and r['shadow']
     VIS = "const m = window.__wmap.map; return [!!m.getLayer('wmap-buildings'), m.getLayoutProperty('building-3d', 'visibility'), m.getLayoutProperty('building-roof', 'visibility')]"
+    lod2 = b.wait('return window.__wmap.map.wmapBuildings.officialCount() > 0', 40)
+    near = b.js(VIS)
+    # Weiter draußen (Zoom 15,2) gibt es keine amtlichen Gebäude: dort zeichnet MapLibre
+    b.js("window.__wmap.map.jumpTo({ zoom: 15.2 })")
+    time.sleep(4)
     own = b.js(VIS)
+    b.js("window.__wmap.map.jumpTo({ zoom: 16.5 })")
+    time.sleep(3)
     b.js("window.__wmap.map.wmapBuildings.setSat(true)")
     time.sleep(3)
     sat = b.js(VIS)
     b.js("window.__wmap.map.wmapBuildings.setSat(false)")
     time.sleep(2)
-    print('Häuser normal:', own, 'auf dem Luftbild:', sat)
-    checks['2. normale Karte: MapLibres 3D-Häuser und Dächer an (eigene Ebene nur für Haltestellen)'] = own[0] and own[1] != 'none' and own[2] != 'none'
+    print('Häuser amtlich:', lod2, near, 'normal:', own, 'auf dem Luftbild:', sat)
+    checks['2. nah dran in Deutschland: amtliche Gebäude, MapLibres 3D-Häuser aus'] = bool(lod2) and near == [True, 'none', 'none']
+    checks['2. weiter draußen: MapLibres 3D-Häuser und Dächer an (eigene Ebene nur für Haltestellen)'] = own[0] and own[1] != 'none' and own[2] != 'none'
     checks['2. Luftbild: eigene Gebäude-Ebene, MapLibres 3D-Häuser aus'] = sat == [True, 'none', 'none']
     # Birkenweg in Rittmarshausen: viele Häuser in einem Objekt, ein Haus doppelt (12 m und 5-m-Stück)
     b.open('index.html?view=10.1025,51.4812,17.2,72,55', 3)

@@ -7,7 +7,7 @@
     left: .5rem;
     right: 3.5rem;
     background: var(--surface);
-    border-radius: 1rem;
+    border-radius: calc(1rem * var(--round));
     box-shadow: var(--shadow);
     overflow: hidden;
 
@@ -67,7 +67,7 @@
         height: 2.5rem;
         padding: 0 .4rem;
         border: 0;
-        border-radius: .6rem;
+        border-radius: calc(.6rem * var(--round));
         background: none;
         color: inherit;
         font: inherit;
@@ -127,7 +127,7 @@
     position: fixed; inset: auto; margin: 0;
     left: .5rem; right: .5rem; width: auto;
     max-height: 75dvh; overflow-y: auto;
-    padding: .9rem 1rem; border: 0; border-radius: 1rem;
+    padding: .9rem 1rem; border: 0; border-radius: calc(1rem * var(--round));
     background: var(--surface); color: inherit;
     box-shadow: 0 6px 28px rgb(0 0 0 / .28);
     @media (min-width: 701px) { right: auto; width: 23rem; }
@@ -174,7 +174,7 @@
 
     input[type="text"] {
         background: var(--surface-2);
-        border-radius: .6rem;
+        border-radius: calc(.6rem * var(--round));
         height: 2.25rem;
         padding-inline: .75rem;
         --clr-primary-100: var(--clr-neutral-200);

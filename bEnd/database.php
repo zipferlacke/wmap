@@ -58,8 +58,19 @@ class DB_Helper{
             )",
 
             // ===================================
+            // AdminSessions – Anmeldungen auf den Seiten des Betreibers (admin.php), getrennt von Sessions
+            // token (Hash) - osm_id - name - expires (Sekunden)
+            // ===================================
+            "CREATE TABLE IF NOT EXISTS AdminSessions (
+                token               TEXT        PRIMARY KEY,
+                osm_id              INTEGER     NOT NULL,
+                name                TEXT,
+                expires             INTEGER     NOT NULL
+            )",
+
+            // ===================================
             // Touren anderer – privat oder öffentlich
-            // id - user_id - name - description - profile - shape (Polyline5) - length - ascent - bbox - status - time
+            // id - user_id - name - description - profile - shape (Polyline5) - outline (grober Verlauf für Listen) - length - ascent - bbox - status - time
             // ===================================
             "CREATE TABLE IF NOT EXISTS Tours (
                 id                  INTEGER     PRIMARY KEY AUTOINCREMENT,
@@ -68,6 +79,7 @@ class DB_Helper{
                 description         TEXT,
                 profile             TEXT,
                 shape               TEXT,
+                outline             TEXT,
                 length              FLOAT,
                 ascent              FLOAT,
                 west                FLOAT,
@@ -133,7 +145,7 @@ class DB_Helper{
 
             // ===================================
             // Shares – kurzer Link beim Teilen (api_share.php): der gepackte Inhalt des Links, 30 Tage
-            // id (steht im Link) - kind (weg | tour) - code - created (Sekunden) - who (Fingerabdruck aus Adresse und Tag)
+            // id (steht im Link) - kind (weg | tour) - code - created (Sekunden) - who (Prüfwert der Adresse, nur am Tag des Anlegens)
             // gemeinsam planen: token (Schlüssel zum Ändern, Hash) - rev (Stand) - editor (Name) - changed (Sekunden)
             // ===================================
             "CREATE TABLE IF NOT EXISTS Shares (
@@ -146,6 +158,36 @@ class DB_Helper{
             "CREATE INDEX IF NOT EXISTS SharesCreated ON Shares (created)",
 
             // ===================================
+            // MapShares – geteilte Karten (api_maps.php), verschlüsselt: kind „ziel“ (nur die Adresse) oder „karte“
+            // token (Hash, für den Ersteller) - days (Laufzeit) - renew (jeder Aufruf verlängert) - expires, last (zuletzt
+            // geöffnet), doomed (vorgemerkt zum Löschen, wenn der Platz knapp ist): Sekunden - who (Prüfwert der Adresse für die Grenze je Tag, nur am Tag des Anlegens)
+            // MapViews – Aufrufe je Tag, drei Monate lang; auch für geteilte Touren (Shares)
+            // ===================================
+            "CREATE TABLE IF NOT EXISTS MapShares (
+                id                  TEXT        PRIMARY KEY,
+                kind                TEXT        NOT NULL,
+                code                TEXT        NOT NULL,
+                size                INTEGER     NOT NULL,
+                token               TEXT        NOT NULL,
+                rev                 INTEGER     NOT NULL DEFAULT 1,
+                created             INTEGER     NOT NULL,
+                days                INTEGER     NOT NULL,
+                renew               INTEGER     NOT NULL DEFAULT 0,
+                expires             INTEGER     NOT NULL,
+                last                INTEGER     NOT NULL,
+                doomed              INTEGER,
+                who                 TEXT
+            )",
+            "CREATE INDEX IF NOT EXISTS MapSharesExpires ON MapShares (expires)",
+            "CREATE INDEX IF NOT EXISTS MapSharesLast ON MapShares (last, size, doomed)",
+            "CREATE TABLE IF NOT EXISTS MapViews (
+                id                  TEXT        NOT NULL,
+                day                 TEXT        NOT NULL,
+                n                   INTEGER     NOT NULL DEFAULT 0,
+                PRIMARY KEY (id, day)
+            )",
+
+            // ===================================
             // Counts – Zähler je Tag (UTC), anonym (api_stats.php count_up()):
             //   api:<teil>.<anfrage>   Aufrufe von api.php, z. B. api:tours.list
             //   proxy:<dienst>         Anfragen über proxy.php (Erfolg und Fehler stehen in ProxyCalls)
@@ -153,6 +195,7 @@ class DB_Helper{
             //   ping:active|new|week|month   Geräte: heute aktiv, neu, erstmals diese Woche / diesen Monat
             //   ping:back_week|back_month    davon schon in der Vorwoche / im Vormonat da (verloren = aktiv davor − zurück)
             //   hit:page               Seitenaufrufe: Abrufe von appdata/messages.json (appdata/messages.php)
+            //   hit:device             verschiedene Geräte an diesem Tag, auch ohne Nutzungsstatistik
             //   test:<name>            dasselbe aus den Tests (Cookie wmap_test=1) – zählt nirgends sonst mit
             // day - name - n
             // ===================================
@@ -161,6 +204,20 @@ class DB_Helper{
                 name                TEXT        NOT NULL,
                 n                   INTEGER     NOT NULL DEFAULT 0,
                 PRIMARY KEY (day, name)
+            )",
+
+            // ===================================
+            // DaySalt, DayDevices – verschiedene Geräte heute (api_stats.php count_device()): Zufallswert des Tages und
+            // Prüfwerte; Vortage werden gelöscht, es bleibt die Zahl in Counts (hit:device)
+            // ===================================
+            "CREATE TABLE IF NOT EXISTS stat.DaySalt (
+                day                 TEXT        PRIMARY KEY,
+                salt                TEXT        NOT NULL
+            )",
+            "CREATE TABLE IF NOT EXISTS stat.DayDevices (
+                day                 TEXT        NOT NULL,
+                who                 TEXT        NOT NULL,
+                PRIMARY KEY (day, who)
             )",
 
             // ===================================
@@ -206,9 +263,15 @@ class DB_Helper{
         if($result[0] == 1)                     {return($result);}
         // Gemeinsam planen (api_share.php): Schlüssel zum Ändern, Stand, wer zuletzt und wann
         $cols = array_column($this->execSql("PRAGMA table_info(Shares)", [], "openDatabase")[1], "name");
-        foreach (["token" => "TEXT", "rev" => "INTEGER DEFAULT 1", "editor" => "TEXT", "changed" => "INTEGER"] as $col => $type) {
+        foreach (["token" => "TEXT", "rev" => "INTEGER DEFAULT 1", "editor" => "TEXT", "changed" => "INTEGER", "owner" => "TEXT"] as $col => $type) {
             if (in_array($col, $cols, true)) continue;
             $result = $this->execSql("ALTER TABLE Shares ADD COLUMN $col $type", [], "openDatabase");
+            if($result[0] == 1)                     {return($result);}
+        }
+        // Grober Verlauf für Listen (api_tours.php)
+        $cols = array_column($this->execSql("PRAGMA table_info(Tours)", [], "openDatabase")[1], "name");
+        if (!in_array("outline", $cols, true)) {
+            $result = $this->execSql("ALTER TABLE Tours ADD COLUMN outline TEXT", [], "openDatabase");
             if($result[0] == 1)                     {return($result);}
         }
         // Aus der Passkey-Zeit: Users ohne osm_id → Spalte nachrüsten

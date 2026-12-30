@@ -1,0 +1,110 @@
+{
+  "themes": {
+    "dark": ""
+  },
+  "formats": {
+    "narrow": [
+      412,
+      915,
+      2
+    ],
+    "wide": [
+      1366,
+      1024,
+      2
+    ],
+    "promo-narrow": [
+      540,
+      960,
+      2
+    ],
+    "promo-wide": [
+      1920,
+      1080,
+      2
+    ],
+    "social": [
+      1200,
+      630,
+      2
+    ]
+  },
+  "offline": false,
+  "liveThemes": false,
+  "shots": [
+    {
+      "url": "http://localhost:8080/web/wuefl_products/wmap/tools/demo.html",
+      "out": "../test/out/takeshots-demo-{format}{theme}.png",
+      "steps": [
+        [
+          "until",
+          "document.body.dataset.fertig"
+        ],
+        [
+          "until",
+          "document.body.dataset.fertig"
+        ],
+        [
+          "until",
+          "document.body.dataset.fertig"
+        ],
+        [
+          "wait",
+          500
+        ],
+        [
+          "shot"
+        ]
+      ],
+      "formats": [
+        "narrow",
+        "wide"
+      ]
+    },
+    {
+      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?view=9.9365,51.5343,16.3,55,-25",
+      "out": "images/screenshot-{format}-1{theme}.png",
+      "steps": [
+        [
+          "wait",
+          30000
+        ],
+        [
+          "shot"
+        ]
+      ],
+      "formats": [
+        "narrow",
+        "wide"
+      ]
+    },
+    {
+      "url": "http://localhost:8080/web/wuefl_products/wmap/index.html?ort=10.10363,51.4814&name=Kulturscheune",
+      "out": "images/screenshot-{format}-3{theme}.png",
+      "steps": [
+        [
+          "wait",
+          30000
+        ],
+        [
+          "shot"
+        ]
+      ],
+      "formats": [
+        "narrow",
+        "wide"
+      ]
+    }
+  ],
+  "brand": {
+    "name": "WMap",
+    "claim": "Karte, Routen, Navigation und Tourenplanung – offen ohne Konto, auf allen Geräten.",
+    "logo": "wmap-512.png",
+    "colors": {
+      "from": "#76cc47",
+      "via": "#1a73e8",
+      "to": "#0b3d91",
+      "text": "#ffffff"
+    }
+  }
+}

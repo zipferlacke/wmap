@@ -1,8 +1,8 @@
 """Aufgezeichnete Tour: Knöpfe und Navigation (pages/wege.js, data/track-share.js, app/nav.js).
 1. Knöpfe: Navigieren, Als Planung öffnen, Zuschneiden, Teilen, GPX, Vergleichen, Löschen.
 2. Teilen: Dialog mit Auswahl (Puls); „Als Link teilen“ gibt wege.html#weg=… – geöffnet zeigt der Link die
-   Aufzeichnung mit Tempo und Puls, noch nicht gespeichert; ohne Haken bei Puls fehlt er.
-3. „Bei mir speichern“: landet unter Aufgezeichnete Touren (einmal – beim zweiten Mal „gibt es schon“).
+   Aufzeichnung mit Tempo und Puls, nur zum Ansehen (ohne Knöpfe); ohne Haken bei Puls fehlt er.
+3. Ansehen speichert nichts unter Aufgezeichnete Touren.
 4. Als Planung öffnen: der Planer zeigt den Verlauf als neue, ungespeicherte Tour.
 5. Navigieren: vor dem Start die Frage „Tour aufzeichnen?“; der Aufnahme-Knopf zeigt an, pausiert, beendet –
    und startet später, wenn man ohne Aufzeichnung losgefahren ist."""
@@ -64,22 +64,21 @@ with Browser(width=1300, height=900) as b:
     got = b.js("return { note: document.querySelector('.weg-note')?.innerText.trim(), charts: [...document.querySelectorAll('.elevation .dg_item')].map((c) => c.innerText.trim().replace(/^\\S+\\s+/, '')), stats: [...document.querySelectorAll('.weg-stats div')].map((d) => d.innerText.replace(/\\s+/g, ' ')), buttons: [...document.querySelectorAll('.weg-actions .button')].map((x) => x.innerText.trim().replace(/^\\S+\\s+/, '')), look: document.querySelector('.weg-look').hidden, line: window.__wmap.map.getSource('weg-sel').serialize().data.geometry?.coordinates.length }")
     print('geöffnet:', json.dumps(got, ensure_ascii=False))
     b.shot('tour-geteilt')
-    checks['2. geöffnet: Aufzeichnung mit Tempo und Puls, noch nicht gespeichert'] = 'noch nicht gespeichert' in got['note'] and 'Tempo' in got['charts'] and 'Puls' in got['charts'] and any('Ø Puls' in s for s in got['stats']) and got['buttons'] == ['Bei mir speichern', 'Herunterladen'] and got['look'] and got['line'] > 50
-    # ── 3. Speichern ──
-    b.js("document.querySelector('[data-do=\"keep\"]').click()"); time.sleep(2)
-    kept = call(b, "const { tracks } = await import('./js/data/tracks.js'); return (await tracks.all()).map((t) => [t.name, t.kind, !!t.hr, t.length, /[?]id=/.test(location.search)]);")
-    b.d.get(url); time.sleep(4)
-    b.js("document.querySelector('[data-do=\"keep\"]').click()"); time.sleep(2)
-    again = call(b, "const { tracks } = await import('./js/data/tracks.js'); return (await tracks.all()).length;")
-    print('gespeichert:', kept, 'noch einmal:', again)
-    checks['3. „Bei mir speichern“: einmal unter Aufgezeichnete Touren, mit Puls'] = len(kept) == 1 and kept[0][0] == 'Feierabendrunde' and kept[0][2] and kept[0][4] and again == 1
+    checks['2. geöffnet: Aufzeichnung mit Tempo und Puls, nur zum Ansehen'] = 'nur zum Ansehen' in got['note'] and 'Tempo' in got['charts'] and 'Puls' in got['charts'] and any('Ø Puls' in s for s in got['stats']) and got['buttons'] == [] and got['look'] and got['line'] > 50
+    # ── 3. Nichts gespeichert ──
+    kept = call(b, "const { tracks } = await import('./js/data/tracks.js'); return (await tracks.all()).length;")
+    print('gespeichert:', kept)
+    checks['3. Ansehen speichert nichts unter Aufgezeichnete Touren'] = kept == 0
+    b.d.get('about:blank')     # nur der Teil hinter # ist anders: sonst lädt die Seite nicht neu
     b.d.get(bare[0]['url']); b.wait("return document.querySelectorAll('.elevation .dg_item').length > 1", 25)
     nohr = b.js("return [...document.querySelectorAll('.elevation .dg_item')].map((c) => c.innerText.trim().replace(/^\\S+\\s+/, ''))")
     print('ohne Puls geteilt:', nohr)
     checks['2. ohne Haken bei Puls: der Link enthält ihn nicht'] = 'Puls' not in nohr and 'Tempo' in nohr
 
     # ── 4. Als Planung öffnen ──
-    tid = call(b, "const { tracks } = await import('./js/data/tracks.js'); return (await tracks.all())[0].id;")
+    b.open('wege.html', wait=3)
+    call(b, MAKE)
+    tid = 'act1'
     b.open(f'wege.html?id={tid}', wait=5)
     b.js("document.querySelector('[data-do=\"plan\"]').click()")
     time.sleep(6)

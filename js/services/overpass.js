@@ -6,7 +6,9 @@
 import { API } from '../core/config.js';
 import { searchFilters } from '../core/categories.js';
 import { t } from '../core/i18n.js';
-import { used } from './usage.js';
+import { served, used } from './usage.js';
+import { backend } from './servers.js';
+import { regionServer } from './overpass-regions.js';
 
 // Abfragen dürfen serverseitig 25 s laufen, dazu kommt die Warteschlange
 const SERVER_TIMEOUT_MS = 45000;
@@ -31,6 +33,10 @@ let native = !!window.__TAURI__?.core;
 
 /** → wie fetch: { ok, status, json() } */
 function post(url, query, signal) {
+  if (url === SHARED) {
+    const region = regionServer(query)?.match(/systems\/([\w-]+)\//)?.[1] ?? '';
+    return fetch(url, { method: 'POST', body: new URLSearchParams({ data: query, region }), signal });
+  }
   if (!native) return fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }), signal });
   return new Promise((resolve, reject) => {
     const abort = () => reject(signal.reason ?? new DOMException('Abgebrochen', 'AbortError'));
@@ -41,7 +47,10 @@ function post(url, query, signal) {
       resolve({ ok: status >= 200 && status < 300, status, json: async () => JSON.parse(body) });
     }, (err) => {
       signal?.removeEventListener('abort', abort);
-      if (/not found|unknown|not allowed/i.test(String(err))) {
+      // Ältere App: kennt den Befehl oder diesen Server noch nicht – dann wie im Browser
+      const newServer = /Kein Overpass-Server/.test(String(err));
+      if (newServer || /not found|unknown|not allowed/i.test(String(err))) {
+        if (newServer) { fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }), signal }).then(resolve, reject); return; }
         native = false;
         post(url, query, signal).then(resolve, reject);
         return;
@@ -67,11 +76,14 @@ const answers = new Map();          // Abfrage → { at, elements }
  * erst danach wieder gefragt – sonst hagelt es beim Verschieben der Karte
  * Absagen. `background` (Ampeln u. Ä.): nicht parallel nachfragen, nur bei
  * einer Absage der nächste Server; sind alle in der Pause, gar nicht.
+ *
+ * `share`: Abfragen, die viele gleich stellen (feste Felder, Linien nach Nummer) – zuerst an den WMap-Server
+ * (bEnd/overpass.php), der die Antwort einen Tag aufhebt. `fresh`: nur Server, die minütlich aktuell sind.
  */
-export async function run(query, signal, { background = false, feature = null } = {}) {
+export async function run(query, signal, { background = false, feature = null, share = false, fresh = false } = {}) {
   const hit = answers.get(query);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.elements;
-  const elements = await hedged(query, signal, background, feature);
+  const elements = await hedged(query, signal, { background, feature, share, fresh });
   answers.set(query, { at: Date.now(), elements });
   if (answers.size > 40) answers.delete(answers.keys().next().value);
   return elements;
@@ -81,18 +93,28 @@ const resting = new Map();          // Server → Pause bis (ms)
 // 406/429: laut Regeln der öffentlichen Server mindestens 30 s Pause
 const rest = (url, status) => resting.set(url, Date.now() + (status === 429 ? 60000 : status === 406 ? 30000 : 20000));
 
+const SHARED = backend('overpass.php');
+/** Name für die Statistik (src:overpass:<name>) */
+const nameOf = (url) => (url === SHARED ? 'wmap' : { 'overpass.private.coffee': 'private_coffee', 'ovp.dresel.systems': 'dresel', 'maps.mail.ru': 'mail_ru', 'overpass-api.de': 'overpass_api' }[new URL(url).hostname] ?? 'other');
+// Je Seitenaufruf einmal gelost, wer von den ersten zuerst drankommt – so verteilen sich die Nutzer
+const flip = Math.random() < 0.5;
+
 /** Server in Ruhe zuerst; im Hintergrund nur diese */
-function serverOrder(background) {
+function serverOrder(query, { background, share, fresh }) {
   const now = Date.now();
-  const ok = API.overpass.filter((u) => !(resting.get(u) > now));
+  // dresel.systems ist auf dem Stand vom Vortag
+  const first = API.overpass.first.map((u) => (u !== 'region' ? u : fresh ? null : regionServer(query))).filter(Boolean);
+  if (flip) first.reverse();
+  const all = [...(share ? [SHARED] : []), ...first, ...API.overpass.then];
+  const ok = all.filter((u) => !(resting.get(u) > now));
   if (background) return ok;
-  return [...ok, ...API.overpass.filter((u) => !ok.includes(u))];
+  return [...ok, ...all.filter((u) => !ok.includes(u))];
 }
 
-function hedged(query, signal, background, feature) {
+function hedged(query, signal, { background, feature, share, fresh }) {
   used('overpass', feature);
   return new Promise((resolve, reject) => {
-    const servers = serverOrder(background);
+    const servers = serverOrder(query, { background, share, fresh });
     const ctrls = [];
     let next = 0, pending = 0, done = false, timer = null;
     let lastError = background && !servers.length ? new Error(t('services.overpass.error.busy')) : null;
@@ -116,6 +138,7 @@ function hedged(query, signal, background, feature) {
       }
       const url = servers[next++];
       const ctrl = new AbortController();
+      const t0 = performance.now();
       ctrls.push(ctrl);
       pending += 1;
       clearTimeout(timer);
@@ -126,11 +149,19 @@ function hedged(query, signal, background, feature) {
             if (res.status === 406 || res.status === 429 || res.status >= 500) rest(url, res.status);
             throw new Error(res.status === 429 ? t('services.overpass.error.busy') : t('services.overpass.error.status', { status: res.status }));
           }
-          finish(resolve, (await res.json()).elements ?? []);
+          const data = await res.json();
+          // Kaputt oder überlastet antwortet Overpass auch mal mit 200, leer und einer Bemerkung: dann der nächste
+          if (!data.elements?.length && /runtime error/i.test(data.remark ?? '')) {
+            rest(url, 0);
+            throw new Error(t('services.overpass.error.busy'));
+          }
+          if (!done) served('overpass', nameOf(url), true, performance.now() - t0);
+          finish(resolve, data.elements ?? []);
         })
         .catch((err) => {
           if (done) return;
           pending -= 1;
+          served('overpass', nameOf(url), false);
           // Netzfehler (auch 5xx ohne CORS-Kopf): ebenfalls kurz Ruhe
           if (err instanceof TypeError) rest(url, 0);
           lastError = err.name === 'TimeoutError' || err.name === 'AbortError' ? new Error(t('services.overpass.error.no_answer')) : err;

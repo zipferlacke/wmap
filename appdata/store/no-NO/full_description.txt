@@ -3,8 +3,9 @@ WMap er et kart for underveis: finn steder, planlegg ruter, naviger, planlegg og
 Kart
 • Et oversiktlig kart med lokale navn, lyst eller mørkt etter enheten din
 • 3D-terreng og bygninger, høyder helt ned til meteren og jorden som globus når du zoomer helt ut
-• Satellitt: flybilder for store deler av Tyskland, Sentinel-2 over hele verden. Bygningene vises i 3D med flybildet på taket
+• Satellitt: skarpe flybilder i Tyskland og 14 andre land, ellers satellittbilder
 • Tur-, sykkel- og terrengsykkelruter fra Waymarked Trails, relieff, trafikklys
+• Lag egne kart med punkter og del dem som lenke eller QR-kode
 
 Søk og rute
 • Adresser, steder og kategorier som kafé, bensinstasjon eller lekeplass, i utsnittet eller langs ruten
@@ -12,11 +13,11 @@ Søk og rute
 • Bokmerker med egne navn og lister; Hjem og Jobb står øverst i søket
 • Rekkevidde: hvor langt du kommer på 5 til 60 minutter, og hva som finnes der
 
-Kun Tyskland:
-• Buss og bane: ruter, avganger (rutetabell, sanntid der det finnes), turens forløp, linjesøk
-• Ladestasjoner med belegg «x av y ledige»
-• Trafikk: veiarbeid, stengte veier, meldinger
-• Drivstoffpriser på bensinstasjoner
+Underveis (avhengig av land):
+• Buss og bane: ruter, avganger (sanntid der det finnes), turens forløp, linjesøk
+• Ladestasjoner, i Tyskland med belegg «x av y ledige»
+• Veiarbeid og stengte veier
+• Drivstoffpriser, for eksempel i Frankrike, Østerrike og Italia
 
 Navigasjon
 • Stemmeanvisninger til riktig tid, kjørefelt, fartsgrense og ankomsttid
@@ -35,7 +36,6 @@ Turer
 • Ta over kjente stier og planlegg dem på nytt, mens originalen ligger i bakgrunnen
 • Ta opp ruter med tid, distanse, fart og høydemeter, pluss årsoversikt – også med skjermen av
 • Analyser: diagrammer for høyde, fart, puls, frekvens og effekt, runder med raskeste og tregeste
-• Sammenlign treninger og se hvordan du blir bedre
 • Ta over treninger med rute fra Health Connect, for eksempel fra klokken
 • Åpne GPX- og FIT-filer, lagre som GPX eller FIT, del turer med lenke eller publiser dem
 
@@ -46,7 +46,7 @@ Frakoblet
 Kartområder laster du ned til enheten på forhånd, og størrelsen vises først. Siden «Frakoblet» viser alt som er tilgjengelig uten nett: områder, turer og kartene til navigasjonen.
 
 Dine data
-Turer og opptak ligger på enheten din. Hvis du vil, kan du koble til en mappe, for eksempel Nextcloud, Dropbox eller Proton Drive. Der ligger hver tur som en GPX-fil som alle andre apper kan lese, og alle enhetene dine synkroniseres via den. Du trenger bare en konto for å publisere og for plugins. Du logger inn med OpenStreetMap-kontoen din, det finnes ikke noe eget passord.
+Turer og opptak ligger på enheten din. Hvis du vil, kan du koble til en mappe eller skyen din, for eksempel Nextcloud, Dropbox eller Proton Drive. Der ligger hver tur som en GPX-fil som alle andre apper kan lese, og alle enhetene dine synkroniseres via den. Du trenger bare en konto for å publisere og for å tilby utvidelser. Du logger inn med OpenStreetMap-kontoen din, det finnes ikke noe eget passord.
 
 Bidra
 Manglende åpningstider eller nye steder legger du rett inn i OpenStreetMap. Underveis stiller WMap et kort spørsmål, for eksempel «Finnes bakeriet fortsatt?» – ett trykk er nok. Slik blir kartet bedre for alle.

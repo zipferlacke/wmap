@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-i18n="own_map.page_title">Eigene Karte – WMap</title>
+    <meta name="description" content="Eigene Karte mit Punkten, Linien und Flächen – ansehen, anlegen, teilen.">
+    <!-- Vorschau beim Teilen (WhatsApp, Signal, Telegram …): kleines Logo statt großem Bild -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WMap">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Karte – WMap">
+    <meta property="og:description" content="Eigene Karte mit Punkten, Linien und Flächen – ansehen, anlegen, teilen.">
+    <meta property="og:image" content="https://app.wuefl.de/wmap/appdata/preview.png">
+    <meta property="og:image:width" content="256">
+    <meta property="og:image:height" content="256">
+    <meta property="og:image:alt" content="WMap-Logo">
+    <meta name="twitter:card" content="summary">
+    <link rel="manifest" href="./appdata/manifest.json">
+    <link rel="icon" href="./appdata/logo.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#1a73e8">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/tours.css">
+    <script src="./js/core/updater.js"></script>
+    <!-- Eingebettet auf einer fremden Seite (?nur=karte): nur die Karte -->
+    <script>if (new URLSearchParams(location.search).get('nur') === 'karte') document.documentElement.classList.add('embed');</script>
+    <script type="module" src="./js/core/maplibre.js"></script>
+</head>
+
+<!--
+  Eigene Karte (js/pages/karte.js): ansehen, anlegen, teilen.
+    ?neu · ?id=…  eigene · #k=…  alles im Link · ?von=…  Datei bei GitHub oder auf einer Webseite · &nur=karte  zum Einbetten
+-->
+<body class="tour-page karte-page">
+    <header class="tour-head panel">
+        <a class="button" data-back data-shape="round no-background" href="./index.html" title="Zur Karte" data-i18n-title="ebenen.back">
+            <span class="msr">arrow_back</span>
+        </a>
+        <h1 class="tour-name"></h1>
+    </header>
+
+    <main>
+        <section id="map"></section>
+        <p class="tour-hint panel karte-hint" hidden></p>
+        <a class="embed-open" target="_blank" rel="noopener" hidden></a>
+
+        <dialog id="sheet" class="dialog sheet tour-panel" aria-label="Karte" data-i18n-aria-label="own_map.panel_label">
+            <button type="button" class="sheet-grip" aria-label="Höhe ändern: ziehen, doppelt tippen für ganz auf oder zu" data-i18n-aria-label="common.sheet.grip"></button>
+            <section class="view karte-view"></section>
+        </dialog>
+    </main>
+
+    <!-- Zurück-Taste: zuerst geladen (js/core/back.js) -->
+    <script type="module" src="./js/core/back.js"></script>
+    <!-- Abgleich im Service Worker: Bote und Meldungen (js/core/sw-link.js) -->
+    <script type="module" src="./js/core/sw-link.js"></script>
+    <script type="module" src="./js/pages/karte.js"></script>
+</body>
+
+</html>

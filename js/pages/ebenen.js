@@ -3,6 +3,9 @@
  * Grundkarte ansehen, nach Messwert einfärben, Objekte antippen und alle
  * Werte lesen. Mit „Auf der Hauptkarte“ erscheint die Ebene auch dort.
  */
+import { licenseFields, creditFrom } from '../core/licenses.js';
+import { linkNote } from '../data/map-share.js';
+import { getFile } from '../services/fetch.js';
 import { createMap, BASE_STYLES } from '../map/map.js';
 import { Sheet } from '../ui/sheet.js';
 import { mountAppNav } from '../ui/appnav.js';
@@ -53,10 +56,11 @@ function paint() {
     const [, prop] = colorExpr(l);
     const legend = prop ? `<div class="layer-legend"><span>${fmt(prop.min)}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span>${fmt(prop.max)}</span></div>` : '';
     const src = l.source?.kind === 'url' ? t('ebenen.list.source.url', { host: esc(new URL(l.source.url).hostname) }) : l.source?.kind === 'plugin' ? t('ebenen.list.source.plugin', { operator: esc(l.source.operator ?? '?') }) : t('ebenen.list.source.file');
+    const note = linkNote(l);
     return `<li class="layer" data-id="${esc(l.id)}">
       <div class="layer-head">
         ${l.raster ? '<span class="msr layer-raster">grid_on</span>' : `<label class="layer-color" title="${t('ebenen.list.color')}"><input type="color" value="${esc(l.color)}" data-act="color"></label>`}
-        <div class="layer-name"><strong>${esc(l.name)}</strong><small>${l.raster ? t('ebenen.list.tiles') : t('ebenen.list.objects', { count: l.count.toLocaleString(locale) })} · ${src}</small></div>
+        <div class="layer-name"><strong>${esc(l.name)}</strong><small>${l.raster ? t('ebenen.list.tiles') : t('ebenen.list.objects', { count: l.count.toLocaleString(locale) })} · ${src}${note ? `<br><span class="link-note">${esc(note)}</span>` : ''}</small></div>
         <button type="button" class="button" data-shape="round no-background" data-act="visible" title="${l.visible ? t('ebenen.list.hide') : t('ebenen.list.show')}"><span class="msr">${l.visible ? 'visibility' : 'visibility_off'}</span></button>
         <button type="button" class="button" data-shape="round no-background" data-act="fit" title="${t('ebenen.list.fit')}"><span class="msr">zoom_in_map</span></button>
       </div>
@@ -64,6 +68,7 @@ function paint() {
         ${l.raster ? `<label>${t('ebenen.list.opacity')} <input type="range" min="0.1" max="1" step="0.1" value="${l.opacity ?? 0.7}" data-act="opacity"></label>` : ''}
         ${nums.length ? `<label>${t('ebenen.list.color_by.title')} <select data-act="colorby"><option value="">${t('ebenen.list.color_by.single')}</option>${nums.map((p) => `<option value="${esc(p.key)}" ${l.colorBy === p.key ? 'selected' : ''}>${esc(p.key)}</option>`).join('')}</select></label>` : ''}
         <label class="layer-main"><input type="checkbox" data-act="main" ${l.onMain ? 'checked' : ''}> ${t('ebenen.list.on_main')}</label>
+        ${l.raster ? '' : `<a class="link-button" href="./karte.html?id=${encodeURIComponent(l.id)}"><span class="msr">share</span> ${t('own_map.open_share')}</a>`}
         ${l.raster ? '' : `<button type="button" class="link-button" data-act="plugin"><span class="msr">cloud_upload</span> ${t('ebenen.list.as_plugin')}</button>`}
         <button type="button" class="link-button" data-act="delete"><span class="msr">delete</span> ${t('common.delete')}</button>
       </div>
@@ -114,7 +119,7 @@ $('.layer-list').addEventListener('change', (e) => {
  * Ebene als Plugin auf den WMap-Server: privat (nur für dich, auf allen
  * Geräten) oder sofort öffentlich. Bis 2 MB.
  */
-async function asPlugin(l) {
+async function asPlugin(l, before = null) {
   const text = JSON.stringify(l.data);
   if (text.length > 2e6) { toast(t('ebenen.plugin.too_big')); return; }
   const { ensureLogin, konto } = await import('../services/konto.js');
@@ -126,13 +131,17 @@ async function asPlugin(l) {
         <label>${t('ebenen.plugin.name')}<input type="text" name="name" maxlength="120" value="${esc(l.name)}"></label>
         <label>${t('ebenen.plugin.description.title')}<textarea name="description" rows="2" maxlength="2000" placeholder="${t('ebenen.plugin.description.placeholder')}"></textarea></label>
         <label>${t('ebenen.plugin.operator')}<input type="text" name="operator" maxlength="120" value="${esc(konto.user()?.name ?? '')}"></label>
+        ${licenseFields()}
         <label>${t('ebenen.plugin.data_date')}<input type="month" name="data_date"></label>
         <label class="plugin-public"><input type="checkbox" name="publish"> ${t('ebenen.plugin.publish')}</label>
       </div>`,
     buttons: [{ value: 'no', label: t('common.cancel') }, { value: 'ok', label: t('ebenen.plugin.upload'), primary: true }],
+    setup: (dlg) => { for (const [k, x] of Object.entries(before ?? {})) { const el = dlg.querySelector(`.plugin-form [name="${k}"]`); if (el) el[el.type === 'checkbox' ? 'checked' : 'value'] = x; } },
     read: (dlg) => Object.fromEntries([...dlg.querySelectorAll('.plugin-form [name]')].map((i) => [i.name, i.type === 'checkbox' ? i.checked : i.value.trim()])),
   });
   if (!v || v === 'no') return;
+  v.attribution = creditFrom(v, v.publish);
+  if (v.attribution === null) { toast(t('licenses.needed')); return asPlugin(l, v); }
   try {
     const r = await api(['plugins', 'save'], { ...v, source_type: 'stored', data: text });
     toast(r.status === 'public' ? t('ebenen.plugin.published') : t('ebenen.plugin.private'));
@@ -163,10 +172,8 @@ $('[data-act="url"]').addEventListener('click', async () => {
   });
   if (!url || url === 'no') return;
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(t('ebenen.add.link.status', { status: res.status }));
-    await add(await res.text(), { name: decodeURIComponent(url.split('/').pop().replace(/\.(geo)?json.*$/i, '')) || t('ebenen.add.default_name'), source: { kind: 'url', url } });
-  } catch (err) { toast(err.message.includes('NetworkError') || err.name === 'TypeError' ? t('ebenen.add.link.cors') : err.message); }
+    await add(new TextDecoder().decode((await getFile(url)).bytes), { name: decodeURIComponent(url.split('/').pop().replace(/\.(geo)?json.*$/i, '')) || t('ebenen.add.default_name'), source: { kind: 'url', url } });
+  } catch (err) { toast(err.message); }
 });
 
 /* Antippen: alle Werte des Objekts */

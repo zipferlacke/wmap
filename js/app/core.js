@@ -17,6 +17,8 @@ export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
  * der neuere Ausschnitt aus dem Ordner bzw. der eigene Standort – app.js).
  */
 /** Autobildschirm (Android Auto, car/car.js): nur die Karte, die Vorlagen zeichnet das Auto */
+/** Eingebettet auf einer fremden Webseite (einbinden.html): keine Menüleiste, nichts Eigenes */
+export const EMBED = document.documentElement.classList.contains('embed');
 export const CAR = new URLSearchParams(location.search).has('car');
 if (CAR) document.documentElement.classList.add('car-mode');
 

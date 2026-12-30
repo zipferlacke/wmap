@@ -45,7 +45,7 @@ const escape = () => dialog()?.dispatchEvent(new Event('cancel', { cancelable: t
   for (let i = 0; i < 3; i += 1) checkUpdates({ changelog: log });
   await wait(500);
   out.news = [...dialog().querySelectorAll('.update-news li')].map(text);
-  out.newsMore = [...dialog().querySelectorAll('.update-more summary, .update-more li')].map(text);
+  out.newsMore = [...dialog().querySelectorAll('.update-more summary, .update-more li')].map((el) => el.textContent.replace(/\s+/g, ' ').trim());
   click('later');
   let again = 0;
   for (let i = 0; i < 15; i += 1) { await wait(100); if (dialog()?.open) again += 1; }
@@ -135,18 +135,18 @@ with Browser(width=420, height=900) as b:
     print(json.dumps(r, ensure_ascii=False, indent=1))
     b.shot('update-app')
     ok = isinstance(r, dict) \
-        and r['normal'] == {'title': 'system_update Neue Version verfügbar', 'buttons': ['Später', 'system_update Aktualisieren'], 'bar': False, 'updates': 0} \
+        and r['normal'] == {'title': 'system_update Neue Version verfügbar', 'buttons': ['system_update Aktualisieren', 'Später'], 'bar': False, 'updates': 0} \
         and not r['afterLater'] and not r['askedAgain'] \
         and r['news'] == ['Neues Ding', 'Zweites', 'Altes Ding'] and r['newsMore'] == ['und 2 weitere', 'Noch eins', 'Letztes'] and r['laterOnce'] <= 3 \
         and r['loading']['buttons'] == [] and r['loading']['bar'] and r['loading']['updates'] == 1 and 'wird geladen' in r['loading']['text'] \
         and r['progress'] == {'now': '25', 'width': '25%', 'text': '25 %'} and r['stays'] \
-        and r['failed']['buttons'] == ['Später', 'system_update Aktualisieren'] and not r['failed']['bar'] and 'nicht geklappt' in r['failed']['status'] and 'Testgrund' in r['failed']['status'] and r['navSkips'] \
+        and r['failed']['buttons'] == ['system_update Aktualisieren', 'Später'] and not r['failed']['bar'] and 'nicht geklappt' in r['failed']['status'] and 'Testgrund' in r['failed']['status'] and r['navSkips'] \
         and r['forced'] == {'title': 'system_update Update nötig', 'buttons': ['system_update Aktualisieren'], 'bar': False} and r['forcedStays'] \
         and r['app']['title'] == 'system_update WMap-App aktualisieren' and r['app']['buttons'] == ['save Als ZIP sichern', 'open_in_new Zur Download-Seite'] \
         and r['appStays']
     print('Popups stimmen:', ok)
     hint = isinstance(r, dict) and r['hint']['title'] == 'system_update Neue Version der WMap-App' \
-        and r['hint']['buttons'] == ['Später', 'open_in_new Zur Download-Seite'] and '2.2.0' in r['hint']['text'] and '2.1.0' in r['hint']['text'] \
+        and r['hint']['buttons'] == ['open_in_new Zur Download-Seite', 'Später'] and '2.2.0' in r['hint']['text'] and '2.1.0' in r['hint']['text'] \
         and r['hintGone'] and not r['hintAgain'] and r['current'] == 'system_update Neue Version verfügbar'
     print('appVersion stimmt (App älter: Hinweis statt Web-Update, Später gilt bis zum nächsten Start; App aktuell: Web-Update):', hint)
     ok = ok and hint

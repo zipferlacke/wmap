@@ -19,6 +19,7 @@ import { ask, toast } from '../ui/dialogs.js';
 import { bbox, clockFormat, distance, esc, fmtDistance, fmtDuration, fmtSpan } from '../core/geo.js';
 import { imperial, M_PER_FOOT, M_PER_MILE } from '../core/units.js';
 import { locale, t } from '../core/i18n.js';
+import { firstLabelLayer } from '../map/map.js';
 
 const W = 600, H = 120;
 const NEAR_MS = 24 * 3600e3;
@@ -271,7 +272,7 @@ export function openEdit({ tk, all, heights, map, box, padding, onDone, onCancel
     map.addSource(SRC, { type: 'geojson', data });
     map.addSource(PTS, { type: 'geojson', data: pointData() });
     const layout = { 'line-cap': 'round', 'line-join': 'round' }, is = (...k) => ['in', ['get', 'kind'], ['literal', k]];
-    const line = (id, filter, paint) => map.addLayer({ id: `${SRC}-${id}`, type: 'line', source: SRC, filter, layout, paint });
+    const line = (id, filter, paint) => map.addLayer({ id: `${SRC}-${id}`, type: 'line', source: SRC, filter, layout, paint }, firstLabelLayer(map));
     const circle = (id, filter, paint) => map.addLayer({ id: `${SRC}-${id}`, type: 'circle', source: SRC, filter, paint });
     line('casing', is('keep', 'cut'), { 'line-color': '#fff', 'line-width': 9 });
     line('cut', is('cut'), { 'line-color': GONE, 'line-width': 4, 'line-dasharray': [0.2, 1.8] });

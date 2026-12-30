@@ -25,8 +25,8 @@
  * „offline verfügbar“ markiert ist.
  *
  * Ohne Ordner bleibt alles, so lange man will – gelöscht wird nichts nach
- * Zeit. Nur wenn das Gerät gar nichts mehr speichert, weicht das Älteste
- * (makeRoom).
+ * Zeit. Speichert das Gerät gar nichts mehr, fragt WMap, ob die ältesten
+ * weichen sollen (makeRoom).
  *
  * Aufgezeichnet wird während der Navigation (abschaltbar) und über
  * „Aufzeichnen“ – beides mit dem Recorder unten, der nach einem Absturz
@@ -68,43 +68,60 @@ export const healthGone = {
 /* ── Speicher voll ────────────────────────────────────────────────────────── */
 
 const isFull = (err) => err?.name === 'QuotaExceededError' || /quota/i.test(String(err?.message ?? ''));
-let makingRoom = false;
+let shelving = false, room = null, refused = 0;
+/** So lange gilt ein „Behalten“, bevor WMap wieder fragt – ein Abgleich speichert viele Touren nacheinander */
+const REFUSED_MS = 60000;
+
+/** Diese Touren löschen, um Platz zu schaffen? Ohne Seite (Service Worker) lässt sich nicht fragen: nein */
+async function mayDelete(old) {
+  if (typeof document === 'undefined' || !old.length || Date.now() - refused < REFUSED_MS) return false;
+  const [{ ask }, { esc }] = await Promise.all([import('../ui/dialogs.js'), import('../core/geo.js')]);
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const yes = await ask({
+    icon: 'sd_card_alert', title: t('tracks.full.title'), text: t('tracks.full.text'), className: 'storage-full',
+    html: `<ul>${old.map((x) => `<li>${esc(x.name || t('tracks.names.tour'))} · ${day.format(x.start)}</li>`).join('')}</ul>`,
+    buttons: [{ value: 'no', label: t('tracks.full.keep') }, { value: 'yes', label: t('tracks.full.delete', { n: old.length }), primary: true }],
+  }) === 'yes';
+  if (!yes) refused = Date.now();
+  return yes;
+}
 
 /**
  * Platz schaffen, wenn das Gerät nichts mehr speichert (kommt praktisch nicht
  * vor: ein Weg braucht rund 2 KB, erlaubt sind Gigabytes): Mit verbundenem
  * Ordner werden die ältesten ganzen Wege zur Karteikarte – ihre Datei liegt
- * ja im Ordner. Ohne Ordner weichen die ältesten Wege selbst, fünf auf
- * einmal; „offline verfügbar“ Markiertes nie. Gelöscht wird ohne Meldung an
+ * ja im Ordner. Ohne Ordner fragt WMap, ob die fünf ältesten Wege weichen
+ * sollen; „offline verfügbar“ Markiertes nie. Gelöscht wird ohne Meldung an
  * den Abgleich, und aus Health Connect kommen sie nicht wieder. → Anzahl
  */
 async function makeRoom(exceptId) {
-  makingRoom = true;
-  try {
-    const { shelveOldest } = await import('./folder.js');
-    // null: kein Ordner verbunden
-    const shelved = await shelveOldest(10, exceptId).catch(() => 0);
-    const removed = [];
-    if (shelved === null) {
-      const old = (await db.all()).filter((t) => !t.pin && t.id !== exceptId).sort((a, b) => a.start - b.start).slice(0, 5);
-      for (const x of old) { healthGone.add(x.source?.health); await db.remove(x.id); removed.push(x.name || t('tracks.names.tour')); }
-    }
-    const n = shelved || removed.length;
-    if (n) {
-      dispatchEvent(new CustomEvent('wmap:storage-full', { detail: { shelved: shelved ?? 0, removed } }));
-      import('../ui/dialogs.js').then(({ toast }) => toast(removed.length
-        ? t('tracks.toast.oldest_removed', { n: removed.length })
-        : t('tracks.toast.shelved', { n: shelved }))).catch(() => {});
-    }
-    return n;
-  } finally { makingRoom = false; }
+  const { shelveOldest } = await import('./folder.js');
+  shelving = true;
+  // null: kein Ordner verbunden
+  const shelved = await shelveOldest(10, exceptId).catch(() => 0).finally(() => { shelving = false; });
+  const removed = [];
+  if (shelved === null) {
+    const old = (await db.all()).filter((t) => !t.pin && t.id !== exceptId).sort((a, b) => a.start - b.start).slice(0, 5);
+    if (!await mayDelete(old)) return 0;
+    for (const x of old) { healthGone.add(x.source?.health); await db.remove(x.id); removed.push(x.name || t('tracks.names.tour')); }
+  }
+  const n = shelved || removed.length;
+  if (n) {
+    dispatchEvent(new CustomEvent('wmap:storage-full', { detail: { shelved: shelved ?? 0, removed } }));
+    import('../ui/dialogs.js').then(({ toast }) => toast(removed.length
+      ? t('tracks.toast.oldest_removed', { n: removed.length })
+      : t('tracks.toast.shelved', { n: shelved }))).catch(() => {});
+  }
+  return n;
 }
 
-/** Speichern; ist der Speicher voll, weicht das Älteste (makeRoom) und es geht noch einmal */
+/** Speichern; ist der Speicher voll, macht makeRoom Platz – für alle, die gerade speichern, einmal – und es geht noch einmal */
 async function save(track) {
   for (let i = 0; ; i += 1) {
     try { return await db.put(track); } catch (err) {
-      if (!isFull(err) || makingRoom || i >= 20 || !(await makeRoom(track.id))) throw err;
+      if (!isFull(err) || shelving || i >= 20) throw err;
+      room ??= makeRoom(track.id).finally(() => { room = null; });
+      if (!await room) throw Object.assign(new Error(t('tracks.error.storage_full')), { name: err.name });
     }
   }
 }
@@ -468,13 +485,18 @@ class Recorder {
     await this.#sync();
     const l = this.#live;
     this.#live = null;
-    local.set(LIVE, null);
     this.#background(false);
     this.onChange?.();
-    if (!l) return null;
-    if (l.kind === 'nav' && !l.keep && !historySetting.get()) return null;
+    // Erst vergessen, wenn sie gespeichert ist
+    const forget = () => { if (!this.#live) local.set(LIVE, null); };
+    if (!l || (l.kind === 'nav' && !l.keep && !historySetting.get())) { forget(); return null; }
     const t = buildTrack(l.points, { ...l, name: name ?? l.name });
-    if (t) await tracks.put(t);
+    try { if (t) await tracks.put(t); } catch (err) {
+      // Nicht gespeichert (Speicher voll): Die Aufzeichnung bleibt angehalten liegen, man kann es noch einmal versuchen
+      if (!this.#live) { this.#live = { ...l, kind: 'rec', name: name ?? l.name, paused: true, pausedAt: l.pausedAt || Date.now() }; this.#save(); this.onChange?.(); }
+      throw err;
+    }
+    forget();
     return t;
   }
 

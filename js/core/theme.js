@@ -4,13 +4,17 @@
  * alle Farben mit light-dark() aus `color-scheme`) und für die Karte
  * (map/map.js färbt den Kartenstil um).
  *
+ * Dazu das gewählte Theme (core/look.js): Es setzt seine Farben für den jeweiligen Modus.
+ *
  *   <html class="dark">       wenn gerade dunkel – für das, was light-dark()
  *                             nicht kann (z. B. MapLibre-Symbole umkehren)
  *   Ereignis „wmap:theme“     { dark } – bei jedem Wechsel, auch wenn das
  *                             System umschaltet oder ein anderer Tab wählt
+ *   Ereignis „wmap:look“      jemand hat ein anderes Theme gewählt; danach „wmap:look-painted“
  */
 // Weblinks in der App über WMap öffnen (jede Seite lädt theme.js)
 import './links.js';
+import { currentLook, paintLook, routeColor, isLookKey } from './look.js';
 
 // Zurück von der OSM-Anmeldung (ohne Popup): auf dieser Seite einlösen
 try { if (localStorage.getItem('wmap.osm.return')) import('../osm/login-return.js'); } catch { /* gesperrt */ }
@@ -20,6 +24,8 @@ const system = matchMedia('(prefers-color-scheme: dark)');
 let last = null;
 /** Autobildschirm: Tag/Nacht bestimmt das Auto (car/car.js) – nicht gespeichert */
 let forced = null;
+/** Theme, das gerade nur ausprobiert wird (pages/plugin-look.js) – undefined: das gewählte */
+let trial;
 
 export const theme = {
   /** 'system' | 'light' | 'dark' */
@@ -33,12 +39,18 @@ export const theme = {
     apply(value);
   },
   get dark() { return last ?? isDark(this.get()); },
+  /** Farbe der Route auf der Karte */
+  get route() { return routeColor(look(), this.dark); },
+  /** Theme nur auf dieser Seite zeigen, ohne es zu wählen; undefined = wieder das gewählte */
+  tryLook(l) { trial = l; apply(); },
   /** Nur für diese Seite hell (false) oder dunkel (true), null = wieder wie gewählt */
   force(dark) {
     forced = dark === null ? null : dark ? 'dark' : 'light';
     apply();
   },
 };
+
+const look = () => (trial === undefined ? currentLook() : trial);
 
 function isDark(choice) {
   return choice === 'dark' || (choice === 'system' && system.matches);
@@ -49,7 +61,9 @@ function apply(choice = forced ?? theme.get()) {
   root.style.colorScheme = choice === 'system' ? '' : choice;
   const dark = isDark(choice);
   root.classList.toggle('dark', dark);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1b1e23' : '#1a73e8');
+  const l = look();
+  paintLook(l, dark);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? l?.dark.bg ?? '#1b1e23' : l?.light.accent ?? '#1a73e8');
   if (dark === last) return;
   const first = last === null;
   last = dark;
@@ -79,7 +93,9 @@ if (window.WMapAndroid?.insets) {
 if (typeof window.WMapAndroid?.shareGet === 'function') import('../data/car-share.js').catch(() => { /* geht auch ohne */ });
 
 system.addEventListener('change', () => apply());
-addEventListener('storage', (e) => { if (e.key === KEY && !forced) apply(); });
+const lookChanged = () => { apply(); dispatchEvent(new Event('wmap:look-painted')); };
+addEventListener('wmap:look', lookChanged);
+addEventListener('storage', (e) => { if (e.key === KEY && !forced) apply(); if (isLookKey(e.key)) lookChanged(); });
 apply();
 
 // App: Kam eine GPX-Datei über „Öffnen mit“, „Teilen“ oder Doppelklick? Dann

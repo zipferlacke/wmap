@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-i18n="embed.page_title">WMap auf deiner Webseite</title>
+    <meta name="description" content="Anfahrt mit Suche und Route als fertige Karte, oder die Karten von WMap für deine eigene MapLibre-Karte.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WMap">
+    <meta property="og:title" content="WMap auf deiner Webseite">
+    <meta property="og:description" content="Anfahrt mit Suche und Route als fertige Karte, oder die Karten von WMap für deine eigene MapLibre-Karte.">
+    <meta property="og:image" content="https://app.wuefl.de/wmap/appdata/preview.png">
+    <link rel="manifest" href="./appdata/manifest.json">
+    <link rel="icon" href="./appdata/logo.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#1a73e8">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/tours.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/plugins.css">
+</head>
+
+<!-- WMap auf fremden Webseiten (js/pages/einbinden.js): fertige Anfahrt als iframe (index.html?einbetten) und embed.js für Entwickler -->
+<body class="dash-page embed-page">
+    <header class="dash-head"><h1 data-i18n="embed.title">WMap auf deiner Webseite</h1></header>
+    <main class="dash plug">
+        <div class="chip-row embed-tabs" role="tablist">
+            <a class="chip" role="tab" href="#anfahrt" aria-selected="true"><span class="msr">directions</span> <span data-i18n="embed.route.tab">Anfahrt</span></a>
+            <a class="chip" role="tab" href="#entwickler" aria-selected="false"><span class="msr">code</span> <span data-i18n="embed.dev.tab">Für Entwickler</span></a>
+        </div>
+
+        <section data-tab="anfahrt">
+            <p data-i18n="embed.route.text">Eine fertige Karte mit Suche und Route zu dir. Such deinen Ort aus und kopiere den Code in deine Webseite.</p>
+            <form class="plugin-form" onsubmit="return false">
+                <label><span data-i18n="embed.route.address">Adresse oder Ort</span><input type="search" id="embed-q" autocomplete="off"></label>
+                <ul class="embed-hits" hidden></ul>
+                <label><span data-i18n="embed.route.name">Name auf der Karte</span><input type="text" id="embed-name" maxlength="80"></label>
+                <label class="plugin-public"><input type="checkbox" id="embed-sat"> <span data-i18n="embed.route.satellite">Mit Satellitenbild beginnen</span></label>
+            </form>
+            <div class="embed-out" hidden>
+                <iframe class="embed-preview" title="Vorschau" data-i18n-title="embed.preview" allow="geolocation"></iframe>
+                <pre class="own-code"></pre>
+                <button type="button" class="button primary" data-copy><span class="msr">content_copy</span> <span data-i18n="embed.copy">Code kopieren</span></button>
+            </div>
+            <p class="muted" data-i18n-html="embed.route.own">Mehrere Punkte auf einer Karte? Leg eine <a href="./karte.html?neu">eigene Karte</a> an und teile sie mit „Auf Webseite einbinden“.</p>
+        </section>
+
+        <section data-tab="entwickler" hidden>
+            <p data-i18n-html="embed.dev.text">Für alle, die selbst mit <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a> bauen: Karte, Satellit, Gebäude und Relief kommen von WMap. Eigene Ebenen und den Zugang dazu regelst du auf deiner Seite.</p>
+            <div class="table-wrap"><table class="embed-opts"><thead><tr><th></th><th data-i18n="embed.dev.on">an</th><th data-i18n="embed.dev.button">Knopf</th></tr></thead><tbody></tbody></table></div>
+            <div class="embed-map" id="embed-map"></div>
+            <pre class="own-code"></pre>
+            <button type="button" class="button primary" data-copy><span class="msr">content_copy</span> <span data-i18n="embed.copy">Code kopieren</span></button>
+            <h3 data-i18n="embed.dev.switch">Selbst umschalten</h3>
+            <p data-i18n-html="embed.dev.switch_text">Im Skript jederzeit: <code>wmap.relief = false</code>. Genauso <code>satellite</code>, <code>buildings</code>, <code>trails</code> und <code>dark</code>.</p>
+            <p class="muted" data-i18n="embed.dev.credits">Die Quellenangaben unten an der Karte müssen zu sehen bleiben. Die Kacheln kommen kostenlos von OpenFreeMap, Mapterhorn und den Vermessungsämtern, ohne Garantie.</p>
+        </section>
+    </main>
+
+    <script src="./js/core/updater.js"></script>
+    <script type="module" src="./js/core/back.js"></script>
+    <script type="module" src="./js/core/sw-link.js"></script>
+    <script type="module" src="./js/core/maplibre.js"></script>
+    <script type="module" src="./js/pages/einbinden.js"></script>
+</body>
+
+</html>

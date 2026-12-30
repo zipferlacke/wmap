@@ -1,6 +1,6 @@
 [package]
 name = "wmap"
-version = "3.3.0"
+version = "3.4.0"
 description = "WMap – 3D-Karte und Navigation als Desktop-App"
 authors = ["Florian Wüllner"]
 license = ""
@@ -33,7 +33,8 @@ tauri-plugin-folder = { path = "plugins/folder" }
 tauri-plugin-browser = { path = "plugins/browser" }
 # Overpass mit Kennung fragen (User-Agent, Referer) – der WebView schickt auf
 # tauri:// keinen Referer, overpass-api.de lehnt dann mit 406 ab
-ureq = "3"
+# ~3.4: fetch.rs nutzt `unversioned` (eigene Namensauflösung), das sich mit jeder Fassung ändern darf
+ureq = "~3.4"
 
 # Rechner: ein Klick auf einen geo:-Link bei offener App startet keine zweite,
 # sondern gibt den Link an das offene Fenster

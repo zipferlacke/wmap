@@ -26,8 +26,6 @@ export const DETAIL = {
   overview: { label: t('offline.areas.detail.overview'), short: t('offline.areas.detail.overview_short'), maxZoom: 11 },
 };
 const TERRAIN_MAX = 13;
-/** Mehr Kacheln lädt ein Gebiet nicht – etwa 1–2 GB */
-export const MAX_TILES = 60000;
 /** Stil, Schriften, Symbole – einmal je Gebiet, grob */
 const ASSET_BYTES = 8e5;
 
@@ -81,50 +79,57 @@ function crosses([ax, ay], [bx, by], x, y) {
   return true;
 }
 
-/**
- * Kacheln [z, x, y] einer Zoomstufe, die die Form berühren.
- * `limit`: vorher abbrechen, wenn es mehr werden (→ null)
- */
-function tilesAt(ring, z, limit = Infinity) {
-  const n = 2 ** z;
-  const r = ring.map((p) => tileXY(p, z));
+/** Umriss in Kachelkoordinaten einer Zoomstufe und die Kacheln, die ihn einrahmen */
+function frame(ring, z) {
+  const n = 2 ** z, r = ring.map((p) => tileXY(p, z));
   const xs = r.map((p) => p[0]), ys = r.map((p) => p[1]);
-  const x0 = Math.max(0, Math.floor(Math.min(...xs))), x1 = Math.min(n - 1, Math.floor(Math.max(...xs)));
-  const y0 = Math.max(0, Math.floor(Math.min(...ys))), y1 = Math.min(n - 1, Math.floor(Math.max(...ys)));
-  if ((x1 - x0 + 1) * (y1 - y0 + 1) > limit * 4) return null;
-  const out = [];
-  for (let x = x0; x <= x1; x += 1) {
-    for (let y = y0; y <= y1; y += 1) {
-      const hit = inside([x + 0.5, y + 0.5], r)
-        || r.some(([px, py]) => px >= x && px <= x + 1 && py >= y && py <= y + 1)
-        || r.some((p, i) => crosses(p, r[(i + 1) % r.length], x, y));
-      if (hit) { out.push([z, x, y]); if (out.length > limit) return null; }
-    }
-  }
-  return out;
+  return { r, x0: Math.max(0, Math.floor(Math.min(...xs))), x1: Math.min(n - 1, Math.floor(Math.max(...xs))),
+    y0: Math.max(0, Math.floor(Math.min(...ys))), y1: Math.min(n - 1, Math.floor(Math.max(...ys))) };
 }
 
-/** Alle Kacheln des Gebiets → { vector: [[z,x,y]], terrain: [[z,x,y]] } oder null, wenn zu groß */
-export function tilesOf({ ring, detail, terrain }) {
-  const vector = [];
-  for (let z = 0; z <= DETAIL[detail].maxZoom; z += 1) {
-    const t = tilesAt(ring, z, MAX_TILES - vector.length);
-    if (!t) return null;
-    vector.push(...t);
+const touches = (r, x, y) => inside([x + 0.5, y + 0.5], r)
+  || r.some(([px, py]) => px >= x && px <= x + 1 && py >= y && py <= y + 1)
+  || r.some((p, i) => crosses(p, r[(i + 1) % r.length], x, y));
+
+/** Kacheln [z, x, y] einer Zoomstufe, die die Form berühren – eine nach der anderen, damit auch riesige Gebiete in den Speicher passen */
+function* tilesAt(ring, z) {
+  const { r, x0, x1, y0, y1 } = frame(ring, z);
+  for (let x = x0; x <= x1; x += 1) for (let y = y0; y <= y1; y += 1) if (touches(r, x, y)) yield [z, x, y];
+}
+
+/** Ab so vielen Kacheln im Rahmen einer Zoomstufe wird ihre Zahl aus der Fläche geschätzt statt gezählt */
+const COUNT_UP_TO = 200000;
+function countAt(ring, z) {
+  const { r, x0, x1, y0, y1 } = frame(ring, z);
+  if ((x1 - x0 + 1) * (y1 - y0 + 1) > COUNT_UP_TO) {
+    let area = 0, edge = 0;
+    r.forEach(([ax, ay], i) => { const [bx, by] = r[(i + 1) % r.length]; area += ax * by - bx * ay; edge += Math.abs(bx - ax) + Math.abs(by - ay); });
+    return Math.round(Math.abs(area) / 2 + edge / 2);
   }
-  const dem = [];
-  // Gelände: 512er-Kacheln, eine Stufe gröber als Vektorkacheln gleicher Fläche
-  if (terrain) for (let z = 0; z <= TERRAIN_MAX; z += 1) dem.push(...(tilesAt(ring, z) ?? []));
-  if (vector.length + dem.length > MAX_TILES) return null;
-  return { vector, terrain: dem };
+  let n = 0;
+  for (const _ of tilesAt(ring, z)) n += 1; // eslint-disable-line no-unused-vars
+  return n;
+}
+
+/** Zoomstufen eines Gebiets → { count, levels: [{ kind: 'vector' | 'terrain', z, n }] }. Gelände: 512er-Kacheln, eine Stufe gröber als Vektorkacheln gleicher Fläche */
+export function tilesOf({ ring, detail, terrain }) {
+  const levels = [];
+  for (let z = 0; z <= DETAIL[detail].maxZoom; z += 1) levels.push({ kind: 'vector', z, n: countAt(ring, z) });
+  if (terrain) for (let z = 0; z <= TERRAIN_MAX; z += 1) levels.push({ kind: 'terrain', z, n: levels[z]?.n ?? countAt(ring, z) });
+  return { count: levels.reduce((sum, l) => sum + l.n, 0), levels };
 }
 
 /* ── Größe schätzen: ein paar Kacheln wirklich laden ──────────────────────── */
 
 const fill = (template, [z, x, y]) => template.replace('{z}', z).replace('{x}', x).replace('{y}', y);
 
-/** Stichprobe: Gleichmäßig verteilte Kacheln einer Liste */
-function sample(list, count) {
+/** Stichprobe: bis zu `count` Kacheln einer Zoomstufe, gleichmäßig über die Form verteilt */
+function sample(ring, z, count) {
+  const { r, x0, x1, y0, y1 } = frame(ring, z), step = Math.max(1, Math.ceil(Math.max(x1 - x0, y1 - y0) / 24));
+  const list = [];
+  for (let x = x0; x <= x1; x += step) for (let y = y0; y <= y1; y += step) if (touches(r, x, y)) list.push([z, x, y]);
+  // Schmale Form, die das grobe Raster verfehlt: die Ecken
+  if (!list.length) list.push(...r.map(([x, y]) => [z, Math.min(x1, Math.floor(x)), Math.min(y1, Math.floor(y))]));
   if (list.length <= count) return list;
   return Array.from({ length: count }, (_, i) => list[Math.floor(((i + 0.5) * list.length) / count)]);
 }
@@ -143,11 +148,10 @@ async function avgBytes(urls, signal) {
 /**
  * Wie groß wird das Gebiet? Lädt eine Stichprobe (landet ohnehin im Cache)
  * und rechnet hoch – in der Stadt sind Kacheln viel größer als auf dem Land.
- * → { tiles, bytes } oder null (zu groß)
+ * → { tiles, bytes }
  */
 export async function estimate(map, area, { signal } = {}) {
-  const t = tilesOf(area);
-  if (!t) return null;
+  const { count, levels } = tilesOf(area);
   const { template } = styleAssets(map);
   let bytes = ASSET_BYTES;
   // Je Zoomstufe den Schnitt der nächsten gemessenen Stufe
@@ -155,16 +159,14 @@ export async function estimate(map, area, { signal } = {}) {
   const probes = [maxZ, maxZ - 2, maxZ - 4].filter((z) => z >= 0);
   const avg = {};
   for (const z of probes) {
-    const at = t.vector.filter((k) => k[0] === z);
-    avg[z] = await avgBytes(sample(at, 6).map((k) => fill(template, k)), signal) ?? 25000;
+    avg[z] = await avgBytes(sample(area.ring, z, 6).map((k) => fill(template, k)), signal) ?? 25000;
   }
-  for (const [z] of t.vector) bytes += avg[probes.reduce((a, b) => (Math.abs(b - z) < Math.abs(a - z) ? b : a))];
-  if (t.terrain.length) {
-    const top = t.terrain.filter((k) => k[0] === TERRAIN_MAX);
-    const dem = await avgBytes(sample(top, 4).map((k) => fill(TERRAIN_TILES, k)), signal) ?? 150000;
-    bytes += t.terrain.length * dem;
+  for (const { kind, z, n } of levels) if (kind === 'vector') bytes += n * avg[probes.reduce((a, b) => (Math.abs(b - z) < Math.abs(a - z) ? b : a))];
+  if (area.terrain) {
+    const dem = await avgBytes(sample(area.ring, TERRAIN_MAX, 4).map((k) => fill(TERRAIN_TILES, k)), signal) ?? 150000;
+    bytes += levels.reduce((sum, l) => sum + (l.kind === 'terrain' ? l.n : 0), 0) * dem;
   }
-  return { tiles: t.vector.length + t.terrain.length, bytes };
+  return { tiles: count, bytes };
 }
 
 /* ── Laden ────────────────────────────────────────────────────────────────── */
@@ -185,13 +187,15 @@ function send(reg, cache, urls) {
 export async function download(map, area, { fresh = false, onProgress, signal } = {}) {
   if (!('serviceWorker' in navigator)) throw new Error(t('offline.areas.error.browser'));
   const reg = await navigator.serviceWorker.ready;
-  const tiles = tilesOf(area);
-  if (!tiles) throw new Error(t('offline.areas.error.too_big'));
   const { template, urls: assets } = styleAssets(map);
   if (!template) throw new Error(t('offline.areas.error.map_not_loaded'));
   const tilejson = map.getStyle().sources?.openmaptiles?.url;
-  const urls = [STYLE_URL, ...(tilejson ? [tilejson] : []), ...assets,
-    ...tiles.vector.map((k) => fill(template, k)), ...tiles.terrain.map((k) => fill(TERRAIN_TILES, k))];
+  const first = [STYLE_URL, ...(tilejson ? [tilejson] : []), ...assets], { count, levels } = tilesOf(area);
+  let tiles = 0;
+  const urls = (function* () {
+    yield* first;
+    for (const { kind, z } of levels) for (const k of tilesAt(area.ring, z)) { tiles += 1; yield fill(kind === 'vector' ? template : TERRAIN_TILES, k); }
+  }());
 
   // Der Browser soll die Karten nicht bei Platzmangel still wegräumen
   navigator.storage?.persist?.().catch(() => {});
@@ -200,13 +204,17 @@ export async function download(map, area, { fresh = false, onProgress, signal } 
   const oldCache = area.cache && area.cache !== cache ? area.cache : area.oldCache ?? null;
   areas.put({ ...area, cache, oldCache, status: 'loading' });
 
-  let bytes = 0, failed = 0;
-  for (let i = 0; i < urls.length; i += BATCH) {
-    if (signal?.aborted) break;
-    const r = await send(reg, cache, urls.slice(i, i + BATCH));
+  let bytes = 0, failed = 0, sent = 0;
+  while (!signal?.aborted) {
+    const batch = [];
+    while (batch.length < BATCH) { const { done, value } = urls.next(); if (done) break; batch.push(value); }
+    if (!batch.length) break;
+    const r = await send(reg, cache, batch);
     bytes += r.bytes;
     failed += r.failed;
-    onProgress?.({ done: Math.min(urls.length, i + BATCH), total: urls.length, bytes });
+    sent += batch.length;
+    // Bei riesigen Gebieten ist die Zahl vorher geschätzt
+    onProgress?.({ done: sent, total: batch.length < BATCH ? sent : Math.max(sent, first.length + count), bytes });
     if (r.full) {
       areas.put({ ...areas.get(area.id), status: 'partial', bytes });
       throw new Error(t('offline.areas.error.storage_full'));
@@ -215,7 +223,7 @@ export async function download(map, area, { fresh = false, onProgress, signal } 
   const done = !signal?.aborted && failed === 0;
   if (done && oldCache) await caches.delete(oldCache).catch(() => {});
   return areas.put({
-    ...areas.get(area.id), cache, oldCache: done ? null : oldCache, bytes, tiles: tiles.vector.length + tiles.terrain.length,
+    ...areas.get(area.id), cache, oldCache: done ? null : oldCache, bytes, tiles,
     status: done ? 'ok' : 'partial', at: done ? Date.now() : areas.get(area.id)?.at ?? 0, failed,
   });
 }

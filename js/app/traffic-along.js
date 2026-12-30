@@ -111,7 +111,7 @@ export async function runAlong(cat) {
     const near = f.points;
     numberHits(near);
     showPois(map, near);
-    renderResultList(list, near.slice(0, 80), cat,
+    renderResultList(list, near, cat,
       (p) => t('route.along.distance', { along: fmtDistance(p.properties.along), offset: fmtDistance(p.properties.offset) }),
       { filter: f, redo: () => { if (state.along === cat) render(points, final); } });
     if (!near.length) {

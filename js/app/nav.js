@@ -273,9 +273,9 @@ $('.navsearch-cats').addEventListener('click', async (e) => {
     // Private und gerade Geschlossene erst auf Wunsch (category.js filterHits)
     const f = filterHits(points.filter((p) => p.properties.along > 0).sort((a, b) => a.properties.along - b.properties.along));
     const ahead = f.points;
-    numberHits(ahead, 60);
+    numberHits(ahead);
     showPois(map, ahead);
-    renderResultList(list, ahead.slice(0, 60), cat, (p) => t('nav.search_along.distance', { along: fmtDistance(p.properties.along), offset: fmtDistance(p.properties.offset) }),
+    renderResultList(list, ahead, cat, (p) => t('nav.search_along.distance', { along: fmtDistance(p.properties.along), offset: fmtDistance(p.properties.offset) }),
       { filter: f, redo: () => { if (!signal.aborted) render(points, final); } });
     if (!ahead.length) {
       list.insertAdjacentHTML('beforeend', `<li class="muted">${final ? t('nav.search_along.none', { category: esc(cat.label) }) : t('nav.search_along.searching', { category: esc(cat.label) })}</li>`);

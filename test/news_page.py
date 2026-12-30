@@ -50,7 +50,7 @@ def rest():
         b.open('news/index.html?lang=xx', .5)
         check(b, 'ohne Version die neueste:', b.js(READ)['h1'] == [f'WMap {LOG[0]}'])
         b.open('news/index.html?v=0.0.1&lang=de', .8)
-        check(b, 'unbekannte Version:', b.js("return document.querySelector('main').innerText").startswith('Gerade nicht zu laden'))
+        check(b, 'unbekannte Version:', b.js("return document.querySelector('main').innerText").startswith('Der ausführliche Text zu dieser Version fehlt auf dem Server'))
 
         # Breites Fenster: links der Inhalt, springt ohne neuen Eintrag im Verlauf; am Handy ist er nicht da
         narrow = b.js("return getComputedStyle(document.querySelector('aside')).display")

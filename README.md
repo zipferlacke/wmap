@@ -21,15 +21,15 @@ gewollt?“) und als Grundlage für Erklärungen in der App.
 3. [Suchen und Orte](#3-suchen-und-orte)
 4. [Route planen](#4-route-planen)
 5. [Navigation](#5-navigation)
-6. [Ebenen: Satellit, Wandern & Rad, Plugins](#6-ebenen-satellit-wandern--rad-plugins)
+6. [Ebenen: Satellit, Wege, Plugins](#6-ebenen-satellit-wege-plugins)
 7. [3D, Gelände und Höhen](#7-3d-gelände-und-höhen)
-8. [Tastatur, Fliegen und Street View](#8-tastatur-fliegen-und-street-view)
+8. [Tastatur und Street View](#8-tastatur-und-street-view)
 9. [Übersicht (Dashboard)](#9-übersicht-dashboard)
 10. [Meine Touren: Geplant, Aufgezeichnet, Bus & Bahn, Orte](#10-meine-touren-geplant-aufgezeichnet-bus--bahn-orte)
 11. [Tour planen](#11-tour-planen)
 12. [Aufzeichnen](#12-aufzeichnen)
 13. [Entdecken](#13-entdecken)
-14. [Plugins und eigene Ebenen](#14-plugins-und-eigene-ebenen)
+14. [Erweiterungen und eigene Ebenen](#14-erweiterungen-und-eigene-ebenen)
 15. [Sicherung & Synchronisation: Ordner, Health Connect](#15-sicherung--synchronisation-ordner-health-connect)
 16. [Teilen, Standort anfragen, Bild in Bild](#16-teilen-standort-anfragen-bild-in-bild)
 17. [Mitmachen bei OpenStreetMap, Meldungen](#17-mitmachen-bei-openstreetmap-meldungen)
@@ -48,21 +48,21 @@ gewollt?“) und als Grundlage für Erklärungen in der App.
 
 | Bildschirm | Wozu | Datei |
 |---|---|---|
-| **Karte** | Start. Suchen, Route, Navigation, Aufzeichnen, Fliegen | `index.html` |
+| **Karte** | Start. Suchen, Route, Navigation, Aufzeichnen | `index.html` |
 | **Übersicht** | Kacheln zu allen Ansichten, Gespeichertes, Dank | `dashboard.html` |
 
 Man startet immer mit der Karte.
 
 - **Seiten mit Karte** (Karte, Meine Touren, Entdecken, Tour planen) haben
   oben rechts das **Menü** (neun Punkte): oben die Schnellwege – Übersicht,
-  Karte, Meine Touren, Tour planen, Entdecken, Plugins, Fliegen –, nach einem
+  Karte, Meine Touren, Tour planen, Entdecken, Erweiterungen –, nach einem
   Strich die Einträge der Seite (auf der Karte z. B. Aufzeichnen, Standort
   teilen/anfragen, Tastatur, Einstellungen). Mitmachen steht nicht
   im Menü, sondern in der Übersicht und im Hinweis nach einer Fahrt.
 - **Seiten ohne Karte** (Übersicht, Plugins, Einstellungen, Sicherung &
   Synchronisation, Offline, GPX öffnen) zeichnen keine Karte, sondern haben
   eine **Navigationsleiste** – am Rechner links, am Handy unten:
-  Karte · Übersicht · Touren · Entdecken · Plugins (`js/ui/appbar.js`).
+  Karte · Übersicht · Touren · Entdecken · Erweiterungen (`js/ui/appbar.js`).
 
 **Kartenseiten mit Panel** (Meine Touren, Entdecken) sind alle gleich gebaut:
 
@@ -129,8 +129,14 @@ zur zuvor besuchten Seite zu gehen.
   `overpass` in `src-tauri/src/lib.rs`, nur die Server aus
   `API.overpass`) mit User-Agent `WMap/<Version> (+https://wuefl.de/wmap)`
   und Referer `https://app.wuefl.de/wmap/`. Eine E-Mail braucht es nicht.
-  Für eine App für alle raten die Regeln langfristig zu einem eigenen
-  Overpass-Server.
+  **Reihenfolge** (`API.overpass`, `serverOrder` in `js/services/overpass.js`): zuerst private.coffee und
+  dresel.systems, je Seitenaufruf gelost, dann VK Maps, zuletzt overpass-api.de – dessen Betreiber (FOSSGIS)
+  erlaubt [10 Anfragen je Minute für alle Nutzer einer App zusammen](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/).
+  dresel.systems hat je Erdteil eine Datenbank, ist auf dem Stand vom Vortag und antwortet außerhalb leer statt mit
+  einem Fehler: `overpass-regions.js` fragt es nur, wo es sicher passt, und nicht für „Mitmachen“ (`fresh`).
+  **Zwischenspeicher** (`bEnd/overpass.php`, `share`): Ampeln, Zugang von Parkplätzen, Details für Street View, Linien und
+  bekannte Wege nach Nummer hebt der WMap-Server einen Tag auf (`bEnd/data/overpass/`, höchstens 300 MB). Fällt er aus,
+  fragt die App selbst. Alles andere hängt am genauen Ausschnitt und geht weiter direkt an die Server.
 - **Kartenbild:** OpenFreeMap „Liberty“ mit deutschen Namen (`name:de` vor
   `name`; bei nicht-lateinischer Schrift steht der deutsche Name vorn und das
   Original darunter). Gebäude haben Farben nach Nutzung; Dächer sind eine eigene
@@ -144,7 +150,7 @@ zur zuvor besuchten Seite zu gehen.
   bleiben. Knöpfe, Popups und Dialoge wechseln mit.
 - **Knöpfe rechts oben** (alle 40 px, eckig mit runden Ecken wie der Menüknopf
   darüber): Zoom +/−, Kompass (Norden oben; zeigt die Neigung),
-  eigener Standort, **Ebenen** (siehe [6](#6-ebenen-satellit-wandern--rad-plugins)),
+  eigener Standort, **Ebenen** (siehe [6](#6-ebenen-satellit-wege-plugins)),
   Gelände an/aus.
 - **Eigener Standort von Anfang an:** Ist der Standort schon freigegeben,
   steht der Punkt gleich auf der Karte – auch in der Routenansicht, wo
@@ -214,8 +220,9 @@ zur zuvor besuchten Seite zu gehen.
   Straßenverwaltungen, kostenlos und ohne Schlüssel – Baden-Württemberg, Schleswig-Holstein, Niedersachsen
   (Bundesstraßen), Mecklenburg-Vorpommern, Hamburg, Berlin, Brandenburg, Sachsen, Sachsen-Anhalt, München, Köln, die Niederlande,
   Flandern, Luxemburg, Frankreich (mautfreie Nationalstraßen), Finnland und Litauen.
-  - **Auf der Karte:** Ebenen-Menü → „Sperrungen & Baustellen“, ab Zoom 10; Geplantes (14 Tage) blass. Antippen zeigt
-    Grund, Zeitraum, Umleitung und Quelle.
+  - **Auf der Karte:** immer, ab Zoom 12, ohne Schalter (`js/app/roads-layer.js`); Geplantes (14 Tage) blass. Antippen zeigt
+    Grund, Zeitraum, Umleitung und Quelle. Nicht bei schlechtem Netz und nicht in eingebetteten Karten; ein Kasten von
+    0,1° je Anfrage, 5 Minuten gemerkt.
   - **Auf der Route** (Auto): steht unter „Verkehrslage“, zusammen mit der Autobahn. „Vollsperrung“ heißt es nur, wenn ein
     Stück der Route auf der gesperrten Strecke liegt, die Richtung stimmt und sie zur Ankunftszeit gilt (Nachtsperrungen);
     **Umfahren** rechnet die Route darum herum. Unsichere Meldungen (`soft`) werden nur gezeigt.
@@ -630,11 +637,11 @@ eigene Standort liegt im unteren Drittel, damit man voraus sieht.
   vorher, wenn man schnell ist; jetzt bei „near“ (Auto 60 m, Rad 30 m, Fuß
   15 m) bzw. 6 s vorher.
 - Nach einem Manöver, wenn das nächste weit ist: „2 Kilometer der Route folgen.“
-- Die Stimme ist wählbar (Einstellungen → Stimme); deutsche Stimmen der großen
+- Text und Stimme sind in der Sprache der App. Die Stimme ist wählbar (Einstellungen → Stimme); Stimmen der großen
   Anbieter werden bevorzugt.
 - **Android-App:** Das WebView kennt keine Web-Sprachausgabe
   (`speechSynthesis`) – dort spricht Android selbst (TextToSpeech über
-  `window.WMapAndroid.speak`, `tools/android/MainActivity.kt`); Musik wird
+  `window.WMapAndroid.speakIn(text, Sprache)`, `tools/android/MainActivity.kt`); Musik wird
   währenddessen leiser. Stimme und Tempo aus den Android-Einstellungen
   („Sprachausgabe“).
 
@@ -666,13 +673,13 @@ index.html?sim=rauschen&from=…&to=…                           wackliges GPS 
 - Simulierte Fahrten werden nicht aufgezeichnet und nicht als Spur gemerkt.
 - In der App gibt es keine Adresszeile – dort am Rechner im Browser testen.
 
-## 6. Ebenen: Satellit, Wandern & Rad, Plugins
+## 6. Ebenen: Satellit, Wege, Plugins
 
 Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 
 - **Grundkarte**
   - **Karte** – das normale Kartenbild.
-  - **Satellit** – weltweit Sentinel-2 cloudless (EOX, 10 m), darüber ab Zoom
+  - **Satellit** – weltweit Mapterhorn (Sentinel-2, 10 m), darüber ab Zoom
     11 die amtlichen Luftbilder (20–40 cm) von **Niedersachsen, NRW, Bayern,
     Hessen, Thüringen, Sachsen, Brandenburg, Berlin, Mecklenburg-Vorpommern,
     Rheinland-Pfalz, Saarland und Baden-Württemberg** (offen, Abruf aus dem
@@ -680,7 +687,8 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
     Dienst). Hessen liefert sein 20-cm-Bild erst ab Zoom 15; darunter
     springen die gröberen Übersichten desselben Dienstes (3,2 m, 50 m) ein.
     Hessen, Rheinland-Pfalz und das Saarland liefern JPEG statt PNG (ein
-    Drittel bis ein Zehntel der Daten). Straßen (etwas zurückgenommen), Flüsse und Namen liegen obenauf.
+    Drittel bis ein Zehntel der Daten). Die übrigen neun holt WMap im
+    Landesinneren als JPEG, an der Grenze als durchsichtiges PNG (`js/map/aerial.js`). Straßen (etwas zurückgenommen), Flüsse und Namen liegen obenauf.
     **Gebäude**: graue, deckende Wände, auf dem Dach das Luftbild – die
     eigene Gebäude-Ebene (map/buildings.js, siehe 3D-Häuser); weiter hinten
     bleiben Dächer grau. Die Häuser stehen sofort, das Bild kommt Kachel für
@@ -688,12 +696,43 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
     Bild auf welches Dach gehört, rechnet die Grafikkarte aus der Lage der Ecke
     – kommt ein neues Bild, bleiben die Häuser stehen (bis 3.0.0 wartete die
     App auf alle 64 Kacheln und baute dann jedes Haus ein zweites Mal).
-- **Wandern & Rad** (Schwerpunkt): große Straßen (Autobahn bis Kreisstraße)
-  treten auf 40 % zurück, die Wanderwege von Waymarked Trails liegen darüber,
-  das Relief wird kräftiger.
-- **Ebenen:** Relief (Schummerung), Wanderwege, Radwege, Mountainbike.
-- **Eigene Ebenen & Plugins:** jede eigene Ebene und jedes geholte Plugin mit
-  Schalter „auf der Karte“. Darunter nur ein Knopf **Verwalten** → Plugin-
+  - **Satellitenbild** (Auswahl unter „Satellit“): „Am schärfsten“ oder ein Jahr von EOX (2016, 2018–2025), dann
+    ohne Luftbilder. **Vorrang hat Mapterhorn**: `js/map/mapterhorn.js` fragt einmal am Tag, in welchen Quadraten es
+    scharfe Bilder gibt, dort je Gegend die genaue Abdeckung, und lässt den Dienst des Landes weg, wo Mapterhorn alles
+    abdeckt. Neue Länder kommen so ohne Update dazu (Stand Dezember 2026: nur die Schweiz). Österreich, Belgien, Tschechien, Spanien,
+    Frankreich, Luxemburg, die Niederlande, Polen, Portugal (Festland) und die USA (ohne Alaska und
+    Hawaii) kommen von ihren Vermessungsämtern (`js/map/aerial.js`), ab Zoom 12 und nur innerhalb grober Umrisse
+    (`aerial-lands.js`); weiße Ränder an der Grenze werden durchsichtig. Dazu Kanada (Ontario, Québec,
+    New Brunswick, Saskatchewan), Australien (New South Wales, Queensland, Tasmanien), Südafrika, Réunion und Mayotte.
+    Antwortet ein Dienst 15 s nicht, pausiert er zwei Minuten. Nicht dabei, weil keine offene Lizenz gefunden: übriges
+    Kanada und Australien, Tasmanien ab 2023, übriges Afrika.
+- **3D-Gebäude** aus: auf der Karte flache Grundrisse, auf dem Luftbild nichts (`setFlat` in map/buildings.js);
+  Street View behält die Häuser.
+- **Umsehen** (Beta) – startet Street View in der Kartenmitte; nur auf der Hauptkarte.
+- Das Menü ist ein Popup neben dem Knopf: Grundkarte, Relief und 3D-Gebäude (Chips) und höchstens fünf weitere Ebenen (was an ist,
+  dann die zuletzt benutzten). Ab der sechsten führt **Alle Ebenen** zur ganzen Liste mit Suche: an, eigene,
+  Erweiterungen. Ebenen, die eine Erweiterung selbst zeichnet, stehen mit darin (`js/extensions/on-map.js`), ein
+  Schalter je Erweiterung.
+- **Ausschnitt herunterladen** (`js/ui/area-export.js`, `js/data/area-export.js`): Dialog mit Vorschau. Der Rahmen hat vier
+  Ecken zum Ziehen oder genauen Eingeben (Grad, UTM, MGRS). Die Vorschau zeichnet derselbe Stil wie das Bild. Heraus kommt
+  eine ZIP mit Bild (JPG, WebP, PNG samt Lagedateien), `hoehen.tif` (GeoTIFF aus Mapterhorn), `lage.json` (Ecken in
+  WGS 84, UTM, MGRS) und `LIZENZ.md`; die Quellen stehen auf Wunsch auch klein unten im Bild.
+  - Bildqualität = Zoomstufe der Kacheln, höchstens 19. Mit Schrift (Karte, Straßen und Namen) höchstens 4096 Punkte je
+    Seite, ohne bis 8192, aus Stücken zu 2048 zusammengesetzt; dazu eine Grenze je Gerät (iPhone 16,7 Millionen Punkte).
+  - „Satellit“ ist dort immer „Am schärfsten“: Die Jahresbilder von EOX dürfen nicht gewerblich genutzt werden. Welche
+    Länder in `LIZENZ.md` stehen, zeigt eine kleine Probe bei jedem Luftbild-Dienst.
+- **Quellenangabe** (`js/core/licenses.js`): Pflicht im Katalog (Copyright und Lizenz) und für Ebenen von Erweiterungen,
+  die nicht aus dem eigenen Ordner kommen. Private Ebenen ohne Angabe oder ohne erkannte Lizenz zeigen beim
+  Herunterladen „Lizenz prüfen“.
+- **Mitgelieferte Ebenen** (`js/data/builtin-layers.js`): Wanderwege, Radwege, Mountainbike, Skipisten & Loipen (alles
+  Waymarked Trails) und Bahnstrecken. Aktiviert werden sie unter „Erweiterungen“, erst dann stehen
+  sie im Ebenen-Menü zum An- und Ausschalten. Was bis 3.3.0 eingeschaltet war, ist aktiviert. Mit Wander-, Rad- oder
+  Mountainbike-Wegen treten große Straßen (Autobahn bis Kreisstraße) auf 40 % zurück, und das Relief wird kräftiger.
+- **Bahnstrecken** (`js/map/rail-lines.js`): hebt die Gleise der Grundkarte hervor, eine Farbe je Art, Tunnel gestrichelt.
+  Aus den ohnehin geladenen Kacheln, ohne weiteren Dienst. OpenRailwayMap hätte Strom, Tempo und Signale, erlaubt aber
+  nur kleine Anwendungen und keine Massenabrufe.
+- **Eigene Ebenen & Plugins:** jede eigene Ebene und jedes geholte Plugin als
+  Knopf. Darunter **Eigene Karte anlegen** und **Verwalten** → Plugin-
   Seite: Plugins holen, eigene Quelle (Kacheln, WMS, GeoJSON – auf Wunsch mit
   Benutzer und Passwort), Deckkraft.
 - **Plugin-Ordner** (`js/data/plugin-folders.js`, Anleitung für Nutzer:
@@ -759,7 +798,7 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
   flach von oben sichtbar sind – kräftig bis Zoom 12, nah heran etwas
   schwächer, aber deutlich (Zoom 16: 0,45, Zoom 17,5: 0,35; `RELIEF` in
   `js/map/map.js`). Bis 2.3.2 fiel es nah heran fast auf null – dort tat der
-  Schalter „Relief“ sichtbar nichts. Im Schwerpunkt „Wandern & Rad“ stärker.
+  Schalter „Relief“ sichtbar nichts. Mit Wander-, Rad- oder Mountainbike-Wegen stärker.
 - **Hausnummern** ab Zoom 17, klein und blass (9–11 px, grau; im Grundstil
   fehlen sie – Ebene `housenumber` aus den Kacheln, `addHouseNumbers` in
   `js/map/map.js`); Straßennamen und Orte gehen vor.
@@ -823,7 +862,7 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 - **Funkloch:** Scheitern Höhenkacheln dreimal, geht das Gelände aus und wird
   nach einer Minute wieder versucht.
 
-## 8. Tastatur, Fliegen und Street View
+## 8. Tastatur und Street View
 
 **Tastatur** (solange kein Eingabefeld den Fokus hat):
 
@@ -839,32 +878,13 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 Das Tempo beginnt **langsam** und wird beim Halten schneller – sanft
 ansteigend bis zum **Sechsfachen nach 2,5 s**.
 
-**Fliegen** (Menü → Fliegen, Übersicht → Fliegen, `?action=fly`):
-
-- Die Karte neigt sich auf mindestens 65° und zoomt auf mindestens 14,5.
-- **Maus und Tasten gleichzeitig** – beides wird in einer Schleife zu einem
-  Bild verrechnet.
-- **Ohne Klick:** Die Bildmitte dreht sich zum Mauszeiger hin – je näher am
-  Rand, desto schneller (bis 70°/s zur Seite, 40°/s nach oben/unten); in der
-  Mitte (12 %) ruht sie.
-- **Nach einem Klick in die Karte** verschwindet der Zeiger (Pointer Lock):
-  Maus nach links/rechts dreht die Blickrichtung, nach oben/unten neigt sie.
-  Der Klick öffnet dabei nichts auf der Karte.
-- **W fliegt genau dorthin:** Schaut man steil nach unten, geht es abwärts
-  (näher heran), schaut man zum Horizont, geradeaus. A/D seitlich,
-  Leertaste/Shift hoch/runter.
-- Ein Hinweis unten zeigt die Tasten; Suchfeld und Knöpfe treten zurück.
-- Q/E drehen, R/F neigen auch im Flug. Das Tempo richtet sich nach der Höhe:
-  weit oben schneller, nah am Boden langsamer.
-- **Esc beendet** das Fliegen (mit gesperrtem Zeiger gibt Esc zuerst die Maus
-  frei – das beendet den Flug ebenfalls).
-
 **Street View** (`js/map/street.js`; dritte Kachel im Ebenen-Menü neben Karte
 und Satellit, Menü → Street View, am Ort „Umsehen“, `?action=street`): als
-Mensch auf der Straße stehen und umhergehen – **nicht in Häuser**: Wer gegen
-ein Haus läuft, bleibt 40 cm davor stehen oder rutscht an der Wand entlang
-(Grundrisse aus dem letzten Bau der Gebäude-Ebene, `inside` in
-`js/map/buildings.js`; Brückenteile und Durchfahrten zählen nicht).
+Mensch auf der Straße stehen, umhergehen und fliegen – **nicht in Häuser**: Wer
+gegen ein Haus läuft oder fliegt, bleibt 60 cm davor stehen oder rutscht an der
+Wand entlang; über dem Dach geht es weiter (Oberkante der gezeichneten Häuser,
+`top` in `js/map/buildings.js`; Brückenteile und Durchfahrten zählen nicht).
+Mauern, Zäune, Hecken und Bäume halten nicht auf.
 
 - Kamera auf **Augenhöhe** (1,7 m über dem Gelände, folgt Hängen weich), Blick
   82°, bis 60° in den Himmel, Blickwinkel 60°. Der **Boden als Modell**
@@ -875,9 +895,15 @@ ein Haus läuft, bleibt 40 cm davor stehen oder rutscht an der Wand entlang
   zweibahnigen Straße) gut halb so breit – sonst deckten sie den Grünstreifen zu. Suche und Knöpfe weg, unten ein Hinweis mit dem Knopf „Karte“.
 - **Rechner:** Ein Klick ins Bild fängt die Maus (Pointer Lock, Punkt in der
   Mitte) – sie dreht den Blick ohne Ziehen, gleichzeitig gehen W/A/S/D
-  (Shift laufen, 1,6 → 6 m/s); Q/E (←/→) drehen, R/F hoch/runter schauen,
+  (1,6 m/s); zweimal W und halten rennt (6 m/s), bis man loslässt. Q/E (←/→)
+  drehen, R/F hoch/runter schauen,
   Mausrad vor/zurück, Doppelklick geht zur Bildmitte. Esc gibt die Maus frei,
   ein zweites Esc beendet.
+- **Fliegen** (nur mit Tastatur): Leertaste hoch, Shift runter, bis 80 m über dem
+  Boden; losgelassen bleibt man auf der Höhe. Vorwärts 15 m/s, mit zweimal W
+  60 m/s, hoch und runter 14 m/s (schnell 28). Der Blick geht in der Luft bis
+  senkrecht nach unten und hebt sich nach dem Landen von selbst. Runter geht es bis zum Boden oder aufs Dach. Ab 12 m Höhe stehen
+  Häuser im Umkreis von 450 m, unter 6 m wieder 250 m.
 - Beschriftungen und Symbole der Karte sind in Street View aus (auch später
   dazukommende wie Ampeln): MapLibre zeichnet sie über alles, auch durch
   Hauswände.
@@ -921,6 +947,7 @@ ein Haus läuft, bleibt 40 cm davor stehen oder rutscht an der Wand entlang
   die Sitzung – so antwortet ein überlasteter Server); nach einem Fehler 60 s
   Ruhe:
   - **Mauern** (`barrier=wall`, Stadtmauer, Stützmauer) mit Höhe aus OSM.
+  - **Zäune** (`barrier=fence`, aus Holz mit Latten) und **Hecken** (`barrier=hedge`).
   - **Dächer auf Pfosten** (`building=roof`, Unterstände) statt Klotz – dort
     kein zweites Häuschen.
   - **Bäume** und Baumreihen (alle 8 m ein Baum); Krone aus `diameter_crown`,
@@ -961,7 +988,7 @@ Zweiter Hauptbildschirm (`dashboard.html`), ohne Karte, mit Navigationsleiste.
   „Offline“, siehe [20](#20-offline-und-datenverbrauch)), Mitmachen,
   **Sicherung & Synchronisation**
   (verbundener Ordner und letzter Abgleich, rot bei einem Fehler),
-  Einstellungen. Tour planen, Aufzeichnen, Fliegen und Erreichbarkeit gibt
+  Einstellungen. Tour planen, Aufzeichnen und Erreichbarkeit gibt
   es in Karte bzw. Touren.
 - **Gespeichert auf diesem Gerät:**
   - Karten für die Navigation: jede vorgeladene Navigation mit Datum, Anzahl
@@ -997,20 +1024,19 @@ Die ersten zwei:
 | Gruppen | Zu Fuß · Rad · Auto | Jahre, jede Tour in der Farbe ihrer Art |
 | Zahlen | Strecke, Anstieg | Strecke, Zeit in Bewegung, Tempo, Puls |
 
-- **Kopfzeile in Aufgezeichnet:** sortieren nach Datum, Länge, Dauer, Tempo
-  oder Name (der Pfeil daneben dreht um) und filtern nach Art, Tag und
-  Zeitraum (letzte 30/90 Tage, letztes Jahr, dieses Jahr), „Alle“ setzt
-  zurück; gemerkt (`wmap.wegeView`). Nach Datum bleiben die Jahre, sonst eine
-  Liste mit der Summe oben. Im Auswahlmodus kreuzt **Alle auswählen**
-  alle sichtbaren an – erst filtern, dann alle vergleichen. Der Hinweis
-  „Aufgezeichnet: …“ und „Auf der Karte: … Ändern“ stehen in einer Zeile ganz
-  oben (mehr Platz für die Touren).
+- **Sortieren und Filtern** (Knopf neben der Suche, `js/pages/wege-filter.js`):
+  nach Datum, Länge, Dauer, Tempo oder Name (dieselbe Wahl noch einmal dreht
+  um), nach Art, Tag und Zeitraum, dazu was auf der Karte liegt. Jede Wahl
+  gilt sofort; gemerkt (`wmap.wegeView`). Was von der Voreinstellung
+  abweicht, steht als Chip zum Wegnehmen über der Liste. Nach Datum ist die
+  Liste nach Jahren und darin nach Monaten geteilt, sonst eine Liste mit der
+  Summe oben. Im Auswahlmodus kreuzt **Alle auswählen** alle sichtbaren an –
+  erst filtern, dann alle vergleichen.
 - **Auswählen per langem Tippen:** lange auf eine Zeile (Maus halten) wählt
   sie aus statt sie zu öffnen – die Liste geht in den Auswahlmodus, weitere
   kreuzt ein kurzer Tipp an; wer beim Halten scrollt, wählt nichts. Die
   Liste springt dabei nicht nach oben – die Zeile bleibt unter dem Finger. Die
-  Leiste („2 gewählt“, Abbrechen) steht unter der Kopfzeile mit Sortieren und
-  Filtern: **Vergleichen** (ab zwei) und **Tag** – gibt allen ausgewählten
+  Leiste („2 gewählt“, Abbrechen) steht unter der Suche: **Vergleichen** (ab zwei) und **Tag** – gibt allen ausgewählten
   einen Tag (vorhandene zum Antippen; Abbrechen setzt keinen). Die Suche
   findet Touren auch über ihre Tags.
 - **Immer aktuell:** Kommen im Hintergrund Touren dazu oder ändern sich
@@ -1034,9 +1060,9 @@ Die ersten zwei:
 - **Tags:** im Weg direkt unter dem Datum (Chips, „+ Tag“) – z. B. „Rennen“,
   „Vorbereitung“; vorhandene werden vorgeschlagen. Sie stehen an der Zeile,
   filtern die Liste und stehen in der GPX-Datei (`<wmap:track tags="…"/>`).
-- **Oben:** nur Tour planen bzw. Aufzeichnen und GPX/FIT importieren (mehrere
+- **Oben:** Suche, Filter und „+“ – darin Tour planen bzw. Aufzeichnen und GPX/FIT importieren (mehrere
   Dateien bzw. solche, die es als Tour schon gibt: mit der Rückfrage aus
-  [15](#mehrere-dateien-eine-frage-für-alle)), darunter die Suche (Name, Ort, Jahr, Monat, Profil, Tag …;
+  [15](#mehrere-dateien-eine-frage-für-alle)). Die Suche (Name, Ort, Jahr, Monat, Profil, Tag …;
   steht ein WMap-Link darin, erscheint „Link öffnen“, Enter öffnet ihn),
   dann je Gruppe eine Tabelle – Jahre bzw. Gruppen als Aufklapp-Zeile mit
   Pfeil. Überfahren einer Zeile hebt die Linie auf der Karte hervor.
@@ -1054,11 +1080,12 @@ Die ersten zwei:
     Monat voll, dann in Monatsschritten bis 0,4 ab zwei Jahren.
   - **Zeile:** Symbol der Art in ihrer Farbe, Name, darunter Datum · Art ·
     Herkunft (ohne Uhrzeit) und kleine Symbole: Gesundheitsdaten (Puls,
-    Frequenz, Leistung), offline verfügbar, liegt im Ordner. Rechts das
-    **Auge der Zeile**: diese eine Tour auf der Karte aus- bzw. einblenden.
+    Frequenz, Leistung), offline verfügbar, liegt im Ordner. ausgeblendet. Rechts
+    **⋮**: auf der Karte aus- bzw. einblenden, umbenennen, teilen,
+    vergleichen, löschen (geplante: umbenennen, teilen, löschen).
   - **Auf der Karte** liegt, was in den eingestellten Zeitraum fällt
     (Einstellungen → Daten: alle · dieses Jahr · letzte 365 · letzte 30
-    Tage). Das **Auge am Jahr** blendet ein Jahr ein oder aus, das Auge an
+    Tage). Das **Auge am Jahr** blendet ein Jahr ein oder aus, ⋮ an
     der Zeile (und „Auf der Karte“ in der Tour) eine einzelne – das geht
     vor; Jahre ohne Sichtbares sind
     zugeklappt, das Auge durchgestrichen. Die Suche zeigt alle Treffer.
@@ -1134,7 +1161,7 @@ Die ersten zwei:
     - **Teilen:** die Aufzeichnung selbst, nicht nur ihr Verlauf – Strecke,
       Zeiten und Tempo, dazu nach Wahl Puls, Frequenz, Leistung (Haken im
       Dialog). Als **Link** (`wege.html#weg=…`, alles gepackt in der Adresse,
-      lange Wege auf 500 Punkte ausgedünnt, `js/data/track-share.js`): wer ihn
+      lange Wege auf 500 Punkte ausgedünnt; der kurze Link trägt alle, `js/data/track-share.js`): wer ihn
       öffnet, sieht die Tour mit Diagrammen und kann sie „Bei mir speichern“.
       Oder als **GPX-Datei** (Teilen-Menü des Geräts, sonst speichern).
     - **Vergleichen:** zurück in die Liste, diese Tour schon angekreuzt.
@@ -1233,7 +1260,8 @@ Die ersten zwei:
   (aus dem Chat) stört nicht (`openLinkText` in `ui/open-link.js`).
 
 - **Übersicht der Tour** (`wege.html?tour=ID`, `selectTour` in `js/pages/wege.js`): Kacheln Strecke, Dauer, Anstieg,
-  Abstieg; Höhendiagramm mit dem **Untergrund** als Streifen (Tooltip: Höhe, Untergrund, Weg, Steigung); Balken für
+  Abstieg; Höhendiagramm (Tooltip: Höhe und der Wert, nach dem
+  die Linie gefärbt ist: Steigung, Höhe, Untergrund oder Wegtyp; `colorAt` in `js/ui/ways.js`); Balken für
   Wegtypen und Untergrund; **Farbe der Linie** nach Steigung, Höhe, Untergrund, Wegtyp oder einfarbig, gemerkt in
   `wmap.planColor` und auch im Planer (`js/ui/ways.js`). Wegtyp und Untergrund kommen aus Valhalla `trace_attributes`
   (`wayInfo`). „Unterwegs als“ ändert hier nur die Dauer und die Vorauswahl beim Starten (`goAs`), nicht die Planung.
@@ -1246,8 +1274,8 @@ Die ersten zwei:
   `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
   einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), ✕ zur Karte; ← führt zur Übersicht der Tour.
-  Auf der Karte oben quer eine Leiste mit fünf Werkzeugen: Rückgängig, Wiederholen, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
-  vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt Zahlen, „Unterwegs als“,
+  Auf der Karte oben quer eine Leiste mit fünf Werkzeugen: Rückgängig, Wiederholen, Hintergrund, Ort suchen, Mehr (Umdrehen, Zurück zum Start, Runde
+  vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt **Farbe der Linie** (Steigung, Höhe, Untergrund, Wegtyp, einfarbig), Zahlen, „Unterwegs als“,
   Höhendiagramm, Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
   mit einem Rundenvorschlag oder mit einem Ort. Ebenen-Knopf wie auf der Hauptkarte; Straßennamen eine Zoomstufe früher.
 
@@ -1255,6 +1283,9 @@ Die ersten zwei:
   Wandern, Spazieren, Rennrad (Asphalt), Tourenrad, Gravel (Schotter),
   Mountainbike, Auto. Nur Touren mit „Auto“ erscheinen in Android Auto
   (siehe [23](#23-android-auto)).
+- **Strecke in der Tour:** Linie, Höhen, Wegtypen und die Abschnitte zwischen den Punkten stehen in der Tour
+  (`tour.route`, `js/data/tour-route.js`, rund 300 Zeichen je Kilometer). Öffnen fragt den Routenserver nicht; der Planer
+  fragt nur nach Abschnitten, deren Punkte sich ändern. Ältere Touren holen das beim ersten Öffnen einmal nach.
 - Unten stehen immer Strecke, Zeit, Anstieg, Höhenprofil und die Anteile von
   Wegtypen und Belägen.
 - **Lange Touren** (Fernwanderung, mehrtägige Radtour) gehen mit wenigen
@@ -1400,11 +1431,13 @@ Im Planer öffnen; eigene lassen sich löschen.
 
 Unten in „Von anderen“: Konto-Zeile (Anmelden/Abmelden).
 
-## 14. Plugins und eigene Ebenen
+## 14. Erweiterungen und eigene Ebenen
 
 `plugins.html` – wie ein App-Store, ohne Karte.
 
-- **Filter:** Alle · Kartenebenen · Erweiterungen · Eigene · Aktiv, dazu eine
+(In der App heißt alles zusammen „Erweiterungen“, im Code und in Adressen weiter `plugins`.)
+
+- **Filter:** Alle · Kartenebenen · Themes · Funktionen · Eigene · Aktiv, dazu eine
   Suche. Jedes Plugin ist eine Kachel mit Symbol, Name, Anbieter, zwei Zeilen
   Beschreibung und „Aktiv“-Marke.
 - **Antippen** zeigt es groß: Beschreibung, Art, Anbieter, Stand der Daten,
@@ -1423,15 +1456,93 @@ Unten in „Von anderen“: Konto-Zeile (Anmelden/Abmelden).
 - **Legende:** im Plugin-Detail und im Info-Dialog aufklappbar – bei der BGR
   das Legendenbild in Originalgröße (scrollbar), bei Macrostrat ein Satz zu
   den Farben der Zeitskala.
-- **Erweiterungen:** JavaScript, das die App verändert – ein ES-Modul unter
-  einer https-Adresse mit `export function activate(wmap)`; `wmap` bietet
-  `map`, `maplibregl`, `onMapReady`, `toast`, `addMenuItem`, `storage`.
-  Aktivieren erst nach dem Hinweis, dass die Erweiterung alles darf, was WMap
-  darf. Sie laufen beim Start der Karte.
-- **Hinzufügen:** GeoJSON-Datei, **ganzer Ordner** (mit Unterordnern; alle
-  `.geojson`/`.json`), Adresse (Kacheln, WMS, GeoJSON – auch mit Benutzer und
-  Passwort), Erweiterung per Adresse, **Plugin anbieten** (privat oder sofort
-  öffentlich; Konto nötig). Die Konto-Zeile steht in Entdecken.
+- **Themes** (`js/core/look.js`, Editor `js/pages/plugin-look.js`): Hauptfarbe, Hintergrund, Felder, Schrift und Route,
+  je für hell und dunkel, dazu Ecken, Abstände, Schriftart. Vier sind dabei, eigene baut man im Editor (die Seite zeigt
+  sie sofort), weitergeben als Link (`plugins.html#theme=…`, alles steckt im Link), Datei (`.wmap-theme.json`) oder im
+  Katalog (`source_type` `theme`).
+  - **Sicher:** Ein Theme ist nur eine Beschreibung. `cleanLook()` lässt Farben `#rrggbb` und bekannte Wörter durch, kein
+    CSS, keine Adressen; der Server prüft Katalog-Themes genauso (`clean_theme`). Reicht der Kontrast nicht, rückt
+    `shownColors()` Schrift und Hauptfarbe nach.
+  - **CSS:** Das Theme setzt `--route`, `--clr-neutral-*` usw. am `<html>` (`core/theme.js`). Rundungen im CSS immer als
+    `calc(… * var(--round))` bzw. `var(--pill)` schreiben, sonst bleiben sie bei „eckig“ rund.
+- **Funktionen** (`js/map/extensions.js`, `js/extensions/`): kleine Programme anderer, die Ebenen zeigen, Menüpunkte
+  anbieten oder in „Meine Touren“ einen eigenen Reiter füllen (auch statt eines vorhandenen), dazu Reiter umordnen,
+  umbenennen, ausblenden. Anleitung für alle, die eine bauen: `plugin-anleitung.html`; Beispiele in `docs/erweiterungen/`.
+  - **Kasten** (`box.js`): je ein iframe `sandbox="allow-scripts"` ohne eigene Herkunft; Regeln (CSP) erlauben nur die
+    Adressen aus der `wmap-plugin.json`. Zusätzlich setzt WMap auf der eigenen Seite `frame-src 'none'` – ohne das könnte
+    sich der Kasten selbst auf eine fremde Adresse schicken. **Darum auf Seiten mit Erweiterungen (Karte, Meine Touren)
+    keine fremden iframes einbauen.** WebRTC und die Brücken der Apps (`WMapAndroid`, `ipc`, `__TAURI…`) nimmt der Anlasser
+    weg, bevor der fremde Code läuft; bleibt etwas davon, startet die Funktion nicht. Kommt in `MainActivity.kt` eine neue
+    Brücke dazu, muss ihr Name mit `WMap` beginnen (oder in `risky()` stehen).
+  - **Rechte** (`rights.js`): `touren` **oder** `internet`, nie beides. Wer Touren sieht, hat kein Internet, darum muss
+    niemand fremden Code prüfen. Vor dem Aktivieren steht da, was sie darf.
+  - **Aufrufe** (`api.js`): alles geprüft, Text nie als HTML. Löschen einer Tour bestätigt der Nutzer in einem Dialog von
+    WMap. Nebenwege sind zu: mit Touren keine fremden Kacheln, keine Kartenbewegung; mit Internet in „Meine Touren“ keine Karte.
+  - **Fassungen** (`manage.js`): WMap führt den gespeicherten Code aus. Einmal am Tag sieht es nach einem neuen; will der mehr
+    dürfen, wartet er auf Zustimmung. Löst Internet die Touren ab, ist alles weg, was sich die Funktion gemerkt hatte.
+  - **Prüfen:** `python3 test/extensions.py` versucht über 40 Auswege. Auf dem Gerät: `docs/erweiterungen/sicherheitstest`
+    per Adresse hinzufügen, aktivieren, „Meine Touren“ › „Test“ öffnen. Nach jedem Umbau an der App-Hülle wiederholen.
+- **Hinzufügen:** ein Knopf (`add()` in `js/pages/plugins.js`) mit Auswahl: eigene Karte, eigenes Theme, Datei (GeoJSON, KML, KMZ,
+  CSV oder Theme, am Inhalt erkannt), Adresse (Kacheln, WMS, Karte oder Funktion, `kindOf` in `js/ui/own-source.js`, auf Wunsch mit
+  Anmeldung), Ordner auf dem Gerät oder aus der Cloud, **im Katalog anbieten** (privat oder öffentlich; Konto nötig).
+
+**Erweiterungen, ohne sie zu veröffentlichen** (`js/data/plugin-folders.js`): aus einem Ordner auf dem Gerät oder aus der Cloud –
+mit Anmeldung oder über den Link zu einem geteilten Nextcloud-Ordner (`sharedFolder`, ohne Konto, nur lesen). Wer denselben Ordner
+verbindet, hat dieselben. Alle drei Stunden sieht WMap nach Änderungen (`refresh`); will eine Funktion dann mehr, ist sie aus, bis
+der Nutzer zustimmt. Liegt der Ordner als `Erweiterungen/` im Abgleich, lässt der ihn in Ruhe.
+
+**Eigene Karten** (`karte.html`, `js/pages/karte.js`, Formate `js/data/own-map.js`): Punkte mit Titel, Beschreibung, Knopf mit
+Link, Symbol und Farbe – gespeichert als eigene Ebene (`styled`). Angelegt über das Ebenen-Menü oder die Seite Erweiterungen.
+
+- **Symbole** (`js/ui/icon-picker.js`): häufige nach Themen mit Suchwörtern in allen Sprachen (`js/data/icon-words.js`), dazu
+  die Suche über die ganze Schrift (`appdata/icons.json`, erzeugt mit `python3 tools/icon-names.py` – nach jedem Wechsel der Schrift).
+- **Teilen** (Dialog in `karte.js`): einmaliger Link, dauerhafter Link (`shareForever`: Adresse prüfen, „NAS schützen“, zugeklappt
+  „Bei WMap ablegen“), auf Webseite einbinden, Datei. Ab der fünften Karte bei WMap oder ab 300 KB fragt WMap, ob sie auch in
+  eine eigene Cloud passt (`park`).
+- **Auf der eigenen Webseite** (`karte-einbetten.js`): Die Punkte stehen als `<script type="application/geo+json" data-wmap="…">`
+  in der Seite, dahinter kommt ein iframe mit der Karte. Die Adresse der Seite geht auch als `?von=…#kennung`: `fetch.js` und
+  `fetch_lib.php` holen nur diese Punkte heraus, der Rest der Seite geht nie durch den Server.
+- **Ohne WMap-Server:** `#k=…` (alles im Link, QR-Code bis rund 100 Punkte) oder `?von=…` (Datei bei GitHub, in einer
+  Cloud oder auf einer Webseite; wird bei jedem Öffnen neu geholt). `&nur=karte` zum Einbetten.
+- **Datei holen** (`js/services/fetch.js`): erst selbst, dann in der App über das Gerät (`fetch_url`, `src-tauri/src/fetch.rs`),
+  sonst über `bEnd/fetch.php`. `fileUrl()` macht aus Freigabelinks (GitHub, Google Drive, Dropbox, Nextcloud) die Datei. Der
+  Server reicht nur Karten und Teile von Erweiterungen durch, nur https, nie Ziele im privaten Netz (jede Weiterleitung wird
+  neu geprüft), höchstens 12 MB und 30 Abrufe je Minute und Besucher. Über das Gerät gehen 30 MB, selbst geladene und vom
+  Gerät geöffnete Dateien haben keine Grenze.
+- **Adresse verschleiern** (`js/data/map-share.js`, `bEnd/api_maps.php`): Ist der Server kein bekannter Anbieter (`PROVIDERS`),
+  könnte er bei jemandem zu Hause stehen – WMap fragt. `#z=…`: Auf dem Server liegt nur die verschlüsselte Adresse, der
+  Schlüssel steht im Link. `fetch.php` entschlüsselt sie für den einen Abruf, reicht die Datei durch und ersetzt darin den
+  Servernamen. **Die Adresse darf nie in einer Antwort stehen, auch nicht in einem Fehler.** Dasselbe im Katalog; Kartenbilder
+  (`overlay`) eines unbekannten Servers gehen nur mit Zustimmung mit (`shareable`).
+- **Bei WMap abgelegt** `#m=…`: verschlüsselte Kopie, 30 Tage, `push` bringt Änderungen nach. Als letzte Möglichkeit gedacht.
+  Voreingestellt verlängert jeder Aufruf (`renew`), auch bei verschleierten Adressen.
+- **Aufräumen:** Tabelle `MapShares` (angelegt, Ablauf, zuletzt geöffnet) und `MapViews` (Aufrufe je Tag, drei Monate, ohne
+  Adresse). Ab 80 % der Grenze (500 MB, einstellbar) wird vorgemerkt, was am längsten niemand geöffnet hat, 30 Tage später ist es
+  weg. Der Ersteller sieht dieselben Zahlen in seiner Karte und kann verlängern.
+- **Übersicht für den Betreiber:** `bEnd/karten.php`: geteilte Karten und Touren mit Art, Anlagedatum, Aufrufen und Größe,
+  löschen, Grenze einstellen. Neue PHP-Dateien, die von außen erreichbar sein sollen, in `bEnd/.htaccess` eintragen.
+- **Private Adressen** in Beschreibung und Knöpfen (`js/data/private-links.js`): Heimnetz, IP-Adressen, Namen wie `myfritz.net`
+  und der Server, auf dem die Karte liegt. Vor dem Teilen zeigt `askLinks` sie als Liste (Punkt, Adresse; antippen ändert ihn,
+  danach geht es dort weiter). Ohne Zustimmung nimmt `shareable` sie aus allem, was hinausgeht, die eigene Karte behält sie.
+- **Von mir geteilt** (`geteilt.html`, `js/pages/geteilt.js`, Kachel in der Übersicht): Karten, Touren, Aufzeichnungen, gemeinsam
+  Geplantes und der eigene Katalog mit Name, Ort, Ablauf, Aufrufen und Platz bei WMap; dort beenden oder verlängern. Kurze Links
+  merkt sich `myShares` (`js/data/short-link.js`) auf dem Gerät samt `owner`, dem Recht auf Zahlen und Löschen. Dieselbe Tour
+  noch einmal geteilt ergibt denselben Link.
+- **Mit mir geteilt** (`js/pages/shared-maps.js`, Erweiterungen › Eigene): Was man öffnet, merkt sich WMap auf dem Gerät. Läuft der
+  Link ab, bleibt die letzte Fassung. Zwei Monate nicht geöffnet: Vorschlag zum Löschen.
+- **Im Abgleich:** eigene Karten als `Karten/<Name>.geojson` (nur geschrieben). Mit Nextcloud legt WMap den Freigabelink selbst an.
+- Prüfen: `python3 test/map_share.py`, `php test/fetch.php`, `cargo test` (Adressen, `fetch.rs`).
+- **Lesen:** GeoJSON (auch simplestyle), KML/KMZ, CSV. **Schreiben:** GeoJSON, KML.
+
+**WMap auf fremden Webseiten** (`einbinden.html`):
+
+- **Anfahrt:** `index.html?ort=lon,lat&name=…&einbetten` (`=sat`: mit Satellit) als iframe – Karte mit Suche und Route, ohne
+  Menüleiste, Erweiterungen, Neuigkeiten und eigene Daten (`EMBED` in `js/app/core.js`, `html.embed` im CSS).
+- **Entwickler:** `embed.js` – `WMap.add(map, { satellite, buildings, relief, trails, dark, buttons })` gibt einer MapLibre-Karte
+  das Aussehen von WMap; `wmap.relief = false` schaltet um. **Gebaut** aus `js/map/map.js`, `satellite.js`, `aerial.js` …: nach
+  Änderungen dort `sh tools/embed/build.sh` (Quelltext und Ersatzteile in `tools/embed/`). Die Jahresbilder von EOX (nicht
+  gewerblich) sind darum nicht dabei.
+- Prüfen: `python3 test/own_map.py`.
 
 **Eigene Ebenen ansehen** (`ebenen.html`, aus dem Plugin-Detail „Auf der Karte
 ansehen“) – GeoJSON auf heller Karte (z. B. aus QGIS).
@@ -1541,6 +1652,7 @@ und ohne Server.
 ├─ Lesezeichen.json                  Zuhause, Arbeit, Lesezeichen mit Listen
 ├─ Gelöscht.json                     auf einem Gerät Gelöschtes (IDs, ein Jahr)
 ├─ Kartenausschnitt.json             wo die Karte zuletzt stand
+├─ Karten/                             eigene Karten als GeoJSON (nur geschrieben)
 ├─ Unbekannte Dateien/                  was keine Tour ist oder sich nicht lesen ließ – 30 Tage
 └─ Inhalt.json                       Verzeichnis: je Datei ID, Art, Fingerabdruck, Stand
 ```
@@ -1652,8 +1764,8 @@ und ohne Server.
   eine Tour nicht mehr an (`QuotaExceededError`), macht WMap Platz und
   speichert noch einmal. Mit Ordner werden die zehn ältesten Touren zur
   Karteikarte (`shelveOldest` – nur, wenn ihre Datei im Ordner denselben
-  Stand hat), gelöscht wird nichts. Ohne Ordner weichen die fünf ältesten
-  – nie etwas als „offline verfügbar“ Markiertes; was aus Health Connect
+  Stand hat), gelöscht wird nichts. Ohne Ordner fragt WMap, ob die fünf ältesten weichen
+  sollen; bei „Behalten“ bleibt eine laufende Aufzeichnung angehalten liegen. Gelöscht wird nie etwas als „offline verfügbar“ Markiertes; was aus Health Connect
   kam, holt der nächste Import nicht wieder. Eine Meldung sagt, was
   geschehen ist.
 - **Von Hand im Ordner:** eine Datei in die Ordnung gelegt → wird
@@ -1814,8 +1926,10 @@ und denselben Regeln wie oben, auch in Firefox und Safari. Je Gerät ist entwede
 - **Nichts geht verloren:** Fehlt beim Auflisten ein Unterordner, bricht der Abgleich ab, statt Dateien für gelöscht zu
   halten. Überschrieben wird nur die Fassung, die aufgelistet wurde; war ein anderes Gerät schneller, läuft der Abgleich
   noch einmal mit dessen Stand. Gelöschtes kommt nach `.wmap/Papierkorb/` und geht nach 30 Tagen.
+- **App:** spricht direkt mit der Cloud (`direct()` in `cloud.js`, `fetch_url`), auch mit einer, die nur im eigenen Netz steht
+  (https mit gültigem Zertifikat). Apps ohne diesen Befehl nehmen den Server.
 - **Server** (`bEnd/webdav.php`): Browser dürfen eine Cloud nicht direkt ansprechen (CORS), darum reicht der WMap-Server
-  die Anfragen durch, auch für die App. Er speichert und protokolliert weder Zugangsdaten noch Dateien. Nur https auf
+  die Anfragen durch. Er speichert und protokolliert weder Zugangsdaten noch Dateien. Nur https auf
   dem normalen Port, keine Ziele im privaten Netz (ein NAS nur mit öffentlicher Adresse), höchstens 30 MB je Datei,
   1500 Anfragen und acht abgelehnte Anmeldungen je Minute und Absender.
 - Das Passwort steht in der Datenbank dieses Geräts, nicht im Export (ZIP) und nicht in `settings.json`.
@@ -2108,8 +2222,21 @@ In der App schickt `js/core/theme.js` beim Start einer Seite zu
   Ereignisse: `osm` (von der App gemeldet, z. B. „frage karte“, „neu hinweis“),
   `konto_neu`, `konto_geloescht`, `tour_neu`, `plugin_neu`, `bewertung`
   (trägt der Server selbst ein). `stats/summary` liefert Summen und Monate.
+  Wer die Luftbilder liefert, zählt die App als `src:aerial:<dienst>`, `srcfail:…` und `srcms:…` (Kacheln, nicht Aufrufe;
+  `mapterhorn` oder das Land wie `de_by`, `fr`).
 - **Veröffentlichen ist sofort öffentlich**, wie bei Komoot. Privat heißt:
   nur für dich, aber auf allen deinen Geräten. Löschen kann jeder nur Eigenes.
+- **Erweiterungen verwalten** (Betreiber): `bEnd/stats.php`, Abschnitt „Erweiterungen“. Sperren (`status = 'blocked'`)
+  nimmt eine aus dem Katalog; für den Ersteller ist sie dann privat und lässt sich nicht wieder veröffentlichen. Löschen
+  entfernt sie ganz. Wer sie schon hinzugefügt hat, behält sie auf dem Gerät.
+- **Prüfwerte aus Adressen** (`day_salt()`, `sender_today()` in `api_stats.php`): Zufallswert des Tages, beides beim ersten Aufruf am
+  nächsten Tag (UTC) gelöscht. Beim Teilen gilt damit höchstens 40 Links je Anschluss und Tag.
+- **Geräte ohne Nutzungsstatistik:** `appdata/messages.php` zählt verschiedene Geräte je Tag (`hit:device`, `count_device()`):
+  Prüfwert aus Adresse und Browserkennung mit Zufallswert des Tages, am nächsten Tag gelöscht. `stats.php` rechnet daraus
+  „Alle Nutzer, geschätzt“ hoch. Muss in der Datenschutzerklärung stehen.
+- **Zugang für Betreiber** (`bEnd/admin.php`, für `stats.php` und `karten.php`): Anmeldung mit OpenStreetMap, erlaubt sind die
+  Nutzernummern unter `'admins' => [123456, 234567]` in `bEnd/keys.php`. Wer noch nicht darin steht, sieht nach der Anmeldung
+  seine Nummer. Gilt 12 Stunden; aus der Liste genommen heißt sofort gesperrt. Ohne `admins` gilt der Schlüssel im Link (`?key=…`).
 - **Konto löschen:** `deleteKonto.html` (auch ohne App erreichbar, für den
   Play Store: `https://app.wuefl.de/wmap/deleteKonto.html`; Knopf in den
   Einstellungen). Nicht angemeldet: erst mit OSM anmelden, dann löschen
@@ -2202,7 +2329,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   `wmap-tiles-v1` (bis 8000 Kacheln, älteste zuerst raus). Geholt werden
   Kacheln mit `cache: 'no-store'`: am HTTP-Cache des Browsers vorbei, sonst
   lagen sie ein zweites Mal auf dem Gerät (Desktop-App: 263 MB zusätzlich).
-- Vor der Navigation werden bis zu 2500 Kacheln entlang der Route geladen –
+- Vor der Navigation werden alle Kacheln entlang der Route geladen –
   jede Navigation in einen eigenen Cache `wmap-nav-<Zeit>`. Nach **10 Tagen**
   wird er gelöscht; reicht der Platz vorher nicht, weicht zuerst die
   **älteste** Navigation. Schon vorhandene Kacheln werden übernommen statt
@@ -2230,14 +2357,37 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
   (Punkte tippen) aufs Gerät laden. Vorher steht die Größe da – geschätzt
   aus einer Stichprobe echter Kacheln, in der Stadt sind sie viel größer als
   auf dem Land. Detail „Alles“ (bis Zoom 14) oder „Übersicht“ (bis 11), auf
-  Wunsch das Gelände bis Zoom 13 für Schummerung und 3D; höchstens 60 000
-  Kacheln je Gebiet. Jedes Gebiet hat einen eigenen Cache
+  Wunsch das Gelände bis Zoom 13 für Schummerung und 3D. Eine Obergrenze gibt es
+  nicht; reicht der freie Speicher nicht, steht es bei der Größe. Jedes Gebiet hat einen eigenen Cache
   `wmap-area-<id>-<Zeit>` und bleibt, bis man es löscht. In der Liste:
   hinzoomen, **Neu laden** (in einen neuen Cache, der alte bleibt bis zum
   Ende nutzbar), **Weiter laden** nach Abbruch, umbenennen, löschen. Die
   Kacheln von OpenFreeMap liegen dort ohne Version im Pfad – OpenFreeMap
   baut die Karte wöchentlich neu, das Gebiet passt trotzdem
   (`sw-app.js`, `js/data/offline-areas.js`).
+- **Gespeichertes zuerst:** Kartenstil und TileJSON kommen aus dem Speicher und werden im Hintergrund erneuert
+  (`savedFirst`). Angesehene Kacheln gelten auch unter den letzten fünf Ständen der Karte weiter (`planetVersions`); bei
+  gutem Netz kommt der heutige Stand fürs nächste Mal nach. Dieselbe Kachel ist nur einmal unterwegs, auch wenn MapLibre
+  sie ab Zoom 15 mehrfach anfragt.
+- **Amtliche Gebäude in Deutschland** (`js/map/official.js`, gezeichnet in `js/map/buildings.js`): ab Zoom 16 und im
+  Umsehen Häuser mit Dachform und Höhe aus basemap.de 3D (LoD2), im Umkreis von 300 m, höchstens zwei Kacheln gleichzeitig.
+  Eine Kachel (1 km im Kartenmaß, in Göttingen gut 600 m) hat in der Stadt 1,5 bis 3 MB: nur bei gutem Netz, ohne Datensparen, mobil nur,
+  wer 3D dort erlaubt hat. Häuser der Karte fallen weg, wo amtlich ein Dach steht; neuere bleiben. Bis alles gebaut ist,
+  stehen die alten. **Lizenz:** Es gilt die Beta-Lizenz (basemap.de, Stand 12/2026): Einbinden in öffentliche Anwendungen
+  „zu Testzwecken“, Speichern nur zur Laufzeit – darum `no-store` und nichts offline. Abschalten: `officialOn` in
+  `js/core/config.js`.
+- **Gezeichnete Fassaden** (nur Umsehen, `facade` im Shader von `buildings.js`): Fenster, Türen und Schaufenster entstehen
+  auf der Grafikkarte aus Fensterachsen und Stockwerken je Wand. Sie sind erfunden, das steht im Bild immer dabei
+  (`street.drawn`).
+- **Boden im Umsehen** (`js/map/street-look.js`): Straßen, Wege und Gehwege sind eigene Ebenen mit fester Breite in Metern
+  (`ROADS`). Eine Breite nach `class` in einer Ebene rechnet MapLibre je Kachel für deren Zoomstufe – auf Augenhöhe wäre die
+  Straße damit vor den Füßen zu breit und hinten zu schmal. Rund um Häuser liegt Pflaster (`sv-apron`).
+- **Höhen der eigenen Häuser** (`unitAt` in `buildings.js`): Meter in Mercator gelten nur für ihre Breite, darum je Haus gerechnet.
+- **Schlechtes Netz** (`js/sw/tile-queue.js`, `js/map/slow-net.js`): Bei gutem Netz lädt alles gleichzeitig. Kommen die
+  Kartenkacheln langsamer als 190 kB/s (gut wieder ab 320), geht es der Reihe nach: eine grobe Kachel (Zoom 12) über den
+  ganzen Ausschnitt, dann die feinen, dann die Höhen, zuletzt das Vorladen einer Strecke. Solange bleibt die Karte flach:
+  keine 3D-Häuser, kein Neigen von selbst; in der Navigation bleibt es, wie es war. Häuser machen nur etwa ein Fünftel
+  einer Kachel aus und lassen sich nicht weglassen – eine Kachel mit Höhen ist dagegen ein Mehrfaches der Karte.
 - Suche, Routing und Overpass gehen nur mit Netz.
 
 ## 21. Was wo gespeichert wird
@@ -2251,7 +2401,7 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
 | Eigene Ebenen, Plugins, Zugangsdaten | IndexedDB / layers | nur „Als Plugin“ |
 | Verbundener Ordner | IndexedDB / kv | nein |
 | Zugang zur Cloud (Adresse, Nutzername, Passwort) | IndexedDB / kv | bei jedem Abgleich über den WMap-Server zur Cloud, dort nicht gespeichert |
-| Aktive Erweiterungen | IndexedDB / kv „extensions“ | nein (der Code kommt vom Anbieter) |
+| Funktionen samt Code, was sie sich merken | IndexedDB / kv „extensions“, „extdata:…“ | nein (der Code kommt vom Anbieter) |
 | Gemerkte Verbindungen, Zuhause/Arbeit, Lesezeichen mit Listen | localStorage `wmap.saved` | nur per Ordner (`Bus & Bahn/`, `Lesezeichen.json`) oder geteilte Liste |
 | Einstellungen (Auswahl) | localStorage `wmap.*` | nur per Ordner (`settings.json`) |
 | Offline-Gebiete | localStorage `wmap.areas`, Kacheln im Cache `wmap-area-…` | nein |
@@ -2278,7 +2428,9 @@ bei `minVersion` bzw. `minAppVersion`, siehe `messages.json` unten.
 | `offline-daten.html` | Seite „Offline“: alles, was ohne Netz auf dem Gerät liegt |
 | `offline.html?neu`, `?gebiet=ID` | Gebiete-Editor: gleich ein neues Gebiet wählen bzw. auf ein Gebiet zoomen |
 | `sync.html`, `import.html` | Sicherung & Synchronisation; GPX öffnen |
-| `plugins.html?f=layer\|extension\|own\|active`, `?id=…` | Plugins |
+| `plugins.html?f=layer\|extension\|own\|active`, `?id=…` | Erweiterungen |
+| `karte.html?neu`, `?id=…`, `#k=…`, `?von=…`, `&nur=karte` | Eigene Karte |
+| `index.html?ort=…&einbetten`, `einbinden.html` | WMap auf fremden Webseiten |
 
 **Shortcuts** (lange aufs App-Symbol – installierte Web-App, Android, Linux):
 Route planen, Aufzeichnen, Meine Touren (`shortcuts` in
@@ -2364,7 +2516,7 @@ Weg zum Ziel. Gilt am Handy und im Auto; nach einem Neustart der App mitten in d
 - **Fahren ohne Route wie in der Navigation:** Pfeil statt Punkt, beim
   Fahren (ab ~7 km/h) auf der Straße (nächste Autostraße aus den
   Kartenkacheln, passend zur Fahrtrichtung), die Karte folgt geneigt; immer sichtbar Tempo,
-  Tempolimit (Valhalla `/locate`, höchstens alle 10 s) und der
+  Tempolimit (aus OpenStreetMap, Felder von 0,05° über Overpass und den Zwischenspeicher, `js/car/speed-limits.js`) und der
   Straßenname (`js/car/drive.js`). Beim Navigieren kommen Tempo und Limit
   von der Navigation.
 - **Orte antippen** auf der Karte (Parkplatz, Laden, Treffer) oder aus der
@@ -2563,9 +2715,11 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   (`screenshot-auto-route*.png`), je Tag und Nacht.
 - **GitHub Actions:** Ein Tag `v*` (von `git-release`) legt das Release an und übernimmt die App-Dateien des letzten
   (`.github/workflows/release.yml`), gebaut wird dabei nichts. Ein Tag `app-v*` (von `git-release --app`,
-  `.github/workflows/build.yml`, wie bei WKeePass) baut Windows (.exe), macOS (.dmg), Linux (RPM,
-  AppImage, je x86_64/aarch64) und Android (AAB + APKs) und ersetzt damit die
-  Dateien im Release der Version – mit festen Dateinamen, auf die wuefl.de/wmap über
+  `.github/workflows/build.yml`) baut Windows (.exe), macOS (.dmg), Linux (RPM,
+  AppImage, je x86_64/aarch64) und Android (AAB + APKs) und veröffentlicht
+  das Release der Version erst danach, wenn alle fertig sind; `release.yml` macht dann nichts. Scheitert ein Teil, bleibt das
+  bisherige Release das neueste, bis er unter „Actions“ neu gelaufen ist. Beides steckt in `.github/release.sh`, gleich in
+  WMap, MusicTrack, WMucon und WKeePass. Die Dateien haben feste Namen, auf die wuefl.de/wmap über
   `releases/latest/download/…` zeigt: `wmap-windows-setup.exe`,
   `wmap-macos.dmg`, `wmap-x86_64.AppImage`, `wmap-aarch64.AppImage`,
   `wmap-x86_64.rpm`, `wmap-aarch64.rpm`, `wmap-android.apk` (dazu `-armv7`,
@@ -2678,7 +2832,8 @@ tools/android-auto.sh id3       # Android Auto am Rechner (Simulator), siehe Abs
   Kurzfassung (`changes`) nach `messages.json` – für den GitHub-Release und ohne Netz. Fassungen bis 3.2.1 können das nicht: 3.1.1 bis
   3.2.1 gibt `appdata/messages.php` dieselben Überschriften als Nachricht mit „Jetzt aktualisieren“, übersprungene Versionen mitgezählt
   (alle Sprachen, CSS zeigt die eingestellte). Bis 3.1.0 kommt der alte Hinweis ohne Neuerungen, sie stehen gleich nach dem Update.
-  Beim Hochladen müssen die `.md` in `news/` mit.
+  Ohne Netz geht die Seite der laufenden Version samt Bildern: Der Service Worker legt sie einmal je Fassung ab (`sw-app.js`
+  `keepNews`). **Beim Hochladen müssen die `.md` in `news/` mit**, sonst meldet die Seite, dass der Text auf dem Server fehlt.
 
   **Neue Version:** oben im `changelog` eintragen (ohne `changes`), dazu den Ordner `news/<Version>/`, dann
   `python3 appdata/version.py` – trägt die Nummer in `js/core/config.js`,

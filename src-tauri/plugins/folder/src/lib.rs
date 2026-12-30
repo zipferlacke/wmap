@@ -2,8 +2,8 @@
 //! die File System Access API von Chrome nicht – darum wählt hier das System
 //! den Ordner, und die App liest und schreibt nur darin.
 //!
-//!   pick                Ordner wählen → { connected, name }
-//!   info                { connected, name }
+//!   pick                Ordner wählen → wie info
+//!   info                { connected, name } und wo er liegt: path (Desktop), doc, authority, app (Android)
 //!   list { all }        Dateien (.gpx, .fit, .json, .geojson, .js – mit `all` jede) bis 5 Ebenen tief → { files: [{ path, modified }] }
 //!   read { path }       → { text }
 //!   write { path, text } legt fehlende Ordner an → { modified }

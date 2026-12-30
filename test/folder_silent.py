@@ -2,7 +2,8 @@
 
 1. Zwei Nachrichten des Service Workers an die Seite gehen verloren: der Abgleich läuft trotzdem durch
 2. Eine Datei bleibt stumm: die andere neue kommt, die Seite nennt die stumme, danach steht nichts mehr auf „Gleiche ab“
-3. Ein Abgleich hängt noch: „Ordner ändern“ zeigt den Ordnerdialog trotzdem gleich
+3. Ein Abgleich hängt noch: „Ordner ändern“ zeigt den Ordnerdialog trotzdem gleich – der neue kommt auf den anderen
+   Platz des Plugins, erst danach wird der alte frei; die Seite nennt, wo der Ordner liegt
 4. Alles stumm: „Trennen“ fragt nach, „Trotzdem weiter“ trennt
 """
 import sys
@@ -14,9 +15,11 @@ from pathlib import Path
 SRC = (Path(__file__).resolve().parent / 'sw_sync.py').read_text(encoding='utf-8')
 PRELOAD = eval(re.search(r'^PRELOAD = (""".*?""")', SRC, re.S | re.M).group(1))
 FILL = eval(re.search(r'^FILL = (""".*?""")', SRC, re.S | re.M).group(1))
-PRELOAD = PRELOAD.replace("    disconnect: () =>", """    pick: () => { log('pick'); localStorage.setItem('test.connected', '1'); return { name: 'Neu' }; },
-    disconnect: () =>""").replace("      log('read ' + path);", """      log('read ' + path);
+PRELOAD = PRELOAD.replace("    disconnect: () => {", """    pick: (a) => { log('pick ' + (a.slot || '-')); localStorage.setItem('test.connected', '1'); localStorage.setItem('test.slot', a.slot ?? ''); return { name: 'Neu', authority: 'com.android.externalstorage.documents', doc: 'primary:Documents/Neu' }; },
+    disconnect: (a) => {
+      if ((a.slot ?? '') !== (localStorage.getItem('test.slot') ?? '')) { log('frei ' + (a.slot || '-')); return {}; }""").replace("      log('read ' + path);", """      log('read ' + path);
       if (localStorage.getItem('test.stumm') && path.includes(localStorage.getItem('test.stumm'))) await new Promise(() => {});""")
+PRELOAD = PRELOAD.replace("name: 'Testordner' }", "name: 'Testordner', authority: 'com.android.externalstorage.documents', doc: 'primary:Documents/Neu' }")
 LOSE = """() => { let n = 0; navigator.serviceWorker?.addEventListener('message', (e) => {
   if (e.data?.type === 'tauri' && localStorage.getItem('test.verloren') && n++ < 2) e.stopImmediatePropagation(); }, true); }"""
 COUNT = "const done = arguments[0]; import('./js/data/tracks.js').then(async (m) => done((await m.tracks.all()).length))"
@@ -66,10 +69,14 @@ with Browser(width=420, height=900) as b:
     start = time.time()
     click(b, 'change')
     b.wait(YES.replace('value=yes', 'value=local'), 5)
-    picked = b.wait("return localStorage.getItem('test.log').includes('pick')", 25)
+    picked = b.wait("return localStorage.getItem('test.log').includes('pick b')", 25)
+    took = time.time() - start
     print('3.', picked, round(time.time() - start, 1), 's')
-    checks['3. Ordnerdialog, obwohl der Abgleich hängt'] = bool(picked)
+    checks['3. Ordnerdialog, obwohl der Abgleich hängt'] = bool(picked) and took < 5
     b.wait(IDLE, 90)
+    log = b.js("return JSON.parse(localStorage.getItem('test.log'))")
+    checks['3. alter Platz erst nach der Auswahl frei'] = 'frei -' in log and log.index('frei -') > log.index('pick b')
+    checks['3. Pfad steht da'] = 'Interner Speicher › Documents › Neu' in b.js("return document.querySelector('main').innerText")
 
     b.js("localStorage.setItem('test.stumm', 'Runde')")
     click(b, 'disconnect', True)

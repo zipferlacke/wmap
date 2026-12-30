@@ -15,14 +15,14 @@
 }
 .transit-badge {
     display: inline-flex; align-items: center; gap: .15rem; flex-shrink: 0;
-    min-width: 3.2rem; padding: .15rem .45rem; border-radius: .45rem;
+    min-width: 3.2rem; padding: .15rem .45rem; border-radius: calc(.45rem * var(--round));
     background: var(--c); color: #fff; font-weight: 700; font-size: var(--fs-200);
     .msr { font-size: 1rem; color: #fff; }
 }
 /* Eine Richtung – antippen zeigt die Linie komplett auf der Karte */
 .transit-dir {
     display: flex; align-items: center; gap: .35rem; width: 100%; min-width: 0;
-    padding: .35rem .55rem; border: 0; border-radius: .6rem; cursor: pointer;
+    padding: .35rem .55rem; border: 0; border-radius: calc(.6rem * var(--round)); cursor: pointer;
     background: var(--surface-2); color: inherit; font: inherit; font-size: var(--fs-200); text-align: left;
     .msr { font-size: 1.05rem; color: var(--c); flex-shrink: 0; }
     .msr.spin { animation: spin 1s linear infinite; }
@@ -55,7 +55,7 @@
 }
 .dep-row {
     display: grid; grid-template-columns: 3.4rem auto minmax(0, 1fr); align-items: center; gap: .1rem .55rem;
-    width: 100%; padding: .4rem .5rem; border: 0; border-radius: .6rem;
+    width: 100%; padding: .4rem .5rem; border: 0; border-radius: calc(.6rem * var(--round));
     background: var(--surface-2); color: inherit; font: inherit; text-align: left; cursor: pointer;
     &:disabled { cursor: default; }
     &:not(:disabled):hover { background: color-mix(in srgb, var(--route) 10%, var(--surface-2)); }
@@ -78,7 +78,7 @@
     display: grid; gap: .5rem;
     &:empty { display: none; }
     .spin { animation: spin 1s linear infinite; vertical-align: middle; }
-    .layer-info { padding: .6rem .75rem; border-radius: .8rem; background: var(--surface-2); }
+    .layer-info { padding: .6rem .75rem; border-radius: calc(.8rem * var(--round)); background: var(--surface-2); }
     .layer-info + .layer-info { margin-top: 0; border-top: 0; }
 }
 
@@ -88,11 +88,11 @@
 /* Linie aus der Suche (js/app/lines.js): Umschalter der Richtung, Halt, Abfahrten */
 .line-dirs {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .25rem;
-    padding: .25rem; border-radius: .9rem; background: var(--surface-2);
+    padding: .25rem; border-radius: calc(.9rem * var(--round)); background: var(--surface-2);
     &.many { grid-template-columns: minmax(0, 1fr); }
     button {
         display: flex; align-items: center; gap: .35rem; min-width: 0; padding: .5rem .6rem;
-        border: 0; border-radius: .7rem; background: none; color: inherit; font: inherit; font-size: var(--fs-200); line-height: 1.2; text-align: left; cursor: pointer;
+        border: 0; border-radius: calc(.7rem * var(--round)); background: none; color: inherit; font: inherit; font-size: var(--fs-200); line-height: 1.2; text-align: left; cursor: pointer;
         .msr { flex-shrink: 0; font-size: 1.1rem; color: var(--c); }
         span:last-child { min-width: 0; overflow-wrap: anywhere; }
         &[aria-pressed="true"] { background: var(--c); color: #fff; font-weight: 600; .msr { color: #fff; } }
@@ -105,7 +105,7 @@
 .line-stop {
     display: flex; align-items: center; gap: .5rem; margin-top: .3rem; font-weight: 600;
     span { flex: none; }
-    select { flex: 1; min-width: 0; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface-2); color: inherit; font: inherit; }
+    select { flex: 1; min-width: 0; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: calc(.7rem * var(--round)); background: var(--surface-2); color: inherit; font: inherit; }
 }
 .dep-row.one-line { grid-template-columns: 3.4rem minmax(0, 1fr); time { align-self: center; } small:empty { display: none; } }
 .dep-day { margin-top: .4rem; color: var(--muted); font-size: var(--fs-200); font-weight: 600; }

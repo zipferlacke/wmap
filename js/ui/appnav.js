@@ -15,7 +15,6 @@ const PAGES = [
   { href: './tour.html', icon: 'add_road', label: t('common.nav.plan_tour'), match: /tour\.html$/ },
   { href: './entdecken.html', icon: 'explore', label: t('common.nav.discover'), match: /entdecken\.html$/ },
   { href: './plugins.html', icon: 'extension', label: t('common.nav.plugins'), match: /plugins\.html$/ },
-  { href: './index.html?action=fly', icon: 'flight', label: t('common.nav.fly'), match: null },
 ];
 
 export function mountAppNav() {

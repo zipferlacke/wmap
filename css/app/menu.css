@@ -28,7 +28,7 @@
     right: 0;
     min-width: 14rem;
     padding: .35rem;
-    border-radius: .9rem;
+    border-radius: calc(.9rem * var(--round));
     background: var(--surface);
     box-shadow: var(--shadow);
     display: grid;
@@ -39,7 +39,7 @@
         gap: .6rem;
         padding: .55rem .7rem;
         border: 0;
-        border-radius: .6rem;
+        border-radius: calc(.6rem * var(--round));
         background: none;
         color: inherit;
         cursor: pointer;

@@ -15,10 +15,11 @@ import { PROFILES } from '../core/config.js';
 import { KINDS, searchTours, toursInBox } from '../services/known-tours.js';
 import { parseXml } from '../core/xml.js';
 import { bbox, distance, esc, fmtDistance, simplifyTo } from '../core/geo.js';
+import { pagedList } from './paged-list.js';
 import { locale, t } from '../core/i18n.js';
 
 const TABS = { tour: 'route', track: 'timeline', find: 'explore', file: 'upload_file' };
-const MAX = 40;
+const PAGE = 40;
 
 /** Kleine Linie als Vorschau */
 function sketch(shape, color) {
@@ -55,18 +56,18 @@ export async function pickTour({ map, kind = 'hike', used = new Set(), self = nu
     ? tours.all().filter((x) => x.shape && `tour:${x.id}` !== self && match(x.name)).map((x) => ({ def: { type: 'tour', id: x.id, name: x.name }, icon: PROFILES[x.profile]?.icon ?? 'route', color: '#1a73e8', shape: x.shape, d: near(x.shape), sub: x.stats?.length ? fmtDistance(x.stats.length) : '' }))
       .sort((a, b) => a.d - b.d)
     : all.filter((x) => x.shape && match(x.name)).sort((a, b) => b.start - a.start).map((x) => ({ def: { type: 'track', id: x.id, name: x.name || t('wege.default_way') }, icon: sportIcon(sportOf(x)), color: colorOf(x), shape: x.shape, d: near(x.shape), sub: `${fmtDistance(x.length)} · ${DAY.format(x.start)}` }))
-  ).slice(0, MAX);
+  );
 
   async function find(signal) {
     const way = (w) => ({ def: { type: 'way', id: w.id, kind, name: w.name }, icon: KINDS[kind].icon, color: '#e8590c', symbol: w.symbol, d: w.dist ?? NaN, sub: [w.network, w.length && fmtDistance(w.length)].filter(Boolean).join(' · ') });
-    const others = (x) => ({ def: { type: 'shape', id: `s${x.id}`, name: x.name, shape: x.shape }, icon: 'groups', color: '#9c36b5', shape: x.shape, d: near(x.shape), sub: [t('entdecken.others.by', { author: x.author }), fmtDistance(x.length)].join(' · ') });
+    const others = (x) => ({ def: { type: 'shape', id: `s${x.id}`, name: x.name, shape: x.shape, server: x.id }, icon: 'groups', color: '#9c36b5', shape: x.shape, d: near(x.shape), sub: [t('entdecken.others.by', { author: x.author }), fmtDistance(x.length)].join(' · ') });
     const b = map.getBounds(), box = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
     const [ways, shared] = await Promise.allSettled([
       q.length >= 3 ? searchTours(q, kind, { center: center(), signal }) : toursInBox(box, kind, { center: center(), signal }).then((r) => [...r.parents, ...r.routes]),
-      import('../services/api.js').then(({ api }) => api(['tours', 'list'], { bbox: box })),
+      import('../services/api.js').then(({ api }) => api(['tours', 'list'], { bbox: box, outline: true })),
     ]);
     if (ways.status === 'rejected' && (shared.status === 'rejected' || !shared.value.length)) throw ways.reason;
-    return [...(ways.value ?? []).map(way), ...(shared.value ?? []).filter((x) => match(x.name)).map(others)].slice(0, MAX);
+    return [...(ways.value ?? []).map(way), ...(shared.value ?? []).filter((x) => match(x.name)).map(others)];
   }
 
   const v = await ask({
@@ -114,7 +115,7 @@ export async function pickTour({ map, kind = 'hike', used = new Set(), self = nu
         else if (!used.has(k)) { if (picked.has(k)) picked.delete(k); else { picked.set(k, def); if (isEdit(k)) edit = null; } }
         sync();
       };
-      const show = (note = '') => { list.innerHTML = rows.map(row).join('') || `<p class="muted">${note || t('tour.pick.empty')}</p>`; };
+      const show = (note = '') => { if (rows.length) pagedList(list, rows, row, PAGE); else list.innerHTML = `<p class="muted">${note || t('tour.pick.empty')}</p>`; };
       const paint = () => {
         ctl?.abort();
         dlg.querySelectorAll('[data-pick-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pickTab === tab)));
@@ -154,7 +155,7 @@ export async function pickTour({ map, kind = 'hike', used = new Set(), self = nu
         for (const f of e.target.files) {
           try {
             const { name, coords } = readGpx(await f.text(), f.name.replace(/\.gpx$/i, ''));
-            const shape = shapeOf(coords.length > 1500 ? simplifyTo(coords, 1500) : coords), def = { type: 'shape', id: `f${Date.now().toString(36)}${files.length}`, name, shape };
+            const shape = shapeOf(coords), def = { type: 'shape', id: `f${Date.now().toString(36)}${files.length}`, name, shape };
             files.push({ def, icon: 'draft', color: '#1098ad', shape, d: near(shape), sub: f.name });
             picked.set(key(def), def);
           } catch (err) { toast(err.message); }
@@ -165,5 +166,12 @@ export async function pickTour({ map, kind = 'hike', used = new Set(), self = nu
     },
   });
   ctl?.abort();
-  return v === 'ok' && (edit || picked.size) ? { items: [...picked.values()], edit } : null;
+  if (v !== 'ok' || (!edit && !picked.size)) return null;
+  // Touren anderer stehen in der Liste nur mit grobem Verlauf: den ganzen jetzt holen
+  const whole = async ({ server, ...def }) => {
+    if (!server) return def;
+    const { api } = await import('../services/api.js');
+    return { ...def, shape: (await api(['tours', 'get'], { id: server }).catch(() => null))?.shape ?? def.shape };
+  };
+  return { items: await Promise.all([...picked.values()].map(whole)), edit: edit && await whole(edit) };
 }

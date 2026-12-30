@@ -21,7 +21,7 @@ PRELOAD = """() => {
   const BAKE = [node(911, 0, { shop: 'bakery', name: 'Immer offen', opening_hours: '24/7' }),
     node(912, 1, { shop: 'bakery', name: 'Nie offen', opening_hours: 'Mo-Su 00:00-00:01' }), node(913, 2, { shop: 'bakery', name: 'Ohne Zeiten' })];
   window.fetch = (url, opts) => {
-    if (!String(url).includes('/interpreter')) return own(url, opts);
+    if (!/\/interpreter|overpass\.php/.test(String(url))) return own(url, opts);
     const q = String(opts?.body ?? '');
     const REWE = [node(921, 0, { shop: 'supermarket', name: 'REWE City', brand: 'REWE' }), node(922, 3, { shop: 'supermarket', name: 'Rewe Markt' })];
     const elements = q.includes('parking') ? PARK : q.includes('bakery') ? BAKE : /name.*Rewe/.test(decodeURIComponent(q.replace(/\+/g, ' '))) ? REWE : [];

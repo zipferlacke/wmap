@@ -10,10 +10,10 @@ rm -rf "$OUT"
 mkdir -p "$OUT/appdata" "$OUT/libs"
 cp ./*.html sw.js sw-app.js "$OUT/"
 cp -r css js news "$OUT/"
-cp -rL libs/wuefl-libs libs/maplibre-gl libs/echarts libs/earcut "$OUT/libs/"
+cp -rL libs/wuefl-libs libs/maplibre-gl libs/echarts libs/earcut libs/qrcode "$OUT/libs/"
 rm -rf "$OUT/libs/wuefl-libs/.git"
-cp appdata/manifest.json appdata/messages.json appdata/logo.svg appdata/logo.png appdata/wmap-*.png "$OUT/appdata/"
-cp -r appdata/icons "$OUT/appdata/"
+cp appdata/manifest.json appdata/messages.json appdata/icons.json appdata/logo.svg appdata/logo.png appdata/wmap-*.png "$OUT/appdata/"
+cp -r appdata/icons appdata/lang "$OUT/appdata/"
 # Start der App: zur Webversion wechseln, wenn sie erreichbar ist (tauri-start.js).
 # Nicht im Debug-Build (Tauri setzt TAURI_ENV_DEBUG): der zeigt die Dateien
 # von hier – so lässt sich Neues auf dem Handy testen, bevor es hochgeladen ist.
@@ -31,4 +31,12 @@ if [ "${TAURI_ENV_DEBUG:-false}" != "true" ]; then
 else
   echo "Debug-Build: bleibt bei den eingepackten Dateien (ohne tauri-start.js)"
 fi
+# Alles, was die Web-App lädt (appdata/sw-files.json), muss dabei sein
+python3 - "$OUT" <<'EOF'
+import json, os, sys
+files = json.load(open('appdata/sw-files.json', encoding='utf-8'))['files']
+gone = [f for f in files if not os.path.exists(os.path.join(sys.argv[1], f.split('?')[0]))]
+if gone:
+    sys.exit('Fehlt in der App: ' + ', '.join(gone[:20]))
+EOF
 echo "$OUT bereit: $(du -sh "$OUT" | cut -f1)"

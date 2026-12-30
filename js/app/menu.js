@@ -158,7 +158,8 @@ async function pdfjs() {
   return lib;
 }
 
-const MAX_PAGES = 30;
+/** So viele Seiten zeichnet WMap sofort, weitere erst, wenn man dorthin blättert */
+const EAGER_PAGES = 30;
 const fallback = (el, file) => { el.innerHTML = `<a class="button" href="${esc(file.url)}" target="_blank" rel="noopener"><span class="msr">open_in_new</span> ${t('menu.open_file')}</a>`; };
 
 const scrollerOf = (el) => { let p = el.parentElement; while (p && !(p.scrollHeight > p.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(p).overflowY))) p = p.parentElement; return p; };
@@ -166,8 +167,15 @@ const ZOOM = 3, MAX_PIXELS = 14e6;
 /** Seiten zeichnen, so breit wie `frame`; Antippen vergrößert die Stelle (scharf nachgezeichnet), noch einmal verkleinert */
 async function drawPages(doc, el, frame) {
   const width = frame.clientWidth || 360, sharp = Math.min(2.5, Math.max(1.5, devicePixelRatio || 1));
-  for (let n = 1; n <= Math.min(doc.numPages, MAX_PAGES); n += 1) {
-    if (!el.isConnected) return;
+  const later = new Map(), watch = doc.numPages > EAGER_PAGES ? new IntersectionObserver((seen) => {
+    for (const { target, isIntersecting } of seen) {
+      const paint = later.get(target);
+      // Weit weg geblättert: Das Bild gibt seinen Speicher wieder frei
+      if (isIntersecting) paint(); else if (target.width) { target.width = 0; target.dataset.drawn = ''; }
+    }
+  }, { rootMargin: '1500px' }) : null;
+  for (let n = 1; n <= doc.numPages; n += 1) {
+    if (!el.isConnected) { watch?.disconnect(); return; }
     const page = await doc.getPage(n);
     const one = page.getViewport({ scale: 1 }), view = page.getViewport({ scale: (width / one.width) * sharp });
     const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(view.width), height: Math.round(view.height) });
@@ -178,7 +186,19 @@ async function drawPages(doc, el, frame) {
     sheet.append(canvas);
     if (n === 1) el.insertAdjacentHTML('beforeend', `<p class="menu-source">${t('menu.zoom')}</p>`);
     el.append(sheet);
-    await page.render({ canvas, viewport: view }).promise;
+    if (n > EAGER_PAGES) {
+      canvas.style.aspectRatio = `${canvas.width} / ${canvas.height}`;
+      const { width: w, height: h } = canvas;
+      canvas.width = 0;
+      later.set(canvas, () => {
+        if (canvas.dataset.drawn) return;
+        canvas.dataset.drawn = '1';
+        canvas.width = w;
+        canvas.height = h;
+        page.render({ canvas, viewport: view }).promise.catch(() => { canvas.dataset.drawn = ''; });
+      });
+      watch.observe(canvas);
+    } else await page.render({ canvas, viewport: view }).promise;
     let sharpened = false;
     canvas.addEventListener('click', async (e) => {
       const box = canvas.getBoundingClientRect(), fx = (e.clientX - box.left) / box.width, fy = (e.clientY - box.top) / box.height;
@@ -208,7 +228,7 @@ async function loadPdf(file, signal) {
   if (!res.ok) throw new Error(String(res.status));
   const doc = await m.getDocument({ data: new Uint8Array(await res.arrayBuffer()), isEvalSupported: false, enableXfa: false }).promise;
   const pages = [];
-  for (let n = 1; n <= Math.min(doc.numPages, MAX_PAGES); n += 1) {
+  for (let n = 1; n <= doc.numPages; n += 1) {
     const page = await doc.getPage(n), view = page.getViewport({ scale: 1 });
     pages.push({ width: view.width, height: view.height, items: textItems(await page.getTextContent(), view) });
   }
@@ -242,6 +262,7 @@ async function showPdf(c, file, signal) {
       try { if (await load()) { c.pages.replaceChildren(); draw(); } } catch { failed(); }
     };
     showList(c, old.list, t(`menu.${old.note}`));
+    offerRest(c, old.list, signal, file);
     return;
   }
   try {
@@ -284,20 +305,36 @@ function keep(file, list, date, note) {
   try { localStorage.setItem(KEEP, JSON.stringify([{ key: keyOf(file), list, date: date ? +date : null, note }, ...rest])); } catch { /* Speicher voll: beim nächsten Mal neu lesen */ }
 }
 
+/** Von einer langen Karte sind erst die vorderen Seiten erkannt: Knopf für alle */
+function offerRest(c, list, signal, file, got = null) {
+  if (!list.unread) return;
+  c.read.insertAdjacentHTML('beforeend', `<div class="menu-ocr"><button type="button" class="button" data-rest><span class="msr">document_scanner</span> ${t('menu.read_rest', { n: list.unread })}</button></div>`);
+  c.read.querySelector('[data-rest]').addEventListener('click', async (e) => {
+    e.currentTarget.disabled = true;
+    try {
+      const { doc, pages } = got ?? await loadPdf(file, signal);
+      await readImage(c, doc, pages, signal, file, true);
+    } catch { if (c.el.isConnected) { showList(c, list, t('menu.recognized')); offerRest(c, list, signal, file, got); } }
+  }, { once: true });
+}
+
 /** Kein lesbarer Text in der PDF: Texterkennung auf dem Gerät, gleich beim Öffnen – bei eingeschaltetem Datensparen erst auf Antippen */
-async function readImage(c, doc, pages, signal, file) {
+async function readImage(c, doc, pages, signal, file, all = false) {
   c.trial = true;
   c.paint();
-  if (navigator.connection?.saveData) {
+  if (navigator.connection?.saveData && !all) {
     c.read.innerHTML = `<div class="menu-ocr"><button type="button" class="button primary" data-read><span class="msr">document_scanner</span> ${t('menu.read')}</button><p class="menu-source">${t('menu.read_hint')}</p></div>`;
     await new Promise((go) => { c.read.querySelector('[data-read]').addEventListener('click', go); });
   }
   c.read.innerHTML = `<div class="menu-ocr"><p class="muted"><span class="msr spin">progress_activity</span> ${t('menu.reading')}</p><progress max="1"></progress><p class="menu-source">${t('menu.reading_hint')}</p></div>`;
   const bar = c.read.querySelector('progress');
   let list = null;
-  try { list = await recognize(doc, pages, { signal, progress: (x) => { bar.value = x; } }); } catch (e) { console.warn('Speisekarte erkennen:', e); }
+  try { list = await recognize(doc, pages, { all, signal, progress: (x) => { bar.value = x; } }); } catch (e) { console.warn('Speisekarte erkennen:', e); }
   if (!c.el.isConnected || signal.aborted) return;
-  if (list) { keep(file, list, c.date, 'recognized'); showList(c, list, t('menu.recognized')); return; }
+  if (list) { keep(file, list, c.date, 'recognized'); showList(c, list, t('menu.recognized')); offerRest(c, list, signal, file, { doc, pages }); return; }
+  // Alle Seiten zu lesen ging nicht: Die schon erkannten vorderen bleiben stehen
+  const before = all ? stored(file) : null;
+  if (before) { showList(c, before.list, t(`menu.${before.note}`)); offerRest(c, before.list, signal, file, { doc, pages }); return; }
   c.trial = false;
   onlyOriginal(c);
 }

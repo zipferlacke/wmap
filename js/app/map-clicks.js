@@ -9,7 +9,7 @@ import { mountSignals } from '../map/signals.js';
 import { MY_PLACES_LAYER, mountMyPlaces } from '../map/my-places.js';
 import { places } from '../data/saved.js';
 import { mountPoiAccess } from '../map/poi-access.js';
-import { mapLayerIds, propertyTable } from '../map/layers.js';
+import { mapLayerIds, propertyTable, styledInfo } from '../map/layers.js';
 import { mountLayerMenu } from '../ui/layer-menu.js';
 import { presetOf, layerInfoAt, layerInfoHtml } from '../map/presets.js';
 import { ask, toast } from '../ui/dialogs.js';
@@ -24,6 +24,7 @@ import { isSet, setWaypoint } from './route-plan.js';
 import { elevation, focusTransitLeg, selectRoute } from './route-results.js';
 import { trafficItems } from './traffic-along.js';
 import { closeAll } from './views.js';
+import { extensionClick } from '../extensions/api.js';
 import { t } from '../core/i18n.js';
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -65,8 +66,8 @@ map.on('contextmenu', (e) => { if (!street.active) showPoint(e.lngLat.toArray())
 
 const CLICKABLE = [MY_PLACES_LAYER, 'traffic-icon', 'roads-icon', 'roads-line', 'poi-nr', 'poi-dot', 'hl-nr', 'hl-dot', 'route-alt', 'hl-fill', ...BASE_POI_LAYERS];
 
-/* Ebenen-Menü: Satellit, Wandern & Rad, Wanderwege, eigene Ebenen und Plugins */
-const layerMenu = mountLayerMenu(map, { toast });
+/* Ebenen-Menü: Satellit, Umsehen, Wanderwege, eigene Ebenen und Plugins */
+const layerMenu = mountLayerMenu(map, { toast, street: true });
 /* Street View (map/street.js): auf Augenhöhe durch die Straßen – aus dem Ebenen-Menü, dem Menü, „Umsehen“ an einem
    Ort (Ereignis 'wmap:street', detail: Punkt) oder ?action=street */
 export const street = streetView(map, {
@@ -80,7 +81,7 @@ export const street = streetView(map, {
   },
 });
 map.wmapStreet = street;
-addEventListener('wmap:street', (e) => { if (fly.active) fly.stop(); street.start(e.detail ?? null); });
+addEventListener('wmap:street', (e) => { street.start(e.detail ?? null); });
 // Ampeln ab Zoom 15 – nur wo eine steht (map/signals.js)
 mountSignals(map);
 // Geneigt: Orte hinter einem Haus nicht durch die Wand zeigen (map/poi-hide.js)
@@ -91,8 +92,6 @@ mountMyPlaces(map);
 mountPoiAccess(map);
 
 map.on('click', (e) => {
-  // Beim Fliegen sperrt ein Klick nur die Maus (map/keys.js) – nichts öffnen
-  if (fly.active) return;
   // Street View mit gefangener Maus: der Klick fängt nur die Maus
   if (street.active && document.pointerLockElement) return;
   // Bus & Bahn: Abschnitt der Verbindung angetippt → hervorheben, Beschreibung zeigen
@@ -102,6 +101,8 @@ map.on('click', (e) => {
       .find((f) => f.properties.leg !== undefined);
     if (leg) { focusTransitLeg(Number(leg.properties.leg)); return; }
   }
+  // Ebene einer Erweiterung getroffen? Dann bekommt sie den Klick
+  if (!nav.active && extensionClick(map, e)) return;
   // Eigene Ebene getroffen? Dann ihre Werte zeigen
   const mainLayers = layerMenu.shown();
   const own = mainLayers.flatMap((l) => mapLayerIds(l.id)).filter((id) => map.getLayer(id));
@@ -109,8 +110,8 @@ map.on('click', (e) => {
   if (ownHit) {
     const l = mainLayers.find((x) => ownHit.layer.id.startsWith(`own-${x.id}-`));
     const p = ownHit.properties;
-    ask({ icon: 'layers', title: String(p.name ?? p.Name ?? p.title ?? l?.name ?? t('layers.object.default_name')), html: `<p class="muted">${t('layers.object.layer', { name: esc(l?.name ?? '') })}</p>${propertyTable(p)}`,
-      buttons: [{ value: 'ok', label: t('common.close'), primary: true }] });
+    ask({ icon: 'layers', title: String(p.name ?? p.Name ?? p.title ?? l?.name ?? t('layers.object.default_name')), html: `<p class="muted">${t('layers.object.layer', { name: esc(l?.name ?? '') })}</p>${l?.styled ? styledInfo(p) : propertyTable(p)}`,
+      buttons: [...(l?.styled ? [{ value: 'open', label: t('own_map.open') }] : []), { value: 'ok', label: t('common.close'), primary: true }] });
     return;
   }
   // In der Navigation: Orte antippen ja, Routen wechseln nein
@@ -176,7 +177,7 @@ map.on('mouseleave', 'route-main', () => {
   elevation.showAt(null);
 });
 
-export const { fly } = keyboardControl(map, {
+keyboardControl(map, {
   onManual: () => nav.pauseFollow(),
   onEscape: () => { if (!nav.active) return false; nav.resumeFollow(); return true; },
 });

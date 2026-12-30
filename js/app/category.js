@@ -8,6 +8,7 @@ import * as overpass from '../services/overpass.js';
 import { accessOf, describePoi, inCategory, openState } from '../ui/poi-info.js';
 import { recent } from '../data/store.js';
 import { toast } from '../ui/dialogs.js';
+import { pagedList } from '../ui/paged-list.js';
 import { nearestOnLine, pointAt, bboxAround, distance, fmtDistance, esc } from '../core/geo.js';
 import { $, afterLayout, extentToBounds, fitTo, map, parseTags, q, sheet, showHl, state, viewBounds, viewPadding } from './core.js';
 import { clearPlace, featureFromPoint, showPlace } from './place.js';
@@ -92,7 +93,7 @@ export async function runCategory(cat, placeText = null, { bounds = null, label 
       ? t('category.found_so_far', { n: points.length, area: area.label })
       : points.length ? `${t('category.found', { n: `${points.length}${all.length >= 400 ? '+' : ''}`, area: area.label })}${hiddenText}`
         : `${t('category.none', { category: cat.label, area: area.label })}${hiddenText}`;
-    renderResultList($('.cat-list', view), points.slice(0, 80), cat, (p) => t('category.distance', { distance: fmtDistance(p.properties.dist) }),
+    renderResultList($('.cat-list', view), points, cat, (p) => t('category.distance', { distance: fmtDistance(p.properties.dist) }),
       { filter: f, redo: () => { if (state.category?.category === cat) show(allShapes, all, final); },
         ...(charging ? { extra: inGermany(ref) ? freeChip() : '', onExtra: () => { chargeFilter.free = !chargeFilter.free; saveFilter(); redo(); } }
           // Neben den Tankstellen gleich die Ladesäulen anbieten
@@ -124,6 +125,8 @@ export async function runCategory(cat, placeText = null, { bounds = null, label 
     await instant;
     if (!current_()) return;
     // Overpass ausgefallen: die Treffer aus den Kacheln bleiben stehen
+    // Ohne Treffer bleibt die Liste leer, die Chips (offen, privat, „Nur freie“) stehen trotzdem da
+    if (!fromTiles.length) show([], [], true);
     // Mit Treffern aus den Kacheln still bleiben – nur fehlende Flächen erwähnen
     $('.cat-sub', view).textContent = !fromTiles.length ? t('category.failed', { error: err.message })
       : `${t('category.found', { n: fromTiles.length, area: area.label })}${cat.kind === 'point' ? '' : ` · ${t('category.no_shapes')}`}`;
@@ -206,10 +209,10 @@ map.on('moveend', (e) => {
 /**
  * Nummer je Treffer in der Reihenfolge der Liste – sie steht am Namen („Parkplatz, (3)“) und am Symbol
  * auf der Karte (map/map.js, Ebenen hl-nr und poi-nr), damit man den Eintrag der Liste auf der Karte
- * wiederfindet. Nur für die Treffer, die die Liste zeigt.
+ * wiederfindet.
  */
-export function numberHits(points, limit = 80) {
-  points.forEach((p, i) => { if (i < limit) p.properties.nr = i + 1; else delete p.properties.nr; });
+export function numberHits(points) {
+  points.forEach((p, i) => { p.properties.nr = i + 1; });
   return points;
 }
 
@@ -268,7 +271,7 @@ function filterChips(f, extra = '') {
  * (mit data-free), `opts.onExtra()` beim Antippen.
  */
 export function renderResultList(ul, points, cat, meta, { filter = null, redo = null, extra = '', onExtra = null } = {}) {
-  ul.innerHTML = (filter && redo ? filterChips(filter, extra) : '') + points.map((p, i) => {
+  pagedList(ul, points, (p, i) => {
     const info = describePoi(parseTags(p.properties.tags), { name: p.properties.name, point: p.geometry.coordinates });
     const c = cat?.byName ? info.category ?? cat : cat ?? info.category;
     // Der Zugang steht schon als Hinweis da – nicht noch einmal als Angabe
@@ -280,7 +283,7 @@ export function renderResultList(ul, points, cat, meta, { filter = null, redo = 
       <span class="sg-text"><strong>${esc(info.name)}${p.properties.nr ? `, (${p.properties.nr})` : ''}</strong>
       <small>${esc([meta(p), p.properties.brief, info.status, info.access.text, ...known].filter(Boolean).join(' · '))}</small></span>
     </button></li>`;
-  }).join('');
+  }, 80, filter && redo ? filterChips(filter, extra) : '');
   ul.onclick = (e) => {
     const hf = e.target.closest('[data-hf]')?.dataset.hf;
     if (hf && redo) { hitFilter[hf] = !hitFilter[hf]; redo(); return; }

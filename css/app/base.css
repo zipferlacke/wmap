@@ -13,7 +13,7 @@
         --fs-input: var(--fs-300);
         --bg-input: var(--clr-neutral-100);
         --bg-input-hover: var(--clr-neutral-200);
-        --br-input: 999px;
+        --br-input: var(--pill);
         --input-height: 2.25rem;
     }
 }
@@ -28,6 +28,10 @@
     --muted: var(--clr-neutral-600);
     --shadow: 0 2px 12px rgb(0 0 0 / .18);
     --gap: .5rem;
+    /* Ecken je nach Theme (js/core/look.js): Rundungen in rem mal --round, Pillen --pill */
+    --round: 1;
+    --pill: 999px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     /* Kartenknöpfe (+, −, Kompass, Standort, Ebenen …) und das Menü */
     --ctrl-size: 40px;
     --ctrl-radius: 12px;
@@ -42,7 +46,7 @@ html, body {
 }
 
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font);
     color: var(--clr-neutral-900);
 }
 

@@ -8,6 +8,7 @@ import { bbox, cumulative, nearestOnLine, fmtDistance, fmtDuration } from '../co
 import { PROFILES } from '../core/config.js';
 import { local } from '../data/store.js';
 import { t } from '../core/i18n.js';
+import { firstLabelLayer } from '../map/map.js';
 
 const KM = { pedestrian: [5, 10, 15, 25], bicycle: [20, 40, 60, 100], auto: [50, 100, 150, 200] };
 const COLORS = ['#e8590c', '#7048e8', '#0c8599'];
@@ -39,8 +40,8 @@ export function setupRounds({ map, box, button, getTour, timeFor, padding, toast
     else if (features.length) {
       map.addSource(SRC, { type: 'geojson', data });
       const layout = { 'line-join': 'round', 'line-cap': 'round' };
-      map.addLayer({ id: `${SRC}-case`, type: 'line', source: SRC, layout, paint: { 'line-color': '#fff', 'line-width': ['case', ['==', ['get', 'on'], 1], 8, 5], 'line-opacity': 0.9 } });
-      map.addLayer({ id: SRC, type: 'line', source: SRC, layout, paint: { 'line-color': ['get', 'color'], 'line-width': ['case', ['==', ['get', 'on'], 1], 5, 3], 'line-opacity': ['case', ['==', ['get', 'on'], 1], 1, 0.55] } });
+      map.addLayer({ id: `${SRC}-case`, type: 'line', source: SRC, layout, paint: { 'line-color': '#fff', 'line-width': ['case', ['==', ['get', 'on'], 1], 8, 5], 'line-opacity': 0.9 } }, firstLabelLayer(map));
+      map.addLayer({ id: SRC, type: 'line', source: SRC, layout, paint: { 'line-color': ['get', 'color'], 'line-width': ['case', ['==', ['get', 'on'], 1], 5, 3], 'line-opacity': ['case', ['==', ['get', 'on'], 1], 1, 0.55] } }, firstLabelLayer(map));
     }
     onChange();
     marker?.remove();

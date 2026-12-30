@@ -6,7 +6,7 @@
  *   POIs und Hervorhebungs-Punkte → Hover-Punkt
  * So bleiben Straßennamen über der Route lesbar, Treffer aber obenauf.
  */
-import { STYLE_URL, TERRAIN_TILES } from '../core/config.js';
+import { STYLE_URL, TERRAIN_TILES, officialOn, OFFICIAL_CREDIT } from '../core/config.js';
 import { local } from '../data/store.js';
 import { ask } from '../ui/dialogs.js';
 import { byId } from '../core/categories.js';
@@ -15,6 +15,7 @@ import { geo, geolocationApi } from '../core/native.js';
 import { smoothGeolocation } from '../core/smooth.js';
 import { enhanceDot } from './location-dot.js';
 import { mountBuildings } from './buildings.js';
+import { mountSlowNet, slowNet } from './slow-net.js';
 import { tiltGestures } from './tilt-gestures.js';
 import { POI_ICON, addPoiIcon } from './poi-icons.js';
 import { t } from '../core/i18n.js';
@@ -23,7 +24,8 @@ import { imperial } from '../core/units.js';
 const EMPTY = { type: 'FeatureCollection', features: [] };
 const fc = (features) => ({ type: 'FeatureCollection', features });
 
-export const ROUTE_COLOR = '#1a73e8';
+/** Farbe der Route, je nach Theme (core/look.js) */
+export const routeColor = () => theme.route;
 /**
  * Ab hier zeigt die Navigation die Fahrbahn mit Spuren statt der Routenlinie.
  * Davor wird übergeblendet: Die Spurlinie ist dort genauso breit wie die
@@ -109,6 +111,7 @@ export function createMap(container, {
   });
 
   retryFailedSources(map);
+  mountSlowNet(map);
   drapeTogether(map);
 
   map.on('style.load', () => {
@@ -120,7 +123,8 @@ export function createMap(container, {
     rememberColors(map);
     paintTheme(map);
   });
-  addEventListener('wmap:theme', () => paintTheme(map));
+  addEventListener('wmap:theme', () => { paintTheme(map); paintRouteColor(map); });
+  addEventListener('wmap:look-painted', () => paintRouteColor(map));
 
   map.addControl(new maplibregl.AttributionControl({
     compact: true,
@@ -128,6 +132,7 @@ export function createMap(container, {
       `${t('map.attribution.search')} <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>`,
       `${t('map.attribution.routing')} <a href="https://valhalla.github.io/valhalla/" target="_blank" rel="noopener">Valhalla</a> (FOSSGIS)`,
       `${t('map.attribution.heights')} <a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a>`,
+      ...(officialOn ? [`${t('map.attribution.buildings')} <a href="https://basemap.de" target="_blank" rel="noopener">${OFFICIAL_CREDIT}</a>`] : []),
       `© 2026 wuefl · <a href="https://wuefl.de/impressum.html">${t('map.attribution.imprint')}</a>`,
     ],
   }), 'bottom-left');
@@ -191,7 +196,7 @@ export function createMap(container, {
     addLayers(map);
     // 3D-Häuser: normal von MapLibre, auf dem Luftbild und in Street View selbst gezeichnet (map/buildings.js)
     if (map.getLayer('building-3d')) {
-      map.wmapBuildings = mountBuildings(map, { darkMode: () => theme.dark });
+      map.wmapBuildings = mountBuildings(map, { darkMode: () => theme.dark, official: officialOn ? { allowed: bigFiles } : null });
       addEventListener('wmap:theme', () => map.wmapBuildings.rebuild());
     }
     // Eigene Beschriftungen (Treffer, Punkte) haben weiße Ränder – im Dunkeln mit
@@ -214,7 +219,7 @@ const TERRAIN_EXAGGERATION = 1.5;
  * Stärke der Schummerung nach Zoom. Bis 2.3.2 fiel sie nah heran fast auf null (0,25 bei Zoom 16, 0,1 bei 17,5) –
  * dort, wo man meistens ist, tat der Schalter „Relief“ dann sichtbar nichts. Jetzt bleibt sie deutlich; die Häuser
  * liegen ohnehin darüber, Häuser als „Hügel“ (Oberflächenmodelle in manchen Städten) verdecken sie also.
- * `RELIEF_FOCUS`: „Wandern & Rad“ (ui/layer-menu.js)
+ * `RELIEF_FOCUS`: mit Wander-, Rad- oder Mountainbike-Wegen (ui/layer-menu.js)
  */
 export const RELIEF = ['interpolate', ['linear'], ['zoom'], 5, 0.6, 12, 0.55, 14.5, 0.5, 16, 0.45, 17.5, 0.35];
 export const RELIEF_FOCUS = ['interpolate', ['linear'], ['zoom'], 5, 0.8, 14, 0.7, 16, 0.6, 17.5, 0.5];
@@ -269,12 +274,19 @@ export function dataSaver() {
 
 const isCellular = () => conn()?.type === 'cellular';
 
+/** Amtliche Gebäude (map/official.js): je Kachel bis 3 MB – nur bei gutem Netz, mobil nur, wer 3D dort erlaubt hat */
+function bigFiles() {
+  if (dataSaver() || slowNet() || !navigator.onLine) return false;
+  if (!isCellular()) return true;
+  try { return sessionStorage.getItem('wmap.3d.cellular') === 'yes'; } catch { return false; }
+}
+
 let asking = null;
 
 /** Einmal je Sitzung im Mobilfunknetz fragen. → Promise<boolean> */
 function allow3d() {
-  // Ohne Netz keine Höhendaten – sie werden nicht offline gespeichert
-  if (dataSaver() || !navigator.onLine) return Promise.resolve(false);
+  // Ohne Netz keine Höhendaten – sie werden nicht offline gespeichert. Bei schlechtem Netz bleibt die Karte flach
+  if (dataSaver() || slowNet() || !navigator.onLine) return Promise.resolve(false);
   if (!isCellular()) return Promise.resolve(true);
   let answer = null;
   try { answer = sessionStorage.getItem('wmap.3d.cellular'); } catch { /* egal */ }
@@ -346,9 +358,11 @@ function autoThreeD(map) {
     terrainOff = true;
     setTimeout(() => { terrainOff = false; }, 60000);           // später noch mal versuchen
   });
-  window.addEventListener('online', async () => {
+  const back = async () => {
     if (map.getPitch() >= 15 && !terrainOff && await allow3d()) terrain(true);
-  });
+  };
+  window.addEventListener('online', back);
+  window.addEventListener('wmap:net', back);
 
   map.on('pitchstart', (e) => { if (e.originalEvent) manualPitch = true; });
   map.on('terrain', () => {
@@ -604,6 +618,22 @@ function addRoofs(map) {
 let shieldPitch = null;
 
 function calmLabels(map) {
+  // Der Stil zeigt Straßennummern erst ab Zoom 8 und unter Zoom 11 nur am Anfang einer Straße (oft außerhalb der
+  // Kachel). Entlang der Straße stehen sie auch weit draußen: Autobahnen ab Zoom 6, Bundesstraßen, sobald die Kacheln
+  // sie haben (Zoom 8). Trägt eine Straße mehrere Nummern („B 27;B 243“), steht die erste auf dem Schild
+  const road = 'highway-shield-non-us';
+  if (map.getLayer(road)) {
+    const ref = ['to-string', ['get', 'ref']];
+    const first = ['slice', ref, 0, ['case', ['in', ';', ref], ['index-of', ';', ref], ['length', ref]]];
+    map.setLayerZoomRange(road, 6, 24);
+    map.setFilter(road, ['all', ['<=', ['length', first], 6],
+      ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+      ['match', ['get', 'network'], ['us-highway', 'us-interstate', 'us-state'], false, true]]);
+    map.setLayoutProperty(road, 'symbol-placement', 'line');
+    map.setLayoutProperty(road, 'text-max-angle', 180);
+    map.setLayoutProperty(road, 'text-field', first);
+    map.setLayoutProperty(road, 'icon-image', ['concat', 'road_', ['length', first]]);
+  }
   // Geneigt stehen am Horizont viele kleine Schilder übereinander – dann nur
   // Autobahnen und Bundesstraßen (A, B, E) beschildern
   const shields = map.getStyle().layers.filter((l) => l.type === 'symbol' && /shield/.test(l.id));
@@ -625,9 +655,10 @@ function calmLabels(map) {
     // Geneigt setzt jede Kachel ihr eigenes Schild – mit Abstand drumherum
     // verdrängen sich die dicht aufeinanderfolgenden gegenseitig
     if (/shield/.test(layer.id)) {
-      map.setLayoutProperty(layer.id, 'symbol-spacing', 1200);
-      map.setLayoutProperty(layer.id, 'icon-padding', 60);
-      map.setLayoutProperty(layer.id, 'text-padding', 60);
+      // Weiter draußen sind die Straßenstücke in den Kacheln kurz und liegen dicht: kleiner Abstand
+      map.setLayoutProperty(layer.id, 'symbol-spacing', ['step', ['zoom'], 60, 12, 300, 13, 1200]);
+      map.setLayoutProperty(layer.id, 'icon-padding', ['step', ['zoom'], 3, 13, 60]);
+      map.setLayoutProperty(layer.id, 'text-padding', ['step', ['zoom'], 3, 13, 60]);
     } else if (/^highway-name/.test(layer.id)) {
       map.setLayoutProperty(layer.id, 'symbol-spacing', 700);
       map.setLayoutProperty(layer.id, 'text-padding', 40);
@@ -688,6 +719,13 @@ function colorRole(l) {
 
 /** Welche Karten gerade dunkel gezeichnet sind – hell ab Start braucht nichts */
 const painted = new WeakMap();
+
+function paintRouteColor(map) {
+  const color = routeColor();
+  for (const [id, prop, value] of [['route-alt', 'line-color', color], ['route-main', 'line-color', ['coalesce', ['get', 'color'], color]], ['nav-road-track', 'line-color', color]]) {
+    if (map.getLayer(id)) map.setPaintProperty(id, prop, value);
+  }
+}
 
 function paintTheme(map) {
   const dark = theme.dark;
@@ -838,8 +876,15 @@ function drapeTogether(map) {
   map.on('style.load', () => { moved = []; });
 }
 
-function firstLabelLayer(map) {
+/** Erste Beschriftung: Farbige Linien und Flächen kommen davor, damit Namen und Straßennummern lesbar bleiben */
+export function firstLabelLayer(map) {
   return map.getStyle().layers.find((l) => l.type === 'symbol' && /label|name/.test(l.id))?.id;
+}
+
+/** Unter die Route und die Treffer der App; gibt es sie (noch) nicht, unter die Häuser bzw. die Beschriftung */
+export function underRoute(map) {
+  return map.getStyle().layers.find((l) => /^(route|hl-|highlight|reach|traffic|poi-dot)/.test(l.id))?.id
+    ?? (map.getLayer('building-3d') ? 'building-3d' : firstLabelLayer(map));
 }
 
 function addLayers(map) {
@@ -897,7 +942,7 @@ function addLayers(map) {
     layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: {
       // Alternativen deutlich sichtbar – blass und schmal waren sie auf dem Autobildschirm kaum zu treffen
-      'line-color': ROUTE_COLOR, 'line-opacity': 0.62,
+      'line-color': routeColor(), 'line-opacity': 0.62,
       'line-width': ['interpolate', ['linear'], ['zoom'], 6, 5.5, 14, 10],
     },
   }, under);
@@ -916,7 +961,7 @@ function addLayers(map) {
     layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: {
       // Bus & Bahn: jede Fahrt in der Farbe ihrer Linie
-      'line-color': ['coalesce', ['get', 'color'], ROUTE_COLOR], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6.5, 14, 11],
+      'line-color': ['coalesce', ['get', 'color'], routeColor()], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6.5, 14, 11],
       'line-opacity': hideCovered,
     },
   }, under);
@@ -936,7 +981,7 @@ function addLayers(map) {
     filter: ['all', ['==', ['geometry-type'], 'Point'], ['boolean', ['get', 'stopDot'], false]],
     paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3.5, 14, 6.5],
-      'circle-color': '#ffffff', 'circle-stroke-color': ['coalesce', ['get', 'color'], ROUTE_COLOR],
+      'circle-color': '#ffffff', 'circle-stroke-color': ['coalesce', ['get', 'color'], routeColor()],
       'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 2, 14, 3.5],
       'circle-opacity': legOp, 'circle-stroke-opacity': legOp,
     },
@@ -973,7 +1018,7 @@ function addLayers(map) {
     paint: { 'fill-color': '#7b8089', 'fill-opacity': fade(Z - 0.1, Z + 0.4) },
   }, under);
   // So breit wie die Routenlinie (8 px), nah dran so breit wie die Spur
-  roadLine('nav-road-track', 'track', { 'line-color': ROUTE_COLOR, 'line-width': meters('m', 8), 'line-opacity': fade(Z - 0.3, Z) });
+  roadLine('nav-road-track', 'track', { 'line-color': routeColor(), 'line-width': meters('m', 8), 'line-opacity': fade(Z - 0.3, Z) });
   roadLine('nav-road-edge', 'edge', { 'line-color': '#ffffff', 'line-width': meters('m', 0.6), 'line-opacity': fade(Z + 0.2, Z + 0.6, 0.9) });
   roadLine('nav-road-mid', 'mid', { 'line-color': '#ffffff', 'line-width': meters('m', 0.6), 'line-opacity': fade(Z + 0.2, Z + 0.6) });
   roadLine('nav-road-sep', 'sep', { 'line-color': '#ffffff', 'line-width': meters('m', 0.6), 'line-opacity': fade(Z + 0.2, Z + 0.6, 0.9), 'line-dasharray': [4, 5] });
@@ -1023,7 +1068,7 @@ function addLayers(map) {
     },
   });
 
-  /* Verkehrslage: Baustellen-/Sperrstrecken gestrichelt, Symbole obenauf */
+  /* Verkehrslage: Baustellen-/Sperrstrecken gestrichelt über der Route, aber unter der Beschriftung; Symbole obenauf */
   map.addLayer({
     id: 'traffic-line', type: 'line', source: 'traffic',
     filter: ['==', ['geometry-type'], 'LineString'],
@@ -1032,7 +1077,7 @@ function addLayers(map) {
       'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 7],
       'line-dasharray': [1.2, 1],
     },
-  });
+  }, under);
   map.addLayer({
     id: 'traffic-icon', type: 'symbol', source: 'traffic',
     filter: ['==', ['geometry-type'], 'Point'],
@@ -1195,11 +1240,13 @@ function addCategoryIcon(map, id) {
   if (id.startsWith('hit-') && addHitIcon(map, id)) return;
   // Symbole, die dem Grundstil fehlen (swimming_pool, atm, gate …): leer
   // eintragen – gezeichnet wurde dort ohnehin nichts, nur jedes Mal gewarnt
-  if (!id.startsWith('cat-')) { map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) }); return; }
+  // Eigene Karten: own:<Symbol>:<Farbe>
+  const mine = id.match(/^own:([a-z0-9_]+):(#[0-9a-f]{6})$/);
+  if (!mine && !id.startsWith('cat-')) { map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) }); return; }
   const traffic = EXTRA_ICONS[id.slice(4)];
   const cat = byId(id.slice(4));
-  const color = traffic?.[1] ?? cat?.color ?? '#e8590c';
-  const glyph = traffic?.[0] ?? cat?.icon ?? 'location_on';
+  const color = mine?.[2] ?? traffic?.[1] ?? cat?.color ?? '#e8590c';
+  const glyph = mine?.[1] ?? traffic?.[0] ?? cat?.icon ?? 'location_on';
   const r = 2;                                    // für scharfe Darstellung
   const W = 30 * r, H = 38 * r;
   const c = Object.assign(document.createElement('canvas'), { width: W, height: H });
@@ -1418,3 +1465,6 @@ function guardGeolocate(map, geolocate) {
       .then((yes) => { if (yes) { ok = true; geolocate.trigger(); dispatchEvent(new Event('wmap:locate')); } });
   }, true);
 }
+
+/* Für die Karte auf fremden Webseiten (tools/embed/embed-src.js): dasselbe Aussehen ohne den Rest von WMap */
+export { fixStyle, germanLabels, calmLabels, colorBuildings, addHouseNumbers, rememberColors, paintTheme, DEM_SOURCE, HILLSHADE };

@@ -34,7 +34,8 @@ const M_LAT = 111320;
 /** Grundrisse der 3D-Häuser im Blick: [{ ring: [[x, y] …] in m um o, h }] und ein Raster darüber */
 export function houseIndex(map, o) {
   const layer = map.getLayer(HOUSES);
-  if (!layer || map.getLayoutProperty(HOUSES, 'visibility') === 'none') return null;
+  // Häuser aus, Luftbild oder Umsehen: nichts verdeckt
+  if (!layer || map.wmapBuildings?.onMap() === false) return null;
   const kx = M_LAT * Math.cos((o[1] * Math.PI) / 180);
   const xy = ([lon, lat]) => [(lon - o[0]) * kx, (lat - o[1]) * M_LAT];
   const houses = [], grid = new Map();
@@ -200,13 +201,15 @@ export function mountSignals(map, { before = () => undefined } = {}) {
     if (!missing.length) return;
     // Ein Rechteck um alle fehlenden Felder – eine Abfrage statt vieler
     const mx = missing.map((m) => m[0]), my = missing.map((m) => m[1]);
-    const [ax, ay, bx, by] = [Math.min(...mx), Math.min(...my), Math.max(...mx) + 1, Math.max(...my) + 1];
+    // Auf 0,05° gerundet: So stellen viele dieselbe Abfrage, und der WMap-Server hat die Antwort schon (bEnd/overpass.php)
+    const [ax, ay] = [Math.floor(Math.min(...mx) / 5) * 5, Math.floor(Math.min(...my) / 5) * 5];
+    const [bx, by] = [Math.ceil((Math.max(...mx) + 1) / 5) * 5, Math.ceil((Math.max(...my) + 1) / 5) * 5];
     const f = (n) => (n * CELL).toFixed(2);
     // Nie abbrechen: Overpass zählt auch abgebrochene Abfragen gegen das
     // Kontingent – wer bei jedem Verschieben neu fragt, bekommt 429
     busy = true;
     try {
-      const els = await run(`[out:json][timeout:20];node[highway=traffic_signals](${f(ay)},${f(ax)},${f(by)},${f(bx)});out skel qt;`, null, { background: true });
+      const els = await run(`[out:json][timeout:20];node[highway=traffic_signals](${f(ay)},${f(ax)},${f(by)},${f(bx)});out skel qt;`, null, { background: true, share: true });
       for (let x = ax; x < bx; x += 1) for (let y = ay; y < by; y += 1) { cells.delete(`${x},${y}`); cells.set(`${x},${y}`, []); }
       for (const e of els) cells.get(`${Math.floor(e.lon / CELL)},${Math.floor(e.lat / CELL)}`)?.push([e.lon, e.lat]);
       while (cells.size > MAX_CELLS) cells.delete(cells.keys().next().value);

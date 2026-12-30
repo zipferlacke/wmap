@@ -1,0 +1,465 @@
+{
+  "new": [
+    {
+      "title": {
+        "de": "Übersicht der Touren aufgeräumt",
+        "da": "Ryddeligere oversigt over ture",
+        "en": "Tidier list of tours",
+        "fr": "Liste des parcours plus claire",
+        "nb": "Ryddigere oversikt over turer",
+        "pl": "Przejrzystsza lista tras",
+        "sv": "Tydligare lista över turer"
+      },
+      "text": {
+        "de": "Unter „Meine Touren“ stehen oben nur noch Suche, Filter und „+“. Aufgezeichnete Touren sind nach Jahren und Monaten sortiert.",
+        "da": "Øverst i „Mine ture“ er der nu kun søgning, filter og „+“. Optagede ture er sorteret efter år og måned.",
+        "en": "“My tours” now only has search, filter and “+” at the top. Recorded tours are sorted by year and month.",
+        "fr": "En haut de « Mes parcours », il ne reste que la recherche, le filtre et « + ». Les parcours enregistrés sont triés par année et par mois.",
+        "nb": "Øverst i «Mine turer» er det nå bare søk, filter og «+». Registrerte turer er sortert etter år og måned.",
+        "pl": "U góry „Moich tras” są teraz tylko wyszukiwanie, filtr i „+”. Nagrane trasy są ułożone według lat i miesięcy.",
+        "sv": "Överst i ”Mina turer” finns nu bara sök, filter och ”+”. Inspelade turer är sorterade efter år och månad."
+      }
+    },
+    {
+      "title": {
+        "de": "Karte schneller da, auch bei schlechtem Netz",
+        "da": "Kortet er der hurtigere, også med dårligt net",
+        "en": "Map appears faster, even on a poor connection",
+        "fr": "La carte s’affiche plus vite, même avec un mauvais réseau",
+        "nb": "Kartet kommer raskere, også med dårlig nett",
+        "pl": "Mapa pojawia się szybciej, także przy słabej sieci",
+        "sv": "Kartan visas snabbare, även med dåligt nät"
+      },
+      "text": {
+        "de": "Was schon auf dem Gerät liegt, erscheint sofort. Bei schlechtem Netz kommt zuerst die flache Karte, alles andere danach.",
+        "da": "Det, der allerede ligger på enheden, vises med det samme. Med dårligt net kommer det flade kort først og resten bagefter.",
+        "en": "What is already on your device appears at once. On a poor connection the flat map comes first, everything else after it.",
+        "fr": "Ce qui est déjà sur l’appareil apparaît aussitôt. Avec un mauvais réseau, la carte à plat arrive d’abord, le reste ensuite.",
+        "nb": "Det som allerede ligger på enheten, vises med en gang. Med dårlig nett kommer det flate kartet først og resten etterpå.",
+        "pl": "To, co jest już na urządzeniu, pojawia się od razu. Przy słabej sieci najpierw wczytuje się płaska mapa, potem cała reszta.",
+        "sv": "Det som redan finns på enheten visas direkt. Med dåligt nät kommer den platta kartan först och allt annat efteråt."
+      }
+    },
+    {
+      "title": {
+        "de": "Echte Dächer und Höhen in Deutschland",
+        "da": "Rigtige tage og højder i Tyskland",
+        "en": "Real roofs and heights in Germany",
+        "fr": "Vrais toits et hauteurs en Allemagne",
+        "nb": "Ekte tak og høyder i Tyskland",
+        "pl": "Prawdziwe dachy i wysokości w Niemczech",
+        "sv": "Riktiga tak och höjder i Tyskland"
+      },
+      "text": {
+        "de": "Nah herangezoomt zeigt die Karte Häuser mit der Dachform und Höhe aus den Daten der Vermessungsämter.",
+        "da": "Tæt på viser kortet huse med tagform og højde fra de tyske opmålingsmyndigheder.",
+        "en": "Zoomed in close, the map shows houses with the roof shape and height from the German survey offices.",
+        "fr": "De près, la carte montre les maisons avec la forme du toit et la hauteur issues des services cadastraux allemands.",
+        "nb": "Tett på viser kartet hus med takform og høyde fra de tyske oppmålingsmyndighetene.",
+        "pl": "Z bliska mapa pokazuje domy z kształtem dachu i wysokością z danych niemieckich urzędów geodezyjnych.",
+        "sv": "På nära håll visar kartan hus med takform och höjd från de tyska lantmäterierna."
+      }
+    },
+    {
+      "title": {
+        "de": "Umsehen mit Fassaden",
+        "da": "Gadevisning med facader",
+        "en": "Look around with façades",
+        "fr": "Vue de rue avec façades",
+        "nb": "Gatevisning med fasader",
+        "pl": "Widok ulicy z elewacjami",
+        "sv": "Gatuvy med fasader"
+      },
+      "text": {
+        "de": "Im Umsehen haben Häuser jetzt Fenster, Türen und Schaufenster. Sie sind gezeichnet und nicht wie in echt.",
+        "da": "I gadevisningen har husene nu vinduer, døre og butiksruder. De er tegnet og svarer ikke til virkeligheden.",
+        "en": "When looking around, houses now have windows, doors and shop windows. They are drawn and do not match reality.",
+        "fr": "Dans la vue de rue, les maisons ont maintenant des fenêtres, des portes et des vitrines. Elles sont dessinées et ne correspondent pas à la réalité.",
+        "nb": "I gatevisningen har husene nå vinduer, dører og butikkvinduer. De er tegnet og stemmer ikke med virkeligheten.",
+        "pl": "W widoku ulicy domy mają teraz okna, drzwi i witryny. Są narysowane i nie odpowiadają rzeczywistości.",
+        "sv": "I gatuvyn har husen nu fönster, dörrar och skyltfönster. De är ritade och stämmer inte med verkligheten."
+      }
+    },
+    {
+      "title": {
+        "de": "Luftbilder in 14 weiteren Ländern",
+        "da": "Luftfotos i 14 flere lande",
+        "en": "Aerial photos in 14 more countries",
+        "fr": "Photos aériennes dans 14 autres pays",
+        "nb": "Flybilder i 14 flere land",
+        "pl": "Zdjęcia lotnicze w 14 kolejnych krajach",
+        "sv": "Flygbilder i 14 länder till"
+      },
+      "text": {
+        "de": "Beim Heranzoomen zeigt „Satellit“ jetzt auch in 14 Ländern außerhalb Deutschlands scharfe amtliche Luftbilder.",
+        "da": "Når du zoomer ind, viser »Satellit« nu også skarpe officielle luftfotos i 14 lande uden for Tyskland.",
+        "en": "When you zoom in, “Satellite” now also shows sharp official aerial photos in 14 countries outside Germany.",
+        "fr": "En zoomant, « Satellite » montre maintenant aussi des photos aériennes officielles nettes dans 14 pays hors d’Allemagne.",
+        "nb": "Når du zoomer inn, viser «Satellitt» nå også skarpe offisielle flybilder i 14 land utenfor Tyskland.",
+        "pl": "Po przybliżeniu „Satelita” pokazuje teraz ostre urzędowe zdjęcia lotnicze także w 14 krajach poza Niemcami.",
+        "sv": "När du zoomar in visar ”Satellit” nu även skarpa officiella flygbilder i 14 länder utanför Tyskland."
+      }
+    },
+    {
+      "title": {
+        "de": "Satellitenbild nach Jahr",
+        "da": "Satellitbillede efter år",
+        "en": "Satellite image by year",
+        "fr": "Image satellite par année",
+        "nb": "Satellittbilde etter år",
+        "pl": "Zdjęcie satelitarne według roku",
+        "sv": "Satellitbild efter år"
+      },
+      "text": {
+        "de": "Unter „Ebenen“ wählst du bei „Satellit“ das Jahr, von 2016 bis 2025. „Am schärfsten“ zeigt wie bisher Luftbilder, wo es sie gibt.",
+        "da": "Under »Lag« vælger du året for »Satellit«, fra 2016 til 2025. »Skarpeste« viser som før luftfotos, hvor de findes.",
+        "en": "Under “Layers” you choose the year for “Satellite”, from 2016 to 2025. “Sharpest” shows aerial photos where available, as before.",
+        "fr": "Dans « Couches », choisis l’année pour « Satellite », de 2016 à 2025. « La plus nette » montre des photos aériennes là où il y en a.",
+        "nb": "Under «Lag» velger du året for «Satellitt», fra 2016 til 2025. «Skarpeste» viser som før flybilder der de finnes.",
+        "pl": "W „Warstwy” wybierasz rok dla „Satelita”, od 2016 do 2025. „Najostrzejsze” pokazuje jak dotąd zdjęcia lotnicze tam, gdzie są.",
+        "sv": "Under ”Lager” väljer du året för ”Satellit”, från 2016 till 2025. ”Skarpaste” visar som förut flygbilder där de finns."
+      }
+    },
+    {
+      "title": {
+        "de": "Eigene Karten teilen",
+        "da": "Del dine egne kort",
+        "en": "Share your own maps",
+        "fr": "Partager ses propres cartes",
+        "nb": "Del dine egne kart",
+        "pl": "Udostępnianie własnych map",
+        "sv": "Dela egna kartor"
+      },
+      "text": {
+        "de": "Lege eine Karte mit eigenen Punkten an, zum Beispiel für den Dorfflohmarkt, und teile sie als Link oder QR-Code.",
+        "da": "Lav et kort med dine egne punkter, for eksempel til et loppemarked, og del det som link eller QR-kode.",
+        "en": "Create a map with your own points, for example for a village flea market, and share it as a link or QR code.",
+        "fr": "Crée une carte avec tes propres points, par exemple pour une brocante, et partage-la par lien ou code QR.",
+        "nb": "Lag et kart med egne punkter, for eksempel til et loppemarked, og del det som lenke eller QR-kode.",
+        "pl": "Utwórz mapę z własnymi punktami, na przykład na pchli targ, i udostępnij ją jako link lub kod QR.",
+        "sv": "Skapa en karta med egna punkter, till exempel för en loppmarknad, och dela den som länk eller QR-kod."
+      }
+    },
+    {
+      "title": {
+        "de": "Alles, was du teilst, auf einer Seite",
+        "da": "Alt, hvad du deler, på én side",
+        "en": "Everything you share on one page",
+        "fr": "Tout ce que tu partages sur une page",
+        "nb": "Alt du deler, på én side",
+        "pl": "Wszystko, co udostępniasz, na jednej stronie",
+        "sv": "Allt du delar på en sida"
+      },
+      "text": {
+        "de": "„Von mir geteilt“ zeigt alle Karten, Touren und Aufzeichnungen, die andere über einen Link von dir sehen, und wie oft sie geöffnet werden.",
+        "da": "„Delt af mig“ viser alle kort, ture og optagelser, som andre ser via et link fra dig, og hvor ofte de åbnes.",
+        "en": "“Shared by me” shows all maps, tours and recordings others can see through a link from you, and how often they are opened.",
+        "fr": "« Partagé par moi » montre les cartes, parcours et enregistrements que d’autres voient par un lien de toi, et combien de fois ils sont ouverts.",
+        "nb": "«Delt av meg» viser alle kart, turer og opptak som andre ser via en lenke fra deg, og hvor ofte de åpnes.",
+        "pl": "„Udostępnione przeze mnie” pokazuje mapy, trasy i nagrania, które inni widzą przez twój link, oraz jak często są otwierane.",
+        "sv": "”Delat av mig” visar alla kartor, turer och inspelningar som andra ser via en länk från dig, och hur ofta de öppnas."
+      }
+    },
+    {
+      "title": {
+        "de": "Themes für die App",
+        "da": "Temaer til appen",
+        "en": "Themes for the app",
+        "fr": "Des thèmes pour l’application",
+        "nb": "Temaer for appen",
+        "pl": "Motywy aplikacji",
+        "sv": "Teman för appen"
+      },
+      "text": {
+        "de": "Unter „Erweiterungen“ › „Themes“ wählst du ein anderes Aussehen oder baust dein eigenes, getrennt für hell und dunkel.",
+        "da": "Under „Udvidelser“ › „Temaer“ vælger du et andet udseende eller laver dit eget, hver for sig til lys og mørk.",
+        "en": "Under “Extensions” › “Themes” you can pick another look or build your own, separately for light and dark.",
+        "fr": "Dans « Extensions » › « Thèmes », choisissez une autre apparence ou créez la vôtre, séparément pour clair et sombre.",
+        "nb": "Under «Utvidelser» › «Temaer» velger du et annet utseende eller lager ditt eget, hver for seg for lys og mørk.",
+        "pl": "W „Rozszerzenia” › „Motywy” wybierzesz inny wygląd lub stworzysz własny, osobno dla trybu jasnego i ciemnego.",
+        "sv": "Under ”Tillägg” › ”Teman” väljer du ett annat utseende eller bygger ditt eget, var för sig för ljust och mörkt."
+      }
+    },
+    {
+      "title": {
+        "de": "Cloud ohne Umweg",
+        "da": "Cloud uden omvej",
+        "en": "Cloud without a detour",
+        "fr": "Ton cloud sans détour",
+        "nb": "Sky uten omvei",
+        "pl": "Chmura bez pośrednika",
+        "sv": "Molnet utan omväg"
+      },
+      "text": {
+        "de": "Mit der neuen App gleicht WMap direkt mit deiner Cloud ab, auch wenn sie nur zu Hause erreichbar ist.",
+        "da": "Med den nye app synkroniserer WMap direkte med din cloud, også hvis den kun kan nås hjemme.",
+        "en": "With the new app, WMap syncs directly with your cloud, even if it can only be reached at home.",
+        "fr": "Avec la nouvelle app, WMap synchronise directement avec ton cloud, même s'il n'est accessible que chez toi.",
+        "nb": "Med den nye appen synkroniserer WMap direkte med skyen din, også hvis den bare kan nås hjemme.",
+        "pl": "W nowej aplikacji WMap synchronizuje się bezpośrednio z twoją chmurą, nawet jeśli jest dostępna tylko w domu.",
+        "sv": "Med den nya appen synkar WMap direkt med ditt moln, även om det bara går att nå hemma."
+      }
+    },
+    {
+      "title": {
+        "de": "Skipisten und Bahnstrecken",
+        "da": "Skipister og jernbaner",
+        "en": "Ski slopes and railway lines",
+        "fr": "Pistes de ski et voies ferrées",
+        "nb": "Skibakker og jernbaner",
+        "pl": "Trasy narciarskie i linie kolejowe",
+        "sv": "Skidbackar och järnvägar"
+      },
+      "text": {
+        "de": "Neu unter „Erweiterungen“: Skipisten mit Loipen, Skitouren und Rodelbahnen, außerdem Bahnstrecken mit einer Farbe je Art.",
+        "da": "Nyt under „Udvidelser“: skipister, løjper, skiture og kælkebaner samt jernbaner med en farve for hver type.",
+        "en": "New under “Extensions”: ski slopes with cross-country trails, ski tours and sledging runs, plus railway lines with a colour per type.",
+        "fr": "Nouveau dans « Extensions » : les pistes de ski, de fond, de ski de randonnée et de luge, ainsi que les voies ferrées, une couleur par type.",
+        "nb": "Nytt under «Utvidelser»: skibakker, løyper, skiturer og akebakker samt jernbaner med en farge for hver type.",
+        "pl": "Nowe w „Rozszerzeniach”: trasy zjazdowe, biegowe, skiturowe i saneczkowe oraz linie kolejowe z osobnym kolorem dla każdego rodzaju.",
+        "sv": "Nytt under ”Tillägg”: skidbackar, spår, skidturer och pulkabackar samt järnvägar med en färg per typ."
+      }
+    },
+    {
+      "title": {
+        "de": "Ausschnitt herunterladen",
+        "da": "Hent udsnit af kortet",
+        "en": "Download a map section",
+        "fr": "Télécharger un extrait",
+        "nb": "Last ned utsnitt av kartet",
+        "pl": "Pobieranie wycinka mapy",
+        "sv": "Ladda ner utsnitt av kartan"
+      },
+      "text": {
+        "de": "Den sichtbaren Teil der Karte gibt es jetzt als ZIP: als Bild, mit Höhendaten oder beides, dazu Koordinaten und Lizenzen.",
+        "da": "Den synlige del af kortet fås nu som ZIP: som billede, med højdedata eller begge dele, plus koordinater og licenser.",
+        "en": "The visible part of the map is now available as a ZIP: as an image, with elevation data or both, plus coordinates and licences.",
+        "fr": "La partie visible de la carte est disponible en ZIP : en image, avec les altitudes ou les deux, plus les coordonnées et les licences.",
+        "nb": "Den synlige delen av kartet fås nå som ZIP: som bilde, med høydedata eller begge deler, pluss koordinater og lisenser.",
+        "pl": "Widoczna część mapy jest teraz dostępna jako ZIP: jako obraz, z danymi wysokości lub jedno i drugie, ze współrzędnymi i licencjami.",
+        "sv": "Den synliga delen av kartan finns nu som ZIP: som bild, med höjddata eller både och, plus koordinater och licenser."
+      }
+    },
+    {
+      "title": {
+        "de": "Erweiterungen, selbst gebaut und sicher",
+        "da": "Udvidelser, hjemmelavede og sikre",
+        "en": "Extensions, home-made and safe",
+        "fr": "Des extensions maison et sûres",
+        "nb": "Utvidelser, hjemmelagde og trygge",
+        "pl": "Rozszerzenia, własne i bezpieczne",
+        "sv": "Tillägg, egna och säkra"
+      },
+      "text": {
+        "de": "Aus Plugins werden Erweiterungen: Du kannst eigene bauen, von GitHub laden und sogar Reiter in „Meine Touren“ ersetzen.",
+        "da": "Plugins hedder nu udvidelser: Byg dine egne, hent dem fra GitHub, og erstat endda faner i Mine ture.",
+        "en": "Plugins are now extensions: build your own, load them from GitHub and even replace tabs in My tours.",
+        "fr": "Les plugins deviennent des extensions : crée les tiennes, charge-les depuis GitHub, remplace même des onglets de Mes parcours.",
+        "nb": "Plugins heter nå utvidelser: Bygg dine egne, hent dem fra GitHub og erstatt til og med faner i Mine turer.",
+        "pl": "Wtyczki to teraz rozszerzenia: twórz własne, wczytuj je z GitHuba, a nawet zastępuj karty w Moich trasach.",
+        "sv": "Plugins heter nu tillägg: bygg egna, hämta dem från GitHub och ersätt till och med flikar i Mina turer."
+      }
+    },
+    {
+      "title": {
+        "de": "WMap auf deiner Webseite",
+        "da": "WMap på din hjemmeside",
+        "en": "WMap on your website",
+        "fr": "WMap sur ton site",
+        "nb": "WMap på nettsiden din",
+        "pl": "WMap na twojej stronie",
+        "sv": "WMap på din webbplats"
+      },
+      "text": {
+        "de": "Zeig auf deiner Webseite eine Karte mit Suche und Route zu dir, zum Beispiel für die Anfahrt.",
+        "da": "Vis et kort på din hjemmeside med søgning og rute til dig.",
+        "en": "Show a map on your website with search and directions to you.",
+        "fr": "Affiche sur ton site une carte avec recherche et itinéraire jusqu'à toi.",
+        "nb": "Vis et kart på nettsiden din med søk og rute til deg.",
+        "pl": "Pokaż na swojej stronie mapę z wyszukiwaniem i trasą do ciebie.",
+        "sv": "Visa en karta på din webbplats med sökning och rutt till dig."
+      }
+    },
+    {
+      "title": {
+        "de": "Ebenen übersichtlicher",
+        "da": "Lag-menuen er mere overskuelig",
+        "en": "Clearer layers menu",
+        "fr": "Menu des couches plus clair",
+        "nb": "Mer oversiktlig lagmeny",
+        "pl": "Przejrzystsze warstwy",
+        "sv": "Tydligare lagermeny"
+      },
+      "text": {
+        "de": "Unter „Ebenen“ stehen jetzt nur noch „Karte“, „Satellit“ und „Umsehen“ (Beta), Relief, 3D-Gebäude und was du selbst hinzugefügt hast.",
+        "da": "Under „Lag“ står nu kun „Kort“, „Satellit“ og „Se dig omkring“ (beta), relief, 3D-bygninger og det, du selv har tilføjet.",
+        "en": "“Layers” now only holds “Map”, “Satellite” and “Look around” (beta), relief, 3D buildings and whatever you have added yourself.",
+        "fr": "« Couches » ne contient plus que « Carte », « Satellite » et « Explorer » (bêta), le relief, les bâtiments 3D et ce que tu as ajouté toi-même.",
+        "nb": "Under «Lag» står nå bare «Kart», «Satellitt» og «Se deg rundt» (beta), relieff, 3D-bygninger og det du selv har lagt til.",
+        "pl": "W „Warstwach” są teraz tylko „Mapa”, „Satelita” i „Rozejrzyj się” (beta), rzeźba terenu, budynki 3D i to, co sam dodasz.",
+        "sv": "Under ”Lager” finns nu bara ”Karta”, ”Satellit” och ”Titta runt” (beta), relief, 3D-byggnader och det du själv har lagt till."
+      }
+    },
+    {
+      "title": {
+        "de": "Sperrungen und Baustellen immer dabei",
+        "da": "Spærringer og vejarbejde altid med",
+        "en": "Closures and roadworks always there",
+        "fr": "Routes barrées et travaux toujours affichés",
+        "nb": "Stengninger og veiarbeid alltid med",
+        "pl": "Zamknięcia i roboty drogowe zawsze na mapie",
+        "sv": "Avstängningar och vägarbeten alltid med"
+      },
+      "text": {
+        "de": "Sperrungen und Baustellen siehst du jetzt immer auf der Karte, sobald du nah genug heranzoomst.",
+        "da": "Spærringer og vejarbejde ses nu altid på kortet, når du zoomer tæt nok ind.",
+        "en": "Closures and roadworks now always show on the map once you zoom in close enough.",
+        "fr": "Les routes barrées et les travaux apparaissent maintenant toujours sur la carte dès que tu zoomes assez.",
+        "nb": "Stengninger og veiarbeid vises nå alltid på kartet når du zoomer nær nok.",
+        "pl": "Zamknięcia i roboty drogowe widać teraz zawsze na mapie, gdy wystarczająco ją przybliżysz.",
+        "sv": "Avstängningar och vägarbeten syns nu alltid på kartan när du zoomar in tillräckligt nära."
+      }
+    },
+    {
+      "title": {
+        "de": "Farbe der Linie beim Planen",
+        "da": "Linjens farve under planlægningen",
+        "en": "Line colour while planning",
+        "fr": "Couleur du tracé pendant la planification",
+        "nb": "Farge på linjen under planleggingen",
+        "pl": "Kolor linii podczas planowania",
+        "sv": "Linjens färg när du planerar"
+      },
+      "text": {
+        "de": "Beim Planen einer Tour wählst du ganz oben, wie die Linie gefärbt ist.",
+        "da": "Når du planlægger en tur, vælger du helt øverst, hvordan linjen er farvet.",
+        "en": "When you plan a tour, you choose at the very top how the line is coloured.",
+        "fr": "Quand tu planifies un itinéraire, tu choisis la couleur du tracé tout en haut.",
+        "nb": "Når du planlegger en tur, velger du helt øverst hvordan linjen er farget.",
+        "pl": "Planując trasę, wybierasz na samej górze, jak pokolorowana jest linia.",
+        "sv": "När du planerar en tur väljer du högst upp hur linjen färgas."
+      }
+    },
+    {
+      "title": {
+        "de": "3D-Gebäude ausschalten",
+        "da": "Slå 3D-bygninger fra",
+        "en": "Switch off 3D buildings",
+        "fr": "Désactiver les bâtiments 3D",
+        "nb": "Slå av 3D-bygninger",
+        "pl": "Wyłączanie budynków 3D",
+        "sv": "Stäng av 3D-byggnader"
+      },
+      "text": {
+        "de": "Mit „3D-Gebäude“ unter „Ebenen“ schaltest du die Häuser aus. Die Karte ist dann ganz flach, auch auf dem Satellitenbild.",
+        "da": "Med »3D-bygninger« under »Lag« slår du husene fra. Så er kortet helt fladt, også på satellitbilledet.",
+        "en": "With “3D buildings” under “Layers” you turn the houses off. The map is then completely flat, on the satellite image too.",
+        "fr": "Avec « Bâtiments 3D » dans « Couches », tu masques les maisons. La carte est alors toute plate, même sur l’image satellite.",
+        "nb": "Med «3D-bygninger» under «Lag» slår du av husene. Da er kartet helt flatt, også på satellittbildet.",
+        "pl": "Przyciskiem „Budynki 3D” w „Warstwy” wyłączasz domy. Mapa jest wtedy całkiem płaska, także na zdjęciu satelitarnym.",
+        "sv": "Med ”3D-byggnader” under ”Lager” stänger du av husen. Då är kartan helt platt, även på satellitbilden."
+      }
+    }
+  ],
+  "fix": [
+    {
+      "de": "„Ordner ändern“ holte erst alles aus dem alten Ordner, bevor man einen neuen wählen konnte. Mit der neuen App steht auch der Pfad des Ordners dabei.",
+      "da": "Når man skiftede mappe, blev alt først hentet fra den gamle, før man kunne vælge en ny. Med den nye app vises mappens sti også.",
+      "en": "Changing the folder first fetched everything from the old one before you could choose a new one. With the new app the folder’s path is shown too.",
+      "fr": "Changer de dossier récupérait d’abord tout l’ancien avant de pouvoir en choisir un nouveau. Avec la nouvelle appli, le chemin du dossier est aussi affiché.",
+      "nb": "Når man byttet mappe, ble alt først hentet fra den gamle før man kunne velge en ny. Med den nye appen vises også stien til mappen.",
+      "pl": "Zmiana folderu najpierw pobierała wszystko ze starego, zanim można było wybrać nowy. W nowej aplikacji widać też ścieżkę folderu.",
+      "sv": "När man bytte mapp hämtades först allt från den gamla innan man kunde välja en ny. Med den nya appen visas även mappens sökväg."
+    },
+    {
+      "de": "Kam beim Abgleich eine Tour dazu, sprang die Liste und Jahre klappten auf oder zu.",
+      "da": "Kom der en tur til under synkroniseringen, hoppede listen, og år blev foldet ud eller ind.",
+      "en": "When a tour was added during syncing, the list jumped and years opened or closed.",
+      "fr": "Quand un parcours arrivait pendant la synchronisation, la liste sautait et des années s’ouvraient ou se fermaient.",
+      "nb": "Kom det en tur til under synkroniseringen, hoppet listen, og år ble åpnet eller lukket.",
+      "pl": "Gdy podczas synchronizacji dochodziła trasa, lista przeskakiwała, a lata rozwijały się lub zwijały.",
+      "sv": "När en tur tillkom under synkningen hoppade listan, och år öppnades eller stängdes."
+    },
+    {
+      "de": "Orte einer Kategorie und Buslinien ließen sich oft nicht laden, weil die Server ausgelastet waren. Es gibt jetzt einen weiteren Server und einen Zwischenspeicher.",
+      "da": "Steder i en kategori og buslinjer kunne ofte ikke hentes, fordi serverne var overbelastede. Der er nu endnu en server og et mellemlager.",
+      "en": "Places in a category and bus lines often failed to load because the servers were busy. There is now another server and a cache.",
+      "fr": "Les lieux d’une catégorie et les lignes de bus ne se chargeaient souvent pas, car les serveurs étaient saturés. Un serveur et un cache s’y ajoutent.",
+      "nb": "Steder i en kategori og busslinjer lot seg ofte ikke laste fordi serverne var overbelastet. Nå finnes det en server til og et mellomlager.",
+      "pl": "Miejsca z kategorii i linie autobusowe często się nie wczytywały, bo serwery były przeciążone. Doszedł kolejny serwer i pamięć podręczna.",
+      "sv": "Platser i en kategori och busslinjer gick ofta inte att ladda eftersom servrarna var överbelastade. Nu finns ytterligare en server och en cache."
+    },
+    {
+      "de": "Fehlte beim Abgleich eine einzelne Datei im Ordner, brach alles ab. Jetzt wird sie übersprungen, und die Seite nennt sie.",
+      "da": "Manglede en enkelt fil i mappen under synkroniseringen, stoppede det hele. Nu springes den over, og siden nævner den.",
+      "en": "If a single file in the folder was missing during sync, everything stopped. It is now skipped, and the page names it.",
+      "fr": "S’il manquait un seul fichier du dossier pendant la synchronisation, tout s’arrêtait. Il est maintenant ignoré, et la page l’indique.",
+      "nb": "Manglet én enkelt fil i mappen under synkroniseringen, stoppet alt. Nå hoppes den over, og siden nevner den.",
+      "pl": "Gdy podczas synchronizacji brakowało jednego pliku w folderze, wszystko się przerywało. Teraz jest pomijany, a strona podaje jego nazwę.",
+      "sv": "Saknades en enda fil i mappen vid synkroniseringen avbröts allt. Nu hoppas den över, och sidan nämner den."
+    },
+    {
+      "de": "In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.",
+      "da": "I visningen af en optaget tur lå dens højre kant under kortets knapper på telefonen. Nu er der plads til dem.",
+      "en": "In the view of a recorded tour, its right edge was hidden under the map buttons on phones. There is now room for them.",
+      "fr": "Dans la vue d’un parcours enregistré, son bord droit se trouvait sous les boutons de la carte sur téléphone. Il y a maintenant de la place.",
+      "nb": "I visningen av en tur som er tatt opp, lå høyre kant under kartets knapper på telefonen. Nå er det plass til dem.",
+      "pl": "W widoku nagranej trasy jej prawy brzeg był na telefonie zasłonięty przyciskami mapy. Teraz jest tam wolne miejsce.",
+      "sv": "I vyn för en inspelad tur låg dess högra kant under kartans knappar på telefonen. Nu finns det plats för dem."
+    },
+    {
+      "de": "War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.",
+      "da": "Når lageret var fuldt, slettede WMap de ældste optagede ture uden at spørge. Nu spørger det først.",
+      "en": "When storage was full, WMap deleted the oldest recorded tours without asking. It now asks first.",
+      "fr": "Quand le stockage était plein, WMap supprimait les plus anciens parcours enregistrés sans demander. Il demande maintenant d’abord.",
+      "nb": "Når lagringen var full, slettet WMap de eldste turene som var tatt opp, uten å spørre. Nå spør det først.",
+      "pl": "Gdy pamięć była pełna, WMap usuwał najstarsze nagrane trasy bez pytania. Teraz najpierw pyta.",
+      "sv": "När lagringsutrymmet var fullt tog WMap bort de äldsta inspelade turerna utan att fråga. Nu frågar det först."
+    },
+    {
+      "de": "Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.",
+      "da": "I gadevisningen manglede tagformerne fra OpenStreetMap, og alle tage var flade.",
+      "en": "When looking around, roof shapes from OpenStreetMap were missing and all roofs were flat.",
+      "fr": "Dans la vue de rue, les formes de toit d’OpenStreetMap manquaient et tous les toits étaient plats.",
+      "nb": "I gatevisningen manglet takformene fra OpenStreetMap, og alle tak var flate.",
+      "pl": "W widoku ulicy brakowało kształtów dachów z OpenStreetMap i wszystkie dachy były płaskie.",
+      "sv": "I gatuvyn saknades takformerna från OpenStreetMap och alla tak var platta."
+    },
+    {
+      "de": "Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief.",
+      "da": "I gadevisningen var vejen alt for bred foran en og for smal længere væk, husene svævede, og skiltene sad for lavt.",
+      "en": "When looking around, the road was far too wide in front of you and too narrow further away, houses floated and signs sat too low.",
+      "fr": "Dans la vue de rue, la route était bien trop large devant soi et trop étroite plus loin, les maisons flottaient et les enseignes étaient trop basses.",
+      "nb": "I gatevisningen var veien altfor bred foran deg og for smal lenger unna, husene svevde, og skiltene satt for lavt.",
+      "pl": "W widoku ulicy droga tuż przed tobą była o wiele za szeroka, a dalej za wąska, domy unosiły się nad ziemią, a szyldy wisiały za nisko.",
+      "sv": "I gatuvyn var vägen alldeles för bred framför en och för smal längre bort, husen svävade och skyltarna satt för lågt."
+    },
+    {
+      "de": "Weiter herausgezoomt fehlten die Nummern von Autobahnen und Bundesstraßen.",
+      "da": "Zoomede man længere ud, manglede numrene på motorveje og hovedveje.",
+      "en": "Zoomed out further, the numbers of motorways and main roads were missing.",
+      "fr": "En dézoomant davantage, les numéros des autoroutes et des routes nationales manquaient.",
+      "nb": "Zoomet man lenger ut, manglet numrene på motorveier og riksveier.",
+      "pl": "Po większym oddaleniu mapy brakowało numerów autostrad i dróg krajowych.",
+      "sv": "Längre utzoomat saknades numren på motorvägar och riksvägar."
+    },
+    {
+      "de": "Farbige Linien wie Baustellen auf der Autobahn und Touren lagen über Straßennummern und Ortsnamen. Jetzt bleibt die Beschriftung lesbar.",
+      "da": "Farvede linjer som vejarbejde på motorvejen og ture lå over vejnumre og stednavne. Nu kan teksten altid læses.",
+      "en": "Coloured lines such as motorway roadworks and tours covered road numbers and place names. Labels now stay readable.",
+      "fr": "Les lignes de couleur, comme les travaux sur l’autoroute et les itinéraires, recouvraient les numéros de route et les noms de lieux. Les inscriptions restent maintenant lisibles.",
+      "nb": "Fargede linjer som veiarbeid på motorveien og turer lå over veinumre og stedsnavn. Nå er teksten alltid lesbar.",
+      "pl": "Kolorowe linie, takie jak roboty na autostradzie i trasy, zakrywały numery dróg i nazwy miejscowości. Teraz napisy są czytelne.",
+      "sv": "Färgade linjer som vägarbeten på motorvägen och turer låg över vägnummer och ortnamn. Nu går texten alltid att läsa."
+    },
+    {
+      "de": "In der Android-App sprach die Navigation immer mit deutscher Stimme, auch in anderen Sprachen. Mit der neuen App spricht sie in der Sprache von WMap.",
+      "da": "I Android-appen talte navigationen altid med tysk stemme, også på andre sprog. Med den nye app taler den samme sprog som WMap.",
+      "en": "In the Android app, navigation always spoke with a German voice, even in other languages. With the new app it speaks the language WMap is set to.",
+      "fr": "Dans l’appli Android, la navigation parlait toujours avec une voix allemande, même dans d’autres langues. Avec la nouvelle appli, elle parle la langue de WMap.",
+      "nb": "I Android-appen snakket navigasjonen alltid med tysk stemme, også på andre språk. Med den nye appen snakker den samme språk som WMap.",
+      "pl": "W aplikacji na Androida nawigacja zawsze mówiła niemieckim głosem, także w innych językach. W nowej aplikacji mówi w języku WMap.",
+      "sv": "I Android-appen talade navigeringen alltid med tysk röst, även på andra språk. Med den nya appen talar den samma språk som WMap."
+    }
+  ]
+}

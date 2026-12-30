@@ -1,27 +1,10 @@
-/* ── Fliegen (keys.js): die Maus schaut, Hinweis unten ─────────────────────── */
-.fly-hud {
-    position: fixed; z-index: 30;
-    left: 50%; bottom: calc(1.25rem + var(--safe-bottom)); translate: -50% 0;
-    display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; justify-content: center;
-    max-width: calc(100vw - 2rem);
-    padding: .55rem 1rem; border-radius: 999px;
-    background: rgb(20 24 30 / .78); color: #fff;
-    font-size: var(--fs-200); backdrop-filter: blur(6px);
-    b { font-weight: 700; }
-    .msr { font-size: 1.1rem; }
-}
-body.flying :is(#search, #sheet, .appnav, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-left) {
-    opacity: .25; transition: opacity .3s;
-    &:hover { opacity: 1; }
-}
-
 /* ── Street View (street.js): nur das Bild, unten Hinweis und Knopf „Karte“ (.button aus wuefl-libs) ── */
 .street-hud {
     position: fixed; z-index: 30;
     left: 50%; bottom: calc(1rem + var(--safe-bottom)); translate: -50% 0;
     display: flex; align-items: center; gap: .5rem;
     width: max-content; max-width: calc(100vw - 2rem);
-    padding: .45rem .5rem .45rem 1rem; border-radius: 1.4rem;
+    padding: .45rem .5rem .45rem 1rem; border-radius: calc(1.4rem * var(--round));
     background: rgb(20 24 30 / .78); color: #fff;
     font-size: var(--fs-200); backdrop-filter: blur(6px);
     b { font-weight: 700; }
@@ -33,16 +16,18 @@ body.flying :is(#search, #sheet, .appnav, .maplibregl-ctrl-top-right, .maplibreg
     position: fixed; z-index: 30;
     left: 50%; top: calc(.75rem + var(--safe-top)); translate: -50% 0;
     display: grid; justify-items: center; gap: .1rem;
-    max-width: calc(100vw - 2rem); padding: .4rem 1rem; border-radius: 1rem;
+    width: max-content; max-width: calc(100vw - 2rem); padding: .4rem 1rem; border-radius: calc(1rem * var(--round));
     background: rgb(20 24 30 / .55); color: #fff; text-align: center;
     backdrop-filter: blur(6px); pointer-events: none;
     b { font-size: var(--fs-300, 1.05rem); }
     small { font-size: var(--fs-200); opacity: .9; }
     &:empty { display: none; }
 }
-body.street-view :is(#search, .appnav, .appbar, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-left, .fly-hud) {
+body.street-view :is(#search, .appnav, .appbar, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-left) {
     display: none !important;
 }
+/* Leiste und Reiter sind aus: die Karte füllt das ganze Fenster */
+body.street-view #map { inset: 0 !important; width: 100% !important; height: 100% !important; }
 body.street-view .maplibregl-canvas-container { cursor: pointer; touch-action: none; }
 /* Namen der Geschäfte an der Fassade (map/street-shops.js) – Lage je Bild per transform, Größe nach Entfernung;
    „looked“: gerade angeschaut (Dialog kommt gleich) */
@@ -70,8 +55,22 @@ body.street-view .maplibregl-canvas-container { cursor: pointer; touch-action: n
         .more { font-size: 1.2em; margin-left: -.1em; }
         &:active { filter: brightness(.9); }
     }
-    /* An der Wand (map/street-shops.js): perspektivisch verzerrt – kein Schatten, der schwebt */
-    &.on-wall { transform-origin: 0 0; box-shadow: none; border-radius: .2em; max-width: none; }
+    /* An der Wand (map/street-shops.js): nur Schrift auf der farbigen Blende über dem Schaufenster, perspektivisch
+       verzerrt. „board“: Haus ohne Blende – dann ein Schild in der Farbe des Geschäfts */
+    &.on-wall {
+        transform-origin: 0 0; max-width: none; padding: .1em .25em; border-radius: 0; box-shadow: none;
+        font-weight: 700; letter-spacing: .02em;
+        &:not(.landmark) { .msr, .pic { display: none; } }
+        &:not(.landmark, .board) { background: none; }
+        &.looked { outline: 0; text-decoration: underline; text-underline-offset: .12em; }
+    }
+    /* Ohne Wand oder zu weit weg zum Lesen: nur ein Punkt mit Symbol */
+    &:not(.on-wall, .stop) {
+        width: 24px; height: 24px; padding: 0 0 0 4px; gap: 0; border: 1.5px solid #fff; border-radius: 50%;
+        font-size: 11px !important; color: transparent;
+        .msr { color: #fff; font-size: 13px; }
+        .pic { display: none; }
+    }
 }
 /* Dialog eines Geschäfts offen: der Hinweis unten macht ihm Platz */
 body.street-view:has(#sheet[open]) .street-hud { display: none; }
@@ -88,40 +87,55 @@ body.street-locked::after {
 /* Über den Seitenleisten aus wuefl-libs (userDialog, z-index 1000), auch in Entdecken
    und Meine Touren */
 .layer-menu {
+    /* Lage neben dem Knopf: place() in layer-menu.js */
     position: fixed; z-index: 1001;
     top: calc(.75rem + var(--safe-top)); right: 3.4rem;
-    width: min(22rem, calc(100vw - 4.5rem));
-    max-height: calc(100dvh - 1.5rem - var(--safe-top));
-    overflow-y: auto;
-    padding: .6rem .8rem .8rem;
-    border-radius: 1rem;
+    width: min(18.5rem, calc(100vw - 4.2rem));
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: .6rem .75rem .3rem;
+    border-radius: calc(1rem * var(--round));
     background: var(--surface);
     box-shadow: var(--shadow);
     display: grid; gap: .35rem;
     font-size: var(--fs-200);
-    header { display: flex; align-items: center; justify-content: space-between; strong { font-size: var(--fs-400, 1.1rem); } }
-    h4 { margin: .5rem 0 0; font-size: var(--fs-100); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-    .muted { color: var(--muted); }
-    @media (max-width: 700px) {
-        top: auto; right: 0; left: 0; bottom: 0; width: auto;
-        max-height: 75dvh; border-radius: 1.25rem 1.25rem 0 0;
-        padding-bottom: calc(1rem + var(--safe-bottom));
+    &[hidden] { display: none; }
+    header { display: flex; align-items: center; gap: .3rem; strong { font-size: var(--fs-400, 1.1rem); } }
+    .layer-part { border-top: 1px solid var(--line); padding-top: .2rem; }
+    .layer-all { padding-bottom: .4rem; }
+}
+/* Gemeinsam mit „Ausschnitt herunterladen“ */
+:is(.layer-menu, .area-export) {
+    h4 { display: flex; align-items: baseline; justify-content: space-between; margin: .6rem 0 0; font-size: var(--fs-100); color: var(--muted); }
+    .export-chips { display: flex; flex-flow: row wrap; gap: .35rem; }
+    .export-chip {
+        position: relative; width: auto; margin: 0;
+        display: inline-flex; align-items: center; gap: .25rem;
+        padding: .2rem .65rem; border-radius: var(--pill); background: var(--surface-2); cursor: pointer;
+        input { position: absolute; opacity: 0; pointer-events: none; }
+        .msr { font-size: 1.05rem; }
+        &:has(input:checked) { background: color-mix(in srgb, var(--route) 18%, transparent); color: var(--route); font-weight: 600; }
+        &:has(input:focus-visible) { outline: 2px solid var(--route); }
     }
+    .layer-note { margin: .2rem 0; color: var(--muted); font-size: var(--fs-100); }
+    input[type="checkbox"][data-shape="toggle"] { zoom: .78; flex: none; transform: none; &:checked { background-color: var(--route); } }
+    input[type="search"] { width: 100%; box-sizing: border-box; font-size: var(--fs-200); padding: .4rem .8rem; background-image: none; }
 }
 .layer-bases {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .5rem;
     button {
         display: grid; gap: .3rem; justify-items: center;
-        padding: .35rem; border: 2px solid transparent; border-radius: .8rem;
+        padding: .35rem; border: 2px solid transparent; border-radius: calc(.8rem * var(--round));
         background: var(--surface-2); color: inherit; font: inherit; font-weight: 600; cursor: pointer;
         &[aria-pressed="true"] { border-color: var(--route); color: var(--route); }
     }
-    .layer-thumb { width: 100%; height: 3.6rem; border-radius: .55rem; }
+    /* Auf der Kachel „Umsehen“ oben rechts */
+    .layer-beta { position: absolute; top: .2rem; right: .2rem; padding: 0 .35rem; border-radius: var(--pill); background: #fff; color: #0b57c2; font-size: .65rem; font-weight: 700; line-height: 1.4; }
+    .layer-thumb { width: 100%; height: 3.1rem; border-radius: calc(.55rem * var(--round)); }
     .thumb-map { background: linear-gradient(135deg, #f2efe9 0 45%, #fff 45% 52%, #cfe3c1 52% 70%, #aad3df 70%); }
     .thumb-sat { background: linear-gradient(135deg, #4b5d3a 0 30%, #7a8a5a 30% 48%, #d9d4c4 48% 52%, #2f4d2a 52% 75%, #3c5f78 75%); }
     /* Street View: Himmel, zwei Häuserzeilen, die Straße dazwischen */
     .thumb-street {
-        display: grid; place-items: center; color: #fff;
+        position: relative; display: grid; place-items: end center; color: #fff;
         background: linear-gradient(180deg, #a9cdf0 0 40%, transparent 40%),
             linear-gradient(90deg, #b9b2a6 0 30%, #9b958c 30% 36%, #8a8f96 36% 64%, #9b958c 64% 70%, #b9b2a6 70%);
         .msr { font-size: 1.6rem; text-shadow: 0 1px 3px rgb(0 0 0 / .5); }
@@ -129,14 +143,74 @@ body.street-locked::after {
 }
 .layer-row {
     display: flex; align-items: center; gap: .6rem;
-    padding: .35rem .2rem; cursor: pointer;
-    > .msr { color: var(--muted); }
-    > span:nth-child(2) { flex: 1; display: grid; min-width: 0; }
+    width: 100%; padding: .3rem .1rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+    > .msr { color: var(--muted); font-size: 1.25rem; }
+    > span:nth-child(2) { flex: 1; display: grid; min-width: 0; > span { display: grid; } }
     strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     small { color: var(--muted); font-size: var(--fs-100); }
-    input { flex-shrink: 0; }
+    &.layer-go { padding-block: .4rem; box-sizing: border-box; }
 }
-.layer-manage { justify-self: start; margin-top: .3rem; background: var(--surface-2); font-size: var(--fs-200); }
+.layer-year {
+    display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+    padding: .35rem .2rem;
+    span { display: grid; min-width: 0; }
+    strong { font-weight: 600; }
+    small { color: var(--muted); font-size: var(--fs-100); }
+    select { flex-shrink: 0; font: inherit; padding: .3rem .5rem; border-radius: calc(.5rem * var(--round)); border: 1px solid var(--line, rgb(0 0 0 / .15)); background: var(--bg-input, transparent); color: inherit; }
+}
+/* Ausschnitt herunterladen (ui/area-export.js): am Handy der ganze Bildschirm, breit ein Fenster mit der Vorschau links */
+.area-export {
+    width: min(64rem, 94vw); height: min(44rem, 92dvh); max-width: none; max-height: none; margin: auto; padding: 0; border: 0;
+    border-radius: calc(1rem * var(--round)); background: var(--surface); color: inherit; font-size: var(--fs-200); overflow: clip;
+    &[open] { display: grid; grid-template: "head head" auto "view body" minmax(0, 1fr) "view foot" auto / 1fr 23rem; }
+    &::backdrop { background: rgb(0 0 0 / .45); }
+    > header { grid-area: head; display: flex; align-items: center; justify-content: space-between; padding: .35rem .4rem .35rem .9rem; strong { font-size: var(--fs-400, 1.1rem); } }
+    .export-view { grid-area: view; position: relative; overflow: hidden; background: var(--surface-2); }
+    .export-map { position: absolute; inset: 0; }
+    .export-body { grid-area: body; overflow-y: auto; overscroll-behavior: contain; padding: .5rem .9rem .8rem; }
+    > footer { grid-area: foot; padding: .5rem .9rem .7rem; border-top: 1px solid var(--line); .button { width: 100%; justify-content: center; } }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: .35rem; &:disabled { opacity: .55; } }
+    @media (max-width: 760px) {
+        width: 100vw; height: 100dvh; border-radius: 0; box-sizing: border-box; padding-top: var(--safe-top, 0px);
+        &[open] { grid-template: "head" auto "view" 40dvh "body" minmax(0, 1fr) "foot" auto / 100%; }
+        > footer { padding-bottom: calc(.7rem + var(--safe-bottom, 0px)); }
+    }
+    /* Rahmen: außen abgedunkelt, die Karte darunter bleibt bedienbar */
+    .export-frame {
+        position: absolute; box-sizing: border-box; border: 2px solid #fff; box-shadow: 0 0 0 200vmax rgb(0 0 0 / .42); pointer-events: none;
+        > b { position: absolute; left: 50%; bottom: -.75rem; translate: -50% 0; padding: .05rem .6rem; border-radius: var(--pill); background: var(--route); color: #fff; font-size: var(--fs-100); white-space: nowrap; }
+        i {
+            position: absolute; width: 1.2rem; height: 1.2rem; box-sizing: border-box; translate: -50% -50%;
+            border: 3px solid var(--route); border-radius: 50%; background: #fff; pointer-events: auto; touch-action: none; cursor: nwse-resize;
+            /* Mehr Fläche für den Finger */
+            &::after { content: ''; position: absolute; inset: -.9rem; }
+            small { position: absolute; color: #fff; font: 600 .69rem/1.2 system-ui, sans-serif; white-space: nowrap; padding: .1rem .3rem; border-radius: .3rem; background: rgb(0 0 0 / .6); pointer-events: none; }
+            &.top_left { left: 0; top: 0; small { left: -.6rem; bottom: 1.35rem; } }
+            &.top_right { left: 100%; top: 0; cursor: nesw-resize; small { right: -.6rem; bottom: 1.35rem; text-align: right; } }
+            &.bottom_left { left: 0; top: 100%; cursor: nesw-resize; small { left: -.6rem; top: 1.35rem; } }
+            &.bottom_right { left: 100%; top: 100%; small { right: -.6rem; top: 1.35rem; text-align: right; } }
+        }
+    }
+    .export-tools {
+        position: absolute; right: .5rem; top: 50%; translate: 0 -50%; display: grid; gap: .3rem;
+        button { width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: calc(.6rem * var(--round)); background: var(--surface); color: inherit; box-shadow: 0 1px 4px rgb(0 0 0 / .3); display: grid; place-items: center; cursor: pointer; .msr { font-size: 1.2rem; } }
+    }
+    &.busy .export-frame i { display: none; }
+    .layer-row { align-items: center; }
+    .export-layers .layer-row { border-top: 1px solid var(--line); }
+    .rule { &.fine { color: #2f9e44; } &.check { color: #e8590c; } }
+    .export-rights { margin: .1rem 0; display: grid; small { font-size: var(--fs-100); &:not(.rule) { color: var(--muted); } } }
+    .export-add :is(strong, .msr:first-child) { color: var(--route); }
+    .export-rest { padding-left: .6rem; border-left: 2px solid var(--line); }
+    .export-zoom { display: flex; align-items: center; gap: .6rem; margin: 0; small { color: var(--muted); } input { flex: 1; min-width: 0; accent-color: var(--route); padding: 0; } }
+    .export-corners {
+        display: grid; grid-template-columns: 1fr 1fr; gap: .35rem;
+        button { display: grid; padding: .35rem .6rem; border: 0; border-radius: calc(.6rem * var(--round)); background: var(--surface-2); color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: text; b { font-weight: 600; } small { color: var(--muted); } }
+        input { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; }
+    }
+    .export-note { margin: 0 0 .35rem; color: var(--muted); &:empty { display: none; } }
+    .link-button { justify-self: start; }
+}
 
 /* ── Auskunft und Legende von Ebenen (Geologie …, js/presets.js) ────────── */
 
@@ -144,7 +218,7 @@ body.street-locked::after {
     display: grid; gap: .35rem;
     & + .layer-info { margin-top: .5rem; padding-top: .6rem; border-top: 1px solid var(--line); }
     h3 { display: flex; align-items: center; gap: .35rem; font-size: var(--fs-200); color: var(--muted); font-weight: 600; .msr { font-size: 1.1rem; } }
-    .layer-info-title { display: flex; align-items: center; gap: .45rem; i { width: 1rem; height: 1rem; border-radius: .25rem; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); } }
+    .layer-info-title { display: flex; align-items: center; gap: .45rem; i { width: 1rem; height: 1rem; border-radius: calc(.25rem * var(--round)); flex-shrink: 0; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); } }
     dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; font-size: var(--fs-200); margin: 0; }
     dt { color: var(--muted); }
     dd { margin: 0; }
@@ -156,7 +230,13 @@ body.street-locked::after {
 /* Das Bild der BGR ist nur in Originalgröße lesbar – daher scrollen statt verkleinern */
 .layer-legend-img {
     margin-top: .4rem; max-height: min(26rem, 55dvh); overflow: auto;
-    border-radius: .6rem; background: #fff; border: 1px solid var(--line);
+    border-radius: calc(.6rem * var(--round)); background: #fff; border: 1px solid var(--line);
     img { display: block; max-width: none; }
 }
 .layer-legend-text { display: flex; gap: .4rem; font-size: var(--fs-200); color: var(--muted); .msr { font-size: 1.1rem; color: var(--route); } }
+/* Bahnstrecken: Farbe je Art unter dem Namen */
+.layer-menu .rail-kinds {
+    display: flex; flex-wrap: wrap; column-gap: .6rem;
+    span { white-space: nowrap; }
+    i { display: inline-block; width: .8rem; height: .22rem; margin-right: .25rem; border-radius: calc(1rem * var(--round)); background: var(--c); vertical-align: middle; }
+}

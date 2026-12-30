@@ -1,5 +1,5 @@
-"""Abgleich mit Fortschritt (data/folder.js, pages/sync.js): Fortschritt je Datei, Abbruch mittendrin →
-der nächste Abgleich liest nur den Rest, Seite zeigt „x von n (… %)“; Knöpfe mit Ordner (ändern, exportieren) und ohne (synchronisieren, importieren, exportieren).
+"""Abgleich mit Fortschritt (data/folder.js, pages/sync.js): Fortschritt je Datei, unlesbare Dateien werden
+übersprungen → der nächste Abgleich liest nur den Rest, Seite zeigt „x von n (… %)“; Knöpfe mit Ordner (ändern, exportieren) und ohne (synchronisieren, importieren, exportieren).
 Standort in der App (core/native.js): eine gemeinsame Abfrage für alle, jede Sekunde statt alle 10 s; ohne Recht aufs
 Plugin („not allowed“) weiter über den Standort des WebViews."""
 import json
@@ -28,11 +28,10 @@ localStorage.setItem('wmap.tracks.keep', '"all"');
   const be = {
     permission: async () => 'granted',
     list: async () => [...files].map(([path, f]) => ({ path, lastModified: f.modified })),
-    // Abbruch mitten im Abgleich (wie ein Seitenwechsel): Lesefehler übergeht der Abgleich,
-    // darum hier ein Inhalt, an dem er selbst scheitert
+    // Ab `fail` ein Inhalt, an dem das Einlesen scheitert: Der Abgleich überspringt diese Dateien
     read: async (p) => {
       reads += 1;
-      if (reads > fail) return { match() { throw new Error('Seite gewechselt'); } };
+      if (reads > fail) return { match() { throw new Error('unlesbar'); } };
       await new Promise((r) => setTimeout(r, 240));
       return files.get(p).text;
     },
@@ -45,21 +44,21 @@ localStorage.setItem('wmap.tracks.keep', '"all"');
   addEventListener('wmap:folder', (e) => { if (e.detail?.partial) partial.push(e.detail.imported); });
   folder._useBackend(be, 'Nextcloud');
 
-  // 1. Abbruch nach 55 Dateien (wie ein Seitenwechsel)
-  fail = 55;
-  let err = null;
-  try { await folder.sync(); } catch (e) { err = e.message; }
-  const firstReads = reads;
-  // Seite zeigt beim Abgleich den Fortschritt
-  const out = { err, firstReads, events: events.length, last: events.filter((e) => e.n).at(-1), partial };
-  // 2. Weiter: nur, was noch nicht im Stand war. Die Seite zeigt dabei den Fortschritt
+  // 1. Die letzten fünf Dateien sind unlesbar: Die übrigen 55 kommen trotzdem an. Die Seite zeigt dabei den Fortschritt
   // (Firefox kann keine Ordner – für die Anzeige tun wir so)
   folder.supported = true;
+  fail = 55;
+  let err = null;
+  const first = folder.sync().catch((e) => { err = e.message; });
+  let busyText = null;
+  for (let i = 0; i < 100 && !/%/.test(busyText ?? ''); i += 1) { await new Promise((r) => setTimeout(r, 30)); busyText = document.querySelector('.folder-progress')?.innerText ?? busyText; }
+  await first;
+  const firstReads = reads;
+  const firstCount = (await tracks.all()).filter((t) => t.id.startsWith('prog')).length;
+  const out = { err, firstReads, firstCount, busyText, events: events.length, last: events.filter((e) => e.n).at(-1), partial };
+  // 2. Weiter: nur, was noch nicht im Stand war
   fail = Infinity; reads = 0; events.length = 0;
-  const p = folder.sync();
-  await new Promise((r) => setTimeout(r, 120));
-  out.busyText = document.querySelector('.folder-progress')?.innerText ?? null;
-  out.second = await p;
+  out.second = await folder.sync();
   out.secondReads = reads;
   out.done = events.some((e) => e.done);
   out.count = (await tracks.all()).filter((t) => t.id.startsWith('prog')).length;
@@ -195,7 +194,7 @@ with Browser(width=420, height=900) as b:
     b.js("const s = document.createElement('script'); s.type = 'module'; s.textContent = arguments[0]; document.head.append(s);", FOLDER)
     r = json.loads(b.wait("return window.__result", 120))
     print(json.dumps(r, ensure_ascii=False, indent=1))
-    ok = isinstance(r, dict) and r['err'] == 'Seite gewechselt' and r['events'] > 5 and r['partial'] \
+    ok = isinstance(r, dict) and r['err'] is None and r['firstCount'] == 55 and r['events'] > 5 and r['partial'] \
         and r['secondReads'] < 40 and r['count'] == 60 and r['done'] and r['pendingAfter'] is False \
         and r['busyText'] and '%' in r['busyText'] and not r['backupSection'] and r['idle'] == [False, True] \
         and r['withFolder'] == ['Jetzt abgleichen', 'Ordner ändern', 'Exportieren (ZIP)', 'Trennen'] \

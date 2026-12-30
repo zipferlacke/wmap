@@ -39,7 +39,7 @@
     display: grid;
     padding: .15rem .55rem;
     border: 1px solid color-mix(in srgb, var(--route) 50%, transparent);
-    border-radius: .6rem;
+    border-radius: calc(.6rem * var(--round));
     background: #fff;
     color: var(--route-dark);
     box-shadow: 0 1px 4px rgb(0 0 0 / .25);
@@ -83,7 +83,7 @@
             background: none;
             cursor: pointer;
             text-align: left;
-            border-radius: .4rem;
+            border-radius: calc(.4rem * var(--round));
             &:hover { background: var(--surface-2); }
             .msr { color: var(--route); font-size: 1.15rem; }
         }
@@ -158,7 +158,7 @@ body.route-view:not(.navigating) .maplibregl-user-location-dot {
     z-index: 9;
     left: 50%;
     transform: translateX(-50%);
-    border-radius: 999px;
+    border-radius: var(--pill);
     background: var(--surface);
     box-shadow: var(--shadow);
     height: 2.4rem;
@@ -184,7 +184,7 @@ body.route-view:not(.navigating) .maplibregl-user-location-dot {
     transform: translate(-50%, -.5rem);
     max-width: calc(100vw - 2rem);
     padding: .5rem 1rem;
-    border-radius: .75rem;
+    border-radius: calc(.75rem * var(--round));
     /* wie Sheet und Suchleiste: hell im hellen, dunkel im dunklen Modus */
     background: var(--surface);
     color: inherit;
@@ -199,5 +199,14 @@ body.route-view:not(.navigating) .maplibregl-user-location-dot {
     .toast-action {
         border: 0; background: none; padding: .2rem .1rem;
         color: var(--route); font: inherit; font-weight: 600; cursor: pointer;
+    }
+}
+
+/* Eingebettet auf einer fremden Webseite (index.html?einbetten, karte.html?nur=karte): nur die Karte */
+html.embed {
+    :is(.appnav, .appbar, .rec, .tour-head) { display: none !important; }
+    .embed-open {
+        position: absolute; right: .5rem; bottom: .5rem; z-index: 3; padding: .2rem .6rem; border-radius: var(--pill);
+        background: var(--surface); color: var(--route); font-size: var(--fs-100); text-decoration: none; box-shadow: 0 1px 4px #0003;
     }
 }

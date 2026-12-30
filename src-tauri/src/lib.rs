@@ -1,5 +1,6 @@
 //! WMap als App: dieselben Web-Dateien wie im Browser (web/, von
 //! web-kopieren.sh kopiert) in einem eigenen Fenster.
+mod fetch;
 use tauri::{Manager, Url};
 use tauri_plugin_deep_link::DeepLinkExt;
 
@@ -34,7 +35,7 @@ pub fn run() {
   let builder = builder.plugin(tauri_plugin_browser::init());
   builder
     .manage(Pending::default())
-    .invoke_handler(tauri::generate_handler![overpass, pending_link])
+    .invoke_handler(tauri::generate_handler![overpass, pending_link, fetch_url])
     .setup(|app| {
       if cfg!(debug_assertions) {
         app.handle().plugin(
@@ -188,11 +189,27 @@ fn allow_geolocation(app: &tauri::App) -> tauri::Result<()> {
   Ok(())
 }
 
-/// Nur diese Server (js/core/config.js API.overpass) – kein allgemeiner Abruf aus der Seite
-const OVERPASS: [&str; 3] = [
+/// Beliebige https-Adresse direkt vom Gerät abrufen (fetch.rs, js/services/fetch.js)
+#[tauri::command]
+async fn fetch_url(url: String, method: String, headers: Vec<(String, String)>, body: Option<Vec<u8>>, open: bool) -> Result<tauri::ipc::Response, String> {
+  tauri::async_runtime::spawn_blocking(move || fetch::fetch(&url, &method, &headers, body, open))
+    .await
+    .map_err(|e| e.to_string())?
+    .map(tauri::ipc::Response::new)
+}
+
+/// Nur diese Server (js/core/config.js API.overpass, js/services/overpass-regions.js) – kein allgemeiner Abruf aus der Seite
+const OVERPASS: [&str; 10] = [
   "https://overpass-api.de/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  "https://ovp.dresel.systems/api/interpreter",
+  "https://ovp.dresel.systems/api-na/interpreter",
+  "https://ovp.dresel.systems/api-ca/interpreter",
+  "https://ovp.dresel.systems/api-sa/interpreter",
+  "https://ovp.dresel.systems/api-as/interpreter",
+  "https://ovp.dresel.systems/api-af/interpreter",
+  "https://ovp.dresel.systems/api-oc/interpreter",
 ];
 
 /// Overpass-Anfrage aus den Apps (js/services/overpass.js). Die Regeln der

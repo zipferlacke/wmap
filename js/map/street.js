@@ -1,19 +1,21 @@
 /**
  * Street View: als Mensch auf der Straße stehen und umhergehen – Kamera auf Augenhöhe (1,7 m über dem Gelände),
- * der Boden als Modell aus den Kartendaten (map/street-look.js: Straßen in echter Breite, Gehwege, Rasen), Häuser mit
+ * der Boden als Modell aus den Kartendaten (map/street-look.js: Straßen in echter Breite, Gehwege, Rasen), Häuser mit gezeichneten
  * Fenstern (map/buildings.js).
  *
  *   Rechner   Klick ins Bild fängt die Maus: sie dreht den Blick, gleichzeitig gehen
  *             W / S (↑ / ↓)   vor / zurück          A / D        seitwärts
  *             Q / E (← / →)   drehen                R / F        nach oben / unten schauen
- *             Shift           laufen                Mausrad      vor / zurück
+ *             2× W, halten    rennen                Mausrad      vor / zurück
+ *             Leertaste / Shift  fliegen: hoch / runter (bis 80 m; man bleibt auf der Höhe, landet auf Dächern);
+ *                                in der Luft geht der Blick bis senkrecht nach unten
  *             Esc gibt die Maus frei, ein zweites Esc beendet
  *   Handy     Ein Finger dreht den Blick (seitwärts doppelt so weit wie der Finger); Zoomgeste: vor / zurück
  *   Geschäfte farbiges Erdgeschoss, Name an der Fassade; hinschauen öffnet unten ihren Dialog (map/street-shops.js);
  *             Bushaltestellen als Wartehäuschen
  *   Oben      wo man ist: die Haltestelle (bis 15 m) oder die Straße bzw. der Platz – Beschriftungen der Karte sind aus (MapLibre
  *             zeichnet sie durch Hauswände); Häuser nur im Umkreis von 250 m (map/buildings.js setFocus)
- *   Beide     Nicht in Häuser: vor der Wand stehen bleiben oder an ihr entlang; doppelt tippen: dorthin gehen; „Teilen“: Link auf genau diese Ansicht; Esc oder „Karte“ beendet
+ *   Beide     Nicht in Häuser (die gezeichneten, map/buildings.js top): vor der Wand stehen bleiben oder an ihr entlang, darüber hinweg fliegen geht; doppelt tippen: dorthin gehen; „Teilen“: Link auf genau diese Ansicht; Esc oder „Karte“ beendet
  *
  * Die Kamera steht fest auf ihrem Punkt; MapLibre bekommt Mitte, Zoom und Neigung aus Kamera-Ort, Höhe und
  * Blickrichtung (`camera`, gerechnet wie `calculateCameraOptionsFromCameraLngLatAltRotation`, die Mitte aber auf dem
@@ -26,11 +28,15 @@ import { destination } from '../core/geo.js';
 import { modelLook } from './street-look.js';
 import { streetShops } from './street-shops.js';
 import { t } from '../core/i18n.js';
+import { OFFICIAL_CREDIT } from '../core/config.js';
 
 const EYE = 1.7;                        // Augenhöhe (m)
 const FOV = 60;                         // Blickwinkel senkrecht (Grad)
-const LOOK = { min: 55, max: 150, start: 82 };        // 90 = Horizont, 150 = 60° in den Himmel
+const LOOK = { min: 55, max: 150, start: 82 };        // 90 = Horizont, 150 = 60° in den Himmel; in der Luft ab 0 = senkrecht nach unten
 const WALK = 1.6, RUN = 6;              // m/s
+const FLY = 15, FLY_FAST = 60, LIFT = 14; // m/s in der Luft, schnell, hoch und runter
+const CEILING = 80;                     // so hoch über dem Boden höchstens (m)
+const TWICE = 350;                      // ms zwischen zweimal W
 const TURN = 70;                        // Grad/s mit Q/E
 const MOUSE = 0.15;                     // Grad je Pixel Mausbewegung (gefangene Maus)
 const PINCH = 14;                       // m je Verdopplung des Fingerabstands
@@ -49,6 +55,8 @@ const HANDLERS = ['dragPan', 'dragRotate', 'scrollZoom', 'touchZoomRotate', 'tou
 export function streetView(map, { base = () => 'map', setBase = () => {}, onShare = null, poi = null } = {}) {
   let on = false;
   let pos = null, bearing = 0, look = LOOK.start, ground = null;
+  let up = 0;                           // Flughöhe über dem Boden (m)
+  let fast = false, lastW = 0;          // zweimal W gedrückt und gehalten
   let before = null;                    // was beim Beenden wiederkommt
   let hud = null, raf = null, last = 0;
   const down = new Set();
@@ -60,25 +68,42 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
   const focus = { point: null, radius: 250 };   // Häuser nur im Umkreis (map/buildings.js setFocus)
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lowest = () => (up > 0.5 ? 0 : LOOK.min);
+  /** Blick heben (+) oder senken: in der Luft bis senkrecht nach unten, am Boden bis LOOK.min */
+  const tiltBy = (d) => { look = clamp(look + d, Math.min(look, lowest()), LOOK.max); };
 
   /*
-   * Nicht in Häuser gehen: der Schritt (mit 40 cm Abstand zur Wand) endet in einem Haus → nur den Teil entlang
-   * der Wand gehen (Nord/Süd oder Ost/West), sonst stehen bleiben. Wer schon drin steht (geteilter Punkt), kommt
-   * heraus. → ob es weiterging
+   * Nicht in Häuser gehen: In kleinen Schritten wird geprüft, ob rundum 60 cm frei sind. Ist geradeaus eine Wand, geht es in
+   * die nächste freie Richtung bis 75° daneben weiter (an der Wand entlang, um so viel langsamer), sonst bleibt man stehen.
+   * Wer schon drin steht (geteilter Punkt), kommt heraus. Über einem Haus zählt seine Höhe. → ob es weiterging
    */
-  const BODY = 0.4;
+  const BODY = 0.6, STRIDE = 0.3;
   const inHouse = (p) => !!map.wmapBuildings?.inside?.(p);
+  const solid = (p) => (map.wmapBuildings?.top?.(p) ?? -Infinity) > (ground ?? 0) + up + 0.3;
+  const free = (p) => !solid(p) && ![0, 60, 120, 180, 240, 300].some((a) => solid(destination(p, a, BODY)));
   function step(dir, m) {
     if (!m) return false;
-    const to = destination(pos, dir, m);
-    const probe = destination(pos, dir, m + Math.sign(m) * BODY);
-    if (!inHouse(probe) || inHouse(pos)) { pos = to; return true; }
-    // An der Wand entlang: die beiden Anteile einzeln
-    for (const part of [[to[0], pos[1]], [pos[0], to[1]]]) {
-      const ahead = [pos[0] + (part[0] - pos[0]) * (1 + BODY / Math.abs(m)), pos[1] + (part[1] - pos[1]) * (1 + BODY / Math.abs(m))];
-      if ((part[0] !== pos[0] || part[1] !== pos[1]) && !inHouse(ahead)) { pos = part; return true; }
+    const n = Math.ceil(Math.abs(m) / STRIDE), one = m / n;
+    let went = false;
+    for (let i = 0; i < n; i += 1) {
+      const stuck = !free(pos), within = stuck && solid(pos);
+      const next = [0, 15, -15, 30, -30, 45, -45, 60, -60, 75, -75].map((a) => [a, one * Math.cos(a * RAD)])
+        .map(([a, d]) => () => destination(pos, dir + a, d)).reduce((hit, at) => {
+          if (hit) return hit;
+          const p = at();
+          // Zu nah an der Wand (sie kam erst dazu): weg darf man, hinein nicht
+          return within || free(p) || (stuck && !solid(p)) ? p : null;
+        }, null);
+      if (!next) return went;
+      pos = next; went = true;
     }
-    return false;
+    return went;
+  }
+  /** Steigen und sinken: auf den Boden oder das Dach unter einem, höchstens CEILING */
+  function lift(m) {
+    const roof = map.wmapBuildings?.top?.(pos) ?? -Infinity;
+    const floor = roof > (ground ?? 0) && !solid(pos) ? roof - ground : 0;
+    up = clamp(up + m, Math.min(floor, CEILING), CEILING);
   }
 
   /*
@@ -91,9 +116,10 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
     // Genau 90°: Kamera und Mitte gleich hoch – MapLibre rechnet dann für die Kachel unter einem atan(0/0) (NaN)
     const tilt = Math.abs(look - 90) < 0.05 ? 90.05 : look;
     const pitch = tilt * RAD, dir = bearing * RAD;
-    // Mitte am Boden in Blickrichtung – flacher als 80° (und nach oben) 10 m vor einem in der Luft
-    const along = look < 80 ? EYE / Math.cos(pitch) : 10;
-    const from = maplibregl.MercatorCoordinate.fromLngLat(pos, g + EYE);
+    // Mitte am Boden in Blickrichtung – flacher als 80° (und nach oben) 10 m vor einem in der Luft, im Flug entsprechend weiter
+    const high = EYE + up;
+    const along = Math.min(250, look < 80 ? high / Math.cos(pitch) : (10 * high) / EYE);
+    const from = maplibregl.MercatorCoordinate.fromLngLat(pos, g + high);
     const dx = Math.sin(pitch) * Math.sin(dir), dy = -Math.sin(pitch) * Math.cos(dir);
     let k = along * from.meterInMercatorCoordinateUnits(), at = from;
     for (let i = 0; i < 5; i += 1) {
@@ -102,7 +128,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
     }
     const tr = map._camera?.transform ?? map.transform;
     const zoom = Math.log2(tr.height / 2 / Math.tan((FOV * RAD) / 2) / k / (tr.tileSize ?? 512));
-    return { center: at.toLngLat(), zoom, elevation: g + EYE - along * Math.cos(pitch), bearing, pitch: tilt };
+    return { center: at.toLngLat(), zoom, elevation: g + high - along * Math.cos(pitch), bearing, pitch: tilt };
   }
 
   /*
@@ -125,7 +151,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
     const g = map.queryTerrainElevation(pos) ?? ground ?? 0;
     ground = ground == null || !dt ? g : ground + (g - ground) * Math.min(1, dt * 8);
     map.jumpTo(camera(ground));
-    shown = [pos[0], pos[1], bearing, look];
+    shown = [pos[0], pos[1], bearing, look, up];
   }
 
   const frame = (stamp) => {
@@ -134,13 +160,17 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
     // Langsame Bilder (schwaches Handy): die Zeit trotzdem ganz nehmen, nur nach langer Pause nicht springen
     const dt = last ? Math.min(0.25, (stamp - last) / 1000) : 1 / 60;
     last = stamp;
-    const speed = down.has('shift') ? RUN : WALK;
+    const rise = (down.has(' ') ? 1 : 0) - (down.has('shift') ? 1 : 0);
+    if (rise) lift(rise * LIFT * (fast ? 2 : 1) * dt);
+    const speed = up > 0.5 ? (fast ? FLY_FAST : FLY) : fast ? RUN : WALK;
     const fwd = (down.has('w') || down.has('arrowup') ? 1 : 0) - (down.has('s') || down.has('arrowdown') ? 1 : 0);
     const side = (down.has('d') ? 1 : 0) - (down.has('a') ? 1 : 0);
     const turn = (down.has('e') || down.has('arrowright') ? 1 : 0) - (down.has('q') || down.has('arrowleft') ? 1 : 0);
     const tilt = (down.has('r') ? 1 : 0) - (down.has('f') ? 1 : 0);
     if (turn) bearing += turn * TURN * dt;
-    if (tilt) look = clamp(look + tilt * 40 * dt, LOOK.min, LOOK.max);
+    if (tilt) tiltBy(tilt * 40 * dt);
+    // Gelandet mit Blick nach unten: er hebt sich von selbst
+    if (look < lowest()) look = Math.min(lowest(), look + 90 * dt);
     if (fwd || side) glide = null;
     if (fwd) step(bearing, fwd * speed * dt);
     if (side) step(bearing + 90, side * speed * dt);
@@ -155,7 +185,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       glide.left -= m;
       if (!step(glide.dir, m) || glide.left <= 0.05) glide = null;
     }
-    const moved = shown[0] !== pos[0] || shown[1] !== pos[1] || shown[2] !== bearing || shown[3] !== look;
+    const moved = shown[0] !== pos[0] || shown[1] !== pos[1] || shown[2] !== bearing || shown[3] !== look || shown[4] !== up;
     // Auch im Stand: kommt feineres Gelände nach, rückt die Kamera auf die richtige Höhe
     // (im Stand nur alle 0,5 s – queryTerrainElevation ist teuer)
     if (moved || stamp - groundAt > 500) {
@@ -163,6 +193,11 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       const g = map.queryTerrainElevation(pos) ?? ground;
       if (moved || Math.abs(g - ground) > 0.02) place(dt);
     }
+    // … und wenn die amtlichen Gebäude dazukommen (Quellenangabe)
+    const official = map.wmapBuildings?.officialCount?.() ?? 0;
+    if (official !== credited) { credited = official; told = 0; }
+    // Straße noch unbekannt (die Kacheln kommen erst): einmal je Sekunde nachsehen
+    if (!road && stamp - told > 1000) told = 0;
     if (moved || !told) paintTop(stamp);
     // Später dazugekommene Symbole (Ampeln, Treffer …) auch aus – sie stünden quer durchs Bild; einmal je Sekunde
     if (stamp - hidAt > 1000) {
@@ -174,12 +209,15 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       }
     }
     focus.point = pos;
-    shops?.frame({ pos, bearing, look, eye: (ground ?? 0) + EYE, ground: ground ?? 0, fov: FOV }, stamp);
+    // Von oben sieht man weiter: Häuser in größerem Umkreis
+    const radius = up > 12 ? 450 : up < 6 ? 250 : focus.radius;
+    if (radius !== focus.radius) { focus.radius = radius; map.wmapBuildings?.rebuild(); }
+    shops?.frame({ pos, bearing, look, eye: (ground ?? 0) + EYE + up, ground: ground ?? 0, fov: FOV }, stamp);
   };
 
   /* ── Tasten ─────────────────────────────────────────────────────────────── */
 
-  const KEYS = new Set(['w', 'a', 's', 'd', 'q', 'e', 'r', 'f', 'shift', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright']);
+  const KEYS = new Set(['w', 'a', 's', 'd', 'q', 'e', 'r', 'f', ' ', 'shift', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright']);
   const typing = (e) => e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
   function keydown(e) {
     if (!on || typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -188,12 +226,18 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       if (document.querySelector('dialog[open]:modal')) return;
       e.preventDefault(); e.stopImmediatePropagation(); api.stop(); return;
     }
-    if (!KEYS.has(k)) return;
+    if (!KEYS.has(k) || document.querySelector('dialog[open]:modal')) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    if ((k === 'w' || k === 'arrowup') && !e.repeat) { fast = e.timeStamp - lastW < TWICE; lastW = e.timeStamp; }
     down.add(k);
   }
-  const keyup = (e) => down.delete(e.key.toLowerCase());
-  const blur = () => down.clear();
+  const keyup = (e) => {
+    const k = e.key.toLowerCase();
+    if (k === ' ' && down.has(k)) e.preventDefault();        // sonst löst die Leertaste einen Knopf aus
+    if (k === 'w' || k === 'arrowup') fast = false;
+    down.delete(k);
+  };
+  const blur = () => { down.clear(); fast = false; };
 
   /* ── Maus und Finger ────────────────────────────────────────────────────── */
 
@@ -214,7 +258,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
   function mousemove(e) {
     if (!on || !locked()) return;
     bearing += e.movementX * MOUSE;
-    look = clamp(look - e.movementY * MOUSE, LOOK.min, LOOK.max);
+    tiltBy(-e.movementY * MOUSE);
   }
   function lockchange() {
     document.body.classList.toggle('street-locked', on && locked());
@@ -247,7 +291,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       const r = map.getCanvas().getBoundingClientRect();
       const across = (2 * Math.atan(Math.tan((FOV / 2) * RAD) * (r.width / r.height))) / RAD;
       bearing -= (e.clientX - px) * (across / r.width) * SWIPE;
-      look = clamp(look + (e.clientY - py) * (FOV / r.height), LOOK.min, LOOK.max);
+      tiltBy((e.clientY - py) * (FOV / r.height));
       place();
     } else if (pointers.size === 2 && pinch) {
       // Auseinander: vor, zusammen: zurück
@@ -282,7 +326,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
     const below = (90 - look) * RAD + Math.atan((e.clientY - r.top - r.height / 2) * half);
     if (below < 0.3 * RAD) return;                     // über dem Horizont
     const side = Math.atan((e.clientX - r.left - r.width / 2) * half * Math.cos(below));
-    const dist = EYE / Math.tan(below);
+    const dist = (EYE + up) / Math.tan(below);
     if (dist > 300) return;
     // Nicht bis an die Wand: 1,5 m davor stehen bleiben
     glide = { dir: bearing + side / RAD, left: Math.max(0, dist - 1.5) };
@@ -342,7 +386,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
   }
 
   let groundAt = 0;
-  let top = null, told = 0;
+  let top = null, told = 0, credited = 0, road = '', roadAt = null;
   const nameOf = (p) => p['name:de'] ?? p.name_de ?? p.name ?? '';
   function meters(a, b) {
     const k = 111320, kx = k * Math.cos(a[1] * RAD);
@@ -357,7 +401,10 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
   function paintTop(now) {
     if (!top || now - told < 500) return;
     told = now;
-    let road = '', best = 30;
+    let best = 30;
+    // Nah dran zerlegt MapLibre die Kacheln in kleine Stücke, manchen fehlt der Name – dann gilt der letzte noch 40 m weit
+    const was = roadAt && Math.hypot(...meters(pos, roadAt)) < 40 ? road : '';
+    road = '';
     for (const f of map.querySourceFeatures('openmaptiles', { sourceLayer: 'transportation_name' })) {
       const name = nameOf(f.properties);
       if (!name) continue;
@@ -369,10 +416,13 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
         }
       }
     }
+    if (road) roadAt = [...pos]; else road = was;
     // Nur, wo man ist: an einer Haltestelle (bis 15 m) ihr Name, sonst die Straße bzw. der Platz
     const stop = shops?.stopAt(pos);
     const html = stop ? `<b>${t('street.stop', { name: esc(stop) })}</b>` : road ? `<b>${esc(road)}</b>` : `<b>${t('street.off_road')}</b>`;
-    if (top.innerHTML !== html) top.innerHTML = html;
+    // Fenster und Türen sind gezeichnet, nicht aufgenommen – das steht immer dabei
+    const note = `<small>${t('street.drawn')}</small>${credited ? `<small>${OFFICIAL_CREDIT}</small>` : ''}`;
+    if (top.innerHTML !== html + note) top.innerHTML = html + note;
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -401,8 +451,8 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
 
   const api = {
     get active() { return on; },
-    /** Wo man steht und wohin man schaut: { point, bearing, look } */
-    get where() { return on ? { point: [...pos], bearing, look } : null; },
+    /** Wo man steht und wohin man schaut: { point, bearing, look, up (m über dem Boden) } */
+    get where() { return on ? { point: [...pos], bearing, look, up } : null; },
     /** Auf dem Punkt (sonst der Bildmitte) auf die Straße stellen, Blick wie die Karte gerade – oder genau wie
      *  geteilt ({ point, bearing, look }) */
     start(at = null) {
@@ -427,7 +477,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       bearing = shared?.bearing ?? street?.bearing ?? map.getBearing();
       look = clamp(shared?.look ?? LOOK.start, LOOK.min, LOOK.max);
       ground = null;
-      push = 0; glide = null;
+      push = 0; glide = null; up = 0; fast = false; focus.radius = 250;
       for (const h of before.handlers) map[h].disable();
       // Gelände muss an sein – die Kamera folgt ihm
       if (!before.terrain && map.getSource('terrain')) map.setTerrain({ source: 'terrain', exaggeration: 1.5 });
@@ -440,11 +490,13 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       before.look = modelLook(map);
       before.cameraPoint = fixCameraPoint();
       document.body.classList.add('street-view');
+      map.resize();                    // jetzt über das ganze Fenster (css/app/layers.css)
       // Häuser nur im Umkreis – der Punkt wird mitgelesen, während man geht
       focus.point = pos;
       map.wmapBuildings?.setFocus(focus);
       shops = streetShops(map, {
         inside: (p) => !!map.wmapBuildings?.inside?.(p),
+        banded: (p) => map.wmapBuildings?.banded?.(p) ?? true,
         onOpen: (f) => poi?.open(f), onClose: () => poi?.close(), isOpen: () => !!poi?.isOpen(),
       });
       top = Object.assign(document.createElement('div'), { className: 'street-top', role: 'status' });
@@ -491,6 +543,7 @@ export function streetView(map, { base = () => 'map', setBase = () => {}, onShar
       map.wmapBuildings?.setFocus(null);
       for (const id of before.symbols) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'visible');
       document.body.classList.remove('street-view');
+      map.resize();
       if (before.fov != null) map.setVerticalFieldOfView(before.fov);
       if (before.clamped != null) map.setCenterClampedToGround(before.clamped);
       if (!before.terrain) map.setTerrain(null);
