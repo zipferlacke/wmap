@@ -1,5 +1,7 @@
-• Open FIT files, take over several files at once
-• Linked folder: just put files in
-• Share a tour by link or as a file
-• Health Connect without speed
-• Fixed: recording with the screen off, geo: links
+• Syncs directly with your cloud, even if it can only be reached at home
+• Map appears faster, even on a poor connection
+• Real roofs and heights in Germany
+• Create and share your own maps with points
+• Tidier list of tours, by year and month
+• Themes for the app, light and dark
+• Fixed: navigation speaks the language WMap is set to

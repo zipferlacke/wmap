@@ -1,14 +1,72 @@
 <de-DE>
-• FIT-Dateien öffnen, mehrere Dateien auf einmal übernehmen
-• Verbundener Ordner: Dateien einfach hineinlegen
-• Tour teilen per Link oder als Datei
-• Health Connect ohne Geschwindigkeit
-• Fehler behoben: Aufzeichnen bei ausgeschaltetem Bildschirm, geo:-Links
+• Abgleich direkt mit deiner Cloud, auch wenn sie nur zu Hause erreichbar ist
+• Karte schneller da, auch bei schlechtem Netz
+• Echte Dächer und Höhen in Deutschland
+• Eigene Karten mit Punkten anlegen und teilen
+• Übersicht der Touren aufgeräumt, nach Jahren und Monaten
+• Themes für die App, hell und dunkel
+• Behoben: Navigation spricht in der Sprache von WMap
 </de-DE>
 <en-US>
-• Open FIT files, take over several files at once
-• Linked folder: just put files in
-• Share a tour by link or as a file
-• Health Connect without speed
-• Fixed: recording with the screen off, geo: links
+• Syncs directly with your cloud, even if it can only be reached at home
+• Map appears faster, even on a poor connection
+• Real roofs and heights in Germany
+• Create and share your own maps with points
+• Tidier list of tours, by year and month
+• Themes for the app, light and dark
+• Fixed: navigation speaks the language WMap is set to
 </en-US>
+<en-GB>
+• Syncs directly with your cloud, even if it can only be reached at home
+• Map appears faster, even on a poor connection
+• Real roofs and heights in Germany
+• Create and share your own maps with points
+• Tidier list of tours, by year and month
+• Themes for the app, light and dark
+• Fixed: navigation speaks the language WMap is set to
+</en-GB>
+<fr-FR>
+• Synchronisation directe avec votre cloud, même accessible seulement chez vous
+• Carte affichée plus vite, même avec un mauvais réseau
+• Vrais toits et hauteurs en Allemagne
+• Créer et partager ses propres cartes avec des points
+• Liste des parcours plus claire, par année et par mois
+• Thèmes pour l’application, clair et sombre
+• Corrigé : la navigation parle la langue de WMap
+</fr-FR>
+<da-DK>
+• Synkroniserer direkte med din cloud, også hvis den kun kan nås hjemme
+• Kortet er der hurtigere, også med dårligt net
+• Rigtige tage og højder i Tyskland
+• Lav og del dine egne kort med punkter
+• Ryddeligere oversigt over ture, efter år og måned
+• Temaer til appen, lys og mørk
+• Rettet: navigationen taler samme sprog som WMap
+</da-DK>
+<no-NO>
+• Synkroniserer direkte med skyen din, også hvis den bare kan nås hjemme
+• Kartet kommer raskere, også med dårlig nett
+• Ekte tak og høyder i Tyskland
+• Lag og del dine egne kart med punkter
+• Ryddigere oversikt over turer, etter år og måned
+• Temaer for appen, lys og mørk
+• Rettet: navigasjonen snakker samme språk som WMap
+</no-NO>
+<pl-PL>
+• Synchronizacja bezpośrednio z twoją chmurą, nawet dostępną tylko w domu
+• Mapa pojawia się szybciej, także przy słabej sieci
+• Prawdziwe dachy i wysokości w Niemczech
+• Tworzenie i udostępnianie własnych map z punktami
+• Przejrzystsza lista tras, według lat i miesięcy
+• Motywy aplikacji, jasne i ciemne
+• Naprawiono: nawigacja mówi w języku WMap
+</pl-PL>
+<sv-SE>
+• Synkar direkt med ditt moln, även om det bara går att nå hemma
+• Kartan visas snabbare, även med dåligt nät
+• Riktiga tak och höjder i Tyskland
+• Skapa och dela egna kartor med punkter
+• Tydligare lista över turer, efter år och månad
+• Teman för appen, ljust och mörkt
+• Åtgärdat: navigeringen talar samma språk som WMap
+</sv-SE>

@@ -1,0 +1,7 @@
+• Synchronizacja bezpośrednio z twoją chmurą, nawet dostępną tylko w domu
+• Mapa pojawia się szybciej, także przy słabej sieci
+• Prawdziwe dachy i wysokości w Niemczech
+• Tworzenie i udostępnianie własnych map z punktami
+• Przejrzystsza lista tras, według lat i miesięcy
+• Motywy aplikacji, jasne i ciemne
+• Naprawiono: nawigacja mówi w języku WMap

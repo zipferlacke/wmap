@@ -1,0 +1,7 @@
+• Syncs directly with your cloud, even if it can only be reached at home
+• Map appears faster, even on a poor connection
+• Real roofs and heights in Germany
+• Create and share your own maps with points
+• Tidier list of tours, by year and month
+• Themes for the app, light and dark
+• Fixed: navigation speaks the language WMap is set to

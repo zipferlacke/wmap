@@ -1,0 +1,7 @@
+• Synkar direkt med ditt moln, även om det bara går att nå hemma
+• Kartan visas snabbare, även med dåligt nät
+• Riktiga tak och höjder i Tyskland
+• Skapa och dela egna kartor med punkter
+• Tydligare lista över turer, efter år och månad
+• Teman för appen, ljust och mörkt
+• Åtgärdat: navigeringen talar samma språk som WMap

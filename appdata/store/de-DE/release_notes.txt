@@ -1,5 +1,7 @@
-• FIT-Dateien öffnen, mehrere Dateien auf einmal übernehmen
-• Verbundener Ordner: Dateien einfach hineinlegen
-• Tour teilen per Link oder als Datei
-• Health Connect ohne Geschwindigkeit
-• Fehler behoben: Aufzeichnen bei ausgeschaltetem Bildschirm, geo:-Links
+• Abgleich direkt mit deiner Cloud, auch wenn sie nur zu Hause erreichbar ist
+• Karte schneller da, auch bei schlechtem Netz
+• Echte Dächer und Höhen in Deutschland
+• Eigene Karten mit Punkten anlegen und teilen
+• Übersicht der Touren aufgeräumt, nach Jahren und Monaten
+• Themes für die App, hell und dunkel
+• Behoben: Navigation spricht in der Sprache von WMap
