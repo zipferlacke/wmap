@@ -211,13 +211,13 @@
         "sv": "Skidbackar och järnvägar"
       },
       "text": {
-        "de": "Unter „Ebenen“ blendest du jetzt Skipisten mit Loipen, Skitouren und Rodelbahnen ein, außerdem Bahnstrecken mit einer Farbe je Art.",
-        "da": "Under „Lag“ kan du nu vise skipister, løjper, skiture og kælkebaner samt jernbaner med en farve for hver type.",
-        "en": "Under “Layers” you can now show ski slopes with cross-country trails, ski tours and sledging runs, plus railway lines with a colour per type.",
-        "fr": "Dans « Couches », affichez les pistes de ski, de fond, de ski de randonnée et de luge, ainsi que les voies ferrées, une couleur par type.",
-        "nb": "Under «Lag» kan du nå vise skibakker, løyper, skiturer og akebakker samt jernbaner med en farge for hver type.",
-        "pl": "W „Warstwach” włączysz teraz trasy zjazdowe, biegowe, skiturowe i saneczkowe oraz linie kolejowe z osobnym kolorem dla każdego rodzaju.",
-        "sv": "Under ”Lager” kan du nu visa skidbackar, spår, skidturer och pulkabackar samt järnvägar med en färg per typ."
+        "de": "Neu unter „Erweiterungen“: Skipisten mit Loipen, Skitouren und Rodelbahnen, außerdem Bahnstrecken mit einer Farbe je Art.",
+        "da": "Nyt under „Udvidelser“: skipister, løjper, skiture og kælkebaner samt jernbaner med en farve for hver type.",
+        "en": "New under “Extensions”: ski slopes with cross-country trails, ski tours and sledging runs, plus railway lines with a colour per type.",
+        "fr": "Nouveau dans « Extensions » : les pistes de ski, de fond, de ski de randonnée et de luge, ainsi que les voies ferrées, une couleur par type.",
+        "nb": "Nytt under «Utvidelser»: skibakker, løyper, skiturer og akebakker samt jernbaner med en farge for hver type.",
+        "pl": "Nowe w „Rozszerzeniach”: trasy zjazdowe, biegowe, skiturowe i saneczkowe oraz linie kolejowe z osobnym kolorem dla każdego rodzaju.",
+        "sv": "Nytt under ”Tillägg”: skidbackar, spår, skidturer och pulkabackar samt järnvägar med en färg per typ."
       }
     },
     {
@@ -282,6 +282,66 @@
     },
     {
       "title": {
+        "de": "Ebenen übersichtlicher",
+        "da": "Lag-menuen er mere overskuelig",
+        "en": "Clearer layers menu",
+        "fr": "Menu des couches plus clair",
+        "nb": "Mer oversiktlig lagmeny",
+        "pl": "Przejrzystsze warstwy",
+        "sv": "Tydligare lagermeny"
+      },
+      "text": {
+        "de": "Unter „Ebenen“ stehen jetzt nur noch „Karte“, „Satellit“ und „Umsehen“ (Beta), Relief, 3D-Gebäude und was du selbst hinzugefügt hast.",
+        "da": "Under „Lag“ står nu kun „Kort“, „Satellit“ og „Se dig omkring“ (beta), relief, 3D-bygninger og det, du selv har tilføjet.",
+        "en": "“Layers” now only holds “Map”, “Satellite” and “Look around” (beta), relief, 3D buildings and whatever you have added yourself.",
+        "fr": "« Couches » ne contient plus que « Carte », « Satellite » et « Explorer » (bêta), le relief, les bâtiments 3D et ce que tu as ajouté toi-même.",
+        "nb": "Under «Lag» står nå bare «Kart», «Satellitt» og «Se deg rundt» (beta), relieff, 3D-bygninger og det du selv har lagt til.",
+        "pl": "W „Warstwach” są teraz tylko „Mapa”, „Satelita” i „Rozejrzyj się” (beta), rzeźba terenu, budynki 3D i to, co sam dodasz.",
+        "sv": "Under ”Lager” finns nu bara ”Karta”, ”Satellit” och ”Titta runt” (beta), relief, 3D-byggnader och det du själv har lagt till."
+      }
+    },
+    {
+      "title": {
+        "de": "Sperrungen und Baustellen immer dabei",
+        "da": "Spærringer og vejarbejde altid med",
+        "en": "Closures and roadworks always there",
+        "fr": "Routes barrées et travaux toujours affichés",
+        "nb": "Stengninger og veiarbeid alltid med",
+        "pl": "Zamknięcia i roboty drogowe zawsze na mapie",
+        "sv": "Avstängningar och vägarbeten alltid med"
+      },
+      "text": {
+        "de": "Sperrungen und Baustellen siehst du jetzt immer auf der Karte, sobald du nah genug heranzoomst.",
+        "da": "Spærringer og vejarbejde ses nu altid på kortet, når du zoomer tæt nok ind.",
+        "en": "Closures and roadworks now always show on the map once you zoom in close enough.",
+        "fr": "Les routes barrées et les travaux apparaissent maintenant toujours sur la carte dès que tu zoomes assez.",
+        "nb": "Stengninger og veiarbeid vises nå alltid på kartet når du zoomer nær nok.",
+        "pl": "Zamknięcia i roboty drogowe widać teraz zawsze na mapie, gdy wystarczająco ją przybliżysz.",
+        "sv": "Avstängningar och vägarbeten syns nu alltid på kartan när du zoomar in tillräckligt nära."
+      }
+    },
+    {
+      "title": {
+        "de": "Farbe der Linie beim Planen",
+        "da": "Linjens farve under planlægningen",
+        "en": "Line colour while planning",
+        "fr": "Couleur du tracé pendant la planification",
+        "nb": "Farge på linjen under planleggingen",
+        "pl": "Kolor linii podczas planowania",
+        "sv": "Linjens färg när du planerar"
+      },
+      "text": {
+        "de": "Beim Planen einer Tour wählst du direkt unter dem Höhendiagramm, wie die Linie gefärbt ist.",
+        "da": "Når du planlægger en tur, vælger du lige under højdeprofilen, hvordan linjen er farvet.",
+        "en": "When you plan a tour, you choose right below the elevation chart how the line is coloured.",
+        "fr": "Quand tu planifies un itinéraire, tu choisis la couleur du tracé juste sous le profil d’altitude.",
+        "nb": "Når du planlegger en tur, velger du rett under høydeprofilen hvordan linjen er farget.",
+        "pl": "Planując trasę, wybierasz tuż pod wykresem wysokości, jak pokolorowana jest linia.",
+        "sv": "När du planerar en tur väljer du direkt under höjdprofilen hur linjen färgas."
+      }
+    },
+    {
+      "title": {
         "de": "3D-Gebäude ausschalten",
         "da": "Slå 3D-bygninger fra",
         "en": "Switch off 3D buildings",
@@ -291,13 +351,13 @@
         "sv": "Stäng av 3D-byggnader"
       },
       "text": {
-        "de": "Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flach, auch auf dem Satellitenbild.",
-        "da": "Den nye kontakt »3D-bygninger« under »Lag« gør kortet helt fladt, også på satellitbilledet.",
-        "en": "The new “3D buildings” switch under “Layers” makes the map completely flat, on the satellite image too.",
-        "fr": "Le nouveau réglage « Bâtiments 3D » dans « Couches » rend la carte toute plate, même sur l’image satellite.",
-        "nb": "Den nye bryteren «3D-bygninger» under «Lag» gjør kartet helt flatt, også på satellittbildet.",
-        "pl": "Nowy przełącznik „Budynki 3D” w „Warstwy” sprawia, że mapa jest całkiem płaska, także na zdjęciu satelitarnym.",
-        "sv": "Den nya knappen ”3D-byggnader” under ”Lager” gör kartan helt platt, även på satellitbilden."
+        "de": "Mit „3D-Gebäude“ unter „Ebenen“ schaltest du die Häuser aus. Die Karte ist dann ganz flach, auch auf dem Satellitenbild.",
+        "da": "Med »3D-bygninger« under »Lag« slår du husene fra. Så er kortet helt fladt, også på satellitbilledet.",
+        "en": "With “3D buildings” under “Layers” you turn the houses off. The map is then completely flat, on the satellite image too.",
+        "fr": "Avec « Bâtiments 3D » dans « Couches », tu masques les maisons. La carte est alors toute plate, même sur l’image satellite.",
+        "nb": "Med «3D-bygninger» under «Lag» slår du av husene. Da er kartet helt flatt, også på satellittbildet.",
+        "pl": "Przyciskiem „Budynki 3D” w „Warstwy” wyłączasz domy. Mapa jest wtedy całkiem płaska, także na zdjęciu satelitarnym.",
+        "sv": "Med ”3D-byggnader” under ”Lager” stänger du av husen. Då är kartan helt platt, även på satellitbilden."
       }
     },
     {
@@ -393,6 +453,24 @@
       "nb": "I gatevisningen var veien altfor bred foran deg og for smal lenger unna, husene svevde, og skiltene satt for lavt.",
       "pl": "W widoku ulicy droga tuż przed tobą była o wiele za szeroka, a dalej za wąska, domy unosiły się nad ziemią, a szyldy wisiały za nisko.",
       "sv": "I gatuvyn var vägen alldeles för bred framför en och för smal längre bort, husen svävade och skyltarna satt för lågt."
+    },
+    {
+      "de": "Weiter herausgezoomt fehlten die Nummern von Autobahnen und Bundesstraßen.",
+      "da": "Zoomede man længere ud, manglede numrene på motorveje og hovedveje.",
+      "en": "Zoomed out further, the numbers of motorways and main roads were missing.",
+      "fr": "En dézoomant davantage, les numéros des autoroutes et des routes nationales manquaient.",
+      "nb": "Zoomet man lenger ut, manglet numrene på motorveier og riksveier.",
+      "pl": "Po większym oddaleniu mapy brakowało numerów autostrad i dróg krajowych.",
+      "sv": "Längre utzoomat saknades numren på motorvägar och riksvägar."
+    },
+    {
+      "de": "Farbige Linien wie Baustellen auf der Autobahn und Touren lagen über Straßennummern und Ortsnamen. Jetzt bleibt die Beschriftung lesbar.",
+      "da": "Farvede linjer som vejarbejde på motorvejen og ture lå over vejnumre og stednavne. Nu kan teksten altid læses.",
+      "en": "Coloured lines such as motorway roadworks and tours covered road numbers and place names. Labels now stay readable.",
+      "fr": "Les lignes de couleur, comme les travaux sur l’autoroute et les itinéraires, recouvraient les numéros de route et les noms de lieux. Les inscriptions restent maintenant lisibles.",
+      "nb": "Fargede linjer som veiarbeid på motorveien og turer lå over veinumre og stedsnavn. Nå er teksten alltid lesbar.",
+      "pl": "Kolorowe linie, takie jak roboty na autostradzie i trasy, zakrywały numery dróg i nazwy miejscowości. Teraz napisy są czytelne.",
+      "sv": "Färgade linjer som vägarbeten på motorvägen och turer låg över vägnummer och ortnamn. Nu går texten alltid att läsa."
     }
   ]
 }

@@ -24,11 +24,14 @@
                 "Alles, was du teilst, auf einer Seite: „Von mir geteilt“ zeigt alle Karten, Touren und Aufzeichnungen, die andere über einen Link von dir sehen, und wie oft sie geöffnet werden.",
                 "Themes für die App: Unter „Erweiterungen“ › „Themes“ wählst du ein anderes Aussehen oder baust dein eigenes, getrennt für hell und dunkel.",
                 "Cloud ohne Umweg: Mit der neuen App gleicht WMap direkt mit deiner Cloud ab, auch wenn sie nur zu Hause erreichbar ist.",
-                "Skipisten und Bahnstrecken: Unter „Ebenen“ blendest du jetzt Skipisten mit Loipen, Skitouren und Rodelbahnen ein, außerdem Bahnstrecken mit einer Farbe je Art.",
+                "Skipisten und Bahnstrecken: Neu unter „Erweiterungen“: Skipisten mit Loipen, Skitouren und Rodelbahnen, außerdem Bahnstrecken mit einer Farbe je Art.",
                 "Ausschnitt herunterladen: Den sichtbaren Teil der Karte gibt es jetzt als ZIP: als Bild, mit Höhendaten oder beides, dazu Koordinaten und Lizenzen.",
                 "Erweiterungen, selbst gebaut und sicher: Aus Plugins werden Erweiterungen: Du kannst eigene bauen, von GitHub laden und sogar Reiter in „Meine Touren“ ersetzen.",
                 "WMap auf deiner Webseite: Zeig auf deiner Webseite eine Karte mit Suche und Route zu dir, zum Beispiel für die Anfahrt.",
-                "3D-Gebäude ausschalten: Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flach, auch auf dem Satellitenbild.",
+                "Ebenen übersichtlicher: Unter „Ebenen“ stehen jetzt nur noch „Karte“, „Satellit“ und „Umsehen“ (Beta), Relief, 3D-Gebäude und was du selbst hinzugefügt hast.",
+                "Sperrungen und Baustellen immer dabei: Sperrungen und Baustellen siehst du jetzt immer auf der Karte, sobald du nah genug heranzoomst.",
+                "Farbe der Linie beim Planen: Beim Planen einer Tour wählst du direkt unter dem Höhendiagramm, wie die Linie gefärbt ist.",
+                "3D-Gebäude ausschalten: Mit „3D-Gebäude“ unter „Ebenen“ schaltest du die Häuser aus. Die Karte ist dann ganz flach, auch auf dem Satellitenbild.",
                 "Viele Grenzen weg: Eigene Karten, Offline-Gebiete und geplante Touren dürfen jetzt so groß sein, wie du willst.",
                 "Fix 1: „Ordner ändern“ holte erst alles aus dem alten Ordner, bevor man einen neuen wählen konnte. Mit der neuen App steht auch der Pfad des Ordners dabei.",
                 "Fix 2: Kam beim Abgleich eine Tour dazu, sprang die Liste und Jahre klappten auf oder zu.",
@@ -37,7 +40,9 @@
                 "Fix 5: In der Ansicht einer aufgezeichneten Tour lag ihr rechter Rand am Handy unter den Knöpfen der Karte. Jetzt bleibt dort Platz.",
                 "Fix 6: War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.",
                 "Fix 7: Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.",
-                "Fix 8: Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief."
+                "Fix 8: Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief.",
+                "Fix 9: Weiter herausgezoomt fehlten die Nummern von Autobahnen und Bundesstraßen.",
+                "Fix 10: Farbige Linien wie Baustellen auf der Autobahn und Touren lagen über Straßennummern und Ortsnamen. Jetzt bleibt die Beschriftung lesbar."
             ]
         },
         {

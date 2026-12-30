@@ -1,6 +1,6 @@
 """Ebenen Skipisten und Bahnstrecken (map/rail-lines.js), Kacheln nachgestellt:
 
-1. Beide stehen im Ebenen-Menü
+1. Erst unter „Erweiterungen“ aktiviert stehen beide im Ebenen-Menü
 2. Skipisten kommen von Waymarked Trails, Bahnstrecken aus der Grundkarte ohne weiteren Dienst
 3. Die Wahl bleibt nach dem Neuladen
 
@@ -41,21 +41,22 @@ with sync_playwright() as p:
     g.on('pageerror', lambda e: errs.append(str(e)))
     g.route('**/*', serve)
     names = lambda: g.evaluate("[...document.querySelectorAll('.layer-menu input[type=checkbox]')].map((x) => x.name)")
+    for n in ('slopes', 'rails'):
+        g.goto(URL + f'plugins.html?id=wmt-{n}')
+        g.click('.plug-actions [data-act=toggle]')
+        g.wait_for_function("document.querySelector('.plug-actions [data-act=toggle]:not(.primary)')")
+    asked.clear()
     g.goto(URL + 'index.html#13/51.54/9.94')
     g.wait_for_function('window.__wmap?.map?.loaded?.()', timeout=30000)
     g.wait_for_timeout(800)
     g.click('.layer-ctrl button')
     g.wait_for_timeout(400)
-    check('1. Skipisten und Bahnstrecken im Menü', {'slopes', 'rails'} <= set(names()), names())
+    check('1. Skipisten und Bahnstrecken im Menü', set(names()) == {'relief', 'houses', 'slopes', 'rails'} and g.evaluate("document.querySelector('.layer-menu [name=rails]').checked"), names())
     g.evaluate("window.__wmap.map.jumpTo({ center: [9.94, 51.54], zoom: 13 })")
     if SHOT:
         g.locator('.layer-menu input[name=rails]').scroll_into_view_if_needed()
         g.wait_for_timeout(300)
         g.screenshot(path=SHOT)
-    asked.clear()
-    for n in ('slopes', 'rails'):
-        g.evaluate("(n) => document.querySelector(`.layer-menu input[name=${n}]`).click()", n)
-        g.wait_for_timeout(500)
     g.wait_for_timeout(1200)
     check('2. Skipisten von Waymarked Trails', any('waymarkedtrails.org/slopes/' in u for u in asked))
     rail = g.evaluate("['rails-line', 'rails-tunnel'].map((id) => window.__wmap.map.getLayoutProperty(id, 'visibility'))")

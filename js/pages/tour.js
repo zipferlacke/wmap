@@ -24,7 +24,7 @@
  */
 import { fmtLatLon, fmtMgrs } from '../core/coords.js';
 import { PROFILES } from '../core/config.js';
-import { createMap, showRoutes, paintRoute, showHover } from '../map/map.js';
+import { createMap, firstLabelLayer, underRoute, showRoutes, paintRoute, showHover } from '../map/map.js';
 import { segment, joinSegments, wayInfo, heightsAlong, hikingTime } from '../services/routing.js';
 import { ElevationProfile } from '../ui/elevation.js';
 import { tours, shapeOf, coordsOf, encodeShare, decodeShare, toGpx, download, local } from '../data/store.js';
@@ -37,7 +37,7 @@ import { mergeTours, resolve as resolveMerge } from '../data/tour-merge.js';
 import * as geocode from '../services/geocode.js';
 import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtDistance, fmtDuration, esc } from '../core/geo.js';
 import { pickTour } from '../ui/tour-pick.js';
-import { waysHtml, groundBands, planColors, PLAN_COLORS } from '../ui/ways.js';
+import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
 import { tracks, trackGeometry } from '../data/tracks.js';
 import { setupStages } from '../ui/tour-stages.js';
 import { setupRounds } from './tour-rounds.js';
@@ -198,7 +198,6 @@ more.addEventListener('click', (e) => {
   if (e.target.closest('button')) more.hidePopover();
   if (act === 'share') shareTour();
   if (act === 'gpx') exportGpx();
-  if (act === 'color') pickColor();
   if (act === 'help') help.showPopover();
 });
 
@@ -240,19 +239,20 @@ function paintBegin() {
 const COLOR_KEY = 'wmap.planColor';
 const planMode = () => { const m = local.get(COLOR_KEY, 'grade'); return m in PLAN_COLORS ? m : 'grade'; };
 let ways = null;                        // Wegtypen und Untergrund der Strecke (wayInfo)
+const colorBox = $('.track-color', sheet);
 function paintColor() {
   const c = route ? planColors(planMode(), { coords: route.coords, heights: route, info: ways }) : null;
   paintRoute(map, c?.gradient ?? null);
+  colorBox.hidden = !route;
+  colorBox.innerHTML = route ? colorBar(planMode(), c) : '';
 }
-async function pickColor() {
-  const v = await ask({
-    icon: 'palette', title: t('wege.color.on_map'), className: 'stacked',
-    buttons: [...Object.entries(PLAN_COLORS).map(([k, icon]) => ({ value: k, label: t(`tour.color.${k}`), icon, primary: k === planMode() })), { value: 'no', label: t('common.cancel') }],
-  });
-  if (!(v in PLAN_COLORS)) return;
-  local.set(COLOR_KEY, v);
+colorBox.addEventListener('click', (e) => {
+  const mode = e.target.closest('[data-plan-color]')?.dataset.planColor;
+  if (!mode) return;
+  local.set(COLOR_KEY, mode);
   paintColor();
-}
+  $(`[data-plan-color="${mode}"]`, colorBox)?.focus({ preventScroll: true });
+});
 
 /* Profil als Auswahlliste – daneben das Symbol der gewählten Art */
 function paintProfiles() {
@@ -604,7 +604,7 @@ function drawBackgrounds() {
     map.addLayer({
       id: BG, type: 'line', source: BG, layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-opacity': 0.5, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6, 14, 13] },
-    }, map.getLayer('route-alt') ? 'route-alt' : undefined);
+    }, underRoute(map));
   }
 }
 
@@ -887,6 +887,7 @@ async function recompute({ fit = false } = {}) {
     route = null;
     showRoutes(map, [], -1);
     elevation.show(null);
+    paintColor();
     paintStats();
     rounds?.refresh();
     routeChanged();
@@ -1220,12 +1221,12 @@ function showConflict(cf, sel = null) {
     map.addSource('collab-diff', { type: 'geojson', data: fc });
     // Breite Linie unsichtbar darunter: leichter zu treffen
     map.addLayer({ id: 'collab-diff-hit', type: 'line', source: 'collab-diff', filter: ['==', '$type', 'LineString'],
-      paint: { 'line-color': '#000', 'line-width': 28, 'line-opacity': 0 } });
+      paint: { 'line-color': '#000', 'line-width': 28, 'line-opacity': 0 } }, firstLabelLayer(map));
     map.addLayer({ id: 'collab-diff-line', type: 'line', source: 'collab-diff', filter: ['==', '$type', 'LineString'],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-dasharray': [0.1, 1.8],
         'line-width': ['interpolate', ['linear'], ['get', 'on'], 0, 5, 0.5, 6, 1, 8],
-        'line-opacity': ['interpolate', ['linear'], ['get', 'on'], 0, 0.3, 0.5, 0.95, 1, 1] } });
+        'line-opacity': ['interpolate', ['linear'], ['get', 'on'], 0, 0.3, 0.5, 0.95, 1, 1] } }, firstLabelLayer(map));
     map.addLayer({ id: 'collab-diff-dot', type: 'circle', source: 'collab-diff', filter: ['==', '$type', 'Point'],
       paint: { 'circle-color': ['get', 'color'], 'circle-radius': ['interpolate', ['linear'], ['get', 'on'], 0, 5, 1, 8],
         'circle-opacity': ['interpolate', ['linear'], ['get', 'on'], 0, 0.3, 0.5, 1, 1, 1], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });

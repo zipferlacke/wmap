@@ -976,6 +976,9 @@
       "description": "{text} Dane z OpenStreetMap, rysowane przez waymarkedtrails.org (CC BY-SA).",
       "slopes": {
         "text": "Trasy według trudności, biegówki, skitury, tory saneczkowe i rakiety śnieżne."
+      },
+      "rails": {
+        "text": "Kolej, wąskotorówka, metro i tramwaj, każdy rodzaj w innym kolorze, tunele linią przerywaną. Dane z OpenStreetMap."
       }
     },
     "source": {
@@ -2598,7 +2601,6 @@
       }
     },
     "color": {
-      "menu": "Koloruj linię",
       "grade": "Nachylenie",
       "ele": "Wysokość",
       "surface": "Nawierzchnia",
@@ -5359,16 +5361,15 @@
       "mtb": "Rower górski",
       "hint": "oznakowane trasy, Waymarked Trails",
       "slopes": "Trasy narciarskie",
-      "slopes_hint": "także skitury i tory saneczkowe, Waymarked Trails"
+      "slopes_hint": "także skitury i tory saneczkowe, Waymarked Trails",
+      "note": "Oznakowane trasy z Waymarked Trails. Duże drogi są przygaszone, a rzeźba terenu wyraźniejsza."
     },
     "title": "Warstwy",
     "base": {
       "map": "Mapa",
-      "sat": "Satelita"
-    },
-    "focus": {
-      "title": "Piesze i rower",
-      "hint": "Duże drogi schodzą na dalszy plan, szlaki piesze i rzeźba terenu wychodzą na pierwszy"
+      "sat": "Satelita",
+      "street": "Rozejrzyj się",
+      "beta": "Beta"
     },
     "relief": {
       "title": "Rzeźba terenu",
@@ -5380,14 +5381,10 @@
       "private": "źródło prywatne",
       "tiles": "Kafelki mapy",
       "objects": "Obiekty: {count}",
-      "none": "Jeszcze brak – w „Zarządzaj” znajdziesz geologię, zdjęcia lotnicze i więcej."
+      "none": "Jeszcze brak. W „Zarządzaj” znajdziesz szlaki piesze, linie kolejowe, zdjęcia lotnicze i więcej."
     },
     "manage": "Zarządzaj",
-    "button": "Warstwy: satelita, szlaki piesze, rozszerzenia",
-    "roads": {
-      "title": "Zamknięcia i roboty drogowe",
-      "hint": "Części Niemiec, Holandia, Belgia, Francja …"
-    },
+    "button": "Warstwy: satelita, rzeźba terenu, rozszerzenia",
     "year": {
       "title": "Zdjęcie satelitarne",
       "best": "Najostrzejsze",
@@ -5404,6 +5401,9 @@
       "narrow": "Wąskotorowa",
       "metro": "Metro",
       "tram": "Tramwaj"
+    },
+    "groups": {
+      "map": "Na mapie"
     }
   },
   "news": {
@@ -5884,9 +5884,7 @@
       "from": "od {from}",
       "span": "{from} do {to}"
     },
-    "source": "Źródło: {source}",
-    "failed": "Zamknięcia chwilowo niedostępne ({error})",
-    "zoom_in": "Przybliż mapę, aby zobaczyć zamknięcia"
+    "source": "Źródło: {source}"
   },
   "daylight": {
     "late": "Zachód słońca {set}, dotarcie dopiero ok. {arrive} – weź światło",

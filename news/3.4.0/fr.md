@@ -78,7 +78,7 @@ Tes identifiants et tes parcours ne passent alors plus par le serveur WMap. Dans
 
 ### Pistes de ski et voies ferrées
 
-Dans « Couches », affichez les pistes de ski, de fond, de ski de randonnée et de luge, ainsi que les voies ferrées, une couleur par type.
+Nouveau dans « Extensions » : les pistes de ski, de fond, de ski de randonnée et de luge, ainsi que les voies ferrées, une couleur par type.
 
 Train, voie étroite, métro et tram se distinguent, les tunnels sont en pointillés.
 
@@ -104,9 +104,27 @@ Affiche sur ton site une carte avec recherche et itinéraire jusqu'à toi.
 
 Le code se trouve tout en bas de « Extensions ». Si tu construis toi-même avec MapLibre, tu y trouves aussi la carte, le satellite, les bâtiments 3D et le relief.
 
+### Menu des couches plus clair
+
+« Couches » ne contient plus que « Carte », « Satellite » et « Explorer » (bêta), le relief, les bâtiments 3D et ce que tu as ajouté toi-même.
+
+Tu actives les sentiers de randonnée, les pistes cyclables, le VTT, les pistes de ski et les voies ferrées dans « Extensions », puis tu les affiches ou les masques dans le menu des couches. Ce qui était affiché le reste. « Rando et vélo » n’a plus son propre interrupteur : avec les sentiers, les pistes cyclables ou le VTT, les grandes routes s’estompent d’elles-mêmes.
+
+### Routes barrées et travaux toujours affichés
+
+Les routes barrées et les travaux apparaissent maintenant toujours sur la carte dès que tu zoomes assez.
+
+Il n’y a plus d’interrupteur pour cela. Touche un symbole pour voir le motif, les dates et la déviation. Les données couvrent des parties de l’Allemagne, les Pays-Bas, la Belgique, la France et quelques autres régions.
+
+### Couleur du tracé pendant la planification
+
+Quand tu planifies un itinéraire, tu choisis la couleur du tracé juste sous le profil d’altitude.
+
+Tu as le choix entre pente, altitude, revêtement, type de voie ou une seule couleur. Jusqu’ici, c’était derrière les trois points.
+
 ### Désactiver les bâtiments 3D
 
-Le nouveau réglage « Bâtiments 3D » dans « Couches » rend la carte toute plate, même sur l’image satellite.
+Avec « Bâtiments 3D » dans « Couches », tu masques les maisons. La carte est alors toute plate, même sur l’image satellite.
 
 ### Beaucoup de limites en moins
 
@@ -124,3 +142,5 @@ WMap affiche les gros fichiers GeoJSON en entier, les parcours planifiés garden
 - **Fix 6:** Quand le stockage était plein, WMap supprimait les plus anciens parcours enregistrés sans demander. Il demande maintenant d’abord.
 - **Fix 7:** Dans la vue de rue, les formes de toit d’OpenStreetMap manquaient et tous les toits étaient plats.
 - **Fix 8:** Dans la vue de rue, la route était bien trop large devant soi et trop étroite plus loin, les maisons flottaient et les enseignes étaient trop basses.
+- **Fix 9:** En dézoomant davantage, les numéros des autoroutes et des routes nationales manquaient.
+- **Fix 10:** Les lignes de couleur, comme les travaux sur l’autoroute et les itinéraires, recouvraient les numéros de route et les noms de lieux. Les inscriptions restent maintenant lisibles.

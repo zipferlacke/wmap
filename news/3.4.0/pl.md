@@ -78,7 +78,7 @@ Dane logowania i trasy nie przechodzą już wtedy przez serwer WMap. W przegląd
 
 ### Trasy narciarskie i linie kolejowe
 
-W „Warstwach” włączysz teraz trasy zjazdowe, biegowe, skiturowe i saneczkowe oraz linie kolejowe z osobnym kolorem dla każdego rodzaju.
+Nowe w „Rozszerzeniach”: trasy zjazdowe, biegowe, skiturowe i saneczkowe oraz linie kolejowe z osobnym kolorem dla każdego rodzaju.
 
 Kolej, wąskotorówka, metro i tramwaj są od siebie odróżnione, tunele są przerywane.
 
@@ -104,9 +104,27 @@ Pokaż na swojej stronie mapę z wyszukiwaniem i trasą do ciebie.
 
 Kod znajdziesz na samym dole „Rozszerzeń”. Jeśli budujesz sam z MapLibre, dostaniesz tam też mapę, satelitę, budynki 3D i rzeźbę terenu do własnej mapy.
 
+### Przejrzystsze warstwy
+
+W „Warstwach” są teraz tylko „Mapa”, „Satelita” i „Rozejrzyj się” (beta), rzeźba terenu, budynki 3D i to, co sam dodasz.
+
+Szlaki piesze, rowerowe, rower górski, trasy narciarskie i linie kolejowe aktywujesz w „Rozszerzeniach”, a potem włączasz i wyłączasz w menu warstw. To, co było włączone, zostaje włączone. „Piesze i rower” nie ma już osobnego przełącznika: przy szlakach pieszych, rowerowych lub rowerze górskim duże drogi same przygasają.
+
+### Zamknięcia i roboty drogowe zawsze na mapie
+
+Zamknięcia i roboty drogowe widać teraz zawsze na mapie, gdy wystarczająco ją przybliżysz.
+
+Nie ma już do tego przełącznika. Dotknij znaku, aby zobaczyć powód, termin i objazd. Zgłoszenia obejmują części Niemiec, Holandię, Belgię, Francję i kilka innych obszarów.
+
+### Kolor linii podczas planowania
+
+Planując trasę, wybierasz tuż pod wykresem wysokości, jak pokolorowana jest linia.
+
+Do wyboru są nachylenie, wysokość, nawierzchnia, typ drogi lub jeden kolor. Dotąd było to pod trzema kropkami.
+
 ### Wyłączanie budynków 3D
 
-Nowy przełącznik „Budynki 3D” w „Warstwy” sprawia, że mapa jest całkiem płaska, także na zdjęciu satelitarnym.
+Przyciskiem „Budynki 3D” w „Warstwy” wyłączasz domy. Mapa jest wtedy całkiem płaska, także na zdjęciu satelitarnym.
 
 ### Wiele limitów usuniętych
 
@@ -124,3 +142,5 @@ WMap pokazuje duże pliki GeoJSON w całości, planowane trasy zachowują każdy
 - **Fix 6:** Gdy pamięć była pełna, WMap usuwał najstarsze nagrane trasy bez pytania. Teraz najpierw pyta.
 - **Fix 7:** W widoku ulicy brakowało kształtów dachów z OpenStreetMap i wszystkie dachy były płaskie.
 - **Fix 8:** W widoku ulicy droga tuż przed tobą była o wiele za szeroka, a dalej za wąska, domy unosiły się nad ziemią, a szyldy wisiały za nisko.
+- **Fix 9:** Po większym oddaleniu mapy brakowało numerów autostrad i dróg krajowych.
+- **Fix 10:** Kolorowe linie, takie jak roboty na autostradzie i trasy, zakrywały numery dróg i nazwy miejscowości. Teraz napisy są czytelne.

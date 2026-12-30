@@ -926,6 +926,9 @@
       "description": "{text} Data from OpenStreetMap, drawn by waymarkedtrails.org (CC BY-SA).",
       "slopes": {
         "text": "Slopes by difficulty, cross-country trails, ski tours, sledging runs and snowshoe trails."
+      },
+      "rails": {
+        "text": "Rail, narrow gauge, metro and tram, each in its own colour, tunnels dashed. Data from OpenStreetMap."
       }
     },
     "source": {
@@ -2483,7 +2486,6 @@
       }
     },
     "color": {
-      "menu": "Colour the line",
       "grade": "Gradient",
       "ele": "Elevation",
       "surface": "Surface",
@@ -5244,16 +5246,15 @@
       "mtb": "Mountain biking",
       "hint": "waymarked routes, Waymarked Trails",
       "slopes": "Ski slopes & trails",
-      "slopes_hint": "also ski tours and sledging runs, Waymarked Trails"
+      "slopes_hint": "also ski tours and sledging runs, Waymarked Trails",
+      "note": "Marked routes from Waymarked Trails. Major roads fade, relief stands out."
     },
     "title": "Layers",
     "base": {
       "map": "Map",
-      "sat": "Satellite"
-    },
-    "focus": {
-      "title": "Hiking & cycling",
-      "hint": "Major roads fade back, hiking trails and relief stand out"
+      "sat": "Satellite",
+      "street": "Look around",
+      "beta": "Beta"
     },
     "relief": {
       "title": "Relief",
@@ -5265,14 +5266,10 @@
       "private": "private source",
       "tiles": "Map tiles",
       "objects": "{count} objects",
-      "none": "None yet – under “Manage” you'll find geology, aerial imagery and more."
+      "none": "None yet. Under “Manage” you'll find hiking trails, railway lines, aerial imagery and more."
     },
     "manage": "Manage",
-    "button": "Layers: satellite, hiking trails, extensions",
-    "roads": {
-      "title": "Closures & roadworks",
-      "hint": "Parts of Germany, Netherlands, Belgium, France …"
-    },
+    "button": "Layers: satellite, relief, extensions",
     "year": {
       "title": "Satellite image",
       "best": "Sharpest",
@@ -5289,6 +5286,9 @@
       "narrow": "Narrow gauge",
       "metro": "Metro",
       "tram": "Tram"
+    },
+    "groups": {
+      "map": "On the map"
     }
   },
   "news": {
@@ -5757,9 +5757,7 @@
       "from": "from {from}",
       "span": "{from} to {to}"
     },
-    "source": "Source: {source}",
-    "failed": "Closures not available right now ({error})",
-    "zoom_in": "Zoom in to see closures"
+    "source": "Source: {source}"
   },
   "daylight": {
     "late": "Sunset {set}, arrival only around {arrive} – bring a light",

@@ -926,6 +926,9 @@
       "description": "{text} Data från OpenStreetMap, ritade av waymarkedtrails.org (CC BY-SA).",
       "slopes": {
         "text": "Backar efter svårighet, längdspår, skidturer, pulkabackar och snöskor."
+      },
+      "rails": {
+        "text": "Tåg, smalspår, tunnelbana och spårvagn, varje typ i sin egen färg, tunnlar streckade. Data från OpenStreetMap."
       }
     },
     "source": {
@@ -2483,7 +2486,6 @@
       }
     },
     "color": {
-      "menu": "Färga linjen",
       "grade": "Lutning",
       "ele": "Höjd",
       "surface": "Underlag",
@@ -5173,16 +5175,15 @@
       "mtb": "Mountainbike",
       "hint": "markerade rutter, Waymarked Trails",
       "slopes": "Skidbackar & spår",
-      "slopes_hint": "även skidturer och pulkabackar, Waymarked Trails"
+      "slopes_hint": "även skidturer och pulkabackar, Waymarked Trails",
+      "note": "Markerade leder från Waymarked Trails. Stora vägar tonas ned, reliefen framträder."
     },
     "title": "Lager",
     "base": {
       "map": "Karta",
-      "sat": "Satellit"
-    },
-    "focus": {
-      "title": "Vandring & cykel",
-      "hint": "Stora vägar tonas ner, vandringsleder och terräng framhävs"
+      "sat": "Satellit",
+      "street": "Titta runt",
+      "beta": "Beta"
     },
     "relief": {
       "title": "Reliefskuggning",
@@ -5194,14 +5195,10 @@
       "private": "privat källa",
       "tiles": "Kartrutor",
       "objects": "{count} objekt",
-      "none": "Inga ännu – under ”Hantera” finns geologi, flygbilder och mer."
+      "none": "Inga ännu. Under ”Hantera” finns vandringsleder, järnvägar, flygbilder och mer."
     },
     "manage": "Hantera",
-    "button": "Lager: satellit, vandringsleder, tillägg",
-    "roads": {
-      "title": "Avstängningar & vägarbeten",
-      "hint": "Delar av Tyskland, Nederländerna, Belgien, Frankrike …"
-    },
+    "button": "Lager: satellit, relief, tillägg",
     "year": {
       "title": "Satellitbild",
       "best": "Skarpaste",
@@ -5218,6 +5215,9 @@
       "narrow": "Smalspår",
       "metro": "Tunnelbana",
       "tram": "Spårvagn"
+    },
+    "groups": {
+      "map": "På kartan"
     }
   },
   "news": {
@@ -5686,9 +5686,7 @@
       "from": "från {from}",
       "span": "{from} till {to}"
     },
-    "source": "Källa: {source}",
-    "failed": "Avstängningar kan inte hämtas just nu ({error})",
-    "zoom_in": "Zooma in för att se avstängningar"
+    "source": "Källa: {source}"
   },
   "daylight": {
     "late": "Solnedgång {set}, ankomst först ca {arrive} – ta med ljus",

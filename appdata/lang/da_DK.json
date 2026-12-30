@@ -926,6 +926,9 @@
       "description": "{text} Data fra OpenStreetMap, tegnet af waymarkedtrails.org (CC BY-SA).",
       "slopes": {
         "text": "Pister efter sværhedsgrad, langrend, skiture, kælkebaner og snesko."
+      },
+      "rails": {
+        "text": "Tog, smalspor, metro og letbane, hver type i sin egen farve, tunneler stiplede. Data fra OpenStreetMap."
       }
     },
     "source": {
@@ -2483,7 +2486,6 @@
       }
     },
     "color": {
-      "menu": "Farv linjen",
       "grade": "Stigning",
       "ele": "Højde",
       "surface": "Underlag",
@@ -5197,16 +5199,15 @@
       "mtb": "Mountainbike",
       "hint": "afmærkede ruter, Waymarked Trails",
       "slopes": "Skipister & løjper",
-      "slopes_hint": "også skiture og kælkebaner, Waymarked Trails"
+      "slopes_hint": "også skiture og kælkebaner, Waymarked Trails",
+      "note": "Afmærkede ruter fra Waymarked Trails. Store veje træder tilbage, relieffet træder frem."
     },
     "title": "Lag",
     "base": {
       "map": "Kort",
-      "sat": "Satellit"
-    },
-    "focus": {
-      "title": "Vandring & cykel",
-      "hint": "Store veje træder i baggrunden, vandrestier og relief træder frem"
+      "sat": "Satellit",
+      "street": "Se dig omkring",
+      "beta": "Beta"
     },
     "relief": {
       "title": "Relief",
@@ -5218,14 +5219,10 @@
       "private": "privat kilde",
       "tiles": "Kortfliser",
       "objects": "{count} objekter",
-      "none": "Ingen endnu – under „Administrer“ finder du geologi, luftfotos og mere."
+      "none": "Ingen endnu. Under „Administrer“ finder du vandrestier, jernbaner, luftfotos og mere."
     },
     "manage": "Administrer",
-    "button": "Lag: satellit, vandrestier, udvidelser",
-    "roads": {
-      "title": "Spærringer & vejarbejde",
-      "hint": "Dele af Tyskland, Nederlandene, Belgien, Frankrig …"
-    },
+    "button": "Lag: satellit, relief, udvidelser",
     "year": {
       "title": "Satellitbillede",
       "best": "Skarpeste",
@@ -5242,6 +5239,9 @@
       "narrow": "Smalspor",
       "metro": "Metro",
       "tram": "Letbane"
+    },
+    "groups": {
+      "map": "På kortet"
     }
   },
   "news": {
@@ -5710,9 +5710,7 @@
       "from": "fra {from}",
       "span": "{from} til {to}"
     },
-    "source": "Kilde: {source}",
-    "failed": "Spærringer kan ikke hentes lige nu ({error})",
-    "zoom_in": "Zoom ind for at se spærringer"
+    "source": "Kilde: {source}"
   },
   "daylight": {
     "late": "Solnedgang {set}, ankomst først ca. {arrive} – tag lys med",

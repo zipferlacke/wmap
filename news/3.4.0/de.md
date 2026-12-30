@@ -78,7 +78,7 @@ Deine Zugangsdaten und Touren gehen dann nicht mehr über den WMap-Server. Im Br
 
 ### Skipisten und Bahnstrecken
 
-Unter „Ebenen“ blendest du jetzt Skipisten mit Loipen, Skitouren und Rodelbahnen ein, außerdem Bahnstrecken mit einer Farbe je Art.
+Neu unter „Erweiterungen“: Skipisten mit Loipen, Skitouren und Rodelbahnen, außerdem Bahnstrecken mit einer Farbe je Art.
 
 Bahn, Schmalspur, U- und Stadtbahn sowie Straßenbahn sind getrennt zu erkennen, Tunnel gestrichelt.
 
@@ -104,9 +104,27 @@ Zeig auf deiner Webseite eine Karte mit Suche und Route zu dir, zum Beispiel fü
 
 Den Code dafür gibt es unter „Erweiterungen“, ganz unten. Wer selbst mit MapLibre baut, bekommt dort auch Karte, Satellit, 3D-Gebäude und Relief für die eigene Karte.
 
+### Ebenen übersichtlicher
+
+Unter „Ebenen“ stehen jetzt nur noch „Karte“, „Satellit“ und „Umsehen“ (Beta), Relief, 3D-Gebäude und was du selbst hinzugefügt hast.
+
+Wanderwege, Radwege, Mountainbike, Skipisten und Bahnstrecken aktivierst du unter „Erweiterungen“, danach schaltest du sie im Ebenen-Menü an und aus. Was bei dir an war, bleibt an. „Wandern & Rad“ ist kein eigener Schalter mehr: Mit Wanderwegen, Radwegen oder Mountainbike treten große Straßen von selbst zurück.
+
+### Sperrungen und Baustellen immer dabei
+
+Sperrungen und Baustellen siehst du jetzt immer auf der Karte, sobald du nah genug heranzoomst.
+
+Einen Schalter dafür gibt es nicht mehr. Tipp auf ein Zeichen, dann stehen dort Grund, Zeitraum und Umleitung. Meldungen gibt es für Teile Deutschlands, die Niederlande, Belgien, Frankreich und einige weitere Gegenden.
+
+### Farbe der Linie beim Planen
+
+Beim Planen einer Tour wählst du direkt unter dem Höhendiagramm, wie die Linie gefärbt ist.
+
+Zur Wahl stehen Steigung, Höhe, Untergrund, Wegtyp oder eine einzige Farbe. Bisher lag das unter den drei Punkten.
+
 ### 3D-Gebäude ausschalten
 
-Der neue Schalter „3D-Gebäude“ unter „Ebenen“ macht die Karte ganz flach, auch auf dem Satellitenbild.
+Mit „3D-Gebäude“ unter „Ebenen“ schaltest du die Häuser aus. Die Karte ist dann ganz flach, auch auf dem Satellitenbild.
 
 ### Viele Grenzen weg
 
@@ -124,3 +142,5 @@ Große GeoJSON-Dateien zeigt WMap vollständig, geplante Touren behalten jeden P
 - **Fix 6:** War der Speicher voll, löschte WMap ohne Rückfrage die ältesten aufgezeichneten Touren. Jetzt fragt es vorher.
 - **Fix 7:** Im Umsehen fehlten die Dachformen aus OpenStreetMap, alle Dächer waren flach.
 - **Fix 8:** Im Umsehen war die Straße vor einem viel zu breit und weiter hinten zu schmal, Häuser schwebten und Schilder saßen zu tief.
+- **Fix 9:** Weiter herausgezoomt fehlten die Nummern von Autobahnen und Bundesstraßen.
+- **Fix 10:** Farbige Linien wie Baustellen auf der Autobahn und Touren lagen über Straßennummern und Ortsnamen. Jetzt bleibt die Beschriftung lesbar.

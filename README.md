@@ -21,7 +21,7 @@ gewollt?“) und als Grundlage für Erklärungen in der App.
 3. [Suchen und Orte](#3-suchen-und-orte)
 4. [Route planen](#4-route-planen)
 5. [Navigation](#5-navigation)
-6. [Ebenen: Satellit, Wandern & Rad, Plugins](#6-ebenen-satellit-wandern--rad-plugins)
+6. [Ebenen: Satellit, Wege, Plugins](#6-ebenen-satellit-wege-plugins)
 7. [3D, Gelände und Höhen](#7-3d-gelände-und-höhen)
 8. [Tastatur, Fliegen und Street View](#8-tastatur-fliegen-und-street-view)
 9. [Übersicht (Dashboard)](#9-übersicht-dashboard)
@@ -150,7 +150,7 @@ zur zuvor besuchten Seite zu gehen.
   bleiben. Knöpfe, Popups und Dialoge wechseln mit.
 - **Knöpfe rechts oben** (alle 40 px, eckig mit runden Ecken wie der Menüknopf
   darüber): Zoom +/−, Kompass (Norden oben; zeigt die Neigung),
-  eigener Standort, **Ebenen** (siehe [6](#6-ebenen-satellit-wandern--rad-plugins)),
+  eigener Standort, **Ebenen** (siehe [6](#6-ebenen-satellit-wege-plugins)),
   Gelände an/aus.
 - **Eigener Standort von Anfang an:** Ist der Standort schon freigegeben,
   steht der Punkt gleich auf der Karte – auch in der Routenansicht, wo
@@ -220,8 +220,9 @@ zur zuvor besuchten Seite zu gehen.
   Straßenverwaltungen, kostenlos und ohne Schlüssel – Baden-Württemberg, Schleswig-Holstein, Niedersachsen
   (Bundesstraßen), Mecklenburg-Vorpommern, Hamburg, Berlin, Brandenburg, Sachsen, Sachsen-Anhalt, München, Köln, die Niederlande,
   Flandern, Luxemburg, Frankreich (mautfreie Nationalstraßen), Finnland und Litauen.
-  - **Auf der Karte:** Ebenen-Menü → „Sperrungen & Baustellen“, ab Zoom 10; Geplantes (14 Tage) blass. Antippen zeigt
-    Grund, Zeitraum, Umleitung und Quelle.
+  - **Auf der Karte:** immer, ab Zoom 12, ohne Schalter (`js/app/roads-layer.js`); Geplantes (14 Tage) blass. Antippen zeigt
+    Grund, Zeitraum, Umleitung und Quelle. Nicht bei schlechtem Netz und nicht in eingebetteten Karten; ein Kasten von
+    0,1° je Anfrage, 5 Minuten gemerkt.
   - **Auf der Route** (Auto): steht unter „Verkehrslage“, zusammen mit der Autobahn. „Vollsperrung“ heißt es nur, wenn ein
     Stück der Route auf der gesperrten Strecke liegt, die Richtung stimmt und sie zur Ankunftszeit gilt (Nachtsperrungen);
     **Umfahren** rechnet die Route darum herum. Unsichere Meldungen (`soft`) werden nur gezeigt.
@@ -672,7 +673,7 @@ index.html?sim=rauschen&from=…&to=…                           wackliges GPS 
 - Simulierte Fahrten werden nicht aufgezeichnet und nicht als Spur gemerkt.
 - In der App gibt es keine Adresszeile – dort am Rechner im Browser testen.
 
-## 6. Ebenen: Satellit, Wandern & Rad, Plugins
+## 6. Ebenen: Satellit, Wege, Plugins
 
 Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
 
@@ -712,15 +713,18 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
   `LIZENZ.md`. Das Bild zeichnet eine zweite, versteckte Karte, höchstens 4096 Punkte je Seite. „Satellit“ ist
   dort immer „Am schärfsten“: Die Jahresbilder von EOX dürfen nicht gewerblich genutzt werden. Welche Länder in
   `LIZENZ.md` stehen, zeigt eine kleine Probe bei jedem Luftbild-Dienst.
-- **Wandern & Rad** (Schwerpunkt): große Straßen (Autobahn bis Kreisstraße)
-  treten auf 40 % zurück, die Wanderwege von Waymarked Trails liegen darüber,
-  das Relief wird kräftiger.
-- **Ebenen:** Relief (Schummerung), Wanderwege, Radwege, Mountainbike, Skipisten & Loipen (alles Waymarked Trails).
+  - **Umsehen** (Beta) – startet Street View in der Kartenmitte; nur auf der Hauptkarte.
+- Darunter Knöpfe zum Antippen, Hinweise und Legende nur zu dem, was an ist: **Auf der Karte** (Relief, 3D-Gebäude) und
+  **Eigene Ebenen & Erweiterungen**.
+- **Mitgelieferte Ebenen** (`js/data/builtin-layers.js`): Wanderwege, Radwege, Mountainbike, Skipisten & Loipen (alles
+  Waymarked Trails) und Bahnstrecken. Aktiviert werden sie unter „Erweiterungen“, erst dann stehen
+  sie im Ebenen-Menü zum An- und Ausschalten. Was bis 3.3.0 eingeschaltet war, ist aktiviert. Mit Wander-, Rad- oder
+  Mountainbike-Wegen treten große Straßen (Autobahn bis Kreisstraße) auf 40 % zurück, und das Relief wird kräftiger.
 - **Bahnstrecken** (`js/map/rail-lines.js`): hebt die Gleise der Grundkarte hervor, eine Farbe je Art, Tunnel gestrichelt.
   Aus den ohnehin geladenen Kacheln, ohne weiteren Dienst. OpenRailwayMap hätte Strom, Tempo und Signale, erlaubt aber
   nur kleine Anwendungen und keine Massenabrufe.
-- **Eigene Ebenen & Plugins:** jede eigene Ebene und jedes geholte Plugin mit
-  Schalter „auf der Karte“. Darunter nur ein Knopf **Verwalten** → Plugin-
+- **Eigene Ebenen & Plugins:** jede eigene Ebene und jedes geholte Plugin als
+  Knopf. Darunter **Eigene Karte anlegen** und **Verwalten** → Plugin-
   Seite: Plugins holen, eigene Quelle (Kacheln, WMS, GeoJSON – auf Wunsch mit
   Benutzer und Passwort), Deckkraft.
 - **Plugin-Ordner** (`js/data/plugin-folders.js`, Anleitung für Nutzer:
@@ -786,7 +790,7 @@ Knopf **Ebenen** rechts oben auf der Karte. Die Wahl bleibt gespeichert.
   flach von oben sichtbar sind – kräftig bis Zoom 12, nah heran etwas
   schwächer, aber deutlich (Zoom 16: 0,45, Zoom 17,5: 0,35; `RELIEF` in
   `js/map/map.js`). Bis 2.3.2 fiel es nah heran fast auf null – dort tat der
-  Schalter „Relief“ sichtbar nichts. Im Schwerpunkt „Wandern & Rad“ stärker.
+  Schalter „Relief“ sichtbar nichts. Mit Wander-, Rad- oder Mountainbike-Wegen stärker.
 - **Hausnummern** ab Zoom 17, klein und blass (9–11 px, grau; im Grundstil
   fehlen sie – Ebene `housenumber` aus den Kacheln, `addHouseNumbers` in
   `js/map/map.js`); Straßennamen und Orte gehen vor.
@@ -1273,9 +1277,9 @@ Die ersten zwei:
   `index.html?tour=ID&start&as=…&way=plan|new&rec=0|1`.
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
   einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), ✕ zur Karte; ← führt zur Übersicht der Tour.
-  Auf der Karte oben quer eine Leiste mit fünf Werkzeugen: Rückgängig, Wiederholen, Hintergrund, Ort suchen, Mehr (Linie färben, Umdrehen, Zurück zum Start, Runde
+  Auf der Karte oben quer eine Leiste mit fünf Werkzeugen: Rückgängig, Wiederholen, Hintergrund, Ort suchen, Mehr (Umdrehen, Zurück zum Start, Runde
   vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt Zahlen, „Unterwegs als“,
-  Höhendiagramm, Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
+  Höhendiagramm, **Farbe der Linie** (Steigung, Höhe, Untergrund, Wegtyp, einfarbig), Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
   mit einem Rundenvorschlag oder mit einem Ort. Ebenen-Knopf wie auf der Hauptkarte; Straßennamen eine Zoomstufe früher.
 
 - **Unterwegs als** (Auswahlliste mit dem Symbol der gewählten Art):

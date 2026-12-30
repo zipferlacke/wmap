@@ -1,8 +1,8 @@
 /**
  * Erweiterungen (im Code: Plugins) – wie ein App-Store, ohne Karte.
  *
- *   Kartenebenen   aus dem Katalog (WMap-Server) und eingebaute (Wander-,
- *                  Rad-, MTB-Wege). Aktivieren legt sie auf die Hauptkarte
+ *   Kartenebenen   aus dem Katalog (WMap-Server) und mitgelieferte (Wege, Pisten,
+ *                  Bahnstrecken). Aktivieren legt sie auf die Hauptkarte
  *                  (Ebenen-Menü), deaktivieren nimmt sie wieder weg.
  *   Themes         Farben, Ecken, Schrift (core/look.js, Editor: pages/plugin-look.js) –
  *                  mitgeliefert, eigene, aus dem Katalog, per Link (#theme=…) oder Datei
@@ -21,6 +21,7 @@ import { mountAppBar } from '../ui/appbar.js';
 import { api } from '../services/api.js';
 import { konto, ensureLogin } from '../services/konto.js';
 import { local } from '../data/store.js';
+import { readLayers, setBuiltin } from '../data/builtin-layers.js';
 import { theme } from '../core/theme.js';
 import { layers, newLayer, rasterLayer } from '../map/layers.js';
 import { readMap } from '../data/own-map.js';
@@ -53,12 +54,13 @@ const FILTERS = [
 const KIND_LABEL = { layer: t('plugins.kind.layer'), theme: t('plugins.kind.theme'), extension: t('plugins.kind.extension'), own: t('plugins.kind.own') };
 const TYPE = { geojson: t('plugins.type.geojson'), raster: t('plugins.type.raster'), stored: t('plugins.type.stored'), script: t('plugins.type.script') };
 
-/* Eingebaut: die Wegenetze von Waymarked Trails – dieselben Schalter wie im Ebenen-Menü */
+/* Mitgeliefert (data/builtin-layers.js): aktiviert stehen sie im Ebenen-Menü */
 const BUILTIN = [
   { key: 'hiking', icon: 'hiking', name: t('plugins.builtin.hiking.name'), text: t('plugins.builtin.hiking.text') },
   { key: 'cycling', icon: 'directions_bike', name: t('plugins.builtin.cycling.name'), text: t('plugins.builtin.cycling.text') },
   { key: 'mtb', icon: 'landscape', name: t('plugins.builtin.mtb.name'), text: t('plugins.builtin.mtb.text') },
   { key: 'slopes', icon: 'downhill_skiing', name: t('layers_menu.trails.slopes'), text: t('plugins.builtin.slopes.text') },
+  { key: 'rails', icon: 'train', name: t('layers_menu.rails.title'), about: t('plugins.builtin.rails.text'), operator: 'OpenStreetMap', url: 'https://www.openstreetmap.org' },
 ];
 
 let filter = new URLSearchParams(location.search).get('f') || 'all';
@@ -74,7 +76,7 @@ async function load() {
   let server = [];
   serverError = '';
   try { server = await api(['plugins', 'list']); } catch (err) { serverError = err.message; }
-  const state = local.get('wmap.layers', {});
+  const { added } = readLayers();
 
   sharedMaps = own.filter(isShared);
   const look = looks.active(), mineLooks = looks.own();
@@ -88,9 +90,9 @@ async function load() {
       return l && lookItem(l, { description: p.description, contact: p.contact, status: p.status, mine: !!+p.mine, server: p });
     }).filter(Boolean),
     ...BUILTIN.map((b) => ({
-      id: `wmt-${b.key}`, kind: 'layer', icon: b.icon, name: b.name, operator: 'Waymarked Trails', type: t('plugins.type.raster'),
-      description: t('plugins.builtin.description', { text: b.text }), builtin: b.key,
-      active: !!state[b.key], url: 'https://waymarkedtrails.org',
+      id: `wmt-${b.key}`, kind: 'layer', icon: b.icon, name: b.name, operator: b.operator ?? 'Waymarked Trails', type: b.about ? '' : t('plugins.type.raster'),
+      description: b.about ?? t('plugins.builtin.description', { text: b.text }), builtin: b.key,
+      active: added.includes(b.key), url: b.about ? b.url : 'https://waymarkedtrails.org',
     })),
     ...PRESETS.map((p) => {
       const installed = own.find((l) => l.source?.presetId === p.id);
@@ -264,9 +266,7 @@ async function toggle(i) {
   if (i.look) {
     looks.use(on ? i.look : null);
   } else if (i.builtin) {
-    const state = local.get('wmap.layers', {});
-    state[i.builtin] = on;
-    local.set('wmap.layers', state);
+    setBuiltin(i.builtin, on);
   } else if (i.kind === 'own') {
     Object.assign(i.layer, { onMain: on, visible: on || i.layer.visible });
     await layers.put(i.layer);

@@ -28,7 +28,7 @@
  *         · #weg=… (geteilte Aufzeichnung, data/track-share.js)
  *         · #datei (geöffnete GPX-/FIT-Datei als Vorschau, pages/import.js)
  */
-import { createMap, showHover } from '../map/map.js';
+import { createMap, firstLabelLayer, showHover } from '../map/map.js';
 import { heightsAlong, tourTime, wayInfo } from '../services/routing.js';
 import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
 import { startTour, tourToCar, TOUR_PROFILES } from '../ui/start-tour.js';
@@ -1583,8 +1583,8 @@ function showLap(line) {
     if (!line || !map.getSource('wege')) return;
     map.addSource('lap-sel', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     const w = (a, b) => ['interpolate', ['linear'], ['zoom'], 6, a, 14, b];
-    map.addLayer({ id: 'lap-sel-casing', type: 'line', source: 'lap-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': w(8, 15) } });
-    map.addLayer({ id: 'lap-sel', type: 'line', source: 'lap-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fab005', 'line-width': w(5, 9) } });
+    map.addLayer({ id: 'lap-sel-casing', type: 'line', source: 'lap-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': w(8, 15) } }, firstLabelLayer(map));
+    map.addLayer({ id: 'lap-sel', type: 'line', source: 'lap-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fab005', 'line-width': w(5, 9) } }, firstLabelLayer(map));
   }
   map.getSource('lap-sel').setData(line ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } } : { type: 'FeatureCollection', features: [] });
   if (line) map.fitBounds(bbox(line), { padding: page.padding(), maxZoom: 16, duration: 600 });
@@ -2040,11 +2040,11 @@ async function paintMap() {
     map.addSource('wege-pts', { type: 'geojson', data: startsOf(fc), cluster: true, clusterRadius: 44, clusterMaxZoom: 10 });
     map.addSource('weg-km', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     const w = (a, b) => ['interpolate', ['linear'], ['zoom'], 6, a, 14, b];
-    map.addLayer({ id: 'wege-casing', type: 'line', source: 'wege', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': w(3, 7), 'line-opacity': 0.8 } });
-    map.addLayer({ id: 'wege-line', type: 'line', source: 'wege', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': w(1.8, 4), 'line-opacity': 0.9 } });
-    map.addLayer({ id: 'wege-hover', type: 'line', source: 'wege', filter: ['==', ['get', 'id'], ''], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': w(4, 8) } });
-    map.addLayer({ id: 'weg-sel-casing', type: 'line', source: 'weg-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': w(6, 12) } });
-    map.addLayer({ id: 'weg-sel', type: 'line', source: 'weg-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#1a73e8', 'line-width': w(3.5, 7) } });
+    map.addLayer({ id: 'wege-casing', type: 'line', source: 'wege', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': w(3, 7), 'line-opacity': 0.8 } }, firstLabelLayer(map));
+    map.addLayer({ id: 'wege-line', type: 'line', source: 'wege', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': w(1.8, 4), 'line-opacity': 0.9 } }, firstLabelLayer(map));
+    map.addLayer({ id: 'wege-hover', type: 'line', source: 'wege', filter: ['==', ['get', 'id'], ''], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': w(4, 8) } }, firstLabelLayer(map));
+    map.addLayer({ id: 'weg-sel-casing', type: 'line', source: 'weg-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': w(6, 12) } }, firstLabelLayer(map));
+    map.addLayer({ id: 'weg-sel', type: 'line', source: 'weg-sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#1a73e8', 'line-width': w(3.5, 7) } }, firstLabelLayer(map));
     // Linien erst ab Zoom 9 – darunter die Punkte (sonst ein Knäuel, das man nicht auseinanderhält)
     for (const id of ['wege-casing', 'wege-line', 'wege-hover']) map.setLayerZoomRange(id, 9, 24);
     map.addLayer({ id: 'wege-cluster', type: 'circle', source: 'wege-pts', maxzoom: 9, filter: ['has', 'point_count'],

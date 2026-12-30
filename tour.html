@@ -77,6 +77,7 @@
                 <div class="tour-original" role="group" aria-label="Im Hintergrund" data-i18n-aria-label="tour.bg.title" hidden></div>
 
                 <div class="elevation"></div>
+                <section class="track-color" hidden></section>
                 <div class="tour-ways"></div>
                 <button type="button" id="stages" class="button stages-toggle" aria-pressed="false" hidden><span class="msr">flag</span> <span data-i18n="tour.stages.button">Etappen – in Tagestouren teilen</span></button>
                 <div class="tour-stages" hidden></div>
@@ -98,7 +99,6 @@
         <button type="button" id="more-open" popovertarget="tour-more" title="Mehr" data-i18n-title="wege.actions.more"><span class="msr">more_horiz</span></button>
     </nav>
     <div id="tour-more" class="weg-pop weg-more" popover>
-        <button type="button" data-tour="color"><span class="msr">palette</span> <span data-i18n="tour.color.menu">Linie färben</span></button>
         <button type="button" id="reverse" class="edit-only"><span class="msr">swap_horiz</span> <span data-i18n="tour.tools.reverse">Umdrehen</span></button>
         <button type="button" id="roundtrip" class="edit-only"><span class="msr">replay</span> <span data-i18n="tour.tools.roundtrip">Zurück zum Start</span></button>
         <button type="button" id="rounds" class="edit-only" aria-pressed="false"><span class="msr">all_inclusive</span> <span data-i18n="tour.tools.rounds">Runde vorschlagen</span></button>

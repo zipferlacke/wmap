@@ -78,7 +78,7 @@ Innloggingen og turene dine går da ikke lenger via WMap-serveren. I nettleseren
 
 ### Skibakker og jernbaner
 
-Under «Lag» kan du nå vise skibakker, løyper, skiturer og akebakker samt jernbaner med en farge for hver type.
+Nytt under «Utvidelser»: skibakker, løyper, skiturer og akebakker samt jernbaner med en farge for hver type.
 
 Tog, smalspor, T-bane og trikk kan skilles fra hverandre, tunneler er stiplet.
 
@@ -104,9 +104,27 @@ Vis et kart på nettsiden din med søk og rute til deg.
 
 Koden finner du nederst under «Utvidelser». Bygger du selv med MapLibre, får du også kart, satellitt, 3D-bygninger og relieff til ditt eget kart der.
 
+### Mer oversiktlig lagmeny
+
+Under «Lag» står nå bare «Kart», «Satellitt» og «Se deg rundt» (beta), relieff, 3D-bygninger og det du selv har lagt til.
+
+Turstier, sykkelruter, terrengsykkel, skibakker og jernbaner aktiverer du under «Utvidelser», og så slår du dem av og på i lagmenyen. Det som var på hos deg, forblir på. «Tur og sykkel» har ikke lenger sin egen bryter: Med turstier, sykkelruter eller terrengsykkel tones store veier ned av seg selv.
+
+### Stengninger og veiarbeid alltid med
+
+Stengninger og veiarbeid vises nå alltid på kartet når du zoomer nær nok.
+
+Det finnes ikke lenger en bryter for det. Trykk på et tegn for å se årsak, tidsrom og omkjøring. Det finnes meldinger for deler av Tyskland, Nederland, Belgia, Frankrike og noen andre områder.
+
+### Farge på linjen under planleggingen
+
+Når du planlegger en tur, velger du rett under høydeprofilen hvordan linjen er farget.
+
+Du kan velge stigning, høyde, underlag, veitype eller én enkelt farge. Før lå det bak de tre prikkene.
+
 ### Slå av 3D-bygninger
 
-Den nye bryteren «3D-bygninger» under «Lag» gjør kartet helt flatt, også på satellittbildet.
+Med «3D-bygninger» under «Lag» slår du av husene. Da er kartet helt flatt, også på satellittbildet.
 
 ### Mange grenser fjernet
 
@@ -124,3 +142,5 @@ WMap viser store GeoJSON-filer i sin helhet, planlagte turer beholder hvert punk
 - **Fix 6:** Når lagringen var full, slettet WMap de eldste turene som var tatt opp, uten å spørre. Nå spør det først.
 - **Fix 7:** I gatevisningen manglet takformene fra OpenStreetMap, og alle tak var flate.
 - **Fix 8:** I gatevisningen var veien altfor bred foran deg og for smal lenger unna, husene svevde, og skiltene satt for lavt.
+- **Fix 9:** Zoomet man lenger ut, manglet numrene på motorveier og riksveier.
+- **Fix 10:** Fargede linjer som veiarbeid på motorveien og turer lå over veinumre og stedsnavn. Nå er teksten alltid lesbar.

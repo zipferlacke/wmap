@@ -926,6 +926,9 @@
       "description": "{text} Données d'OpenStreetMap, dessinées par waymarkedtrails.org (CC BY-SA).",
       "slopes": {
         "text": "Pistes par difficulté, ski de fond, ski de randonnée, luge et raquettes."
+      },
+      "rails": {
+        "text": "Train, voie étroite, métro et tram, chaque type dans sa couleur, tunnels en pointillés. Données d’OpenStreetMap."
       }
     },
     "source": {
@@ -2483,7 +2486,6 @@
       }
     },
     "color": {
-      "menu": "Colorer le tracé",
       "grade": "Pente",
       "ele": "Altitude",
       "surface": "Revêtement",
@@ -5273,16 +5275,15 @@
       "mtb": "VTT",
       "hint": "itinéraires balisés, Waymarked Trails",
       "slopes": "Pistes de ski et de fond",
-      "slopes_hint": "aussi ski de randonnée et luge, Waymarked Trails"
+      "slopes_hint": "aussi ski de randonnée et luge, Waymarked Trails",
+      "note": "Itinéraires balisés de Waymarked Trails. Les grandes routes s’estompent, le relief ressort."
     },
     "title": "Couches",
     "base": {
       "map": "Carte",
-      "sat": "Satellite"
-    },
-    "focus": {
-      "title": "Rando et vélo",
-      "hint": "Les grandes routes passent au second plan, les sentiers et le relief ressortent"
+      "sat": "Satellite",
+      "street": "Explorer",
+      "beta": "Bêta"
     },
     "relief": {
       "title": "Relief",
@@ -5294,14 +5295,10 @@
       "private": "source privée",
       "tiles": "Tuiles de carte",
       "objects": "{count} objets",
-      "none": "Aucune pour l’instant – sous « Gérer », il y a la géologie, les photos aériennes et plus encore."
+      "none": "Aucune pour l’instant. Sous « Gérer », tu trouves les sentiers, les voies ferrées, des photos aériennes et plus encore."
     },
     "manage": "Gérer",
-    "button": "Couches : satellite, sentiers, extensions",
-    "roads": {
-      "title": "Routes barrées & travaux",
-      "hint": "Parties de l’Allemagne, Pays-Bas, Belgique, France …"
-    },
+    "button": "Couches : satellite, relief, extensions",
     "year": {
       "title": "Image satellite",
       "best": "La plus nette",
@@ -5318,6 +5315,9 @@
       "narrow": "Voie étroite",
       "metro": "Métro",
       "tram": "Tram"
+    },
+    "groups": {
+      "map": "Sur la carte"
     }
   },
   "news": {
@@ -5786,9 +5786,7 @@
       "from": "à partir du {from}",
       "span": "du {from} au {to}"
     },
-    "source": "Source : {source}",
-    "failed": "Fermetures indisponibles pour le moment ({error})",
-    "zoom_in": "Zoomez pour voir les fermetures"
+    "source": "Source : {source}"
   },
   "daylight": {
     "late": "Coucher du soleil {set}, arrivée vers {arrive} – prévoyez une lampe",

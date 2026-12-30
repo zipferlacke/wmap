@@ -926,6 +926,9 @@
       "description": "{text} Daten aus OpenStreetMap, gezeichnet von waymarkedtrails.org (CC BY-SA).",
       "slopes": {
         "text": "Pisten nach Schwierigkeit, Loipen, Skitouren, Rodelbahnen und Schneeschuhwege."
+      },
+      "rails": {
+        "text": "Bahn, Schmalspur, U- und Stadtbahn sowie Straßenbahn, jede Art in einer eigenen Farbe, Tunnel gestrichelt. Daten aus OpenStreetMap."
       }
     },
     "source": {
@@ -2483,7 +2486,6 @@
       }
     },
     "color": {
-      "menu": "Linie färben",
       "grade": "Steigung",
       "ele": "Höhe",
       "surface": "Untergrund",
@@ -5175,16 +5177,15 @@
       "mtb": "Mountainbike",
       "hint": "markierte Routen, Waymarked Trails",
       "slopes": "Skipisten & Loipen",
-      "slopes_hint": "auch Skitouren und Rodelbahnen, Waymarked Trails"
+      "slopes_hint": "auch Skitouren und Rodelbahnen, Waymarked Trails",
+      "note": "Markierte Routen von Waymarked Trails. Große Straßen treten zurück, das Relief hervor."
     },
     "title": "Ebenen",
     "base": {
       "map": "Karte",
-      "sat": "Satellit"
-    },
-    "focus": {
-      "title": "Wandern & Rad",
-      "hint": "Große Straßen treten zurück, Wanderwege und Relief hervor"
+      "sat": "Satellit",
+      "street": "Umsehen",
+      "beta": "Beta"
     },
     "relief": {
       "title": "Relief",
@@ -5196,14 +5197,10 @@
       "private": "private Quelle",
       "tiles": "Kartenkacheln",
       "objects": "{count} Objekte",
-      "none": "Noch keine – unter „Verwalten“ gibt es Geologie, Luftbilder und mehr."
+      "none": "Noch keine. Unter „Verwalten“ gibt es Wanderwege, Bahnstrecken, Luftbilder und mehr."
     },
     "manage": "Verwalten",
-    "button": "Ebenen: Satellit, Wanderwege, Erweiterungen",
-    "roads": {
-      "title": "Sperrungen & Baustellen",
-      "hint": "Teile Deutschlands, Niederlande, Belgien, Frankreich …"
-    },
+    "button": "Ebenen: Satellit, Relief, Erweiterungen",
     "year": {
       "title": "Satellitenbild",
       "best": "Am schärfsten",
@@ -5220,6 +5217,9 @@
       "narrow": "Schmalspur",
       "metro": "U-/Stadtbahn",
       "tram": "Tram"
+    },
+    "groups": {
+      "map": "Auf der Karte"
     }
   },
   "news": {
@@ -5683,9 +5683,7 @@
       "from": "ab {from}",
       "span": "{from} bis {to}"
     },
-    "source": "Quelle: {source}",
-    "failed": "Sperrungen gerade nicht abrufbar ({error})",
-    "zoom_in": "Sperrungen erscheinen, wenn du näher heranzoomst"
+    "source": "Quelle: {source}"
   },
   "daylight": {
     "late": "Sonnenuntergang {set}, Ankunft erst gegen {arrive} – Licht mitnehmen",

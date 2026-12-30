@@ -78,7 +78,7 @@ Dine loginoplysninger og ture går så ikke længere via WMap-serveren. I browse
 
 ### Skipister og jernbaner
 
-Under „Lag“ kan du nu vise skipister, løjper, skiture og kælkebaner samt jernbaner med en farve for hver type.
+Nyt under „Udvidelser“: skipister, løjper, skiture og kælkebaner samt jernbaner med en farve for hver type.
 
 Tog, smalspor, metro og letbane kan skelnes, tunneler er stiplede.
 
@@ -104,9 +104,27 @@ Vis et kort på din hjemmeside med søgning og rute til dig.
 
 Koden finder du nederst under „Udvidelser“. Bygger du selv med MapLibre, får du der også kort, satellit, 3D-bygninger og relief til dit eget kort.
 
+### Lag-menuen er mere overskuelig
+
+Under „Lag“ står nu kun „Kort“, „Satellit“ og „Se dig omkring“ (beta), relief, 3D-bygninger og det, du selv har tilføjet.
+
+Vandrestier, cykelstier, mountainbike, skipister og jernbaner aktiverer du under „Udvidelser“, og derefter slår du dem til og fra i lag-menuen. Det, der var slået til hos dig, bliver slået til. „Vandring & cykel“ har ikke længere sin egen kontakt: Med vandrestier, cykelstier eller mountainbike træder store veje af sig selv tilbage.
+
+### Spærringer og vejarbejde altid med
+
+Spærringer og vejarbejde ses nu altid på kortet, når du zoomer tæt nok ind.
+
+Der er ikke længere en kontakt til det. Tryk på et tegn for at se årsag, tidsrum og omkørsel. Der er meldinger for dele af Tyskland, Nederlandene, Belgien, Frankrig og nogle andre områder.
+
+### Linjens farve under planlægningen
+
+Når du planlægger en tur, vælger du lige under højdeprofilen, hvordan linjen er farvet.
+
+Du kan vælge stigning, højde, underlag, vejtype eller en enkelt farve. Før lå det bag de tre prikker.
+
 ### Slå 3D-bygninger fra
 
-Den nye kontakt »3D-bygninger« under »Lag« gør kortet helt fladt, også på satellitbilledet.
+Med »3D-bygninger« under »Lag« slår du husene fra. Så er kortet helt fladt, også på satellitbilledet.
 
 ### Mange grænser fjernet
 
@@ -124,3 +142,5 @@ WMap viser store GeoJSON-filer i deres helhed, planlagte ture beholder hvert pun
 - **Fix 6:** Når lageret var fuldt, slettede WMap de ældste optagede ture uden at spørge. Nu spørger det først.
 - **Fix 7:** I gadevisningen manglede tagformerne fra OpenStreetMap, og alle tage var flade.
 - **Fix 8:** I gadevisningen var vejen alt for bred foran en og for smal længere væk, husene svævede, og skiltene sad for lavt.
+- **Fix 9:** Zoomede man længere ud, manglede numrene på motorveje og hovedveje.
+- **Fix 10:** Farvede linjer som vejarbejde på motorvejen og ture lå over vejnumre og stednavne. Nu kan teksten altid læses.

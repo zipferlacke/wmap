@@ -21,6 +21,7 @@ import { speedOf } from '../core/units.js';
 import { ask } from './dialogs.js';
 import { recordingNotice } from './permissions.js';
 import { locale, t } from '../core/i18n.js';
+import { firstLabelLayer } from '../map/map.js';
 
 const KINDS = ['foot', 'hike', 'bike', 'car'];
 
@@ -196,8 +197,8 @@ class RecordUi {
     if (!map.getSource('rec-line')) {
       if (pts.length && map.isStyleLoaded()) {
       map.addSource('rec-line', { type: 'geojson', data });
-      map.addLayer({ id: 'rec-casing', type: 'line', source: 'rec-line', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': 8 } });
-      map.addLayer({ id: 'rec-main', type: 'line', source: 'rec-line', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#e8590c', 'line-width': 4.5 } });
+      map.addLayer({ id: 'rec-casing', type: 'line', source: 'rec-line', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': 8 } }, firstLabelLayer(map));
+      map.addLayer({ id: 'rec-main', type: 'line', source: 'rec-line', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#e8590c', 'line-width': 4.5 } }, firstLabelLayer(map));
       }
     } else {
       map.getSource('rec-line').setData(data);

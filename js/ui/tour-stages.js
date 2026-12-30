@@ -17,6 +17,7 @@ import { tours, shapeOf } from '../data/store.js';
 import { nearestOnLine, pointAt, simplifyTo, fmtDistance, fmtDuration } from '../core/geo.js';
 import * as geocode from '../services/geocode.js';
 import { t } from '../core/i18n.js';
+import { firstLabelLayer } from '../map/map.js';
 
 const COLORS = ['#e8590c', '#7048e8'];
 const SRC = 'stages';
@@ -112,7 +113,7 @@ export function setupStages({ map, box, button, getRoute, getTour, timeFor, toas
     else if (map.loaded()) {
       map.addSource(SRC, { type: 'geojson', data });
       map.addLayer({ id: SRC, type: 'line', source: SRC, layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3, 14, 6], 'line-opacity': 0.9 } });
+        paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3, 14, 6], 'line-opacity': 0.9 } }, firstLabelLayer(map));
     }
     markers.forEach((m) => m.remove());
     markers = list.slice(0, -1).map((s) => {

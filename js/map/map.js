@@ -219,7 +219,7 @@ const TERRAIN_EXAGGERATION = 1.5;
  * Stärke der Schummerung nach Zoom. Bis 2.3.2 fiel sie nah heran fast auf null (0,25 bei Zoom 16, 0,1 bei 17,5) –
  * dort, wo man meistens ist, tat der Schalter „Relief“ dann sichtbar nichts. Jetzt bleibt sie deutlich; die Häuser
  * liegen ohnehin darüber, Häuser als „Hügel“ (Oberflächenmodelle in manchen Städten) verdecken sie also.
- * `RELIEF_FOCUS`: „Wandern & Rad“ (ui/layer-menu.js)
+ * `RELIEF_FOCUS`: mit Wander-, Rad- oder Mountainbike-Wegen (ui/layer-menu.js)
  */
 export const RELIEF = ['interpolate', ['linear'], ['zoom'], 5, 0.6, 12, 0.55, 14.5, 0.5, 16, 0.45, 17.5, 0.35];
 export const RELIEF_FOCUS = ['interpolate', ['linear'], ['zoom'], 5, 0.8, 14, 0.7, 16, 0.6, 17.5, 0.5];
@@ -618,6 +618,22 @@ function addRoofs(map) {
 let shieldPitch = null;
 
 function calmLabels(map) {
+  // Der Stil zeigt Straßennummern erst ab Zoom 8 und unter Zoom 11 nur am Anfang einer Straße (oft außerhalb der
+  // Kachel). Entlang der Straße stehen sie auch weit draußen: Autobahnen ab Zoom 6, Bundesstraßen, sobald die Kacheln
+  // sie haben (Zoom 8). Trägt eine Straße mehrere Nummern („B 27;B 243“), steht die erste auf dem Schild
+  const road = 'highway-shield-non-us';
+  if (map.getLayer(road)) {
+    const ref = ['to-string', ['get', 'ref']];
+    const first = ['slice', ref, 0, ['case', ['in', ';', ref], ['index-of', ';', ref], ['length', ref]]];
+    map.setLayerZoomRange(road, 6, 24);
+    map.setFilter(road, ['all', ['<=', ['length', first], 6],
+      ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false],
+      ['match', ['get', 'network'], ['us-highway', 'us-interstate', 'us-state'], false, true]]);
+    map.setLayoutProperty(road, 'symbol-placement', 'line');
+    map.setLayoutProperty(road, 'text-max-angle', 180);
+    map.setLayoutProperty(road, 'text-field', first);
+    map.setLayoutProperty(road, 'icon-image', ['concat', 'road_', ['length', first]]);
+  }
   // Geneigt stehen am Horizont viele kleine Schilder übereinander – dann nur
   // Autobahnen und Bundesstraßen (A, B, E) beschildern
   const shields = map.getStyle().layers.filter((l) => l.type === 'symbol' && /shield/.test(l.id));
@@ -639,9 +655,10 @@ function calmLabels(map) {
     // Geneigt setzt jede Kachel ihr eigenes Schild – mit Abstand drumherum
     // verdrängen sich die dicht aufeinanderfolgenden gegenseitig
     if (/shield/.test(layer.id)) {
-      map.setLayoutProperty(layer.id, 'symbol-spacing', 1200);
-      map.setLayoutProperty(layer.id, 'icon-padding', 60);
-      map.setLayoutProperty(layer.id, 'text-padding', 60);
+      // Weiter draußen sind die Straßenstücke in den Kacheln kurz und liegen dicht: kleiner Abstand
+      map.setLayoutProperty(layer.id, 'symbol-spacing', ['step', ['zoom'], 60, 12, 300, 13, 1200]);
+      map.setLayoutProperty(layer.id, 'icon-padding', ['step', ['zoom'], 3, 13, 60]);
+      map.setLayoutProperty(layer.id, 'text-padding', ['step', ['zoom'], 3, 13, 60]);
     } else if (/^highway-name/.test(layer.id)) {
       map.setLayoutProperty(layer.id, 'symbol-spacing', 700);
       map.setLayoutProperty(layer.id, 'text-padding', 40);
@@ -859,8 +876,15 @@ function drapeTogether(map) {
   map.on('style.load', () => { moved = []; });
 }
 
-function firstLabelLayer(map) {
+/** Erste Beschriftung: Farbige Linien und Flächen kommen davor, damit Namen und Straßennummern lesbar bleiben */
+export function firstLabelLayer(map) {
   return map.getStyle().layers.find((l) => l.type === 'symbol' && /label|name/.test(l.id))?.id;
+}
+
+/** Unter die Route und die Treffer der App; gibt es sie (noch) nicht, unter die Häuser bzw. die Beschriftung */
+export function underRoute(map) {
+  return map.getStyle().layers.find((l) => /^(route|hl-|highlight|reach|traffic|poi-dot)/.test(l.id))?.id
+    ?? (map.getLayer('building-3d') ? 'building-3d' : firstLabelLayer(map));
 }
 
 function addLayers(map) {
@@ -1044,7 +1068,7 @@ function addLayers(map) {
     },
   });
 
-  /* Verkehrslage: Baustellen-/Sperrstrecken gestrichelt, Symbole obenauf */
+  /* Verkehrslage: Baustellen-/Sperrstrecken gestrichelt über der Route, aber unter der Beschriftung; Symbole obenauf */
   map.addLayer({
     id: 'traffic-line', type: 'line', source: 'traffic',
     filter: ['==', ['geometry-type'], 'LineString'],
@@ -1053,7 +1077,7 @@ function addLayers(map) {
       'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 7],
       'line-dasharray': [1.2, 1],
     },
-  });
+  }, under);
   map.addLayer({
     id: 'traffic-icon', type: 'symbol', source: 'traffic',
     filter: ['==', ['geometry-type'], 'Point'],

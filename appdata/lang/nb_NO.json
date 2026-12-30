@@ -929,6 +929,9 @@
       "description": "{text} Data fra OpenStreetMap, tegnet av waymarkedtrails.org (CC BY-SA).",
       "slopes": {
         "text": "Bakker etter vanskelighet, langrenn, skiturer, akebakker og truger."
+      },
+      "rails": {
+        "text": "Tog, smalspor, T-bane og trikk, hver type i sin egen farge, tunneler stiplet. Data fra OpenStreetMap."
       }
     },
     "source": {
@@ -2486,7 +2489,6 @@
       }
     },
     "color": {
-      "menu": "Farge linjen",
       "grade": "Stigning",
       "ele": "Høyde",
       "surface": "Underlag",
@@ -5144,16 +5146,15 @@
       "mtb": "Terrengsykkel",
       "hint": "merkede ruter, Waymarked Trails",
       "slopes": "Skibakker & løyper",
-      "slopes_hint": "også skiturer og akebakker, Waymarked Trails"
+      "slopes_hint": "også skiturer og akebakker, Waymarked Trails",
+      "note": "Merkede ruter fra Waymarked Trails. Store veier tones ned, relieffet trer fram."
     },
     "title": "Lag",
     "base": {
       "map": "Kart",
-      "sat": "Satellitt"
-    },
-    "focus": {
-      "title": "Tur og sykkel",
-      "hint": "Store veier tones ned, turstier og relieff trer fram"
+      "sat": "Satellitt",
+      "street": "Se deg rundt",
+      "beta": "Beta"
     },
     "relief": {
       "title": "Relieff",
@@ -5165,14 +5166,10 @@
       "private": "privat kilde",
       "tiles": "Kartfliser",
       "objects": "{count} objekter",
-      "none": "Ingen ennå – under «Administrer» finner du geologi, flybilder og mer."
+      "none": "Ingen ennå. Under «Administrer» finner du turstier, jernbaner, flybilder og mer."
     },
     "manage": "Administrer",
-    "button": "Lag: satellitt, turstier, utvidelser",
-    "roads": {
-      "title": "Stengninger & veiarbeid",
-      "hint": "Deler av Tyskland, Nederland, Belgia, Frankrike …"
-    },
+    "button": "Lag: satellitt, relieff, utvidelser",
     "year": {
       "title": "Satellittbilde",
       "best": "Skarpeste",
@@ -5189,6 +5186,9 @@
       "narrow": "Smalspor",
       "metro": "T-bane",
       "tram": "Trikk"
+    },
+    "groups": {
+      "map": "På kartet"
     }
   },
   "news": {
@@ -5657,9 +5657,7 @@
       "from": "fra {from}",
       "span": "{from} til {to}"
     },
-    "source": "Kilde: {source}",
-    "failed": "Stengninger er ikke tilgjengelige nå ({error})",
-    "zoom_in": "Zoom inn for å se stengninger"
+    "source": "Kilde: {source}"
   },
   "daylight": {
     "late": "Solnedgang {set}, ankomst først ca. {arrive} – ta med lys",

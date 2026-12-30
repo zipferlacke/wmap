@@ -13,7 +13,7 @@
  *
  * Kopfzeile wie überall (ui/map-page.js): ← Übersicht bzw. Liste, ✕ zur Karte.
  */
-import { createMap, showHover } from '../map/map.js';
+import { createMap, firstLabelLayer, underRoute, showHover } from '../map/map.js';
 import { api } from '../services/api.js';
 import { konto, ensureLogin } from '../services/konto.js';
 import { KINDS, toursInBox, findTours, toursAt, searchTours, tourLine, tourLink, originalRoute } from '../services/known-tours.js';
@@ -106,7 +106,7 @@ async function overlay(on = true) {
     tiles: [`https://tile.waymarkedtrails.org/${WMT[kind]}/{z}/{x}/{y}.png`],
     attribution: t('entdecken.ways.attribution'),
   });
-  map.addLayer({ id: 'wmt', type: 'raster', source: 'wmt', paint: { 'raster-opacity': 0.85 } }, map.getLayer('detail-casing') ? 'detail-casing' : undefined);
+  map.addLayer({ id: 'wmt', type: 'raster', source: 'wmt', paint: { 'raster-opacity': 0.85 } }, underRoute(map));
 }
 
 /*
@@ -125,9 +125,9 @@ async function lines(id, features, color) {
   const w = WIDTH[id] ?? WIDTH.preview;
   map.addSource(id, { type: 'geojson', data });
   map.addLayer({ id: `${id}-casing`, type: 'line', source: id, layout: { 'line-join': 'round', 'line-cap': 'round' },
-    paint: { 'line-color': '#fff', 'line-opacity': 0.9, 'line-width': ['interpolate', ['linear'], ['zoom'], ...w.casing] } });
+    paint: { 'line-color': '#fff', 'line-opacity': 0.9, 'line-width': ['interpolate', ['linear'], ['zoom'], ...w.casing] } }, firstLabelLayer(map));
   map.addLayer({ id, type: 'line', source: id, layout: { 'line-join': 'round', 'line-cap': 'round' },
-    paint: { 'line-color': ['coalesce', ['get', 'color'], color], 'line-width': ['interpolate', ['linear'], ['zoom'], ...w.line] } });
+    paint: { 'line-color': ['coalesce', ['get', 'color'], color], 'line-width': ['interpolate', ['linear'], ['zoom'], ...w.line] } }, firstLabelLayer(map));
 }
 
 /** Übriges Wegenetz blass, solange ein Weg hervorgehoben ist */

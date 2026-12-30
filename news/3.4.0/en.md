@@ -78,7 +78,7 @@ Your login and tours then no longer pass through the WMap server. The browser st
 
 ### Ski slopes and railway lines
 
-Under “Layers” you can now show ski slopes with cross-country trails, ski tours and sledging runs, plus railway lines with a colour per type.
+New under “Extensions”: ski slopes with cross-country trails, ski tours and sledging runs, plus railway lines with a colour per type.
 
 Rail, narrow gauge, metro and tram are easy to tell apart, tunnels are dashed.
 
@@ -104,9 +104,27 @@ Show a map on your website with search and directions to you.
 
 You get the code at the very bottom of “Extensions”. If you build with MapLibre yourself, you also find map, satellite, 3D buildings and relief for your own map there.
 
+### Clearer layers menu
+
+“Layers” now only holds “Map”, “Satellite” and “Look around” (beta), relief, 3D buildings and whatever you have added yourself.
+
+You activate hiking trails, cycle routes, mountain biking, ski slopes and railway lines under “Extensions”, then switch them on and off in the layers menu. Whatever you had on stays on. “Hiking & cycling” no longer has its own switch: with hiking trails, cycle routes or mountain biking, major roads fade by themselves.
+
+### Closures and roadworks always there
+
+Closures and roadworks now always show on the map once you zoom in close enough.
+
+There is no switch for them any more. Tap a sign to see the reason, dates and diversion. Reports cover parts of Germany, the Netherlands, Belgium, France and a few other areas.
+
+### Line colour while planning
+
+When you plan a tour, you choose right below the elevation chart how the line is coloured.
+
+You can pick gradient, elevation, surface, way type or a single colour. Until now this was behind the three dots.
+
 ### Switch off 3D buildings
 
-The new “3D buildings” switch under “Layers” makes the map completely flat, on the satellite image too.
+With “3D buildings” under “Layers” you turn the houses off. The map is then completely flat, on the satellite image too.
 
 ### Many limits removed
 
@@ -124,3 +142,5 @@ WMap shows large GeoJSON files completely, planned tours keep every point, and t
 - **Fix 6:** When storage was full, WMap deleted the oldest recorded tours without asking. It now asks first.
 - **Fix 7:** When looking around, roof shapes from OpenStreetMap were missing and all roofs were flat.
 - **Fix 8:** When looking around, the road was far too wide in front of you and too narrow further away, houses floated and signs sat too low.
+- **Fix 9:** Zoomed out further, the numbers of motorways and main roads were missing.
+- **Fix 10:** Coloured lines such as motorway roadworks and tours covered road numbers and place names. Labels now stay readable.

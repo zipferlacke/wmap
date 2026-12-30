@@ -66,8 +66,8 @@ map.on('contextmenu', (e) => { if (!street.active) showPoint(e.lngLat.toArray())
 
 const CLICKABLE = [MY_PLACES_LAYER, 'traffic-icon', 'roads-icon', 'roads-line', 'poi-nr', 'poi-dot', 'hl-nr', 'hl-dot', 'route-alt', 'hl-fill', ...BASE_POI_LAYERS];
 
-/* Ebenen-Menü: Satellit, Wandern & Rad, Wanderwege, eigene Ebenen und Plugins */
-const layerMenu = mountLayerMenu(map, { toast });
+/* Ebenen-Menü: Satellit, Umsehen, Wanderwege, eigene Ebenen und Plugins */
+const layerMenu = mountLayerMenu(map, { toast, street: true });
 /* Street View (map/street.js): auf Augenhöhe durch die Straßen – aus dem Ebenen-Menü, dem Menü, „Umsehen“ an einem
    Ort (Ereignis 'wmap:street', detail: Punkt) oder ?action=street */
 export const street = streetView(map, {

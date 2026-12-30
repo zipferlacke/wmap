@@ -78,7 +78,7 @@ Dina inloggningsuppgifter och turer går då inte längre via WMap-servern. I we
 
 ### Skidbackar och järnvägar
 
-Under ”Lager” kan du nu visa skidbackar, spår, skidturer och pulkabackar samt järnvägar med en färg per typ.
+Nytt under ”Tillägg”: skidbackar, spår, skidturer och pulkabackar samt järnvägar med en färg per typ.
 
 Tåg, smalspår, tunnelbana och spårvagn går att skilja åt, tunnlar är streckade.
 
@@ -104,9 +104,27 @@ Visa en karta på din webbplats med sökning och rutt till dig.
 
 Koden hittar du längst ned under ”Tillägg”. Bygger du själv med MapLibre får du där också karta, satellit, 3D-byggnader och relief till din egen karta.
 
+### Tydligare lagermeny
+
+Under ”Lager” finns nu bara ”Karta”, ”Satellit” och ”Titta runt” (beta), relief, 3D-byggnader och det du själv har lagt till.
+
+Vandringsleder, cykelleder, mountainbike, skidbackar och järnvägar aktiverar du under ”Tillägg”, sedan slår du på och av dem i lagermenyn. Det som var på hos dig förblir på. ”Vandring & cykel” har inte längre ett eget reglage: med vandringsleder, cykelleder eller mountainbike tonas stora vägar ned av sig själva.
+
+### Avstängningar och vägarbeten alltid med
+
+Avstängningar och vägarbeten syns nu alltid på kartan när du zoomar in tillräckligt nära.
+
+Det finns inget reglage för det längre. Tryck på en symbol för att se orsak, tidsperiod och omledning. Rapporter finns för delar av Tyskland, Nederländerna, Belgien, Frankrike och några andra områden.
+
+### Linjens färg när du planerar
+
+När du planerar en tur väljer du direkt under höjdprofilen hur linjen färgas.
+
+Du kan välja lutning, höjd, underlag, vägtyp eller en enda färg. Tidigare låg det bakom de tre prickarna.
+
 ### Stäng av 3D-byggnader
 
-Den nya knappen ”3D-byggnader” under ”Lager” gör kartan helt platt, även på satellitbilden.
+Med ”3D-byggnader” under ”Lager” stänger du av husen. Då är kartan helt platt, även på satellitbilden.
 
 ### Många gränser borta
 
@@ -124,3 +142,5 @@ WMap visar stora GeoJSON-filer i sin helhet, planerade turer behåller varje pun
 - **Fix 6:** När lagringsutrymmet var fullt tog WMap bort de äldsta inspelade turerna utan att fråga. Nu frågar det först.
 - **Fix 7:** I gatuvyn saknades takformerna från OpenStreetMap och alla tak var platta.
 - **Fix 8:** I gatuvyn var vägen alldeles för bred framför en och för smal längre bort, husen svävade och skyltarna satt för lågt.
+- **Fix 9:** Längre utzoomat saknades numren på motorvägar och riksvägar.
+- **Fix 10:** Färgade linjer som vägarbeten på motorvägen och turer låg över vägnummer och ortnamn. Nu går texten alltid att läsa.

@@ -19,6 +19,7 @@ import * as timetable from './timetable/index.js';
 import { esc, cumulative, nearestOnLine, clockFormat } from '../core/geo.js';
 import { theme } from '../core/theme.js';
 import { locale, t, words } from '../core/i18n.js';
+import { firstLabelLayer } from '../map/map.js';
 
 const KINDS = 'bus|trolleybus|tram|light_rail|subway|train|monorail|share_taxi|ferry';
 /* Ohne eigene Farbe: Bus rot wie auf der ÖPNV-Karte, Schiene blau/violett */
@@ -233,11 +234,11 @@ export function mountTransitLine(map) {
     map.addLayer({ id: 'transit-casing', type: 'line', source: SRC, filter: ['==', ['geometry-type'], 'LineString'],
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': halo(), 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 5, 15, 9, 18, 14],
-        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } });
+        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } }, firstLabelLayer(map));
     map.addLayer({ id: 'transit-route', type: 'line', source: SRC, filter: ['==', ['geometry-type'], 'LineString'],
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 5.5, 18, 9],
-        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } });
+        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } }, firstLabelLayer(map));
     map.addLayer({ id: 'transit-stop', type: 'circle', source: SRC, filter: ['==', ['geometry-type'], 'Point'],
       paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 5.5], 'circle-color': halo(), 'circle-opacity': ['case', ['get', 'past'], 0.4, 1],
         'circle-stroke-opacity': ['case', ['get', 'past'], 0.4, 1],
