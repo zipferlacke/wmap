@@ -120,9 +120,11 @@ Det finnes ikke lenger en bryter for det. Trykk på et tegn for å se årsak, ti
 
 ### Farge på linjen under planleggingen
 
-Når du planlegger en tur, velger du rett under høydeprofilen hvordan linjen er farget.
+Når du planlegger en tur, velger du helt øverst hvordan linjen er farget.
 
 Du kan velge stigning, høyde, underlag, veitype eller én enkelt farge. Før lå det bak de tre prikkene.
+
+Når du beveger deg over høydeprofilen, ser du også hva fargen betyr på stedet, for eksempel grus eller 8 % stigning. Planlagte turer åpnes også mye raskere: Hele ruten er nå lagret, og bare delene der du flytter punkter, beregnes på nytt.
 
 ### Slå av 3D-bygninger
 

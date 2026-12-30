@@ -2390,9 +2390,7 @@
     "ways": {
       "loading": "Vägtyper tas fram …",
       "types": "Vägtyper",
-      "surfaces": "Underlag",
-      "surface": "Underlag",
-      "type": "Väg"
+      "surfaces": "Underlag"
     },
     "default_name": {
       "date": "Tur den {date}",
@@ -5110,8 +5108,7 @@
       "lowest": "Lägsta punkt"
     },
     "height": "Höjd",
-    "title": "Höjdmeter",
-    "slope": "Lutning"
+    "title": "Höjdmeter"
   },
   "layers_menu": {
     "own_source": {

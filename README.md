@@ -1252,7 +1252,8 @@ Die ersten zwei:
   (aus dem Chat) stört nicht (`openLinkText` in `ui/open-link.js`).
 
 - **Übersicht der Tour** (`wege.html?tour=ID`, `selectTour` in `js/pages/wege.js`): Kacheln Strecke, Dauer, Anstieg,
-  Abstieg; Höhendiagramm mit dem **Untergrund** als Streifen (Tooltip: Höhe, Untergrund, Weg, Steigung); Balken für
+  Abstieg; Höhendiagramm (Tooltip: Höhe und der Wert, nach dem
+  die Linie gefärbt ist: Steigung, Höhe, Untergrund oder Wegtyp; `colorAt` in `js/ui/ways.js`); Balken für
   Wegtypen und Untergrund; **Farbe der Linie** nach Steigung, Höhe, Untergrund, Wegtyp oder einfarbig, gemerkt in
   `wmap.planColor` und auch im Planer (`js/ui/ways.js`). Wegtyp und Untergrund kommen aus Valhalla `trace_attributes`
   (`wayInfo`). „Unterwegs als“ ändert hier nur die Dauer und die Vorauswahl beim Starten (`goAs`), nicht die Planung.
@@ -1266,14 +1267,17 @@ Die ersten zwei:
 - **Aufbau des Planers:** Panel wie bei Meine Touren und Entdecken – am Rechner links in voller Höhe (Breite ziehen, ganz
   einklappen), am Handy unten. Kopf: ←, Name, Speicherstand (grüner Haken = gesichert), ✕ zur Karte; ← führt zur Übersicht der Tour.
   Auf der Karte oben quer eine Leiste mit fünf Werkzeugen: Rückgängig, Wiederholen, Hintergrund, Ort suchen, Mehr (Umdrehen, Zurück zum Start, Runde
-  vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt Zahlen, „Unterwegs als“,
-  Höhendiagramm, **Farbe der Linie** (Steigung, Höhe, Untergrund, Wegtyp, einfarbig), Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
+  vorschlagen, Teilen und gemeinsam planen, GPX, Anleitung, alle Punkte löschen). Im Blatt **Farbe der Linie** (Steigung, Höhe, Untergrund, Wegtyp, einfarbig), Zahlen, „Unterwegs als“,
+  Höhendiagramm, Wegtypen, Etappen, Beschreibung. Eine **leere Tour** fragt zuerst: mit einer bestehenden Tour, leer,
   mit einem Rundenvorschlag oder mit einem Ort. Ebenen-Knopf wie auf der Hauptkarte; Straßennamen eine Zoomstufe früher.
 
 - **Unterwegs als** (Auswahlliste mit dem Symbol der gewählten Art):
   Wandern, Spazieren, Rennrad (Asphalt), Tourenrad, Gravel (Schotter),
   Mountainbike, Auto. Nur Touren mit „Auto“ erscheinen in Android Auto
   (siehe [23](#23-android-auto)).
+- **Strecke in der Tour:** Linie, Höhen, Wegtypen und die Abschnitte zwischen den Punkten stehen in der Tour
+  (`tour.route`, `js/data/tour-route.js`, rund 300 Zeichen je Kilometer). Öffnen fragt den Routenserver nicht; der Planer
+  fragt nur nach Abschnitten, deren Punkte sich ändern. Ältere Touren holen das beim ersten Öffnen einmal nach.
 - Unten stehen immer Strecke, Zeit, Anstieg, Höhenprofil und die Anteile von
   Wegtypen und Belägen.
 - **Lange Touren** (Fernwanderung, mehrtägige Radtour) gehen mit wenigen

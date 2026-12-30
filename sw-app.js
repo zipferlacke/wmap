@@ -47,7 +47,7 @@
 // Prüfsumme über diese Datei und alles, was sie einbindet (appdata/version.py). Sie muss sich hier ändern, sobald sich
 // etwas davon ändert: Ist nur eine eingebundene Datei neu, startet Chromium den neuen Service Worker nicht
 // („ServiceWorker cannot be started“)
-// Stand: c2638aeb85
+// Stand: b74d89a6d5
 import './js/sw/sync.js';
 import { fetchInTurn, isSlow } from './js/sw/tile-queue.js';
 

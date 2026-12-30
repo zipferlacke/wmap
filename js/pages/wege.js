@@ -29,8 +29,9 @@
  *         · #datei (geöffnete GPX-/FIT-Datei als Vorschau, pages/import.js)
  */
 import { createMap, firstLabelLayer, showHover } from '../map/map.js';
-import { heightsAlong, tourTime, wayInfo } from '../services/routing.js';
-import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
+import { climb, heightsAlong, tourTime, wayInfo, waysFrom } from '../services/routing.js';
+import { packRoute, unpackRoute } from '../data/tour-route.js';
+import { waysHtml, colorAt, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
 import { startTour, tourToCar, TOUR_PROFILES } from '../ui/start-tour.js';
 import { ElevationProfile, GREEN } from '../ui/elevation.js';
 import { tracks, trackCoords, trackGpx, sameTrack, trackAsTour, trackGeometry, elapsed, hasValues, PROFILE_GROUP } from '../data/tracks.js';
@@ -1613,6 +1614,8 @@ content.addEventListener('keydown', (e) => {
 const cumOf = (item, coords) => ('start' in item && !item.stub && lineOf(item)?.cum) || cumulative(coords);
 /** Höhen entlang; mit Lücken je Stück geholt und aneinandergehängt */
 async function heightsOf(item, coords) {
+  const own = 'start' in item ? null : unpackRoute(item)?.elevation;
+  if (own?.length) return { elevation: own, ...climb(own) };
   if (!('start' in item) || !item.gaps?.length) return heightsAlong(coords);
   const parts = await Promise.all(trackGeometry(item).coordinates.map((c) => heightsAlong(c)));
   const out = { elevation: [], ascent: 0, descent: 0 };
@@ -1894,19 +1897,28 @@ function selectTour(id, { push = false } = {}) {
   page.open();
   paintMap();
   fitView();
-  showElevation(plan.coords, tk, () => paintPlan());
+  showElevation(plan.coords, tk, () => { paintPlan(); keepRoute(tk); });
   // Untergrund und Wegtypen entlang der Strecke – für Balken, Diagramm und Linienfarbe
   if (plan.coords.length > 1) {
     const box = $('.tour-ways', content), key = `${tk.id}:${tk.updated}`;
-    box.innerHTML = `<p class="muted">${t('tour.ways.loading')}</p>`;
-    (wayCache.get(key) ?? wayInfo(plan.coords, tk.profile)).then((info) => {
+    const own = unpackRoute(tk)?.ways;
+    if (!own) box.innerHTML = `<p class="muted">${t('tour.ways.loading')}</p>`;
+    (own ? Promise.resolve(waysFrom(own)) : wayCache.get(key) ?? wayInfo(plan.coords, tk.profile)).then((info) => {
       wayCache.set(key, Promise.resolve(info));
       if (selected !== tk) return;
       plan.info = info;
       box.innerHTML = waysHtml(info);
       paintPlan();
+      keepRoute(tk);
     }).catch(() => { if (selected === tk) box.innerHTML = ''; });
   }
+}
+
+/** Höhen und Wegtypen sind da: in der Tour behalten, dann fragt das nächste Öffnen den Server nicht */
+function keepRoute(tk) {
+  if (selected !== tk || tk.route || !heights?.elevation?.length || !plan.info?.raw?.length || !tours.get(tk.id)) return;
+  tk.route = packRoute({ coords: plan.coords, elevation: heights.elevation, ways: plan.info.raw, profile: tk.profile });
+  try { tours.put({ ...tours.get(tk.id), route: tk.route }); } catch { /* Speicher voll: nächstes Mal wieder */ }
 }
 
 const PLAN_KEY = 'wmap.planColor';
@@ -1932,7 +1944,7 @@ function paintPlan() {
   const c = planColors(planMode(), { coords, heights, info });
   box.innerHTML = colorBar(planMode(), c);
   if (map.getLayer('weg-sel')) paintLine(tk, c?.gradient ?? null, groupOf(tk).color);
-  if (heights?.elevation?.length && elevation) elevation.show(heights, { bands: groundBands(info, heights.length / 1000), title: t('wege.planned.profile') });
+  if (heights?.elevation?.length && elevation) elevation.show(heights, { spot: (km) => colorAt(planMode(), km, { heights, info }), title: t('wege.planned.profile') });
   return c?.gradient ?? null;
 }
 content.addEventListener('click', (e) => {

@@ -120,9 +120,11 @@ Nie ma już do tego przełącznika. Dotknij znaku, aby zobaczyć powód, termin 
 
 ### Kolor linii podczas planowania
 
-Planując trasę, wybierasz tuż pod wykresem wysokości, jak pokolorowana jest linia.
+Planując trasę, wybierasz na samej górze, jak pokolorowana jest linia.
 
 Do wyboru są nachylenie, wysokość, nawierzchnia, typ drogi lub jeden kolor. Dotąd było to pod trzema kropkami.
+
+Po najechaniu na wykres wysokości widać też, co oznacza kolor w tym miejscu, na przykład żwir albo nachylenie 8 %. Zaplanowane trasy otwierają się też znacznie szybciej: cały przebieg jest teraz zapisany, a na nowo obliczane są tylko odcinki, na których przesuwasz punkty.
 
 ### Wyłączanie budynków 3D
 

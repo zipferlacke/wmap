@@ -102,6 +102,7 @@ export function setupStages({ map, box, button, getRoute, getTour, timeFor, toas
 
   /* ── Karte und Liste ──────────────────────────────────────────────────── */
 
+  let waiting = false;                  // Karte noch nicht bereit: zeichnen, sobald sie ruht
   function paint() {
     const r = getRoute();
     const list = r && (active || splits().length) ? stageList() : [];
@@ -114,7 +115,7 @@ export function setupStages({ map, box, button, getRoute, getTour, timeFor, toas
       map.addSource(SRC, { type: 'geojson', data });
       map.addLayer({ id: SRC, type: 'line', source: SRC, layout: { 'line-join': 'round', 'line-cap': 'round' },
         paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 3, 14, 6], 'line-opacity': 0.9 } }, firstLabelLayer(map));
-    }
+    } else if (!waiting) { waiting = true; map.once('idle', () => { waiting = false; paint(); }); }
     markers.forEach((m) => m.remove());
     markers = list.slice(0, -1).map((s) => {
       const el = document.createElement('button');

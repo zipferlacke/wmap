@@ -331,13 +331,13 @@
         "sv": "Linjens färg när du planerar"
       },
       "text": {
-        "de": "Beim Planen einer Tour wählst du direkt unter dem Höhendiagramm, wie die Linie gefärbt ist.",
-        "da": "Når du planlægger en tur, vælger du lige under højdeprofilen, hvordan linjen er farvet.",
-        "en": "When you plan a tour, you choose right below the elevation chart how the line is coloured.",
-        "fr": "Quand tu planifies un itinéraire, tu choisis la couleur du tracé juste sous le profil d’altitude.",
-        "nb": "Når du planlegger en tur, velger du rett under høydeprofilen hvordan linjen er farget.",
-        "pl": "Planując trasę, wybierasz tuż pod wykresem wysokości, jak pokolorowana jest linia.",
-        "sv": "När du planerar en tur väljer du direkt under höjdprofilen hur linjen färgas."
+        "de": "Beim Planen einer Tour wählst du ganz oben, wie die Linie gefärbt ist.",
+        "da": "Når du planlægger en tur, vælger du helt øverst, hvordan linjen er farvet.",
+        "en": "When you plan a tour, you choose at the very top how the line is coloured.",
+        "fr": "Quand tu planifies un itinéraire, tu choisis la couleur du tracé tout en haut.",
+        "nb": "Når du planlegger en tur, velger du helt øverst hvordan linjen er farget.",
+        "pl": "Planując trasę, wybierasz na samej górze, jak pokolorowana jest linia.",
+        "sv": "När du planerar en tur väljer du högst upp hur linjen färgas."
       }
     },
     {

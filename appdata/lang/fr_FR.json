@@ -2390,9 +2390,7 @@
     "ways": {
       "loading": "Détermination des types de chemin …",
       "types": "Types de chemin",
-      "surfaces": "Revêtement",
-      "surface": "Revêtement",
-      "type": "Voie"
+      "surfaces": "Revêtement"
     },
     "default_name": {
       "date": "Parcours du {date}",
@@ -5210,8 +5208,7 @@
       "lowest": "Point le plus bas"
     },
     "height": "Altitude",
-    "title": "Dénivelé",
-    "slope": "Pente"
+    "title": "Dénivelé"
   },
   "layers_menu": {
     "own_source": {

@@ -2505,9 +2505,7 @@
     "ways": {
       "loading": "Ustalanie rodzajów dróg …",
       "types": "Rodzaje dróg",
-      "surfaces": "Nawierzchnia",
-      "surface": "Nawierzchnia",
-      "type": "Droga"
+      "surfaces": "Nawierzchnia"
     },
     "default_name": {
       "date": "Trasa z dnia {date}",
@@ -5296,8 +5294,7 @@
       "lowest": "Najniższy punkt"
     },
     "height": "Wysokość",
-    "title": "Profil wysokości",
-    "slope": "Nachylenie"
+    "title": "Profil wysokości"
   },
   "layers_menu": {
     "own_source": {

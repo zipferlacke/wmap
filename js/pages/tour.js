@@ -11,7 +11,7 @@
  *                               hat, plant mit – jede Änderung geht zurück, alle 20 s kommt der Stand der anderen
  *
  * Oberfläche: Auf der Karte stehen Rückgängig, Hintergrund, Suche und „Mehr“,
- * im Blatt die Zahlen, das Höhendiagramm mit dem Untergrund und die Wegtypen.
+ * im Blatt die Farbe der Linie, die Zahlen, das Höhendiagramm und die Wegtypen.
  * Eine leere Tour fragt zuerst, womit man anfängt. Starten, Veröffentlichen
  * und Löschen gibt es in der Übersicht der Tour (Meine Touren).
  *
@@ -25,7 +25,8 @@
 import { fmtLatLon, fmtMgrs } from '../core/coords.js';
 import { PROFILES } from '../core/config.js';
 import { createMap, firstLabelLayer, underRoute, showRoutes, paintRoute, showHover } from '../map/map.js';
-import { segment, joinSegments, wayInfo, heightsAlong, hikingTime } from '../services/routing.js';
+import { segment, joinSegments, wayInfo, waysFrom, climb, heightsAlong, hikingTime } from '../services/routing.js';
+import { packRoute, unpackRoute, savedParts, partKey } from '../data/tour-route.js';
 import { ElevationProfile } from '../ui/elevation.js';
 import { tours, shapeOf, coordsOf, encodeShare, decodeShare, toGpx, download, local } from '../data/store.js';
 import { sidePanel } from '../ui/side-panel.js';
@@ -37,7 +38,7 @@ import { mergeTours, resolve as resolveMerge } from '../data/tour-merge.js';
 import * as geocode from '../services/geocode.js';
 import { distance, nearestOnLine, pointAt, simplifyTo, bbox, cumulative, fmtDistance, fmtDuration, esc } from '../core/geo.js';
 import { pickTour } from '../ui/tour-pick.js';
-import { waysHtml, groundBands, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
+import { waysHtml, colorAt, planColors, colorBar, PLAN_COLORS } from '../ui/ways.js';
 import { tracks, trackGeometry } from '../data/tracks.js';
 import { setupStages } from '../ui/tour-stages.js';
 import { setupRounds } from './tour-rounds.js';
@@ -756,6 +757,7 @@ function snapPoint(p, screen = map.project(p)) {
 }
 
 const heightCache = new Map();
+let kept = savedParts(tour);            // fertige Abschnitte, gespeichert und in dieser Sitzung gerechnet: partKey → Abschnitt
 
 /**
  * Liegen beide Punkte auf einem Hintergrund, ist die Strecke dazwischen
@@ -827,6 +829,7 @@ async function onBackground(e) {
   if (act === 'remove' && bgs.includes(g)) {
     if (readOnly) adopt();
     bgs.splice(bgs.indexOf(g), 1);
+    kept.forEach((p, k) => { if (p.template) kept.delete(k); });
     tour.backgrounds = tour.backgrounds.filter((x) => keyOf(x) !== keyOf(g.def));
     drawBackgrounds();
     scheduleSave();
@@ -873,6 +876,21 @@ rounds = setupRounds({
   },
 });
 
+/** Höhendiagramm; der Tooltip nennt dazu den Wert, nach dem die Linie gefärbt ist */
+const showProfile = () => elevation.show(route, { spot: (km) => colorAt(planMode(), km, { heights: route, info: ways }), title: t('wege.planned.profile') });
+
+/** Zuletzt gespeicherte Strecke und Zahlen, bis die Abschnitte da sind */
+function showSaved() {
+  const coords = coordsOf(tour.shape), cum = cumulative(coords), st = tour.stats ?? {};
+  if (coords.length < 2) return;
+  route = { id: 0, saved: true, coords, cum, length: st.length ?? cum.at(-1), time: st.time ?? 0, ascent: st.ascent ?? 0, descent: st.descent ?? 0,
+    bounds: bbox(coords), elevation: [], minEle: null, maxEle: null, maneuvers: [], stops: tour.points.map((p) => nearestOnLine(coords, cum, p).along) };
+  showRoutes(map, [route], 0);
+  paintColor();
+  paintStats();
+  fitRoute();
+}
+
 function status(text, error = false) {
   const el = $('.tour-status');
   el.hidden = !text;
@@ -903,22 +921,37 @@ async function recompute({ fit = false } = {}) {
   try {
     const pairs = tour.points.slice(1).map((b, i) => [tour.points[i], b]);
     // Auf der Vorlage genau ihr folgen, sonst routen
-    const parts = await Promise.all(pairs.map(async ([a, b]) => (await templatePart(a, b)) ?? segment(a, b, tour.profile)));
+    // Fertige Abschnitte nehmen – der Server rechnet nur, was sich geändert hat
+    const job = Promise.all(pairs.map(async ([a, b]) => {
+      const key = partKey(a, b, tour.profile), own = kept.get(key);
+      const part = own?.template ? own : (await templatePart(a, b)) ?? own ?? await segment(a, b, tour.profile);
+      kept.set(key, part);
+      return part;
+    }));
+    if (fit && !route && tour.shape) {
+      // Beim Öffnen: braucht der Server länger, steht so lange die gespeicherte Strecke da
+      const quick = await Promise.race([job.then(() => true, () => true), new Promise((ok) => { setTimeout(ok, 150); })]);
+      if (!quick && my === seq) showSaved();
+    }
+    const parts = await job;
     if (my !== seq) return;
-    route = { ...joinSegments(parts, tour.profile), id: 0 };
+    const saved = unpackRoute(tour);
+    route = { ...joinSegments(parts, tour.profile), id: 0, parts };
     // Wo entlang der Linie die gesetzten Punkte liegen – für „Punkt einfügen“
     let acc = 0;
-    ways = null;
+    // Unveränderte Strecke: Wegtypen und Beläge sind gespeichert
+    ways = saved?.ways && shapeOf(route.coords) === tour.shape ? waysFrom(saved.ways) : null;
     route.stops = [0, ...parts.map((p) => (acc += p.cum[p.cum.length - 1]))];
     showRoutes(map, [route], 0);
-    elevation.show(route, { title: t('wege.planned.profile') });
+    showProfile();
     paintColor();
     paintStats();
     routeChanged();
     status(null);
     if (fit) fitRoute();
-    loadWays(my);
-    scheduleSave();
+    if (ways) $('.tour-ways').innerHTML = waysHtml(ways); else loadWays(my);
+    // Nur geöffnet und alles da: nichts zu speichern
+    if (!fit || !ways) scheduleSave();
   } catch (err) {
     if (my === seq) status(err.message, true);
   }
@@ -938,23 +971,32 @@ async function fixedRoute(my, fit = false) {
   route.stops = tour.points.map((p) => nearestOnLine(coords, cum, p).along);
   const pace = PACE[tour.profile];
   route.time = pace ? length / pace : hikingTime(length, 0, 0);
+  const own = unpackRoute(tour);
+  if (own?.elevation.length && own.ways) {
+    Object.assign(route, { elevation: own.elevation }, climb(own.elevation));
+    if (!pace) route.time = hikingTime(length, route.ascent, route.descent);
+    ways = waysFrom(own.ways);
+    $('.tour-ways').innerHTML = waysHtml(ways);
+  }
   showRoutes(map, [route], 0);
   if (fit) fitRoute();
   paintStats();
   routeChanged();
   status(null);
-  scheduleSave();
+  if (!fit || !ways) scheduleSave();
+  if (ways) { showProfile(); paintColor(); return; }
+  loadWays(my);
   try {
     const h = await heightsAlong(coords);
     if (my !== seq) return;
     Object.assign(route, h);
     if (!pace) route.time = hikingTime(length, h.ascent, h.descent);
-    elevation.show({ ...route, length }, { bands: groundBands(ways, length / 1000), title: t('wege.planned.profile') });
+    showProfile();
     paintColor();
     paintStats();
     routeChanged();
+    scheduleSave();
   } catch { /* ohne Höhen */ }
-  loadWays(my);
 }
 
 function paintStats() {
@@ -973,8 +1015,8 @@ async function loadWays(my) {
     if (my !== seq) return;
     ways = info;
     box.innerHTML = waysHtml(info);
-    if (route.elevation?.length) elevation.show(route, { bands: groundBands(info, route.length / 1000), title: t('wege.planned.profile') });
     paintColor();
+    scheduleSave();
   } catch {
     if (my === seq) box.innerHTML = '';
   }
@@ -1000,6 +1042,7 @@ function snapshotTour(preview) {
     ...tour,
     name: tour.name || t('tour.new_name'),
     shape: route ? shapeOf(route.coords) : null,
+    route: route?.saved ? tour.route : route ? packRoute({ ...route, ways: ways?.raw, profile: tour.profile, points: tour.points }) : undefined,
     stats: route ? { length: route.length, time: route.time, ascent: route.ascent, descent: route.descent } : null,
     preview: preview === undefined ? tour.preview ?? null : preview,
   };
@@ -1045,6 +1088,8 @@ async function save(preview) {
   try {
     const saved = tours.save(snapshotTour(preview));
     tour.preview = saved.preview;
+    tour.shape = saved.shape;
+    tour.route = saved.route;
     tour.created = saved.created;
   } catch (err) { toast(err.message); return; }
   if (isNew) history.replaceState(null, '', `./tour.html?id=${encodeURIComponent(tour.id)}`);
@@ -1413,7 +1458,10 @@ document.addEventListener('visibilitychange', async () => {
 
 /* ── Los ─────────────────────────────────────────────────────────────────── */
 
-map.on('load', () => recompute({ fit: true }));
+// Gleich rechnen, Zahlen und Diagramm brauchen die Karte nicht; Linien zeichnet map.js, sobald sie bereit ist.
+// Mit Hintergrund erst dann – Punkte darauf folgen ihm statt dem Routing
+if (tour.backgrounds.length && !map.loaded()) map.once('load', () => recompute({ fit: true }));
+else recompute({ fit: true });
 
 // Gemeinsame Tour: über den Link geöffnet – gleich hier speichern; dann den neuesten Stand holen
 if (tour.collab) {

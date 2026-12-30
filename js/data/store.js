@@ -198,6 +198,7 @@ export const changed = (detail) => dispatchEvent(new CustomEvent('wmap:data', { 
 /**
  * Tour: { id, name, description, profile, points: [[lon, lat]], shape (Polyline5),
  *         stats: { length, time, ascent, descent }, preview (Data-URL), created, updated,
+ *         route: Höhen, Wegtypen und Abschnitte der Strecke (data/tour-route.js),
  *         fixed: true – Verlauf steht fest (bekannter Weg, GPX), nicht neu rechnen }
  */
 export const tours = {
@@ -222,11 +223,11 @@ export const tours = {
       if (i >= 0) list[i] = tour; else list.push(tour);
     }
     if (local.set(TOURS_KEY, list)) return tour;
-    // Voll? Dann ohne Vorschaubild versuchen; reicht das nicht, den Verlauf der Touren vergröbern, den der Planer
-    // beim Öffnen ohnehin neu rechnet. Ein fester Verlauf (`fixed`) bleibt, wie er ist
+    // Voll? Dann ohne Vorschaubild versuchen; reicht das nicht, ohne Höhen und Wegtypen und mit gröberem Verlauf – der
+    // Planer rechnet beides beim Öffnen neu. Ein fester Verlauf (`fixed`) bleibt, wie er ist
     const slim = list.map((t) => (t.id === tour.id ? { ...t, preview: null } : t));
     if (local.set(TOURS_KEY, slim)) return { ...tour, preview: null };
-    const rough = slim.map((t) => {
+    const rough = slim.map(({ route: _r, ...t }) => {
       const line = t.fixed ? [] : coordsOf(t.shape);
       return line.length > LINK_SHAPE ? { ...t, shape: shapeOf(simplifyTo(line, LINK_SHAPE)) } : t;
     });

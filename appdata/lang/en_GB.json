@@ -2390,9 +2390,7 @@
     "ways": {
       "loading": "Working out path types …",
       "types": "Path types",
-      "surfaces": "Surface",
-      "surface": "Surface",
-      "type": "Way"
+      "surfaces": "Surface"
     },
     "default_name": {
       "date": "Tour of {date}",
@@ -5181,8 +5179,7 @@
       "lowest": "Lowest point"
     },
     "height": "Elevation",
-    "title": "Elevation profile",
-    "slope": "Gradient"
+    "title": "Elevation profile"
   },
   "layers_menu": {
     "own_source": {

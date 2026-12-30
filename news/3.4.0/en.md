@@ -120,9 +120,11 @@ There is no switch for them any more. Tap a sign to see the reason, dates and di
 
 ### Line colour while planning
 
-When you plan a tour, you choose right below the elevation chart how the line is coloured.
+When you plan a tour, you choose at the very top how the line is coloured.
 
 You can pick gradient, elevation, surface, way type or a single colour. Until now this was behind the three dots.
+
+Move over the elevation chart and it also shows what the colour means at that point, for example gravel or an 8 % gradient. Planned tours also open much faster: the whole route is now saved, and only the parts where you move points are recalculated.
 
 ### Switch off 3D buildings
 

@@ -120,9 +120,11 @@ Il n’y a plus d’interrupteur pour cela. Touche un symbole pour voir le motif
 
 ### Couleur du tracé pendant la planification
 
-Quand tu planifies un itinéraire, tu choisis la couleur du tracé juste sous le profil d’altitude.
+Quand tu planifies un itinéraire, tu choisis la couleur du tracé tout en haut.
 
 Tu as le choix entre pente, altitude, revêtement, type de voie ou une seule couleur. Jusqu’ici, c’était derrière les trois points.
+
+En parcourant le profil d’altitude, tu vois aussi ce que signifie la couleur à cet endroit, par exemple gravier ou 8 % de pente. Les itinéraires planifiés s’ouvrent aussi bien plus vite : tout le tracé est maintenant enregistré, et seules les parties où tu déplaces des points sont recalculées.
 
 ### Désactiver les bâtiments 3D
 

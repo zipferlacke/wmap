@@ -283,7 +283,7 @@ function parseTrip(trip) {
  * ist Anstieg − Abstieg genau der Höhenunterschied von Start und Ziel – bei
  * einem Rundweg gleich viel hinauf wie hinunter.
  */
-function climb(elevation) {
+export function climb(elevation) {
   if (elevation.length < 2) return { ascent: 0, descent: 0, minEle: null, maxEle: null };
   const h = elevation.map(([, v]) => v);
   const smooth = h.map((_, i) => {
@@ -473,6 +473,7 @@ function wayType(e) {
 /**
  * Anteile von Belag und Wegtyp entlang einer Linie – wie bei Komoot.
  * → { surfaces: [[name, meter, farbe], …], ways: [[name, meter, farbe], …] } absteigend,
+ *     raw: [[meter, belag, wegtyp], …] mit Schlüsseln statt Namen, zum Speichern (waysFrom macht wieder das Ganze daraus),
  *     parts: [{ to (Anteil der Strecke, 0 … 1), surface: [name, farbe], way: [name, farbe] }, …] der Reihe nach
  */
 export async function wayInfo(coords, profile, { signal } = {}) {
@@ -485,21 +486,29 @@ export async function wayInfo(coords, profile, { signal } = {}) {
     filters: { attributes: ['edge.surface', 'edge.use', 'edge.road_class', 'edge.length', 'edge.sac_scale'], action: 'include' },
   };
   const data = await request(payload, signal, 'trace_attributes');
+  const raw = [];
+  for (const e of data.edges ?? []) {
+    const m = (e.length ?? 0) * 1000, k = wayType(e), last = raw.at(-1), s = SURFACE[e.surface] ? e.surface : '';
+    if (last && last[1] === s && last[2] === k) last[0] += m; else raw.push([m, s, k]);
+  }
+  return waysFrom(raw);
+}
+
+/** Gespeicherte Wegtypen und Beläge ([[meter, belag, wegtyp], …]) → wie wayInfo, Namen in der Sprache von jetzt */
+export function waysFrom(raw) {
   const surfaces = new Map(), ways = new Map(), parts = [];
   const add = (map, [name, color], m) => { const x = map.get(name) ?? [name, 0, color]; x[1] += m; map.set(name, x); };
   let sum = 0;
-  for (const e of data.edges ?? []) {
-    const m = (e.length ?? 0) * 1000, k = wayType(e);
-    const surface = SURFACE[e.surface] ? [SURFACE[e.surface], SURFACE_COLOR[e.surface]] : [t('services.routing.surface.unknown'), NO_SURFACE];
+  for (const [m, s, k] of raw) {
+    const surface = SURFACE[s] ? [SURFACE[s], SURFACE_COLOR[s]] : [t('services.routing.surface.unknown'), NO_SURFACE];
     const way = [t(`services.routing.way.${k}`), WAY_COLOR[k] ?? NO_SURFACE];
     add(surfaces, surface, m);
     add(ways, way, m);
     sum += m;
-    const last = parts.at(-1);
-    if (last && last.surface[0] === surface[0] && last.way[0] === way[0]) last.to = sum; else parts.push({ to: sum, surface, way });
+    parts.push({ to: sum, surface, way });
   }
   const sorted = (map) => [...map.values()].sort((a, b) => b[1] - a[1]);
-  return { surfaces: sorted(surfaces), ways: sorted(ways), parts: parts.map((p) => ({ ...p, to: p.to / (sum || 1) })) };
+  return { surfaces: sorted(surfaces), ways: sorted(ways), raw, parts: parts.map((p) => ({ ...p, to: p.to / (sum || 1) })) };
 }
 
 /**

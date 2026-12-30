@@ -2390,9 +2390,7 @@
     "ways": {
       "loading": "Vejtyper bestemmes …",
       "types": "Vejtyper",
-      "surfaces": "Underlag",
-      "surface": "Underlag",
-      "type": "Vej"
+      "surfaces": "Underlag"
     },
     "default_name": {
       "date": "Tur den {date}",
@@ -5134,8 +5132,7 @@
       "lowest": "Laveste punkt"
     },
     "height": "Højde",
-    "title": "Højdemeter",
-    "slope": "Stigning"
+    "title": "Højdemeter"
   },
   "layers_menu": {
     "own_source": {

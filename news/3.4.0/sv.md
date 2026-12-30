@@ -120,9 +120,11 @@ Det finns inget reglage för det längre. Tryck på en symbol för att se orsak,
 
 ### Linjens färg när du planerar
 
-När du planerar en tur väljer du direkt under höjdprofilen hur linjen färgas.
+När du planerar en tur väljer du högst upp hur linjen färgas.
 
 Du kan välja lutning, höjd, underlag, vägtyp eller en enda färg. Tidigare låg det bakom de tre prickarna.
+
+När du rör dig över höjdprofilen ser du också vad färgen betyder på platsen, till exempel grus eller 8 % lutning. Planerade turer öppnas också mycket snabbare: hela rutten sparas nu, och bara delarna där du flyttar punkter räknas om.
 
 ### Stäng av 3D-byggnader
 

@@ -1,8 +1,8 @@
 /**
  * Wegtypen und Untergrund einer Strecke (services/routing.js wayInfo) – für Planer und Meine Touren:
  *   waysHtml(info)            zwei Balken mit Legende
- *   groundBands(info, km)     Streifen und Tooltip-Zeilen fürs Höhendiagramm (`bands` der Diagramm-Bibliothek)
  *   planColors(...)           Farbe der Linie auf der Karte: Steigung, Höhe, Untergrund, Wegtyp, einfarbig
+ *   colorAt(mode, km, …)      Wert der Linienfarbe an einer Stelle – Zeile im Tooltip des Höhendiagramms
  *   colorBar(mode, c)         Auswahl und Legende dazu
  */
 import { cumulative, esc, fmtDistance } from '../core/geo.js';
@@ -24,23 +24,8 @@ export function waysHtml(info) {
   return block(t('tour.ways.types'), info.ways) + block(t('tour.ways.surfaces'), info.surfaces);
 }
 
-/** @param km  Länge, die das Diagramm zeigt */
-export function groundBands(info, km) {
-  if (!info?.parts?.length) return [];
-  const band = (key, name, draw) => {
-    const parts = [];
-    let from = 0;
-    for (const p of info.parts) {
-      const [text, color] = p[key], last = parts.at(-1);
-      if (last && last[3] === text) last[1] = p.to * km; else parts.push([from * km, p.to * km, color, text]);
-      from = p.to;
-    }
-    return { name, parts, draw };
-  };
-  return [band('surface', t('tour.ways.surface'), true), band('way', t('tour.ways.type'), false)];
-}
-
 export const PLAN_COLORS = { grade: 'trending_up', ele: 'landscape', surface: 'texture', way: 'route', plain: 'horizontal_rule' };
+const height = (m) => (imperial() ? `${Math.round(m / M_PER_FOOT)} ft` : `${Math.round(m)} m`);
 const hue = (k) => `hsl(${Math.round(135 - k * 135)} 80% ${Math.round(40 + k * 8)}%)`;
 
 /**
@@ -74,8 +59,23 @@ export function planColors(mode, { coords, heights, info }) {
   if (hi - lo < 1) return null;
   const step = Math.max(1, Math.floor(src.length / 200)), stops = [];
   for (let i = 0; i < src.length; i += step) stops.push([Math.min(1, Math.max(0, src[i][0] / total)), hue(Math.max(0, Math.min(1, (vals[i] - lo) / (hi - lo))))]);
-  const height = (m) => (imperial() ? `${Math.round(m / M_PER_FOOT)} ft` : `${Math.round(m)} m`);
   return stops.length > 1 ? { gradient: wrap(stops), ends: mode === 'grade' ? ['0 %', `≥ ${GRADE_MAX} %`] : [height(lo), height(hi)] } : null;
+}
+
+/** Wofür die Linie bei km steht: Untergrund, Wegtyp, Höhe oder Steigung → { name, text, color } | null (einfarbig, keine Daten) */
+export function colorAt(mode, km, { heights, info }) {
+  const ele = heights?.elevation, name = t(`tour.color.${mode}`);
+  if (mode === 'plain' || !ele?.length) return null;
+  if (mode === 'surface' || mode === 'way') {
+    const at = km / (ele.at(-1)[0] || 1), p = info?.parts?.find((x) => x.to >= at) ?? info?.parts?.at(-1);
+    return p ? { name, text: p[mode][0], color: p[mode][1] } : null;
+  }
+  const src = mode === 'grade' ? grades(heights) : ele;
+  if (!src?.length) return null;
+  const v = src.reduce((best, x) => (Math.abs(x[0] - km) < Math.abs(best[0] - km) ? x : best))[1];
+  if (mode === 'grade') return { name, text: `${Math.round(v)} %`, color: hue(Math.min(1, Math.abs(v) / GRADE_MAX)) };
+  const [lo, hi] = ele.reduce(([a, b], [, m]) => [Math.min(a, m), Math.max(b, m)], [Infinity, -Infinity]);
+  return { name, text: height(v), color: hue(hi > lo ? (v - lo) / (hi - lo) : 0) };
 }
 
 /** Auswahl und Legende: `mode` gewählt, `c` aus planColors */

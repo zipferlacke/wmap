@@ -120,9 +120,11 @@ Einen Schalter dafür gibt es nicht mehr. Tipp auf ein Zeichen, dann stehen dort
 
 ### Farbe der Linie beim Planen
 
-Beim Planen einer Tour wählst du direkt unter dem Höhendiagramm, wie die Linie gefärbt ist.
+Beim Planen einer Tour wählst du ganz oben, wie die Linie gefärbt ist.
 
 Zur Wahl stehen Steigung, Höhe, Untergrund, Wegtyp oder eine einzige Farbe. Bisher lag das unter den drei Punkten.
+
+Fährst du über das Höhendiagramm, steht dort neben der Höhe auch, wofür die Farbe an der Stelle steht, zum Beispiel Schotter oder 8 % Steigung. Geplante Touren öffnen sich außerdem viel schneller: Die ganze Strecke ist jetzt gespeichert, neu berechnet wird nur, wo du Punkte verschiebst.
 
 ### 3D-Gebäude ausschalten
 

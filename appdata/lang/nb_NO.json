@@ -2393,9 +2393,7 @@
     "ways": {
       "loading": "Finner veityper …",
       "types": "Veityper",
-      "surfaces": "Underlag",
-      "surface": "Underlag",
-      "type": "Vei"
+      "surfaces": "Underlag"
     },
     "default_name": {
       "date": "Tur fra {date}",
@@ -5081,8 +5079,7 @@
       "lowest": "Laveste punkt"
     },
     "height": "Høyde",
-    "title": "Høydemeter",
-    "slope": "Stigning"
+    "title": "Høydemeter"
   },
   "layers_menu": {
     "own_source": {

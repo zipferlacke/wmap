@@ -2390,9 +2390,7 @@
     "ways": {
       "loading": "Wegtypen werden ermittelt …",
       "types": "Wegtypen",
-      "surfaces": "Untergrund",
-      "surface": "Untergrund",
-      "type": "Weg"
+      "surfaces": "Untergrund"
     },
     "default_name": {
       "date": "Tour vom {date}",
@@ -5112,8 +5110,7 @@
       "lowest": "Tiefster Punkt"
     },
     "height": "Höhe",
-    "title": "Höhenmeter",
-    "slope": "Steigung"
+    "title": "Höhenmeter"
   },
   "layers_menu": {
     "own_source": {
