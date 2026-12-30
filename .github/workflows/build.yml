@@ -10,8 +10,7 @@
 #
 # Start: von Hand unter „Actions“ (workflow_dispatch) oder durch einen Tag
 # wie `app-v1.0.0` (`git-release --app`, ohne --app wird nichts gebaut; der Tag entsteht aus dem obersten Eintrag in
-# appdata/messages.json). Bei einem Tag kommen die gebauten Dateien an das Release der
-# Version (`v1.0.0`) und ersetzen dort die übernommenen; das Release selbst legt release.yml an.
+# appdata/messages.json). Bei einem Tag entsteht danach das Release der Version (`v1.0.0`) mit den gebauten Dateien.
 
 name: Build
 
@@ -259,40 +258,25 @@ jobs:
             wmap-android*.apk
             wmap-android.aab
 
-  # Läuft auch, wenn einzelne Builds scheitern: Das Release enthält dann,
-  # was fertig wurde, statt ganz auszufallen. Abgebrochene Läufe nicht.
+  # Erst wenn alles gebaut ist: Release zur Version (`v…`) mit den neuen Dateien veröffentlichen. Scheitert ein Teil, bleibt
+  # das bisherige Release das neueste – unter „Actions“ „Re-run failed jobs“, danach läuft dieser Schritt.
   release:
     name: Release
-    if: startsWith(github.ref, 'refs/tags/') && !cancelled()
+    if: startsWith(github.ref, 'refs/tags/')
     needs: [desktop, linux, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NAME: 'WMap'
     steps:
       - uses: actions/checkout@v5
 
-      # checkout holt beim flachen Klonen nur den Commit, nicht das Tag-Objekt
-      # mit seiner Beschreibung – also ausdrücklich nachladen.
-      - name: Beschreibung aus dem Tag
-        run: |
-          git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
-          # Erste Zeile („Version 1.0.0“) wird der Titel, der Rest die
-          # Änderungen – je Zeile ein Punkt.
-          TITLE=$(git for-each-ref "refs/tags/${GITHUB_REF_NAME}" --format='%(contents:subject)')
-          git for-each-ref "refs/tags/${GITHUB_REF_NAME}" --format='%(contents:body)' \
-            | sed '/^-----BEGIN PGP SIGNATURE-----/,$d' \
-            | sed '/^[[:space:]]*$/d; s/^[-*][[:space:]]*//; s/^/- /' > release-notes.md
-          echo "TITLE=WMap ${TITLE:-$GITHUB_REF_NAME}" >> "$GITHUB_ENV"
-          echo "RELEASE_TAG=${GITHUB_REF_NAME#app-}" >> "$GITHUB_ENV"
-          cat release-notes.md
-
       - uses: actions/download-artifact@v4
         with:
-          path: dist
+          path: gebaut
 
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          name: ${{ env.TITLE }}
-          body_path: release-notes.md
-          files: dist/**/*
+      - name: Release mit den neuen App-Dateien
+        run: TAG="${GITHUB_REF_NAME#app-}" bash .github/release.sh gebaut
