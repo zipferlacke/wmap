@@ -359,26 +359,6 @@
         "pl": "Przyciskiem „Budynki 3D” w „Warstwy” wyłączasz domy. Mapa jest wtedy całkiem płaska, także na zdjęciu satelitarnym.",
         "sv": "Med ”3D-byggnader” under ”Lager” stänger du av husen. Då är kartan helt platt, även på satellitbilden."
       }
-    },
-    {
-      "title": {
-        "de": "Viele Grenzen weg",
-        "da": "Mange grænser fjernet",
-        "en": "Many limits removed",
-        "fr": "Beaucoup de limites en moins",
-        "nb": "Mange grenser fjernet",
-        "pl": "Wiele limitów usuniętych",
-        "sv": "Många gränser borta"
-      },
-      "text": {
-        "de": "Eigene Karten, Offline-Gebiete und geplante Touren dürfen jetzt so groß sein, wie du willst.",
-        "da": "Dine egne kort, offlineområder og planlagte ture må nu være så store, du vil.",
-        "en": "Your own maps, offline areas and planned tours can now be as large as you like.",
-        "fr": "Tes cartes, tes zones hors ligne et tes parcours planifiés peuvent maintenant être aussi grands que tu veux.",
-        "nb": "Egne kart, frakoblede områder og planlagte turer kan nå være så store du vil.",
-        "pl": "Własne mapy, obszary offline i planowane trasy mogą być teraz tak duże, jak chcesz.",
-        "sv": "Egna kartor, offlineområden och planerade turer får nu vara så stora du vill."
-      }
     }
   ],
   "fix": [

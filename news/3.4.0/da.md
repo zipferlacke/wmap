@@ -130,12 +130,6 @@ Når du bevæger dig over højdeprofilen, ser du også, hvad farven betyder på 
 
 Med »3D-bygninger« under »Lag« slår du husene fra. Så er kortet helt fladt, også på satellitbilledet.
 
-### Mange grænser fjernet
-
-Dine egne kort, offlineområder og planlagte ture må nu være så store, du vil.
-
-WMap viser store GeoJSON-filer i deres helhed, planlagte ture beholder hvert punkt, og det korte link til en optagelse indeholder den nøjagtige rute. Lange resultatlister fortsætter med „Vis flere“. I mapper og i din cloud finder WMap også filer i dybe undermapper; for en mappe på enheden kræver det den nye app.
-
 ## Fejlrettelser
 
 - **Fix 1:** Når man skiftede mappe, blev alt først hentet fra den gamle, før man kunne vælge en ny. Med den nye app vises mappens sti også.

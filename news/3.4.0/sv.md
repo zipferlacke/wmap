@@ -130,12 +130,6 @@ När du rör dig över höjdprofilen ser du också vad färgen betyder på plats
 
 Med ”3D-byggnader” under ”Lager” stänger du av husen. Då är kartan helt platt, även på satellitbilden.
 
-### Många gränser borta
-
-Egna kartor, offlineområden och planerade turer får nu vara så stora du vill.
-
-WMap visar stora GeoJSON-filer i sin helhet, planerade turer behåller varje punkt och den korta länken till en inspelning innehåller den exakta sträckan. Långa träfflistor fortsätter med ”Visa fler”. I mappar och i ditt moln hittar WMap även filer i djupa undermappar; för en mapp på enheten krävs den nya appen.
-
 ## Rättningar
 
 - **Fix 1:** När man bytte mapp hämtades först allt från den gamla innan man kunde välja en ny. Med den nya appen visas även mappens sökväg.

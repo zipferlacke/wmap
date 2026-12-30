@@ -130,12 +130,6 @@ En parcourant le profil d’altitude, tu vois aussi ce que signifie la couleur �
 
 Avec « Bâtiments 3D » dans « Couches », tu masques les maisons. La carte est alors toute plate, même sur l’image satellite.
 
-### Beaucoup de limites en moins
-
-Tes cartes, tes zones hors ligne et tes parcours planifiés peuvent maintenant être aussi grands que tu veux.
-
-WMap affiche les gros fichiers GeoJSON en entier, les parcours planifiés gardent chaque point et le lien court d’un enregistrement contient le tracé exact. Les longues listes de résultats continuent avec « Afficher plus ». Dans les dossiers et dans ton cloud, WMap trouve aussi les fichiers des sous-dossiers profonds ; pour un dossier sur l’appareil, il faut la nouvelle appli.
-
 ## Corrections
 
 - **Fix 1:** Changer de dossier récupérait d’abord tout l’ancien avant de pouvoir en choisir un nouveau. Avec la nouvelle appli, le chemin du dossier est aussi affiché.

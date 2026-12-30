@@ -130,12 +130,6 @@ Fährst du über das Höhendiagramm, steht dort neben der Höhe auch, wofür die
 
 Mit „3D-Gebäude“ unter „Ebenen“ schaltest du die Häuser aus. Die Karte ist dann ganz flach, auch auf dem Satellitenbild.
 
-### Viele Grenzen weg
-
-Eigene Karten, Offline-Gebiete und geplante Touren dürfen jetzt so groß sein, wie du willst.
-
-Große GeoJSON-Dateien zeigt WMap vollständig, geplante Touren behalten jeden Punkt, und der kurze Link einer Aufzeichnung enthält die genaue Strecke. Lange Trefferlisten gehen mit „Mehr anzeigen“ weiter. In Ordnern und in deiner Cloud findet WMap Dateien auch in tiefen Unterordnern, bei einem Ordner auf dem Gerät erst mit der neuen App.
-
 ## Behobene Fehler
 
 - **Fix 1:** „Ordner ändern“ holte erst alles aus dem alten Ordner, bevor man einen neuen wählen konnte. Mit der neuen App steht auch der Pfad des Ordners dabei.

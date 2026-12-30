@@ -130,12 +130,6 @@ Move over the elevation chart and it also shows what the colour means at that po
 
 With “3D buildings” under “Layers” you turn the houses off. The map is then completely flat, on the satellite image too.
 
-### Many limits removed
-
-Your own maps, offline areas and planned tours can now be as large as you like.
-
-WMap shows large GeoJSON files completely, planned tours keep every point, and the short link of a recording contains the exact route. Long result lists continue with “Show more”. In folders and in your cloud, WMap also finds files in deep subfolders; for a folder on the device this needs the new app.
-
 ## Fixes
 
 - **Fix 1:** Changing the folder first fetched everything from the old one before you could choose a new one. With the new app the folder’s path is shown too.

@@ -130,12 +130,6 @@ Po najechaniu na wykres wysokości widać też, co oznacza kolor w tym miejscu, 
 
 Przyciskiem „Budynki 3D” w „Warstwy” wyłączasz domy. Mapa jest wtedy całkiem płaska, także na zdjęciu satelitarnym.
 
-### Wiele limitów usuniętych
-
-Własne mapy, obszary offline i planowane trasy mogą być teraz tak duże, jak chcesz.
-
-WMap pokazuje duże pliki GeoJSON w całości, planowane trasy zachowują każdy punkt, a krótki link do nagrania zawiera dokładny przebieg. Długie listy wyników ciągną się dalej po „Pokaż więcej”. W folderach i w twojej chmurze WMap znajduje też pliki w głębokich podfolderach; dla folderu na urządzeniu potrzebna jest nowa aplikacja.
-
 ## Poprawki
 
 - **Fix 1:** Zmiana folderu najpierw pobierała wszystko ze starego, zanim można było wybrać nowy. W nowej aplikacji widać też ścieżkę folderu.

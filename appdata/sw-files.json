@@ -1,10 +1,10 @@
 {
 "version": "3.4.0",
-"build": "daa063ac95",
+"build": "2bf8e32c34",
 "files": {
 "./": "42a409670bab",
 "appdata/manifest.json": "cedeec05da74",
-"appdata/messages.json": "1e4721958306",
+"appdata/messages.json": "f6db9ad8be1e",
 "appdata/logo.svg": "bd475bfadfaf",
 "appdata/logo.png": "bc2bea7b17c6",
 "appdata/wmap-192.png": "845dc439d29c",

@@ -130,12 +130,6 @@ Når du beveger deg over høydeprofilen, ser du også hva fargen betyr på stede
 
 Med «3D-bygninger» under «Lag» slår du av husene. Da er kartet helt flatt, også på satellittbildet.
 
-### Mange grenser fjernet
-
-Egne kart, frakoblede områder og planlagte turer kan nå være så store du vil.
-
-WMap viser store GeoJSON-filer i sin helhet, planlagte turer beholder hvert punkt, og den korte lenken til et opptak inneholder den nøyaktige ruten. Lange trefflister fortsetter med «Vis flere». I mapper og i skyen din finner WMap også filer i dype undermapper; for en mappe på enheten kreves den nye appen.
-
 ## Feilrettinger
 
 - **Fix 1:** Når man byttet mappe, ble alt først hentet fra den gamle før man kunne velge en ny. Med den nye appen vises også stien til mappen.
