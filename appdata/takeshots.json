@@ -1568,7 +1568,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/1-titel.png",
+      "out": "store/{lang}/images/phoneScreenshots/1-titel-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1603,7 +1603,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/2-karte.png",
+      "out": "store/{lang}/images/phoneScreenshots/2-karte-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1676,7 +1676,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/3-suche.png",
+      "out": "store/{lang}/images/phoneScreenshots/3-suche-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1749,7 +1749,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/4-route.png",
+      "out": "store/{lang}/images/phoneScreenshots/4-route-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1822,7 +1822,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/5-navigation.png",
+      "out": "store/{lang}/images/phoneScreenshots/5-navigation-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1895,7 +1895,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/6-auto.png",
+      "out": "store/{lang}/images/phoneScreenshots/6-auto-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -1974,7 +1974,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/7-touren.png",
+      "out": "store/{lang}/images/phoneScreenshots/7-touren-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -2047,7 +2047,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/phoneScreenshots/8-entdecken.png",
+      "out": "store/{lang}/images/phoneScreenshots/8-entdecken-narrow-{lang}.png",
       "formats": [
         "promo-narrow"
       ],
@@ -2120,7 +2120,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/1-titel.png",
+      "out": "store/{lang}/images/tenInchScreenshots/1-titel-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2156,7 +2156,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/2-karte.png",
+      "out": "store/{lang}/images/tenInchScreenshots/2-karte-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2224,7 +2224,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/3-suche.png",
+      "out": "store/{lang}/images/tenInchScreenshots/3-suche-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2292,7 +2292,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/4-route.png",
+      "out": "store/{lang}/images/tenInchScreenshots/4-route-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2360,7 +2360,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/5-navigation.png",
+      "out": "store/{lang}/images/tenInchScreenshots/5-navigation-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2428,7 +2428,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/6-auto.png",
+      "out": "store/{lang}/images/tenInchScreenshots/6-auto-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2505,7 +2505,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/7-touren.png",
+      "out": "store/{lang}/images/tenInchScreenshots/7-touren-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2573,7 +2573,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/tenInchScreenshots/8-entdecken.png",
+      "out": "store/{lang}/images/tenInchScreenshots/8-entdecken-wide-{lang}.png",
       "formats": [
         "store-wide"
       ],
@@ -2641,7 +2641,7 @@
       ]
     },
     {
-      "out": "store/{lang}/images/featureGraphic.png",
+      "out": "store/{lang}/images/featureGraphic-{lang}.png",
       "formats": [
         "feature"
       ],
@@ -2699,7 +2699,7 @@
     },
     {
       "copy": "wmap-512.png",
-      "out": "store/{lang}/images/icon.png"
+      "out": "store/{lang}/images/icon-{lang}.png"
     }
   ]
 }
