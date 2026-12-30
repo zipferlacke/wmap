@@ -8,7 +8,7 @@
 /* Abschnitte der gewählten Verbindung: Zeitleiste mit Farbstrich je Fahrt */
 .transit-legs {
     margin: -.1rem 0 .35rem; padding: .25rem 0 .25rem .35rem;
-    .leg { border-left: 3px solid var(--c); margin-left: 1.3rem; padding-left: .1rem; border-radius: 0 .6rem .6rem 0; }
+    .leg { border-left: 3px solid var(--c); margin-left: 1.3rem; padding-left: .1rem; border-radius: 0 calc(.6rem * var(--round)) calc(.6rem * var(--round)) 0; }
     .leg.walk { border-left-style: dotted; }
     .leg-head { grid-template-columns: 2.9rem auto minmax(0, 1fr) auto; }
     .leg-head strong { font-weight: 600; }
@@ -25,7 +25,7 @@
 .leg-walk { color: var(--muted); font-size: 1.2rem; }
 .step-list .leg-head {
     display: grid; grid-template-columns: 3.1rem auto minmax(0, 1fr) auto; align-items: start; gap: .5rem;
-    width: 100%; padding: .4rem .25rem; border: 0; border-radius: .6rem;
+    width: 100%; padding: .4rem .25rem; border: 0; border-radius: calc(.6rem * var(--round));
     background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
     &:hover { background: var(--surface-2); }
     time { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -34,7 +34,7 @@
     .leg-more { color: var(--muted); transition: rotate .15s; }
 }
 .step-list .leg.open {
-    background: color-mix(in srgb, var(--route) 7%, transparent); border-radius: .6rem;
+    background: color-mix(in srgb, var(--route) 7%, transparent); border-radius: calc(.6rem * var(--round));
     .leg-more { rotate: 180deg; }
 }
 .late { color: #e03131; font-weight: 700; font-size: var(--fs-100); }
@@ -63,15 +63,15 @@
     display: grid; gap: .2rem; font-size: var(--fs-200);
     > span { color: var(--muted); }
     input, select, textarea { width: 100%; min-width: 0; }
-    textarea { resize: vertical; text-align: start; font: inherit; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: inherit; }
+    textarea { resize: vertical; text-align: start; font: inherit; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: calc(.5rem * var(--round)); background: var(--surface); color: inherit; }
     &[hidden] { display: none; }
     /* OSM-Schlüssel, in den das Feld schreibt */
-    .osm-tag { font-size: var(--fs-100); padding: 0 .3rem; border-radius: .3rem; background: var(--surface-2); color: var(--muted); }
+    .osm-tag { font-size: var(--fs-100); padding: 0 .3rem; border-radius: calc(.3rem * var(--round)); background: var(--surface-2); color: var(--muted); }
 }
 /* „Weiteres“ – aufklappbar wie die Öffnungszeiten */
 .osm-more {
     border: 1px solid var(--line);
-    border-radius: .8rem;
+    border-radius: calc(.8rem * var(--round));
     font-size: var(--fs-200);
     > summary {
         display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
@@ -97,14 +97,14 @@
     .osm-trait {
         display: flex; align-items: center; justify-content: space-between; gap: .5rem;
         padding: .2rem 0;
-        .osm-tag { font-size: var(--fs-100); padding: 0 .3rem; border-radius: .3rem; background: var(--surface-2); color: var(--muted); }
+        .osm-tag { font-size: var(--fs-100); padding: 0 .3rem; border-radius: calc(.3rem * var(--round)); background: var(--surface-2); color: var(--muted); }
         select { width: 7rem; flex: none; }
     }
 }
 .osm-raw {
     display: block; width: 100%; margin: 0;
     resize: vertical; padding: .4rem .5rem; text-align: start; white-space: pre;
-    border: 1px solid var(--line); border-radius: .5rem;
+    border: 1px solid var(--line); border-radius: calc(.5rem * var(--round));
     background: var(--surface); color: inherit;
     font-family: ui-monospace, monospace; font-size: var(--fs-100);
 }
@@ -115,7 +115,7 @@
 /* Öffnungszeiten je Tag (osm/hours-editor.js) */
 .oh-block {
     border: 1px solid var(--line);
-    border-radius: .8rem;
+    border-radius: calc(.8rem * var(--round));
     font-size: var(--fs-200);
     > summary {
         display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
@@ -146,7 +146,7 @@
         width: 4rem; min-width: 0;
         padding: .3rem .25rem;
         border: 1px solid var(--line);
-        border-radius: .5rem;
+        border-radius: calc(.5rem * var(--round));
         background: var(--surface-2, transparent);
         color: inherit;
         font: inherit;
@@ -158,7 +158,7 @@
         display: inline-flex; align-items: center; gap: .15rem;
         padding: .25rem .5rem;
         border: 1px dashed var(--line);
-        border-radius: 999px;
+        border-radius: var(--pill);
         background: none;
         color: var(--route);
         font: inherit;
@@ -168,7 +168,7 @@
     .oh-del { border: 0; padding: .2rem; color: var(--muted); }
     .oh-copy { justify-self: start; display: inline-flex; align-items: center; gap: .3rem; color: var(--route); .msr { font-size: 1rem; } }
     .oh-note { display: flex; gap: .4rem; align-items: flex-start; .msr { color: var(--route); } }
-    .oh-raw { width: 100%; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); color: inherit; font: inherit; }
+    .oh-raw { width: 100%; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: calc(.6rem * var(--round)); background: var(--surface); color: inherit; font: inherit; }
     input[type=time]::-webkit-calendar-picker-indicator { display: none; }
     /* Chrome auf Android hält rechts 24 px für einen Pfeil frei (auch ohne
        Pfeil) – dadurch würde „12:00“ abgeschnitten */
@@ -185,7 +185,7 @@
     /* Mit Uhrzeiten: Zeiten unter Name und Knöpfen, damit nichts überlappt */
     .oh-exception:has(.oh-span) { grid-template-columns: minmax(0, 1fr); .oh-times { align-items: flex-start; } }
     .oh-dates { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; i { color: var(--muted); font-style: normal; font-weight: 400; } }
-    input[type=date], .oh-repeat { min-width: 0; padding: .25rem .35rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface-2, transparent); color: inherit; font: inherit; font-weight: 400; }
+    input[type=date], .oh-repeat { min-width: 0; padding: .25rem .35rem; border: 1px solid var(--line); border-radius: calc(.5rem * var(--round)); background: var(--surface-2, transparent); color: inherit; font: inherit; font-weight: 400; }
     .oh-long { display: flex; gap: .4rem; margin: 0; padding: .5rem .7rem; color: var(--clr-danger-600); &[hidden] { display: none; } }
     .oh-day, .oh-times, .oh-span { min-width: 0; }
     .oh-quick {
@@ -207,7 +207,7 @@
 /* Angaben je Art im Bearbeiten (osm/edit.js factsBlock) */
 .osm-facts {
     display: grid; gap: .5rem; margin: 0; padding: .6rem .7rem .7rem;
-    border: 1px solid var(--line); border-radius: .8rem;
+    border: 1px solid var(--line); border-radius: calc(.8rem * var(--round));
     > legend { display: flex; align-items: center; gap: .4rem; padding: 0 .3rem; font-weight: 600; font-size: var(--fs-200); .msr { color: var(--route); font-size: 1.2rem; } small { color: var(--muted); font-weight: 400; } }
     .osm-field select { width: 100%; min-height: 2.5rem; }
 }
@@ -223,6 +223,6 @@
     > small { color: var(--muted); font-size: var(--fs-100); }
     input { width: 100%; min-width: 0; }
 }
-.osm-flags .osm-tag, .osm-sockets .osm-tag, .osm-facts .osm-tag { font-size: var(--fs-100); padding: 0 .3rem; border-radius: .3rem; background: var(--surface-2); color: var(--muted); }
+.osm-flags .osm-tag, .osm-sockets .osm-tag, .osm-facts .osm-tag { font-size: var(--fs-100); padding: 0 .3rem; border-radius: calc(.3rem * var(--round)); background: var(--surface-2); color: var(--muted); }
 
 .transit-earlier { align-self: flex-start; background: var(--surface-2); font-size: .85rem; }

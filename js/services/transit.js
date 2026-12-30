@@ -19,6 +19,7 @@ import * as timetable from './timetable/index.js';
 import { esc, cumulative, nearestOnLine, clockFormat } from '../core/geo.js';
 import { theme } from '../core/theme.js';
 import { locale, t, words } from '../core/i18n.js';
+import { firstLabelLayer } from '../map/map.js';
 
 const KINDS = 'bus|trolleybus|tram|light_rail|subway|train|monorail|share_taxi|ferry';
 /* Ohne eigene Farbe: Bus rot wie auf der ÖPNV-Karte, Schiene blau/violett */
@@ -62,7 +63,7 @@ export async function linesAt([lon, lat], name, { ref = null, background = false
   const q = `[out:json][timeout:25];${mine}make grenze;out;
     (${name ? `nwr(${at(150)})[name="${quote(name)}"]${stop};` : ''}nwr(${at(30)})${stop};)->.s;
     (rel(bn.s)${rel};rel(bw.s)${rel};)->.b;(.b; - .a;)->.c;.c out tags;`;
-  const els = await run(q, signal, { background, feature });
+  const els = await run(q, signal, { background, feature, share: true });
   const cut = els.findIndex((e) => e.type === 'grenze');
   const pick = (list) => list.filter((e) => e.type === 'relation').map((e) => ({ id: e.id, ...e.tags }));
   const here = pick(els.slice(0, cut));
@@ -233,11 +234,11 @@ export function mountTransitLine(map) {
     map.addLayer({ id: 'transit-casing', type: 'line', source: SRC, filter: ['==', ['geometry-type'], 'LineString'],
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': halo(), 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 5, 15, 9, 18, 14],
-        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } });
+        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } }, firstLabelLayer(map));
     map.addLayer({ id: 'transit-route', type: 'line', source: SRC, filter: ['==', ['geometry-type'], 'LineString'],
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': ['get', 'color'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 5.5, 18, 9],
-        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } });
+        'line-opacity': ['case', ['get', 'past'], 0.35, 1] } }, firstLabelLayer(map));
     map.addLayer({ id: 'transit-stop', type: 'circle', source: SRC, filter: ['==', ['geometry-type'], 'Point'],
       paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 5.5], 'circle-color': halo(), 'circle-opacity': ['case', ['get', 'past'], 0.4, 1],
         'circle-stroke-opacity': ['case', ['get', 'past'], 0.4, 1],
@@ -262,7 +263,7 @@ export function mountTransitLine(map) {
   async function show(id, { from = null, feature = null } = {}) {
     ctl?.abort();
     ctl = new AbortController();
-    const els = await run(`[out:json][timeout:25];rel(${id})->.r;.r out geom;node(r.r);out qt;way(r.r:"platform");out tags center qt;`, ctl.signal, { feature });
+    const els = await run(`[out:json][timeout:25];rel(${id})->.r;.r out geom;node(r.r);out qt;way(r.r:"platform");out tags center qt;`, ctl.signal, { feature, share: true });
     const rel = els.find((e) => e.type === 'relation' && e.id === id);
     if (!rel) throw new Error(t('services.transit.not_found'));
     const tags = rel.tags ?? {};

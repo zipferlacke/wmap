@@ -2,7 +2,7 @@
  * Routenplanung: Wegpunkte, Profil, Bus & Bahn „Abfahrt ab / Ankunft bis“.
  */
 import { PROFILES } from '../core/config.js';
-import { ROUTE_COLOR } from '../map/map.js';
+import { routeColor } from '../map/map.js';
 import * as geocode from '../services/geocode.js';
 import { local } from '../data/store.js';
 import { mountRoutePrefs } from '../ui/route-prefs.js';
@@ -228,7 +228,7 @@ function nameLater(wp) {
 
 const updateRouteSuggestions = debounce(async (input, i) => {
   const extra = [{
-    icon: 'my_location', color: ROUTE_COLOR, title: t('map.my_location'), subtitle: t('route.waypoint.my_location_hint'),
+    icon: 'my_location', color: routeColor(), title: t('map.my_location'), subtitle: t('route.waypoint.my_location_hint'),
     run: () => setWaypoint(i, me()),
   }];
   const onPlace = (f) => setWaypoint(i, placeWaypoint(f));

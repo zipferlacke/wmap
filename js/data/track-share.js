@@ -4,7 +4,7 @@
  * Ohne Server: alles steckt gepackt im Link (wege.html#weg=…), wer ihn öffnet,
  * sieht die Tour mit Diagrammen und kann sie bei sich speichern.
  *
- *   encodeTrack(t, keep)   Weg → Code für den Link; `keep`: welche Messwerte
+ *   encodeTrack(t, keep, { all })   Weg → Code für den Link; `keep`: welche Messwerte
  *                          mitgehen ({ hr, cad, pow }, ohne Angabe alle)
  *   decodeTrack(code)      Code → Weg (ohne ID – vergeben wird sie beim Speichern)
  *   without(t, keep)       Weg ohne die abgewählten Messwerte (für die GPX-Datei)
@@ -18,7 +18,8 @@ import { encodePolyline, decodePolyline, bbox } from '../core/geo.js';
 import { sportOf } from './track-look.js';
 import { t } from '../core/i18n.js';
 
-const MAX_POINTS = 500;
+/** So viele Punkte trägt der lange Link; der kurze trägt alle (`all`) */
+export const LINK_POINTS = 500;
 const VALUES = ['hr', 'cad', 'pow'];
 const has = (t, k) => Array.isArray(t[k]) && t[k].some((v) => v > 0);
 /** Zahlenreihe als Unterschiede zum Vorgänger – packt sich viel kleiner */
@@ -31,9 +32,9 @@ export function without(t, keep = {}) {
   return out;
 }
 
-export function encodeTrack(track, keep = {}) {
+export function encodeTrack(track, keep = {}, { all = false } = {}) {
   const coords = trackCoords(track);
-  const step = Math.max(1, Math.ceil(coords.length / MAX_POINTS));
+  const step = all ? 1 : Math.max(1, Math.ceil(coords.length / LINK_POINTS));
   // Die Punkte an einer Lücke gehen immer mit – sonst läge sie beim Empfänger woanders
   const gaps = track.gaps ?? [], edge = new Set(gaps.flatMap((g) => [g - 1, g]));
   const use = (i, n) => i % step === 0 || i === n - 1 || edge.has(i);
@@ -65,8 +66,8 @@ export async function decodeTrack(code) {
     shape: encodePolyline(coords, 5), times: times.length === coords.length ? times : coords.map(() => 0),
     bbox: bbox(coords).map((v) => +v.toFixed(5)),
     ...(o.k ? { sport: String(o.k) } : {}), ...(/^#[0-9a-f]{6}$/i.test(o.c ?? '') ? { color: o.c } : {}),
-    ...(Array.isArray(o.r) && o.r.every((x) => Number.isFinite(x) && x > 0) && o.r.length ? { marks: o.r.slice(0, 500) } : {}),
-    ...(Array.isArray(o.g) && o.g.length && o.g.every((x) => Number.isInteger(x) && x > 0 && x < coords.length) ? { gaps: o.g.slice(0, 200) } : {}),
+    ...(Array.isArray(o.r) && o.r.every((x) => Number.isFinite(x) && x > 0) && o.r.length ? { marks: o.r } : {}),
+    ...(Array.isArray(o.g) && o.g.length && o.g.every((x) => Number.isInteger(x) && x > 0 && x < coords.length) ? { gaps: o.g } : {}),
   };
   for (const k of VALUES) {
     if (!Array.isArray(o[k]) || o[k].length !== coords.length) continue;

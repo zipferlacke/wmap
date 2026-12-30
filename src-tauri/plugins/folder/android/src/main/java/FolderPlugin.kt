@@ -221,6 +221,14 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
         val out = JSObject()
         out.put("connected", t != null)
         out.put("name", t?.let { nameOf(it, DocumentsContract.getTreeDocumentId(it)) })
+        // Wo er liegt, zum Anzeigen (js/data/folder.js placeText): „primary:Documents/WMap“, bei Cloud-Apps deren Name
+        if (t != null) {
+            out.put("doc", DocumentsContract.getTreeDocumentId(t))
+            out.put("authority", t.authority)
+            val pm = activity.packageManager
+            t.authority?.let { a -> runCatching { pm.resolveContentProvider(a, 0)?.applicationInfo?.loadLabel(pm)?.toString() }.getOrNull() }
+                ?.let { out.put("app", it) }
+        }
         return out
     }
 
@@ -313,12 +321,12 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
       val slot = args.slot
       work(invoke, slot) { t ->
         val out = JSArray()
-        fun walk(id: String, prefix: String, depth: Int) {
+        fun walk(id: String, prefix: String) {
             for ((name, c) in children(t, id)) {
                 if (name.startsWith(".")) continue
                 val path = prefix + name
                 if (c.dir) {
-                    if (depth < 5) walk(c.id, "$path/", depth + 1)
+                    walk(c.id, "$path/")
                 } else if (args.all || name.endsWith(".gpx", true) || name.endsWith(".fit", true) || name.endsWith(".json", true) || name.endsWith(".geojson", true) || name.endsWith(".js", true) || name.endsWith(".mjs", true)) {
                     ids["$slot\u0000$path"] = c.id
                     out.put(JSObject().put("path", path).put("modified", c.modified))
@@ -326,7 +334,7 @@ class FolderPlugin(private val activity: Activity) : Plugin(activity) {
             }
         }
         forget(slot)
-        walk(DocumentsContract.getTreeDocumentId(t), "", 0)
+        walk(DocumentsContract.getTreeDocumentId(t), "")
         invoke.resolve(JSObject().put("files", out))
       }
     }

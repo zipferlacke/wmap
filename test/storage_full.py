@@ -1,6 +1,6 @@
 """Speicher voll (data/tracks.js makeRoom) – nachgestellt: das Speichern eines Wegs scheitert einmal mit
 QuotaExceededError.
-1. Ohne Ordner: die fünf ältesten Wege weichen (der als „offline verfügbar“ markierte nicht), der neue ist gespeichert,
+1. Ohne Ordner: WMap fragt. „Behalten“: nichts gelöscht, eine Aufzeichnung bleibt angehalten liegen; „Löschen“: die fünf ältesten Wege weichen (der als „offline verfügbar“ markierte nicht), der neue ist gespeichert,
    eine Meldung sagt Bescheid; ein gelöschter Weg aus Health Connect kommt von dort nicht wieder.
    Ohne vollen Speicher wird nie etwas nach Zeit gelöscht – auch ein Weg von vor 20 Jahren bleibt.
 2. Mit verbundenem Ordner (Einstellung „alles in der App“): gelöscht wird nichts – die ältesten Wege werden zur
@@ -32,8 +32,26 @@ const out = {};
 await tracks.putQuiet(mk('p0', 'Uralt, offline verfügbar', 7300, { pin: true }));
 for (let i = 1; i <= 8; i += 1) await tracks.putQuiet(mk(`a${i}`, `Weg ${i}`, 400 - i * 10, i === 2 ? { kind: 'health', source: { health: 'HC2' } } : {}));
 out.before = await ids();
+const answer = async (v) => { for (let i = 0; i < 100; i += 1) { const d = document.querySelector('dialog.storage-full[open]'); if (d) { const text = d.textContent; (v === 'yes' ? d.querySelector('.dialog_submit, button[value=yes]') : d.querySelector('.dialog_cancel, button[value=no]')).click(); return text; } await new Promise((r) => setTimeout(r, 50)); } return null; };
+const { recorder } = await import('./js/data/tracks.js');
+recorder.start({ kind: 'rec', profile: 'foot' });
+for (let i = 0; i < 60; i += 1) recorder.add({ point: [9.9 + i * 0.0004, 51.53], accuracy: 5, time: Date.now() + i * 20000 });
 fail = 1;
-await tracks.put(mk('neu', 'Heute', 0));
+const kept = recorder.stop({ name: 'Wichtig' }).then(() => 'gespeichert', (e) => e.message);
+out.asked = await answer('no');
+out.keptError = await kept;
+out.keptIds = await ids();
+out.recording = [recorder.active, recorder.paused, recorder.points.length, JSON.parse(localStorage.getItem('wmap.recording') ?? 'null')?.name ?? Object.keys(localStorage).some((k) => (localStorage[k] ?? '').includes('Wichtig'))];
+recorder.discard();
+// Kurz darauf fragt es nicht noch einmal
+fail = 1;
+out.again = await tracks.put(mk('x1', 'Noch mal', 0)).then(() => 'gespeichert', (e) => e.message);
+const now = Date.now; Date.now = () => now() + 120000;
+fail = 1;
+const saving = tracks.put(mk('neu', 'Heute', 0));
+out.asked2 = await answer('yes');
+await saving;
+Date.now = now;
 out.after = await ids();
 await new Promise((r) => setTimeout(r, 400));
 out.toast = document.getElementById('toast')?.textContent ?? null;
@@ -85,6 +103,10 @@ with Browser() as b:
         sys.exit(1)
     checks = {
         '1. vorher: der uralte markierte und acht Wege': r['before'] == ['p0', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'],
+        '1. fragt vorher und nennt die Touren': bool(r['asked']) and 'Weg 1' in r['asked'] and 'Uralt' not in r['asked'],
+        '1. Behalten: nichts gelöscht, Fehler kommt an': r['keptIds'] == r['before'] and 'Speicher voll' in r['keptError'],
+        '1. Behalten: die Aufzeichnung liegt angehalten bereit': r['recording'][:2] == [True, True] and r['recording'][2] > 50 and bool(r['recording'][3]),
+        '1. fragt nicht gleich wieder': 'Speicher voll' in r['again'],
         '1. die fünf ältesten weichen, der markierte und der neue bleiben': r['after'] == ['p0', 'a6', 'a7', 'a8', 'neu'],
         '1. Meldung': bool(r['toast']) and '5 ältesten Touren' in r['toast'],
         '1. der gelöschte aus Health Connect kommt nicht wieder': r['gone'] is True,

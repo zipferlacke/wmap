@@ -3,7 +3,7 @@
 2. Antwort: Ausschnitt, Strecke (POST), Abgelaufenes fehlt, fehlende Quelle steht in `pending`.
 3. Route: gesperrt nur, wenn ein Stück der Route auf der Linie liegt – nicht beim Kreuzen, nicht in Gegenrichtung, nicht nach dem Ende;
    Nachtsperrung nur nachts; „Umfahren“ legt eine kleine Sperrfläche an.
-4. Ebene im Menü: Linien und Symbole auf der Karte, Meldung mit Zeitraum und Quelle.
+4. Karte: Linien und Symbole ab Zoom 12 ohne Schalter, kleine Bewegungen fragen nicht neu, Meldung mit Zeitraum und Quelle.
 Braucht php auf dem Rechner (für 1 und 2)."""
 import json
 import os
@@ -122,20 +122,22 @@ with Browser(412, 915, page=True) as b:
     ok('nachts auch die Nachtsperrung', r == ['auf der Route', 'nur nachts'], r)
 
     b.js("return import('./js/app/core.js').then(({ map }) => { map.jumpTo({ center: [%f, %f], zoom: 14 }); })" % (LON + 900 * K, LAT))
-    b.js("document.querySelector('dialog[open]')?.close(); document.querySelector('.layer-ctrl button').click()")
-    time.sleep(.5)
-    b.js("document.querySelector('.layer-menu [name=roads]').click()")
+    b.js("document.querySelector('dialog[open]')?.close()")
     time.sleep(2.5)
     n = b.js("return import('./js/app/core.js').then(({ map }) => map.querySourceFeatures('roads').length)")
-    ok('Ebene: auf der Karte', n > 0 and b.js("return _asked.some((x) => x[0].includes('bbox='))"), n)
-    b.js("return import('./js/app/core.js').then(({ map }) => { document.querySelector('.layer-menu [data-l=close]').click(); const p = map.project([%f, %f]); map.fire('click', { point: p, lngLat: map.unproject(p), originalEvent: new MouseEvent('click') }); })" % (LON + 650 * K, LAT))
+    ok('auf der Karte ohne Schalter', n > 0 and b.js("return _asked.some((x) => x[0].includes('bbox='))"), n)
+    b.js("return import('./js/app/core.js').then(({ map }) => { const p = map.project([%f, %f]); map.fire('click', { point: p, lngLat: map.unproject(p), originalEvent: new MouseEvent('click') }); })" % (LON + 650 * K, LAT))
     time.sleep(1.2)
     txt = b.js("return document.querySelector('[data-view=place]').textContent.replace(/\\s+/g, ' ')")
     ok('Meldung mit Zeitraum und Quelle', 'Sperrung' in txt and 'bis ' in txt and 'Testamt' in txt and 'auf der Route' in txt, txt[:300])
     b.shot('roads')
-    b.js("document.querySelector('.layer-ctrl button').click()")
-    time.sleep(.3)
-    b.js("document.querySelector('.layer-menu [name=roads]').click()")
-    time.sleep(.8)
-    ok('Ebene aus', b.js("return import('./js/app/core.js').then(({ map }) => map.querySourceFeatures('roads').length)") == 0)
+    BOX = "return _asked.filter((x) => x[0].includes('bbox=')).length"
+    MOVE = "const [x, y, z] = arguments; return import('./js/app/core.js').then(({ map }) => { map.jumpTo({ center: [x, y], zoom: z }); })"
+    before = b.js(BOX)
+    b.js(MOVE, LON + 920 * K, LAT, 14)
+    time.sleep(1.5)
+    ok('kleine Bewegung fragt nicht neu', b.js(BOX) == before, [before, b.js(BOX)])
+    b.js(MOVE, LON + 1, LAT, 11)
+    time.sleep(1.5)
+    ok('weiter draußen keine Anfrage', b.js(BOX) == before, [before, b.js(BOX)])
     sys.exit(b.report() or bool(bad))

@@ -123,7 +123,7 @@ async function searchInReach(cat) {
     const { points } = f;
     numberHits(points);
     showHl({ points });
-    renderResultList(list, points.slice(0, 80), cat, (p) => t('reach.up_to', { value: Number(p.properties.reach).toLocaleString(locale), unit }),
+    renderResultList(list, points, cat, (p) => t('reach.up_to', { value: Number(p.properties.reach).toLocaleString(locale), unit }),
       { filter: f, redo: () => { if (reach.cat === cat) render(all, final); } });
     if (!points.length) {
       list.insertAdjacentHTML('beforeend', `<li class="muted">${final ? t('reach.none', { category: esc(cat.label) }) : t('reach.searching', { category: esc(cat.label) })}</li>`);

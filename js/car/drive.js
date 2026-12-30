@@ -7,13 +7,13 @@
  *
  *   Straße   die nächste Autostraße aus den Kartenkacheln (≤ 30 m), passend
  *            zur Fahrtrichtung – ohne Netz, bei jeder Meldung
- *   Limit    Valhalla /locate (edge_info.speed_limit), höchstens alle 10 s
- *            bzw. nach 150 m oder einer neuen Straße
+ *   Limit    aus OpenStreetMap, für die ganze Gegend auf einmal (car/speed-limits.js)
  *
  * Mit Route übernimmt die Navigation Pfeil und Kamera (nav/navigation.js);
  * Tempo und Limit kommen dann von ihr.
  */
-import { askServer } from '../services/servers.js';
+import { run } from '../services/overpass.js';
+import { speedLimits } from './speed-limits.js';
 import { trustedSpeed, glideMarker } from '../core/smooth.js';
 import { distance, speedUnit } from '../core/geo.js';
 import { limitOf, speedOf } from '../core/units.js';
@@ -27,8 +27,6 @@ import { t } from '../core/i18n.js';
 
 const ROADS = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service'];
 const SNAP_M = 30;
-const LIMIT_MS = 10000;
-const LIMIT_M = 150;
 
 const rad = Math.PI / 180;
 const angle = (a, b) => { const d = Math.abs(((a - b) % 360 + 540) % 360 - 180); return d; };
@@ -125,7 +123,6 @@ let following = true;
 let heading = null;
 let last = null;
 let savedAt = 0;           // wann der Standort zuletzt für den nächsten Start gemerkt wurde
-let limit = { value: null, at: 0, point: null, street: '' };
 let current = { kmh: 0, street: '' };
 
 function arrow() {
@@ -137,21 +134,7 @@ function arrow() {
   return m;
 }
 
-async function lookUpLimit(point, street) {
-  const now = Date.now();
-  if (!navigator.onLine) return;
-  if (now - limit.at < LIMIT_MS && street === limit.street && limit.point && distance(limit.point, point) < LIMIT_M) return;
-  limit = { ...limit, at: now, point, street };
-  try {
-    const loc = { lat: point[1], lon: point[0], radius: 25, ...(heading !== null ? { heading: Math.round(heading), heading_tolerance: 60 } : {}) };
-    const res = await askServer('valhalla', '/locate', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ locations: [loc], costing: 'auto', verbose: true }),
-    });
-    const edge = (await res.json())?.[0]?.edges?.[0];
-    limit.value = edge?.edge_info?.speed_limit || null;
-  } catch { /* ohne Limit weiter */ }
-}
+const limitFor = speedLimits((q) => run(q, null, { background: true, share: true, feature: 'speed_limit' }));
 
 function camera(point, kmh, dt) {
   if (!following || nav.active) return;
@@ -205,8 +188,7 @@ function fixed(pos) {
   } else marker.setLngLat(point);
   marker.setRotation((heading ?? 0));
   camera(point, kmh, dt);
-  lookUpLimit(point, current.street).then(() => { if (!nav.active) paint({ ...shown(v, limit.value), street: current.street }); });
-  paint({ ...shown(v, limit.value), street: current.street });
+  paint({ ...shown(v, limitFor(point, { heading, street: current.street, mps: v })), street: current.street });
 }
 
 /*

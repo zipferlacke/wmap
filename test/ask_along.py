@@ -17,8 +17,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   map.jumpTo({ center: [9.9357, 51.5335], zoom: 17 });
   await wait(500);
   for (let i = 0; i < 100 && !(map.loaded() && map.areTilesLoaded()); i++) await wait(200);
-  const all = map.querySourceFeatures('openmaptiles', { sourceLayer: 'poi' })
-    .filter((f) => f.properties.name && f.geometry.type === 'Point' && osmRef(f) && /shop|grocery|bakery|clothing|cafe|restaurant/.test(f.properties.class));
+  const { distance } = await import('./js/core/geo.js');
+  const named = map.querySourceFeatures('openmaptiles', { sourceLayer: 'poi' }).filter((f) => f.properties.name && f.geometry.type === 'Point' && osmRef(f));
+  const far = (f, list, m) => list.every((g) => osmRef(g).id === osmRef(f).id || distance(f.geometry.coordinates, g.geometry.coordinates) > m);
+  // Nur Läden, neben denen kein anderer Ort liegt: Sonst fragt WMap beim Vorbeigehen auch nach dem Nachbarn
+  const alone = named.filter((f) => /shop|grocery|bakery|clothing|cafe|restaurant/.test(f.properties.class) && far(f, named, 28));
+  const all = alone.length ? [alone[0], ...alone.filter((f) => distance(f.geometry.coordinates, alone[0].geometry.coordinates) > 120)] : [];
   if (all.length < 2) return 'FEHLER keine Läden in den Kacheln';
   // OSM-API nachstellen: der erste Laden ist alt, der zweite frisch bestätigt
   const [old, fresh] = all;

@@ -15,7 +15,7 @@ import { prefs, transitClasses } from '../ui/route-prefs.js';
 import { connections } from '../data/saved.js';
 import { share, routeUrl, clock } from '../ui/share.js';
 import { toast } from '../ui/dialogs.js';
-import { nearestOnLine, pointAt, simplifyTo, bbox, fmtDistance, fmtDuration, esc } from '../core/geo.js';
+import { nearestOnLine, pointAt, bbox, fmtDistance, fmtDuration, esc } from '../core/geo.js';
 import { CAR, $, afterLayout, chipHtml, current, debounce, fitTo, map, markerEl, myPosition, releaseLock, sheet, state, viewPadding } from './core.js';
 import { parkingNear } from './drive-target.js';
 import { nav } from './nav.js';
@@ -377,7 +377,7 @@ $('.save-tour')?.addEventListener('click', () => {
     description: '',
     profile,
     points: state.points,
-    shape: shapeOf(simplifyTo(r.coords, 1500)),
+    shape: shapeOf(r.coords),
     stats: { length: r.length, time: r.time, ascent: r.ascent, descent: r.descent },
   });
   location.href = `./tour.html?id=${encodeURIComponent(tour.id)}`;

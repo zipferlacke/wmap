@@ -2,18 +2,19 @@
 //! App-Konfiguration merken (ordner.json) und nur darin arbeiten.
 use serde::Serialize;
 use std::{
+  collections::HashSet,
   fs,
   path::{Component, Path, PathBuf},
   time::UNIX_EPOCH,
 };
 use tauri::{command, AppHandle, Manager, Runtime};
 
-const MAX_DEPTH: usize = 5;
-
 #[derive(Serialize)]
 pub struct Info {
   connected: bool,
   name: Option<String>,
+  /// voller Pfad, zum Anzeigen
+  path: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -82,6 +83,7 @@ fn modified(p: &Path) -> u64 {
 fn info_of(p: Option<PathBuf>) -> Info {
   Info {
     connected: p.is_some(),
+    path: p.as_ref().map(|p| p.to_string_lossy().into_owned()),
     name: p.and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())),
   }
 }
@@ -115,7 +117,11 @@ pub fn info<R: Runtime>(app: AppHandle<R>, slot: Option<String>) -> Info {
 }
 
 /// `all`: jede Datei – sonst nur, was WMap liest (Touren, JSON, eigene Ebenen)
-fn walk(dir: &Path, prefix: &str, depth: usize, all: bool, out: &mut Vec<Entry>) {
+/// `seen`: schon besuchte Ordner – eine Verknüpfung auf einen Ordner darüber liefe sonst im Kreis
+fn walk(dir: &Path, prefix: &str, seen: &mut HashSet<PathBuf>, all: bool, out: &mut Vec<Entry>) {
+  if !fs::canonicalize(dir).is_ok_and(|real| seen.insert(real)) {
+    return;
+  }
   let Ok(entries) = fs::read_dir(dir) else { return };
   for e in entries.flatten() {
     let name = e.file_name().to_string_lossy().into_owned();
@@ -125,9 +131,7 @@ fn walk(dir: &Path, prefix: &str, depth: usize, all: bool, out: &mut Vec<Entry>)
     let path = e.path();
     let rel = format!("{prefix}{name}");
     if path.is_dir() {
-      if depth < MAX_DEPTH {
-        walk(&path, &format!("{rel}/"), depth + 1, all, out);
-      }
+      walk(&path, &format!("{rel}/"), seen, all, out);
     } else {
       let lower = name.to_lowercase();
       if all || [".gpx", ".fit", ".json", ".geojson", ".js", ".mjs"].iter().any(|e| lower.ends_with(e)) {
@@ -142,7 +146,7 @@ pub async fn list<R: Runtime>(app: AppHandle<R>, slot: Option<String>, all: Opti
   let root = need_root(&app, &slot)?;
   tauri::async_runtime::spawn_blocking(move || {
     let mut files = Vec::new();
-    walk(&root, "", 0, all.unwrap_or(false), &mut files);
+    walk(&root, "", &mut HashSet::new(), all.unwrap_or(false), &mut files);
     Files { files }
   })
   .await

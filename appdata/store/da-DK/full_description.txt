@@ -3,8 +3,9 @@ WMap er et kort til turen: find steder, planlæg ruter, naviger, planlæg og opt
 Kort
 • Et overskueligt kort med lokale navne, lyst eller mørkt, så det passer til din enhed
 • 3D-terræn og bygninger, højder helt ned til meteren og jorden som globus, når du zoomer helt ud
-• Satellit: luftfotos for store dele af Tyskland, Sentinel-2 over hele verden. Bygningerne står i 3D med luftfotoet på taget
+• Satellit: skarpe luftfotos i Tyskland og 14 andre lande, ellers satellitbilleder
 • Vandre-, cykel- og mountainbikestier fra Waymarked Trails, relief, lyskryds
+• Lav egne kort med punkter, og del dem som link eller QR-kode
 
 Søgning og rute
 • Adresser, steder og kategorier som café, tankstation eller legeplads, i udsnittet eller langs ruten
@@ -12,11 +13,11 @@ Søgning og rute
 • Bogmærker med egne navne og lister; Hjem og Arbejde står øverst i søgningen
 • Rækkevidde: hvor langt du kommer på 5 til 60 minutter, og hvad der er dér
 
-Kun Tyskland:
-• Bus & tog: ruter, afgange (køreplan, realtid hvor muligt), turens forløb, linjesøgning
-• Ladestandere med belægning "x af y ledige"
-• Trafik: vejarbejder, afspærringer, meldinger
-• Brændstofpriser på tankstationer
+Undervejs (afhængigt af land):
+• Bus & tog: ruter, afgange (realtid hvor muligt), turens forløb, linjesøgning
+• Ladestandere, i Tyskland med belægning "x af y ledige"
+• Vejarbejder og afspærringer
+• Brændstofpriser, fx i Frankrig, Østrig og Italien
 
 Navigation
 • Stemmeanvisninger på det rigtige tidspunkt, kørespor, fartgrænse og ankomsttid
@@ -35,7 +36,6 @@ Ture
 • Overtag kendte stier og planlæg dem om, mens originalen ligger i baggrunden
 • Optag ruter med tid, distance, fart og højdemeter samt årsoversigt – også med slukket skærm
 • Analysér: diagrammer for højde, fart, puls, kadence og effekt, omgange med den hurtigste og langsomste
-• Sammenlign træninger og se, hvordan du bliver bedre
 • Overtag træninger med rute fra Health Connect, f.eks. fra uret
 • Åbn GPX- og FIT-filer, gem som GPX eller FIT, del ture via link eller udgiv dem
 
@@ -46,7 +46,7 @@ Offline
 Du henter kortområder til enheden på forhånd, og størrelsen står der på forhånd. Siden "Offline" viser alt, der er tilgængeligt uden net: områder, ture og navigationens kort.
 
 Dine data
-Ture og optagelser ligger på din enhed. Hvis du vil, kan du forbinde en mappe, f.eks. Nextcloud, Dropbox eller Proton Drive. Dér ligger hver tur som en GPX-fil, som enhver anden app kan læse, og alle dine enheder synkroniserer via den. Du har kun brug for en konto til at udgive og til plugins. Du logger ind med din OpenStreetMap-konto, der er ingen separat adgangskode.
+Ture og optagelser ligger på din enhed. Hvis du vil, kan du forbinde en mappe eller din cloud, f.eks. Nextcloud, Dropbox eller Proton Drive. Dér ligger hver tur som en GPX-fil, som enhver anden app kan læse, og alle dine enheder synkroniserer via den. Du har kun brug for en konto til at udgive og til at tilbyde udvidelser. Du logger ind med din OpenStreetMap-konto, der er ingen separat adgangskode.
 
 Vær med
 Manglende åbningstider eller nye steder kan du indtaste direkte i OpenStreetMap. Undervejs stiller WMap et kort spørgsmål, f.eks. "Findes bageren stadig?" – et tryk er nok. Sådan bliver kortet bedre for alle.

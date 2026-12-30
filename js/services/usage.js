@@ -49,11 +49,11 @@ export const used = (name, feat = null) => bump(name, ...(feat ? [`feat:${feat}:
 export const feature = (name) => bump(`feat:${name}`);
 /**
  * Welcher Anbieter eine Nutzung bedient hat (Fahrplan: efa, rmv, trias): ok → src:<feature>:<anbieter> und die
- * Antwortzeit in srcms:…, gescheitert → srcfail:… – stats.php vergleicht damit dieselbe Anfrage je Anbieter
+ * Antwortzeit in srcms:…, gescheitert → srcfail:… (`n`: mehrere auf einmal, `ms` ist dann ihre Summe) – stats.php vergleicht damit dieselbe Anfrage je Anbieter
  */
-export const served = (feat, provider, ok, ms) => {
+export const served = (feat, provider, ok, ms, n = 1) => {
   if (!feat) return;
-  bump(ok ? [`src:${feat}:${provider}`] : [`srcfail:${feat}:${provider}`], ...(ok ? [[`srcms:${feat}:${provider}`, Math.round(ms)]] : []));
+  bump([`${ok ? 'src' : 'srcfail'}:${feat}:${provider}`, n], ...(ok ? [[`srcms:${feat}:${provider}`, Math.round(ms)]] : []));
 };
 
 export function takeUsage() {

@@ -2,7 +2,7 @@
  * Straßensperrungen und Baustellen abseits der Autobahn, aus offenen Daten der Straßenverwaltungen. Gesammelt werden sie auf
  * dem WMap-Server (bEnd/roads.php, dort stehen die Quellen); Autobahnen: services/traffic.js.
  *
- *   roadsIn([w, s, e, n])     → Einträge im Ausschnitt (für die Ebene „Sperrungen & Baustellen“), 5 Minuten gemerkt
+ *   roadsIn([w, s, e, n])     → Einträge im Ausschnitt (für die Karte, app/roads-layer.js), 5 Minuten gemerkt
  *   roadsAlong(route)         → Einträge auf der Route, in Fahrtrichtung, wie trafficAlong; `blocked`: die Straße ist gesperrt,
  *                               wenn man dort ankommt, `avoid`: Punkt und Größe der Sperrfläche zum Umfahren
  *   whenText(item)            → „bis 23.10.2026“, „ab 27.12., 20:00 …“
@@ -61,16 +61,18 @@ export function whenText(x, now = Date.now()) {
 /* ── Ausschnitt ─────────────────────────────────────────────────────────── */
 
 const boxes = new Map();
-export async function roadsIn([w, s, e, n], { signal } = {}) {
+export async function roadsIn([w, s, e, n]) {
   // Auf ein grobes Raster, damit kleine Kartenbewegungen nichts Neues laden
   const g = Math.max(e - w, n - s) > 0.5 ? 0.25 : 0.1;
   const box = [Math.floor(w / g) * g, Math.floor(s / g) * g, Math.ceil(e / g) * g, Math.ceil(n / g) * g].map((v) => Number(v.toFixed(2)));
   const key = box.join(',');
   const had = boxes.get(key);
   if (had && Date.now() - had.at < 300000) return had.items;
-  const items = await ask(`?bbox=${key}`, {}, signal);
+  // Gemerkt wird schon die Anfrage: Wer währenddessen noch einmal fragt, bekommt dieselbe Antwort
+  const items = ask(`?bbox=${key}`, {});
   boxes.set(key, { at: Date.now(), items });
   if (boxes.size > 20) boxes.delete(boxes.keys().next().value);
+  items.catch(() => boxes.delete(key));
   return items;
 }
 

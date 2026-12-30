@@ -3,8 +3,9 @@ WMap är en karta för när du är på språng: sök platser, planera rutter, na
 Karta
 • En tydlig karta med lokala namn, ljus eller mörk efter enheten
 • 3D-terräng och byggnader, höjder ner till meter och jorden som glob när du zoomar ut helt
-• Satellit: flygbilder för stora delar av Tyskland, Sentinel-2 över hela världen. Byggnaderna står i 3D med flygbilden på taket
+• Satellit: skarpa flygbilder i Tyskland och 14 andra länder, annars satellitbilder
 • Vandrings-, cykel- och mountainbikeleder från Waymarked Trails, reliefskuggning, trafikljus
+• Gör egna kartor med punkter och dela dem som länk eller QR-kod
 
 Sök och rutt
 • Adresser, platser och kategorier som café, bensinstation eller lekplats, i kartutsnittet eller längs rutten
@@ -12,11 +13,11 @@ Sök och rutt
 • Bokmärken med egna namn och listor; Hemma och Jobbet står överst i sökningen
 • Nåbart: hur långt du kommer på 5 till 60 minuter och vad som finns där
 
-Endast Tyskland:
-• Buss & tåg: rutter, avgångar (tidtabell, realtid där det finns), turens sträckning, linjesökning
-• Laddstationer med beläggning ”x av y lediga”
-• Trafik: vägarbeten, avstängningar, meddelanden
-• Bensinpriser på bensinstationer
+På väg (beroende på land):
+• Buss & tåg: rutter, avgångar (realtid där det finns), turens sträckning, linjesökning
+• Laddstationer, i Tyskland med beläggning ”x av y lediga”
+• Vägarbeten och avstängningar
+• Bensinpriser, till exempel i Frankrike, Österrike och Italien
 
 Navigering
 • Röstinstruktioner i rätt ögonblick, körfält, hastighetsgräns och ankomsttid
@@ -28,14 +29,12 @@ Android Auto
 • Karta, sökning och navigering på skärmen i bilen, instruktioner i högtalarna
 • Dina turer planerade för bilen, bokmärken och senaste mål, plus parkeringar, bensinstationer och laddstationer i närheten
 • Planerat i mobilen, körs i bilen: skicka en plats, rutt eller tur till bilen med ett tryck
-• Även utan rutt: hastighet, hastighetsgräns och gatunamn
 
 Turer
 • Planera en tur för vandring, promenad, racercykel, touringcykel, gravel, mountainbike eller bil, på önskemål i dagsetapper
 • Ta över kända leder och planera om dem, medan originalet ligger kvar i bakgrunden
 • Spela in rutter med tid, sträcka, hastighet och höjdmeter, plus årsöversikt – även med avstängd skärm
 • Analysera: diagram för höjd, hastighet, puls, frekvens och effekt, varv med snabbaste och långsammaste
-• Jämför träningspass och se hur du blir bättre
 • Ta över träningspass med rutt från Health Connect, till exempel från klockan
 • Öppna GPX- och FIT-filer, spara som GPX eller FIT, dela turer via länk eller publicera dem
 
@@ -46,7 +45,7 @@ Offline
 Kartområden laddar du ner till enheten i förväg, och storleken visas först. Sidan ”Offline” visar allt som finns tillgängligt utan nät: områden, turer och navigeringens kartor.
 
 Dina data
-Turer och inspelningar ligger på din enhet. Om du vill kan du ansluta en mapp, till exempel Nextcloud, Dropbox eller Proton Drive. Där ligger varje tur som en GPX-fil som alla andra appar kan läsa, och alla dina enheter synkas via den. Ett konto behöver du bara för att publicera och för plugin. Du loggar in med ditt OpenStreetMap-konto, något eget lösenord finns inte.
+Turer och inspelningar ligger på din enhet. Om du vill kan du ansluta en mapp eller ditt moln, till exempel Nextcloud, Dropbox eller Proton Drive. Där ligger varje tur som en GPX-fil som alla andra appar kan läsa, och alla dina enheter synkas via den. Ett konto behöver du bara för att publicera och för att erbjuda tillägg. Du loggar in med ditt OpenStreetMap-konto, något eget lösenord finns inte.
 
 Var med
 Saknade öppettider eller nya platser lägger du in direkt i OpenStreetMap. På vägen ställer WMap en kort fråga, till exempel ”Finns bageriet kvar?” – ett tryck räcker. Så blir kartan bättre för alla.

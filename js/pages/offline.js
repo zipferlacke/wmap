@@ -348,12 +348,7 @@ function schedule() {
   save.disabled = true;
   if (r.length < 3) { draw(); return; }
   const area = { ring: r, detail: form.detail.value, terrain: form.terrain.checked };
-  const tiles = tilesOf(area);
-  if (!tiles) {
-    $('.area-estimate').innerHTML = `<span class="area-too-big"><span class="msr">block</span> ${t('offline.new.too_big')}</span>`;
-    return;
-  }
-  const count = tiles.vector.length + tiles.terrain.length;
+  const { count } = tilesOf(area);
   $('.area-estimate').innerHTML = `<span class="msr spin">progress_activity</span> ${t('offline.new.calculating', { count: count.toLocaleString(locale) })}`;
   estTimer = setTimeout(async () => {
     estCtl = new AbortController();

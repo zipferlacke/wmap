@@ -1,0 +1,10 @@
+{
+  "name": "Jahresübersicht",
+  "description": "Zeigt je Jahr, wie viele Touren und Kilometer du je Sportart gemacht hast.",
+  "operator": "WMap",
+  "version": "1.0",
+  "type": "extension",
+  "script": "main.js",
+  "touren": true,
+  "reiter": { "name": "Jahre", "symbol": "calendar_month" }
+}

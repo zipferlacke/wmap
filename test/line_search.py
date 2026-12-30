@@ -78,6 +78,7 @@ window.fetch = async (u, o) => {
   const url = String(u);
   window._urls.push(url);
   if (/XML_[A-Z]+_REQUEST/.test(url)) return window._efa ? J(efa(new URL(url))) : new Response('', { status: 503 });
+  if (url.includes('proxy.php/')) return new Response('', { status: 503 });     // RMV und TRIAS antworten sonst echt
   if (url.includes('transitous')) return J(motis(new URL(url)));
   if (url.includes('photon') && /q=(G%C3%B6ttingen|London)/.test(url)) { const gb = url.includes('London'); return J({ features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: gb ? [-0.1276, 51.5072] : [9.9356, 51.5328] }, properties: { name: gb ? 'London' : 'Göttingen', type: 'city', osm_value: 'city', osm_type: 'R', osm_id: gb ? 5 : 4 } }] }); }
   if (url.includes('photon') && /q=Wien/.test(url)) return J({ features: [url.includes('lon=') ? ['Wiensen', 'village', 9.62, 51.65] : ['Wien', 'city', 16.37, 48.21]].map(([name, kind, lon, lat]) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties: { name, type: 'city', osm_key: 'place', osm_value: kind, osm_type: 'R', osm_id: lat } })) });

@@ -19,8 +19,8 @@ import { appNews } from './ui/news.js';
 import { autoSync } from './data/auto-sync.js';
 import { folder } from './data/folder.js';
 import { savedNav } from './data/offline.js';
-import { $, CAR, debounce, map, myPosition, q, state } from './app/core.js';
-import { fly } from './app/map-clicks.js';
+import { $, CAR, EMBED, debounce, map, myPosition, q, state } from './app/core.js';
+import './app/map-clicks.js';
 import { openSurvey } from './app/mitmachen.js';
 import { nav, navTour, resumeNav } from './app/nav.js';
 import { placeWaypoint, showPlace, showPoint } from './app/place.js';
@@ -83,7 +83,7 @@ let unsent = null;   // gespeichert, aber noch nicht im Ordner
 const saveView = ({ now = false } = {}) => {
   // Im Auto nicht: der Ausschnitt dort ist ein anderer als am Handy. In Street View auch nicht – Neigung bis 150°
   // und Zoom 21 sind keine Kartenansicht (beim Beenden wird die vorherige Ansicht ohnehin wieder gespeichert)
-  if (nav.active || CAR || document.body.classList.contains('street-view')) return;
+  if (nav.active || CAR || EMBED || document.body.classList.contains('street-view')) return;
   // Nur ein geänderter Ausschnitt bekommt eine neue Zeit: Laden, Wechsel des Tabs und Verlassen ohne Bewegung
   // lassen den gespeicherten stehen – über den Ordner gilt auf allen Geräten der, der zuletzt bewegt wurde
   const key = viewKey();
@@ -107,8 +107,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveV
 function keysDialog() {
   const rows = [['W / S', t('map.keys.rows.move')], ['A / D', t('map.keys.rows.side')], ['Q / E', t('map.keys.rows.turn')],
     ['R / F', t('map.keys.rows.look')], [t('map.keys.rows.space'), t('map.keys.rows.up')], ['Shift', t('map.keys.rows.down')],
-    ['Esc', t('map.keys.rows.esc')],
-    [t('map.keys.rows.fly_key'), t('map.keys.rows.fly')]];
+    ['Esc', t('map.keys.rows.esc')]];
   ask({
     icon: 'keyboard', title: t('map.keys.title'),
     html: `<table class="keys-table">${rows.map(([k, v]) => `<tr><th><kbd>${k}</kbd></th><td>${v}</td></tr>`).join('')}</table>`,
@@ -119,12 +118,10 @@ function keysDialog() {
 const appNav = mountAppNav();
 // Hauptnavigation wie auf den anderen Seiten: Rechner links, Handy unten
 document.body.classList.add('map-page');
-mountAppBar();
+if (!EMBED) mountAppBar();
 map.resize();
 // Erweiterungen (JavaScript-Plugins), die man auf der Plugin-Seite aktiviert hat
-runExtensions({ map, toast, appNav }).catch(() => {});
-// „Fliegen“ im Menü: hier auf der Karte ohne Neuladen starten
-appNav.el.querySelector('a[href*="action=fly"]')?.addEventListener('click', (e) => { e.preventDefault(); fly.start(); });
+if (!EMBED) runExtensions({ map, toast, appNav }).catch(() => {});
 const recording = setupRecording({ map, toast,
   // „Zurück zum Start“ beim Aufzeichnen: Route vom Standort dorthin
   onRouteTo: (point, name) => enterRoute({ to: placeWaypoint({ type: 'Feature', geometry: { type: 'Point', coordinates: point }, properties: { name } }) }) });
@@ -162,7 +159,7 @@ q.title = t('search.input.categories', { list: CATEGORIES.slice(0, 12).map((c) =
    ?reach=lon,lat                         Erreichbarkeit ab einem Punkt
    ?action=route                          Planung öffnen (App-Verknüpfung)
    ?action=record                         Aufzeichnen (Touren-Seite)
-   ?action=fly|street|reach|survey        Fliegen, Street View, Erreichbarkeit, Mitmachen (Übersicht)
+   ?action=street|reach|survey            Street View, Erreichbarkeit, Mitmachen (Übersicht)
    ?ort=lon,lat&name=…&zeit=…             geteilter Ort / Standort (ui/share.js)
    ?street=lon,lat,richtung,blick         geteilte Street-View-Ansicht
    ?route=…                               geteilte Route (gepackt)
@@ -213,8 +210,6 @@ async function fromUrl() {
       enterRoute();
     } else if (p.get('action') === 'record') {
       recording.choose();
-    } else if (p.get('action') === 'fly') {
-      map.once('idle', () => fly.start());
     } else if (p.get('action') === 'street') {
       streetWhenReady(null);
     } else if (p.get('action') === 'reach') {
@@ -347,16 +342,22 @@ async function answerRequest(from) {
 // Autobildschirm (Android Auto): Vorlagen des Autos statt Oberfläche, keine Dialoge
 if (CAR) import('./car/car.js');
 if (map.loaded()) fromUrl(); else map.once('load', fromUrl);
-if (!CAR) { if (map.loaded()) resumeNav(); else map.once('load', resumeNav); }
+if (!CAR && !EMBED) { if (map.loaded()) resumeNav(); else map.once('load', resumeNav); }
 // Willkommen, Neues nach einem Update, Nachrichten – nur beim normalen Start,
 // nicht wenn ein Link etwas öffnet und nicht vor einer unterbrochenen
 // Navigation („Navigation fortsetzen?“). Gleich jetzt, nicht erst wenn die
 // Karte fertig geladen ist (bei schwachem Netz käme es sonst mitten in der Bedienung)
-if (!CAR) {
+if (!CAR && !EMBED) {
   const linked = /[?&](view|q|from|to|reach|action|ort|route|anfrage|geo|sim|tour|track)\b/.test(location.search);
   appNews({ dialogs: !linked && !nav.active && !savedNav() });
 }
 map.once('idle', () => {
   // Ordner und Health Connect still abgleichen (wenn eingeschaltet) – nicht während einer Navigation
-  if (!CAR && !nav.active) autoSync();
+  if (!CAR && !EMBED && !nav.active) autoSync();
 });
+if (EMBED) {
+  const a = $('.embed-open');
+  a.href = location.href.replace(/&einbetten(=sat)?\b/, '').replace(/\?einbetten(=sat)?&?/, '?').replace(/\?$/, '');
+  a.textContent = t('own_map.open_in');
+  a.hidden = false;
+}

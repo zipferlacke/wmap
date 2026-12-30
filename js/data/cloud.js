@@ -2,17 +2,20 @@
  * Cloud statt Ordner auf dem Gerät: derselbe Abgleich (data/folder.js), nur liegt der Ordner in der Cloud. Geht damit
  * auch dort, wo der Browser keine Ordner öffnen kann (Firefox, Safari).
  *
- * Nextcloud, HiDrive und andere sprechen WebDAV. Direkt lässt der Browser das nicht zu (CORS), darum geht jede Anfrage
- * über bEnd/webdav.php – der Server reicht nur durch.
+ * Nextcloud, HiDrive und andere sprechen WebDAV. Die App spricht direkt mit der Cloud (services/fetch.js native) – die
+ * darf dann auch nur im eigenen Netz erreichbar sein. Der Browser lässt das nicht zu (CORS), dort geht jede Anfrage
+ * über bEnd/webdav.php, und der Server reicht nur durch.
  *
  * Zugang (in der Datenbank dieses Geräts, conf.cloud): { type, server, root, user, password, path, name } – `server`: wie
  * eingegeben, `root`: Adresse ganz oben in der Cloud, `path`: der gewählte Ordner darin.
  *
  *   makeCloud(eingaben)           Eingaben aus dem Dialog → Zugang (wirft bei einer unbrauchbaren Adresse)
  *   cloudBackend(zugang)          { permission, list, read, bytes, write, remove, move } wie die Ordner in folder.js
+ *   sharedFolder(link)            geteilter Ordner (Nextcloud) → Zugang ohne Konto, nur lesen
  *   checkCloud(zugang)            geht er? → Zugang
  *   browse(zugang, pfad)          Unterordner [Name] – für die Auswahl (ui/cloud-connect.js), von ganz oben
  *   createFolder(zugang, pfad)    Ordner anlegen, von ganz oben
+ *   shareFile(zugang, pfad)       Freigabelink für eine Datei (nur Nextcloud, nur lesen), Pfad ab dem gewählten Ordner
  *
  * Damit nichts verloren geht:
  *   - Fehlt beim Auflisten auch nur ein Unterordner, scheitert das Ganze: Eine unvollständige Liste hielte der Abgleich
@@ -24,6 +27,7 @@
 import { parseXml } from '../core/xml.js';
 import { store } from './db.js';
 import { PUBLIC_URL } from '../core/public-url.js';
+import { native } from '../services/fetch.js';
 import { t } from '../core/i18n-text.js';
 
 const kv = store('kv');
@@ -31,8 +35,6 @@ const web = /^https?:$/.test(location.protocol) && location.hostname !== 'tauri.
 const PROXY = web ? new URL('bEnd/webdav.php', location.href.replace(/[^/]*$/, '')).href : `${PUBLIC_URL}bEnd/webdav.php`;
 const TIMEOUT_MS = 60000;
 const PARALLEL = 5;
-const MAX_DEPTH = 6;               // wie beim Ordner auf dem Gerät: tiefer sucht WMap nicht
-const MAX_FOLDERS = 400;
 const TRASH = '.wmap/Papierkorb';
 const TRASH_MS = 30 * 24 * 3600 * 1000;
 const FULL_MS = 60 * 60 * 1000;    // so oft wenigstens jeden Ordner wirklich ansehen
@@ -74,12 +76,57 @@ export function makeCloud({ type, server, user, password, path }) {
   return { ...cloud, name: type === 'webdav' ? url.hostname : cloud.name, root: `${root}/` };
 }
 
+/** Link zu einem geteilten Ordner in Nextcloud (…/s/Kennung) → Zugang ohne Konto, nur zum Lesen; null: kein solcher Link */
+export function sharedFolder(link, password = '') {
+  let u; try { u = new URL(String(link).trim()); } catch { return null; }
+  const s = u.protocol === 'https:' && u.pathname.match(/^(.*?)(?:\/index\.php)?\/s\/([A-Za-z0-9]{8,})(?:\/.*)?$/);
+  return s ? { type: 'webdav', name: u.hostname, server: `${u.origin}${s[1]}`, root: `${u.origin}${s[1]}/public.php/webdav/`, user: s[2], password, path: '', readonly: true } : null;
+}
+
 /* ── WebDAV ───────────────────────────────────────────────────────────────── */
 
 const b64 = (text) => { let s = ''; for (const b of new TextEncoder().encode(text)) s += String.fromCharCode(b); return btoa(s); };
 
+const PROPS = '<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:resourcetype/><d:getetag/><d:getlastmodified/><d:getcontentlength/></d:prop></d:propfind>';
+const FORM = 'application/x-www-form-urlencoded', SHARES = '/ocs/v2.php/apps/files_sharing/api/v1/shares';
+const CODES = { 401: 'denied', 403: 'readonly', 404: 'missing', 409: 'no_parent', 412: 'changed', 423: 'locked', 507: 'full' };
+
+/** Dasselbe wie bEnd/webdav.php, nur direkt vom Gerät → Bytes; null: kann diese App nicht */
+async function direct(cloud, method, url, { body, etag, target }) {
+  // Endgültig löschen: nur ein einzelner Eintrag direkt im Papierkorb
+  if (method === 'DELETE' && !/\/\.wmap\/Papierkorb\/[^/?]+$/.test(url)) throw new CloudError('status', { status: 400 });
+  const base = { 'X-Requested-With': 'XMLHttpRequest', Authorization: `Basic ${b64(`${cloud.user}:${cloud.password}`)}` };
+  const ask = async (m, more, content = null) => {
+    try { return await native(url, { method: m, headers: { ...base, ...more }, body: content, open: true }); } catch (err) {
+      throw new CloudError(err.code === 'large' ? 'large' : err.code === 'address' ? 'address' : 'offline');
+    }
+  };
+  const list = (depth) => ask('PROPFIND', { Depth: depth, 'Content-Type': 'application/xml; charset=utf-8' }, PROPS);
+  const r = method === 'PROPFIND' ? await list('1')
+    : method === 'PUT' ? await ask('PUT', { 'Content-Type': 'application/octet-stream', ...(etag === '*new' ? { 'If-None-Match': '*' } : etag ? { 'If-Match': `"${etag}"` } : {}) }, typeof body === 'string' ? body : new Uint8Array(body))
+      : method === 'MOVE' ? await ask('MOVE', { Destination: cloud.root + enc(target), Overwrite: 'F' }) : await ask(method, {});
+  if (!r) return null;
+  const { status, headers: h } = r;
+  if (status === 403 && ['PROPFIND', 'GET'].includes(method)) throw new CloudError('denied');
+  if (status === 503 && (h['x-nextcloud-maintenance-mode'] === '1' || /maintenance mode/i.test(new TextDecoder().decode(r.bytes)))) throw new CloudError('maintenance');
+  if (status === 405 && method === 'MKCOL') throw new CloudError('exists');
+  if (CODES[status]) throw new CloudError(status === 412 && method === 'MOVE' ? 'exists' : CODES[status]);
+  if (status < 200 || status >= 300) throw new CloudError('status', { status });
+  if (method !== 'PUT') return r.bytes;
+  // Neue Fassung und Zeit gleich mitgeben – der Abgleich erkennt daran seine eigene Datei wieder
+  const p = await list('0').catch(() => null);
+  let etagNow = '', modified = 0;
+  if (p?.status >= 200 && p.status < 300) {
+    const every = [...parseXml(new TextDecoder().decode(p.bytes)).getElementsByTagName('*')], text = (n) => every.find((x) => x.localName === n)?.textContent.trim() ?? '';
+    etagNow = text('getetag'); modified = Date.parse(text('getlastmodified')) || 0;
+  }
+  const clean = (e) => e.trim().replace(/^W\//, '').replaceAll('"', '').trim().replace(/-gzip$/, '');
+  return new TextEncoder().encode(JSON.stringify({ etag: clean(etagNow || h['oc-etag'] || h.etag || ''), modified }));
+}
+
 async function dav(cloud, method, path, { body, etag, target, folder = false, last = false } = {}) {
   const url = cloud.root + enc(path) + (folder && path ? '/' : '');
+  if (!last) { const got = await direct(cloud, method, url, { body, etag, target }); if (got) return got; }
   const res = await fetch(PROXY, {
     method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS), body,
     keepalive: last,   // auch fertig werden, wenn die Seite gerade zugeht
@@ -123,6 +170,23 @@ const webdav = (cloud) => ({
   // Nextcloud ändert mit einer Datei auch das ETag aller Ordner darüber: Unverändertes muss man nicht noch einmal ansehen
   deepEtag: cloud.type === 'nextcloud',
 });
+
+/** Freigabelink bei Nextcloud: jeder mit dem Link, nur lesen, nur diese Datei → Adresse */
+export async function shareFile(cloud, path) {
+  if (cloud.type !== 'nextcloud') throw new CloudError('share');
+  const server = cloud.root.replace(/\/remote\.php\/.*$/, ''), full = `/${join(cloud.path, path)}`;
+  const body = String(new URLSearchParams({ path: full, shareType: '3', permissions: '1' }));
+  const head = { 'OCS-APIRequest': 'true', Accept: 'application/json', Authorization: `Basic ${b64(`${cloud.user}:${cloud.password}`)}` };
+  let r = await native(`${server}${SHARES}?format=json`, { method: 'POST', headers: { ...head, 'Content-Type': FORM }, body, open: true }).catch(() => { throw new CloudError('offline'); });
+  if (!r) {
+    const res = await fetch(PROXY, { method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT_MS), headers: { 'X-Dav-Method': 'SHARE', 'X-Dav-Url': `${server}${SHARES}`, 'X-Dav-Target': encodeURIComponent(full), 'X-Dav-Auth': b64(`${cloud.user}:${cloud.password}`) } }).catch(() => { throw new CloudError('offline'); });
+    r = { status: res.status, bytes: new Uint8Array(await res.arrayBuffer()) };
+  }
+  let url = '';
+  try { url = JSON.parse(new TextDecoder().decode(r.bytes)).ocs.data.url; } catch { /* keine brauchbare Antwort */ }
+  if (typeof url !== 'string' || !url.startsWith('https://')) throw new CloudError(r.status === 401 ? 'denied' : 'share');
+  return url;
+}
 
 const driverOf = (cloud) => webdav(cloud);
 
@@ -189,12 +253,11 @@ function makeBackend(cloud) {
     const trust = drv.deepEtag && Date.now() - full < FULL_MS;
     const files = [], next = new Map();
     let count = 0;
-    const take = async (path, etag, depth) => {
+    const take = async (path, etag) => {
       const old = trust && etag ? dirs.get(path) : null;
       let d = old?.etag === etag ? old : null;
       if (!d) {
         count += 1;
-        if (count > MAX_FOLDERS) throw new CloudError('too_many_folders');
         d = await drv.dir(at(path));
       }
       next.set(path, d);
@@ -202,12 +265,12 @@ function makeBackend(cloud) {
       for (const x of d.entries) {
         if (x.name.startsWith('.')) continue;
         const p = join(path, x.name);
-        if (x.dir) { if (depth < MAX_DEPTH) below.push([p, x.etag, depth + 1]); } else files.push({ path: p, lastModified: x.modified, etag: x.etag });
+        if (x.dir) below.push([p, x.etag]); else files.push({ path: p, lastModified: x.modified, etag: x.etag });
       }
       return below;
     };
     // Mehrere Ordner zugleich; der erste Fehler bricht alles ab
-    let queue = await take('', null, 1);
+    let queue = await take('', null);
     while (queue.length) {
       const now = queue.splice(0, PARALLEL);
       queue.push(...(await Promise.all(now.map((x) => take(...x)))).flat());
@@ -218,7 +281,7 @@ function makeBackend(cloud) {
     if (drv.deepEtag) {
       if (!trust) full = Date.now();
       dirs = next;
-      if (count > 1 || !trust) kv.put({ id: DIRS, for: id, full, dirs: [...dirs] }).catch(() => {});
+      if (!cloud.readonly && (count > 1 || !trust)) kv.put({ id: DIRS, for: id, full, dirs: [...dirs] }).catch(() => {});
     }
     emptyTrash().catch(() => {});
     return files.map(({ path, lastModified }) => ({ path, lastModified }));
@@ -226,6 +289,7 @@ function makeBackend(cloud) {
 
   /** Papierkorb: was länger als 30 Tage darin liegt, geht endgültig – höchstens einmal am Tag nachgesehen */
   async function emptyTrash() {
+    if (cloud.readonly) return;
     const last = await kv.get('cloud-trash').catch(() => null);
     if (last?.for === id && Date.now() - last.at < 24 * 3600 * 1000) return;
     await kv.put({ id: 'cloud-trash', for: id, at: Date.now() });

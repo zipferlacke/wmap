@@ -9,13 +9,13 @@
 const OSM_ISSUER = "https://www.openstreetmap.org";
 const OSM_CLIENT_ID = "jv-baCEuub6hnMq3q9FlzYyaAuZI0Vqj_3kY3QkDDfQ";
 const SESSION_DAYS = 180;
-const MAX_SHAPE = 250000;          // Zeichen – reicht für ~1500 km Tour
+const MAX_SHAPE = 1500000;         // Zeichen – wie MAX_SHARE in api_share.php, reicht für mehrere tausend Kilometer mit allen Punkten
 const MAX_PLUGIN_DATA = 2000000;   // Bytes GeoJSON je hochgeladenem Plugin
 
 /**
  * Schlüssel (Weiterleitung mit API-Schlüssel, Zugang zu stats.php) – in bEnd/keys.php neben data/: geht mit dem Upload
  * hoch (data/ nicht), ist von außen gesperrt (.htaccess) und steht nicht im Repository (.gitignore).
- *   <?php return ['stats' => '…', 'tankerkoenig' => '…'];
+ *   <?php return ['admins' => [123456], 'stats' => '…', 'tankerkoenig' => '…'];   admins: siehe admin.php
  */
 function wmap_keys(){
     static $keys = null;

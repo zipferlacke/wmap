@@ -14,7 +14,7 @@
 7. „Umsehen“ an einem Ort startet Street View dort; der Knopf „Karte“ beendet.
 8. „Teilen“: Link ?street=lon,lat,richtung,blick – geöffnet steht man genau so da.
 9. Nicht in Häuser: 12 s quer zur Straße auf die Häuserzeile zu – man bleibt davor stehen.
-10. Im Ebenen-Menü vorerst keine Street-View-Kachel (nur Karte und Satellit); Start über das Menü-Ereignis.
+10. Im Ebenen-Menü steht „Umsehen“ (Beta) als dritte Kachel und startet Street View.
 11. Geradeaus (Blick genau 90°) 30 s die Weender Straße hoch: Kacheln und Häuser kommen weiter nach, kein Fehler
     (MapLibre hielt die Kamera ab 90° für am Startpunkt und teilte Kacheln bis Zoom 26).
 12. Geschäfte (map/street-shops.js): Namen an den Fassaden der Weender Straße, ihr Haus mit farbigem Erdgeschoss;
@@ -30,8 +30,8 @@ from selenium.webdriver.common.keys import Keys
 LOADED = "window.__done=false;const m=window.__wmap.map;const f=()=>{if(m.areTilesLoaded()&&m.loaded())window.__done=true;else setTimeout(f,500)};setTimeout(f,1000)"
 STATE = """const m=window.__wmap.map;const s=m.wmapStreet;const w=s.where;
 return {on:s.active,cls:document.body.classList.contains('street-view'),where:w,pitch:+m.getPitch().toFixed(1),zoom:+m.getZoom().toFixed(2),
-  sat:m.getLayoutProperty('sat-s2','visibility')??'none',pattern:m.getLayer('road_area_pattern')?(m.getLayoutProperty('road_area_pattern','visibility')??'visible')!=='none'&&!!m.getPaintProperty('road_area_pattern','fill-pattern'):'fehlt',
-  model:Array.isArray(m.getPaintProperty('road_minor','line-width'))&&m.getPaintProperty('road_minor','line-width')[0]==='interpolate'&&JSON.stringify(m.getPaintProperty('road_minor','line-width')).includes('minor'),
+  sat:m.getLayoutProperty('sat-world','visibility')??'none',pattern:m.getLayer('road_area_pattern')?(m.getLayoutProperty('road_area_pattern','visibility')??'visible')!=='none'&&!!m.getPaintProperty('road_area_pattern','fill-pattern'):'fehlt',
+  model:!!m.getLayer('sv-road-6')&&m.getPaintProperty('sv-road-6','line-width')[0]==='interpolate',
   hud:!!document.querySelector('.street-hud'),search:getComputedStyle(document.querySelector('#search')).display!=='none',drag:m.dragPan.isEnabled(),maxPitch:m.getMaxPitch(),
   saved:JSON.parse(localStorage.getItem('wmap.layers')||'{}').base??'map',center:m.getCenter().toArray()}"""
 # Zeiger-Ereignisse auf der Karte nachbilden (Finger): [[id, x, y], …] je Schritt
@@ -51,7 +51,7 @@ def bearing(a, b):
 
 # Overpass (Haltestellen, Mauern, Bäume für Street View) ersetzt – die öffentlichen Server fallen oft aus; geprüft wird
 # hier das Verhalten, nicht ihre Daten
-NO_OVERPASS = """() => { const own = window.fetch; window.fetch = (url, opts) => String(url).includes('/interpreter')
+NO_OVERPASS = """() => { const own = window.fetch; window.fetch = (url, opts) => /\\/interpreter|overpass\\.php/.test(url)
   ? (window.__ovp = (window.__ovp ?? []).concat(String(opts?.body ?? ''))) && Promise.resolve(new Response('{"elements":[]}', { status: 200, headers: { 'Content-Type': 'application/json' } })) : own(url, opts); }"""
 
 with Browser(412, 900) as b:
@@ -234,7 +234,7 @@ with Browser(412, 900) as b:
     b.open('index.html?street=9.93512,51.53455,270,82', 4)
     settle()
     p = st()['where']['point']
-    ActionChains(b.d).key_down(Keys.SHIFT).key_down('w').pause(12).key_up('w').key_up(Keys.SHIFT).perform()
+    ActionChains(b.d, duration=0).key_down('w').key_up('w').key_down('w').pause(12).key_up('w').perform()
     time.sleep(.5)
     s10 = st()
     q = s10['where']['point']
@@ -250,17 +250,17 @@ with Browser(412, 900) as b:
     time.sleep(.8)
     tiles = b.js("return [...document.querySelectorAll('.layer-bases button')].map((x)=>x.innerText.trim())")
     print('Kacheln:', tiles)
-    checks['10. Keine Street-View-Kachel im Ebenen-Menü'] = tiles == ['Karte', 'Satellit']
-    b.js("document.querySelector('.layer-ctrl button').click(); dispatchEvent(new CustomEvent('wmap:street'))")
+    checks['10. Dritte Kachel „Umsehen“ mit Beta'] = len(tiles) == 3 and tiles[2].replace('streetview', '').split() == ['Umsehen', 'Beta']
+    b.js("document.querySelector('.layer-bases [data-l=street]').click()")
     time.sleep(.8)
-    checks['10. Menü-Ereignis startet Street View'] = st()['on']
+    checks['10. Kachel startet Street View'] = st()['on']
     b.shot('street_tile')
 
     # 11. Geradeaus (90°) die Weender Straße hoch
     b.open('index.html?street=9.93512,51.53455,355,90', 4)
     settle()
     p = st()['where']['point']
-    ActionChains(b.d).key_down(Keys.SHIFT).key_down('w').pause(30).key_up('w').key_up(Keys.SHIFT).perform()
+    ActionChains(b.d, duration=0).key_down('w').key_up('w').key_down('w').pause(30).key_up('w').perform()
     time.sleep(4)
     q = st()['where']['point']
     # Häuser im Umkreis von 60 m um den neuen Standpunkt sind geladen

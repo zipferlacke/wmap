@@ -3,22 +3,31 @@
  * Einstellungen und das Danke-Banner unten im Dashboard.
  */
 import { t } from './i18n.js';
+import { officialOn, OFFICIAL_CREDIT } from './config.js';
 const CREDITS = [
   { what: t('credits.map_data.what'), name: t('credits.map_data.name'), url: 'https://www.openstreetmap.org/copyright', note: 'ODbL' },
   { what: t('credits.tiles.what'), name: 'OpenFreeMap', url: 'https://openfreemap.org' },
   { what: t('credits.schema.what'), name: 'OpenMapTiles', url: 'https://openmaptiles.org' },
   { what: t('credits.heights.what'), name: 'Mapterhorn', url: 'https://mapterhorn.com' },
+  ...(officialOn ? [{ what: t('credits.buildings.what'), name: OFFICIAL_CREDIT, url: 'https://basemap.de' }] : []),
   { what: t('credits.search.what'), name: 'Photon (komoot)', url: 'https://photon.komoot.io' },
   { what: t('credits.routing.what'), name: t('credits.routing.name'), url: 'https://valhalla.github.io/valhalla/' },
-  { what: t('credits.places.what'), name: 'Overpass API', url: 'https://overpass-api.de' },
+  { what: t('credits.places.what'), list: [['private.coffee', 'https://overpass.private.coffee', ''], ['dresel.systems', 'https://ovp.dresel.systems', ''], ['VK Maps', 'https://maps.mail.ru/osm/tools/overpass/', ''], ['FOSSGIS', 'https://overpass-api.de', '']], note: 'Overpass API' },
   { what: t('credits.trails.what'), name: 'Waymarked Trails', url: 'https://waymarkedtrails.org', note: t('credits.trails.note') },
-  { what: t('credits.satellite.what'), name: t('credits.satellite.name'), url: 'https://s2maps.eu', note: t('credits.satellite.note') },
+  { what: t('credits.satellite.what'), list: [['Mapterhorn', 'https://mapterhorn.com/attribution', 'Copernicus Sentinel, SWISSIMAGE © swisstopo'], [t('credits.satellite.name'), 'https://cloudless.eox.at', t('credits.satellite.note')]] },
   { what: t('credits.geology_de.what'), name: t('credits.geology_de.name'), url: 'https://www.bgr.bund.de', note: t('credits.geology_de.note') },
   { what: t('credits.geology_world.what'), name: 'Macrostrat', url: 'https://macrostrat.org', note: t('credits.geology_world.note') },
   { what: t('credits.images.what'), list: [['Wikipedia', 'https://www.wikipedia.org', 'CC BY-SA'], ['Wikimedia Commons', 'https://commons.wikimedia.org', '']], note: t('credits.images.note') },
   { what: t('credits.transit.what'), name: t('credits.transit.name'), url: 'https://www.nvbw.de/open-data', note: t('credits.transit.note') },
   { what: t('credits.motis.what'), name: t('credits.motis.name'), url: 'https://transitous.org/sources/', note: t('credits.motis.note') },
-  { what: t('credits.aerial.what'), name: t('credits.aerial.name'), url: 'https://www.adv-online.de', note: t('credits.aerial.note') },
+  { what: t('credits.aerial.what'), list: [
+    [t('credits.aerial.name'), 'https://www.adv-online.de', t('credits.aerial.note')], ['basemap.at', 'https://basemap.at', 'CC BY 4.0'], ['IGN/NGI', 'https://www.ngi.be', 'CC BY 4.0'],
+    ['ČÚZK', 'https://geoportal.cuzk.gov.cz', 'CC BY 4.0'], ['PNOA, scne.es', 'https://pnoa.ign.es', 'CC BY 4.0'], ['IGN, BD ORTHO', 'https://geoservices.ign.fr/bdortho', 'Licence Ouverte 2.0'],
+    ['ACT Luxembourg', 'https://act.public.lu', 'CC0'], ['Beeldmateriaal.nl', 'https://www.beeldmateriaal.nl', 'CC BY 4.0'], ['GUGiK', 'https://www.geoportal.gov.pl', ''],
+    ['Direção-Geral do Território', 'https://www.dgterritorio.gov.pt', 'CC BY 4.0'], ['USDA, USGS The National Map', 'https://www.usgs.gov/programs/national-geospatial-program/national-map', 'Public Domain'],
+    ['Ontario GeoHub', 'https://geohub.lio.gov.on.ca', 'Open Government Licence – Ontario'], ['Données Québec', 'https://www.donneesquebec.ca', 'CC BY 4.0'], ['GeoNB', 'https://geonb.snb.ca', 'Open Government Licence – New Brunswick'],
+    ['SGIC Saskatchewan', 'https://www.flysask.ca', 'Not for resale'], ['Spatial Services NSW', 'https://www.spatial.nsw.gov.au', 'CC BY 4.0'], ['State of Queensland', 'https://www.data.qld.gov.au', 'CC BY 4.0'],
+    ['the LIST, State of Tasmania', 'https://www.thelist.tas.gov.au', 'CC BY 3.0 AU'], ['CD:NGI South Africa', 'https://ngigeoportal.dlrrd.gov.za', '']] },
   { what: t('credits.traffic.what'), name: t('credits.traffic.name'), url: 'https://verkehr.autobahn.de' },
   { what: t('credits.ocpdb.what'), name: 'OCPDB, MobiData BW', url: 'https://mobidata-bw.de', note: t('credits.ocpdb.note') },
   { what: t('credits.ocm.what'), name: 'Open Charge Map', url: 'https://openchargemap.org' },

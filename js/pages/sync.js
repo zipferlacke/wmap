@@ -34,6 +34,7 @@ const root = document.querySelector('.sync');
 const WHEN = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', ...clockFormat() });
 const when = (ms) => (ms ? WHEN.format(ms) : t('sync.never'));
 let connecting = false;
+let choosing = false;       // Ordnerdialog offen
 let importing = false;
 let progress = null;        // Health Connect: { i, n }
 const nativeHere = !!window.__TAURI__?.core;
@@ -128,13 +129,15 @@ async function folderHtml() {
   const p = folder.progress;
   return `<section>
     <h3><span class="msr">${i.cloud ? 'cloud' : 'folder_open'}</span> ${i.cloud ? t('sync.where.cloud.title') : t('sync.folder.title')}</h3>
-    ${status(i.cloud ? 'cloud_done' : 'folder_open', t('sync.folder.connected', { name: esc(i.name) }))}
+    ${status(i.cloud ? 'cloud_done' : 'folder_open', `${t('sync.folder.connected', { name: esc(i.name) })}${i.place ? `<small class="sync-place">${esc(i.place)}</small>`
+    : !i.cloud && !i.native ? `<small class="sync-place">${t('sync.folder.place.browser')}</small>` : ''}`)}
     ${busy ? `<div class="folder-progress">${status('sync', progressText(p), 'busy')}${progressBar(p)}</div>`
       : again ? status('folder_managed', t('sync.folder.permission'), 'warn')
         : i.pending ? status('sync_problem', t('sync.folder.pending'), 'warn')
           : status('schedule', i.last ? t('sync.last_with', { when: when(i.last), result: esc(syncSummary(i.result)) }) : t('sync.last', { when: when(i.last) }))}
     ${busy ? `<p class="settings-hint">${t('sync.folder.busy_hint')}</p>` : ''}
     ${i.error && !busy ? status('error', t('sync.folder.error_at', { when: when(i.error.at), error: esc(i.error.message) }), 'error') : ''}
+    ${i.skipped.length && !busy ? status('sync_problem', t('sync.folder.skipped', { n: i.skipped.length, files: esc(i.skipped.slice(0, 3).map((x) => x.split('/').pop()).join(', ')), more: i.skipped.length > 3 ? ' …' : '' }), 'warn') : ''}
     ${i.inbox.length && !busy ? `<div class="folder-inbox">${status('drive_folder_upload', t('sync.folder.inbox.state', { n: i.inbox.length, files: esc(i.inbox.slice(0, 3).map((x) => x.file).join(', ')), more: i.inbox.length > 3 ? ' …' : '' }), 'warn')}
       <div class="sync-actions"><button type="button" class="button primary" data-act="inbox"><span class="msr">checklist</span> ${t('sync.folder.inbox.view')}</button></div></div>` : ''}
     ${brokenHtml(i)}
@@ -282,13 +285,15 @@ root.addEventListener('click', async (e) => {
     const now = act === 'login' || (act === 'change' && where === 'cloud') ? (await folder.info()).cloud : null;
     const cloud = where === 'cloud' ? await connectCloud(now) : null;
     if (where === 'cloud' && !cloud) return;
-    connecting = true; render();
+    // Solange der Ordnerdialog offen ist, steht hier noch der alte Stand – erst danach wird gearbeitet
+    if (choosing) return;
+    choosing = true;
     try {
-      const r = await folder.connect({ onMissing: askMissing, cloud });
+      const r = await folder.connect({ onMissing: askMissing, onPicked: () => { connecting = true; render(); }, cloud });
       if (r?.needsPermission) toast(t('sync.toast.no_permission'));
       else if (r) toast(t('sync.toast.connected', { result: syncSummary(r) }));
     } catch (err) { if (err.name !== 'AbortError') toast(t('sync.toast.connect_failed', { error: err.message })); }
-    connecting = false; render();
+    choosing = false; connecting = false; render();
   }
   if (act === 'inbox') { offerInbox((await folder.info()).inbox, true); return; }
   if (act === 'others') { offerOthers((await folder.info()).others, true); return; }

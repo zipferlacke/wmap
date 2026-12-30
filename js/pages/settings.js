@@ -49,6 +49,7 @@ const render = () => {
           ${[['system', t('settings.look.theme.options.system')], ['light', t('settings.look.theme.options.light')], ['dark', t('settings.look.theme.options.dark')]].map(([v, l]) => `<option value="${v}" ${theme.get() === v ? 'selected' : ''}>${l}</option>`).join('')}
         </select>
       </label>
+      <a class="settings-select settings-look" href="./plugins.html?f=theme"><span><strong>${t('settings.look.style.title')}</strong><small>${t('settings.look.style.hint')}</small></span><span class="msr">chevron_right</span></a>
       ${langs.length > 1 ? `<label class="settings-select">
         <span><strong>${t('settings.look.language.title')}</strong></span>
         <select name="language">

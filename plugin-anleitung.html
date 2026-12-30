@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title data-i18n="plugin_howto.page_title">Plugins bauen – WMap</title>
+    <title data-i18n="plugin_howto.page_title">Erweiterungen bauen – WMap</title>
     <!-- Vorschau beim Teilen (WhatsApp, Signal, Telegram …): kleines Logo statt großem Bild -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="WMap">
     <meta property="og:locale" content="de_DE">
-    <meta property="og:title" content="Plugins schreiben – WMap">
+    <meta property="og:title" content="Erweiterungen bauen – WMap">
     <meta property="og:description" content="Anleitung: eigene Kartenebenen und Erweiterungen für WMap.">
     <meta property="og:image" content="https://app.wuefl.de/wmap/appdata/preview.png">
     <meta property="og:image:width" content="256">
     <meta property="og:image:height" content="256">
     <meta property="og:image:alt" content="WMap-Logo">
     <meta name="twitter:card" content="summary">
-    <meta name="description" content="So baust du ein Plugin für WMap: Kartenebenen aus GeoJSON, Kartenkacheln und Erweiterungen in einem Ordner.">
+    <meta name="description" content="So baust du eine Erweiterung für WMap: Kartenebenen aus GeoJSON, Kartenkacheln und Funktionen in einem Ordner.">
     <link rel="manifest" href="./appdata/manifest.json">
     <link rel="icon" href="./appdata/logo.svg" type="image/svg+xml">
     <meta name="theme-color" content="#1a73e8">
@@ -27,25 +27,23 @@
 
 <!--
   Anleitung zu den Plugin-Ordnern (js/data/plugin-folders.js), verlinkt von
-  der Plugin-Seite. Reiner Text – was hier steht, muss zu plugin-folders.js
+  der Seite „Erweiterungen“. Reiner Text – was hier steht, muss zu plugin-folders.js
   passen (wmap-plugin.json, Felder, lose Dateien).
 -->
 <body class="dash-page settings-page">
     <header class="dash-head">
-        <h1 data-i18n="plugin_howto.title">Plugins bauen</h1>
+        <h1 data-i18n="plugin_howto.title">Erweiterungen bauen</h1>
     </header>
 
     <main class="dash settings howto">
         <section>
             <h3 data-i18n="plugin_howto.intro.title">Worum es geht</h3>
-            <p data-i18n-html="plugin_howto.intro.text">Ein Plugin-Ordner ist ein ganz normaler Ordner auf deinem Gerät – oder in Nextcloud, Drive, Syncthing … WMap liest daraus
-               <strong>Kartenebenen</strong> und <strong>Erweiterungen</strong>. Du kannst mehrere Ordner hinzufügen; WMap merkt sie sich,
-               und „Neu einlesen“ holt geänderte Dateien.</p>
+            <p data-i18n-html="plugin_howto.intro.text">Ein Erweiterungsordner ist ein ganz normaler Ordner auf deinem Gerät – oder in Nextcloud, Drive, Syncthing … WMap liest daraus <strong>Kartenebenen</strong> und <strong>Funktionen</strong>. Du kannst mehrere Ordner hinzufügen; WMap merkt sie sich, und „Neu einlesen“ holt geänderte Dateien.</p>
             <ul>
                 <li data-i18n-html="plugin_howto.intro.layer"><strong>Nur eine Ebene:</strong> GeoJSON-Datei in den Ordner legen – fertig.</li>
                 <li data-i18n-html="plugin_howto.intro.named"><strong>Ebene mit Namen, Beschreibung, Farbe:</strong> ein Unterordner mit einer <code>wmap-plugin.json</code>.</li>
                 <li data-i18n-html="plugin_howto.intro.tiles"><strong>Kartenkacheln</strong> (z. B. eine geologische Karte, WMS): auch über <code>wmap-plugin.json</code>.</li>
-                <li data-i18n-html="plugin_howto.intro.extension"><strong>Richtiges Plugin mit Programmcode</strong> (Erweiterung): eine JavaScript-Datei, die auf der Karte etwas tut.</li>
+                <li data-i18n-html="plugin_howto.intro.extension"><strong>Richtige Erweiterung mit Programmcode</strong> (Funktion): eine JavaScript-Datei, die auf der Karte etwas tut.</li>
             </ul>
         </section>
 
@@ -54,16 +52,15 @@
             <ul>
                 <li data-i18n-html="plugin_howto.where.app"><strong>WMap-App</strong> (Android, Windows, macOS, Linux): Ordner wählen, WMap merkt ihn.</li>
                 <li data-i18n-html="plugin_howto.where.chrome"><strong>Chrome und Edge</strong> (auch als installierte Web-App): ebenso – nach einem Neustart fragt der Browser einmal, ob WMap wieder lesen darf.</li>
-                <li data-i18n-html="plugin_howto.where.firefox"><strong>Firefox und Safari:</strong> nur <em>einmal einlesen</em>. Diese Browser bieten die Schnittstelle zum dauerhaften
-                    Ordnerzugriff (File System Access) nicht an – Mozilla hält sie für zu riskant, weil eine Webseite damit in echte Ordner
-                    schreiben könnte. Zum Aktualisieren denselben Ordner einfach noch einmal wählen.</li>
+                <li data-i18n-html="plugin_howto.where.cloud"><strong>Cloud-Ordner</strong> (überall, auch Firefox, Safari und am Handy): „Ordner aus der Cloud“, mit Anmeldung oder über den Link zu einem geteilten Nextcloud-Ordner. So haben alle in einer Gruppe dieselben Erweiterungen, ohne sie zu veröffentlichen.</li>
+                <li data-i18n-html="plugin_howto.where.firefox"><strong>Firefox und Safari:</strong> nur <em>einmal einlesen</em>. Diese Browser bieten die Schnittstelle zum dauerhaften Ordnerzugriff (File System Access) nicht an – Mozilla hält sie für zu riskant, weil eine Webseite damit in echte Ordner schreiben könnte. Zum Aktualisieren denselben Ordner einfach noch einmal wählen.</li>
             </ul>
-            <p class="muted" data-i18n-html="plugin_howto.where.add">Hinzufügen: <a href="./plugins.html">Plugins</a> → Hinzufügen → „Plugin-Ordner hinzufügen“.</p>
+            <p class="muted" data-i18n-html="plugin_howto.where.add">Hinzufügen: <a href="./plugins.html">Erweiterungen</a> → Hinzufügen → „Ordner auf dem Gerät“.</p>
         </section>
 
         <section>
             <h3 data-i18n="plugin_howto.layout.title">Aufbau eines Ordners</h3>
-<pre><code data-i18n="plugin_howto.layout.code">Meine Plugins/
+<pre><code data-i18n="plugin_howto.layout.code">Meine Erweiterungen/
 ├── Hochsitze.geojson             → Ebene „Hochsitze“
 ├── Messnetz/
 │   ├── wmap-plugin.json          → Ebene mit Name, Beschreibung, Farbe
@@ -71,12 +68,12 @@
 ├── Geologie/
 │   └── wmap-plugin.json          → Kartenkacheln (tiles)
 └── Wetterwarnung/
-    ├── wmap-plugin.json          → Erweiterung (script)
+    ├── wmap-plugin.json          → Funktion (script)
     └── main.js</code></pre>
             <ul>
                 <li data-i18n-html="plugin_howto.layout.loose_data">Lose <code>.geojson</code>/<code>.json</code>-Dateien werden zu je einer Ebene, benannt nach der Datei.</li>
-                <li data-i18n-html="plugin_howto.layout.loose_js">Lose <code>.js</code>-Dateien werden zu Erweiterungen (siehe unten).</li>
-                <li data-i18n-html="plugin_howto.layout.subfolder">Alles in einem Unterordner mit <code>wmap-plugin.json</code> gehört zu diesem Plugin.</li>
+                <li data-i18n-html="plugin_howto.layout.loose_js">Lose <code>.js</code>-Dateien werden zu Funktionen (siehe unten).</li>
+                <li data-i18n-html="plugin_howto.layout.subfolder">Alles in einem Unterordner mit <code>wmap-plugin.json</code> gehört zu dieser Erweiterung.</li>
                 <li data-i18n="plugin_howto.layout.depth">Unterordner bis 5 Ebenen tief; Dateien und Ordner mit Punkt am Anfang werden übergangen.</li>
             </ul>
         </section>
@@ -94,7 +91,7 @@
 }</code></pre>
             <div class="table-wrap"><table>
                 <tr><th><code>name</code></th><td data-i18n="plugin_howto.geojson.fields.name">Name in WMap (sonst der Ordnername)</td></tr>
-                <tr><th><code>description</code></th><td data-i18n="plugin_howto.geojson.fields.description">Beschreibung auf der Plugin-Seite</td></tr>
+                <tr><th><code>description</code></th><td data-i18n="plugin_howto.geojson.fields.description">Beschreibung auf der Seite „Erweiterungen“</td></tr>
                 <tr><th><code>operator</code>, <code>attribution</code></th><td data-i18n="plugin_howto.geojson.fields.operator">Anbieter und Quellenangabe</td></tr>
                 <tr><th><code>data</code></th><td data-i18n-html="plugin_howto.geojson.fields.data">eine Datei oder eine Liste (<code>["a.geojson", "b.geojson"]</code>); fehlt es, nimmt WMap alle GeoJSON-Dateien im Ordner</td></tr>
                 <tr><th><code>color</code></th><td data-i18n="plugin_howto.geojson.fields.color">Farbe der Punkte, Linien und Flächen</td></tr>
@@ -117,42 +114,61 @@
         </section>
 
         <section>
-            <h3 data-i18n="plugin_howto.extension.title">Erweiterung – ein richtiges Plugin</h3>
+            <h3 data-i18n="plugin_howto.extension.title">Funktion mit Programmcode</h3>
+            <p data-i18n-html="plugin_howto.extension.box">Jede Funktion läuft abgeschottet: Sie kommt an nichts in WMap heran und bekommt nur, was in ihrer <code>wmap-plugin.json</code> steht und der Nutzer erlaubt.</p>
 <pre><code data-i18n="plugin_howto.extension.json.code">{
-  "name": "Wetterwarnung",
-  "description": "Zeigt Unwetterwarnungen als Fläche.",
+  "name": "Pegelstände",
+  "description": "Zeigt Wasserstände an der Weser.",
+  "version": "1.0",
   "type": "extension",
-  "script": "main.js"
+  "script": "main.js",
+  "internet": ["pegel.example.org"]
 }</code></pre>
-<pre><code data-i18n="plugin_howto.extension.script.code">// main.js – ein ES-Modul in einer Datei
-export function activate(wmap) {
-  wmap.onMapReady((map) =&gt; {
-    map.addSource('warnung', { type: 'geojson', data: 'https://example.org/warnungen.geojson' });
-    map.addLayer({ id: 'warnung', type: 'fill', source: 'warnung',
-      paint: { 'fill-color': '#e03131', 'fill-opacity': 0.3 } });
+<pre><code data-i18n="plugin_howto.extension.script.code">// main.js
+export async function activate(wmap) {
+  const r = await fetch('https://pegel.example.org/pegel.geojson');
+  await wmap.addLayer({
+    id: 'pegel', geojson: await r.json(), color: '#1971c2',
+    onClick: ({ properties }) =&gt;
+      wmap.showInfo({ title: properties.name, rows: properties }),
   });
-  wmap.addMenuItem('warning', 'Warnungen', () =&gt; wmap.toast('Warnungen an'));
+  wmap.addMenuItem('water', 'Pegelstände', () =&gt; wmap.toast('OK'));
 }</code></pre>
+            <h4 data-i18n="plugin_howto.extension.rights.title">Was sie darf</h4>
             <div class="table-wrap"><table>
-                <tr><th><code>wmap.map</code></th><td data-i18n="plugin_howto.extension.api.map">die Karte (MapLibre)</td></tr>
-                <tr><th><code>wmap.maplibregl</code></th><td data-i18n="plugin_howto.extension.api.maplibregl">MapLibre selbst (Marker, Popups …)</td></tr>
-                <tr><th><code>wmap.onMapReady(fn)</code></th><td data-i18n="plugin_howto.extension.api.on_map_ready">fn(map), sobald die Karte geladen ist</td></tr>
-                <tr><th><code>wmap.addMenuItem(icon, text, fn)</code></th><td data-i18n="plugin_howto.extension.api.add_menu_item">Eintrag im Menü der Karte (Symbole: Material Symbols)</td></tr>
-                <tr><th><code>wmap.toast(text)</code></th><td data-i18n="plugin_howto.extension.api.toast">kurze Meldung unten</td></tr>
-                <tr><th><code>wmap.storage.get(k)</code> / <code>.set(k, v)</code></th><td data-i18n="plugin_howto.extension.api.storage">kleiner Speicher nur für diese Erweiterung</td></tr>
-                <tr><th><code>wmap.version</code></th><td data-i18n="plugin_howto.extension.api.version">WMap-Version</td></tr>
+                <tr><th><code>"internet": ["pegel.example.org"]</code></th><td data-i18n-html="plugin_howto.extension.rights.internet">nur diese Adressen, über https, höchstens 10; gilt auch für Kacheln und Bilder</td></tr>
+                <tr><th><code>"touren": true</code></th><td data-i18n-html="plugin_howto.extension.rights.tours">liest Touren, benennt sie um und blendet sie aus; Löschen bestätigt der Nutzer jedes Mal</td></tr>
+                <tr><th><code>"touren" + "internet"</code></th><td data-i18n-html="plugin_howto.extension.rights.both">beides zusammen lehnt WMap ab, damit keine Tour das Gerät verlässt</td></tr>
+                <tr><th>–</th><td data-i18n-html="plugin_howto.extension.rights.nothing">ohne Angabe: kein Internet, keine Touren</td></tr>
+                <tr><th><code>"reiter": { "name": "Jahre", "symbol": "timeline", "ersetzt": "aufgezeichnet" }</code></th><td data-i18n-html="plugin_howto.extension.rights.tab">eigener Reiter in „Meine Touren“; <code>ersetzt</code> ist freiwillig: <code>geplant</code>, <code>aufgezeichnet</code>, <code>bahn</code> oder <code>orte</code></td></tr>
+                <tr><th><code>"leiste": { "reihenfolge": ["orte", "geplant"], "ausblenden": ["bahn"], "namen": { "orte": "Merkliste" } }</code></th><td data-i18n-html="plugin_howto.extension.rights.bar">Reiter umordnen, umbenennen (<code>namen</code>) und ausblenden</td></tr>
+            </table></div>
+            <h4 data-i18n="plugin_howto.extension.api.title">Was es gibt</h4>
+            <div class="table-wrap"><table>
+                <tr><th><code>export function activate(wmap)</code></th><td data-i18n-html="plugin_howto.extension.api.activate">läuft beim Öffnen der Karte</td></tr>
+                <tr><th><code>export function tab(wmap, main)</code></th><td data-i18n-html="plugin_howto.extension.api.tab">füllt den eigenen Reiter; <code>main</code> ist ein leeres Element</td></tr>
+                <tr><th><code>wmap.addLayer({ id, … }), .removeLayer(id)</code></th><td data-i18n-html="plugin_howto.extension.api.layer"><code>geojson</code> mit <code>color</code> oder mit <code>type</code>, <code>paint</code>, <code>layout</code> wie in MapLibre; oder <code>tiles</code>; dazu <code>onClick</code></td></tr>
+                <tr><th><code>wmap.getView(), .onMove(fn), .flyTo({ center, zoom })</code></th><td data-i18n-html="plugin_howto.extension.api.view">Kartenausschnitt lesen und bewegen; bewegen nur ohne Touren</td></tr>
+                <tr><th><code>wmap.addMenuItem(icon, text, fn)</code></th><td data-i18n-html="plugin_howto.extension.api.menu">Eintrag im Menü der Karte (Symbole: Material Symbols)</td></tr>
+                <tr><th><code>wmap.toast(text), .showInfo({ … })</code></th><td data-i18n-html="plugin_howto.extension.api.info">kurze Meldung unten; Dialog mit <code>title</code>, <code>text</code> und Tabelle <code>rows</code></td></tr>
+                <tr><th><code>wmap.getPosition()</code></th><td data-i18n-html="plugin_howto.extension.api.position">Standort; WMap fragt den Nutzer vorher</td></tr>
+                <tr><th><code>wmap.storage.get(k), .set(k, v)</code></th><td data-i18n-html="plugin_howto.extension.api.storage">kleiner Speicher nur für diese Funktion, bis 10 MB</td></tr>
+                <tr><th><code>wmap.getTours(), .getPlannedTours(), .getTour(id)</code></th><td data-i18n-html="plugin_howto.extension.api.tours">aufgezeichnete bzw. geplante Touren; <code>getTour(id)</code> mit allen Punkten</td></tr>
+                <tr><th><code>wmap.renameTour(id, name), .hideTour(id), .deleteTour(id)</code></th><td data-i18n-html="plugin_howto.extension.api.edit">ändern; <code>deleteTour</code> fragt den Nutzer</td></tr>
+                <tr><th><code>wmap.openTour(id), .onToursChanged(fn)</code></th><td data-i18n-html="plugin_howto.extension.api.open">Tour in WMap öffnen; Bescheid, wenn sich Touren ändern</td></tr>
             </table></div>
             <ul>
-                <li data-i18n-html="plugin_howto.extension.one_file">Eine Datei, ohne <code>import</code> anderer eigener Dateien (Bibliotheken per <code>https://</code>-Adresse gehen).</li>
-                <li data-i18n-html="plugin_howto.extension.activate">Erweiterungen laufen erst, wenn du sie auf der Plugin-Seite <strong>aktivierst</strong> – sie dürfen in WMap alles, auch deinen Standort sehen.</li>
-                <li data-i18n="plugin_howto.extension.reload">Nach dem Ändern: „Neu einlesen“, dann die Karte neu öffnen.</li>
+                <li data-i18n-html="plugin_howto.extension.one_file">Alles in einer Datei, ohne <code>import</code>. Bibliotheken baust du mit ein.</li>
+                <li data-i18n-html="plugin_howto.extension.activate">Sie läuft erst, wenn du sie unter „Erweiterungen“ <strong>aktivierst</strong>.</li>
+                <li data-i18n-html="plugin_howto.extension.reload">Nach dem Ändern: „Neu einlesen“, dann die Karte neu öffnen.</li>
             </ul>
         </section>
 
         <section>
             <h3 data-i18n="plugin_howto.share.title">Teilen</h3>
-            <p data-i18n="plugin_howto.share.text">Plugin-Ordner bleiben auf deinem Gerät. Anderen gibst du ein Plugin, indem du den Ordner teilst – oder es auf der Plugin-Seite
-               über „Plugin anbieten“ in den Katalog stellst (privat oder öffentlich, mit WMap-Konto).</p>
+            <p data-i18n="plugin_howto.share.text">Erweiterungsordner bleiben auf deinem Gerät. Anderen gibst du eine Erweiterung, indem du den Ordner teilst – oder sie auf der Seite „Erweiterungen“ über „Erweiterung anbieten“ in den Katalog stellst (privat oder öffentlich, mit WMap-Konto).</p>
+            <p data-i18n-html="plugin_howto.share.github"><strong>GitHub:</strong> <code>wmap-plugin.json</code> und <code>main.js</code> in ein öffentliches Projekt legen und die Adresse weitergeben. Hinzufügen geht unter Erweiterungen mit „Funktion per Adresse“.</p>
+            <p data-i18n="plugin_howto.share.update">WMap sieht einmal am Tag nach einer neuen Fassung. Will sie mehr dürfen als die alte, fragt WMap den Nutzer.</p>
         </section>
     </main>
 

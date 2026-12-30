@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-i18n="geteilt.page_title">Geteilt – WMap</title>
+    <meta name="description" content="Was du mit WMap geteilt hast: Karten, Touren und Aufzeichnungen.">
+    <!-- Vorschau beim Teilen (WhatsApp, Signal, Telegram …): kleines Logo statt großem Bild -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WMap">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="Geteilt – WMap">
+    <meta property="og:description" content="Was du mit WMap geteilt hast: Karten, Touren und Aufzeichnungen.">
+    <meta property="og:image" content="https://app.wuefl.de/wmap/appdata/preview.png">
+    <meta property="og:image:width" content="256">
+    <meta property="og:image:height" content="256">
+    <meta property="og:image:alt" content="WMap-Logo">
+    <meta name="twitter:card" content="summary">
+    <link rel="manifest" href="./appdata/manifest.json">
+    <link rel="icon" href="./appdata/logo.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#1a73e8">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/tours.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/plugins.css">
+</head>
+
+<!--
+  Alles, was von hier geteilt ist: Karten, Touren, Aufzeichnungen – mit Ablauf, Aufrufen und Platz (js/pages/geteilt.js).
+-->
+<body class="dash-page geteilt-page">
+    <header class="dash-head">
+        <a class="button" data-back data-shape="round no-background" href="./dashboard.html" title="Zurück" data-i18n-title="common.back"><span class="msr">arrow_back</span></a>
+        <h1 data-i18n="geteilt.title">Von mir geteilt</h1>
+    </header>
+    <main class="dash">
+        <div class="geteilt-sum"></div>
+        <div class="geteilt-list" aria-live="polite"></div>
+        <p class="muted geteilt-note" data-i18n="geteilt.note">Links, in denen alles selbst steckt, stehen hier nicht: Sie belegen bei WMap keinen Platz und lassen sich nicht zurückholen. Namen und Adressen kennt nur dieses Gerät. Was du von einem anderen Gerät geteilt hast, steht dort.</p>
+    </main>
+
+    <!-- Zurück-Taste: zuerst geladen (js/core/back.js) -->
+    <script src="./js/core/updater.js"></script>
+    <script type="module" src="./js/core/back.js"></script>
+    <!-- Abgleich im Service Worker: Bote und Meldungen (js/core/sw-link.js) -->
+    <script type="module" src="./js/core/sw-link.js"></script>
+    <script type="module" src="./js/pages/geteilt.js"></script>
+</body>
+
+</html>

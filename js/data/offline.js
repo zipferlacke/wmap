@@ -117,7 +117,8 @@ export function tilesAlong(coords, zooms, buffer = () => 0) {
 /** Rand um die Route: nah dran schmal, weiter draußen breiter. */
 const BUFFER = (z) => (z >= 14 ? 350 : z >= 12 ? 1500 : 4000);
 const ZOOMS = [6, 7, 8, 9, 10, 11, 12, 13, 14];
-const MAX_TILES = 2500;
+/** So viele Adressen gehen auf einmal an den Service Worker: Ein Ereignis darf nicht beliebig lange laufen */
+const BATCH = 1000;
 
 export function styleAssets(map) {
   const style = map.getStyle();
@@ -152,24 +153,28 @@ export async function saveRouteOffline(map, route, { onProgress } = {}) {
   const { template, urls } = styleAssets(map);
   if (!template) throw new Error(t('offline.error.source_not_loaded'));
 
-  let tiles = tilesAlong(route.coords, ZOOMS, BUFFER);
-  // Sehr lange Strecken: den Rand ganz nah dran weglassen
-  if (tiles.length > MAX_TILES) tiles = tilesAlong(route.coords, ZOOMS, (z) => (z >= 13 ? 0 : BUFFER(z)));
-  tiles = tiles.slice(0, MAX_TILES);
+  const tiles = tilesAlong(route.coords, ZOOMS, BUFFER);
   const all = [...urls, ...tiles.map(([z, x, y]) => template.replace('{z}', z).replace('{x}', x).replace('{y}', y))];
 
   // Der Browser soll den Cache nicht bei Platzmangel still wegräumen
   navigator.storage?.persist?.().catch(() => {});
 
   if (!reg?.active) return prefetchHere(all, tiles.length, onProgress);
-  return new Promise((resolve) => {
-    const ch = new MessageChannel();
-    ch.port1.onmessage = ({ data }) => {
-      onProgress?.(data.done, data.total);
-      if (data.finished) resolve({ tiles: tiles.length, loaded: data.loaded, failed: data.failed });
-    };
-    reg.active.postMessage({ type: 'prefetch', urls: all }, [ch.port2]);
-  });
+  const cache = `${NAV_CACHE}${Date.now()}`;
+  let loaded = 0, failed = 0;
+  for (let i = 0; i < all.length; i += BATCH) {
+    const r = await new Promise((resolve) => {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = ({ data }) => {
+        onProgress?.(i + data.done, all.length);
+        if (data.finished) resolve(data);
+      };
+      reg.active.postMessage({ type: 'prefetch', urls: all.slice(i, i + BATCH), cache, left: all.length - i }, [ch.port2]);
+    });
+    loaded += r.loaded;
+    failed += r.failed;
+  }
+  return { tiles: tiles.length, loaded, failed };
 }
 
 /** Selbst laden – landet im HTTP-Cache des Browsers bzw. WebViews (6 zugleich) */

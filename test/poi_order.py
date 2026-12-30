@@ -27,7 +27,7 @@ def check(name, cond, info=''):
 PRELOAD = """() => {
   const own = window.fetch;
   window.fetch = (url, opts) => {
-    if (!String(url).includes('/interpreter')) return own(url, opts);
+    if (!/\/interpreter|overpass\.php/.test(String(url))) return own(url, opts);
     const q = decodeURIComponent(String(opts?.body ?? url));
     const elements = q.includes('[access]') ? (window.__access ?? []) : [];
     window.__asked = (window.__asked ?? 0) + (q.includes('[access]') ? 1 : 0);

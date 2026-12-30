@@ -70,11 +70,10 @@
       "dashboard": "Översikt",
       "tours": "Turer",
       "discover": "Upptäck",
-      "plugins": "Plugins",
+      "plugins": "Tillägg",
       "main": "Huvudnavigering",
       "my_tours": "Mina turer",
       "plan_tour": "Planera tur",
-      "fly": "Flyg",
       "menu": "Meny"
     },
     "weekdays": {
@@ -117,7 +116,8 @@
         "nov": "november",
         "dec": "december"
       }
-    }
+    },
+    "show_more": "Visa fler ({n})"
   },
   "settings": {
     "look": {
@@ -149,7 +149,11 @@
         }
       },
       "geo": "Öppna kartlänkar (geo:) med WMap",
-      "permissions": "Behörigheter – plats, Health Connect"
+      "permissions": "Behörigheter – plats, Health Connect",
+      "style": {
+        "title": "Tema",
+        "hint": "Appens färger, hörn och typsnitt"
+      }
     },
     "way": {
       "title": "På väg",
@@ -196,8 +200,8 @@
     },
     "account": {
       "title": "Konto",
-      "intro": "WMap använder ditt OpenStreetMap-konto – för att lägga till och förbättra platser, dela och betygsätta turer och för egna plugins. WMap har inget eget lösenord; allt annat går utan konto.",
-      "delete": "Ta bort konto – med turer, plugins och betyg",
+      "intro": "WMap använder ditt OpenStreetMap-konto – för att lägga till och förbättra platser, dela och betygsätta turer och för egna tillägg. WMap har inget eget lösenord; allt annat går utan konto.",
+      "delete": "Ta bort konto – med turer, tillägg och betyg",
       "none": "Inget konto än? Det skapar du när du loggar in på openstreetmap.org.",
       "login_missing": "Inloggningen hos OpenStreetMap saknas",
       "signed_in": "Inloggad som {name}",
@@ -328,7 +332,7 @@
         "text": "Vandrings- och cykelleder, turer från andra"
       },
       "plugins": {
-        "title": "Plugins",
+        "title": "Tillägg",
         "text": "Flygbilder, geologi, egna data, tillägg",
         "active": "{n} aktiva"
       },
@@ -422,13 +426,13 @@
     "title": "Ta bort konto",
     "what": {
       "title": "Vad är ett WMap-konto?",
-      "text": "WMap fungerar utan konto. Du behöver bara ett konto för att dela turer eller plugins och för att betygsätta turer. Du loggar in med ditt OpenStreetMap-konto; WMap sparar bara ditt OSM-namn och ditt OSM-användarnummer – inget lösenord och ingen e-postadress."
+      "text": "WMap fungerar utan konto. Du behöver bara ett konto för att dela turer eller tillägg och för att betygsätta turer. Du loggar in med ditt OpenStreetMap-konto; WMap sparar bara ditt OSM-namn och ditt OSM-användarnummer – inget lösenord och ingen e-postadress."
     },
     "deleted": {
       "title": "Vad som tas bort",
       "name": "ditt namn och ditt OSM-användarnummer på WMap-servern",
       "tours": "alla turer du har sparat – privata och publicerade – inklusive andras betyg på dem",
-      "plugins": "alla plugins du har skapat – privata och publicerade, med uppladdade data",
+      "plugins": "alla tillägg du har skapat – privata och publicerade, med uppladdade data",
       "ratings": "dina betyg och kommentarer på andras turer",
       "logins": "alla inloggningar på alla enheter",
       "final": "Borttagningen sker direkt och är slutgiltig; inget av detta finns kvar på servern.",
@@ -443,7 +447,7 @@
     },
     "no_login": {
       "title": "Går det inte att logga in?",
-      "text": "Om du inte längre kan logga in, skriv till <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a> med ditt OpenStreetMap-namn och – om möjligt – namnet på en av dina turer eller plugins. Vi tar då bort kontot för hand, senast inom 30 dagar, och bekräftar det för dig."
+      "text": "Om du inte längre kan logga in, skriv till <a href=\"mailto:contact@wuefl.de?subject=WMap-Konto%20l%C3%B6schen\">contact@wuefl.de</a> med ditt OpenStreetMap-namn och – om möjligt – namnet på en av dina turer eller tillägg. Vi tar då bort kontot för hand, senast inom 30 dagar, och bekräftar det för dig."
     },
     "summary": {
       "published": " ({n} publicerade)",
@@ -452,8 +456,8 @@
         "other": "{n} turer"
       },
       "plugins": {
-        "one": "{n} plugin",
-        "other": "{n} plugins"
+        "one": "{n} tillägg",
+        "other": "{n} tillägg"
       },
       "ratings": {
         "one": "{n} betyg",
@@ -464,7 +468,7 @@
       "logged_out": "Du är inte inloggad här. Logga in med det OpenStreetMap-konto som ditt WMap-konto hör till – sedan kan du ta bort det.",
       "signed_in": "Inloggad som <strong>{name}</strong>.",
       "contains": "Till det hör {list}.",
-      "empty": "Till det här kontot hör inga turer, plugins eller betyg.",
+      "empty": "Till det här kontot hör inga turer, tillägg eller betyg.",
       "expired": "{error} – logga in igen.",
       "deleted_with": "Kontot <strong>{name}</strong> är borttaget – med {list}.",
       "deleted": "Kontot <strong>{name}</strong> är borttaget.",
@@ -473,7 +477,7 @@
     "login_reason": "För att ta bort",
     "confirm": {
       "title": "Verkligen ta bort kontot?",
-      "text": "Ditt WMap-konto och alla dina turer, plugins och betyg tas bort direkt och för gott. Det går inte att ångra. Ditt OpenStreetMap-konto förblir som det är.",
+      "text": "Ditt WMap-konto och alla dina turer, tillägg och betyg tas bort direkt och för gott. Det går inte att ångra. Ditt OpenStreetMap-konto förblir som det är.",
       "button": "Ta bort för gott"
     },
     "error": {
@@ -491,10 +495,8 @@
       "loaded": "”{name}” laddades – {count} objekt",
       "link": {
         "title": "GeoJSON från en länk",
-        "text": "Servern måste tillåta hämtning från webbläsaren (CORS). Data hämtas en gång och sparas.",
-        "load": "Ladda",
-        "status": "Servern svarar med {status}",
-        "cors": "Kunde inte hämtas – kanske tillåter servern inte hämtning från webbläsaren (CORS)"
+        "text": "Delningslänkar från GitHub, Google Drive, Dropbox eller Nextcloud fungerar också. Data hämtas en gång och sparas.",
+        "load": "Ladda"
       },
       "default_name": "Lager"
     },
@@ -503,7 +505,7 @@
       "empty": "Inga lager ännu. Ladda en GeoJSON-fil – t.ex. exporterad från QGIS.",
       "source": {
         "url": "från {host}",
-        "plugin": "Plugin från {operator}",
+        "plugin": "Tillägg från {operator}",
         "file": "från fil"
       },
       "color": "Färg",
@@ -518,16 +520,16 @@
         "single": "– en färg –"
       },
       "on_main": "Även på huvudkartan",
-      "as_plugin": "Som plugin"
+      "as_plugin": "Som tillägg"
     },
     "delete": {
       "title": "Ta bort ”{name}”?",
       "text": "Lagret försvinner från den här enheten."
     },
     "plugin": {
-      "too_big": "För stort för ett plugin (max 2 MB) – erbjud det som länk i stället",
-      "login_reason": "För att ladda upp som plugin",
-      "title": "Spara som plugin",
+      "too_big": "För stort för ett tillägg (max 2 MB) – erbjud det som länk i stället",
+      "login_reason": "För att ladda upp som tillägg",
+      "title": "Spara som tillägg",
       "name": "Namn",
       "description": {
         "title": "Beskrivning",
@@ -537,7 +539,7 @@
       "data_date": "Datans datum",
       "publish": "Erbjud offentligt – annars bara för dig",
       "upload": "Ladda upp",
-      "published": "Publicerat som plugin",
+      "published": "Publicerat som tillägg",
       "private": "Uppladdat – bara för dig (även på andra enheter)"
     },
     "info": {
@@ -822,7 +824,6 @@
         "rect": "Dra i rektangelns hörn för att justera den.",
         "free": "Tryck på kartan för att sätta punkter – ett tryck nära en kant sätter in punkten där. Punkter går att dra; tryck markerar, dubbeltryck raderar."
       },
-      "too_big": "För stort – välj ett mindre område eller ”Översikt”.",
       "calculating": "{count} rutor – beräknar storlek …",
       "estimate": "<strong>ca {size}</strong> · {tiles} rutor",
       "tight": "Bara {size} är ledigt – det räcker nog inte.",
@@ -869,7 +870,6 @@
       },
       "error": {
         "browser": "Offlinekartor fungerar inte i den här webbläsaren",
-        "too_big": "Området är för stort",
         "map_not_loaded": "Kartan är inte laddad ännu",
         "storage_full": "Lagringsutrymmet är fullt – välj ett mindre område eller bara översikt"
       }
@@ -879,31 +879,27 @@
     }
   },
   "plugins": {
-    "page_title": "Plugin – WMap",
-    "title": "Plugin",
-    "search": "Sök bland plugin",
+    "page_title": "Tillägg – WMap",
+    "title": "Tillägg",
+    "search": "Sök bland tillägg",
     "add": {
       "title": "Lägg till",
-      "file": "GeoJSON-fil",
-      "folder": "Lägg till pluginmapp",
-      "folder_once": "Läs in mapp",
-      "source": "Adress (även med lösenord)",
-      "script": "Tillägg via adress",
-      "offer": "Erbjud plugin",
-      "howto": "Så bygger du ett plugin – uppbyggnaden av en pluginmapp",
-      "hint": "Egna lager stannar bara på den här enheten. ”Erbjud plugin” lägger ett lager eller tillägg i katalogen – privat (bara för dig, på alla enheter) eller offentligt; det kräver ett WMap-konto."
+      "offer": "Erbjud tillägg",
+      "howto": "Så bygger du ett tillägg"
     },
     "filter": {
       "all": "Alla",
       "layer": "Kartlager",
-      "extension": "Tillägg",
+      "extension": "Funktioner",
       "own": "Egna",
-      "active": "Aktiva"
+      "active": "Aktiva",
+      "theme": "Teman"
     },
     "kind": {
       "layer": "Kartlager",
-      "extension": "Tillägg",
-      "own": "Eget lager"
+      "extension": "Funktion",
+      "own": "Eget lager",
+      "theme": "Tema"
     },
     "type": {
       "geojson": "Data (GeoJSON)",
@@ -926,13 +922,19 @@
         "name": "Mountainbike",
         "text": "Skyltade mountainbikeleder."
       },
-      "description": "{text} Data från OpenStreetMap, ritade av waymarkedtrails.org (CC BY-SA)."
+      "description": "{text} Data från OpenStreetMap, ritade av waymarkedtrails.org (CC BY-SA).",
+      "slopes": {
+        "text": "Backar efter svårighet, längdspår, skidturer, pulkabackar och snöskor."
+      },
+      "rails": {
+        "text": "Tåg, smalspår, tunnelbana och spårvagn, varje typ i sin egen färg, tunnlar streckade. Data från OpenStreetMap."
+      }
     },
     "source": {
       "self": "du själv",
-      "ext_folder": "Från din pluginmapp: {path}",
+      "ext_folder": "Från din tilläggsmapp: {path}",
       "ext_url": "Tillagt av dig via adress.",
-      "plugin_folder": "från en pluginmapp",
+      "plugin_folder": "från en tilläggsmapp",
       "folder": "från en mapp",
       "file": "från en fil",
       "file_path": "Fil: {path}"
@@ -944,17 +946,16 @@
       "server_error": "Katalogen kan inte nås just nu: {error}"
     },
     "detail": {
-      "page_title": "{name} – Plugin – WMap",
+      "page_title": "{name} – Tillägg – WMap",
       "operator": "Leverantör: {operator}",
       "data_date": "Datans datum: {date}",
       "contact": "Kontakt: {contact}",
       "private": "Privat – bara för dig",
       "local": "Bara på den här enheten",
-      "back": "Alla plugin",
+      "back": "Alla tillägg",
       "deactivate": "Inaktivera",
       "activate": "Aktivera",
       "on_map": "Visa på kartan",
-      "warning": "Ett tillägg är programkod. När det är aktivt får det göra allt som WMap får – även se din position. Aktivera bara sådant du känner till och litar på leverantören för.",
       "source": "Källa: {url}",
       "opacity": {
         "title": "Opacitet",
@@ -962,38 +963,26 @@
         "value": "{v} %"
       }
     },
-    "activate": {
-      "title": "Aktivera ”{name}”?",
-      "text_url": "Tillägget laddar programkod från {host} och får göra allt i WMap – även se din position. Aktivera bara om du litar på leverantören.",
-      "text_folder": "Tillägget från din pluginmapp ({path}) får göra allt i WMap – även se din position. Aktivera bara om du litar på leverantören."
-    },
     "toast": {
       "active": "”{name}” är aktivt – i lagermenyn på kartan",
       "off": "”{name}” är av"
     },
     "error": {
-      "status": "Leverantören svarar med {status}",
       "unreachable": "Leverantören kan inte nås (eller tillåter inget anrop från webbläsaren)"
     },
     "delete": {
       "title": "Ta bort ”{name}”?",
-      "server": "Pluginet försvinner från katalogen – för alla.",
+      "server": "Tillägget försvinner från katalogen – för alla.",
       "local": "Det försvinner från den här enheten.",
       "done": "Borttaget"
     },
     "script": {
-      "hint": "En JavaScript-modul (https, .js/.mjs) med <code>export function activate(wmap)</code>. Den körs först när du aktiverar den.",
-      "name": "Namn",
-      "url": {
-        "title": "Adress",
-        "placeholder": "https://…/tillagg.js"
-      },
-      "add": "Lägg till",
-      "bad_url": "Ange en https-adress till en .js-fil"
+      "url": {},
+      "bad_url": "Ange en https-adress till ett GitHub-projekt, en .json- eller .js-fil"
     },
     "offer": {
-      "login_reason": "För att erbjuda ett plugin",
-      "hint": "Ett kartlager eller tillägg som finns hos dig eller en leverantör. Egna mätdata laddar du upp som plugin under ”Egna lager”.",
+      "login_reason": "För att erbjuda ett tillägg",
+      "hint": "Ett kartlager eller en funktion som finns hos dig eller en leverantör. Egna mätdata laddar du upp som tillägg under ”Egna lager”.",
       "name": "Namn",
       "description": "Beskrivning",
       "operator": "Leverantör",
@@ -1002,20 +991,24 @@
         "title": "Typ",
         "geojson": "GeoJSON-länk",
         "raster": "Kartrutor eller WMS",
-        "script": "Tillägg (JavaScript)"
+        "script": "Funktion (JavaScript)"
       },
       "link": "Länk (https)",
       "attribution": "Källangivelse",
       "data_date": "Datans datum",
       "publish": "Erbjud offentligt – annars bara för dig",
       "published": "Publicerat – för alla i katalogen",
-      "private": "Sparat – bara för dig"
+      "private": "Sparat – bara för dig",
+      "address": {
+        "file": "I katalogen ser alla adressen {host}. För ditt eget moln eller en NAS är det bättre att dölja den, då hämtar WMap-servern filen.",
+        "other": "I katalogen ser alla adressen {host} och varje enhet hämtar direkt därifrån. Här går den inte att dölja. Står servern hemma hos dig är det bättre att inte lägga den i katalogen."
+      }
     },
     "folders": {
       "add_failed": "Mappen fungerade inte: {error}",
       "remove": {
         "title": "Ta bort ”{name}”?",
-        "text": "WMap glömmer mappen och tar bort lagren och tilläggen från den. Filerna i mappen finns kvar.",
+        "text": "WMap glömmer mappen och tar bort lagren och funktionerna från den. Filerna i mappen finns kvar.",
         "button": "Ta bort",
         "label": "Ta bort mapp"
       },
@@ -1028,11 +1021,10 @@
         "other": "{n} lager"
       },
       "extensions": {
-        "one": "{n} tillägg",
-        "other": "{n} tillägg"
+        "one": "{n} funktion",
+        "other": "{n} funktioner"
       },
-      "once_hint": "Den här webbläsaren kan bara läsa in en mapp en gång, inte komma ihåg den – det kan appen samt Chrome och Edge. Läs in igen: välj bara samma mapp en gång till.",
-      "title": "Pluginmappar",
+      "title": "Tilläggsmappar",
       "reload": "Läs in igen"
     },
     "files": {
@@ -1047,7 +1039,7 @@
     "folder": {
       "fallback_name": "Mapp",
       "operator": "från din mapp",
-      "default_name": "Plugin",
+      "default_name": "Tillägg",
       "error": {
         "no_script": "script saknas",
         "no_data": "inga data",
@@ -1055,32 +1047,144 @@
         "unknown": "Mappen är inte längre känd",
         "no_access": "Ingen åtkomst till mappen – tillåt den"
       }
+    },
+    "look": {
+      "edit": "Ändra",
+      "copy": "Anpassa",
+      "copy_name": "{name} (min version)",
+      "offer": "Erbjud",
+      "offer_title": "Erbjud ”{name}” i katalogen",
+      "name": "Temats namn",
+      "need_name": "Ge temat ett namn",
+      "bad": "Det här är inget WMap-tema",
+      "fixed": "Vissa färger skulle vara svåra att läsa. WMap visar dem lite kraftigare.",
+      "sample": {
+        "title": "Mina turer",
+        "button": "Rutt",
+        "tour": "Kvällsrunda"
+      },
+      "colors": {
+        "accent": "Huvudfärg",
+        "bg": "Bakgrund",
+        "field": "Fält och knappar",
+        "text": "Textfärg",
+        "route": "Rutt på kartan"
+      },
+      "corners": {
+        "title": "Hörn",
+        "round": "runda",
+        "medium": "medel",
+        "square": "kantiga"
+      },
+      "space": {
+        "title": "Avstånd",
+        "normal": "normala",
+        "compact": "kompakta"
+      },
+      "font": {
+        "title": "Typsnitt",
+        "system": "System",
+        "rounded": "mjuk",
+        "serif": "klassisk"
+      },
+      "discard": {
+        "title": "Kasta ändringar?",
+        "keep": "Fortsätt",
+        "yes": "Kasta"
+      },
+      "share": {
+        "title": "Dela ”{name}”",
+        "text": "Hela temat finns i länken eller filen. Inget skickas till en server.",
+        "link": "Länk",
+        "file": "Fil",
+        "message": "WMap-tema ”{name}”"
+      },
+      "shared": {
+        "title": "Använda temat ”{name}”?",
+        "text": "Så här ser WMap ut med det. Du kan alltid byta tillbaka under Tillägg › Teman.",
+        "use": "Använd"
+      },
+      "names": {
+        "standard": "WMap",
+        "forest": "Skog",
+        "night_train": "Nattåg",
+        "contrast": "Hög kontrast"
+      },
+      "texts": {
+        "standard": "WMap som det levereras.",
+        "forest": "Grönt och lugnt, rutten i orange.",
+        "night_train": "Mörkblått och bärnsten, varm papperston på dagen.",
+        "contrast": "Svart på vitt, kraftiga färger."
+      }
+    },
+    "cloud_folder": {
+      "title": "Mapp från molnet",
+      "text": "Lägg tillägg i en mapp i ditt Nextcloud och dela den. Den som anger länken här har samma, även i mobilen och utan konto. Inget publiceras. WMap hämtar ändringar själv.",
+      "link": "Länk till den delade mappen",
+      "password": "Lösenord, om länken har ett",
+      "connect": "Anslut",
+      "login": "Logga in i mitt moln i stället",
+      "bad_link": "Det är ingen länk till en delad mapp. I Nextcloud innehåller den /s/ och ett id."
+    },
+    "choose": {
+      "make": "Gör själv",
+      "load": "Hämta",
+      "publish": "Publicera",
+      "map": {
+        "title": "Egen karta",
+        "text": "Sätt punkter, beskriv, dela"
+      },
+      "look": {
+        "title": "Eget tema",
+        "text": "Färger, hörn och typsnitt"
+      },
+      "file": {
+        "title": "Fil",
+        "text": "Karta (GeoJSON, KML, CSV) eller tema"
+      },
+      "address": {
+        "title": "Adress",
+        "text": "Rutor, WMS, karta eller funktion"
+      },
+      "folder": {
+        "title": "Mapp på enheten",
+        "text": "Flera tillägg på en gång"
+      },
+      "cloud": {
+        "title": "Mapp från molnet",
+        "text": "För en grupp, utan att publicera"
+      },
+      "offer": {
+        "title": "Erbjud i katalogen",
+        "text": "Privat eller för alla, med WMap-konto"
+      }
     }
   },
   "plugin_howto": {
-    "page_title": "Bygga plugin – WMap",
-    "title": "Bygga plugin",
+    "page_title": "Bygga tillägg – WMap",
+    "title": "Bygga tillägg",
     "intro": {
       "title": "Vad det handlar om",
-      "text": "En pluginmapp är en alldeles vanlig mapp på din enhet – eller i Nextcloud, Drive, Syncthing … WMap läser <strong>kartlager</strong> och <strong>tillägg</strong> därifrån. Du kan lägga till flera mappar; WMap minns dem, och ”Läs in igen” hämtar ändrade filer.",
+      "text": "En tilläggsmapp är en alldeles vanlig mapp på din enhet – eller i Nextcloud, Drive, Syncthing … WMap läser <strong>kartlager</strong> och <strong>funktioner</strong> därifrån. Du kan lägga till flera mappar; WMap minns dem, och ”Läs in igen” hämtar ändrade filer.",
       "layer": "<strong>Bara ett lager:</strong> lägg en GeoJSON-fil i mappen – klart.",
       "named": "<strong>Lager med namn, beskrivning och färg:</strong> en undermapp med en <code>wmap-plugin.json</code>.",
       "tiles": "<strong>Kartrutor</strong> (t.ex. en geologisk karta, WMS): också via <code>wmap-plugin.json</code>.",
-      "extension": "<strong>Riktigt plugin med programkod</strong> (tillägg): en JavaScript-fil som gör något på kartan."
+      "extension": "<strong>Riktigt tillägg med programkod</strong> (funktion): en JavaScript-fil som gör något på kartan."
     },
     "where": {
       "title": "Var det fungerar",
       "app": "<strong>WMap-appen</strong> (Android, Windows, macOS, Linux): välj mapp, så minns WMap den.",
       "chrome": "<strong>Chrome och Edge</strong> (även som installerad webbapp): likadant – efter en omstart frågar webbläsaren en gång om WMap får läsa igen.",
       "firefox": "<strong>Firefox och Safari:</strong> bara <em>läsa in en gång</em>. De här webbläsarna erbjuder inte gränssnittet för varaktig mappåtkomst (File System Access) – Mozilla anser det vara för riskabelt, eftersom en webbplats då skulle kunna skriva i riktiga mappar. För att uppdatera väljer du bara samma mapp igen.",
-      "add": "Lägg till: <a href=\"./plugins.html\">Plugin</a> → Lägg till → ”Lägg till pluginmapp”."
+      "add": "Lägg till: <a href=\"./plugins.html\">Tillägg</a> → Lägg till → ”Mapp på enheten”.",
+      "cloud": "<strong>Molnmapp</strong> (överallt, även Firefox, Safari och mobil): ”Mapp från molnet”, med inloggning eller via länken till en delad Nextcloud-mapp. Då har alla i en grupp samma tillägg utan att publicera dem."
     },
     "layout": {
       "title": "Så är en mapp uppbyggd",
-      "code": "Mina plugin/\n├── Jakttorn.geojson              → lagret ”Jakttorn”\n├── Matnat/\n│   ├── wmap-plugin.json          → lager med namn, beskrivning, färg\n│   └── matpunkter.geojson\n├── Geologi/\n│   └── wmap-plugin.json          → kartrutor (tiles)\n└── Vadervarning/\n    ├── wmap-plugin.json          → tillägg (script)\n    └── main.js",
+      "code": "Mina tillägg/\n├── Jakttorn.geojson              → lagret ”Jakttorn”\n├── Matnat/\n│   ├── wmap-plugin.json          → lager med namn, beskrivning, färg\n│   └── matpunkter.geojson\n├── Geologi/\n│   └── wmap-plugin.json          → kartrutor (tiles)\n└── Vadervarning/\n    ├── wmap-plugin.json          → funktion (script)\n    └── main.js",
       "loose_data": "Lösa <code>.geojson</code>-/<code>.json</code>-filer blir ett lager vardera, uppkallat efter filen.",
-      "loose_js": "Lösa <code>.js</code>-filer blir tillägg (se nedan).",
-      "subfolder": "Allt i en undermapp med <code>wmap-plugin.json</code> hör till det pluginet.",
+      "loose_js": "Lösa <code>.js</code>-filer blir funktioner (se nedan).",
+      "subfolder": "Allt i en undermapp med <code>wmap-plugin.json</code> hör till det tillägget.",
       "depth": "Undermappar upp till 5 nivåer djupt; filer och mappar som börjar med punkt hoppas över."
     },
     "geojson": {
@@ -1088,7 +1192,7 @@
       "code": "{\n  \"name\": \"Matnät Harz\",\n  \"description\": \"Mätpunkter för grundvatten, uppdateras varje månad.\",\n  \"operator\": \"Vattenförbundet Harz\",\n  \"attribution\": \"© Vattenförbundet Harz, CC BY 4.0\",\n  \"data\": \"matpunkter.geojson\",\n  \"color\": \"#1a73e8\",\n  \"colorBy\": \"pegel\"\n}",
       "fields": {
         "name": "Namn i WMap (annars mappens namn)",
-        "description": "Beskrivning på pluginsidan",
+        "description": "Beskrivning på sidan ”Tillägg”",
         "operator": "Leverantör och källangivelse",
         "color": "Färg på punkter, linjer och ytor",
         "color_by": "Egenskap med tal – färgas från blått (lågt) till rött (högt)",
@@ -1102,29 +1206,46 @@
       "wms": "För en WMS-tjänst: en rutmall med <code>BBOX={bbox-epsg-3857}</code>, <code>CRS=EPSG:3857</code>, <code>WIDTH=512&amp;HEIGHT=512</code>."
     },
     "extension": {
-      "title": "Tillägg – ett riktigt plugin",
+      "title": "Funktion med programkod",
       "json": {
-        "code": "{\n  \"name\": \"Vädervarning\",\n  \"description\": \"Visar varningar för oväder som en yta.\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\"\n}"
+        "code": "{\n  \"name\": \"Vattennivåer\",\n  \"description\": \"Visar vattennivåer i ån.\",\n  \"version\": \"1.0\",\n  \"type\": \"extension\",\n  \"script\": \"main.js\",\n  \"internet\": [\"pegel.example.org\"]\n}"
       },
       "script": {
-        "code": "// main.js – en ES-modul i en enda fil\nexport function activate(wmap) {\n  wmap.onMapReady((map) => {\n    map.addSource('warnung', { type: 'geojson', data: 'https://example.org/warnungen.geojson' });\n    map.addLayer({ id: 'warnung', type: 'fill', source: 'warnung',\n      paint: { 'fill-color': '#e03131', 'fill-opacity': 0.3 } });\n  });\n  wmap.addMenuItem('warning', 'Varningar', () => wmap.toast('Varningar på'));\n}"
+        "code": "// main.js\nexport async function activate(wmap) {\n  const r = await fetch('https://pegel.example.org/pegel.geojson');\n  await wmap.addLayer({\n    id: 'pegel', geojson: await r.json(), color: '#1971c2',\n    onClick: ({ properties }) =>\n      wmap.showInfo({ title: properties.name, rows: properties }),\n  });\n  wmap.addMenuItem('water', 'Vattennivåer', () => wmap.toast('OK'));\n}"
+      },
+      "box": "Varje funktion körs isolerat: den når ingenting i WMap och får bara det som står i dess <code>wmap-plugin.json</code> och som användaren tillåter.",
+      "rights": {
+        "title": "Vad den får göra",
+        "nothing": "utan uppgift: inget internet, inga turer",
+        "internet": "bara de här adresserna, via https, högst 10; gäller även rutor och bilder",
+        "tours": "läser turer, byter namn på dem och döljer dem; användaren bekräftar varje borttagning",
+        "both": "båda tillsammans nekar WMap, så att ingen tur lämnar enheten",
+        "tab": "egen flik i Mina turer; <code>ersetzt</code> (ersätter) är valfritt: <code>geplant</code>, <code>aufgezeichnet</code>, <code>bahn</code> eller <code>orte</code>",
+        "bar": "ordna om, byta namn (<code>namen</code>) och dölja flikar"
       },
       "api": {
-        "map": "kartan (MapLibre)",
-        "maplibregl": "MapLibre självt (markörer, popuper …)",
-        "on_map_ready": "fn(map), så snart kartan är laddad",
-        "add_menu_item": "Post i kartans meny (ikoner: Material Symbols)",
-        "toast": "kort meddelande längst ned",
-        "storage": "litet minne bara för det här tillägget",
-        "version": "WMap-version"
+        "title": "Vad som finns",
+        "activate": "körs när kartan öppnas",
+        "tab": "fyller den egna fliken; <code>main</code> är ett tomt element",
+        "layer": "<code>geojson</code> med <code>color</code> eller med <code>type</code>, <code>paint</code>, <code>layout</code> som i MapLibre; eller <code>tiles</code>; dessutom <code>onClick</code>",
+        "view": "läsa och flytta kartvyn; flytta bara utan turer",
+        "menu": "post i kartans meny (ikoner: Material Symbols)",
+        "info": "kort meddelande längst ned; dialog med <code>title</code>, <code>text</code> och tabell <code>rows</code>",
+        "position": "position; WMap frågar användaren först",
+        "storage": "litet minne bara för den här funktionen, upp till 10 MB",
+        "tours": "inspelade eller planerade turer; <code>getTour(id)</code> med alla punkter",
+        "edit": "ändra dem; <code>deleteTour</code> frågar användaren",
+        "open": "öppna en tur i WMap; besked när turer ändras"
       },
-      "one_file": "En fil, utan <code>import</code> av andra egna filer (bibliotek via <code>https://</code>-adress fungerar).",
-      "activate": "Tillägg körs först när du <strong>aktiverar</strong> dem på pluginsidan – de får göra allt i WMap, även se din position.",
+      "one_file": "Allt i en fil, utan <code>import</code>. Bygg in bibliotek.",
+      "activate": "Den körs först när du <strong>aktiverar</strong> den under Tillägg.",
       "reload": "Efter ändringar: ”Läs in igen”, öppna sedan kartan på nytt."
     },
     "share": {
       "title": "Dela",
-      "text": "Pluginmappar stannar på din enhet. Du ger andra ett plugin genom att dela mappen – eller genom att lägga det i katalogen via ”Erbjud plugin” på pluginsidan (privat eller offentligt, med WMap-konto)."
+      "text": "Tilläggsmappar stannar på din enhet. Du ger andra ett tillägg genom att dela mappen – eller genom att lägga det i katalogen via ”Erbjud tillägg” på sidan ”Tillägg” (privat eller offentligt, med WMap-konto).",
+      "github": "<strong>GitHub:</strong> lägg <code>wmap-plugin.json</code> och <code>main.js</code> i ett offentligt projekt och skicka adressen vidare. Den läggs till under Tillägg med ”Funktion via adress”.",
+      "update": "WMap söker efter en ny version en gång om dagen. Vill den ha fler behörigheter än den gamla frågar WMap användaren."
     }
   },
   "sync": {
@@ -1229,6 +1350,15 @@
         "title": "Allt kunde inte hämtas",
         "text": "Turer som bara finns i mappen och inte kunde hämtas: {n}. Filerna ligger kvar i mappen; i appen ser du bara namn, sträcka och tid tills du ansluter mappen igen.",
         "button": "Fortsätt ändå"
+      },
+      "place": {
+        "internal": "Intern lagring",
+        "card": "Minneskort",
+        "browser": "Webbläsaren visar inte var mappen ligger."
+      },
+      "skipped": {
+        "one": "En fil hoppades över: {files}. WMap försöker igen vid nästa synkronisering.",
+        "other": "{n} filer hoppades över: {files}{more}. WMap försöker igen vid nästa synkronisering."
       }
     },
     "progress": {
@@ -1459,9 +1589,9 @@
         "large": "Filen är större än 30 MB",
         "maintenance": "Molnet underhålls just nu",
         "too_many": "För många förfrågningar, vänta en minut",
-        "too_many_folders": "Mappen har fler än 400 undermappar. Använd en bara för WMap.",
         "status": "Molnet svarar med ett fel ({status})",
-        "answer": "Inget WebDAV-moln svarar på den här adressen"
+        "answer": "Inget WebDAV-moln svarar på den här adressen",
+        "share": "WMap kunde inte skapa delningslänken i ditt moln. Länkar kanske är avstängda där"
       }
     },
     "note_cloud": "Dina turer finns på dina enheter och i ditt moln. WMap-servern skickar dem bara vidare och sparar inget. Raderade filer ligger kvar där i 30 dagar i mappen ”.wmap/Papierkorb”."
@@ -1585,7 +1715,12 @@
         "label": "Tagg",
         "all": "Alla taggar"
       },
-      "reset": "Alla"
+      "reset": "Återställ",
+      "clear": "Ta bort filter",
+      "done": {
+        "one": "Visa {n} tur",
+        "other": "Visa {n} turer"
+      }
     },
     "pick": {
       "all": "Markera alla",
@@ -1639,7 +1774,8 @@
     "tools": {
       "plan": "Planera tur",
       "record": "Spela in",
-      "import": "Importera GPX/FIT"
+      "import": "Importera GPX/FIT",
+      "add": "Ny"
     },
     "tabs": {
       "planned": "Planerade",
@@ -1647,18 +1783,7 @@
       "transit": "Buss &amp; tåg",
       "places": "Platser"
     },
-    "hint": {
-      "places": "Platser: dina bokmärken i listor – varje lista går att dela, allt på kartan.",
-      "transit": "Buss & tåg: sparade förbindelser – kommande överst, tidigare hopfällda under.",
-      "planned": "Planerade: turer du fortfarande vill cykla eller gå – från planeraren, övertagna eller importerade.",
-      "recorded": "Inspelade: turer du faktiskt har cyklat eller gått.",
-      "on_map": "På kartan: <strong>{label}</strong> – ögat vid året visar och döljer. <a href=\"./settings.html\">Ändra</a>"
-    },
     "search": {
-      "places": "Sök – namn, lista, plats …",
-      "transit": "Sök – plats, linje, datum …",
-      "planned": "Sök – namn, beskrivning, länk …",
-      "recorded": "Sök – namn, plats, tagg, länk …",
       "label": "Sök",
       "open_link": "Öppna länk"
     },
@@ -1718,7 +1843,8 @@
       "stub": "Ligger i mappen – hämtas när du öppnar den",
       "compare": "Till jämförelsen",
       "hide": "Dölj på kartan",
-      "show": "Visa på kartan"
+      "show": "Visa på kartan",
+      "rename": "Byt namn"
     },
     "recorded": {
       "sum": {
@@ -1767,7 +1893,7 @@
       "time": "kl. {from}–{to}",
       "from_health": " · från Health Connect",
       "opened": "Öppnad fil – inte sparad än.",
-      "shared": "Delad inspelning – inte sparad än.",
+      "shared": "Delad inspelning, bara för visning.",
       "name_saved": "Namnet sparades",
       "need_folder": "Det kräver turen från mappen – den går inte att nå just nu"
     },
@@ -1835,9 +1961,7 @@
       "save_track": "Spara som inspelad tur",
       "plan_title": "Öppna i planeraren som ny tur – sparas först där",
       "open_plan": "Öppna som planerad tur",
-      "keep": "Spara hos mig",
       "download_title": "Som GPX- eller FIT-fil",
-      "download": "Ladda ner",
       "navigate": "Navigera",
       "as_plan": "Öppna som planering",
       "share_title": "Dela inspelningen som länk – med tider, tempo och på önskemål puls m.m.",
@@ -2266,9 +2390,7 @@
     "ways": {
       "loading": "Vägtyper tas fram …",
       "types": "Vägtyper",
-      "surfaces": "Underlag",
-      "surface": "Underlag",
-      "type": "Väg"
+      "surfaces": "Underlag"
     },
     "default_name": {
       "date": "Tur den {date}",
@@ -2361,7 +2483,6 @@
       }
     },
     "color": {
-      "menu": "Färga linjen",
       "grade": "Lutning",
       "ele": "Höjd",
       "surface": "Underlag",
@@ -2884,9 +3005,7 @@
         "space": "Mellanslag",
         "up": "högre",
         "down": "lägre",
-        "esc": "normal vy – i navigeringen: till din egen position",
-        "fly_key": "Flyga",
-        "fly": "Meny → Flyga: musen tittar, W flyger mot bildens mitt, Esc avslutar"
+        "esc": "normal vy – i navigeringen: till din egen position"
       }
     },
     "share_location": {
@@ -2931,6 +3050,7 @@
       "search": "Sök:",
       "routing": "Routing:",
       "heights": "Höjder:",
+      "buildings": "Byggnader:",
       "imprint": "Impressum"
     },
     "sharpness": {
@@ -2945,21 +3065,18 @@
       "text": "3D-vyn laddar ner terräng- och höjddata. I mobilnätet kan det förbruka märkbart mycket data. Aktivera nu?",
       "no": "Stanna i 2D",
       "yes": "Aktivera 3D"
-    },
-    "fly": {
-      "locked": "<b>Mus</b> titta runt · <b>W/S</b> framåt/bakåt · <b>A/D</b> i sidled · <b>Mellanslag/Shift</b> upp/ner · <b>Esc</b> avsluta",
-      "free": "Pekare mot kanten styr blicken · <b>Klick</b> i kartan: musen tittar fritt · <b>W/S/A/D</b> flyga · <b>Esc</b> avsluta"
     }
   },
   "street": {
     "stop": "Hållplats {name}",
     "off_road": "Utanför vägarna",
+    "drawn": "Husen är förenklade, fasaderna påhittade",
     "share": "Dela den här vyn",
     "share_text": "Kolla, här:",
     "close": "Karta",
     "hint": {
       "touch": "<b>Ett finger</b> vrida · <b>Zoomgest</b> framåt/bakåt · <b>Tryck 2×</b> gå dit",
-      "locked": "<b>Mus</b> titta runt · <b>W/A/S/D</b> gå · <b>Shift</b> springa · <b>Esc</b> frigör musen",
+      "locked": "<b>Mus</b> titta runt · <b>W/A/S/D</b> gå · <b>2× W</b> och håll: spring · <b>Mellanslag</b>/<b>Shift</b> flyg upp/ned · <b>Esc</b> frigör musen",
       "free": "<b>Klicka i bilden</b>: musen tittar · <b>W/A/S/D</b> gå · <b>Dubbelklick</b> gå dit"
     }
   },
@@ -4045,6 +4162,12 @@
       "pedal": "Trampfrekvens",
       "step": "Stegfrekvens",
       "other": "Frekvens"
+    },
+    "full": {
+      "title": "Lagringsutrymmet är fullt",
+      "text": "Det finns ingen plats kvar för turer på den här enheten. Ska WMap ta bort de här äldsta turerna? Det går inte att ångra. Behåller du dem sparas inte den nya turen förrän det finns plats igen.",
+      "keep": "Behåll",
+      "delete": "Ta bort ({n})"
     }
   },
   "backup": {
@@ -4120,6 +4243,10 @@
     },
     "route": {
       "shared_point": "Delad punkt"
+    },
+    "button": "Dela",
+    "long": {
+      "note": "I den långa länken är sträckan förenklad. Den korta länken innehåller alla punkter."
     }
   },
   "places": {
@@ -4882,6 +5009,9 @@
     "heights": {
       "what": "Höjder"
     },
+    "buildings": {
+      "what": "3D-byggnader i Tyskland"
+    },
     "search": {
       "what": "Sök"
     },
@@ -4898,8 +5028,8 @@
     },
     "satellite": {
       "what": "Satellitbild",
-      "name": "Sentinel-2 cloudless från EOX",
-      "note": "Copernicus-data"
+      "name": "EOxCloudless från EOX",
+      "note": "Copernicus-data 2025, CC BY-NC-SA 4.0"
     },
     "geology_de": {
       "what": "Geologi Tyskland",
@@ -4978,20 +5108,20 @@
       "lowest": "Lägsta punkt"
     },
     "height": "Höjd",
-    "title": "Höjdmeter",
-    "slope": "Lutning"
+    "title": "Höjdmeter"
   },
   "layers_menu": {
     "own_source": {
-      "title": "Egen källa",
-      "hint": "Kartrutor, en WMS-tjänst eller GeoJSON – även privat med användarnamn och lösenord. Allt stannar bara på den här enheten.",
+      "title": "Adress",
+      "hint": "Kartrutor, en WMS-tjänst, en karta eller en funktion (GitHub-projekt, .js). WMap känner oftast själv igen vad det är.",
       "name": "Namn",
       "name_example": "t.ex. Mätnät Harz",
       "kind": "Typ",
       "kinds": {
         "tiles": "Kartrutor ({z}/{x}/{y})",
         "wms": "WMS-tjänst",
-        "geojson": "GeoJSON-fil"
+        "geojson": "Karta (GeoJSON)",
+        "auto": "Känn av automatiskt"
       },
       "url": "Adress (https)",
       "layer": "WMS-lager (bara för WMS)",
@@ -5007,56 +5137,77 @@
         "no_zxy": "Rutadresser behöver {z}, {x} och {y}",
         "cors": "Går inte att nå – kanske tillåter servern inte hämtning från webbläsaren (CORS)"
       },
-      "added": "”{name}” finns nu på kartan"
+      "added": "”{name}” finns nu på kartan",
+      "more": "Typ, WMS-lager, inloggning"
     },
     "attribution": {
-      "satellite": "Satellit: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless från EOX</a> (Copernicus-data 2020)",
+      "satellite": "Satellit: <a href=\"https://cloudless.eox.at\" target=\"_blank\" rel=\"noopener\">EOxCloudless från EOX</a> (Copernicus-data {year}, CC BY-NC-SA 4.0)",
       "trails": "Leder: <a href=\"https://waymarkedtrails.org\" target=\"_blank\" rel=\"noopener\">Waymarked Trails</a> (CC BY-SA)",
       "sat_ni": "Flygbild Niedersachsen: © LGLN (CC BY 4.0)",
       "sat_nw": "Flygbild NRW: © Geobasis NRW (dl-de/zero-2-0)",
       "sat_by": "Flygbild Bayern: © Bayerische Vermessungsverwaltung (CC BY 4.0)",
-      "sat_he": "Flygbild Hessen: © HVBG",
+      "sat_he": "Flygbild Hessen: © HVBG (dl-de/zero-2-0)",
       "sat_th": "Flygbild Thüringen: © GDI-Th (CC BY 4.0)",
       "sat_sn": "Flygbild Sachsen: © GeoSN (dl-de/by-2-0)",
       "sat_bb": "Flygbild Brandenburg: © GeoBasis-DE/LGB (dl-de/by-2-0)",
       "sat_be": "Flygbild Berlin: © Geoportal Berlin (dl-de/zero-2-0)",
-      "sat_mv": "Flygbild M-V: © GeoBasis-DE/M-V",
+      "sat_mv": "Flygbild M-V: © GeoBasis-DE/M-V (CC BY 4.0)",
       "sat_rp": "Flygbild Rheinland-Pfalz: © GeoBasis-DE/LVermGeoRP (dl-de/by-2-0)",
-      "sat_sl": "Flygbild Saarland: © LVGL",
-      "sat_bw": "Flygbild Baden-Württemberg: © LGL-BW (dl-de/by-2-0)"
+      "sat_sl": "Flygbild Saarland: © GeoBasis DE/LVGL-SL (dl-de/by-2-0)",
+      "sat_bw": "Flygbild Baden-Württemberg: © LGL-BW (dl-de/by-2-0)",
+      "sat_world": "Satellit: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a> (innehåller modifierade Copernicus Sentinel-data)",
+      "aerial_in": "Flygbild {land}",
+      "sat_fine": "Flygbilder: <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
     },
     "trails": {
       "hiking": "Vandringsleder",
       "cycling": "Cykelleder",
       "mtb": "Mountainbike",
-      "hint": "markerade rutter, Waymarked Trails"
+      "hint": "markerade rutter, Waymarked Trails",
+      "slopes": "Skidbackar & spår",
+      "slopes_hint": "även skidturer och pulkabackar, Waymarked Trails",
+      "note": "Markerade leder från Waymarked Trails. Stora vägar tonas ned, reliefen framträder."
     },
     "title": "Lager",
     "base": {
       "map": "Karta",
-      "sat": "Satellit"
-    },
-    "focus": {
-      "title": "Vandring & cykel",
-      "hint": "Stora vägar tonas ner, vandringsleder och terräng framhävs"
+      "sat": "Satellit",
+      "street": "Titta runt",
+      "beta": "Beta"
     },
     "relief": {
       "title": "Reliefskuggning",
       "hint": "Skuggor i sluttningar – även rakt uppifrån"
     },
     "own": {
-      "title": "Egna lager & plugin",
-      "plugin_by": "Plugin från {operator}",
+      "title": "Egna lager & tillägg",
+      "plugin_by": "Tillägg från {operator}",
       "private": "privat källa",
       "tiles": "Kartrutor",
       "objects": "{count} objekt",
-      "none": "Inga ännu – under ”Hantera” finns geologi, flygbilder och mer."
+      "none": "Inga ännu. Under ”Hantera” finns vandringsleder, järnvägar, flygbilder och mer."
     },
     "manage": "Hantera",
-    "button": "Lager: satellit, vandringsleder, plugin",
-    "roads": {
-      "title": "Avstängningar & vägarbeten",
-      "hint": "Delar av Tyskland, Nederländerna, Belgien, Frankrike …"
+    "button": "Lager: satellit, relief, tillägg",
+    "year": {
+      "title": "Satellitbild",
+      "best": "Skarpaste",
+      "hint_best": "Flygbilder där de finns, annars satellit",
+      "hint_year": "Endast satellit, 10 m per pixel, utan flygbilder"
+    },
+    "houses": {
+      "title": "3D-byggnader",
+      "hint": "Av: bara den platta bilden"
+    },
+    "rails": {
+      "title": "Järnvägar",
+      "train": "Tåg",
+      "narrow": "Smalspår",
+      "metro": "Tunnelbana",
+      "tram": "Spårvagn"
+    },
+    "groups": {
+      "map": "På kartan"
     }
   },
   "news": {
@@ -5461,14 +5612,14 @@
       "required": "Logga in först"
     },
     "plugins": {
-      "needs_name": "Pluginet behöver ett namn",
+      "needs_name": "Tillägget behöver ett namn",
       "data_size": "Data saknas eller är större än 2 MB",
       "geojson": "En GeoJSON-FeatureCollection förväntas",
       "https": "Källan måste vara en https-länk",
       "tile_link": "Kartrutelänkar behöver {z}/{x}/{y} – WMS-länkar {bbox-epsg-3857}",
-      "script": "Ett tillägg är en JavaScript-fil (.js eller .mjs)",
-      "not_yours": "Det här är inte ditt plugin",
-      "not_found": "Pluginet hittades inte eller är privat"
+      "script": "En funktion är en wmap-plugin.json eller en JavaScript-fil",
+      "not_yours": "Det här är inte ditt tillägg",
+      "not_found": "Tillägget hittades inte eller är privat"
     },
     "share": {
       "unknown_kind": "Okänd typ",
@@ -5486,7 +5637,12 @@
     "account": {
       "delete_failed": "Raderingen misslyckades – inget har raderats. Försök igen senare."
     },
-    "bad_request": "Hittade ingenting... Felaktig begäran"
+    "bad_request": "Hittade ingenting... Felaktig begäran",
+    "maps": {
+      "gone": "Det här delas inte längre",
+      "too_big": "Kartan är för stor för det",
+      "no_room": "Det finns ingen plats på servern just nu – välj ett annat sätt"
+    }
   },
   "holidays": {
     "new_year": "Nyårsdagen",
@@ -5520,9 +5676,7 @@
       "from": "från {from}",
       "span": "{from} till {to}"
     },
-    "source": "Källa: {source}",
-    "failed": "Avstängningar kan inte hämtas just nu ({error})",
-    "zoom_in": "Zooma in för att se avstängningar"
+    "source": "Källa: {source}"
   },
   "daylight": {
     "late": "Solnedgång {set}, ankomst först ca {arrive} – ta med ljus",
@@ -5553,7 +5707,8 @@
     "reading": "Rätterna känns igen …",
     "reading_hint": "Upp till en minut första gången. Du kan redan se menyn under ”Original”.",
     "recognized": "Läst med textigenkänning: namn och ingredienser kan innehålla fel och enstaka rätter kan saknas – originalet gäller.",
-    "zoom": "Tryck för att förstora"
+    "zoom": "Tryck för att förstora",
+    "read_rest": "Läs alla sidor ({n} återstår)"
   },
   "photos": {
     "nearby": "Foton från omgivningen",
@@ -5562,5 +5717,459 @@
     "source": "Fria foton från Wikimedia Commons – tryck för namn och licens",
     "website": "Bilder från webbplatsen",
     "website_source": "Bilder från {host}"
+  },
+  "area_export": {
+    "title": "Ladda ner utsnitt",
+    "hint": "Bild och höjddata som ZIP",
+    "what": {
+      "both": "Bild + höjd",
+      "image": "Endast bild",
+      "heights": "Endast höjd"
+    },
+    "base": "Grundkarta i bilden",
+    "none": "Ingen",
+    "layers": "Lager i bilden",
+    "names": "Vägar och namn",
+    "own": "eget lager",
+    "plugin": "Tillägg",
+    "detail": "Noggrannhet per pixel",
+    "image": "Bild",
+    "heights": "Höjd",
+    "format": "Format",
+    "rules": "Så får du använda det",
+    "checking": "Källor kontrolleras …",
+    "copy": "Kopiera källhänvisning",
+    "copied": "Källhänvisning kopierad",
+    "corners": "Hörn",
+    "corner": {
+      "top_right": "Uppe till höger",
+      "bottom_left": "Nere till vänster"
+    },
+    "go": "Ladda ner",
+    "closer": "Zooma in mer",
+    "progress": {
+      "image": "Bilden ritas …",
+      "heights": "Höjddata hämtas … {pct} %",
+      "zip": "ZIP packas …"
+    },
+    "done": "Klart ({size})",
+    "gaps": "Klart, men delar av bilden kunde inte hämtas",
+    "error": {
+      "failed": "Misslyckades: {error}",
+      "timeout": "Kartan tog för lång tid att ladda",
+      "too_big": "För stort för den här enheten, välj grövre",
+      "heights": "Höjddata är inte tillgängliga just nu"
+    },
+    "source": {
+      "map": "Karta",
+      "swiss": "Flygbild Schweiz",
+      "satellite": "Satellitbild",
+      "copernicus": "innehåller modifierade Copernicus Sentinel-data (Mapterhorn)",
+      "heights": "Höjddata",
+      "heights_in": "Höjddata {land}",
+      "open": "öppna data, källor per land: mapterhorn.com/attribution"
+    },
+    "rule": {
+      "free": "Fri användning, även kommersiell, utan krav på källa",
+      "name": "Får användas kommersiellt, ange källan",
+      "share": "Får användas kommersiellt, ange källan, dela bearbetningar under samma licens",
+      "unknown": "Eget lager: kontrollera licensen själv",
+      "resale": "Får användas offentligt men inte säljas, ange källan",
+      "ask": "Fri åtkomst men utan formell licens: ange källan och fråga myndigheten före kommersiell användning"
+    },
+    "license": {
+      "title": "Källor och licenser",
+      "intro": "Utsnitt från WMap. Ange källorna vid delning eller publicering. Utan garanti, licenstexten gäller.",
+      "by": "Upphov",
+      "license": "Licens",
+      "unknown": "ej angivet",
+      "credit": "Färdig källhänvisning"
+    }
+  },
+  "extensions": {
+    "by": "Från tillägget ”{name}”",
+    "tab_by": "”{name}” från {operator}",
+    "off": "Stäng av",
+    "on": "”{name}” är aktiv",
+    "version": "Version {version}",
+    "check": "Sök efter ny version",
+    "checked": {
+      "same": "Du har den senaste versionen",
+      "taken": "Ny version installerad",
+      "asks": "Den nya versionen vill ha fler behörigheter"
+    },
+    "asks_more": "”{name}” vill ha fler behörigheter i den nya versionen. Se under Tillägg.",
+    "pending": "En ny version vill ha fler behörigheter. Den gamla körs tills du godkänner.",
+    "look_at": "Visa",
+    "report": "Rapportera",
+    "rights_later": "När du aktiverar den visar WMap vad den får göra.",
+    "approve": {
+      "title": "Aktivera ”{name}”?",
+      "update": "Ny version av ”{name}”",
+      "take": "Installera"
+    },
+    "rights": {
+      "tours": "Ser dina turer, kan byta namn på dem och dölja dem. WMap frågar dig varje gång före borttagning.",
+      "no_way_out": "Har inget internet.",
+      "internet": "Hämtar från internet: {hosts}. Leverantören kan se vilket område du tittar på.",
+      "no_tours": "Ser inte dina turer.",
+      "none": "Har inget internet och ser inte dina turer.",
+      "tab": "Visar fliken ”{name}” i Mina turer.",
+      "tab_replaces": "Visar fliken ”{name}” i stället för ”{old}” i Mina turer.",
+      "bar": "Ändrar ordning, namn eller antal flikar i Mina turer."
+    },
+    "position": {
+      "title": "Får ”{name}” se din position?",
+      "text": "Den har inget internet och kan inte föra den vidare.",
+      "internet": "Den kan skicka den till de här adresserna: {hosts}",
+      "yes": "Tillåt"
+    },
+    "delete_tour": "Tillägget ”{name}” ber om det. Turen försvinner.",
+    "error": {
+      "both": "Den vill se dina turer och använda internet. WMap tillåter inte båda samtidigt.",
+      "hosts": "”internet” innehåller adresser som inte går. Upp till 10 namn som vatten.example.org är tillåtna.",
+      "manifest": "wmap-plugin.json kan inte läsas",
+      "unsafe": "Den kunde inte isoleras säkert här och startar därför inte",
+      "old_map": "wmap.map finns inte längre sedan WMap 3.4. Använd wmap.addLayer() för lager.",
+      "no_tab": "Den har ingen flik (export function tab)",
+      "no_map": "Det finns ingen karta här",
+      "no_tours": "\"touren\": true saknas i wmap-plugin.json",
+      "no_tour": "Den här turen finns inte",
+      "no_fly": "Med åtkomst till turer får den inte flytta kartan",
+      "busy": "En fråga är redan öppen",
+      "denied": "Inte tillåtet",
+      "tiles": "Rutornas adress står inte under \"internet\"",
+      "geojson": "geojson måste vara en Feature eller en FeatureCollection",
+      "too_big": "För stort",
+      "type": "Typen ”{type}” finns inte",
+      "layer": "Kartan godtar inte det här lagret",
+      "layer_id": "Lagret behöver ett id av bokstäver och siffror",
+      "too_many": "Högst 100 lager",
+      "point": "center måste vara [longitud, latitud]",
+      "storage": "Tilläggets minne är fullt (10 MB)",
+      "name": "Namnet saknas",
+      "only_recorded": "Det går bara med inspelade turer",
+      "unknown": "”{what}” finns inte"
+    }
+  },
+  "own_map": {
+    "page": "Egen karta",
+    "page_title": "Egen karta – WMap",
+    "panel_label": "Karta",
+    "new": "Skapa egen karta",
+    "default_name": "Min karta",
+    "open": "Öppna",
+    "open_in": "Öppna i WMap",
+    "open_share": "Visa och dela",
+    "add": "Lägg till punkt",
+    "new_point": "Ny punkt",
+    "tap_map": "Tryck på kartan där punkten ska vara",
+    "edit": "Ändra",
+    "rename": "Namn och beskrivning",
+    "empty": "Inga punkter ännu.",
+    "unnamed": "Utan namn",
+    "live": "Kommer från {host} och är alltid aktuell.",
+    "keep": "Behåll",
+    "kept": "Finns nu bland dina lager",
+    "route": "Rutt",
+    "remember": "Spara",
+    "remembered": "Platsen sparad",
+    "forgotten": "Inte längre sparad",
+    "bad_url": "Länken är ingen giltig adress",
+    "copy_failed": "Det gick inte att kopiera",
+    "form": {
+      "name": "Titel",
+      "text": "Beskrivning",
+      "button": "Knapp",
+      "button_hint": "t.ex. meny",
+      "url": "Länk till den",
+      "icon": "Symbol",
+      "color": "Färg",
+      "any_color": "Annan färg",
+      "map_name": "Kartans namn",
+      "note": "Beskrivning (valfritt)"
+    },
+    "icon": {
+      "title": "Symbol",
+      "all": "Alla",
+      "last": "Senaste",
+      "search": "Sök, t.ex. tårta",
+      "none": "Inget hittades. Alla symboler har också ett engelskt namn.",
+      "more": "Det finns fler. Skriv mer exakt."
+    },
+    "move": {
+      "button": "Flytta",
+      "hint": "Dra kartan tills punkten sitter rätt.",
+      "here": "Här"
+    },
+    "remove": {
+      "title": "Ta bort ”{name}”?",
+      "text": "Kartan försvinner från enheten. Länkar du redan delat fungerar fortfarande."
+    },
+    "share": {
+      "button": "Dela",
+      "title": "Dela ”{name}”",
+      "link": {
+        "title": "Länk / QR-kod",
+        "live": "Visar alltid den senaste versionen.",
+        "too_long": "Länken är för lång för en QR-kod. Använd den permanenta länken i stället.",
+        "copy": "Kopiera",
+        "copied": "Länken kopierad",
+        "save_qr": "Spara QR-kod"
+      },
+      "url": {
+        "checking": "Kontrollerar …",
+        "found": {
+          "one": "Hittad, {n} punkt",
+          "other": "Hittad, {n} punkter"
+        },
+        "later": "Efter en ändring laddar du upp filen igen och ersätter den gamla. Länk och QR-kod är desamma."
+      },
+      "embed": {
+        "title": "Bädda in på webbplats",
+        "text": "Kartan som del av din webbplats.",
+        "how": "Klistra in koden på webbplatsen där kartan ska synas.",
+        "copy": "Kopiera kod",
+        "copied": "Koden kopierad",
+        "inside": "Klistra in koden på din webbplats där kartan ska vara. Punkterna står direkt i den, så du kan också ändra dem på webbplatsen.",
+        "address": "När sidan är online kan du ange dess adress under ”Permanent länk”. Då läser WMap punkterna direkt från din webbplats."
+      },
+      "file": {
+        "geojson": "För QGIS, geojson.io, GitHub och molnet.",
+        "kml": "För Google My Maps och Google Earth.",
+        "title": "Ladda ner fil",
+        "text": "GeoJSON eller KML.",
+        "go": "Ladda ner"
+      },
+      "cloud": {
+        "busy": "Skapar delningslänken …",
+        "failed": "Kartan finns inte i ditt moln än. Sätt minst en punkt och synkronisera igen."
+      },
+      "copy": {},
+      "hide": {
+        "title": "Står servern hemma hos dig?",
+        "yes": "Dölj adressen",
+        "no": "Visa adressen",
+        "inside": "Själva filen innehåller adressen till din server. Ta bort den och försök igen."
+      },
+      "overlay": {
+        "title": "Ta med bakgrundsbilderna?",
+        "text": "Bilderna under din karta kommer från {host}. Tar du med dem ser alla den adressen. Står servern hemma hos dig är det bättre att utelämna dem.",
+        "without": "Dela utan bakgrundsbilder",
+        "with": "Dela med bakgrundsbilder"
+      },
+      "valid": "Gäller",
+      "days": "{n} dagar",
+      "year": "1 år",
+      "renew": "Förlängs när någon använder den",
+      "once": {
+        "title": "Engångslänk / QR-kod",
+        "text": "Visar kartan som den är nu. Senare ändringar kommer inte med."
+      },
+      "forever": {
+        "title": "Permanent länk / QR-kod",
+        "text": "Visar alltid din senaste version.",
+        "where": "Här ligger kartan",
+        "none": "Inte lagd någonstans än? Ladda ner filen och lägg den i ditt moln, på GitHub eller på din webbplats. Delningslänken räcker.",
+        "cloud": "Från ditt Nextcloud, mappen ”Karten”. WMap har skapat en länk där bara till den här filen, bara för läsning, och sparar själv ändringar där.",
+        "show": "Visa länk / QR-kod"
+      },
+      "protect": {
+        "title": "Skydda din NAS",
+        "text": "Dölj adressen. WMap kan inte veta om servern står hemma hos dig.",
+        "renews": "Länken gäller till {date}. Varje öppning förlänger den igen.",
+        "ends": "Länken går ut {date}. Du kan när som helst förlänga den i kartan.",
+        "open": "Alla med länken ser adressen {host}. I gengäld går den inte ut."
+      },
+      "park": {
+        "title": "Inget eget lagringsutrymme?",
+        "text": "Fäll ut och lägg den direkt hos WMap",
+        "how": "Kartan ligger krypterad hos WMap och bara den som har länken kan läsa den. Ändringar når alla.",
+        "warn": "Utrymmet är begränsat, din karta tar {size}. Använd hellre ditt eget moln om det går. Länken gäller i 30 dagar. WMap räknar öppningar i tre månader, inte av vem. Antalet ser du i din karta.",
+        "go": "Lägg hos WMap",
+        "there": "Ligger redan hos WMap: visa länk"
+      },
+      "fair": {
+        "title": "Får den plats någon annanstans?",
+        "big": "Den här kartan är ganska stor.",
+        "why": "Utrymmet är till för alla. Lägg hellre filen i Google Drive, Dropbox eller ditt moln och klistra in delningslänken högst upp. Där går länken inte heller ut.",
+        "move": "Ladda ner filen och flytta den",
+        "stay": "Lägg ändå hos WMap",
+        "many": {
+          "one": "Du har redan {n} karta hos WMap.",
+          "other": "Du har redan {n} kartor hos WMap."
+        }
+      },
+      "links": {
+        "title": "Ta med privata adresser?",
+        "text": "De här länkarna leder nog till en server hemma hos dig. Alla som får kartan ser dem. Tryck på en för att ändra den.",
+        "note": "Kartans beskrivning",
+        "open": "Öppna länk",
+        "without": "Dela utan de här länkarna",
+        "with": "Dela med länkarna"
+      }
+    },
+    "error": {
+      "unreadable": "Filen går inte att läsa. GeoJSON, KML, KMZ och CSV fungerar.",
+      "csv": "Tabellen saknar kolumner för latitud och longitud (lat, lon)",
+      "not_here": "Den här kartan finns inte på enheten",
+      "bad_link": "Länken är ofullständig. Be om att få den skickad igen."
+    },
+    "shared": {
+      "gone": "Länken har gått ut. Kartan finns kvar på den här enheten.",
+      "until": "Delad till {date}, alltid uppdaterad.",
+      "fresh": "Delad med dig, alltid uppdaterad.",
+      "over": "Den här kartan delas inte längre. Be om en ny länk."
+    },
+    "mine": {
+      "until": "Delad till {date}",
+      "over": "Delas inte längre",
+      "dirty": "Den senaste ändringen har inte nått de andra än",
+      "copy": "Ändringar når alla",
+      "hidden": "Kommer från {host}. Det ser bara du",
+      "doomed": "Servern börjar bli full och nästan ingen öppnar den här kartan. Om du inte förlänger försvinner länken {date}.",
+      "since": "Skapad {date}",
+      "link": "Länk",
+      "longer": "Förläng",
+      "auto": "Förläng automatiskt",
+      "end": "Avsluta",
+      "forget": "Dölj",
+      "end_title": "Sluta dela?",
+      "end_text": "Länken och QR-koden slutar fungera. Den som redan har öppnat kartan behåller den senaste versionen.",
+      "views": {
+        "one": "{n} öppning på tre månader",
+        "other": "{n} öppningar på tre månader"
+      },
+      "ends": "Länken går ut {date}",
+      "renews": "Länk gäller till {date}, förlängs vid användning"
+    },
+    "layer": {
+      "over": "Länken har gått ut, finns kvar på enheten",
+      "until": "Länken går ut {date}",
+      "renew": "Länk gäller till {date}, förlängs vid användning"
+    }
+  },
+  "embed": {
+    "page_title": "WMap på din webbplats",
+    "title": "WMap på din webbplats",
+    "preview": "Förhandsvisning",
+    "copy": "Kopiera kod",
+    "route": {
+      "tab": "Vägbeskrivning",
+      "text": "En färdig karta med sökning och rutt till dig. Välj din plats och kopiera koden till din webbplats.",
+      "address": "Adress eller plats",
+      "name": "Namn på kartan",
+      "satellite": "Börja med satellitbild",
+      "nothing": "Inget hittades",
+      "own": "Flera punkter på en karta? Skapa <a href=\"./karte.html?neu\">en egen karta</a> och dela den med ”Bädda in på webbplats”."
+    },
+    "dev": {
+      "tab": "För utvecklare",
+      "text": "För alla som bygger med <a href=\"https://maplibre.org\" target=\"_blank\" rel=\"noopener\">MapLibre</a>: karta, satellit, byggnader och relief kommer från WMap. Egna lager och åtkomsten till dem sköter du på din sida.",
+      "on": "på",
+      "button": "Knapp",
+      "layers": {
+        "satellite": "Satellit",
+        "buildings": "3D-byggnader",
+        "relief": "Relief",
+        "trails": "Vandringsleder"
+      },
+      "switch": "Växla själv",
+      "switch_text": "I skriptet när som helst: <code>wmap.relief = false</code>. Likaså <code>satellite</code>, <code>buildings</code>, <code>trails</code> och <code>dark</code>.",
+      "credits": "Källangivelserna nederst på kartan måste synas. Rutorna kommer gratis från OpenFreeMap, Mapterhorn och lantmäterierna, utan garanti."
+    }
+  },
+  "fetch": {
+    "error": {
+      "address": "Det är ingen giltig adress",
+      "https": "Adressen måste börja med https://",
+      "not_found_server": "Servern {host} finns inte",
+      "private": "{host} går bara att nå i ditt eget nätverk, andra kommer inte dit",
+      "offline": "Adressen fungerar inte: {host} svarar inte",
+      "no_net": "Ingen anslutning till internet",
+      "gone": "Det finns ingen fil på den här adressen (längre)",
+      "status": "Adressen fungerar inte, servern svarar med {status}",
+      "too_big": "Från den här adressen kan WMap hämta högst {mb} MB. Ladda ner filen själv och öppna den från enheten, då finns ingen gräns.",
+      "not_map": "Det finns ingen passande fil på den här adressen. Är den delad med alla som har länken?",
+      "too_many": "För många hämtningar just nu. Försök igen om en minut",
+      "expired": "Den här kartan delas inte längre",
+      "hidden": "Kartan går inte att nå just nu. Försök igen senare",
+      "locked_in": "Filen kan inte hämtas från {host}, den finns där bara när man öppnat den i webbläsaren"
+    }
+  },
+  "shared_maps": {
+    "title": "Delat med mig",
+    "over": "Har gått ut, finns kvar på enheten",
+    "until": "Till {date}",
+    "fresh": "Alltid uppdaterad",
+    "from": "{host}, alltid uppdaterad",
+    "link": "Från en länk",
+    "today": "öppnad i dag",
+    "opened": "senast öppnad {date}",
+    "eye": "Visa på huvudkartan",
+    "drop": "Försvinner bara från den här enheten, inte hos andra.",
+    "tidy": {
+      "title": "Städa?",
+      "question": "Behöver du de här fortfarande?",
+      "go": "Ta bort valda",
+      "text": {
+        "one": "{n} karta har du inte öppnat på 2 månader.",
+        "other": "{n} kartor har du inte öppnat på 2 månader."
+      },
+      "done": {
+        "one": "{n} karta borttagen",
+        "other": "{n} kartor borttagna"
+      }
+    },
+    "mine": {
+      "protected": "Adressen skyddad",
+      "open": "Öppna länk"
+    }
+  },
+  "geteilt": {
+    "page_title": "Delat av mig – WMap",
+    "title": "Delat av mig",
+    "tile": "Kartor, turer och inspelningar som andra ser",
+    "note": "Länkar som själva innehåller allt står inte här: de tar ingen plats hos WMap och kan inte dras tillbaka. Bara den här enheten känner till namn och adresser. Det du delat från en annan enhet står där.",
+    "empty": "Inget delat än.",
+    "unnamed": "Utan namn",
+    "at_wmap": "Ligger hos WMap",
+    "public": "För alla i katalogen",
+    "private": "I katalogen, bara för dig",
+    "together": "Planeras tillsammans",
+    "over": "Länken har gått ut",
+    "stays": "Går inte ut",
+    "until": "Till {date}",
+    "renews": "Till {date}, förlängs vid användning",
+    "kb": "{n} kB",
+    "mb": "{n} MB",
+    "sum": {
+      "views": "öppningar på 3 månader",
+      "space": "plats hos WMap",
+      "shared": {
+        "one": "aktiv länk",
+        "other": "aktiva länkar"
+      }
+    },
+    "groups": {
+      "maps": "Kartor",
+      "tours": "Planerade turer",
+      "tracks": "Inspelningar",
+      "catalogue": "I katalogen"
+    },
+    "catalogue_error": "Det du erbjuder i katalogen gick inte att hämta just nu.",
+    "more": "Mer",
+    "act": {
+      "open": "Visa och ändra",
+      "end": "Sluta dela",
+      "unpublish": "Ta bort från katalogen",
+      "forget": "Ta bort från listan"
+    },
+    "end_text": "Länken och QR-koden slutar fungera. Hos dig blir allt som det är.",
+    "end_catalogue": "Det försvinner från katalogen. Den som redan lagt till det behåller det.",
+    "views": {
+      "one": "{n} öppning",
+      "other": "{n} öppningar"
+    }
   }
 }
